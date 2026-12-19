@@ -25,7 +25,12 @@
     <h2>API</h2>
     <v-card>
       <v-card-title>Access</v-card-title>
-      <v-card-text> Consumers must make a GET request at any endpoint. </v-card-text>
+      <v-card-text>
+        The API is read-only and needs no key. Send GET requests from a server or straight from a browser (any origin
+        may call it). Each IP address may make a limited number of requests per minute; the
+        <code>RateLimit</code> and <code>RateLimit-Policy</code> response headers show how many are left, and a 429
+        response says how long to wait.
+      </v-card-text>
     </v-card>
     <v-card class="mt-2">
       <v-card-title>Endpoints</v-card-title>
@@ -39,7 +44,33 @@
           <code>https://elitebgs.app/api/ebgs/v5/stations?&lt;params&gt;</code>
           <h3>Ticks</h3>
           <code>https://elitebgs.app/api/ebgs/v5/ticks?&lt;params&gt;</code>
+          <h3>Display names for game values</h3>
+          <code>https://elitebgs.app/api/ingameids/all</code>
+          <h3>Chart images</h3>
+          <code>https://elitebgs.app/api/chartgenerator/factions/influence?name=&lt;faction&gt;</code>
         </div>
+      </v-card-text>
+    </v-card>
+    <v-card class="mt-2">
+      <v-card-title>How to use it</v-card-title>
+      <v-card-text>
+        <ul>
+          <li>
+            Factions, systems and stations need at least one filter, such as <code>name</code>. Results come 10 per
+            page; ask for more with <code>page</code>.
+          </li>
+          <li>
+            Name filters ignore case. Repeat a filter (<code>name=a&amp;name=b</code>) to match any of its values.
+          </li>
+          <li>
+            Add <code>timeMin</code> and <code>timeMax</code> (milliseconds since 1970) to get a history of changes, or
+            <code>count</code> for the latest few entries.
+          </li>
+          <li>A parameter with an invalid value gets a 400 response that names it.</li>
+        </ul>
+        Every endpoint, parameter and field is described in the
+        <a href="/api/ebgs/v5/docs" target="_blank" rel="noopener noreferrer">API reference</a>, generated from the
+        <a href="/api/ebgs/v5/openapi.json" target="_blank" rel="noopener noreferrer">OpenAPI 3.1 specification</a>.
       </v-card-text>
     </v-card>
   </div>

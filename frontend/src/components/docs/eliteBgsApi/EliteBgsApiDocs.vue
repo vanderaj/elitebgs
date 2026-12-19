@@ -15,34 +15,21 @@
 -->
 
 <template>
-  <swagger-ui :specs="specs" :version="version"></swagger-ui>
+  <!-- The old Swagger 2 viewer cannot read the OpenAPI 3.1 spec; the Vue 3 site gets a new one. -->
+  <v-card>
+    <v-card-title>API reference</v-card-title>
+    <v-card-text>
+      The Elite BGS API is described by an OpenAPI 3.1 specification. Browse it, and try requests, in the
+      <a href="/api/ebgs/v5/docs" target="_blank" rel="noopener noreferrer">API reference</a>, or download
+      <a href="/api/ebgs/v5/openapi.json" target="_blank" rel="noopener noreferrer">openapi.json</a> to generate a
+      client.
+    </v-card-text>
+  </v-card>
 </template>
 
 <script>
-import SwaggerUi from '@/components/swagger/SwaggerUi'
-
 export default {
-  name: 'EliteBgsApiDocs',
-  components: {
-    'swagger-ui': SwaggerUi
-  },
-  props: {
-    version: {
-      type: String,
-      default: ''
-    }
-  },
-  data() {
-    return {
-      specs: [
-        {
-          versionName: 'V5',
-          specLocation: '/api/ebgs/v5/api-docs.json',
-          swaggerLocation: '/api/ebgs/v5/docs'
-        }
-      ]
-    }
-  }
+  name: 'EliteBgsApiDocs'
 }
 </script>
 

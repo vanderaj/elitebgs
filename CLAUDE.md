@@ -8,7 +8,7 @@ Elite BGS tracks the Elite Dangerous background simulation (factions, systems, s
 
 ## Repository layout
 
-Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet). Run `npm i` inside each package. Each package pins its Node major in `.node-version` (CI reads it with `node-version-file`). Packages move to Node 26 (current LTS) as they are upgraded.
+Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet), plus `openapi/` (the API spec and its Redocly tooling; the backend reads its bundle at runtime). Run `npm i` inside each package. Each package pins its Node major in `.node-version` (CI reads it with `node-version-file`). Packages move to Node 26 (current LTS) as they are upgraded.
 
 | Package | Role | Dev port | Prod port |
 |---|---|---|---|
@@ -28,7 +28,8 @@ Each collection has a current-state record (`ebgs_systems_v5`, `ebgs_factions_v5
 ### Backend structure
 
 - `server.js` wires everything: session (stored in Mongo via connect-mongo), passport-discord, then routes under `/auth/*`, `/frontend`, `/api/ebgs/v5/{factions,systems,stations,ticks}`, `/api/chartgenerator`, `/api/ingameids`.
-- `routes/elite_bgs_api/v5/*.js` hold the public API. Swagger 2 docs come from JSDoc comments in the route files plus `swaggerDefinitions/*`, assembled by `swagger.js`. They're served at `/api/ebgs/v5/docs` and `/api/ebgs/v5/api-docs.json`.
+- `routes/elite_bgs_api/v5/*.js` hold the public API. Its contract is the OpenAPI 3.1 spec in `openapi/` (split YAML, bundled to the committed `openapi/dist/openapi.json`). `modules/openapi` loads the bundle, serves it at `/api/ebgs/v5/openapi.json` (swagger-ui at `/api/ebgs/v5/docs`; the old `api-docs.json` redirects), and validates every public route's query string against it (`validateQuery(operationId)`: 400 for a bad known parameter, unknown parameters ignored). Cross-parameter rules stay in the routes and throw `HttpError(400, ...)` (`modules/utilities/http_error.js`). Production 5xx responses carry only `Internal Server Error`.
+- `/api` has CORS for any origin and its own per-IP rate limit (`API_RATE_LIMIT` per minute, draft-8 `RateLimit` headers); `/auth` and `/frontend` have `ACCOUNT_RATE_LIMIT`.
 - `routes/chart_generator.js` builds Highcharts options, serializes them with `un-eval` and POSTs them to a Highcharts export server on `localhost:7801` for PNG rendering (to be replaced by in-process ECharts SVG rendering).
 - `modules/utilities/rediscache.js` is an optional Redis cache (`redis_use`).
 
@@ -42,7 +43,7 @@ Mongoose models, `db.js`, `bugsnag.js` and `bin/start.js` are **copied** into ea
 - `shared/load-env.js` (required by relative path) fills `process.env` from `$CREDENTIALS_DIRECTORY/secrets.env` (systemd), then `<service>/.env`, then the root `.env`, without overriding variables already set. `.env.example` documents every variable.
 - Browser values are `VUE_APP_*` only (public). The frontend's Express server and build use `frontend/config.js`.
 - Server and runtime versions (dev, CI, a new host) and the MongoDB upgrade steps are in `docs/ops/versions.md`.
-- `processVars.js` (tracked) holds non-secret host/protocol per `NODE_ENV`; the backend uses it for the Discord OAuth callback URL and the Swagger host.
+- `processVars.js` (tracked) holds non-secret host/protocol per `NODE_ENV`; the backend uses it for the Discord OAuth callback URL and for the chart generator's calls to its own API.
 - MongoDB needs the `configs` document; the listener rejects every message when `whitelisted_software` is empty (seed uses `['.*']`). The listener writes each message's master and history records in one transaction (`mongoose.connection.transaction()` with `transactionAsyncLocalStorage`, set in its `db.js`), so MongoDB must be a replica set (the dev compose runs a single-node one). Write any new listener queries inside that callback so they join the transaction.
 
 ## Commands
@@ -56,6 +57,9 @@ npm run start:dev:backend         # one service; likewise :frontend, :eddn_liste
 npm start --prefix dev_proxy      # then browse http://localhost:3010
 npm run lint --prefix <package>   # eslint . (every package; backend uses ESLint 10 flat config)
 npm run format:check --prefix backend   # Prettier 3, run separately from ESLint
+
+# OpenAPI spec: lint, re-bundle, and fail if openapi/dist/openapi.json is stale (CI runs this)
+npm run check --prefix openapi    # after npm ci in openapi/; npm run bundle --prefix openapi after editing the YAML
 
 # backend tests: Vitest + supertest against the elite_bgs_test database (needs the compose MongoDB)
 cd backend && npm test
@@ -77,7 +81,7 @@ node tools/eddn-capture/capture.js --minutes 30 --out /tmp/c.ndjson.gz   # after
 node tools/fixtures/build.js --capture /tmp/c.ndjson.gz
 ```
 
-Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v5.test.js` and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, backend, eddn_listener, tick_listener and guild_bot tests against `dev/compose.yaml`, frontend build with a bundle secret check, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
+Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v5.test.js` checks every response against the OpenAPI spec (`checkResponse`, strict: unknown fields fail) as well as snapshotting it; it and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, the OpenAPI check, backend, eddn_listener, tick_listener and guild_bot tests against `dev/compose.yaml`, frontend build with a bundle secret check, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
 
 Code style: Prettier + ESLint per package. JS services are CommonJS with `'use strict'`. Every source file carries the header "Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay" with the Apache-2.0 notice.
 
