@@ -8,7 +8,7 @@ Elite BGS tracks the Elite Dangerous background simulation (factions, systems, s
 
 ## Repository layout
 
-Seven separate npm packages, each with its own `package.json` and lockfile (no workspaces yet). Run `npm i` inside each package.
+Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet). Run `npm i` inside each package.
 
 | Package | Role | Dev port | Prod port |
 |---|---|---|---|
@@ -16,9 +16,8 @@ Seven separate npm packages, each with its own `package.json` and lockfile (no w
 | `backend` | Express REST API, Discord OAuth login, sessions, Redis cache | 3011 | 4011 |
 | `frontend` | Vue 2 + Vuetify 2 + Vuex SPA (Vue CLI/webpack), plus a tiny Express server that serves `dist/` with an SPA fallback | 3012 | 4012 |
 | `eddn_listener` | ZeroMQ subscriber to EDDN (`tcp://eddn.edcd.io:9500`). The **only writer** of system/faction/station data | 3013 | 4013 |
-| `tick_listener` | socket.io client to `https://tick.edcd.io/`, stores ticks in `tick_times_v5` | 3014 | 4014 |
+| `tick_listener` | socket.io client to `https://tick.edcd.io/` (the only tick source), stores ticks in `tick_times_v5` | 3014 | 4014 |
 | `guild_bot` | discord.js bot. Backend POSTs `/new-member` to it when a new user signs up (`companion_bot_endpoint`, when `discord_use` is set) | 3015 | 4015 |
-| `tick_detector` | TypeScript, in-house tick detection (density clustering + socket.io). Not part of the root `start:dev` | env `PORT` | env `PORT` |
 
 ### Data flow
 
@@ -41,7 +40,6 @@ Mongoose models, `db.js`, `bugsnag.js` and `bin/start.js` are **copied** into ea
 
 - Each JS service does `require('./secrets')`. `secrets.js` is gitignored (`secrets.*`), and the expected keys are documented in `CONTRIBUTING.md`. That file is partly stale: it still describes an Angular frontend. In current code, backend `secrets.js` also needs `session_secret`, `client_id`, `client_secret`, `discord_use`, `companion_bot_endpoint` and the `redis_*` keys.
 - `processVars.js` (tracked) holds non-secret host/protocol per `NODE_ENV`. The backend's `host` builds the Discord OAuth callback URL.
-- `tick_detector` instead uses `dotenv`/`process.env` (`ELITE_BGS_DB_*`, `BUGSNAG_*`, `PORT`). Note the existing typo `ELITE_BGS_DB_PASSWPRD` in `tick_detector/src/index.ts`.
 - MongoDB needs an `elite_bgs` database with a single document in `configs` (schema in `CONTRIBUTING.md`), or `eddn_listener` won't behave.
 
 ## Commands
@@ -50,7 +48,7 @@ From the repo root (uses `npm-run-all`):
 
 ```bash
 npm run start:dev            # backend, eddn_listener, frontend, guild_bot, tick_listener with nodemon
-npm run start:dev:backend    # one service; likewise :frontend, :eddn_listener, :guild_bot, :tick_listener, :tick_detector
+npm run start:dev:backend    # one service; likewise :frontend, :eddn_listener, :guild_bot, :tick_listener
 npm run lint:fix             # eslint --fix across services
 ```
 
@@ -71,10 +69,6 @@ npm run test:unit -- tests/unit/<file>.spec.js   # Jest, single file
 npm run test:e2e             # Cypress
 npm run lint                 # lint:vue + lint:node (separate eslint configs)
 
-# tick_detector
-npm run build                # tsc
-npm run startdev             # ts-node src/index.ts
-npx jest <path-or-pattern>   # single test
 ```
 
 There are effectively no tests yet. The frontend unit and e2e specs are unmodified Vue CLI samples. Production `start` scripts use pm2 (`process.json`).

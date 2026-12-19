@@ -7,7 +7,7 @@ description: Write and run Elite BGS tests (characterization tests that pin curr
 
 ## Stack
 
-- **Vitest** for backend and service tests (and the frontend unit tests after the Vite move). `tick_detector` currently uses Jest 27. Move it to Vitest when its toolchain is upgraded.
+- **Vitest** for backend and service tests (and the frontend unit tests after the Vite move).
 - **supertest** against the Express `app` (export the app without calling `listen`).
 - **Real MongoDB and Redis** in containers (`dev-stack` compose, or Testcontainers in CI), not mongodb-memory-server, so behaviour matches the production server version. Each test file gets its own database name, dropped afterwards.
 - **Playwright** for e2e. It replaces the Cypress stub in `frontend/tests/e2e`.

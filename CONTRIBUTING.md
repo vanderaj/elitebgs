@@ -430,7 +430,7 @@ If you want to use BugSnag, create a BugSnag account, then an application, and o
 
 You should create a separate application for each service. Also, the Express app in `frontend` should be a separate application from the `Angular` app.
 
-In each `secrets.js` file in `backend`, `eddn_listener`, `frontend`, `guild_bot`, and `tick_detector` 
+In each `secrets.js` file in `backend`, `eddn_listener`, `frontend`, `guild_bot`, and `tick_listener` 
 
 - set `bugsnag_use` to `true`
 - set `bugsnag_token` to your BugSnag application API key
@@ -446,7 +446,7 @@ Additionally in `frontend/src/secrets.ts`
 
 If you don't want to use BugSnag, and rely on the console or your debugger instead:
 
-In each `secrets.js` file in `backend`, `eddn_listener`, `frontend`, `guild_bot`, and `tick_detector`
+In each `secrets.js` file in `backend`, `eddn_listener`, `frontend`, `guild_bot`, and `tick_listener`
 
 - set `bugsnag_use` to `true` and omit all other `bugsnag_` properties
 - In `frontend/src/secrets.ts`, set `Bugsnag.use` to `false`, and omit `Bugsnag.token`

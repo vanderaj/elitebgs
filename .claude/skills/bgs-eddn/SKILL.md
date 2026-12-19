@@ -1,6 +1,6 @@
 ---
 name: bgs-eddn
-description: Elite Dangerous background simulation (BGS) domain knowledge and the EDDN feed. Covers EDDN endpoints, message envelope and journal schema, which journal events and fields Elite BGS consumes, faction states, influence, conflicts, ticks, and the enum sources (EDCD FDevIDs). Use when working on eddn_listener, tick_listener or tick_detector, on models or API fields for systems/factions/stations/conflicts, on state/economy/government enums, MCP tool descriptions, or when data looks wrong.
+description: Elite Dangerous background simulation (BGS) domain knowledge and the EDDN feed. Covers EDDN endpoints, message envelope and journal schema, which journal events and fields Elite BGS consumes, faction states, influence, conflicts, ticks, and the enum sources (EDCD FDevIDs). Use when working on eddn_listener or tick_listener, on models or API fields for systems/factions/stations/conflicts, on state/economy/government enums, MCP tool descriptions, or when data looks wrong.
 ---
 
 # BGS and EDDN

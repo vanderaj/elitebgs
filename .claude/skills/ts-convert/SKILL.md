@@ -1,6 +1,6 @@
 ---
 name: ts-convert
-description: Convert an Elite BGS Node service (backend, eddn_listener, tick_listener, guild_bot, dev_proxy) or a file in it from CommonJS JavaScript to strict TypeScript ES modules, and keep tick_detector's TypeScript current. Use during the TypeScript conversion phase, when adding new backend code after that phase starts, or when asked about tsconfig, typing Mongoose models or module boundaries.
+description: Convert an Elite BGS Node service (backend, eddn_listener, tick_listener, guild_bot, dev_proxy) or a file in it from CommonJS JavaScript to strict TypeScript ES modules. Use during the TypeScript conversion phase, when adding new backend code after that phase starts, or when asked about tsconfig, typing Mongoose models or module boundaries.
 ---
 
 # TypeScript conversion (backend services)
@@ -12,7 +12,7 @@ This is phase 2. Services are **already upgraded** (see `dep-upgrade`) and cover
 - **ESM** (`"type": "module"`), `module`/`moduleResolution: "NodeNext"`, target the Node LTS's ES level, `strict: true`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`.
 - Build with `tsc` to `dist/` (or `tsup` if the user prefers bundling). Run in dev with `node --watch --env-file=.env --import tsx src/index.ts` or the `tsx watch` equivalent. `ts-node` and `nodemon` are not needed.
 - One shared `tsconfig.base.json` at the repo root, extended by each package. Same for the ESLint flat config (`typescript-eslint` strict-type-checked) and Prettier.
-- No `any`. `unknown` + narrowing at boundaries. `// @ts-expect-error` only with a reason. The current `@ts-ignore`s in `tick_detector/src/index.ts` go away once config is validated by the schema.
+- No `any`. `unknown` + narrowing at boundaries. `// @ts-expect-error` only with a reason.
 - Boundaries are typed from schemas, never hand-written twice:
   - HTTP: request/response types generated from the OpenAPI spec (`openapi-typescript`), or zod schemas the spec is generated from. Pick one direction per the `openapi` skill.
   - Config: inferred from the zod config schema (see `secrets-config`).
