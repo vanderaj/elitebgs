@@ -16,45 +16,66 @@
 
 'use strict'
 
-const discord = require('discord.js')
+const { Client, Events, GatewayIntentBits } = require('discord.js')
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
-const config = require('./config')
+const configModel = require('./models/configs')
+const usersModel = require('./models/ebgs_users')
 
-const client = new discord.Client()
-
-client.login(config.discord.botToken)
-
-client.on('ready', () => {
-  console.log('Elite BGS Bot ready')
+// GuildMembers is a privileged intent: enable "Server Members Intent" for the bot in the
+// Discord Developer Portal, or guildMemberAdd never fires.
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers],
+  // Never ping anyone from text the bot posts, whatever it contains
+  allowedMentions: { parse: [] }
 })
 
-client.on('guildMemberAdd', async (member) => {
-  try {
-    let model = require('./models/ebgs_users')
-    let user = await model.findOne({
-      id: member.id
-    })
-    let configModel = require('./models/configs')
-    let config = await configModel.findOne()
-    await member.roles.add(config.user_role_id)
-    let guild = await client.guilds.fetch(config.guild_id)
-    if (guild.available) {
-      let announcementChannel = guild.channels.cache.get(config.admin_channel_id)
-      if (announcementChannel.type === 'text') {
-        if (user) {
-          announcementChannel.send('Registered user ' + member.id + ' has joined')
-        } else {
-          announcementChannel.send('Unregistered user ' + member.id + ' has joined')
-        }
-      }
-    }
-  } catch (err) {
-    bugsnagCaller(err)
+/** The Discord settings from the configs document, or null when they aren't set. */
+async function getSettings() {
+  const settings = await configModel.findOne({}).lean()
+  if (!settings?.guild_id || !settings?.admin_channel_id) return null
+  return settings
+}
+
+/**
+ * Post a message to the admin channel.
+ *
+ * @param {string} text
+ * @returns {Promise<boolean>} false when the Discord settings aren't configured
+ */
+async function announce(text) {
+  const settings = await getSettings()
+  if (!settings) {
+    console.log('guild_id or admin_channel_id is not set in the configs document; not announcing')
+    return false
   }
+  const channel = await client.channels.fetch(settings.admin_channel_id)
+  if (!channel?.isTextBased() || channel.guildId !== settings.guild_id) {
+    throw new Error('admin_channel_id is not a text channel in the guild guild_id names')
+  }
+  await channel.send({ content: text, allowedMentions: { parse: [] } })
+  return true
+}
+
+/** Give a member who joins the Elite BGS guild the user role, and tell the admins. */
+async function onGuildMemberAdd(member) {
+  const settings = await getSettings()
+  // The bot may be in other guilds too: act only in ours
+  if (!settings || member.guild.id !== settings.guild_id) return
+  if (settings.user_role_id) await member.roles.add(settings.user_role_id)
+  const registered = await usersModel.exists({ id: member.id })
+  await announce(`${registered ? 'Registered' : 'Unregistered'} user ${member.id} has joined`)
+}
+
+client.once(Events.ClientReady, (ready) => {
+  console.log(`Elite BGS Bot ready as ${ready.user.tag}`)
 })
 
-client.on('error', (err) => {
+client.on(Events.GuildMemberAdd, (member) => {
+  onGuildMemberAdd(member).catch((err) => bugsnagCaller(err))
+})
+
+client.on(Events.Error, (err) => {
   bugsnagCaller(err)
 })
 
-module.exports = client
+module.exports = { client, announce, onGuildMemberAdd }

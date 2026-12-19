@@ -30,6 +30,7 @@ const config = require('./config')
 const swagger = require('./swagger')
 const processVars = require('./processVars')
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
+const { notifyGuildBot } = require('./modules/utilities/guild_bot')
 
 const authCheck = require('./routes/auth/auth_check')
 const authDiscord = require('./routes/auth/discord')
@@ -206,23 +207,6 @@ let onAuthentication = async (accessToken, refreshToken, profile, done) => {
   } catch (err) {
     bugsnagCaller(err)
     done(err)
-  }
-}
-
-/** Tell guild_bot about a new member. A bot that is down or slow must not block the login. */
-async function notifyGuildBot(id) {
-  try {
-    const res = await fetch(`${config.guildBot.url}/new-member`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-      signal: AbortSignal.timeout(5000)
-    })
-    if (!res.ok) {
-      throw new Error(`guild_bot /new-member answered ${res.status}`)
-    }
-  } catch (err) {
-    bugsnagCaller(err)
   }
 }
 

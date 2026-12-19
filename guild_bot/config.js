@@ -25,6 +25,12 @@ const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
 
 const schema = z
   .object({
+    // Only the backend calls this service: keep it on localhost unless they run on different hosts
+    HOST: z.string().min(1).default('127.0.0.1'),
+    PORT: z.string().min(1).default('3015'),
+    // Shared with the backend, which sends it as a bearer token on POST /new-member
+    GUILD_BOT_SECRET: z.string().min(32, 'must be at least 32 characters (openssl rand -hex 32)'),
+
     MONGO_URL: z.string().min(1),
     MONGO_USER: z.string().optional(),
     MONGO_PASSWORD: z.string().optional(),
@@ -48,6 +54,7 @@ if (!parsed.success) {
 const env = parsed.data
 
 module.exports = Object.freeze({
+  http: { host: env.HOST, port: env.PORT, secret: env.GUILD_BOT_SECRET },
   mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
   discord: { botToken: env.DISCORD_BOT_TOKEN },
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY }
