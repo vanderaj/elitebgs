@@ -16,6 +16,10 @@
 
 'use strict'
 
+// systemsRegex, factionsRegex, tickPositionsRegex and maxStatesConcurrentRegex are text placeholders inside
+// chart formatter functions. They are replaced in the serialized options before sending them to the export server.
+/* global systemsRegex, factionsRegex, tickPositionsRegex, maxStatesConcurrentRegex */
+
 const express = require('express')
 const _ = require('lodash')
 const un_eval = require('un-eval')
@@ -190,7 +194,6 @@ router.get('/factions/state', async (req, res, next) => {
       .map((state) => {
         return [state, FDevIDs.state[state].name]
       })
-    let i = 0
     states.forEach((state) => {
       const data = []
       allSystems.forEach((system, index) => {
@@ -228,7 +231,6 @@ router.get('/factions/state', async (req, res, next) => {
         pointWidth: 20,
         data: data
       })
-      i++
     })
     let options = {
       chart: {
@@ -363,6 +365,7 @@ let factionActivePendingRecovering = async (req, res, next, type) => {
         allTimeSystems.push(record.system)
       }
     })
+    // eslint-disable-next-line no-unused-vars -- referenced inside serialized chart code; revisit with the un-eval removal
     allTimeSystems.forEach((system, index) => {
       const allStates = []
       let maxStates = 0
@@ -650,7 +653,6 @@ router.get('/factions/happiness', async (req, res, next) => {
     const happiness = Object.keys(FDevIDs.happiness).map((happiness) => {
       return [happiness, FDevIDs.happiness[happiness].name]
     })
-    let i = 0
     happiness.forEach((happiness) => {
       const data = []
       allSystems.forEach((system, index) => {
@@ -688,7 +690,6 @@ router.get('/factions/happiness', async (req, res, next) => {
         pointWidth: 20,
         data: data
       })
-      i++
     })
     let options = {
       chart: {
@@ -930,7 +931,6 @@ router.get('/systems/state', async (req, res, next) => {
       .map((state) => {
         return [state, FDevIDs.state[state].name]
       })
-    let i = 0
     states.forEach((state) => {
       const data = []
       allTimeFactions.forEach((faction, index) => {
@@ -968,7 +968,6 @@ router.get('/systems/state', async (req, res, next) => {
         pointWidth: 20,
         data: data
       })
-      i++
     })
     let options = {
       chart: {
@@ -1104,6 +1103,7 @@ let systemActivePendingRecovering = async (req, res, next, type) => {
         allTimeFactions.push(record.faction_name)
       }
     })
+    // eslint-disable-next-line no-unused-vars -- referenced inside serialized chart code; revisit with the un-eval removal
     allTimeFactions.forEach((faction, index) => {
       const allStates = []
       let maxStates = 0
@@ -1392,7 +1392,6 @@ router.get('/systems/happiness', async (req, res, next) => {
     const happiness = Object.keys(FDevIDs.happiness).map((happiness) => {
       return [happiness, FDevIDs.happiness[happiness].name]
     })
-    let i = 0
     happiness.forEach((happiness) => {
       const data = []
       allTimeFactions.forEach((faction, index) => {
@@ -1430,7 +1429,6 @@ router.get('/systems/happiness', async (req, res, next) => {
         pointWidth: 20,
         data: data
       })
-      i++
     })
     let options = {
       chart: {

@@ -17,8 +17,18 @@
 module.exports = {
   env: {
     commonjs: true,
-    es2017: true,
+    es2021: true,
     node: true
   },
-  extends: ['eslint:recommended', 'plugin:prettier/recommended']
+  parserOptions: {
+    ecmaVersion: 2021
+  },
+  extends: ['eslint:recommended', 'plugin:prettier/recommended'],
+  overrides: [
+    {
+      // Vitest test files are ES modules
+      files: ['test/**/*.test.js', '*.mjs'],
+      parserOptions: { sourceType: 'module' }
+    }
+  ]
 }
