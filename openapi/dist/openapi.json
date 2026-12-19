@@ -1,0 +1,2527 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Elite BGS API",
+    "version": "5.1.0",
+    "summary": "History of the Elite Dangerous background simulation.",
+    "description": "Elite BGS records the state of minor factions, star systems and stations in\nElite Dangerous, as reported by players' game clients through EDDN, and\nkeeps every change. This API is read-only and needs no key.\n\n## Conventions\n\n- **Paging:** list endpoints return 10 results per page in a pagination\n  envelope. Ask for more with `page`.\n- **Filters** are combined with AND. A filter you can repeat\n  (`name=a&name=b`) matches any of its values. Name filters ignore case.\n  List endpoints need at least one filter.\n- **Game values:** economies, governments (of systems and stations),\n  security and happiness use Frontier's symbols, such as\n  `$economy_industrial;`. States, allegiances, station types and faction\n  governments are plain lower-case words. `/ingameids/all` maps all of\n  them to display names.\n- **Times** in parameters are milliseconds since the Unix epoch. Times in\n  responses are ISO 8601 in UTC. `influence` is a fraction from 0 to 1.\n- **History:** add `timeMin`, `timeMax` or `count` to get a `history`\n  list. A history entry is written each time the data changes, not once per\n  tick. See `/ebgs/v5/ticks` for tick times.\n- **Caching:** responses may be served from a cache for a short time, so\n  very recent changes can take a few minutes to appear.\n- **Unknown parameters** are ignored. Known parameters with invalid values\n  get a 400 response.\n\n## Limits\n\nEach client IP may make a limited number of requests per minute. Every\nresponse carries `RateLimit` and `RateLimit-Policy` headers; when the limit\nis reached you get a 429 response with `Retry-After`.\n\n## Versions\n\nPaths under `/ebgs/v5` keep their meaning. Fields may be added. A breaking\nchange gets a new version path, and the old one is marked deprecated with a\n`Sunset` header before it is removed.\n\nBrowsers may call the API from any origin (CORS).\n",
+    "contact": {
+      "name": "Elite BGS on GitHub",
+      "url": "https://github.com/vanderaj/elitebgs/issues"
+    },
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0"
+    },
+    "termsOfService": "https://elitebgs.app/about/termsandconditions"
+  },
+  "servers": [
+    {
+      "url": "https://elitebgs.app/api",
+      "description": "Production"
+    },
+    {
+      "url": "http://localhost:3010/api",
+      "description": "Local development (dev_proxy)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Factions",
+      "description": "Minor factions and their standing in each system."
+    },
+    {
+      "name": "Systems",
+      "description": "Star systems."
+    },
+    {
+      "name": "Stations",
+      "description": "Stations, outposts and settlements."
+    },
+    {
+      "name": "Ticks",
+      "description": "Times of the daily background simulation update."
+    },
+    {
+      "name": "Reference",
+      "description": "Display names for game keys."
+    },
+    {
+      "name": "Charts",
+      "description": "Pre-rendered charts."
+    }
+  ],
+  "paths": {
+    "/ebgs/v5/factions": {
+      "get": {
+        "operationId": "listFactions",
+        "summary": "Find factions",
+        "description": "Returns minor factions that match every filter given, 10 per page, sorted by nothing in particular. At least one filter is required. Name filters ignore case. The state and influence filters must all hold in the same system. Add `timeMin`, `timeMax` or `count` to get each faction's history.",
+        "tags": [
+          "Factions"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/name"
+          },
+          {
+            "$ref": "#/components/parameters/beginsWith"
+          },
+          {
+            "name": "allegiance",
+            "in": "query",
+            "description": "Superpower key in lower case, such as `federation`. Repeat to match any of several.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "government",
+            "in": "query",
+            "description": "Government as a plain word, such as `cooperative` (not the FDev symbol). Repeat to match any of several.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "description": "Factions present in this system (name, ignoring case). Repeat to match any of several.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          },
+          {
+            "name": "systemId",
+            "in": "query",
+            "description": "Factions present in the system with this ID. Repeat to match any of several.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "$ref": "#/components/schemas/ObjectId"
+              }
+            }
+          },
+          {
+            "name": "filterSystemInHistory",
+            "in": "query",
+            "description": "With `system` or `systemId` and a time window, only return history entries for that system.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "activeState",
+            "in": "query",
+            "description": "Factions with this active state in at least one system. Repeat to match any of several.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          },
+          {
+            "name": "pendingState",
+            "in": "query",
+            "description": "Factions with this pending state in at least one system.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          },
+          {
+            "name": "recoveringState",
+            "in": "query",
+            "description": "Factions with this recovering state in at least one system.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          },
+          {
+            "name": "influenceGT",
+            "in": "query",
+            "description": "Factions with influence above this fraction in at least one system.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          {
+            "name": "influenceLT",
+            "in": "query",
+            "description": "Factions with influence below this fraction in at least one system.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          {
+            "$ref": "#/components/parameters/minimal"
+          },
+          {
+            "name": "systemDetails",
+            "in": "query",
+            "description": "Add each system's full record to `faction_presence[].system_details`.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "$ref": "#/components/parameters/timeMin"
+          },
+          {
+            "$ref": "#/components/parameters/timeMax"
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of factions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FactionPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v5/systems": {
+      "get": {
+        "operationId": "listSystems",
+        "summary": "Find systems",
+        "description": "Returns star systems that match every filter given, 10 per page. At least one filter is required. Name filters ignore case. Economy, government and security filters take the FDev symbol (see `/ingameids/all`). With `referenceSystem` or `referenceSystemId`, results are sorted by distance from it. Add `timeMin`, `timeMax` or `count` to get each system's history.",
+        "tags": [
+          "Systems"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/name"
+          },
+          {
+            "$ref": "#/components/parameters/beginsWith"
+          },
+          {
+            "name": "allegiance",
+            "in": "query",
+            "description": "Superpower key in lower case, such as `empire`. Repeat to match any of several.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "government",
+            "in": "query",
+            "description": "FDev government symbol, such as `$government_democracy;`. Repeat to match any of several.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "The controlling faction's legacy single state, such as `boom`.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          },
+          {
+            "name": "primaryEconomy",
+            "in": "query",
+            "description": "FDev economy symbol, such as `$economy_industrial;`.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "secondaryEconomy",
+            "in": "query",
+            "description": "FDev economy symbol.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "security",
+            "in": "query",
+            "description": "FDev security symbol, such as `$system_security_high;`.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "faction",
+            "in": "query",
+            "description": "Systems where this faction (name, ignoring case) is present.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          },
+          {
+            "name": "factionId",
+            "in": "query",
+            "description": "Systems where the faction with this ID is present.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "$ref": "#/components/schemas/ObjectId"
+              }
+            }
+          },
+          {
+            "name": "factionControl",
+            "in": "query",
+            "description": "With `faction` or `factionId`, only systems that faction controls.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "activeState",
+            "in": "query",
+            "description": "Systems where at least one faction has this active state.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          },
+          {
+            "name": "pendingState",
+            "in": "query",
+            "description": "Systems where at least one faction has this pending state.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          },
+          {
+            "name": "recoveringState",
+            "in": "query",
+            "description": "Systems where at least one faction has this recovering state.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          },
+          {
+            "name": "influenceGT",
+            "in": "query",
+            "description": "Systems where at least one faction's influence is above this fraction. Combined with `influenceLT`, the same faction must satisfy both.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          {
+            "name": "influenceLT",
+            "in": "query",
+            "description": "Systems where at least one faction's influence is below this fraction.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          {
+            "name": "factionAllegiance",
+            "in": "query",
+            "description": "Systems with at least one faction of this allegiance.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "factionGovernment",
+            "in": "query",
+            "description": "Systems with at least one faction of this government (plain word, such as `anarchy`).",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "referenceSystem",
+            "in": "query",
+            "description": "Systems near this system (name, ignoring case).",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "referenceSystemId",
+            "in": "query",
+            "description": "Systems near the system with this ID.",
+            "schema": {
+              "$ref": "#/components/schemas/ObjectId"
+            }
+          },
+          {
+            "name": "referenceDistance",
+            "in": "query",
+            "description": "Search radius in light years. Without `sphere` the search covers a cube with this half-width. At most 30, or, when `referenceDistanceMin` is given, at most 10 more than that (a shell).",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 20
+            }
+          },
+          {
+            "name": "referenceDistanceMin",
+            "in": "query",
+            "description": "Inner radius in light years, to search a shell. Systems closer than this are left out.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "sphere",
+            "in": "query",
+            "description": "Measure `referenceDistance` as a true distance (a sphere) instead of a cube.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "$ref": "#/components/parameters/minimal"
+          },
+          {
+            "name": "factionDetails",
+            "in": "query",
+            "description": "Add each faction's record to `factions[].faction_details`.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "factionHistory",
+            "in": "query",
+            "description": "With a time window or `count`, also return the factions' history in this system as `faction_history`.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "$ref": "#/components/parameters/timeMin"
+          },
+          {
+            "$ref": "#/components/parameters/timeMax"
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of systems.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v5/stations": {
+      "get": {
+        "operationId": "listStations",
+        "summary": "Find stations",
+        "description": "Returns stations and settlements that match every filter given, 10 per page. At least one filter is required. Name filters ignore case. Add `timeMin`, `timeMax` or `count` to get each station's history.",
+        "tags": [
+          "Stations"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/name"
+          },
+          {
+            "$ref": "#/components/parameters/beginsWith"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Station type in lower case, such as `coriolis`. Repeat to match any of several.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "description": "Stations in this system (name, ignoring case).",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          },
+          {
+            "name": "systemId",
+            "in": "query",
+            "description": "Stations in the system with this ID.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "$ref": "#/components/schemas/ObjectId"
+              }
+            }
+          },
+          {
+            "name": "economy",
+            "in": "query",
+            "description": "FDev economy symbol of the main economy.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "allegiance",
+            "in": "query",
+            "description": "Superpower key in lower case.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "government",
+            "in": "query",
+            "description": "FDev government symbol.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "The controlling faction's legacy single state.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          },
+          {
+            "$ref": "#/components/parameters/timeMin"
+          },
+          {
+            "$ref": "#/components/parameters/timeMax"
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of stations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v5/ticks": {
+      "get": {
+        "operationId": "listTicks",
+        "summary": "Background simulation ticks",
+        "description": "With no parameters, returns the latest tick. With `timeMin` and/or `timeMax`, returns every tick recorded in that window (7 days from or up to the one given), newest first. Ticks come from tick.edcd.io.",
+        "tags": [
+          "Ticks"
+        ],
+        "parameters": [
+          {
+            "name": "timeMin",
+            "in": "query",
+            "description": "Start of the window, in milliseconds since the Unix epoch.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "timeMax",
+            "in": "query",
+            "description": "End of the window, in milliseconds since the Unix epoch.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ticks, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Tick"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ingameids/all": {
+      "get": {
+        "operationId": "getInGameIds",
+        "summary": "Display names for game keys",
+        "description": "Maps every key and FDev symbol used in API data (states, superpowers, economies, governments, security levels, station types and happiness) to its display name. The data changes only when Elite BGS is updated.",
+        "tags": [
+          "Reference"
+        ],
+        "responses": {
+          "200": {
+            "description": "All maps.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InGameIds"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/ingameids/{entity}": {
+      "get": {
+        "operationId": "getInGameIdsFor",
+        "summary": "Display names for one kind of game key",
+        "tags": [
+          "Reference"
+        ],
+        "parameters": [
+          {
+            "name": "entity",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "state",
+                "superpower",
+                "economy",
+                "government",
+                "security",
+                "station",
+                "happiness"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One map.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InGameIdMap"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/chartgenerator/factions/{chart}": {
+      "get": {
+        "operationId": "renderFactionChart",
+        "summary": "Render a faction chart as an image",
+        "description": "Renders one chart of a faction's history, the same chart the website shows, as a PNG. Returns 404 when no faction has that name or there is no history in the window. The image format will change to SVG when charts move to Apache ECharts.",
+        "tags": [
+          "Charts"
+        ],
+        "parameters": [
+          {
+            "name": "chart",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "influence",
+                "state",
+                "active",
+                "pending",
+                "recovering",
+                "happiness"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "description": "Faction name, ignoring case.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "$ref": "#/components/parameters/timeMin"
+          },
+          {
+            "$ref": "#/components/parameters/timeMax"
+          },
+          {
+            "name": "theme",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark"
+              ],
+              "default": "light"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The chart.",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "image/png"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/chartgenerator/systems/{chart}": {
+      "get": {
+        "operationId": "renderSystemChart",
+        "summary": "Render a system chart as an image",
+        "description": "Renders one chart of a system's history, the same chart the website shows, as a PNG. Returns 404 when no system has that name or there is no history in the window. The image format will change to SVG when charts move to Apache ECharts.",
+        "tags": [
+          "Charts"
+        ],
+        "parameters": [
+          {
+            "name": "chart",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "influence",
+                "state",
+                "active",
+                "pending",
+                "recovering",
+                "happiness"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "description": "System name, ignoring case.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "$ref": "#/components/parameters/timeMin"
+          },
+          {
+            "$ref": "#/components/parameters/timeMax"
+          },
+          {
+            "name": "theme",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark"
+              ],
+              "default": "light"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The chart.",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "image/png"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/chartgenerator/tick": {
+      "get": {
+        "operationId": "renderTickChart",
+        "summary": "Render the tick-time chart as an image",
+        "description": "Plots the time of day of each tick in the window, as a PNG. The format will change to SVG with Apache ECharts.",
+        "tags": [
+          "Charts"
+        ],
+        "parameters": [
+          {
+            "name": "timeMin",
+            "in": "query",
+            "description": "Start of the window, in milliseconds since the Unix epoch.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "timeMax",
+            "in": "query",
+            "description": "End of the window, in milliseconds since the Unix epoch.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "theme",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark"
+              ],
+              "default": "light"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The chart.",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "image/png"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActiveState": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Faction state key in lower case, such as `boom` or `civilwar`. See `/api/ingameids/state`.",
+            "examples": [
+              "boom"
+            ]
+          }
+        }
+      },
+      "DateTime": {
+        "type": "string",
+        "format": "date-time",
+        "description": "An ISO 8601 timestamp in UTC.",
+        "examples": [
+          "2026-12-19T21:01:03.000Z"
+        ]
+      },
+      "Economy": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "proportion"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "FDev economy symbol in lower case."
+          },
+          "proportion": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "What went wrong. Server errors return a generic message.",
+            "examples": [
+              "Add at least 1 query parameter to limit traffic"
+            ]
+          },
+          "error": {
+            "type": "object",
+            "description": "Always empty. Kept for older clients.",
+            "maxProperties": 0
+          }
+        }
+      },
+      "FactionConflict": {
+        "type": "object",
+        "description": "A conflict seen from one faction's side.",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "status",
+          "opponent_name",
+          "opponent_name_lower",
+          "opponent_faction_id",
+          "station_id",
+          "stake",
+          "stake_lower",
+          "days_won"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "`war`, `civilwar` or `election`.",
+            "examples": [
+              "war"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending`, `active`, or an empty string once the conflict has ended.",
+            "examples": [
+              "active"
+            ]
+          },
+          "opponent_name": {
+            "type": "string"
+          },
+          "opponent_name_lower": {
+            "type": "string"
+          },
+          "opponent_faction_id": {
+            "$ref": "#/components/schemas/NullableObjectId"
+          },
+          "station_id": {
+            "$ref": "#/components/schemas/NullableObjectId",
+            "description": "The station at stake, when Elite BGS knows it."
+          },
+          "stake": {
+            "type": "string",
+            "description": "Name of the asset at stake, or an empty string."
+          },
+          "stake_lower": {
+            "type": "string"
+          },
+          "days_won": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "FactionCore": {
+        "type": "object",
+        "required": [
+          "_id",
+          "__v",
+          "name",
+          "name_lower",
+          "government",
+          "allegiance",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "__v": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Jaques"
+            ]
+          },
+          "name_lower": {
+            "type": "string",
+            "examples": [
+              "jaques"
+            ]
+          },
+          "government": {
+            "type": "string",
+            "description": "Government in lower case, as a plain word such as `cooperative` (unlike systems and stations, which store the FDev symbol)."
+          },
+          "allegiance": {
+            "type": "string",
+            "description": "Superpower key in lower case, such as `independent`. See `/api/ingameids/superpower`."
+          },
+          "home_system_name": {
+            "type": "string",
+            "description": "Only on records imported before 2021. The journal does not report it."
+          },
+          "is_player_faction": {
+            "type": "boolean",
+            "description": "Only on records imported before 2021. The journal does not report it."
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          }
+        }
+      },
+      "FactionHistoryCore": {
+        "type": "object",
+        "description": "One snapshot of a faction in a system, recorded when the data changed.",
+        "required": [
+          "_id",
+          "__v",
+          "updated_at",
+          "updated_by",
+          "state",
+          "influence",
+          "happiness",
+          "active_states",
+          "pending_states",
+          "recovering_states",
+          "conflicts",
+          "systems"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "__v": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "updated_by": {
+            "type": "string",
+            "description": "Source of the data. `EDDN` for everything recorded since 2020."
+          },
+          "state": {
+            "type": "string",
+            "description": "Legacy single state. Use `active_states`."
+          },
+          "influence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "happiness": {
+            "type": "string"
+          },
+          "active_states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActiveState"
+            }
+          },
+          "pending_states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrendingState"
+            }
+          },
+          "recovering_states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrendingState"
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FactionConflict"
+            }
+          },
+          "systems": {
+            "type": "array",
+            "description": "Every system the faction was in at the time.",
+            "items": {
+              "$ref": "#/components/schemas/HistorySystemRef"
+            }
+          }
+        }
+      },
+      "FactionHistory": {
+        "description": "A faction history entry, as returned with a faction. Names the system it applies to.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FactionHistoryCore"
+          }
+        ],
+        "required": [
+          "system",
+          "system_lower",
+          "system_id"
+        ],
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "system_lower": {
+            "type": "string"
+          },
+          "system_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "FactionInSystem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FactionCore"
+          }
+        ],
+        "properties": {
+          "faction_presence": {
+            "description": "The faction's standing in the system that contains it, or null when the faction's own record does not list that system (the system and faction records disagree, usually because the system's data is newer).",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FactionPresenceCore",
+                "unevaluatedProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "FactionPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          }
+        ],
+        "properties": {
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Faction"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "FactionPresenceCore": {
+        "type": "object",
+        "description": "A faction's standing in one system.",
+        "required": [
+          "system_name",
+          "system_name_lower",
+          "system_id",
+          "state",
+          "influence",
+          "happiness",
+          "active_states",
+          "pending_states",
+          "recovering_states",
+          "conflicts",
+          "updated_at"
+        ],
+        "properties": {
+          "system_name": {
+            "type": "string"
+          },
+          "system_name_lower": {
+            "type": "string"
+          },
+          "system_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "state": {
+            "type": "string",
+            "description": "Legacy single state, kept for older clients. Use `active_states`."
+          },
+          "influence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Influence as a fraction (0.409 means 40.9%)."
+          },
+          "happiness": {
+            "type": "string",
+            "description": "Happiness symbol such as `$faction_happinessband2;`, or `none`. See `/api/ingameids/happiness`."
+          },
+          "active_states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActiveState"
+            }
+          },
+          "pending_states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrendingState"
+            }
+          },
+          "recovering_states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrendingState"
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FactionConflict"
+            }
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime",
+            "description": "When this system's data for the faction last changed."
+          }
+        }
+      },
+      "FactionPresence": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FactionPresenceCore"
+          }
+        ],
+        "properties": {
+          "system_details": {
+            "$ref": "#/components/schemas/System",
+            "description": "Present when `systemDetails=true`. The system's own record."
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "Faction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FactionCore"
+          }
+        ],
+        "properties": {
+          "faction_presence": {
+            "type": "array",
+            "description": "Every system the faction is in. Left out when `minimal=true`.",
+            "items": {
+              "$ref": "#/components/schemas/FactionPresence"
+            }
+          },
+          "history": {
+            "type": "array",
+            "description": "Present when `timeMin`, `timeMax` or `count` is given. Entries are not sorted.",
+            "items": {
+              "$ref": "#/components/schemas/FactionHistory"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "HistorySystemRef": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "system_id",
+          "name",
+          "name_lower"
+        ],
+        "properties": {
+          "system_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_lower": {
+            "type": "string"
+          }
+        }
+      },
+      "InGameIdMap": {
+        "type": "object",
+        "description": "Maps each key or FDev symbol used in API data to its display name.",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "examples": [
+          {
+            "boom": {
+              "name": "Boom"
+            },
+            "civilwar": {
+              "name": "Civil War"
+            }
+          }
+        ]
+      },
+      "InGameIds": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "superpower",
+          "economy",
+          "government",
+          "security",
+          "station",
+          "happiness"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/InGameIdMap"
+          },
+          "superpower": {
+            "$ref": "#/components/schemas/InGameIdMap"
+          },
+          "economy": {
+            "$ref": "#/components/schemas/InGameIdMap"
+          },
+          "government": {
+            "$ref": "#/components/schemas/InGameIdMap"
+          },
+          "security": {
+            "$ref": "#/components/schemas/InGameIdMap"
+          },
+          "station": {
+            "$ref": "#/components/schemas/InGameIdMap"
+          },
+          "happiness": {
+            "$ref": "#/components/schemas/InGameIdMap"
+          }
+        }
+      },
+      "NameAlias": {
+        "type": "object",
+        "description": "A previous name of a renamed system or station.",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "name_lower"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "name_lower": {
+            "type": "string"
+          }
+        }
+      },
+      "NullableObjectId": {
+        "description": "A MongoDB ObjectId, or null when Elite BGS has no record of the referenced item.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "ObjectId": {
+        "type": "string",
+        "description": "A MongoDB ObjectId, as 24 hexadecimal characters.",
+        "pattern": "^[0-9a-fA-F]{24}$",
+        "examples": [
+          "6b26f232864ee4e985ee265a"
+        ]
+      },
+      "Page": {
+        "type": "object",
+        "description": "Pagination envelope. Every list endpoint returns 10 results per page.",
+        "required": [
+          "docs",
+          "total",
+          "limit",
+          "page",
+          "pages",
+          "pagingCounter",
+          "hasPrevPage",
+          "hasNextPage",
+          "prevPage",
+          "nextPage"
+        ],
+        "properties": {
+          "docs": {
+            "type": "array"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total number of matching records."
+          },
+          "limit": {
+            "type": "integer",
+            "const": 10,
+            "description": "Results per page."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total number of pages."
+          },
+          "pagingCounter": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Position of the first result on this page among all results, counting from 1."
+          },
+          "hasPrevPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          },
+          "prevPage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "Service": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "name_lower"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "examples": [
+              "shipyard"
+            ]
+          },
+          "name_lower": {
+            "type": "string"
+          }
+        }
+      },
+      "StationHistory": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "__v",
+          "updated_at",
+          "updated_by",
+          "type",
+          "government",
+          "allegiance",
+          "state",
+          "controlling_minor_faction",
+          "controlling_minor_faction_cased",
+          "controlling_minor_faction_id",
+          "services"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "__v": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "updated_by": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "government": {
+            "type": "string"
+          },
+          "allegiance": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "controlling_minor_faction": {
+            "type": "string"
+          },
+          "controlling_minor_faction_cased": {
+            "type": "string"
+          },
+          "controlling_minor_faction_id": {
+            "$ref": "#/components/schemas/NullableObjectId"
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          }
+        }
+      },
+      "StationPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          }
+        ],
+        "properties": {
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Station"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "Station": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "__v",
+          "name",
+          "name_lower",
+          "name_aliases",
+          "market_id",
+          "type",
+          "system",
+          "system_lower",
+          "system_id",
+          "government",
+          "economy",
+          "all_economies",
+          "allegiance",
+          "state",
+          "distance_from_star",
+          "controlling_minor_faction",
+          "controlling_minor_faction_cased",
+          "controlling_minor_faction_id",
+          "services",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "__v": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Jaques Station"
+            ]
+          },
+          "name_lower": {
+            "type": "string"
+          },
+          "name_aliases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NameAlias"
+            }
+          },
+          "market_id": {
+            "type": "string",
+            "description": "The game's market ID, as a decimal string."
+          },
+          "type": {
+            "type": "string",
+            "description": "Station type in lower case, such as `coriolis`, `orbis`, `outpost` or `surfacestation`. See `/api/ingameids/station`."
+          },
+          "system": {
+            "type": "string"
+          },
+          "system_lower": {
+            "type": "string"
+          },
+          "system_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "government": {
+            "type": "string",
+            "description": "FDev government symbol."
+          },
+          "economy": {
+            "type": "string",
+            "description": "FDev economy symbol of the main economy."
+          },
+          "all_economies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Economy"
+            }
+          },
+          "allegiance": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "distance_from_star": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Distance from the arrival star in light seconds."
+          },
+          "controlling_minor_faction": {
+            "type": "string"
+          },
+          "controlling_minor_faction_cased": {
+            "type": "string"
+          },
+          "controlling_minor_faction_id": {
+            "$ref": "#/components/schemas/NullableObjectId"
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "history": {
+            "type": "array",
+            "description": "Present when `timeMin`, `timeMax` or `count` is given.",
+            "items": {
+              "$ref": "#/components/schemas/StationHistory"
+            }
+          }
+        }
+      },
+      "SystemConflictFaction": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "faction_id",
+          "name",
+          "name_lower",
+          "station_id",
+          "stake",
+          "stake_lower",
+          "days_won"
+        ],
+        "properties": {
+          "faction_id": {
+            "$ref": "#/components/schemas/NullableObjectId"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_lower": {
+            "type": "string"
+          },
+          "station_id": {
+            "$ref": "#/components/schemas/NullableObjectId",
+            "description": "The station at stake, when Elite BGS knows it."
+          },
+          "stake": {
+            "type": "string",
+            "description": "Name of the asset at stake, or an empty string."
+          },
+          "stake_lower": {
+            "type": "string"
+          },
+          "days_won": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "SystemConflict": {
+        "type": "object",
+        "description": "A conflict between two factions in a system.",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "status",
+          "faction1",
+          "faction2"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "`war`, `civilwar` or `election`."
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending`, `active`, or an empty string once the conflict has ended."
+          },
+          "faction1": {
+            "$ref": "#/components/schemas/SystemConflictFaction"
+          },
+          "faction2": {
+            "$ref": "#/components/schemas/SystemConflictFaction"
+          }
+        }
+      },
+      "SystemFactionHistory": {
+        "description": "A faction history entry, as returned with a system (`factionHistory=true`). Names the faction it applies to.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FactionHistoryCore"
+          }
+        ],
+        "required": [
+          "faction_id",
+          "faction_name",
+          "faction_name_lower"
+        ],
+        "properties": {
+          "faction_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "faction_name": {
+            "type": "string"
+          },
+          "faction_name_lower": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "SystemFactionRef": {
+        "type": "object",
+        "description": "A faction present in a system.",
+        "additionalProperties": false,
+        "required": [
+          "faction_id",
+          "name",
+          "name_lower"
+        ],
+        "properties": {
+          "faction_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_lower": {
+            "type": "string"
+          },
+          "faction_details": {
+            "$ref": "#/components/schemas/FactionInSystem",
+            "description": "Present when `factionDetails=true`. The faction's own record, with `faction_presence` narrowed to this system."
+          }
+        }
+      },
+      "SystemHistory": {
+        "type": "object",
+        "description": "One snapshot of a system, recorded when its data changed.",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "__v",
+          "updated_at",
+          "updated_by",
+          "population",
+          "government",
+          "allegiance",
+          "state",
+          "security",
+          "controlling_minor_faction",
+          "controlling_minor_faction_cased",
+          "controlling_minor_faction_id",
+          "factions",
+          "conflicts"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "__v": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "updated_by": {
+            "type": "string"
+          },
+          "population": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "government": {
+            "type": "string"
+          },
+          "allegiance": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "security": {
+            "type": "string"
+          },
+          "controlling_minor_faction": {
+            "type": "string"
+          },
+          "controlling_minor_faction_cased": {
+            "type": "string"
+          },
+          "controlling_minor_faction_id": {
+            "$ref": "#/components/schemas/NullableObjectId"
+          },
+          "factions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "faction_id",
+                "name",
+                "name_lower"
+              ],
+              "properties": {
+                "faction_id": {
+                  "$ref": "#/components/schemas/ObjectId"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "name_lower": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemConflict"
+            }
+          }
+        }
+      },
+      "SystemPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          }
+        ],
+        "properties": {
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/System"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "System": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "__v",
+          "name",
+          "name_lower",
+          "name_aliases",
+          "system_address",
+          "x",
+          "y",
+          "z",
+          "population",
+          "government",
+          "allegiance",
+          "state",
+          "security",
+          "primary_economy",
+          "secondary_economy",
+          "controlling_minor_faction",
+          "controlling_minor_faction_cased",
+          "controlling_minor_faction_id",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "__v": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Colonia"
+            ]
+          },
+          "name_lower": {
+            "type": "string",
+            "examples": [
+              "colonia"
+            ]
+          },
+          "name_aliases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NameAlias"
+            }
+          },
+          "system_address": {
+            "type": "string",
+            "description": "The game's 64-bit system address, as a decimal string.",
+            "examples": [
+              "3238296097059"
+            ]
+          },
+          "x": {
+            "type": "number",
+            "description": "Galactic X coordinate in light years from Sol."
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "population": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "government": {
+            "type": "string",
+            "description": "FDev government symbol, such as `$government_cooperative;`. See `/api/ingameids/government`."
+          },
+          "allegiance": {
+            "type": "string",
+            "description": "Superpower key, such as `independent`."
+          },
+          "state": {
+            "type": "string",
+            "description": "The controlling faction's legacy single state."
+          },
+          "security": {
+            "type": "string",
+            "description": "FDev security symbol, such as `$system_security_high;`. See `/api/ingameids/security`."
+          },
+          "primary_economy": {
+            "type": "string",
+            "description": "FDev economy symbol, such as `$economy_tourism;`. See `/api/ingameids/economy`."
+          },
+          "secondary_economy": {
+            "type": "string"
+          },
+          "needs_permit": {
+            "type": "boolean",
+            "description": "Only on records imported before 2021."
+          },
+          "reserve_type": {
+            "type": "string",
+            "description": "Only on records imported before 2021."
+          },
+          "controlling_minor_faction": {
+            "type": "string",
+            "description": "Name of the controlling faction in lower case."
+          },
+          "controlling_minor_faction_cased": {
+            "type": "string"
+          },
+          "controlling_minor_faction_id": {
+            "$ref": "#/components/schemas/NullableObjectId"
+          },
+          "factions": {
+            "type": "array",
+            "description": "Factions present. Left out when `minimal=true`.",
+            "items": {
+              "$ref": "#/components/schemas/SystemFactionRef"
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "description": "Current conflicts. Left out when `minimal=true`.",
+            "items": {
+              "$ref": "#/components/schemas/SystemConflict"
+            }
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "distanceFromReferenceSystem": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Present when `referenceSystem` or `referenceSystemId` is given. Distance in light years."
+          },
+          "history": {
+            "type": "array",
+            "description": "Present when `timeMin`, `timeMax` or `count` is given.",
+            "items": {
+              "$ref": "#/components/schemas/SystemHistory"
+            }
+          },
+          "faction_history": {
+            "type": "array",
+            "description": "Present when history is requested and `factionHistory=true`.",
+            "items": {
+              "$ref": "#/components/schemas/SystemFactionHistory"
+            }
+          }
+        }
+      },
+      "Tick": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "time",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "time": {
+            "$ref": "#/components/schemas/DateTime",
+            "description": "When the background simulation tick happened, as detected by tick.edcd.io."
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          }
+        }
+      },
+      "TrendingState": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "trend"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Faction state key in lower case. See `/api/ingameids/state`.",
+            "examples": [
+              "expansion"
+            ]
+          },
+          "trend": {
+            "type": "number",
+            "description": "Trend reported by the game (positive, zero or negative). Frontier no longer varies it, so it is usually 0."
+          }
+        }
+      },
+      "Version": {
+        "type": "integer",
+        "description": "Internal document version (Mongoose `__v`). Ignore it."
+      }
+    },
+    "parameters": {
+      "id": {
+        "name": "id",
+        "in": "query",
+        "description": "Record ID. Repeat the parameter to match any of several.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/components/schemas/ObjectId"
+          }
+        }
+      },
+      "name": {
+        "name": "name",
+        "in": "query",
+        "description": "Exact name, ignoring case. Repeat the parameter to match any of several.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "beginsWith": {
+        "name": "beginsWith",
+        "in": "query",
+        "description": "Names that start with this text, ignoring case. Overrides `name`. An empty value matches every name, but only together with `page`.",
+        "schema": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "minimal": {
+        "name": "minimal",
+        "in": "query",
+        "description": "Leave out the nested lists (faction presence, or a system's factions and conflicts). Cannot be combined with history (`timeMin`, `timeMax`, `count`).",
+        "schema": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "timeMin": {
+        "name": "timeMin",
+        "in": "query",
+        "description": "Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "examples": [
+            1765843200000
+          ]
+        }
+      },
+      "timeMax": {
+        "name": "timeMax",
+        "in": "query",
+        "description": "End of the history window, in milliseconds since the Unix epoch. See `timeMin`.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "examples": [
+            1766448000000
+          ]
+        }
+      },
+      "count": {
+        "name": "count",
+        "in": "query",
+        "description": "Return the latest `count` history entries instead of a time window (for factions, per system). Takes precedence over `timeMin` and `timeMax`.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "page": {
+        "name": "page",
+        "in": "query",
+        "description": "Page number, from 1. Each page holds 10 results.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "A parameter is missing, malformed or out of range. The message says which.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "message": "query parameter \"page\" must be integer",
+              "error": {}
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "The client IP has used up its quota. Wait for the time in `Retry-After`.",
+        "headers": {
+          "RateLimit": {
+            "$ref": "#/components/headers/RateLimit"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimit-Policy"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          }
+        },
+        "content": {
+          "text/plain": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Something failed on the server. Details go to the server log, not the response.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "message": "Internal Server Error",
+              "error": {}
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "No such resource.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "message": "Not Found",
+              "error": {}
+            }
+          }
+        }
+      }
+    },
+    "headers": {
+      "RateLimit": {
+        "description": "Remaining quota and seconds until it resets, for example `\"api\"; r=297; t=42` (IETF draft-ietf-httpapi-ratelimit-headers-08).",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "RateLimit-Policy": {
+        "description": "The limit that applies, for example `\"api\"; q=300; w=60` (300 requests per 60 seconds per client IP).",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Retry-After": {
+        "description": "Seconds to wait before retrying.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

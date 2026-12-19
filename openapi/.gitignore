@@ -1,1 +1,3 @@
 node_modules/
+# The bundled spec is committed: the backend loads it and CI checks it is current
+!dist/
