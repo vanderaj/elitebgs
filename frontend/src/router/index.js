@@ -35,8 +35,6 @@ import FactionView from '@/components/main/factions/FactionView'
 import StationView from '@/components/main/stations/StationView'
 import Tick from '@/components/Tick'
 import DocsLayout from '@/components/docs/DocsLayout'
-import EddbApiOverview from '@/components/docs/eddbApi/EddbApiOverview'
-import EddbApiDocs from '@/components/docs/eddbApi/EddbApiDocs'
 import EliteBgsApiOverview from '@/components/docs/eliteBgsApi/EliteBgsApiOverview'
 import EliteBgsApiDocs from '@/components/docs/eliteBgsApi/EliteBgsApiDocs'
 import BgsBotOverview from '@/components/docs/bgsBot/BgsBotOverview'
@@ -92,41 +90,6 @@ export default new Router({
               component: StationView,
               name: 'station-detail',
               props: true
-            }
-          ]
-        },
-        {
-          path: '/eddb',
-          component: DocsLayout,
-          children: [
-            {
-              path: '',
-              component: EddbApiOverview,
-              name: 'eddb-api-overview'
-            },
-            {
-              path: 'docs/:version?',
-              component: EddbApiDocs,
-              props: true,
-              children: [
-                {
-                  path: '',
-                  component: SwaggerHome,
-                  name: 'eddb-api-docs'
-                },
-                {
-                  path: 'paths/:path/:method?',
-                  component: SwaggerPath,
-                  props: true,
-                  name: 'eddb-api-docs-path'
-                },
-                {
-                  path: 'definitions/:definition',
-                  component: SwaggerDefinition,
-                  props: true,
-                  name: 'eddb-api-docs-definition'
-                }
-              ]
             }
           ]
         },

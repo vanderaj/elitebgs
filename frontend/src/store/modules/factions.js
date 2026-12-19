@@ -48,10 +48,6 @@ const actions = {
     let response = await axios.get('/api/ebgs/v5/factions', { params: { page, minimal: true, beginsWith } })
     return response.data
   },
-  async fetchFactionByEddbId(context, { eddbId }) {
-    let response = await axios.get('/api/ebgs/v5/factions', { params: { eddbId, minimal: true } })
-    return response.data
-  },
   async fetchFactionWithHistoryById(context, { id, timeMin, timeMax }) {
     let response = await axios.get('/api/ebgs/v5/factions', {
       params: {

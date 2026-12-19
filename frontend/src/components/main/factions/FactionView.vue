@@ -20,14 +20,6 @@
     <v-btn-toggle max="0" multiple>
       <v-btn v-if="isMonitored" color="primary" outlined @click="stopMonitor"> Stop Monitoring </v-btn>
       <v-btn v-else color="primary" @click="monitor"> Monitor Faction </v-btn>
-      <v-btn
-        :href="`https://eddb.io/faction/${faction.eddb_id}`"
-        color="primary"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        EDDB
-      </v-btn>
     </v-btn-toggle>
     <v-row class="pt-8">
       <v-col cols="12" lg="4" md="6" sm="12" xl="3"> <b>Government : </b>{{ faction.government }} </v-col>
@@ -218,7 +210,6 @@ export default {
     ]
     this.changedFilterDates = this.filterDates
     this.currentUtcDate = moment().utc().format(this.dateFormat)
-    await this.checkRedirect()
     this.fetchFactionWithHistoryById()
   },
   computed: {
@@ -259,14 +250,6 @@ export default {
         return `${stake} is at stake`
       } else {
         return `Nothing is at stake`
-      }
-    },
-    async checkRedirect() {
-      if (this.factionId.toLowerCase().startsWith('eddbid-')) {
-        let faction = await this.$store.dispatch('fetchFactionByEddbId', {
-          eddbId: this.factionId.slice(7)
-        })
-        await this.$router.push({ name: 'faction-detail', params: { factionId: faction.docs[0]._id } })
       }
     },
     async fetchFactionWithHistoryById() {

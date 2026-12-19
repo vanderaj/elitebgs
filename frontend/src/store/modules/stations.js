@@ -61,10 +61,6 @@ const actions = {
     let response = await axios.get('/api/ebgs/v5/stations', { params: { page, minimal: true, beginsWith } })
     return response.data
   },
-  async fetchStationByEddbId(context, { eddbId }) {
-    let response = await axios.get('/api/ebgs/v5/stations', { params: { eddbId, minimal: true } })
-    return response.data
-  },
   async fetchStationWithHistoryById(context, { id, timeMin, timeMax }) {
     let response = await axios.get('/api/ebgs/v5/stations', {
       params: {

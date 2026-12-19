@@ -20,14 +20,6 @@
     <v-btn-toggle max="0" multiple>
       <v-btn v-if="isMonitored" color="primary" outlined @click="stopMonitor"> Stop Monitoring </v-btn>
       <v-btn v-else color="primary" @click="monitor"> Monitor System </v-btn>
-      <v-btn
-        :href="`https://eddb.io/system/${system.eddb_id}`"
-        color="primary"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        EDDB
-      </v-btn>
     </v-btn-toggle>
     <v-row class="pt-8">
       <v-col cols="12" lg="4" md="6" sm="12" xl="3"> <b>Government : </b>{{ system.government }} </v-col>
@@ -219,7 +211,6 @@ export default {
     ]
     this.changedFilterDates = this.filterDates
     this.currentUtcDate = moment().utc().format(this.dateFormat)
-    await this.checkRedirect()
     this.fetchSystemWithHistoryById()
   },
   computed: {
@@ -260,14 +251,6 @@ export default {
         return `${stake} is at stake`
       } else {
         return `Nothing is at stake`
-      }
-    },
-    async checkRedirect() {
-      if (this.systemId.toLowerCase().startsWith('eddbid-')) {
-        let system = await this.$store.dispatch('fetchSystemByEddbId', {
-          eddbId: this.systemId.slice(7)
-        })
-        await this.$router.push({ name: 'system-detail', params: { systemId: system.docs[0]._id } })
       }
     },
     async fetchSystemWithHistoryById() {

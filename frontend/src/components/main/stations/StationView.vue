@@ -19,14 +19,6 @@
     <h1>{{ station.name }}</h1>
     <v-btn-toggle multiple max="0">
       <v-btn color="primary" disabled> Monitor Station </v-btn>
-      <v-btn
-        color="primary"
-        :href="`https://eddb.io/station/${station.eddb_id}`"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        EDDB
-      </v-btn>
     </v-btn-toggle>
     <v-row class="pt-8">
       <v-col cols="12" sm="12" md="6" lg="4" xl="3"> <b>Station Type : </b>{{ station.type }} </v-col>
@@ -79,7 +71,6 @@ export default {
     ]
     this.changedFilterDates = this.filterDates
     this.currentUtcDate = moment().utc().format(this.dateFormat)
-    await this.checkRedirect()
     this.fetchStationWithHistoryById()
   },
   computed: {
@@ -101,14 +92,6 @@ export default {
           value.reverse()
         }
         this.filterDates = [...value]
-      }
-    },
-    async checkRedirect() {
-      if (this.stationId.toLowerCase().startsWith('eddbid-')) {
-        let station = await this.$store.dispatch('fetchStationByEddbId', {
-          eddbId: this.stationId.slice(7)
-        })
-        await this.$router.push({ name: 'station-detail', params: { stationId: station.docs[0]._id } })
       }
     },
     async fetchStationWithHistoryById() {

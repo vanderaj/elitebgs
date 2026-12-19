@@ -195,11 +195,6 @@
             </a>
           </v-col>
           <v-col cols="12" lg="2" md="3" sm="6" xs="12">
-            <a href="https://eddb.io/">
-              <v-img contain src="@/assets/eddb-white-logo.svg" alt="EDDB Logo" />
-            </a>
-          </v-col>
-          <v-col cols="12" lg="2" md="3" sm="6" xs="12">
             <a href="https://github.com/EDCD/EDDN">
               <v-img contain src="@/assets/eddn-logo.svg" alt="EDDN Logo" />
             </a>
