@@ -41,13 +41,14 @@ Mongoose models, `db.js`, `bugsnag.js` and `bin/start.js` are **copied** into ea
 - Every service loads settings once, from the environment, in its `config.js`, validated with zod (startup fails naming missing keys, never values). Nothing else reads `process.env` or a secrets file; `secrets.js` is gone.
 - `shared/load-env.js` (required by relative path) fills `process.env` from `$CREDENTIALS_DIRECTORY/secrets.env` (systemd), then `<service>/.env`, then the root `.env`, without overriding variables already set. `.env.example` documents every variable.
 - Browser values are `VUE_APP_*` only (public). The frontend's Express server and build use `frontend/config.js`.
+- Server and runtime versions (dev, CI, a new host) and the MongoDB upgrade steps are in `docs/ops/versions.md`.
 - `processVars.js` (tracked) holds non-secret host/protocol per `NODE_ENV`; the backend uses it for the Discord OAuth callback URL and the Swagger host.
 - MongoDB needs the `configs` document; the listener rejects every message when `whitelisted_software` is empty (seed uses `['.*']`). The listener writes each message's master and history records in one transaction (`mongoose.connection.transaction()` with `transactionAsyncLocalStorage`, set in its `db.js`), so MongoDB must be a replica set (the dev compose runs a single-node one). Write any new listener queries inside that callback so they join the transaction.
 
 ## Commands
 
 ```bash
-# Local MongoDB 8.0 (replica set, auth) + Redis, bound to 127.0.0.1; init creates the app user and configs doc
+# Local MongoDB 9.0 (replica set, auth) + Redis 8, bound to 127.0.0.1; init creates the app user and configs doc
 docker compose -f dev/compose.yaml --env-file .env up -d --wait
 
 npm run start:dev                 # backend, eddn_listener, frontend, guild_bot, tick_listener (nodemon)

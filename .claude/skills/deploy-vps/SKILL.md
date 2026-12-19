@@ -61,7 +61,7 @@ The app reads secrets from `$CREDENTIALS_DIRECTORY/secrets.env` (support this in
   6. runs `healthcheck.sh`
   7. rolls back automatically on failure
 - It keeps the last N releases.
-- Health endpoints: each service exposes `/healthz` (liveness) and `/readyz` (Mongo/Redis reachable). The listeners report the time of their last message.
+- Health endpoints: `eddn_listener`, `tick_listener` and `guild_bot` serve `GET /health` (200 or 503; the listeners report their last message or tick, the bot whether it is logged in to Discord). The backend has none yet: add one that checks Mongo and Redis.
 
 ## GitHub Actions
 
@@ -76,4 +76,4 @@ Under WSL, systemd may not be enabled. Offer the same units as `systemctl --user
 
 ## Debian 13 specifics
 
-Get Node from NodeSource or the official tarball, pinned to the LTS major (Debian's own package lags). Get MongoDB from MongoDB's apt repo for the release (check that it supports Debian 13 before choosing a version). Get Redis/Valkey from Debian's packages if they're new enough. Configure `unattended-upgrades`, `ufw`/nftables to allow only 22/80/443, fail2ban or an equivalent on SSH, and keep Mongo/Redis bound to localhost with auth on.
+Install the versions in `docs/ops/versions.md`: Node from NodeSource or the official tarball, pinned to the LTS major (Debian's own package lags); MongoDB 9.0 from MongoDB's apt repo (`trixie/mongodb-org/9.0`), as a replica set; Redis 8 from Redis's apt repo or Debian's packages if they're new enough. Configure `unattended-upgrades`, `ufw`/nftables to allow only 22/80/443, fail2ban or an equivalent on SSH, and keep Mongo/Redis bound to localhost with auth on.
