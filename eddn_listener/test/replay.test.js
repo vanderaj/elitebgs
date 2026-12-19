@@ -19,7 +19,7 @@
 // same way). ObjectIds are random on every run, so documents are compared by what they
 // refer to (system, faction and station names) rather than by id.
 
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest'
+import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -66,7 +66,7 @@ beforeAll(async () => {
   })
   db = mongoose.connection.db
   if (db.databaseName !== TEST_DB) throw new Error(`Refusing to run against ${db.databaseName}`)
-  // Load every model before Date is faked: a schema built afterwards would see the fake class.
+  // Load every model up front.
   for (const file of fs.readdirSync(path.join(listenerDir, 'models'))) {
     if (file.endsWith('.js')) require(path.join(listenerDir, 'models', file))
   }
@@ -79,7 +79,6 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
-  vi.useRealTimers()
   await mongoose?.connection.close()
 })
 
@@ -127,15 +126,15 @@ function normalize(collections) {
 describe('replaying the EDDN sample', () => {
   it('reproduces the committed fixtures', async () => {
     const newest = Math.max(...sample.map((m) => Date.parse(m.message.timestamp)))
-    vi.useFakeTimers({ toFake: ['Date'], now: newest + 60 * 60 * 1000 })
-
     const Journal = require(path.join(listenerDir, 'schemas', 'journalv5'))
     const journal = new Journal()
+    // Replay as if live, one hour after the newest message. (Faking the global Date
+    // breaks the driver's replica-set monitoring from Mongoose 8 on.)
+    journal.now = () => newest + 60 * 60 * 1000
     for (const m of sample) {
       await journal.trackSystem(m.message, m.header)
     }
 
-    vi.useRealTimers()
     const actual = {}
     const expected = {}
     for (const name of listenerCollections) {

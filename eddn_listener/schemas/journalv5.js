@@ -53,6 +53,9 @@ module.exports.MessageRejected = MessageRejected
 module.exports.rejections = rejections
 
 function Journal() {
+  // The current time in ms. Tests replace it to replay old messages as if they were live.
+  this.now = () => Date.now()
+
   this.schemaId = [
     // "http://schemas.elite-markets.net/eddn/journal/1",
     'https://eddn.edcd.io/schemas/journal/1'
@@ -366,7 +369,7 @@ function Journal() {
           ) ||
           !_.isEqual(_.sortBy(system.factions, ['name_lower']), _.sortBy(factionArray, ['name_lower']))
         ) {
-          let timeNow = Date.now()
+          let timeNow = this.now()
           // Get all history records which are less than 48 hours old
           let systemHistory = await ebgsHistorySystemV5Model
             .find({
@@ -715,7 +718,7 @@ function Journal() {
           nameIsDifferent ||
           !_.isEqual(_.sortBy(station.services, ['name_lower']), _.sortBy(serviceArray, ['name_lower']))
         ) {
-          let timeNow = Date.now()
+          let timeNow = this.now()
           // Get all history records which are less than 48 hours old
           let stationHistory = await ebgsHistoryStationV5Model
             .find({
@@ -851,7 +854,7 @@ function Journal() {
     }
     let messageTimestamp = new Date(message.timestamp)
     let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
-    let currentTimestamp = new Date(Date.now() + configRecord.time_offset)
+    let currentTimestamp = new Date(this.now() + configRecord.time_offset)
     if (messageTimestamp < oldestTimestamp || messageTimestamp > currentTimestamp) {
       throw new MessageRejected('timestamp-out-of-range', 'Message timestamp too old or in the future')
     }
@@ -1082,7 +1085,7 @@ function Journal() {
       // The presence data in the master record is the same as the incoming message so dont update
       doUpdate = false
     } else {
-      let timeNow = Date.now()
+      let timeNow = this.now()
       let factionHistory = await ebgsHistoryFactionV5Model
         .find({
           faction_id: dbFaction._id,
