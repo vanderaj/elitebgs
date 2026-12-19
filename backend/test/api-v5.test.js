@@ -93,6 +93,13 @@ describe('GET /api/ebgs/v5/factions', () => {
       expect(await get(url, query())).toMatchSnapshot()
     })
   }
+  it('selects several values with a repeated key', async () => {
+    const names = [pick.faction.name, pick.multiSystemFaction.name]
+    const qs = new URLSearchParams([['minimal', 'true'], ...names.map((n) => ['name', n])])
+    const res = await request(ctx.app).get(`${url}?${qs}`)
+    expect(res.status).toBe(200)
+    expect(res.body.docs.map((d) => d.name).sort()).toEqual([...new Set(names)].sort())
+  })
 })
 
 describe('GET /api/ebgs/v5/systems', () => {

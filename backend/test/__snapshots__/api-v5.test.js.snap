@@ -3962,18 +3962,10 @@ exports[`GET /api/ebgs/v5/factions > no parameters 1`] = `
 exports[`GET /api/ebgs/v5/factions > operator injection in name 1`] = `
 {
   "body": {
-    "docs": [],
-    "hasNextPage": false,
-    "hasPrevPage": false,
-    "limit": 10,
-    "nextPage": null,
-    "page": 1,
-    "pages": 1,
-    "pagingCounter": 1,
-    "prevPage": null,
-    "total": 0,
+    "error": {},
+    "message": "Add at least 1 query parameter to limit traffic",
   },
-  "status": 200,
+  "status": 500,
 }
 `;
 
@@ -12972,18 +12964,10 @@ exports[`GET /api/ebgs/v5/systems > no parameters 1`] = `
 exports[`GET /api/ebgs/v5/systems > operator injection in name 1`] = `
 {
   "body": {
-    "docs": [],
-    "hasNextPage": false,
-    "hasPrevPage": false,
-    "limit": 10,
-    "nextPage": null,
-    "page": 1,
-    "pages": 1,
-    "pagingCounter": 1,
-    "prevPage": null,
-    "total": 0,
+    "error": {},
+    "message": "Add at least 1 query parameter to limit traffic",
   },
-  "status": 200,
+  "status": 500,
 }
 `;
 

@@ -17,8 +17,6 @@
 'use strict'
 
 const express = require('express')
-const path = require('path')
-const fs = require('fs')
 const _ = require('lodash')
 
 const ebgsUsers = require('../models/ebgs_users')
@@ -41,11 +39,6 @@ let requireAdmin = (req, res, next) => {
   }
   next()
 }
-
-router.get('/backgroundimages', (req, res) => {
-  let pathToFile = path.resolve(__dirname, '../../dist/assets/backgrounds')
-  res.send(fs.readdirSync(pathToFile))
-})
 
 router.get('/users', requireAdmin, async (req, res, next) => {
   try {
