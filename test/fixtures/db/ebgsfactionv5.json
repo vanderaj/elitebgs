@@ -8,7 +8,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Jaques",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Colonia",
@@ -56,7 +55,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Colonia Council",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Colonia",
@@ -101,7 +99,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "People of Colonia",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Colonia",
@@ -139,7 +136,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Holloway Bioscience Institute",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Colonia",
@@ -177,7 +173,6 @@
   "allegiance": "alliance",
   "government": "dictatorship",
   "name": "Turner Research Group",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Alioth",
@@ -210,7 +205,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Sirius Corporation",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Alioth",
@@ -248,7 +242,6 @@
   "allegiance": "alliance",
   "government": "democracy",
   "name": "Alioth Independents",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Alioth",
@@ -285,7 +278,6 @@
   "allegiance": "alliance",
   "government": "democracy",
   "name": "Independent Constitution Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Alioth",
@@ -318,7 +310,6 @@
   "allegiance": "alliance",
   "government": "democracy",
   "name": "Natural Growth Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Alioth",
@@ -351,7 +342,6 @@
   "allegiance": "alliance",
   "government": "democracy",
   "name": "Alioth Pro-Alliance Group",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Alioth",
@@ -384,7 +374,6 @@
   "allegiance": "alliance",
   "government": "democracy",
   "name": "Alioth Council",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Alioth",
@@ -422,7 +411,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Lambda-1 Tucanae Citizen's Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Lambda-1 Tucanae",
@@ -455,7 +443,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Lambda-1 Tucanae Organisation",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Lambda-1 Tucanae",
@@ -488,7 +475,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Lambda-1 Tucanae Industry",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Lambda-1 Tucanae",
@@ -521,7 +507,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Lambda-1 Tucanae Progressive Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Lambda-1 Tucanae",
@@ -554,7 +539,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Raiders of Lambda-1 Tucanae",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Lambda-1 Tucanae",
@@ -596,7 +580,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Celestial Light Brigade",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Lambda-1 Tucanae",
@@ -657,7 +640,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Twin Stars Industries",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Lambda-1 Tucanae",
@@ -690,7 +672,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Federal Congress",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Sol",
@@ -723,7 +704,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Mother Gaia",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Sol",
@@ -760,7 +740,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Sol Workers' Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Sol",
@@ -793,7 +772,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Sol Constitution Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Sol",
@@ -826,7 +804,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Sol Nationalists",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Sol",
@@ -859,7 +836,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Aegis Core",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Sol",
@@ -892,7 +868,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Epsilon Fornacis Raiders",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Col 285 Sector LB-W c2-18",
@@ -925,7 +900,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Values Party of Velniat",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Col 285 Sector LB-W c2-18",
@@ -958,7 +932,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Deep Space Clan",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Col 285 Sector LB-W c2-18",
@@ -991,7 +964,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "14 i Orionis Vision Systems",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Col 285 Sector LB-W c2-18",
@@ -1024,7 +996,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Ukraine Colonist Alliance",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Luchtaine",
@@ -1064,7 +1035,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Luchtaine Forge",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Luchtaine",
@@ -1115,7 +1085,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Pioneers and eXplorers",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Luchtaine",
@@ -1171,7 +1140,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Colonia Co-operative",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Luchtaine",
@@ -1204,7 +1172,6 @@
   "allegiance": "independent",
   "government": "communism",
   "name": "Workers of Manite Labour Union",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Manite",
@@ -1237,7 +1204,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Manite Defence Force",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Manite",
@@ -1270,7 +1236,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Manite Inc",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Manite",
@@ -1308,7 +1273,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Manite Blue Brothers",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Manite",
@@ -1341,7 +1305,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Defence Party of Manite",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Manite",
@@ -1374,7 +1337,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "The Dark Armada",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Manite",
@@ -1416,7 +1378,6 @@
   "allegiance": "alliance",
   "government": "corporate",
   "name": "Wolf 406 Transport & Co",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 397",
@@ -1461,7 +1422,6 @@
   "allegiance": "alliance",
   "government": "democracy",
   "name": "Wolf 397 Independents",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 397",
@@ -1513,7 +1473,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "89 Leonis Republic Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 397",
@@ -1572,7 +1531,6 @@
   "allegiance": "alliance",
   "government": "corporate",
   "name": "Blue Fortune Organisation",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 397",
@@ -1617,7 +1575,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Cartel of Wolf 397",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 397",
@@ -1650,7 +1607,6 @@
   "allegiance": "alliance",
   "government": "dictatorship",
   "name": "Wolf 397 Dominion",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 397",
@@ -1701,7 +1657,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Social Wolf 397 Progressive Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 397",
@@ -1753,7 +1708,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "HIP 115888 Transport Inc",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kamitra",
@@ -1786,7 +1740,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Kamitra Empire Pact",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kamitra",
@@ -1819,7 +1772,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Kamitra Crimson United Ltd",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kamitra",
@@ -1852,7 +1804,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "United Kamitra Independents",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kamitra",
@@ -1885,7 +1836,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Kamitra Gold General Company",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kamitra",
@@ -1918,7 +1868,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "The Winged Hussars",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kamitra",
@@ -2006,7 +1955,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Traditional Kamitra Freedom Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kamitra",
@@ -2039,7 +1987,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Order of Kuk",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kuk",
@@ -2072,7 +2019,6 @@
   "allegiance": "alliance",
   "government": "democracy",
   "name": "Social Kuk Liberals",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kuk",
@@ -2105,7 +2051,6 @@
   "allegiance": "alliance",
   "government": "corporate",
   "name": "Perez Ring Brewery",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kuk",
@@ -2143,7 +2088,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Kuk Bureau",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kuk",
@@ -2176,7 +2120,6 @@
   "allegiance": "alliance",
   "government": "corporate",
   "name": "Kuk Silver Fortune Company",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kuk",
@@ -2209,7 +2152,6 @@
   "allegiance": "alliance",
   "government": "confederacy",
   "name": "Terran Colonial Forces",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kuk",
@@ -2246,7 +2188,6 @@
   "allegiance": "alliance",
   "government": "corporate",
   "name": "Kuk Jet Comms & Co",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kuk",
@@ -2279,7 +2220,6 @@
   "allegiance": "alliance",
   "government": "feudal",
   "name": "Nobles of Dagr",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Veren's Stop",
@@ -2337,7 +2277,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "LHS 411 Republic Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Veren's Stop",
@@ -2370,7 +2309,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Elite Fleet Republican Consortium",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Veren's Stop",
@@ -2407,7 +2345,6 @@
   "allegiance": "alliance",
   "government": "corporate",
   "name": "Arque Commodities",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Arque",
@@ -2469,7 +2406,6 @@
   "allegiance": "alliance",
   "government": "cooperative",
   "name": "Uniting Arque",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Arque",
@@ -2520,7 +2456,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "The Dark Wheel",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Arque",
@@ -2615,7 +2550,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "The Silverbacks",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Arque",
@@ -2675,7 +2609,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Arque Blue Posse",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Arque",
@@ -2729,7 +2662,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Federal Reclamation Co",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Arque",
@@ -2794,7 +2726,6 @@
   "allegiance": "alliance",
   "government": "cooperative",
   "name": "Alliance Rapid-reaction Corps",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Arque",
@@ -2841,7 +2772,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "The Aces Association",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Nut",
@@ -2874,7 +2804,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Nut Services",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Nut",
@@ -2925,7 +2854,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Green Party of Nut",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Nut",
@@ -2976,7 +2904,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Ambirikar Imperial Society",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Nut",
@@ -3009,7 +2936,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Nut Empire League",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Nut",
@@ -3046,7 +2972,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Nut Bureau",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Nut",
@@ -3079,7 +3004,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Laksak Liberals",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Laksak",
@@ -3112,7 +3036,6 @@
   "allegiance": "federation",
   "government": "confederacy",
   "name": "Union of Kigana Coalition",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Laksak",
@@ -3149,7 +3072,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Blue Galactic PLC",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Laksak",
@@ -3182,7 +3104,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Laksak Ltd",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Laksak",
@@ -3220,7 +3141,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Dominion of Laksak",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Laksak",
@@ -3253,7 +3173,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Laksak Gold Mafia",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Laksak",
@@ -3286,7 +3205,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Intergalactic Nova Republic",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Laksak",
@@ -3319,7 +3237,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Fire Lotus Coalition",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shinrarta Dezhra",
@@ -3357,7 +3274,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Sorbago Mastopolos Mining Inc",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shinrarta Dezhra",
@@ -3390,7 +3306,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Future of Arro Naga",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shinrarta Dezhra",
@@ -3427,7 +3342,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "LTT 4487 Industry",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shinrarta Dezhra",
@@ -3460,7 +3374,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Gallant Investment Brokers",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shinrarta Dezhra",
@@ -3493,7 +3406,6 @@
   "allegiance": "independent",
   "government": "prisoncolony",
   "name": "Los Chupacabras",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shinrarta Dezhra",
@@ -3526,7 +3438,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Ukrainian Pilots Federation",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Diaguandri",
@@ -3564,7 +3475,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Revolutionary Party of Diaguandri",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Diaguandri",
@@ -3618,7 +3528,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Cartel of Diaguandri",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Diaguandri",
@@ -3651,7 +3560,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Diaguandri Interstellar",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Diaguandri",
@@ -3702,7 +3610,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Natural Diaguandri Regulatory State",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Diaguandri",
@@ -3739,7 +3646,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "EXO",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Diaguandri",
@@ -3784,7 +3690,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "The Brotherhood of the Dark Circle",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Diaguandri",
@@ -3817,7 +3722,6 @@
   "allegiance": "federation",
   "government": "confederacy",
   "name": "Elite Rebel Force",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 629",
@@ -3850,7 +3754,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Wolf 636 Silver United Group",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 629",
@@ -3900,7 +3803,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Wolf 629 Crimson Family",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 629",
@@ -3937,7 +3839,6 @@
   "allegiance": "federation",
   "government": "confederacy",
   "name": "Workers of Wolf 629 Alliance",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 629",
@@ -3988,7 +3889,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Wolf 629 & Co",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 629",
@@ -4039,7 +3939,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Hutton Orbital Truckers Co-Operative",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 629",
@@ -4077,7 +3976,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Blue Netcoms Ltd",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kali",
@@ -4128,7 +4026,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "New Kali Law Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kali",
@@ -4161,7 +4058,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Kali First",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kali",
@@ -4212,7 +4108,6 @@
   "allegiance": "alliance",
   "government": "democracy",
   "name": "Green Party of Kali",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kali",
@@ -4249,7 +4144,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Kali Purple Organisation",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kali",
@@ -4300,7 +4194,6 @@
   "allegiance": "federation",
   "government": "theocracy",
   "name": "Hidden Tradition",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kali",
@@ -4356,7 +4249,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Muang Blue Creative Corporation",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Muang",
@@ -4410,7 +4302,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Amsitia Holdings",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Muang",
@@ -4469,7 +4360,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Muang Constitution Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Muang",
@@ -4523,7 +4413,6 @@
   "allegiance": "empire",
   "government": "dictatorship",
   "name": "New Muang Defence Force",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Muang",
@@ -4579,7 +4468,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Independent Muang Progressive Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Muang",
@@ -4612,7 +4500,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Muang Gold Posse",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Muang",
@@ -4645,7 +4532,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Rackham Capital Investments",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 58832",
@@ -4682,7 +4568,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Liberals of Togher",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Core Sys Sector QT-R b4-6",
@@ -4715,7 +4600,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "WISE 1800+0134 Blue Energy Inc",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Core Sys Sector QT-R b4-6",
@@ -4748,7 +4632,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Values Party of Wolf 636",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Core Sys Sector QT-R b4-6",
@@ -4781,7 +4664,6 @@
   "allegiance": "independent",
   "government": "feudal",
   "name": "Noblemen of LHS 463",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Core Sys Sector QT-R b4-6",
@@ -4814,7 +4696,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Co-op of Omana",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Omega Carinae",
@@ -4847,7 +4728,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "New Pilots Initiative",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Omega Carinae",
@@ -4913,7 +4793,6 @@
   "allegiance": "empire",
   "government": "dictatorship",
   "name": "Official HIP 35661 Regulatory State",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Omega Carinae",
@@ -4946,7 +4825,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Lokitaka Mu Ltd",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Core Sys Sector SO-R b4-5",
@@ -4979,7 +4857,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Liberals of Fusang",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Core Sys Sector SO-R b4-5",
@@ -5012,7 +4889,6 @@
   "allegiance": "independent",
   "government": "feudal",
   "name": "Zugen Dynasty",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Core Sys Sector SO-R b4-5",
@@ -5052,7 +4928,6 @@
   "allegiance": "independent",
   "government": "confederacy",
   "name": "People's Iota-2 Fornacis Confederation",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Iota-2 Fornacis",
@@ -5085,7 +4960,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Iota-2 Fornacis Industries",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Iota-2 Fornacis",
@@ -5118,7 +4992,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Iota-2 Fornacis Hand Gang",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Iota-2 Fornacis",
@@ -5151,7 +5024,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Lactonacaya Empire League",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Iota-2 Fornacis",
@@ -5184,7 +5056,6 @@
   "allegiance": "empire",
   "government": "feudal",
   "name": "Lords of CD-36 874",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Iota-2 Fornacis",
@@ -5217,7 +5088,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Uniting Iota-2 Fornacis",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Iota-2 Fornacis",
@@ -5250,7 +5120,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "BFNF Solutions",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Iota-2 Fornacis",
@@ -5283,7 +5152,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Independent Deciat Green Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Deciat",
@@ -5334,7 +5202,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Deciat Corp.",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Deciat",
@@ -5385,7 +5252,6 @@
   "allegiance": "independent",
   "government": "feudal",
   "name": "Ryders of the Void",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Deciat",
@@ -5425,7 +5291,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Windri & Co",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Deciat",
@@ -5476,7 +5341,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Deciat Blue Dragons",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Deciat",
@@ -5509,7 +5373,6 @@
   "allegiance": "empire",
   "government": "feudal",
   "name": "Excellence Proven In Combat",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Deciat",
@@ -5542,7 +5405,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Deciat Flag",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Deciat",
@@ -5593,7 +5455,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Progressive Party of Scylla",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Eurybia",
@@ -5626,7 +5487,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Eurybia Empire Consulate",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Eurybia",
@@ -5677,7 +5537,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Democrats of Eurybia",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Eurybia",
@@ -5710,7 +5569,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Eurybia Blue Mafia",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Eurybia",
@@ -5752,7 +5610,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Eurybia Jet Major Systems",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Eurybia",
@@ -5803,7 +5660,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Keltim Empire League",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Eurybia",
@@ -5841,7 +5697,6 @@
   "allegiance": "independent",
   "government": "patronage",
   "name": "Leviathan Scout Regiment",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Eurybia",
@@ -5874,7 +5729,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Cubeo Jet Council",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Cubeo",
@@ -5907,7 +5761,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Cubeo Silver Advanced Industries",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Cubeo",
@@ -5940,7 +5793,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Cubeo Patron's Principles",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Cubeo",
@@ -5973,7 +5825,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Cubeo First",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Cubeo",
@@ -6006,7 +5857,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Cubeo Purple Deeds Ltd",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Cubeo",
@@ -6039,7 +5889,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Prismatic Imperium",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Cubeo",
@@ -6077,7 +5926,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Nexus Heavy Industries",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Cubeo",
@@ -6114,7 +5962,6 @@
   "allegiance": "empire",
   "government": "feudal",
   "name": "Imperial Concilium",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 22006",
@@ -6165,7 +6012,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "HIP 22006 Purple Cartel",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 22006",
@@ -6198,7 +6044,6 @@
   "allegiance": "empire",
   "government": "dictatorship",
   "name": "Shield of the Empire",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 22006",
@@ -6240,7 +6085,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "HIP 22006 Guardians of Tradition",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 22006",
@@ -6296,7 +6140,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "HIP 22006 Transport Network",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 22006",
@@ -6347,7 +6190,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Independents of HIP 22006",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 22006",
@@ -6380,7 +6222,6 @@
   "allegiance": "independent",
   "government": "communism",
   "name": "People's HIP 22006 Republic Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 22006",
@@ -6432,7 +6273,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "The Eyes of Leshak",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 60573",
@@ -6465,7 +6305,6 @@
   "allegiance": "empire",
   "government": "feudal",
   "name": "Lords of HIP 99551",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 60573",
@@ -6502,7 +6341,6 @@
   "allegiance": "independent",
   "government": "patronage",
   "name": "Pro-JDP League",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 60573",
@@ -6539,7 +6377,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "HIP 104349 Ring",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "HIP 60573",
@@ -6576,7 +6413,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Social Songa Democrats",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kae Uh",
@@ -6609,7 +6445,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "German Pilot Lounge",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kae Uh",
@@ -6646,7 +6481,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Chebay Rats",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Kae Uh",
@@ -6679,7 +6513,6 @@
   "allegiance": "federation",
   "government": "confederacy",
   "name": "Alliance of BD+47 2112",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wyrd",
@@ -6721,7 +6554,6 @@
   "allegiance": "independent",
   "government": "communism",
   "name": "Wyrd People's Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wyrd",
@@ -6777,7 +6609,6 @@
   "allegiance": "alliance",
   "government": "dictatorship",
   "name": "Traditional Wyrd Justice Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wyrd",
@@ -6833,7 +6664,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Wyrd Raiders",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wyrd",
@@ -6866,7 +6696,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Wyrd Jet Power Industries",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wyrd",
@@ -6925,7 +6754,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Legacy Corp",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wyrd",
@@ -6981,7 +6809,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Shou Xing Law Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shou Xing",
@@ -7032,7 +6859,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Shou Xing Crimson Galactic Ind",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shou Xing",
@@ -7074,7 +6900,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Shou Xing Creative Group",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shou Xing",
@@ -7125,7 +6950,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Shou Xing Labour",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shou Xing",
@@ -7176,7 +7000,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Brotherhood of Shou Xing",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shou Xing",
@@ -7227,7 +7050,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Diamond Frogs",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Shou Xing",
@@ -7277,7 +7099,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Haroingori Co",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Haroingori",
@@ -7310,7 +7131,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "HIP 77310 United",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Haroingori",
@@ -7343,7 +7163,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Democrats of Haroingori",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Haroingori",
@@ -7376,7 +7195,6 @@
   "allegiance": "empire",
   "government": "dictatorship",
   "name": "Official Haroingori Defence Force",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Haroingori",
@@ -7413,7 +7231,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Haroingori Purple Ring",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Haroingori",
@@ -7446,7 +7263,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Haroingori Future",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Haroingori",
@@ -7479,7 +7295,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Wolf 1060 Raiders",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 1060",
@@ -7512,7 +7327,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Independent Wolf 1060 Future",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 1060",
@@ -7563,7 +7377,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Wolf 1060 Co",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 1060",
@@ -7617,7 +7430,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Natural Wolf 1060 Dominion",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 1060",
@@ -7673,7 +7485,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Sidewinder Syndicate",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 1060",
@@ -7710,7 +7521,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Wolf 1060 Major Corporation",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Wolf 1060",
@@ -7761,7 +7571,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Meene General Industries",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Meene",
@@ -7813,7 +7622,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Meene Silver Life Partners",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Meene",
@@ -7846,7 +7654,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "United Meene Labour",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Meene",
@@ -7879,7 +7686,6 @@
   "allegiance": "independent",
   "government": "dictatorship",
   "name": "Bureau of Meene Order",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Meene",
@@ -7912,7 +7718,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Meene Purple Drug Empire",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Meene",
@@ -7945,7 +7750,6 @@
   "allegiance": "independent",
   "government": "confederacy",
   "name": "Brazilian League of Pilots",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Meene",
@@ -7987,7 +7791,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Independent HIP 29241 Green Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Meene",
@@ -8039,7 +7842,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "HIP 27986 Purple Crew",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Col 285 Sector OQ-N b7-6",
@@ -8072,7 +7874,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Torval Mining Ltd",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Col 285 Sector OQ-N b7-6",
@@ -8109,7 +7910,6 @@
   "allegiance": "federation",
   "government": "corporate",
   "name": "Steel Wolves Aegis Tactical",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Col 285 Sector OQ-N b7-6",
@@ -8165,7 +7965,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "HIP 27305 Purple Bridge Group",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Col 285 Sector OQ-N b7-6",
@@ -8198,7 +7997,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Praetorian Alliance",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Col 285 Sector OQ-N b7-6",
@@ -8249,7 +8047,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "The Svenssons",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "D Carinae",
@@ -8282,7 +8079,6 @@
   "allegiance": "independent",
   "government": "communism",
   "name": "Urvasini Revolutionary Party",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "D Carinae",
@@ -8315,7 +8111,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Intergalactic Astronomical Union",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "D Carinae",
@@ -8352,7 +8147,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Epsilon Hydri Crimson Council",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Epsilon Hydri",
@@ -8404,7 +8198,6 @@
   "allegiance": "independent",
   "government": "corporate",
   "name": "Purple Vision Services",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Epsilon Hydri",
@@ -8442,7 +8235,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Epsilon Hydri Commodities",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Epsilon Hydri",
@@ -8475,7 +8267,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "The Order of Mobius",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Epsilon Hydri",
@@ -8512,7 +8303,6 @@
   "allegiance": "independent",
   "government": "cooperative",
   "name": "Epsilon Hydri Coordinated",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Epsilon Hydri",
@@ -8564,7 +8354,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Corvos",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Epsilon Hydri",
@@ -8618,7 +8407,6 @@
   "allegiance": "empire",
   "government": "feudal",
   "name": "Nobles of Epsilon Hydri",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Epsilon Hydri",
@@ -8669,7 +8457,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "Social Ascella Resistance",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "R Coronae Austrini",
@@ -8702,7 +8489,6 @@
   "allegiance": "federation",
   "government": "democracy",
   "name": "United Kokojina Future",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "R Coronae Austrini",
@@ -8735,7 +8521,6 @@
   "allegiance": "empire",
   "government": "dictatorship",
   "name": "New Baldur Nationalists",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "R Coronae Austrini",
@@ -8768,7 +8553,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Boloo Jet Ring",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "R Coronae Austrini",
@@ -8801,7 +8585,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "The Altruists",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "R Coronae Austrini",
@@ -8838,7 +8621,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Beta-1 Tucanae Empire Consulate",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Beta-1 Tucanae",
@@ -8892,7 +8674,6 @@
   "allegiance": "empire",
   "government": "patronage",
   "name": "Emperor's Will",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Beta-1 Tucanae",
@@ -8930,7 +8711,6 @@
   "allegiance": "independent",
   "government": "anarchy",
   "name": "Beta-1 Tucanae Council",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Beta-1 Tucanae",
@@ -8963,7 +8743,6 @@
   "allegiance": "empire",
   "government": "corporate",
   "name": "Beta-1 Tucanae Power Network",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Beta-1 Tucanae",
@@ -9014,7 +8793,6 @@
   "allegiance": "independent",
   "government": "democracy",
   "name": "Beta-1 Tucanae Resistance",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Beta-1 Tucanae",
@@ -9047,7 +8825,6 @@
   "allegiance": "empire",
   "government": "feudal",
   "name": "Prismatic Knights",
-  "eddb_id": null,
   "faction_presence": [
    {
     "system_name": "Beta-1 Tucanae",

@@ -30,7 +30,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f232864ee4e985ee265b"
   },
-  "eddb_id": null,
   "government": "$government_cooperative;",
   "name_aliases": [],
   "services": [
@@ -208,7 +207,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26a3"
   },
-  "eddb_id": null,
   "government": "$government_cooperative;",
   "name_aliases": [],
   "services": [
@@ -362,7 +360,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee2679"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -496,7 +493,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee266e"
   },
-  "eddb_id": null,
   "government": "$government_cooperative;",
   "name_aliases": [],
   "services": [
@@ -650,7 +646,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee2696"
   },
-  "eddb_id": null,
   "government": "$government_cooperative;",
   "name_aliases": [],
   "services": [
@@ -808,7 +803,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26c9"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -970,7 +964,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee2672"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -1136,7 +1129,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26a3"
   },
-  "eddb_id": null,
   "government": "$government_cooperative;",
   "name_aliases": [],
   "services": [
@@ -1266,7 +1258,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f235864ee4e985ee26d8"
   },
-  "eddb_id": null,
   "government": "$government_theocracy;",
   "name_aliases": [],
   "services": [
@@ -1420,7 +1411,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f232864ee4e985ee265c"
   },
-  "eddb_id": null,
   "government": "$government_cooperative;",
   "name_aliases": [],
   "services": [
@@ -1518,7 +1508,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26b1"
   },
-  "eddb_id": null,
   "government": "$government_patronage;",
   "name_aliases": [],
   "services": [
@@ -1676,7 +1665,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26a1"
   },
-  "eddb_id": null,
   "government": "$government_feudal;",
   "name_aliases": [],
   "services": [
@@ -1778,7 +1766,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f232864ee4e985ee265c"
   },
-  "eddb_id": null,
   "government": "$government_cooperative;",
   "name_aliases": [],
   "services": [
@@ -1920,7 +1907,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee2687"
   },
-  "eddb_id": null,
   "government": "$government_patronage;",
   "name_aliases": [],
   "services": [
@@ -2074,7 +2060,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f235864ee4e985ee26db"
   },
-  "eddb_id": null,
   "government": "$government_corporate;",
   "name_aliases": [],
   "services": [
@@ -2132,7 +2117,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee2672"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -2298,7 +2282,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f236864ee4e985ee26f5"
   },
-  "eddb_id": null,
   "government": "$government_feudal;",
   "name_aliases": [],
   "services": [
@@ -2424,7 +2407,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f235864ee4e985ee26db"
   },
-  "eddb_id": null,
   "government": "$government_corporate;",
   "name_aliases": [],
   "services": [
@@ -2502,7 +2484,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee2679"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -2632,7 +2613,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f236864ee4e985ee270c"
   },
-  "eddb_id": null,
   "government": "$government_anarchy;",
   "name_aliases": [],
   "services": [
@@ -2786,7 +2766,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f237864ee4e985ee2716"
   },
-  "eddb_id": null,
   "government": "$government_patronage;",
   "name_aliases": [],
   "services": [
@@ -2940,7 +2919,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee2673"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -3090,7 +3068,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee2689"
   },
-  "eddb_id": null,
   "government": "$government_corporate;",
   "name_aliases": [],
   "services": [
@@ -3244,7 +3221,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee2696"
   },
-  "eddb_id": null,
   "government": "$government_cooperative;",
   "name_aliases": [],
   "services": [
@@ -3406,7 +3382,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26bb"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -3560,7 +3535,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23a864ee4e985ee2749"
   },
-  "eddb_id": null,
   "government": "$government_dictatorship;",
   "name_aliases": [],
   "services": [
@@ -3714,7 +3688,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f237864ee4e985ee2716"
   },
-  "eddb_id": null,
   "government": "$government_patronage;",
   "name_aliases": [],
   "services": [
@@ -3872,7 +3845,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23b864ee4e985ee275b"
   },
-  "eddb_id": null,
   "government": "$government_confederacy;",
   "name_aliases": [],
   "services": [
@@ -4030,7 +4002,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee267d"
   },
-  "eddb_id": null,
   "government": "$government_corporate;",
   "name_aliases": [],
   "services": [
@@ -4180,7 +4151,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23a864ee4e985ee2751"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -4238,7 +4208,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26bb"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -4396,7 +4365,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23a864ee4e985ee2751"
   },
-  "eddb_id": null,
   "government": "$government_democracy;",
   "name_aliases": [],
   "services": [
@@ -4550,7 +4518,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f236864ee4e985ee26f0"
   },
-  "eddb_id": null,
   "government": "$government_corporate;",
   "name_aliases": [],
   "services": [
@@ -4704,7 +4671,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26ab"
   },
-  "eddb_id": null,
   "government": "$government_cooperative;",
   "name_aliases": [],
   "services": [
@@ -4866,7 +4832,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee269e"
   },
-  "eddb_id": null,
   "government": "$government_confederacy;",
   "name_aliases": [],
   "services": [
@@ -5012,7 +4977,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23c864ee4e985ee2769"
   },
-  "eddb_id": null,
   "government": "$government_communism;",
   "name_aliases": [],
   "services": [

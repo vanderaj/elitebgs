@@ -69,7 +69,7 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 2. Drop Legacy-galaxy, `/test`, blacklisted, too-old-software and out-of-window messages before touching the DB.
 3. Last write wins by message `timestamp`. Never overwrite newer data with an older message, and keep master and history consistent in one transaction.
 4. Treat every string as untrusted (names end up in the UI and in MCP output).
-5. **No EDDB.** Remove the `eddb_id` lookups against `eddbapi.elitebgs.app` and the `eddb_id` fields (see `db-migrations` for removing stored fields).
+5. **No EDDB.** EDDB lookups, `eddb_id` fields and the `eddbId` API filter are gone (migration `backend/migrations/20261220-drop-eddb-id.js` removes stored values). Do not add them back.
 6. Health: track the time since the last message. Don't alert during the Thursday relay restart window. The current check against `hosting.zaonce.net/launcher-status/status.json` (game server status) needs verifying that it still exists before it's kept.
 
 ## Seeding from Spansh dumps (planned, after the EDDN changes)

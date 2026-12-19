@@ -19,7 +19,6 @@
 module.exports = {
   _id: { type: 'string' },
   __v: { type: 'integer' },
-  eddb_id: { type: 'integer' },
   name: { type: 'string' },
   name_lower: { type: 'string' },
   updated_at: { type: 'string' },

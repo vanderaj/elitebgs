@@ -350,10 +350,6 @@ function Journal() {
         }
 
         let historyObject = {}
-        // EDDB is gone: keep a historic eddb_id if there is one, otherwise store null
-        if (!system.eddb_id) {
-          system.eddb_id = null
-        }
         // Check if the incoming details are the same as existing main record details
         if (
           system.government !== message.SystemGovernment.toLowerCase() ||
@@ -468,10 +464,6 @@ function Journal() {
         )
         factionObject.updated_at = message.timestamp
 
-        // EDDB is gone: keep a historic eddb_id if there is one, otherwise store null
-        if (!factionObject.eddb_id) {
-          factionObject.eddb_id = null
-        }
         // Do the actual db operations
         await this.setFactionRecord(factionObject.name_lower, factionObject)
       }
@@ -573,10 +565,6 @@ function Journal() {
             // Update the faction presence and time
             factionObject.updated_at = message.timestamp
             factionObject.faction_presence = factionPresence
-            // EDDB is gone: keep a historic eddb_id if there is one, otherwise store null
-            if (!factionObject.eddb_id) {
-              factionObject.eddb_id = null
-            }
             // Do the actual db operation
             await this.setFactionRecord(factionObject.name_lower, factionObject)
           } else {
@@ -712,10 +700,6 @@ function Journal() {
         }
 
         let historyObject = {}
-        // EDDB is gone: keep a historic eddb_id if there is one, otherwise store null
-        if (!station.eddb_id) {
-          station.eddb_id = null
-        }
 
         // Temporary fix
         if (!station.distance_from_star) {
