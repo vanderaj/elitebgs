@@ -208,3 +208,8 @@ frontend/src/assets/backgrounds
 
 # Static sec analysis
 *.sarif
+
+# Environment files (local secrets). Only the example and SOPS-encrypted files are tracked.
+.env.*
+!.env.example
+!*.enc.env

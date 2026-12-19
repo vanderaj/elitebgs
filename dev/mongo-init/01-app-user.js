@@ -1,0 +1,47 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// Runs once, by mongosh, when the MongoDB container initialises an empty data volume.
+// Creates the least-privilege application user and the single configs document.
+
+/* global db, process */
+
+const appDb = db.getSiblingDB('elite_bgs')
+
+if (!appDb.getUser(process.env.MONGO_APP_USER)) {
+  appDb.createUser({
+    user: process.env.MONGO_APP_USER,
+    pwd: process.env.MONGO_APP_PASSWORD,
+    roles: [{ role: 'readWrite', db: 'elite_bgs' }]
+  })
+}
+
+// See CONTRIBUTING.md for the meaning of each field.
+appDb.configs.updateOne(
+  {},
+  {
+    $setOnInsert: {
+      time_offset: 60000,
+      guild_id: '',
+      admin_channel_id: '',
+      user_role_id: '',
+      blacklisted_software: [],
+      version_software: [],
+      whitelisted_software: []
+    }
+  },
+  { upsert: true }
+)
