@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '24'
+
+jobs:
+  lint:
+    name: Lint (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [backend, eddn_listener, frontend, guild_bot, tick_listener, dev_proxy]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: ${{ matrix.package }}/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: ${{ matrix.package }}
+      - run: npm run lint
+        working-directory: ${{ matrix.package }}
+        env:
+          NODE_OPTIONS: ${{ matrix.package == 'frontend' && '--openssl-legacy-provider' || '' }}
+
+  backend-tests:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Create a throwaway .env for the test containers
+        run: |
+          umask 077
+          sed -e "s|change-me-root|$(openssl rand -hex 24)|" \
+              -e "s|change-me-app|ci-app-password|g" \
+              -e "s|change-me-redis|$(openssl rand -hex 24)|g" \
+              -e "s|^SESSION_SECRET=.*|SESSION_SECRET=$(openssl rand -hex 32)|" \
+              .env.example > .env
+      - name: Start MongoDB and Redis
+        run: docker compose -f dev/compose.yaml --env-file .env up -d --wait
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose -f dev/compose.yaml --env-file .env logs
+
+  frontend-build:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: frontend
+      - run: npm run buildprod
+        working-directory: frontend
+      - name: The bundle must not contain server secrets
+        run: |
+          if grep -rIlE 'session_secret|client_secret|SESSION_SECRET|DISCORD_CLIENT_SECRET|MONGO_PASSWORD' frontend/dist; then
+            echo "::error::Server-side secret names found in the browser bundle"; exit 1
+          fi
+
+  audit:
+    name: npm audit (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    # Report only until the Phase 1 upgrades clear the known advisories.
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [backend, eddn_listener, frontend, guild_bot, tick_listener, dev_proxy, tools/eddn-capture]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: ${{ matrix.package }}
+
+  secrets-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

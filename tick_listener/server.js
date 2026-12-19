@@ -1,11 +1,11 @@
 /*
- * KodeBlox Copyright 2021 Sayak Mukhopadhyay
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http: //www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -18,7 +18,7 @@
 
 const express = require('express')
 const logger = require('morgan')
-const secrets = require('./secrets')
+const config = require('./config')
 
 const bugsnagClient = require('./bugsnag').bugsnagClient
 
@@ -30,13 +30,13 @@ require('./db')
 
 let bugsnagClientMiddleware = {}
 
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   bugsnagClientMiddleware = bugsnagClient.getPlugin('express')
   app.use(bugsnagClientMiddleware.requestHandler)
 }
 
 // error handlers
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   app.use(bugsnagClientMiddleware.errorHandler)
 }
 

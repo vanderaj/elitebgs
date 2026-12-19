@@ -1,11 +1,11 @@
 /*
- * KodeBlox Copyright 2021 Sayak Mukhopadhyay
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http: //www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,6 +17,7 @@
 'use strict'
 
 const express = require('express')
+const { rateLimit } = require('express-rate-limit')
 const mongoose = require('mongoose')
 const cors = require('cors')
 const swaggerUi = require('swagger-ui-express')
@@ -27,7 +28,7 @@ const session = require('express-session')
 const mongoStore = require('connect-mongo')(session)
 const passport = require('passport')
 const DiscordStrategy = require('passport-discord').Strategy
-const secrets = require('./secrets')
+const config = require('./config')
 const swagger = require('./swagger')
 const processVars = require('./processVars')
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
@@ -51,6 +52,7 @@ const ingameIds = require('./routes/ingame_ids')
 const bugsnagClient = require('./bugsnag').bugsnagClient
 
 const app = express()
+app.set('trust proxy', config.trustProxy)
 
 require('./db')
 let objCache = new redisCache.CacheFactory()
@@ -59,17 +61,19 @@ redisCache.setObjCache(objCache)
 
 let bugsnagClientMiddleware = {}
 
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   bugsnagClientMiddleware = bugsnagClient.getPlugin('express')
   app.use(bugsnagClientMiddleware.requestHandler)
 }
+// JSON only: the frontend never posts forms, and accepting form bodies would let a
+// cross-site HTML form drive the cookie-authenticated routes (CSRF).
 app.use(bodyParser.json())
-app.use(bodyParser.urlencoded({ extended: false }))
 app.use(
   session({
     name: 'EliteBGS',
-    secret: secrets.session_secret,
-    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000 },
+    secret: config.sessionSecret,
+    // SameSite=Lax keeps the session cookie off cross-site POST/PUT/DELETE requests (CSRF).
+    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax' },
     store: new mongoStore({ mongooseConnection: mongoose.connection }),
     resave: true,
     saveUninitialized: false
@@ -78,11 +82,20 @@ app.use(
 app.use(passport.initialize())
 app.use(passport.session())
 
-app.use('/auth/check', authCheck)
-app.use('/auth/discord', authDiscord)
-app.use('/auth/logout', authLogout)
-app.use('/auth/user', authUser)
-app.use('/frontend', frontEnd)
+// Login, account and admin routes touch the session store and user records on every
+// request; limit them per client IP. The public API gets its own limits later.
+const accountLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: config.accountRateLimit,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false
+})
+
+app.use('/auth/check', accountLimiter, authCheck)
+app.use('/auth/discord', accountLimiter, authDiscord)
+app.use('/auth/logout', accountLimiter, authLogout)
+app.use('/auth/user', accountLimiter, authUser)
+app.use('/frontend', accountLimiter, frontEnd)
 
 if (app.get('env') === 'development') {
   app.use(cors())
@@ -104,7 +117,7 @@ app.use('/api/chartgenerator', chartGenerator)
 app.use('/api/ingameids', ingameIds)
 
 // error handlers
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   app.use(bugsnagClientMiddleware.errorHandler)
 }
 
@@ -186,8 +199,8 @@ let onAuthentication = async (accessToken, refreshToken, profile, done) => {
         upsert: true,
         runValidators: true
       })
-      if (secrets.discord_use) {
-        await axios.post(`${secrets.companion_bot_endpoint}/new-member`, { id: profile.id })
+      if (config.guildBot.enabled) {
+        await axios.post(`${config.guildBot.url}/new-member`, { id: profile.id })
       }
       done(null, user)
     }
@@ -205,8 +218,8 @@ passport.use(
   'discord',
   new DiscordStrategy(
     {
-      clientID: secrets.client_id,
-      clientSecret: secrets.client_secret,
+      clientID: config.discord.clientId,
+      clientSecret: config.discord.clientSecret,
       callbackURL: `${processVars.protocol}://${processVars.host}/auth/discord/callback`,
       scope: ['identify']
     },

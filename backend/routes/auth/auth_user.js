@@ -1,11 +1,11 @@
 /*
- * KodeBlox Copyright 2021 Sayak Mukhopadhyay
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http: //www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -32,7 +32,24 @@ router.get('/', (req, res) => {
   }
 })
 
-router.post('/monitor/factions', async (req, res, next) => {
+// Everything below changes the logged-in user's account.
+router.use((req, res, next) => {
+  if (!req.user) {
+    return res.status(401).send(false)
+  }
+  next()
+})
+
+/** Report an error without sending a second response; the client gets `false`. */
+function fail(req, res, err) {
+  console.log(err)
+  if (req.bugsnag) {
+    req.bugsnag.notify(err)
+  }
+  res.send(false)
+}
+
+router.post('/monitor/factions', async (req, res) => {
   if (req.user) {
     try {
       let users = require('../../models/ebgs_users')
@@ -83,14 +100,12 @@ router.post('/monitor/factions', async (req, res, next) => {
       )
       res.send(true)
     } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
+      fail(req, res, err)
     }
   }
 })
 
-router.post('/monitor/systems', async (req, res, next) => {
+router.post('/monitor/systems', async (req, res) => {
   if (req.user) {
     try {
       let users = require('../../models/ebgs_users')
@@ -141,14 +156,12 @@ router.post('/monitor/systems', async (req, res, next) => {
       )
       res.send(true)
     } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
+      fail(req, res, err)
     }
   }
 })
 
-router.delete('/monitor/factions', async (req, res, next) => {
+router.delete('/monitor/factions', async (req, res) => {
   if (req.user) {
     try {
       let users = require('../../models/ebgs_users')
@@ -172,14 +185,12 @@ router.delete('/monitor/factions', async (req, res, next) => {
       }
       res.send(true)
     } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
+      fail(req, res, err)
     }
   }
 })
 
-router.delete('/monitor/systems', async (req, res, next) => {
+router.delete('/monitor/systems', async (req, res) => {
   if (req.user) {
     try {
       let users = require('../../models/ebgs_users')
@@ -203,36 +214,34 @@ router.delete('/monitor/systems', async (req, res, next) => {
       }
       res.send(true)
     } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
+      fail(req, res, err)
     }
   }
 })
 
-router.delete('/delete', async (req, res, next) => {
-  if (req.user && (req.user._id === req.query.userid || req.user.access === adminAccess)) {
-    try {
-      let users = require('../../models/ebgs_users')
-      await users.findByIdAndRemove(req.query.userid)
-      res.send(true)
-    } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
-    }
+router.delete('/delete', async (req, res) => {
+  const userid = req.query.userid
+  if (typeof userid !== 'string' || !(String(req.user._id) === userid || req.user.access === adminAccess)) {
+    return res.status(403).send(false)
+  }
+  try {
+    let users = require('../../models/ebgs_users')
+    await users.findByIdAndRemove(userid)
+    res.send(true)
+  } catch (err) {
+    fail(req, res, err)
   }
 })
 
 let arrayfy = (requestParam) => {
-  let regex = /\s*,\s*/
-  let mainArray = requestParam.split(regex)
-
-  mainArray.forEach((element, index, allElements) => {
-    allElements[index] = element
-  })
-
-  return mainArray
+  if (typeof requestParam !== 'string') {
+    return []
+  }
+  // Split on plain commas and trim: a regex like /\s*,\s*/ is quadratic on long runs of spaces.
+  return requestParam
+    .split(',')
+    .map((element) => element.trim())
+    .filter((element) => element !== '')
 }
 
 module.exports = router

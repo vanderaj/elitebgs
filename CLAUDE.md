@@ -1,0 +1,86 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Elite BGS tracks the Elite Dangerous background simulation (factions, systems, stations, conflicts, ticks) and keeps their full history. It serves the elitebgs.app website and a public REST API. This is the `vanderaj/elitebgs` fork (`upstream` = `elite-kode/elitebgs`).
+
+## Repository layout
+
+Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet). Run `npm i` inside each package.
+
+| Package | Role | Dev port | Prod port |
+|---|---|---|---|
+| `dev_proxy` | Dev only. Single entry point at `localhost:3010`: `/api`, `/auth`, `/frontend` → backend, everything else → frontend | 3010 | — |
+| `backend` | Express REST API, Discord OAuth login, sessions, Redis cache | 3011 | 4011 |
+| `frontend` | Vue 2 + Vuetify 2 + Vuex SPA (Vue CLI/webpack), plus a tiny Express server that serves `dist/` with an SPA fallback | 3012 | 4012 |
+| `eddn_listener` | ZeroMQ subscriber to EDDN (`tcp://eddn.edcd.io:9500`). The **only writer** of system/faction/station data | 3013 | 4013 |
+| `tick_listener` | socket.io client to `https://tick.edcd.io/` (the only tick source), stores ticks in the `ticktimesv4` collection (model file `tick_times_v5.js`) | 3014 | 4014 |
+| `guild_bot` | discord.js bot. Backend POSTs `/new-member` to it when a new user signs up (`companion_bot_endpoint`, when `discord_use` is set) | 3015 | 4015 |
+
+### Data flow
+
+EDDN → `eddn_listener/schemas/journalv5.js` (`trackSystem`; filters on the `configs` document's `time_offset` and the black/white/version software lists) → MongoDB `elite_bgs` → read-only `backend` API → `frontend` (Vuex modules in `frontend/src/store/modules/*` call the API).
+
+Each collection has a current-state record (`ebgs_systems_v5`, `ebgs_factions_v5`, `ebgs_stations_v5`) plus append-only history (`ebgs_history_*_v5`). Updates must keep both in sync. Recent fixes in git log cover cases where history was written but the master record wasn't.
+
+### Backend structure
+
+- `server.js` wires everything: session (stored in Mongo via connect-mongo), passport-discord, then routes under `/auth/*`, `/frontend`, `/api/ebgs/v5/{factions,systems,stations,ticks}`, `/api/chartgenerator`, `/api/ingameids`.
+- `routes/elite_bgs_api/v5/*.js` hold the public API. Swagger 2 docs come from JSDoc comments in the route files plus `swaggerDefinitions/*`, assembled by `swagger.js`. They're served at `/api/ebgs/v5/docs` and `/api/ebgs/v5/api-docs.json`.
+- `routes/chart_generator.js` builds Highcharts options, serializes them with `un-eval` and POSTs them to a Highcharts export server on `localhost:7801` for PNG rendering (to be replaced by in-process ECharts SVG rendering).
+- `modules/utilities/rediscache.js` is an optional Redis cache (`redis_use`).
+
+### Duplicated code across services
+
+Mongoose models, `db.js`, `bugsnag.js` and `bin/start.js` are **copied** into each service, not shared. A change to a model (e.g. `ebgs_factions_v5`) usually has to be made in `backend/models` *and* `eddn_listener/models` (and others that hold a copy). Check every package with `grep -rl <model> */models`.
+
+## Configuration and secrets
+
+- Every service loads settings once, from the environment, in its `config.js`, validated with zod (startup fails naming missing keys, never values). Nothing else reads `process.env` or a secrets file; `secrets.js` is gone.
+- `shared/load-env.js` (required by relative path) fills `process.env` from `$CREDENTIALS_DIRECTORY/secrets.env` (systemd), then `<service>/.env`, then the root `.env`, without overriding variables already set. `.env.example` documents every variable.
+- Browser values are `VUE_APP_*` only (public). The frontend's Express server and build use `frontend/config.js`.
+- `processVars.js` (tracked) holds non-secret host/protocol per `NODE_ENV`; the backend uses it for the Discord OAuth callback URL and the Swagger host.
+- MongoDB needs the `configs` document; the listener rejects every message when `whitelisted_software` is empty (seed uses `['.*']`). The listener writes in transactions, so MongoDB must be a replica set (the dev compose runs a single-node one).
+
+## Commands
+
+```bash
+# Local MongoDB 8.0 (replica set, auth) + Redis, bound to 127.0.0.1; init creates the app user and configs doc
+docker compose -f dev/compose.yaml --env-file .env up -d --wait
+
+npm run start:dev                 # backend, eddn_listener, frontend, guild_bot, tick_listener (nodemon)
+npm run start:dev:backend         # one service; likewise :frontend, :eddn_listener, :guild_bot, :tick_listener
+npm start --prefix dev_proxy      # then browse http://localhost:3010
+npm run lint --prefix <package>   # eslint . (every package)
+
+# backend tests: Vitest + supertest against the elite_bgs_test database (needs the compose MongoDB)
+cd backend && npm test
+npx vitest run test/api-v5.test.js -t "by name"   # single file / test
+npx vitest run -u                                  # accept intended snapshot changes
+
+# frontend (Vue CLI 4 / webpack 4: scripts set --openssl-legacy-provider for current Node)
+npm run dev | npm run buildprod | npm run lint      # in frontend/
+
+# Rebuild fixtures from a fresh EDDN sample
+node tools/eddn-capture/capture.js --minutes 30 --out /tmp/c.ndjson.gz   # after npm ci in tools/eddn-capture
+node tools/fixtures/build.js --capture /tmp/c.ndjson.gz
+```
+
+Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. `api-v5.test.js` and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, backend tests against `dev/compose.yaml`, frontend build with a bundle secret check, npm audit (report-only for now), gitleaks and CodeQL.
+
+Code style: Prettier + ESLint per package. JS services are CommonJS with `'use strict'`. Every source file carries the header "Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay" with the Apache-2.0 notice.
+
+## Modernization in progress
+
+A planned overhaul is under way. Respect these decisions when changing code:
+
+- Target the latest Node LTS, MongoDB, Redis, Vue 3 + Vite + Vuetify 3 + Pinia, and **Apache ECharts** instead of Highcharts (browser and server-side rendering). The frontend is rewritten in TypeScript as part of the Vue 3 move. Backend services are upgraded in JS first, then converted to TS in a later phase. After that comes architecture work (shared models/config package, reliability).
+- **systemd replaces pm2** on both dev (Fedora 44) and production (Debian 13 VPS).
+- Secrets move from `secrets.js` to validated environment config. A gitignored `.env` is acceptable for local dev for now. The target is **SOPS** (age keys) for dev, CI and the VPS.
+- **EDDB is dead.** Delete EDDB API code, docs and references rather than preserving them.
+- The API is to be made publicly usable, with an **OpenAPI 3.1** spec covering every endpoint (replacing Swagger 2) and an **MCP server** built on top of it.
+- Every change should look for and fix security issues, and keep the end-user docs in `frontend/src/components/{about,docs}` and the README matching what the site does.
+
+Project skills for these workflows live in `.claude/skills/`: dev-stack, secrets-config, deploy-vps, dep-upgrade, db-migrations, api-tests, openapi, vue3-migration, ts-convert, mcp-server, bgs-eddn, security-sweep, user-docs.

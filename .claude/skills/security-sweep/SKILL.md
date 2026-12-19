@@ -1,0 +1,47 @@
+---
+name: security-sweep
+description: Run a security review of the Elite BGS codebase or a part of it (dependencies, secrets, auth/session, input handling, NoSQL injection, XSS, headers, rate limiting, CI/CD and deployment hardening) and fix what's found. Use at the end of every phase, before releases, when touching auth, sessions, user input, the public API, the MCP server or deploy config, or when asked about vulnerabilities, CVEs, OWASP or hardening.
+---
+
+# Security sweep
+
+Use the OWASP ASVS (current version) and the OWASP API Security Top 10 as the checklist. The built-in `/security-review` command covers diffs. This skill is the whole-repo, project-specific pass.
+
+## Tools (ask before installing anything missing)
+
+```bash
+npm audit --omit=dev --json          # in every package (or workspace root)
+npx osv-scanner -r .                 # or the osv-scanner binary
+gitleaks detect --no-banner          # working tree; `gitleaks git` for history
+semgrep --config p/javascript --config p/typescript --config p/nodejs --config p/expressjs --config p/owasp-top-ten
+npx @redocly/cli lint openapi/openapi.yaml   # once the spec exists
+systemd-analyze security elitebgs-*  # on the host, for deploy units
+```
+
+CodeQL and Dependabot run in GitHub Actions (set them up if they're missing).
+
+## Project-specific checks
+
+- **Secrets:** nothing committed (see `secrets-config`). Check history for past `secrets.js` or `.env` commits. If any are found, the credentials must be rotated: tell the user.
+- **Code execution:** `un-eval` in `backend/routes/chart_generator.js` serializes chart options as JavaScript. Trace where the output goes and whether any API or user data reaches it. The fix is to return plain JSON. Also look for `eval`, `new Function`, `vm`, and template rendering of untrusted input.
+- **NoSQL injection:** every route passing `req.query`/`req.body` into Mongoose filters. Make sure values are strings or numbers (not objects with `$` operators), set `sanitizeFilter` or strict validation, and escape regexes built from user input (name searches use regexes, which also risks ReDoS) with length limits.
+- **Auth and session:**
+  - passport upgraded (session fixation), `req.session.regenerate` on login.
+  - Cookie flags: `secure`, `httpOnly`, `sameSite=lax`, `__Host-` prefix in prod.
+  - `resave: false`, and a `session_secret` with enough entropy that can be rotated.
+  - `trust proxy` set correctly behind nginx.
+  - The Discord OAuth `state` parameter.
+  - Admin routes check the role on the server for every request.
+  - Logout invalidates the server session.
+- **CORS:** dev-only `cors()` is currently wide open. For the public API, allow any origin on read-only endpoints **without credentials**, and lock down the credentialed `/auth`, `/frontend` and admin routes.
+- **Headers:** `helmet` (or nginx) with a CSP that fits Vuetify/ECharts (no `unsafe-eval`), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`.
+- **Rate limiting and abuse:** per-IP limits for the public API and MCP (Redis-backed store), limits on page size and history window, request body limits, timeouts on outbound calls (EDDN status, Discord, guild_bot).
+- **Error handling:** no stack traces or internal errors in production responses. Bugsnag metadata must not include cookies, tokens or session data.
+- **Supply chain:** no git/fork dependencies, lockfiles committed, `npm ci` in CI, GitHub Actions pinned to SHAs with minimal `permissions:`, `ignore-scripts` considered for CI installs.
+- **Data from EDDN is untrusted:** validate the schema and size, reject unexpected types, and never let it reach HTML unescaped (faction/system names are rendered in the UI).
+- **Infrastructure:** Mongo and Redis bound to localhost with auth on, a TLS-only edge, firewall rules, systemd hardening (see `deploy-vps`).
+- **MCP server:** read-only tools, input schemas with bounds, rate limits, no tool that reaches internal or admin endpoints, output treated as data (prompt-injection-safe descriptions, with no instructions taken from DB content).
+
+## Output
+
+For each finding: severity (with reasoning, based on reachability and impact), location (`file:line`), how it can be exploited, and the fix. Fix the clear ones in focused commits with a regression test (see `api-tests`). List the rest for the user with a recommendation. Re-run the tools to confirm. Never claim something is fixed without showing the re-run.

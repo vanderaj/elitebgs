@@ -1,8 +1,26 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 'use strict'
 
 const redis = require('redis')
 
-const { redis_use, redis_port, redis_host, redis_timeout, redis_password } = require('../../secrets')
+const config = require('../../config')
+const redis_use = config.redis.enabled
+const redis_timeout = config.redis.ttl
 
 // singleton
 let redisClient
@@ -35,12 +53,9 @@ class CacheRedis {
 
   connect() {
     if (redis_use && redisClient === null) {
-      console.log(`Attempting to connect to Redis at ${redis_host}:${redis_port}`)
-      redisClient = redis.createClient(redis_port, redis_host)
-
-      if (redis_password !== '') {
-        redisClient.auth(redis_password)
-      }
+      const redisUrl = new URL(config.redis.url)
+      console.log(`Attempting to connect to Redis at ${redisUrl.host}`)
+      redisClient = redis.createClient(config.redis.url)
 
       redisClient.on('connected', () => {
         console.log('Connected to Redis')
@@ -73,7 +88,9 @@ class CacheRedis {
           return resolve(data)
         })
       } else {
-        return null
+        // Redis is unavailable: behave as a cache miss. (This used to return without
+        // resolving, so every cached API request hung forever once Redis went away.)
+        return resolve(null)
       }
     })
   }
