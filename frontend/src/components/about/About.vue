@@ -143,7 +143,7 @@
           <h4>The site is powered by</h4>
         </v-row>
         <v-row style="width: 100%" justify="center">
-          <!-- In the order a piece of BGS data meets them: from EDDN to the browser, then supporting services -->
+          <!-- In the order a piece of BGS data meets them: from EDDN to the browser, then error reporting -->
           <v-col v-for="tech in poweredBy" :key="tech.name" class="d-flex justify-center" cols="6" sm="4" md="3" lg="2">
             <a class="tech-tile" :href="tech.url" target="_blank" rel="noopener noreferrer">
               <v-img :src="tech.logo" :alt="`${tech.name} logo`" contain height="48" width="120" />
@@ -152,7 +152,7 @@
           </v-col>
         </v-row>
         <div class="notice">
-          <p>Elite BGS © 2021</p>
+          <p>Elite BGS © 2021-2026 Elite BGS Contributors and Cmdr Garud</p>
           <p>
             All product names, logos, and brands are property of their respective owners. All company, product and
             service names used in this website are for identification purposes only. Use of these names, logos, and
@@ -189,9 +189,7 @@ export default {
         { name: 'Highcharts', url: 'https://www.highcharts.com/', logo: require('@/assets/highcharts-logo.svg') },
         { name: 'Sass', url: 'https://sass-lang.com/', logo: require('@/assets/sass-logo.svg') },
         { name: 'HTML5 and CSS3', url: 'https://www.w3.org/html/', logo: require('@/assets/html5-logo.svg') },
-        { name: 'Bugsnag', url: 'https://www.bugsnag.com/open-source/', logo: require('@/assets/bugsnag-logo.svg') },
-        { name: 'Cloudflare', url: 'https://www.cloudflare.com/', logo: require('@/assets/cloudflare-logo.svg') },
-        { name: 'Hetzner', url: 'https://www.hetzner.com/', logo: require('@/assets/hetzner-logo.svg') }
+        { name: 'Bugsnag', url: 'https://www.bugsnag.com/open-source/', logo: require('@/assets/bugsnag-logo.svg') }
       ]
     }
   },
