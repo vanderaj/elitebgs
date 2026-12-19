@@ -72,6 +72,14 @@ describe('logged-in user', () => {
     expect(res.body).toBe(true)
   })
 
+  it('is logged out by /auth/logout', async () => {
+    const { cookie } = await loginAs(ctx.mongoose)
+    const out = await request(ctx.app).get('/auth/logout').set('Cookie', cookie)
+    expect(out.status).toBe(302)
+    const check = await request(ctx.app).get('/auth/check').set('Cookie', cookie)
+    expect(check.body).toBe(false)
+  })
+
   it('cannot list users without admin access', async () => {
     const { cookie } = await loginAs(ctx.mongoose)
     const res = await request(ctx.app).get('/frontend/users').set('Cookie', cookie)

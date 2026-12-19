@@ -20,9 +20,14 @@ const express = require('express')
 
 let router = express.Router()
 
-router.get('/', (req, res) => {
-  req.logout()
-  res.redirect('/')
+router.get('/', (req, res, next) => {
+  // Passport 0.6+ logs out asynchronously and regenerates the session
+  req.logout((err) => {
+    if (err) {
+      return next(err)
+    }
+    res.redirect('/')
+  })
 })
 
 module.exports = router
