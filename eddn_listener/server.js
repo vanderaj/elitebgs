@@ -18,7 +18,7 @@
 
 const express = require('express')
 const logger = require('morgan')
-const secrets = require('./secrets')
+const config = require('./config')
 
 const bugsnagClient = require('./bugsnag').bugsnagClient
 
@@ -30,13 +30,13 @@ require('./db')
 
 let bugsnagClientMiddleware = {}
 
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   bugsnagClientMiddleware = bugsnagClient.getPlugin('express')
   app.use(bugsnagClientMiddleware.requestHandler)
 }
 
 // error handlers
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   app.use(bugsnagClientMiddleware.errorHandler)
 }
 

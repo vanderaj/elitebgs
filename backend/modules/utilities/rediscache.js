@@ -2,7 +2,9 @@
 
 const redis = require('redis')
 
-const { redis_use, redis_port, redis_host, redis_timeout, redis_password } = require('../../secrets')
+const config = require('../../config')
+const redis_use = config.redis.enabled
+const redis_timeout = config.redis.ttl
 
 // singleton
 let redisClient
@@ -35,12 +37,9 @@ class CacheRedis {
 
   connect() {
     if (redis_use && redisClient === null) {
-      console.log(`Attempting to connect to Redis at ${redis_host}:${redis_port}`)
-      redisClient = redis.createClient(redis_port, redis_host)
-
-      if (redis_password !== '') {
-        redisClient.auth(redis_password)
-      }
+      const redisUrl = new URL(config.redis.url)
+      console.log(`Attempting to connect to Redis at ${redisUrl.host}`)
+      redisClient = redis.createClient(config.redis.url)
 
       redisClient.on('connected', () => {
         console.log('Connected to Redis')

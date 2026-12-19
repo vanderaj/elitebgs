@@ -19,7 +19,7 @@
 const express = require('express')
 const logger = require('morgan')
 const bodyParser = require('body-parser')
-const secrets = require('./secrets')
+const config = require('./config')
 
 const newMember = require('./routes/new_member')
 
@@ -37,13 +37,13 @@ app.use(bodyParser.json())
 
 app.use('/new-member', newMember)
 
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   bugsnagClientMiddleware = bugsnagClient.getPlugin('express')
   app.use(bugsnagClientMiddleware.requestHandler)
 }
 
 // error handlers
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   app.use(bugsnagClientMiddleware.errorHandler)
 }
 

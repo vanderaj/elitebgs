@@ -20,9 +20,12 @@ let mongoose = require('mongoose')
 mongoose.Promise = global.Promise
 
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
-let elite_bgs_url = require('./secrets').elite_bgs_db_url
-let elite_bgs_db_user = require('./secrets').elite_bgs_db_user
-let elite_bgs_db_pwd = require('./secrets').elite_bgs_db_pwd
+const config = require('./config')
+let elite_bgs_url = config.mongo.url
+// Never log credentials embedded in the connection string
+const safe_url = elite_bgs_url.replace(/\/\/[^@/]+@/, '//***@')
+let elite_bgs_db_user = config.mongo.user
+let elite_bgs_db_pwd = config.mongo.password
 
 let options = {
   keepAlive: true,
@@ -41,7 +44,7 @@ mongoose.connect(elite_bgs_url, options, (err) => {
 })
 
 mongoose.connection.on('connected', () => {
-  console.log(`Connected to ${elite_bgs_url}`)
+  console.log(`Connected to ${safe_url}`)
 })
 
 mongoose.connection.on('error', (err) => {
@@ -55,6 +58,6 @@ mongoose.connection.on('disconnected', () => {
 
 process.on('SIGINT', async () => {
   await mongoose.connection.close()
-  console.log(`Connection to ${elite_bgs_url} closed via app termination`)
+  console.log(`Connection to ${safe_url} closed via app termination`)
   process.exit(0)
 })

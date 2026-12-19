@@ -21,7 +21,8 @@
         "request": "^2.88.2",
         "request-promise-native": "^1.0.9",
         "semver": "^7.3.5",
-        "zeromq": "^5.2.0"
+        "zeromq": "^5.2.0",
+        "zod": "^4.6.7"
     },
     "devDependencies": {
         "@bugsnag/core": "^7.9.0",

@@ -20,13 +20,14 @@ const bugsnag = require('@bugsnag/js')
 const bugsnagExpress = require('@bugsnag/plugin-express')
 
 const processVars = require('../processVars')
-const useBugsnag = require('../secrets').bugsnag_use
+const config = require('../config')
+const useBugsnag = config.bugsnag.enabled
 
 let bugsnagClient = {}
 
 if (useBugsnag) {
   bugsnagClient = bugsnag.start({
-    apiKey: require('../secrets').bugsnag_token,
+    apiKey: config.bugsnag.apiKey,
     enabledReleaseStages: ['development', 'production'],
     plugins: [bugsnagExpress],
     appVersion: processVars.version

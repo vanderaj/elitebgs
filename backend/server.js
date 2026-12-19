@@ -27,7 +27,7 @@ const session = require('express-session')
 const mongoStore = require('connect-mongo')(session)
 const passport = require('passport')
 const DiscordStrategy = require('passport-discord').Strategy
-const secrets = require('./secrets')
+const config = require('./config')
 const swagger = require('./swagger')
 const processVars = require('./processVars')
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
@@ -59,7 +59,7 @@ redisCache.setObjCache(objCache)
 
 let bugsnagClientMiddleware = {}
 
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   bugsnagClientMiddleware = bugsnagClient.getPlugin('express')
   app.use(bugsnagClientMiddleware.requestHandler)
 }
@@ -68,7 +68,7 @@ app.use(bodyParser.urlencoded({ extended: false }))
 app.use(
   session({
     name: 'EliteBGS',
-    secret: secrets.session_secret,
+    secret: config.sessionSecret,
     cookie: { maxAge: 7 * 24 * 60 * 60 * 1000 },
     store: new mongoStore({ mongooseConnection: mongoose.connection }),
     resave: true,
@@ -104,7 +104,7 @@ app.use('/api/chartgenerator', chartGenerator)
 app.use('/api/ingameids', ingameIds)
 
 // error handlers
-if (secrets.bugsnag_use) {
+if (config.bugsnag.enabled) {
   app.use(bugsnagClientMiddleware.errorHandler)
 }
 
@@ -186,8 +186,8 @@ let onAuthentication = async (accessToken, refreshToken, profile, done) => {
         upsert: true,
         runValidators: true
       })
-      if (secrets.discord_use) {
-        await axios.post(`${secrets.companion_bot_endpoint}/new-member`, { id: profile.id })
+      if (config.guildBot.enabled) {
+        await axios.post(`${config.guildBot.url}/new-member`, { id: profile.id })
       }
       done(null, user)
     }
@@ -205,8 +205,8 @@ passport.use(
   'discord',
   new DiscordStrategy(
     {
-      clientID: secrets.client_id,
-      clientSecret: secrets.client_secret,
+      clientID: config.discord.clientId,
+      clientSecret: config.discord.clientSecret,
       callbackURL: `${processVars.protocol}://${processVars.host}/auth/discord/callback`,
       scope: ['identify']
     },

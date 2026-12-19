@@ -18,11 +18,11 @@
 
 const discord = require('discord.js')
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
-const secrets = require('./secrets')
+const config = require('./config')
 
 const client = new discord.Client()
 
-client.login(secrets.discord_token)
+client.login(config.discord.botToken)
 
 client.on('ready', () => {
   console.log('Elite BGS Bot ready')

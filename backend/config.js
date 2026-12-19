@@ -1,0 +1,69 @@
+/*
+ * Copyright 2026 The Elite BGS contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+'use strict'
+
+const { z } = require('zod')
+const { loadEnv, formatConfigError } = require('../shared/load-env')
+
+loadEnv(__dirname)
+
+const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
+
+const schema = z
+  .object({
+    MONGO_URL: z.string().min(1),
+    MONGO_USER: z.string().optional(),
+    MONGO_PASSWORD: z.string().optional(),
+
+    SESSION_SECRET: z.string().min(32, 'must be at least 32 characters'),
+    DISCORD_CLIENT_ID: z.string().min(1),
+    DISCORD_CLIENT_SECRET: z.string().min(1),
+
+    GUILD_BOT_ENABLED: bool.prefault('false'),
+    GUILD_BOT_URL: z.string().url().optional(),
+
+    REDIS_ENABLED: bool.prefault('false'),
+    REDIS_URL: z.string().url().optional(),
+    REDIS_CACHE_TTL: z.coerce.number().int().positive().default(300),
+
+    BUGSNAG_ENABLED: bool.prefault('false'),
+    BUGSNAG_API_KEY: z.string().optional()
+  })
+  .superRefine((env, ctx) => {
+    const requireWhen = (flag, key) => {
+      if (env[flag] && !env[key]) ctx.addIssue({ code: 'custom', path: [key], message: `required when ${flag}=true` })
+    }
+    requireWhen('GUILD_BOT_ENABLED', 'GUILD_BOT_URL')
+    requireWhen('REDIS_ENABLED', 'REDIS_URL')
+    requireWhen('BUGSNAG_ENABLED', 'BUGSNAG_API_KEY')
+  })
+
+const parsed = schema.safeParse(process.env)
+if (!parsed.success) {
+  console.error(formatConfigError('backend', parsed.error))
+  process.exit(1)
+}
+const env = parsed.data
+
+module.exports = Object.freeze({
+  mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
+  sessionSecret: env.SESSION_SECRET,
+  discord: { clientId: env.DISCORD_CLIENT_ID, clientSecret: env.DISCORD_CLIENT_SECRET },
+  guildBot: { enabled: env.GUILD_BOT_ENABLED, url: env.GUILD_BOT_URL },
+  redis: { enabled: env.REDIS_ENABLED, url: env.REDIS_URL, ttl: env.REDIS_CACHE_TTL },
+  bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY }
+})
