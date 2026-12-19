@@ -16,7 +16,6 @@
 
 'use strict'
 const mongoose = require('mongoose')
-const mongoosePaginate = require('mongoose-paginate')
 
 let ObjectId = mongoose.Schema.Types.ObjectId
 
@@ -51,7 +50,5 @@ let user = new mongoose.Schema({
     }
   ]
 })
-
-user.plugin(mongoosePaginate)
 
 module.exports = mongoose.model('ebgsUsers', user)

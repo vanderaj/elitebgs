@@ -21,13 +21,21 @@
  * Module dependencies.
  */
 let app = require('../server')
+let config = require('../config')
+const { client } = require('../client')
+const bugsnagCaller = require('../bugsnag').bugsnagCaller
+
+client.login(config.discord.botToken).catch((err) => {
+  bugsnagCaller(err)
+  process.exit(1)
+})
 let http = require('http')
 
 /**
  * Get port from environment and store in Express.
  */
 
-let port = normalizePort(process.env.PORT || '3015')
+let port = normalizePort(config.http.port)
 app.set('port', port)
 
 /**
@@ -37,10 +45,10 @@ app.set('port', port)
 let server = http.createServer(app)
 
 /**
- * Listen on provided port, on all network interfaces.
+ * Listen on the configured host and port (localhost by default).
  */
 
-server.listen(port)
+server.listen(port, config.http.host)
 server.on('error', onError)
 server.on('listening', onListening)
 

@@ -16,22 +16,36 @@
 
 'use strict'
 
+const crypto = require('crypto')
 const express = require('express')
-const discordClient = require('../client')
+const config = require('../config')
+const { announce } = require('../client')
+
+// Discord ids ("snowflakes") are 17 to 20 digit numbers
+const SNOWFLAKE = /^\d{17,20}$/
+
+const expected = crypto.createHash('sha256').update(`Bearer ${config.http.secret}`).digest()
+
+/** Constant-time check of the bearer token shared with the backend. */
+function authorized(req) {
+  const given = crypto
+    .createHash('sha256')
+    .update(req.get('authorization') ?? '')
+    .digest()
+  return crypto.timingSafeEqual(given, expected)
+}
 
 let router = express.Router()
 
+// The backend calls this when a new user signs up on the website
 router.post('/', async (req, res) => {
-  let configModel = require('../models/configs')
-  let config = await configModel.findOne()
-  let guild = await discordClient.guilds.fetch(config.guild_id)
-  if (guild.available) {
-    let announcementChannel = guild.channels.cache.get(config.admin_channel_id)
-    if (announcementChannel.type === 'text') {
-      announcementChannel.send('User ' + req.body.id + ' has joined Elite BGS')
-    }
-  }
-  res.sendStatus(200)
+  if (!authorized(req)) return res.sendStatus(401)
+  const id = req.body?.id
+  if (typeof id !== 'string' || !SNOWFLAKE.test(id))
+    return res.status(400).json({ message: 'id must be a Discord user id' })
+  const announced = await announce(`User ${id} has joined Elite BGS`)
+  // 503 tells the backend (which logs it) that the bot isn't configured
+  res.sendStatus(announced ? 200 : 503)
 })
 
 module.exports = router

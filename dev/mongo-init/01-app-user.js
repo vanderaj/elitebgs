@@ -31,6 +31,7 @@ if (!appDb.getUser(process.env.MONGO_APP_USER)) {
       { role: 'readWrite', db: 'elite_bgs_test' },
       { role: 'readWrite', db: 'elite_bgs_test_listener' },
       { role: 'readWrite', db: 'elite_bgs_test_tick' },
+      { role: 'readWrite', db: 'elite_bgs_test_guild' },
       { role: 'readWrite', db: 'elite_bgs_fixtures' }
     ]
   })
