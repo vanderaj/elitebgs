@@ -24,16 +24,18 @@ import http from 'node:http'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { startApp, stopApp } = require('./helpers/app')
+const { startApp, stopApp, serveSelf } = require('./helpers/app')
 
 const PNG = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000', 'hex')
 
 let ctx
+let selfServer
 let exportServer
 let lastExportRequest
 
 beforeAll(async () => {
   ctx = await startApp()
+  selfServer = await serveSelf(ctx.app)
   exportServer = http.createServer((req, res) => {
     let body = ''
     req.on('data', (c) => (body += c))
@@ -50,6 +52,7 @@ beforeAll(async () => {
 afterAll(async () => {
   vi.useRealTimers()
   await new Promise((resolve) => exportServer.close(resolve))
+  await new Promise((resolve) => selfServer.close(resolve))
   await stopApp(ctx.mongoose)
 })
 

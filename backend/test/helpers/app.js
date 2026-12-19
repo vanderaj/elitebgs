@@ -82,6 +82,12 @@ async function startApp() {
   configureEnv()
   const mongoose = require('mongoose')
   const app = require('../../server')
+  // Some routes (chart_generator) call the site's own public API over HTTP at
+  // processVars.protocol://processVars.host. Never let tests reach the real site:
+  // point it at a closed local port unless a test serves the app (see serveSelf).
+  const processVars = require('../../processVars')
+  processVars.protocol = 'http'
+  processVars.host = '127.0.0.1:9'
   await waitForConnection(mongoose)
   const db = mongoose.connection.db
   if (db.databaseName !== TEST_DB) throw new Error(`Refusing to run tests against ${db.databaseName}`)
@@ -130,8 +136,21 @@ async function loginAs(mongoose, user = {}) {
   return { cookie: `EliteBGS=${encodeURIComponent('s:' + signature.sign(sid, process.env.SESSION_SECRET))}`, user: doc }
 }
 
+/**
+ * Serve the app on a random local port and point its self-calls at it.
+ *
+ * @returns {Promise<import('http').Server>}
+ */
+async function serveSelf(app) {
+  const server = require('http').createServer(app)
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  const processVars = require('../../processVars')
+  processVars.host = `127.0.0.1:${server.address().port}`
+  return server
+}
+
 async function stopApp(mongoose) {
   await mongoose.connection.close()
 }
 
-module.exports = { startApp, stopApp, loginAs }
+module.exports = { startApp, stopApp, loginAs, serveSelf }

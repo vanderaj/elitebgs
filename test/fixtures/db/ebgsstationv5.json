@@ -1,0 +1,5126 @@
+[
+ {
+  "_id": {
+   "$oid": "6b26f233864ee4e985ee265f"
+  },
+  "market_id": "128667761",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_hightech;",
+    "proportion": 0.7
+   },
+   {
+    "name": "$economy_tourism;",
+    "proportion": 0.65
+   }
+  ],
+  "distance_from_star": 1575.467735,
+  "economy": "$economy_hightech;",
+  "name": "Jaques Station",
+  "name_lower": "jaques station",
+  "system": "Colonia",
+  "system_id": {
+   "$oid": "6b26f232864ee4e985ee265a"
+  },
+  "system_lower": "colonia",
+  "allegiance": "independent",
+  "controlling_minor_faction": "jaques",
+  "controlling_minor_faction_cased": "Jaques",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f232864ee4e985ee265b"
+  },
+  "eddb_id": null,
+  "government": "$government_cooperative;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "techBroker",
+    "name_lower": "techbroker"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "carriervendor",
+    "name_lower": "carriervendor"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "modulepacks",
+    "name_lower": "modulepacks"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   }
+  ],
+  "state": "expansion",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T21:01:33.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f234864ee4e985ee26b3"
+  },
+  "market_id": "4322248963",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_extraction;",
+    "proportion": 3
+   },
+   {
+    "name": "$economy_tourism;",
+    "proportion": 2.5
+   },
+   {
+    "name": "$economy_industrial;",
+    "proportion": 2.2
+   },
+   {
+    "name": "$economy_military;",
+    "proportion": 0.2
+   },
+   {
+    "name": "$economy_hightech;",
+    "proportion": 0.05
+   }
+  ],
+  "distance_from_star": 10.002918,
+  "economy": "$economy_extraction;",
+  "name": "Duncan's Den",
+  "name_lower": "duncan's den",
+  "system": "Veren's Stop",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26a0"
+  },
+  "system_lower": "veren's stop",
+  "allegiance": "independent",
+  "controlling_minor_faction": "elite fleet republican consortium",
+  "controlling_minor_faction_cased": "Elite Fleet Republican Consortium",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26a3"
+  },
+  "eddb_id": null,
+  "government": "$government_cooperative;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "infrastructurefailure",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T21:02:43.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f235864ee4e985ee26e0"
+  },
+  "market_id": "4402581507",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_agri;",
+    "proportion": 2.2
+   },
+   {
+    "name": "$economy_hightech;",
+    "proportion": 1.9
+   },
+   {
+    "name": "$economy_tourism;",
+    "proportion": 1.4
+   },
+   {
+    "name": "$economy_industrial;",
+    "proportion": 0.2
+   },
+   {
+    "name": "$economy_refinery;",
+    "proportion": 0.15
+   },
+   {
+    "name": "$economy_military;",
+    "proportion": 0.1
+   }
+  ],
+  "distance_from_star": 180.983624,
+  "economy": "$economy_agri;",
+  "name": "Clebsch Oasis",
+  "name_lower": "clebsch oasis",
+  "system": "Col 285 Sector LB-W c2-18",
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2677"
+  },
+  "system_lower": "col 285 sector lb-w c2-18",
+  "allegiance": "independent",
+  "controlling_minor_faction": "values party of velniat",
+  "controlling_minor_faction_cased": "Values Party of Velniat",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee2679"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "civilunrest",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:50:05.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f235864ee4e985ee26e1"
+  },
+  "market_id": "3224992512",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_extraction;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 256.514656,
+  "economy": "$economy_extraction;",
+  "name": "Riess Hub",
+  "name_lower": "riess hub",
+  "system": "Lambda-1 Tucanae",
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2668"
+  },
+  "system_lower": "lambda-1 tucanae",
+  "allegiance": "independent",
+  "controlling_minor_faction": "celestial light brigade",
+  "controlling_minor_faction_cased": "Celestial Light Brigade",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee266e"
+  },
+  "eddb_id": null,
+  "government": "$government_cooperative;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "expansion",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T21:00:42.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f235864ee4e985ee26e2"
+  },
+  "market_id": "3225450752",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_agri;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 82.979256,
+  "economy": "$economy_agri;",
+  "name": "Hammel Terminal",
+  "name_lower": "hammel terminal",
+  "system": "Kamitra",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee2690"
+  },
+  "system_lower": "kamitra",
+  "allegiance": "independent",
+  "controlling_minor_faction": "the winged hussars",
+  "controlling_minor_faction_cased": "The Winged Hussars",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee2696"
+  },
+  "eddb_id": null,
+  "government": "$government_cooperative;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "expansion",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:37:24.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f235864ee4e985ee26e5"
+  },
+  "market_id": "3223343616",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_hightech;",
+    "proportion": 0.8
+   },
+   {
+    "name": "$economy_refinery;",
+    "proportion": 0.2
+   }
+  ],
+  "distance_from_star": 578.106577,
+  "economy": "$economy_hightech;",
+  "name": "Ray Gateway",
+  "name_lower": "ray gateway",
+  "system": "Diaguandri",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26c3"
+  },
+  "system_lower": "diaguandri",
+  "allegiance": "independent",
+  "controlling_minor_faction": "exo",
+  "controlling_minor_faction_cased": "EXO",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26c9"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "materialtrader",
+    "name_lower": "materialtrader"
+   },
+   {
+    "name": "techBroker",
+    "name_lower": "techbroker"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "boom",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T21:00:31.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f235864ee4e985ee26e6"
+  },
+  "market_id": "128018176",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_refinery;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 4709.961025,
+  "economy": "$economy_refinery;",
+  "name": "Titan City",
+  "name_lower": "titan city",
+  "system": "Sol",
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2670"
+  },
+  "system_lower": "sol",
+  "allegiance": "federation",
+  "controlling_minor_faction": "mother gaia",
+  "controlling_minor_faction_cased": "Mother Gaia",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee2672"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   }
+  ],
+  "state": "expansion",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:38:32.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f235864ee4e985ee26ec"
+  },
+  "market_id": "4211290371",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_tourism;",
+    "proportion": 2.5
+   },
+   {
+    "name": "$economy_extraction;",
+    "proportion": 1.8
+   },
+   {
+    "name": "$economy_industrial;",
+    "proportion": 1.4
+   },
+   {
+    "name": "$economy_military;",
+    "proportion": 0.2
+   },
+   {
+    "name": "$economy_hightech;",
+    "proportion": 0.05
+   }
+  ],
+  "distance_from_star": 9.998825,
+  "economy": "$economy_tourism;",
+  "name": "Huggy's Haven",
+  "name_lower": "huggy's haven",
+  "system": "Veren's Stop",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26a0"
+  },
+  "system_lower": "veren's stop",
+  "allegiance": "independent",
+  "controlling_minor_faction": "elite fleet republican consortium",
+  "controlling_minor_faction_cased": "Elite Fleet Republican Consortium",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26a3"
+  },
+  "eddb_id": null,
+  "government": "$government_cooperative;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "infrastructurefailure",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:54:47.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f236864ee4e985ee26ed"
+  },
+  "market_id": "3229279232",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_industrial;",
+    "proportion": 0.8
+   },
+   {
+    "name": "$economy_refinery;",
+    "proportion": 0.2
+   }
+  ],
+  "distance_from_star": 6.706144,
+  "economy": "$economy_industrial;",
+  "name": "Kolmogorov City",
+  "name_lower": "kolmogorov city",
+  "system": "Kali",
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26d2"
+  },
+  "system_lower": "kali",
+  "allegiance": "federation",
+  "controlling_minor_faction": "hidden tradition",
+  "controlling_minor_faction_cased": "Hidden Tradition",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f235864ee4e985ee26d8"
+  },
+  "eddb_id": null,
+  "government": "$government_theocracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "civilwar",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:58:17.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f236864ee4e985ee26fe"
+  },
+  "market_id": "3810705920",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_agri;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 2550.264612,
+  "economy": "$economy_agri;",
+  "name": "Soulier Horticultural Complex",
+  "name_lower": "soulier horticultural complex",
+  "system": "Colonia",
+  "system_id": {
+   "$oid": "6b26f232864ee4e985ee265a"
+  },
+  "system_lower": "colonia",
+  "allegiance": "independent",
+  "controlling_minor_faction": "colonia council",
+  "controlling_minor_faction_cased": "Colonia Council",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f232864ee4e985ee265c"
+  },
+  "eddb_id": null,
+  "government": "$government_cooperative;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   }
+  ],
+  "state": "expansion",
+  "type": "onfootsettlement",
+  "updated_at": {
+   "$date": "2026-12-19T20:40:08.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f236864ee4e985ee2707"
+  },
+  "market_id": "3222760704",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_hightech;",
+    "proportion": 0.8
+   },
+   {
+    "name": "$economy_refinery;",
+    "proportion": 0.2
+   }
+  ],
+  "distance_from_star": 24.651754,
+  "economy": "$economy_hightech;",
+  "name": "Babcock Gateway",
+  "name_lower": "babcock gateway",
+  "system": "Nut",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26ac"
+  },
+  "system_lower": "nut",
+  "allegiance": "empire",
+  "controlling_minor_faction": "nut empire league",
+  "controlling_minor_faction_cased": "Nut Empire League",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26b1"
+  },
+  "eddb_id": null,
+  "government": "$government_patronage;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "materialtrader",
+    "name_lower": "materialtrader"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "boom",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:47:42.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f237864ee4e985ee2718"
+  },
+  "market_id": "4234135555",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_tourism;",
+    "proportion": 1.4
+   }
+  ],
+  "distance_from_star": 10.005058,
+  "economy": "$economy_tourism;",
+  "name": "Takeuchi Tourist Resort",
+  "name_lower": "takeuchi tourist resort",
+  "system": "Veren's Stop",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26a0"
+  },
+  "system_lower": "veren's stop",
+  "allegiance": "alliance",
+  "controlling_minor_faction": "nobles of dagr",
+  "controlling_minor_faction_cased": "Nobles of Dagr",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26a1"
+  },
+  "eddb_id": null,
+  "government": "$government_feudal;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "colonisationcontribution",
+    "name_lower": "colonisationcontribution"
+   }
+  ],
+  "state": "expansion",
+  "type": "onfootsettlement",
+  "updated_at": {
+   "$date": "2026-12-19T20:43:50.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f237864ee4e985ee2719"
+  },
+  "market_id": "128789730",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_tourism;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 1011.245353,
+  "economy": "$economy_tourism;",
+  "name": "Colonia Orbital",
+  "name_lower": "colonia orbital",
+  "system": "Colonia",
+  "system_id": {
+   "$oid": "6b26f232864ee4e985ee265a"
+  },
+  "system_lower": "colonia",
+  "allegiance": "independent",
+  "controlling_minor_faction": "colonia council",
+  "controlling_minor_faction_cased": "Colonia Council",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f232864ee4e985ee265c"
+  },
+  "eddb_id": null,
+  "government": "$government_cooperative;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "blackmarket",
+    "name_lower": "blackmarket"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   }
+  ],
+  "state": "expansion",
+  "type": "outpost",
+  "updated_at": {
+   "$date": "2026-12-19T20:43:15.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f237864ee4e985ee271a"
+  },
+  "market_id": "3231013120",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_industrial;",
+    "proportion": 0.77
+   },
+   {
+    "name": "$economy_extraction;",
+    "proportion": 0.23
+   }
+  ],
+  "distance_from_star": 1078.923403,
+  "economy": "$economy_industrial;",
+  "name": "Irens Dock",
+  "name_lower": "irens dock",
+  "system": "Manite",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee2681"
+  },
+  "system_lower": "manite",
+  "allegiance": "empire",
+  "controlling_minor_faction": "the dark armada",
+  "controlling_minor_faction_cased": "The Dark Armada",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee2687"
+  },
+  "eddb_id": null,
+  "government": "$government_patronage;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "boom",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:52:45.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f237864ee4e985ee271b"
+  },
+  "market_id": "3508543488",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_refinery;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 31.761892,
+  "economy": "$economy_refinery;",
+  "name": "Karlsefni Prospect",
+  "name_lower": "karlsefni prospect",
+  "system": "Muang",
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26d9"
+  },
+  "system_lower": "muang",
+  "allegiance": "empire",
+  "controlling_minor_faction": "amsitia holdings",
+  "controlling_minor_faction_cased": "Amsitia Holdings",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f235864ee4e985ee26db"
+  },
+  "eddb_id": null,
+  "government": "$government_corporate;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   }
+  ],
+  "state": "war",
+  "type": "crateroutpost",
+  "updated_at": {
+   "$date": "2026-12-19T21:01:28.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f237864ee4e985ee271c"
+  },
+  "market_id": "128016896",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_service;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 506.994939,
+  "economy": "$economy_service;",
+  "name": "Abraham Lincoln",
+  "name_lower": "abraham lincoln",
+  "system": "Sol",
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2670"
+  },
+  "system_lower": "sol",
+  "allegiance": "federation",
+  "controlling_minor_faction": "mother gaia",
+  "controlling_minor_faction_cased": "Mother Gaia",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee2672"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   }
+  ],
+  "state": "expansion",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:49:30.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f237864ee4e985ee271d"
+  },
+  "market_id": "4209075715",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_refinery;",
+    "proportion": 1.4
+   },
+   {
+    "name": "$economy_industrial;",
+    "proportion": 1.4
+   },
+   {
+    "name": "$economy_service;",
+    "proportion": 0.05
+   },
+   {
+    "name": "$economy_tourism;",
+    "proportion": 0.05
+   },
+   {
+    "name": "$economy_hightech;",
+    "proportion": 0.05
+   }
+  ],
+  "distance_from_star": 524.558753,
+  "economy": "$economy_refinery;",
+  "name": "Moon Landing",
+  "name_lower": "moon landing",
+  "system": "Core Sys Sector SO-R b4-5",
+  "system_id": {
+   "$oid": "6b26f236864ee4e985ee26f2"
+  },
+  "system_lower": "core sys sector so-r b4-5",
+  "allegiance": "independent",
+  "controlling_minor_faction": "zugen dynasty",
+  "controlling_minor_faction_cased": "Zugen Dynasty",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee26f5"
+  },
+  "eddb_id": null,
+  "government": "$government_feudal;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "boom",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:47:26.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f238864ee4e985ee272b"
+  },
+  "market_id": "127000256",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_carrier;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 31.761891,
+  "economy": "$economy_carrier;",
+  "name": "Rescue Ship",
+  "name_lower": "rescue ship",
+  "system": "Muang",
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26d9"
+  },
+  "system_lower": "muang",
+  "allegiance": "empire",
+  "controlling_minor_faction": "amsitia holdings",
+  "controlling_minor_faction_cased": "Amsitia Holdings",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f235864ee4e985ee26db"
+  },
+  "eddb_id": null,
+  "government": "$government_corporate;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   }
+  ],
+  "state": "war",
+  "type": "surfacestation",
+  "updated_at": {
+   "$date": "2026-12-19T20:59:52.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f238864ee4e985ee272c"
+  },
+  "market_id": "4405460227",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_refinery;",
+    "proportion": 3.6
+   },
+   {
+    "name": "$economy_industrial;",
+    "proportion": 1.7
+   },
+   {
+    "name": "$economy_agri;",
+    "proportion": 1.45
+   },
+   {
+    "name": "$economy_extraction;",
+    "proportion": 1.4
+   },
+   {
+    "name": "$economy_terraforming;",
+    "proportion": 1
+   },
+   {
+    "name": "$economy_hightech;",
+    "proportion": 0.4
+   },
+   {
+    "name": "$economy_military;",
+    "proportion": 0.1
+   }
+  ],
+  "distance_from_star": 137.944745,
+  "economy": "$economy_refinery;",
+  "name": "Carey Depot",
+  "name_lower": "carey depot",
+  "system": "Col 285 Sector LB-W c2-18",
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2677"
+  },
+  "system_lower": "col 285 sector lb-w c2-18",
+  "allegiance": "independent",
+  "controlling_minor_faction": "values party of velniat",
+  "controlling_minor_faction_cased": "Values Party of Velniat",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee2679"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "blight",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:55:52.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f238864ee4e985ee2738"
+  },
+  "market_id": "128339960",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_hightech;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 271.266084,
+  "economy": "$economy_hightech;",
+  "name": "Chris & Silvia's Paradise Hideout",
+  "name_lower": "chris & silvia's paradise hideout",
+  "system": "Eurybia",
+  "system_id": {
+   "$oid": "6b26f236864ee4e985ee2708"
+  },
+  "system_lower": "eurybia",
+  "allegiance": "independent",
+  "controlling_minor_faction": "eurybia blue mafia",
+  "controlling_minor_faction_cased": "Eurybia Blue Mafia",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee270c"
+  },
+  "eddb_id": null,
+  "government": "$government_anarchy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   },
+   {
+    "name": "UnderworldContact",
+    "name_lower": "underworldcontact"
+   }
+  ],
+  "state": "boom",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:46:53.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f238864ee4e985ee2739"
+  },
+  "market_id": "3224982272",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_industrial;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 332.41969,
+  "economy": "$economy_industrial;",
+  "name": "Medupe City",
+  "name_lower": "medupe city",
+  "system": "Cubeo",
+  "system_id": {
+   "$oid": "6b26f237864ee4e985ee2710"
+  },
+  "system_lower": "cubeo",
+  "allegiance": "empire",
+  "controlling_minor_faction": "prismatic imperium",
+  "controlling_minor_faction_cased": "Prismatic Imperium",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f237864ee4e985ee2716"
+  },
+  "eddb_id": null,
+  "government": "$government_patronage;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "none",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:47:16.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f239864ee4e985ee273a"
+  },
+  "market_id": "128017664",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_service;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 831.245136,
+  "economy": "$economy_service;",
+  "name": "Mars High",
+  "name_lower": "mars high",
+  "system": "Sol",
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2670"
+  },
+  "system_lower": "sol",
+  "allegiance": "federation",
+  "controlling_minor_faction": "sol workers' party",
+  "controlling_minor_faction_cased": "Sol Workers' Party",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee2673"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   }
+  ],
+  "state": "war",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:52:39.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f239864ee4e985ee273b"
+  },
+  "market_id": "128139000",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_extraction;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 134.027048,
+  "economy": "$economy_extraction;",
+  "name": "Cregglezone",
+  "name_lower": "cregglezone",
+  "system": "Wolf 397",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee2688"
+  },
+  "system_lower": "wolf 397",
+  "allegiance": "alliance",
+  "controlling_minor_faction": "wolf 406 transport & co",
+  "controlling_minor_faction_cased": "Wolf 406 Transport & Co",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee2689"
+  },
+  "eddb_id": null,
+  "government": "$government_corporate;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "expansion",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:49:49.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23a864ee4e985ee2743"
+  },
+  "market_id": "3222838784",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_extraction;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 31.830048,
+  "economy": "$economy_extraction;",
+  "name": "Al-Khujandi Enterprise",
+  "name_lower": "al-khujandi enterprise",
+  "system": "Muang",
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26d9"
+  },
+  "system_lower": "muang",
+  "allegiance": "independent",
+  "controlling_minor_faction": "the winged hussars",
+  "controlling_minor_faction_cased": "The Winged Hussars",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee2696"
+  },
+  "eddb_id": null,
+  "government": "$government_cooperative;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "blackmarket",
+    "name_lower": "blackmarket"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "materialtrader",
+    "name_lower": "materialtrader"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "expansion",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:51:28.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23a864ee4e985ee2744"
+  },
+  "market_id": "3230427648",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_refinery;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 199.306877,
+  "economy": "$economy_refinery;",
+  "name": "Stjepan Seljan Hub",
+  "name_lower": "stjepan seljan hub",
+  "system": "Laksak",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26b4"
+  },
+  "system_lower": "laksak",
+  "allegiance": "federation",
+  "controlling_minor_faction": "intergalactic nova republic",
+  "controlling_minor_faction_cased": "Intergalactic Nova Republic",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26bb"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "none",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T16:32:21.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23b864ee4e985ee2753"
+  },
+  "market_id": "3230769920",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_industrial;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 33.204092,
+  "economy": "$economy_industrial;",
+  "name": "Gabriel Dock",
+  "name_lower": "gabriel dock",
+  "system": "Haroingori",
+  "system_id": {
+   "$oid": "6b26f23a864ee4e985ee2745"
+  },
+  "system_lower": "haroingori",
+  "allegiance": "empire",
+  "controlling_minor_faction": "official haroingori defence force",
+  "controlling_minor_faction_cased": "Official Haroingori Defence Force",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23a864ee4e985ee2749"
+  },
+  "eddb_id": null,
+  "government": "$government_dictatorship;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "boom",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:09:56.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23b864ee4e985ee2754"
+  },
+  "market_id": "3224982528",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_industrial;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 425.073938,
+  "economy": "$economy_industrial;",
+  "name": "Adelman Station",
+  "name_lower": "adelman station",
+  "system": "Cubeo",
+  "system_id": {
+   "$oid": "6b26f237864ee4e985ee2710"
+  },
+  "system_lower": "cubeo",
+  "allegiance": "empire",
+  "controlling_minor_faction": "prismatic imperium",
+  "controlling_minor_faction_cased": "Prismatic Imperium",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f237864ee4e985ee2716"
+  },
+  "eddb_id": null,
+  "government": "$government_patronage;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "boom",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:55:15.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23b864ee4e985ee275d"
+  },
+  "market_id": "3224608768",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_industrial;",
+    "proportion": 0.77
+   },
+   {
+    "name": "$economy_extraction;",
+    "proportion": 0.23
+   }
+  ],
+  "distance_from_star": 113.918526,
+  "economy": "$economy_industrial;",
+  "name": "Felice Dock",
+  "name_lower": "felice dock",
+  "system": "Meene",
+  "system_id": {
+   "$oid": "6b26f23b864ee4e985ee2755"
+  },
+  "system_lower": "meene",
+  "allegiance": "independent",
+  "controlling_minor_faction": "brazilian league of pilots",
+  "controlling_minor_faction_cased": "Brazilian League of Pilots",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23b864ee4e985ee275b"
+  },
+  "eddb_id": null,
+  "government": "$government_confederacy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "ondockmission",
+    "name_lower": "ondockmission"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "boom",
+  "type": "bernal",
+  "updated_at": {
+   "$date": "2026-12-19T20:53:22.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23b864ee4e985ee275e"
+  },
+  "market_id": "128780753",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_refinery;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 1463.616833,
+  "economy": "$economy_refinery;",
+  "name": "Moore's Charm",
+  "name_lower": "moore's charm",
+  "system": "Luchtaine",
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee267c"
+  },
+  "system_lower": "luchtaine",
+  "allegiance": "independent",
+  "controlling_minor_faction": "ukraine colonist alliance",
+  "controlling_minor_faction_cased": "Ukraine Colonist Alliance",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee267d"
+  },
+  "eddb_id": null,
+  "government": "$government_corporate;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "modulepacks",
+    "name_lower": "modulepacks"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   }
+  ],
+  "state": "expansion",
+  "type": "asteroidbase",
+  "updated_at": {
+   "$date": "2026-12-19T21:00:10.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23c864ee4e985ee275f"
+  },
+  "market_id": "127000000",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_carrier;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 655.42021,
+  "economy": "$economy_carrier;",
+  "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
+  "name_lower": "$operations_counterattack_megaship_name:#index=1;",
+  "system": "Wolf 1060",
+  "system_id": {
+   "$oid": "6b26f23a864ee4e985ee274c"
+  },
+  "system_lower": "wolf 1060",
+  "allegiance": "independent",
+  "controlling_minor_faction": "sidewinder syndicate",
+  "controlling_minor_faction_cased": "Sidewinder Syndicate",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23a864ee4e985ee2751"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   }
+  ],
+  "state": "expansion",
+  "type": "surfacestation",
+  "updated_at": {
+   "$date": "2026-12-19T20:55:25.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23c864ee4e985ee2760"
+  },
+  "market_id": "3230427904",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_refinery;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 1282.111391,
+  "economy": "$economy_refinery;",
+  "name": "Rotsler Station",
+  "name_lower": "rotsler station",
+  "system": "Laksak",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26b4"
+  },
+  "system_lower": "laksak",
+  "allegiance": "federation",
+  "controlling_minor_faction": "intergalactic nova republic",
+  "controlling_minor_faction_cased": "Intergalactic Nova Republic",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26bb"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "none",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:55:42.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23d864ee4e985ee2773"
+  },
+  "market_id": "3229422592",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_refinery;",
+    "proportion": 0.76
+   },
+   {
+    "name": "$economy_extraction;",
+    "proportion": 0.24
+   }
+  ],
+  "distance_from_star": 650.443866,
+  "economy": "$economy_refinery;",
+  "name": "Pawelczyk Hangar",
+  "name_lower": "pawelczyk hangar",
+  "system": "Wolf 1060",
+  "system_id": {
+   "$oid": "6b26f23a864ee4e985ee274c"
+  },
+  "system_lower": "wolf 1060",
+  "allegiance": "independent",
+  "controlling_minor_faction": "sidewinder syndicate",
+  "controlling_minor_faction_cased": "Sidewinder Syndicate",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23a864ee4e985ee2751"
+  },
+  "eddb_id": null,
+  "government": "$government_democracy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "expansion",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T20:57:58.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23d864ee4e985ee2781"
+  },
+  "market_id": "128004608",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_agri;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 160.417414,
+  "economy": "$economy_agri;",
+  "name": "Vonarburg Co-operative",
+  "name_lower": "vonarburg co-operative",
+  "system": "Wyrd",
+  "system_id": {
+   "$oid": "6b26f238864ee4e985ee2731"
+  },
+  "system_lower": "wyrd",
+  "allegiance": "independent",
+  "controlling_minor_faction": "new pilots initiative",
+  "controlling_minor_faction_cased": "New Pilots Initiative",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee26f0"
+  },
+  "eddb_id": null,
+  "government": "$government_corporate;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "expansion",
+  "type": "orbis",
+  "updated_at": {
+   "$date": "2026-12-19T20:59:23.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23e864ee4e985ee2782"
+  },
+  "market_id": "128107512",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_agri;",
+    "proportion": 1
+   }
+  ],
+  "distance_from_star": 588.990532,
+  "economy": "$economy_agri;",
+  "name": "Austen Town Station",
+  "name_lower": "austen town station",
+  "system": "Arque",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26a4"
+  },
+  "system_lower": "arque",
+  "allegiance": "alliance",
+  "controlling_minor_faction": "alliance rapid-reaction corps",
+  "controlling_minor_faction_cased": "Alliance Rapid-reaction Corps",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26ab"
+  },
+  "eddb_id": null,
+  "government": "$government_cooperative;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "blackmarket",
+    "name_lower": "blackmarket"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "frontlinesolutions",
+    "name_lower": "frontlinesolutions"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "boom",
+  "type": "coriolis",
+  "updated_at": {
+   "$date": "2026-12-19T21:00:49.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23e864ee4e985ee2783"
+  },
+  "market_id": "3229552384",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_industrial;",
+    "proportion": 0.67
+   },
+   {
+    "name": "$economy_refinery;",
+    "proportion": 0.33
+   }
+  ],
+  "distance_from_star": 12308.321351,
+  "economy": "$economy_industrial;",
+  "name": "Evans Station",
+  "name_lower": "evans station",
+  "system": "Kuk",
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee2698"
+  },
+  "system_lower": "kuk",
+  "allegiance": "alliance",
+  "controlling_minor_faction": "terran colonial forces",
+  "controlling_minor_faction_cased": "Terran Colonial Forces",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee269e"
+  },
+  "eddb_id": null,
+  "government": "$government_confederacy;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "tuning",
+    "name_lower": "tuning"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "bartender",
+    "name_lower": "bartender"
+   },
+   {
+    "name": "pioneersupplies",
+    "name_lower": "pioneersupplies"
+   },
+   {
+    "name": "apexinterstellar",
+    "name_lower": "apexinterstellar"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "expansion",
+  "type": "outpost",
+  "updated_at": {
+   "$date": "2026-12-19T21:02:07.000Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23e864ee4e985ee2784"
+  },
+  "market_id": "4366114563",
+  "__v": 0,
+  "all_economies": [
+   {
+    "name": "$economy_military;",
+    "proportion": 1.2
+   },
+   {
+    "name": "$economy_hightech;",
+    "proportion": 0.35
+   },
+   {
+    "name": "$economy_tourism;",
+    "proportion": 0.25
+   },
+   {
+    "name": "$economy_service;",
+    "proportion": 0.1
+   },
+   {
+    "name": "$economy_industrial;",
+    "proportion": 0.05
+   },
+   {
+    "name": "$economy_agri;",
+    "proportion": 0.05
+   }
+  ],
+  "distance_from_star": 1685.464558,
+  "economy": "$economy_military;",
+  "name": "Alexander's Pride",
+  "name_lower": "alexander's pride",
+  "system": "D Carinae",
+  "system_id": {
+   "$oid": "6b26f23c864ee4e985ee2767"
+  },
+  "system_lower": "d carinae",
+  "allegiance": "independent",
+  "controlling_minor_faction": "urvasini revolutionary party",
+  "controlling_minor_faction_cased": "Urvasini Revolutionary Party",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23c864ee4e985ee2769"
+  },
+  "eddb_id": null,
+  "government": "$government_communism;",
+  "name_aliases": [],
+  "services": [
+   {
+    "name": "dock",
+    "name_lower": "dock"
+   },
+   {
+    "name": "autodock",
+    "name_lower": "autodock"
+   },
+   {
+    "name": "commodities",
+    "name_lower": "commodities"
+   },
+   {
+    "name": "contacts",
+    "name_lower": "contacts"
+   },
+   {
+    "name": "exploration",
+    "name_lower": "exploration"
+   },
+   {
+    "name": "missions",
+    "name_lower": "missions"
+   },
+   {
+    "name": "outfitting",
+    "name_lower": "outfitting"
+   },
+   {
+    "name": "crewlounge",
+    "name_lower": "crewlounge"
+   },
+   {
+    "name": "rearm",
+    "name_lower": "rearm"
+   },
+   {
+    "name": "refuel",
+    "name_lower": "refuel"
+   },
+   {
+    "name": "repair",
+    "name_lower": "repair"
+   },
+   {
+    "name": "shipyard",
+    "name_lower": "shipyard"
+   },
+   {
+    "name": "engineer",
+    "name_lower": "engineer"
+   },
+   {
+    "name": "missionsgenerated",
+    "name_lower": "missionsgenerated"
+   },
+   {
+    "name": "flightcontroller",
+    "name_lower": "flightcontroller"
+   },
+   {
+    "name": "stationoperations",
+    "name_lower": "stationoperations"
+   },
+   {
+    "name": "powerplay",
+    "name_lower": "powerplay"
+   },
+   {
+    "name": "searchrescue",
+    "name_lower": "searchrescue"
+   },
+   {
+    "name": "techBroker",
+    "name_lower": "techbroker"
+   },
+   {
+    "name": "stationMenu",
+    "name_lower": "stationmenu"
+   },
+   {
+    "name": "shop",
+    "name_lower": "shop"
+   },
+   {
+    "name": "livery",
+    "name_lower": "livery"
+   },
+   {
+    "name": "socialspace",
+    "name_lower": "socialspace"
+   },
+   {
+    "name": "vistagenomics",
+    "name_lower": "vistagenomics"
+   },
+   {
+    "name": "registeringcolonisation",
+    "name_lower": "registeringcolonisation"
+   }
+  ],
+  "state": "none",
+  "type": "dodec",
+  "updated_at": {
+   "$date": "2026-12-19T21:02:48.000Z"
+  }
+ }
+]

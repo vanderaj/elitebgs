@@ -1,0 +1,3904 @@
+[
+ {
+  "_id": {
+   "$oid": "6b26f2326a7c9c7dea7bcc8a"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:33:29.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_low;",
+  "population": 6969023,
+  "controlling_minor_faction_cased": "Jaques",
+  "controlling_minor_faction": "jaques",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f232864ee4e985ee265b"
+  },
+  "factions": [
+   {
+    "name": "Jaques",
+    "name_lower": "jaques",
+    "faction_id": {
+     "$oid": "6b26f232864ee4e985ee265b"
+    }
+   },
+   {
+    "name": "Colonia Council",
+    "name_lower": "colonia council",
+    "faction_id": {
+     "$oid": "6b26f232864ee4e985ee265c"
+    }
+   },
+   {
+    "name": "People of Colonia",
+    "name_lower": "people of colonia",
+    "faction_id": {
+     "$oid": "6b26f232864ee4e985ee265d"
+    }
+   },
+   {
+    "name": "Holloway Bioscience Institute",
+    "name_lower": "holloway bioscience institute",
+    "faction_id": {
+     "$oid": "6b26f232864ee4e985ee265e"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f232864ee4e985ee265a"
+  },
+  "system_name": "Colonia",
+  "system_name_lower": "colonia",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2336a7c9c7dea7bccd6"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:33:36.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_democracy;",
+  "allegiance": "alliance",
+  "state": "expansion",
+  "security": "$system_security_high;",
+  "population": 14900167328,
+  "controlling_minor_faction_cased": "Alioth Independents",
+  "controlling_minor_faction": "alioth independents",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee2663"
+  },
+  "factions": [
+   {
+    "name": "Turner Research Group",
+    "name_lower": "turner research group",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2661"
+    }
+   },
+   {
+    "name": "Sirius Corporation",
+    "name_lower": "sirius corporation",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2662"
+    }
+   },
+   {
+    "name": "Alioth Independents",
+    "name_lower": "alioth independents",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2663"
+    }
+   },
+   {
+    "name": "Natural Growth Party",
+    "name_lower": "natural growth party",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2665"
+    }
+   },
+   {
+    "name": "Alioth Pro-Alliance Group",
+    "name_lower": "alioth pro-alliance group",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2666"
+    }
+   },
+   {
+    "name": "Independent Constitution Party",
+    "name_lower": "independent constitution party",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2664"
+    }
+   },
+   {
+    "name": "Alioth Council",
+    "name_lower": "alioth council",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2667"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2660"
+  },
+  "system_name": "Alioth",
+  "system_name_lower": "alioth",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2336a7c9c7dea7bcd15"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:33:46.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_medium;",
+  "population": 8446925473,
+  "controlling_minor_faction_cased": "Celestial Light Brigade",
+  "controlling_minor_faction": "celestial light brigade",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee266e"
+  },
+  "factions": [
+   {
+    "name": "Lambda-1 Tucanae Citizen's Party",
+    "name_lower": "lambda-1 tucanae citizen's party",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2669"
+    }
+   },
+   {
+    "name": "Lambda-1 Tucanae Industry",
+    "name_lower": "lambda-1 tucanae industry",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee266b"
+    }
+   },
+   {
+    "name": "Lambda-1 Tucanae Organisation",
+    "name_lower": "lambda-1 tucanae organisation",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee266a"
+    }
+   },
+   {
+    "name": "Lambda-1 Tucanae Progressive Party",
+    "name_lower": "lambda-1 tucanae progressive party",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee266c"
+    }
+   },
+   {
+    "name": "Raiders of Lambda-1 Tucanae",
+    "name_lower": "raiders of lambda-1 tucanae",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee266d"
+    }
+   },
+   {
+    "name": "Celestial Light Brigade",
+    "name_lower": "celestial light brigade",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee266e"
+    }
+   },
+   {
+    "name": "Twin Stars Industries",
+    "name_lower": "twin stars industries",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee266f"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2668"
+  },
+  "system_name": "Lambda-1 Tucanae",
+  "system_name_lower": "lambda-1 tucanae",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2336a7c9c7dea7bcd57"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:33:48.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_democracy;",
+  "allegiance": "federation",
+  "state": "expansion",
+  "security": "$system_security_high;",
+  "population": 18320926115,
+  "controlling_minor_faction_cased": "Mother Gaia",
+  "controlling_minor_faction": "mother gaia",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee2672"
+  },
+  "factions": [
+   {
+    "name": "Federal Congress",
+    "name_lower": "federal congress",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2671"
+    }
+   },
+   {
+    "name": "Sol Workers' Party",
+    "name_lower": "sol workers' party",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2673"
+    }
+   },
+   {
+    "name": "Sol Constitution Party",
+    "name_lower": "sol constitution party",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2674"
+    }
+   },
+   {
+    "name": "Mother Gaia",
+    "name_lower": "mother gaia",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2672"
+    }
+   },
+   {
+    "name": "Sol Nationalists",
+    "name_lower": "sol nationalists",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2675"
+    }
+   },
+   {
+    "name": "Aegis Core",
+    "name_lower": "aegis core",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2676"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2670"
+  },
+  "system_name": "Sol",
+  "system_name_lower": "sol",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2336a7c9c7dea7bcd80"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:33:48.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_democracy;",
+  "allegiance": "independent",
+  "state": "civilunrest",
+  "security": "$system_security_high;",
+  "population": 17691345,
+  "controlling_minor_faction_cased": "Values Party of Velniat",
+  "controlling_minor_faction": "values party of velniat",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee2679"
+  },
+  "factions": [
+   {
+    "name": "Deep Space Clan",
+    "name_lower": "deep space clan",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee267a"
+    }
+   },
+   {
+    "name": "Values Party of Velniat",
+    "name_lower": "values party of velniat",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2679"
+    }
+   },
+   {
+    "name": "Epsilon Fornacis Raiders",
+    "name_lower": "epsilon fornacis raiders",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2678"
+    }
+   },
+   {
+    "name": "14 i Orionis Vision Systems",
+    "name_lower": "14 i orionis vision systems",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee267b"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2677"
+  },
+  "system_name": "Col 285 Sector LB-W c2-18",
+  "system_name_lower": "col 285 sector lb-w c2-18",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2336a7c9c7dea7bcdcd"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:34:15.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_corporate;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_low;",
+  "population": 3922646,
+  "controlling_minor_faction_cased": "Ukraine Colonist Alliance",
+  "controlling_minor_faction": "ukraine colonist alliance",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee267d"
+  },
+  "factions": [
+   {
+    "name": "Ukraine Colonist Alliance",
+    "name_lower": "ukraine colonist alliance",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee267d"
+    }
+   },
+   {
+    "name": "Pioneers and eXplorers",
+    "name_lower": "pioneers and explorers",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee267f"
+    }
+   },
+   {
+    "name": "Colonia Co-operative",
+    "name_lower": "colonia co-operative",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2680"
+    }
+   },
+   {
+    "name": "Luchtaine Forge",
+    "name_lower": "luchtaine forge",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee267e"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f233864ee4e985ee267f"
+     },
+     "name": "Pioneers and eXplorers",
+     "name_lower": "pioneers and explorers",
+     "station_id": null,
+     "stake": "Deshpande Mining Station",
+     "stake_lower": "deshpande mining station",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f233864ee4e985ee267e"
+     },
+     "name": "Luchtaine Forge",
+     "name_lower": "luchtaine forge",
+     "station_id": null,
+     "stake": "Colley Drilling Hub",
+     "stake_lower": "colley drilling hub",
+     "days_won": 2
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee267c"
+  },
+  "system_name": "Luchtaine",
+  "system_name_lower": "luchtaine",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bcdf8"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:34:56.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_patronage;",
+  "allegiance": "empire",
+  "state": "boom",
+  "security": "$system_security_high;",
+  "population": 5327370,
+  "controlling_minor_faction_cased": "The Dark Armada",
+  "controlling_minor_faction": "the dark armada",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee2687"
+  },
+  "factions": [
+   {
+    "name": "Workers of Manite Labour Union",
+    "name_lower": "workers of manite labour union",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2682"
+    }
+   },
+   {
+    "name": "Manite Defence Force",
+    "name_lower": "manite defence force",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2683"
+    }
+   },
+   {
+    "name": "Manite Inc",
+    "name_lower": "manite inc",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2684"
+    }
+   },
+   {
+    "name": "Manite Blue Brothers",
+    "name_lower": "manite blue brothers",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2685"
+    }
+   },
+   {
+    "name": "Defence Party of Manite",
+    "name_lower": "defence party of manite",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2686"
+    }
+   },
+   {
+    "name": "The Dark Armada",
+    "name_lower": "the dark armada",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2687"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee2681"
+  },
+  "system_name": "Manite",
+  "system_name_lower": "manite",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bce34"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:34:57.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_corporate;",
+  "allegiance": "alliance",
+  "state": "expansion",
+  "security": "$system_security_medium;",
+  "population": 351227,
+  "controlling_minor_faction_cased": "Wolf 406 Transport & Co",
+  "controlling_minor_faction": "wolf 406 transport & co",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee2689"
+  },
+  "factions": [
+   {
+    "name": "89 Leonis Republic Party",
+    "name_lower": "89 leonis republic party",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee268b"
+    }
+   },
+   {
+    "name": "Wolf 406 Transport & Co",
+    "name_lower": "wolf 406 transport & co",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2689"
+    }
+   },
+   {
+    "name": "Wolf 397 Independents",
+    "name_lower": "wolf 397 independents",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee268a"
+    }
+   },
+   {
+    "name": "Blue Fortune Organisation",
+    "name_lower": "blue fortune organisation",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee268c"
+    }
+   },
+   {
+    "name": "Cartel of Wolf 397",
+    "name_lower": "cartel of wolf 397",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee268d"
+    }
+   },
+   {
+    "name": "Wolf 397 Dominion",
+    "name_lower": "wolf 397 dominion",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee268e"
+    }
+   },
+   {
+    "name": "Social Wolf 397 Progressive Party",
+    "name_lower": "social wolf 397 progressive party",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee268f"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee268b"
+     },
+     "name": "89 Leonis Republic Party",
+     "name_lower": "89 leonis republic party",
+     "station_id": null,
+     "stake": "Gibson Prospect",
+     "stake_lower": "gibson prospect",
+     "days_won": 3
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee268e"
+     },
+     "name": "Wolf 397 Dominion",
+     "name_lower": "wolf 397 dominion",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 3
+    }
+   },
+   {
+    "type": "election",
+    "status": "pending",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee268a"
+     },
+     "name": "Wolf 397 Independents",
+     "name_lower": "wolf 397 independents",
+     "station_id": null,
+     "stake": "Asire Legacy",
+     "stake_lower": "asire legacy",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee268f"
+     },
+     "name": "Social Wolf 397 Progressive Party",
+     "name_lower": "social wolf 397 progressive party",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 0
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee2688"
+  },
+  "system_name": "Wolf 397",
+  "system_name_lower": "wolf 397",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bce67"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:35:04.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_medium;",
+  "population": 1302928317,
+  "controlling_minor_faction_cased": "The Winged Hussars",
+  "controlling_minor_faction": "the winged hussars",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee2696"
+  },
+  "factions": [
+   {
+    "name": "HIP 115888 Transport Inc",
+    "name_lower": "hip 115888 transport inc",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2691"
+    }
+   },
+   {
+    "name": "Kamitra Empire Pact",
+    "name_lower": "kamitra empire pact",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2692"
+    }
+   },
+   {
+    "name": "Kamitra Crimson United Ltd",
+    "name_lower": "kamitra crimson united ltd",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2693"
+    }
+   },
+   {
+    "name": "United Kamitra Independents",
+    "name_lower": "united kamitra independents",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2694"
+    }
+   },
+   {
+    "name": "Kamitra Gold General Company",
+    "name_lower": "kamitra gold general company",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2695"
+    }
+   },
+   {
+    "name": "The Winged Hussars",
+    "name_lower": "the winged hussars",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2696"
+    }
+   },
+   {
+    "name": "Traditional Kamitra Freedom Party",
+    "name_lower": "traditional kamitra freedom party",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2697"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee2690"
+  },
+  "system_name": "Kamitra",
+  "system_name_lower": "kamitra",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bce9a"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:35:05.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_confederacy;",
+  "allegiance": "alliance",
+  "state": "expansion",
+  "security": "$system_security_high;",
+  "population": 60950917,
+  "controlling_minor_faction_cased": "Terran Colonial Forces",
+  "controlling_minor_faction": "terran colonial forces",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee269e"
+  },
+  "factions": [
+   {
+    "name": "Social Kuk Liberals",
+    "name_lower": "social kuk liberals",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee269a"
+    }
+   },
+   {
+    "name": "Kuk Jet Comms & Co",
+    "name_lower": "kuk jet comms & co",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee269f"
+    }
+   },
+   {
+    "name": "Kuk Bureau",
+    "name_lower": "kuk bureau",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee269c"
+    }
+   },
+   {
+    "name": "Kuk Silver Fortune Company",
+    "name_lower": "kuk silver fortune company",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee269d"
+    }
+   },
+   {
+    "name": "Terran Colonial Forces",
+    "name_lower": "terran colonial forces",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee269e"
+    }
+   },
+   {
+    "name": "Perez Ring Brewery",
+    "name_lower": "perez ring brewery",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee269b"
+    }
+   },
+   {
+    "name": "Order of Kuk",
+    "name_lower": "order of kuk",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2699"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee2698"
+  },
+  "system_name": "Kuk",
+  "system_name_lower": "kuk",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bcedb"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:34:00.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "infrastructurefailure",
+  "security": "$system_security_high;",
+  "population": 92071049,
+  "controlling_minor_faction_cased": "Elite Fleet Republican Consortium",
+  "controlling_minor_faction": "elite fleet republican consortium",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26a3"
+  },
+  "factions": [
+   {
+    "name": "LHS 411 Republic Party",
+    "name_lower": "lhs 411 republic party",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a2"
+    }
+   },
+   {
+    "name": "Nobles of Dagr",
+    "name_lower": "nobles of dagr",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a1"
+    }
+   },
+   {
+    "name": "Elite Fleet Republican Consortium",
+    "name_lower": "elite fleet republican consortium",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a3"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26a0"
+  },
+  "system_name": "Veren's Stop",
+  "system_name_lower": "veren's stop",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bcf11"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:35:26.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "alliance",
+  "state": "boom",
+  "security": "$system_security_low;",
+  "population": 111849,
+  "controlling_minor_faction_cased": "Alliance Rapid-reaction Corps",
+  "controlling_minor_faction": "alliance rapid-reaction corps",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26ab"
+  },
+  "factions": [
+   {
+    "name": "Arque Commodities",
+    "name_lower": "arque commodities",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a5"
+    }
+   },
+   {
+    "name": "Uniting Arque",
+    "name_lower": "uniting arque",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a6"
+    }
+   },
+   {
+    "name": "The Dark Wheel",
+    "name_lower": "the dark wheel",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a7"
+    }
+   },
+   {
+    "name": "Arque Blue Posse",
+    "name_lower": "arque blue posse",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a9"
+    }
+   },
+   {
+    "name": "The Silverbacks",
+    "name_lower": "the silverbacks",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a8"
+    }
+   },
+   {
+    "name": "Federal Reclamation Co",
+    "name_lower": "federal reclamation co",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26aa"
+    }
+   },
+   {
+    "name": "Alliance Rapid-reaction Corps",
+    "name_lower": "alliance rapid-reaction corps",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26ab"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26a5"
+     },
+     "name": "Arque Commodities",
+     "name_lower": "arque commodities",
+     "station_id": null,
+     "stake": "Nightingale Astrophysics Lab",
+     "stake_lower": "nightingale astrophysics lab",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26a9"
+     },
+     "name": "Arque Blue Posse",
+     "name_lower": "arque blue posse",
+     "station_id": null,
+     "stake": "Rosewell Hydroponics Holding",
+     "stake_lower": "rosewell hydroponics holding",
+     "days_won": 3
+    }
+   },
+   {
+    "type": "war",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26a6"
+     },
+     "name": "Uniting Arque",
+     "name_lower": "uniting arque",
+     "station_id": null,
+     "stake": "Fujimoto Extraction Hub",
+     "stake_lower": "fujimoto extraction hub",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26aa"
+     },
+     "name": "Federal Reclamation Co",
+     "name_lower": "federal reclamation co",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 1
+    }
+   },
+   {
+    "type": "election",
+    "status": "",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26a7"
+     },
+     "name": "The Dark Wheel",
+     "name_lower": "the dark wheel",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26a8"
+     },
+     "name": "The Silverbacks",
+     "name_lower": "the silverbacks",
+     "station_id": null,
+     "stake": "Zoungrana Prospecting",
+     "stake_lower": "zoungrana prospecting",
+     "days_won": 4
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26a4"
+  },
+  "system_name": "Arque",
+  "system_name_lower": "arque",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bcf42"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:35:28.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_patronage;",
+  "allegiance": "empire",
+  "state": "boom",
+  "security": "$system_security_high;",
+  "population": 7774951,
+  "controlling_minor_faction_cased": "Nut Empire League",
+  "controlling_minor_faction": "nut empire league",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26b1"
+  },
+  "factions": [
+   {
+    "name": "Ambirikar Imperial Society",
+    "name_lower": "ambirikar imperial society",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26b0"
+    }
+   },
+   {
+    "name": "Nut Empire League",
+    "name_lower": "nut empire league",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26b1"
+    }
+   },
+   {
+    "name": "Nut Services",
+    "name_lower": "nut services",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26ae"
+    }
+   },
+   {
+    "name": "Green Party of Nut",
+    "name_lower": "green party of nut",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26af"
+    }
+   },
+   {
+    "name": "Nut Bureau",
+    "name_lower": "nut bureau",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26b2"
+    }
+   },
+   {
+    "name": "The Aces Association",
+    "name_lower": "the aces association",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26ad"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26ae"
+     },
+     "name": "Nut Services",
+     "name_lower": "nut services",
+     "station_id": null,
+     "stake": "Serre Platform",
+     "stake_lower": "serre platform",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26af"
+     },
+     "name": "Green Party of Nut",
+     "name_lower": "green party of nut",
+     "station_id": null,
+     "stake": "Shavyrin Station",
+     "stake_lower": "shavyrin station",
+     "days_won": 2
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26ac"
+  },
+  "system_name": "Nut",
+  "system_name_lower": "nut",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bcf7a"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:35:48.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_democracy;",
+  "allegiance": "federation",
+  "state": "none",
+  "security": "$system_security_high;",
+  "population": 11126843580,
+  "controlling_minor_faction_cased": "Intergalactic Nova Republic",
+  "controlling_minor_faction": "intergalactic nova republic",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26bb"
+  },
+  "factions": [
+   {
+    "name": "Laksak Liberals",
+    "name_lower": "laksak liberals",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26b5"
+    }
+   },
+   {
+    "name": "Union of Kigana Coalition",
+    "name_lower": "union of kigana coalition",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26b6"
+    }
+   },
+   {
+    "name": "Laksak Ltd",
+    "name_lower": "laksak ltd",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26b8"
+    }
+   },
+   {
+    "name": "Dominion of Laksak",
+    "name_lower": "dominion of laksak",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26b9"
+    }
+   },
+   {
+    "name": "Blue Galactic PLC",
+    "name_lower": "blue galactic plc",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26b7"
+    }
+   },
+   {
+    "name": "Laksak Gold Mafia",
+    "name_lower": "laksak gold mafia",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26ba"
+    }
+   },
+   {
+    "name": "Intergalactic Nova Republic",
+    "name_lower": "intergalactic nova republic",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26bb"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26b4"
+  },
+  "system_name": "Laksak",
+  "system_name_lower": "laksak",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bcfac"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:34:43.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_democracy;",
+  "allegiance": "pilotsfederation",
+  "state": "none",
+  "security": "$system_security_high;",
+  "population": 85287324,
+  "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
+  "controlling_minor_faction": "pilots' federation local branch",
+  "controlling_minor_faction_id": null,
+  "factions": [
+   {
+    "name": "Fire Lotus Coalition",
+    "name_lower": "fire lotus coalition",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26bd"
+    }
+   },
+   {
+    "name": "Sorbago Mastopolos Mining Inc",
+    "name_lower": "sorbago mastopolos mining inc",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26be"
+    }
+   },
+   {
+    "name": "LTT 4487 Industry",
+    "name_lower": "ltt 4487 industry",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26c0"
+    }
+   },
+   {
+    "name": "Future of Arro Naga",
+    "name_lower": "future of arro naga",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26bf"
+    }
+   },
+   {
+    "name": "The Dark Wheel",
+    "name_lower": "the dark wheel",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a7"
+    }
+   },
+   {
+    "name": "Gallant Investment Brokers",
+    "name_lower": "gallant investment brokers",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26c1"
+    }
+   },
+   {
+    "name": "Los Chupacabras",
+    "name_lower": "los chupacabras",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26c2"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26bc"
+  },
+  "system_name": "Shinrarta Dezhra",
+  "system_name_lower": "shinrarta dezhra",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2346a7c9c7dea7bcfe0"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:35:57.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_democracy;",
+  "allegiance": "independent",
+  "state": "boom",
+  "security": "$system_security_medium;",
+  "population": 10326175,
+  "controlling_minor_faction_cased": "EXO",
+  "controlling_minor_faction": "exo",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26c9"
+  },
+  "factions": [
+   {
+    "name": "Diaguandri Interstellar",
+    "name_lower": "diaguandri interstellar",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26c7"
+    }
+   },
+   {
+    "name": "Natural Diaguandri Regulatory State",
+    "name_lower": "natural diaguandri regulatory state",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26c8"
+    }
+   },
+   {
+    "name": "Cartel of Diaguandri",
+    "name_lower": "cartel of diaguandri",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26c6"
+    }
+   },
+   {
+    "name": "Revolutionary Party of Diaguandri",
+    "name_lower": "revolutionary party of diaguandri",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26c5"
+    }
+   },
+   {
+    "name": "The Brotherhood of the Dark Circle",
+    "name_lower": "the brotherhood of the dark circle",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26ca"
+    }
+   },
+   {
+    "name": "Ukrainian Pilots Federation",
+    "name_lower": "ukrainian pilots federation",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26c4"
+    }
+   },
+   {
+    "name": "EXO",
+    "name_lower": "exo",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26c9"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26c7"
+     },
+     "name": "Diaguandri Interstellar",
+     "name_lower": "diaguandri interstellar",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f234864ee4e985ee26c5"
+     },
+     "name": "Revolutionary Party of Diaguandri",
+     "name_lower": "revolutionary party of diaguandri",
+     "station_id": null,
+     "stake": "Emeagwali's Rest",
+     "stake_lower": "emeagwali's rest",
+     "days_won": 3
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f234864ee4e985ee26c3"
+  },
+  "system_name": "Diaguandri",
+  "system_name_lower": "diaguandri",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2356a7c9c7dea7bd02a"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:36:22.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_democracy;",
+  "allegiance": "independent",
+  "state": "none",
+  "security": "$system_security_low;",
+  "population": 50671,
+  "controlling_minor_faction_cased": "The Dark Wheel",
+  "controlling_minor_faction": "the dark wheel",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26a7"
+  },
+  "factions": [
+   {
+    "name": "Workers of Wolf 629 Alliance",
+    "name_lower": "workers of wolf 629 alliance",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26cf"
+    }
+   },
+   {
+    "name": "The Dark Wheel",
+    "name_lower": "the dark wheel",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a7"
+    }
+   },
+   {
+    "name": "Wolf 629 Crimson Family",
+    "name_lower": "wolf 629 crimson family",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26ce"
+    }
+   },
+   {
+    "name": "Wolf 636 Silver United Group",
+    "name_lower": "wolf 636 silver united group",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26cd"
+    }
+   },
+   {
+    "name": "Wolf 629 & Co",
+    "name_lower": "wolf 629 & co",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d0"
+    }
+   },
+   {
+    "name": "Elite Rebel Force",
+    "name_lower": "elite rebel force",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26cc"
+    }
+   },
+   {
+    "name": "Hutton Orbital Truckers Co-Operative",
+    "name_lower": "hutton orbital truckers co-operative",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d1"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26cf"
+     },
+     "name": "Workers of Wolf 629 Alliance",
+     "name_lower": "workers of wolf 629 alliance",
+     "station_id": null,
+     "stake": "Grunsfeld Plant",
+     "stake_lower": "grunsfeld plant",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26d0"
+     },
+     "name": "Wolf 629 & Co",
+     "name_lower": "wolf 629 & co",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 0
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26cb"
+  },
+  "system_name": "Wolf 629",
+  "system_name_lower": "wolf 629",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2356a7c9c7dea7bd05b"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:36:24.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_theocracy;",
+  "allegiance": "federation",
+  "state": "civilwar",
+  "security": "$system_security_high;",
+  "population": 18005666,
+  "controlling_minor_faction_cased": "Hidden Tradition",
+  "controlling_minor_faction": "hidden tradition",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f235864ee4e985ee26d8"
+  },
+  "factions": [
+   {
+    "name": "New Kali Law Party",
+    "name_lower": "new kali law party",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d4"
+    }
+   },
+   {
+    "name": "Blue Netcoms Ltd",
+    "name_lower": "blue netcoms ltd",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d3"
+    }
+   },
+   {
+    "name": "Green Party of Kali",
+    "name_lower": "green party of kali",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d6"
+    }
+   },
+   {
+    "name": "Kali Purple Organisation",
+    "name_lower": "kali purple organisation",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d7"
+    }
+   },
+   {
+    "name": "Kali First",
+    "name_lower": "kali first",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d5"
+    }
+   },
+   {
+    "name": "Hidden Tradition",
+    "name_lower": "hidden tradition",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d8"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26d3"
+     },
+     "name": "Blue Netcoms Ltd",
+     "name_lower": "blue netcoms ltd",
+     "station_id": null,
+     "stake": "Hoffman Station",
+     "stake_lower": "hoffman station",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26d8"
+     },
+     "name": "Hidden Tradition",
+     "name_lower": "hidden tradition",
+     "station_id": null,
+     "stake": "Kolmogorov City",
+     "stake_lower": "kolmogorov city",
+     "days_won": 3
+    }
+   },
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26d7"
+     },
+     "name": "Kali Purple Organisation",
+     "name_lower": "kali purple organisation",
+     "station_id": null,
+     "stake": "Golden Loch Health Club",
+     "stake_lower": "golden loch health club",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26d5"
+     },
+     "name": "Kali First",
+     "name_lower": "kali first",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 0
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26d2"
+  },
+  "system_name": "Kali",
+  "system_name_lower": "kali",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2356a7c9c7dea7bd0a4"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:22:53.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_low;",
+  "population": 6260419,
+  "controlling_minor_faction_cased": "The Winged Hussars",
+  "controlling_minor_faction": "the winged hussars",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee2696"
+  },
+  "factions": [
+   {
+    "name": "New Muang Defence Force",
+    "name_lower": "new muang defence force",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26dd"
+    }
+   },
+   {
+    "name": "Muang Blue Creative Corporation",
+    "name_lower": "muang blue creative corporation",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26da"
+    }
+   },
+   {
+    "name": "Muang Constitution Party",
+    "name_lower": "muang constitution party",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26dc"
+    }
+   },
+   {
+    "name": "Amsitia Holdings",
+    "name_lower": "amsitia holdings",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26db"
+    }
+   },
+   {
+    "name": "Independent Muang Progressive Party",
+    "name_lower": "independent muang progressive party",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26de"
+    }
+   },
+   {
+    "name": "The Winged Hussars",
+    "name_lower": "the winged hussars",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2696"
+    }
+   },
+   {
+    "name": "Muang Gold Posse",
+    "name_lower": "muang gold posse",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26df"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26dd"
+     },
+     "name": "New Muang Defence Force",
+     "name_lower": "new muang defence force",
+     "station_id": null,
+     "stake": "Morgan Terminal",
+     "stake_lower": "morgan terminal",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26db"
+     },
+     "name": "Amsitia Holdings",
+     "name_lower": "amsitia holdings",
+     "station_id": null,
+     "stake": "Hyakutake Settlement",
+     "stake_lower": "hyakutake settlement",
+     "days_won": 2
+    }
+   },
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26da"
+     },
+     "name": "Muang Blue Creative Corporation",
+     "name_lower": "muang blue creative corporation",
+     "station_id": null,
+     "stake": "Fuentes Horticultural Collection",
+     "stake_lower": "fuentes horticultural collection",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26dc"
+     },
+     "name": "Muang Constitution Party",
+     "name_lower": "muang constitution party",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 2
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26d9"
+  },
+  "system_name": "Muang",
+  "system_name_lower": "muang",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2356a7c9c7dea7bd15d"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:37:54.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_corporate;",
+  "allegiance": "independent",
+  "state": "civilunrest",
+  "security": "$system_security_low;",
+  "population": 150000,
+  "controlling_minor_faction_cased": "Rackham Capital Investments",
+  "controlling_minor_faction": "rackham capital investments",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f235864ee4e985ee26e4"
+  },
+  "factions": [
+   {
+    "name": "Rackham Capital Investments",
+    "name_lower": "rackham capital investments",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26e4"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26e3"
+  },
+  "system_name": "HIP 58832",
+  "system_name_lower": "hip 58832",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2356a7c9c7dea7bd1bf"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:38:49.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_feudal;",
+  "allegiance": "alliance",
+  "state": "expansion",
+  "security": "$system_security_low;",
+  "population": 320097,
+  "controlling_minor_faction_cased": "Nobles of Dagr",
+  "controlling_minor_faction": "nobles of dagr",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee26a1"
+  },
+  "factions": [
+   {
+    "name": "Liberals of Togher",
+    "name_lower": "liberals of togher",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26e8"
+    }
+   },
+   {
+    "name": "WISE 1800+0134 Blue Energy Inc",
+    "name_lower": "wise 1800+0134 blue energy inc",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26e9"
+    }
+   },
+   {
+    "name": "Values Party of Wolf 636",
+    "name_lower": "values party of wolf 636",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26ea"
+    }
+   },
+   {
+    "name": "Nobles of Dagr",
+    "name_lower": "nobles of dagr",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee26a1"
+    }
+   },
+   {
+    "name": "Wolf 636 Silver United Group",
+    "name_lower": "wolf 636 silver united group",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26cd"
+    }
+   },
+   {
+    "name": "Noblemen of LHS 463",
+    "name_lower": "noblemen of lhs 463",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26eb"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26e7"
+  },
+  "system_name": "Core Sys Sector QT-R b4-6",
+  "system_name_lower": "core sys sector qt-r b4-6",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2366a7c9c7dea7bd25c"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:39:55.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "none",
+  "security": "$system_security_high;",
+  "population": 266315509,
+  "controlling_minor_faction_cased": "Co-op of Omana",
+  "controlling_minor_faction": "co-op of omana",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee26ef"
+  },
+  "factions": [
+   {
+    "name": "Official HIP 35661 Regulatory State",
+    "name_lower": "official hip 35661 regulatory state",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f1"
+    }
+   },
+   {
+    "name": "Co-op of Omana",
+    "name_lower": "co-op of omana",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26ef"
+    }
+   },
+   {
+    "name": "New Pilots Initiative",
+    "name_lower": "new pilots initiative",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f0"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f236864ee4e985ee26ee"
+  },
+  "system_name": "Omega Carinae",
+  "system_name_lower": "omega carinae",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2366a7c9c7dea7bd277"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:39:52.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_feudal;",
+  "allegiance": "independent",
+  "state": "boom",
+  "security": "$system_security_low;",
+  "population": 2506848,
+  "controlling_minor_faction_cased": "Zugen Dynasty",
+  "controlling_minor_faction": "zugen dynasty",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee26f5"
+  },
+  "factions": [
+   {
+    "name": "Liberals of Fusang",
+    "name_lower": "liberals of fusang",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f4"
+    }
+   },
+   {
+    "name": "Zugen Dynasty",
+    "name_lower": "zugen dynasty",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f5"
+    }
+   },
+   {
+    "name": "Lokitaka Mu Ltd",
+    "name_lower": "lokitaka mu ltd",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f3"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f236864ee4e985ee26f2"
+  },
+  "system_name": "Core Sys Sector SO-R b4-5",
+  "system_name_lower": "core sys sector so-r b4-5",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2366a7c9c7dea7bd2bb"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:40:09.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_corporate;",
+  "allegiance": "empire",
+  "state": "none",
+  "security": "$system_security_low;",
+  "population": 54593,
+  "controlling_minor_faction_cased": "BFNF Solutions",
+  "controlling_minor_faction": "bfnf solutions",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee26fd"
+  },
+  "factions": [
+   {
+    "name": "Iota-2 Fornacis Industries",
+    "name_lower": "iota-2 fornacis industries",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f8"
+    }
+   },
+   {
+    "name": "Lactonacaya Empire League",
+    "name_lower": "lactonacaya empire league",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26fa"
+    }
+   },
+   {
+    "name": "Uniting Iota-2 Fornacis",
+    "name_lower": "uniting iota-2 fornacis",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26fc"
+    }
+   },
+   {
+    "name": "Iota-2 Fornacis Hand Gang",
+    "name_lower": "iota-2 fornacis hand gang",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f9"
+    }
+   },
+   {
+    "name": "Lords of CD-36 874",
+    "name_lower": "lords of cd-36 874",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26fb"
+    }
+   },
+   {
+    "name": "People's Iota-2 Fornacis Confederation",
+    "name_lower": "people's iota-2 fornacis confederation",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f7"
+    }
+   },
+   {
+    "name": "BFNF Solutions",
+    "name_lower": "bfnf solutions",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26fd"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f236864ee4e985ee26f6"
+  },
+  "system_name": "Iota-2 Fornacis",
+  "system_name_lower": "iota-2 fornacis",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2366a7c9c7dea7bd302"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:40:19.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_feudal;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_high;",
+  "population": 31778844,
+  "controlling_minor_faction_cased": "Ryders of the Void",
+  "controlling_minor_faction": "ryders of the void",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee2702"
+  },
+  "factions": [
+   {
+    "name": "Independent Deciat Green Party",
+    "name_lower": "independent deciat green party",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee2700"
+    }
+   },
+   {
+    "name": "Windri & Co",
+    "name_lower": "windri & co",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee2703"
+    }
+   },
+   {
+    "name": "Deciat Flag",
+    "name_lower": "deciat flag",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee2706"
+    }
+   },
+   {
+    "name": "Deciat Corp.",
+    "name_lower": "deciat corp.",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee2701"
+    }
+   },
+   {
+    "name": "Deciat Blue Dragons",
+    "name_lower": "deciat blue dragons",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee2704"
+    }
+   },
+   {
+    "name": "Ryders of the Void",
+    "name_lower": "ryders of the void",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee2702"
+    }
+   },
+   {
+    "name": "Excellence Proven In Combat",
+    "name_lower": "excellence proven in combat",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee2705"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f236864ee4e985ee2700"
+     },
+     "name": "Independent Deciat Green Party",
+     "name_lower": "independent deciat green party",
+     "station_id": null,
+     "stake": "Carson Hub",
+     "stake_lower": "carson hub",
+     "days_won": 3
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f236864ee4e985ee2703"
+     },
+     "name": "Windri & Co",
+     "name_lower": "windri & co",
+     "station_id": null,
+     "stake": "Alonso Cultivation Estate",
+     "stake_lower": "alonso cultivation estate",
+     "days_won": 3
+    }
+   },
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f236864ee4e985ee2706"
+     },
+     "name": "Deciat Flag",
+     "name_lower": "deciat flag",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f236864ee4e985ee2701"
+     },
+     "name": "Deciat Corp.",
+     "name_lower": "deciat corp.",
+     "station_id": null,
+     "stake": "Gibbs Military Complex",
+     "stake_lower": "gibbs military complex",
+     "days_won": 1
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f236864ee4e985ee26ff"
+  },
+  "system_name": "Deciat",
+  "system_name_lower": "deciat",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2366a7c9c7dea7bd3db"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:40:59.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_theocracy;",
+  "allegiance": "federation",
+  "state": "civilwar",
+  "security": "$system_security_high;",
+  "population": 18005666,
+  "controlling_minor_faction_cased": "Hidden Tradition",
+  "controlling_minor_faction": "hidden tradition",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f235864ee4e985ee26d8"
+  },
+  "factions": [
+   {
+    "name": "New Kali Law Party",
+    "name_lower": "new kali law party",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d4"
+    }
+   },
+   {
+    "name": "Blue Netcoms Ltd",
+    "name_lower": "blue netcoms ltd",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d3"
+    }
+   },
+   {
+    "name": "Green Party of Kali",
+    "name_lower": "green party of kali",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d6"
+    }
+   },
+   {
+    "name": "Kali Purple Organisation",
+    "name_lower": "kali purple organisation",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d7"
+    }
+   },
+   {
+    "name": "Kali First",
+    "name_lower": "kali first",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d5"
+    }
+   },
+   {
+    "name": "Hidden Tradition",
+    "name_lower": "hidden tradition",
+    "faction_id": {
+     "$oid": "6b26f235864ee4e985ee26d8"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26d3"
+     },
+     "name": "Blue Netcoms Ltd",
+     "name_lower": "blue netcoms ltd",
+     "station_id": null,
+     "stake": "Hoffman Station",
+     "stake_lower": "hoffman station",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26d8"
+     },
+     "name": "Hidden Tradition",
+     "name_lower": "hidden tradition",
+     "station_id": {
+      "$oid": "6b26f236864ee4e985ee26ed"
+     },
+     "stake": "Kolmogorov City",
+     "stake_lower": "kolmogorov city",
+     "days_won": 3
+    }
+   },
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26d7"
+     },
+     "name": "Kali Purple Organisation",
+     "name_lower": "kali purple organisation",
+     "station_id": null,
+     "stake": "Golden Loch Health Club",
+     "stake_lower": "golden loch health club",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f235864ee4e985ee26d5"
+     },
+     "name": "Kali First",
+     "name_lower": "kali first",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 0
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f235864ee4e985ee26d2"
+  },
+  "system_name": "Kali",
+  "system_name_lower": "kali",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2366a7c9c7dea7bd411"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:41:20.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_anarchy;",
+  "allegiance": "independent",
+  "state": "boom",
+  "security": "$galaxy_map_security_medium_criminal;",
+  "population": 145173,
+  "controlling_minor_faction_cased": "Eurybia Blue Mafia",
+  "controlling_minor_faction": "eurybia blue mafia",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee270c"
+  },
+  "factions": [
+   {
+    "name": "Eurybia Empire Consulate",
+    "name_lower": "eurybia empire consulate",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee270a"
+    }
+   },
+   {
+    "name": "Progressive Party of Scylla",
+    "name_lower": "progressive party of scylla",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee2709"
+    }
+   },
+   {
+    "name": "Keltim Empire League",
+    "name_lower": "keltim empire league",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee270e"
+    }
+   },
+   {
+    "name": "Eurybia Jet Major Systems",
+    "name_lower": "eurybia jet major systems",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee270d"
+    }
+   },
+   {
+    "name": "Eurybia Blue Mafia",
+    "name_lower": "eurybia blue mafia",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee270c"
+    }
+   },
+   {
+    "name": "Democrats of Eurybia",
+    "name_lower": "democrats of eurybia",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee270b"
+    }
+   },
+   {
+    "name": "Leviathan Scout Regiment",
+    "name_lower": "leviathan scout regiment",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee270f"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f236864ee4e985ee270a"
+     },
+     "name": "Eurybia Empire Consulate",
+     "name_lower": "eurybia empire consulate",
+     "station_id": null,
+     "stake": "Sahni Defence Hub",
+     "stake_lower": "sahni defence hub",
+     "days_won": 2
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f236864ee4e985ee270d"
+     },
+     "name": "Eurybia Jet Major Systems",
+     "name_lower": "eurybia jet major systems",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 2
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f236864ee4e985ee2708"
+  },
+  "system_name": "Eurybia",
+  "system_name_lower": "eurybia",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2376a7c9c7dea7bd444"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:41:28.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_patronage;",
+  "allegiance": "empire",
+  "state": "none",
+  "security": "$system_security_high;",
+  "population": 10016390018,
+  "controlling_minor_faction_cased": "Prismatic Imperium",
+  "controlling_minor_faction": "prismatic imperium",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f237864ee4e985ee2716"
+  },
+  "factions": [
+   {
+    "name": "Cubeo Patron's Principles",
+    "name_lower": "cubeo patron's principles",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2713"
+    }
+   },
+   {
+    "name": "Cubeo Silver Advanced Industries",
+    "name_lower": "cubeo silver advanced industries",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2712"
+    }
+   },
+   {
+    "name": "Cubeo Purple Deeds Ltd",
+    "name_lower": "cubeo purple deeds ltd",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2715"
+    }
+   },
+   {
+    "name": "Cubeo Jet Council",
+    "name_lower": "cubeo jet council",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2711"
+    }
+   },
+   {
+    "name": "Cubeo First",
+    "name_lower": "cubeo first",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2714"
+    }
+   },
+   {
+    "name": "Prismatic Imperium",
+    "name_lower": "prismatic imperium",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2716"
+    }
+   },
+   {
+    "name": "Nexus Heavy Industries",
+    "name_lower": "nexus heavy industries",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2717"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f237864ee4e985ee2710"
+  },
+  "system_name": "Cubeo",
+  "system_name_lower": "cubeo",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2376a7c9c7dea7bd4da"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:42:53.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_democracy;",
+  "allegiance": "independent",
+  "state": "blight",
+  "security": "$system_security_high;",
+  "population": 17691345,
+  "controlling_minor_faction_cased": "Values Party of Velniat",
+  "controlling_minor_faction": "values party of velniat",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee2679"
+  },
+  "factions": [
+   {
+    "name": "Deep Space Clan",
+    "name_lower": "deep space clan",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee267a"
+    }
+   },
+   {
+    "name": "Values Party of Velniat",
+    "name_lower": "values party of velniat",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2679"
+    }
+   },
+   {
+    "name": "Epsilon Fornacis Raiders",
+    "name_lower": "epsilon fornacis raiders",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee2678"
+    }
+   },
+   {
+    "name": "14 i Orionis Vision Systems",
+    "name_lower": "14 i orionis vision systems",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee267b"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f233864ee4e985ee2677"
+  },
+  "system_name": "Col 285 Sector LB-W c2-18",
+  "system_name_lower": "col 285 sector lb-w c2-18",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2376a7c9c7dea7bd600"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:45:00.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_dictatorship;",
+  "allegiance": "empire",
+  "state": "none",
+  "security": "$system_security_medium;",
+  "population": 8594393,
+  "controlling_minor_faction_cased": "Shield of the Empire",
+  "controlling_minor_faction": "shield of the empire",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f237864ee4e985ee2721"
+  },
+  "factions": [
+   {
+    "name": "HIP 22006 Guardians of Tradition",
+    "name_lower": "hip 22006 guardians of tradition",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2722"
+    }
+   },
+   {
+    "name": "Independents of HIP 22006",
+    "name_lower": "independents of hip 22006",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2724"
+    }
+   },
+   {
+    "name": "HIP 22006 Transport Network",
+    "name_lower": "hip 22006 transport network",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2723"
+    }
+   },
+   {
+    "name": "HIP 22006 Purple Cartel",
+    "name_lower": "hip 22006 purple cartel",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2720"
+    }
+   },
+   {
+    "name": "People's HIP 22006 Republic Party",
+    "name_lower": "people's hip 22006 republic party",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2725"
+    }
+   },
+   {
+    "name": "Imperial Concilium",
+    "name_lower": "imperial concilium",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee271f"
+    }
+   },
+   {
+    "name": "Shield of the Empire",
+    "name_lower": "shield of the empire",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2721"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "pending",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f237864ee4e985ee2722"
+     },
+     "name": "HIP 22006 Guardians of Tradition",
+     "name_lower": "hip 22006 guardians of tradition",
+     "station_id": null,
+     "stake": "Gluschenko Astrophysics Forum",
+     "stake_lower": "gluschenko astrophysics forum",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f237864ee4e985ee2725"
+     },
+     "name": "People's HIP 22006 Republic Party",
+     "name_lower": "people's hip 22006 republic party",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 0
+    }
+   },
+   {
+    "type": "war",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f237864ee4e985ee2723"
+     },
+     "name": "HIP 22006 Transport Network",
+     "name_lower": "hip 22006 transport network",
+     "station_id": null,
+     "stake": "Jawara Dredging Enterprise",
+     "stake_lower": "jawara dredging enterprise",
+     "days_won": 1
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f237864ee4e985ee271f"
+     },
+     "name": "Imperial Concilium",
+     "name_lower": "imperial concilium",
+     "station_id": null,
+     "stake": "Anvil Beacon",
+     "stake_lower": "anvil beacon",
+     "days_won": 1
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f237864ee4e985ee271e"
+  },
+  "system_name": "HIP 22006",
+  "system_name_lower": "hip 22006",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2386a7c9c7dea7bd670"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:45:30.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "none",
+  "security": "$system_security_high;",
+  "population": 68379972,
+  "controlling_minor_faction_cased": "The Eyes of Leshak",
+  "controlling_minor_faction": "the eyes of leshak",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f238864ee4e985ee2727"
+  },
+  "factions": [
+   {
+    "name": "Lords of HIP 99551",
+    "name_lower": "lords of hip 99551",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2728"
+    }
+   },
+   {
+    "name": "Pro-JDP League",
+    "name_lower": "pro-jdp league",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2729"
+    }
+   },
+   {
+    "name": "HIP 104349 Ring",
+    "name_lower": "hip 104349 ring",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee272a"
+    }
+   },
+   {
+    "name": "The Eyes of Leshak",
+    "name_lower": "the eyes of leshak",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2727"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f238864ee4e985ee2726"
+  },
+  "system_name": "HIP 60573",
+  "system_name_lower": "hip 60573",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2386a7c9c7dea7bd73a"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:46:33.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_high;",
+  "population": 119101112,
+  "controlling_minor_faction_cased": "The Winged Hussars",
+  "controlling_minor_faction": "the winged hussars",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f234864ee4e985ee2696"
+  },
+  "factions": [
+   {
+    "name": "Social Songa Democrats",
+    "name_lower": "social songa democrats",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee272e"
+    }
+   },
+   {
+    "name": "Chebay Rats",
+    "name_lower": "chebay rats",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2730"
+    }
+   },
+   {
+    "name": "The Winged Hussars",
+    "name_lower": "the winged hussars",
+    "faction_id": {
+     "$oid": "6b26f234864ee4e985ee2696"
+    }
+   },
+   {
+    "name": "German Pilot Lounge",
+    "name_lower": "german pilot lounge",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee272f"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f238864ee4e985ee272d"
+  },
+  "system_name": "Kae Uh",
+  "system_name_lower": "kae uh",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2386a7c9c7dea7bd77f"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T17:21:06.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_corporate;",
+  "allegiance": "independent",
+  "state": "boom",
+  "security": "$system_security_medium;",
+  "population": 27519138,
+  "controlling_minor_faction_cased": "New Pilots Initiative",
+  "controlling_minor_faction": "new pilots initiative",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee26f0"
+  },
+  "factions": [
+   {
+    "name": "Wyrd People's Party",
+    "name_lower": "wyrd people's party",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2733"
+    }
+   },
+   {
+    "name": "Alliance of BD+47 2112",
+    "name_lower": "alliance of bd+47 2112",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2732"
+    }
+   },
+   {
+    "name": "Traditional Wyrd Justice Party",
+    "name_lower": "traditional wyrd justice party",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2734"
+    }
+   },
+   {
+    "name": "Wyrd Jet Power Industries",
+    "name_lower": "wyrd jet power industries",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2736"
+    }
+   },
+   {
+    "name": "Wyrd Raiders",
+    "name_lower": "wyrd raiders",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2735"
+    }
+   },
+   {
+    "name": "Legacy Corp",
+    "name_lower": "legacy corp",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2737"
+    }
+   },
+   {
+    "name": "New Pilots Initiative",
+    "name_lower": "new pilots initiative",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f0"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "election",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f238864ee4e985ee2733"
+     },
+     "name": "Wyrd People's Party",
+     "name_lower": "wyrd people's party",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 3
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f238864ee4e985ee2737"
+     },
+     "name": "Legacy Corp",
+     "name_lower": "legacy corp",
+     "station_id": null,
+     "stake": "Almeida Mining Exploration",
+     "stake_lower": "almeida mining exploration",
+     "days_won": 1
+    }
+   },
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f238864ee4e985ee2734"
+     },
+     "name": "Traditional Wyrd Justice Party",
+     "name_lower": "traditional wyrd justice party",
+     "station_id": null,
+     "stake": "Flewitt Industrial Workshop",
+     "stake_lower": "flewitt industrial workshop",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f238864ee4e985ee2736"
+     },
+     "name": "Wyrd Jet Power Industries",
+     "name_lower": "wyrd jet power industries",
+     "station_id": null,
+     "stake": "Shepherd Engineering Hub",
+     "stake_lower": "shepherd engineering hub",
+     "days_won": 0
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f238864ee4e985ee2731"
+  },
+  "system_name": "Wyrd",
+  "system_name_lower": "wyrd",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f2396a7c9c7dea7bd8a3"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:48:19.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_corporate;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_medium;",
+  "population": 27519138,
+  "controlling_minor_faction_cased": "New Pilots Initiative",
+  "controlling_minor_faction": "new pilots initiative",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f236864ee4e985ee26f0"
+  },
+  "factions": [
+   {
+    "name": "Wyrd People's Party",
+    "name_lower": "wyrd people's party",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2733"
+    }
+   },
+   {
+    "name": "Alliance of BD+47 2112",
+    "name_lower": "alliance of bd+47 2112",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2732"
+    }
+   },
+   {
+    "name": "Traditional Wyrd Justice Party",
+    "name_lower": "traditional wyrd justice party",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2734"
+    }
+   },
+   {
+    "name": "Wyrd Jet Power Industries",
+    "name_lower": "wyrd jet power industries",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2736"
+    }
+   },
+   {
+    "name": "Wyrd Raiders",
+    "name_lower": "wyrd raiders",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2735"
+    }
+   },
+   {
+    "name": "Legacy Corp",
+    "name_lower": "legacy corp",
+    "faction_id": {
+     "$oid": "6b26f238864ee4e985ee2737"
+    }
+   },
+   {
+    "name": "New Pilots Initiative",
+    "name_lower": "new pilots initiative",
+    "faction_id": {
+     "$oid": "6b26f236864ee4e985ee26f0"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "election",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f238864ee4e985ee2733"
+     },
+     "name": "Wyrd People's Party",
+     "name_lower": "wyrd people's party",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 3
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f238864ee4e985ee2737"
+     },
+     "name": "Legacy Corp",
+     "name_lower": "legacy corp",
+     "station_id": null,
+     "stake": "Almeida Mining Exploration",
+     "stake_lower": "almeida mining exploration",
+     "days_won": 1
+    }
+   },
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f238864ee4e985ee2734"
+     },
+     "name": "Traditional Wyrd Justice Party",
+     "name_lower": "traditional wyrd justice party",
+     "station_id": null,
+     "stake": "Flewitt Industrial Workshop",
+     "stake_lower": "flewitt industrial workshop",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f238864ee4e985ee2736"
+     },
+     "name": "Wyrd Jet Power Industries",
+     "name_lower": "wyrd jet power industries",
+     "station_id": null,
+     "stake": "Shepherd Engineering Hub",
+     "stake_lower": "shepherd engineering hub",
+     "days_won": 1
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f238864ee4e985ee2731"
+  },
+  "system_name": "Wyrd",
+  "system_name_lower": "wyrd",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23a6a7c9c7dea7bdb22"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:51:03.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_anarchy;",
+  "allegiance": "independent",
+  "state": "none",
+  "security": "$galaxy_map_security_medium_criminal;",
+  "population": 323438206,
+  "controlling_minor_faction_cased": "Diamond Frogs",
+  "controlling_minor_faction": "diamond frogs",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23a864ee4e985ee2742"
+  },
+  "factions": [
+   {
+    "name": "Shou Xing Labour",
+    "name_lower": "shou xing labour",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2740"
+    }
+   },
+   {
+    "name": "Shou Xing Crimson Galactic Ind",
+    "name_lower": "shou xing crimson galactic ind",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee273e"
+    }
+   },
+   {
+    "name": "Shou Xing Law Party",
+    "name_lower": "shou xing law party",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee273d"
+    }
+   },
+   {
+    "name": "Brotherhood of Shou Xing",
+    "name_lower": "brotherhood of shou xing",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2741"
+    }
+   },
+   {
+    "name": "Shou Xing Creative Group",
+    "name_lower": "shou xing creative group",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee273f"
+    }
+   },
+   {
+    "name": "Diamond Frogs",
+    "name_lower": "diamond frogs",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2742"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f23a864ee4e985ee2740"
+     },
+     "name": "Shou Xing Labour",
+     "name_lower": "shou xing labour",
+     "station_id": null,
+     "stake": "Kryyst Leisure District",
+     "stake_lower": "kryyst leisure district",
+     "days_won": 2
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f23a864ee4e985ee273d"
+     },
+     "name": "Shou Xing Law Party",
+     "name_lower": "shou xing law party",
+     "station_id": null,
+     "stake": "Card Holdings",
+     "stake_lower": "card holdings",
+     "days_won": 1
+    }
+   },
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f23a864ee4e985ee2741"
+     },
+     "name": "Brotherhood of Shou Xing",
+     "name_lower": "brotherhood of shou xing",
+     "station_id": null,
+     "stake": "Nakagawa Mineralogic Reserve",
+     "stake_lower": "nakagawa mineralogic reserve",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f23a864ee4e985ee273f"
+     },
+     "name": "Shou Xing Creative Group",
+     "name_lower": "shou xing creative group",
+     "station_id": null,
+     "stake": "Kim Mining Site",
+     "stake_lower": "kim mining site",
+     "days_won": 2
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f23a864ee4e985ee273c"
+  },
+  "system_name": "Shou Xing",
+  "system_name_lower": "shou xing",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23a6a7c9c7dea7bdc99"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T16:54:44.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_dictatorship;",
+  "allegiance": "empire",
+  "state": "boom",
+  "security": "$system_security_medium;",
+  "population": 4565305,
+  "controlling_minor_faction_cased": "Official Haroingori Defence Force",
+  "controlling_minor_faction": "official haroingori defence force",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23a864ee4e985ee2749"
+  },
+  "factions": [
+   {
+    "name": "Haroingori Co",
+    "name_lower": "haroingori co",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2746"
+    }
+   },
+   {
+    "name": "HIP 77310 United",
+    "name_lower": "hip 77310 united",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2747"
+    }
+   },
+   {
+    "name": "Democrats of Haroingori",
+    "name_lower": "democrats of haroingori",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2748"
+    }
+   },
+   {
+    "name": "Haroingori Purple Ring",
+    "name_lower": "haroingori purple ring",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee274a"
+    }
+   },
+   {
+    "name": "Official Haroingori Defence Force",
+    "name_lower": "official haroingori defence force",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2749"
+    }
+   },
+   {
+    "name": "Haroingori Future",
+    "name_lower": "haroingori future",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee274b"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f23a864ee4e985ee2745"
+  },
+  "system_name": "Haroingori",
+  "system_name_lower": "haroingori",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23b6a7c9c7dea7bdcc6"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:52:46.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_democracy;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_medium;",
+  "population": 191439,
+  "controlling_minor_faction_cased": "Sidewinder Syndicate",
+  "controlling_minor_faction": "sidewinder syndicate",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23a864ee4e985ee2751"
+  },
+  "factions": [
+   {
+    "name": "Independent Wolf 1060 Future",
+    "name_lower": "independent wolf 1060 future",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee274e"
+    }
+   },
+   {
+    "name": "Wolf 1060 Co",
+    "name_lower": "wolf 1060 co",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee274f"
+    }
+   },
+   {
+    "name": "Natural Wolf 1060 Dominion",
+    "name_lower": "natural wolf 1060 dominion",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2750"
+    }
+   },
+   {
+    "name": "Wolf 1060 Raiders",
+    "name_lower": "wolf 1060 raiders",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee274d"
+    }
+   },
+   {
+    "name": "Wolf 1060 Major Corporation",
+    "name_lower": "wolf 1060 major corporation",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2752"
+    }
+   },
+   {
+    "name": "Sidewinder Syndicate",
+    "name_lower": "sidewinder syndicate",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2751"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f23a864ee4e985ee274e"
+     },
+     "name": "Independent Wolf 1060 Future",
+     "name_lower": "independent wolf 1060 future",
+     "station_id": null,
+     "stake": "Uniyal's Venture",
+     "stake_lower": "uniyal's venture",
+     "days_won": 2
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f23a864ee4e985ee2752"
+     },
+     "name": "Wolf 1060 Major Corporation",
+     "name_lower": "wolf 1060 major corporation",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 0
+    }
+   },
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f23a864ee4e985ee274f"
+     },
+     "name": "Wolf 1060 Co",
+     "name_lower": "wolf 1060 co",
+     "station_id": null,
+     "stake": "Hitchen Engineering Silo",
+     "stake_lower": "hitchen engineering silo",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f23a864ee4e985ee2750"
+     },
+     "name": "Natural Wolf 1060 Dominion",
+     "name_lower": "natural wolf 1060 dominion",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 2
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f23a864ee4e985ee274c"
+  },
+  "system_name": "Wolf 1060",
+  "system_name_lower": "wolf 1060",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23b6a7c9c7dea7bde9b"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:53:22.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_confederacy;",
+  "allegiance": "independent",
+  "state": "boom",
+  "security": "$system_security_medium;",
+  "population": 10893550,
+  "controlling_minor_faction_cased": "Brazilian League of Pilots",
+  "controlling_minor_faction": "brazilian league of pilots",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23b864ee4e985ee275b"
+  },
+  "factions": [
+   {
+    "name": "Independent HIP 29241 Green Party",
+    "name_lower": "independent hip 29241 green party",
+    "faction_id": {
+     "$oid": "6b26f23b864ee4e985ee275c"
+    }
+   },
+   {
+    "name": "Meene Purple Drug Empire",
+    "name_lower": "meene purple drug empire",
+    "faction_id": {
+     "$oid": "6b26f23b864ee4e985ee275a"
+    }
+   },
+   {
+    "name": "Meene General Industries",
+    "name_lower": "meene general industries",
+    "faction_id": {
+     "$oid": "6b26f23b864ee4e985ee2756"
+    }
+   },
+   {
+    "name": "Bureau of Meene Order",
+    "name_lower": "bureau of meene order",
+    "faction_id": {
+     "$oid": "6b26f23b864ee4e985ee2759"
+    }
+   },
+   {
+    "name": "United Meene Labour",
+    "name_lower": "united meene labour",
+    "faction_id": {
+     "$oid": "6b26f23b864ee4e985ee2758"
+    }
+   },
+   {
+    "name": "Brazilian League of Pilots",
+    "name_lower": "brazilian league of pilots",
+    "faction_id": {
+     "$oid": "6b26f23b864ee4e985ee275b"
+    }
+   },
+   {
+    "name": "Meene Silver Life Partners",
+    "name_lower": "meene silver life partners",
+    "faction_id": {
+     "$oid": "6b26f23b864ee4e985ee2757"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "status": "",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f23b864ee4e985ee275c"
+     },
+     "name": "Independent HIP 29241 Green Party",
+     "name_lower": "independent hip 29241 green party",
+     "station_id": null,
+     "stake": "Weber Dock",
+     "stake_lower": "weber dock",
+     "days_won": 4
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f23b864ee4e985ee2756"
+     },
+     "name": "Meene General Industries",
+     "name_lower": "meene general industries",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 3
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f23b864ee4e985ee2755"
+  },
+  "system_name": "Meene",
+  "system_name_lower": "meene",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23c6a7c9c7dea7bdff3"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:52:21.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_patronage;",
+  "allegiance": "empire",
+  "state": "boom",
+  "security": "$system_security_high;",
+  "population": 10016390018,
+  "controlling_minor_faction_cased": "Prismatic Imperium",
+  "controlling_minor_faction": "prismatic imperium",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f237864ee4e985ee2716"
+  },
+  "factions": [
+   {
+    "name": "Cubeo Patron's Principles",
+    "name_lower": "cubeo patron's principles",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2713"
+    }
+   },
+   {
+    "name": "Cubeo Silver Advanced Industries",
+    "name_lower": "cubeo silver advanced industries",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2712"
+    }
+   },
+   {
+    "name": "Cubeo Purple Deeds Ltd",
+    "name_lower": "cubeo purple deeds ltd",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2715"
+    }
+   },
+   {
+    "name": "Cubeo Jet Council",
+    "name_lower": "cubeo jet council",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2711"
+    }
+   },
+   {
+    "name": "Cubeo First",
+    "name_lower": "cubeo first",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2714"
+    }
+   },
+   {
+    "name": "Prismatic Imperium",
+    "name_lower": "prismatic imperium",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2716"
+    }
+   },
+   {
+    "name": "Nexus Heavy Industries",
+    "name_lower": "nexus heavy industries",
+    "faction_id": {
+     "$oid": "6b26f237864ee4e985ee2717"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f237864ee4e985ee2710"
+  },
+  "system_name": "Cubeo",
+  "system_name_lower": "cubeo",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23c6a7c9c7dea7be093"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:56:03.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_corporate;",
+  "allegiance": "federation",
+  "state": "war",
+  "security": "$system_security_medium;",
+  "population": 62425,
+  "controlling_minor_faction_cased": "Steel Wolves Aegis Tactical",
+  "controlling_minor_faction": "steel wolves aegis tactical",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23c864ee4e985ee2764"
+  },
+  "factions": [
+   {
+    "name": "HIP 27305 Purple Bridge Group",
+    "name_lower": "hip 27305 purple bridge group",
+    "faction_id": {
+     "$oid": "6b26f23c864ee4e985ee2765"
+    }
+   },
+   {
+    "name": "HIP 27986 Purple Crew",
+    "name_lower": "hip 27986 purple crew",
+    "faction_id": {
+     "$oid": "6b26f23c864ee4e985ee2762"
+    }
+   },
+   {
+    "name": "Torval Mining Ltd",
+    "name_lower": "torval mining ltd",
+    "faction_id": {
+     "$oid": "6b26f23c864ee4e985ee2763"
+    }
+   },
+   {
+    "name": "Steel Wolves Aegis Tactical",
+    "name_lower": "steel wolves aegis tactical",
+    "faction_id": {
+     "$oid": "6b26f23c864ee4e985ee2764"
+    }
+   },
+   {
+    "name": "Praetorian Alliance",
+    "name_lower": "praetorian alliance",
+    "faction_id": {
+     "$oid": "6b26f23c864ee4e985ee2766"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f23c864ee4e985ee2764"
+     },
+     "name": "Steel Wolves Aegis Tactical",
+     "name_lower": "steel wolves aegis tactical",
+     "station_id": null,
+     "stake": "Adelman Camp",
+     "stake_lower": "adelman camp",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f23c864ee4e985ee2766"
+     },
+     "name": "Praetorian Alliance",
+     "name_lower": "praetorian alliance",
+     "station_id": null,
+     "stake": "Bisson Reach",
+     "stake_lower": "bisson reach",
+     "days_won": 3
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f23c864ee4e985ee2761"
+  },
+  "system_name": "Col 285 Sector OQ-N b7-6",
+  "system_name_lower": "col 285 sector oq-n b7-6",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23c6a7c9c7dea7be0bf"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:56:05.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_corporate;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_high;",
+  "population": 185859787,
+  "controlling_minor_faction_cased": "Intergalactic Astronomical Union",
+  "controlling_minor_faction": "intergalactic astronomical union",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23c864ee4e985ee276a"
+  },
+  "factions": [
+   {
+    "name": "Urvasini Revolutionary Party",
+    "name_lower": "urvasini revolutionary party",
+    "faction_id": {
+     "$oid": "6b26f23c864ee4e985ee2769"
+    }
+   },
+   {
+    "name": "The Svenssons",
+    "name_lower": "the svenssons",
+    "faction_id": {
+     "$oid": "6b26f23c864ee4e985ee2768"
+    }
+   },
+   {
+    "name": "Intergalactic Astronomical Union",
+    "name_lower": "intergalactic astronomical union",
+    "faction_id": {
+     "$oid": "6b26f23c864ee4e985ee276a"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f23c864ee4e985ee2767"
+  },
+  "system_name": "D Carinae",
+  "system_name_lower": "d carinae",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23d6a7c9c7dea7be173"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:57:16.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "boom",
+  "security": "$system_security_medium;",
+  "population": 88600,
+  "controlling_minor_faction_cased": "The Order of Mobius",
+  "controlling_minor_faction": "the order of mobius",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23d864ee4e985ee276f"
+  },
+  "factions": [
+   {
+    "name": "Purple Vision Services",
+    "name_lower": "purple vision services",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee276d"
+    }
+   },
+   {
+    "name": "Epsilon Hydri Crimson Council",
+    "name_lower": "epsilon hydri crimson council",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee276c"
+    }
+   },
+   {
+    "name": "Nobles of Epsilon Hydri",
+    "name_lower": "nobles of epsilon hydri",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee2772"
+    }
+   },
+   {
+    "name": "Epsilon Hydri Coordinated",
+    "name_lower": "epsilon hydri coordinated",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee2770"
+    }
+   },
+   {
+    "name": "Epsilon Hydri Commodities",
+    "name_lower": "epsilon hydri commodities",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee276e"
+    }
+   },
+   {
+    "name": "The Order of Mobius",
+    "name_lower": "the order of mobius",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee276f"
+    }
+   },
+   {
+    "name": "Corvos",
+    "name_lower": "corvos",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee2771"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "pending",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f23d864ee4e985ee276c"
+     },
+     "name": "Epsilon Hydri Crimson Council",
+     "name_lower": "epsilon hydri crimson council",
+     "station_id": null,
+     "stake": "",
+     "stake_lower": "",
+     "days_won": 0
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f23d864ee4e985ee2770"
+     },
+     "name": "Epsilon Hydri Coordinated",
+     "name_lower": "epsilon hydri coordinated",
+     "station_id": null,
+     "stake": "Torrens Interstellar Trading Outpost",
+     "stake_lower": "torrens interstellar trading outpost",
+     "days_won": 0
+    }
+   },
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f23d864ee4e985ee2772"
+     },
+     "name": "Nobles of Epsilon Hydri",
+     "name_lower": "nobles of epsilon hydri",
+     "station_id": null,
+     "stake": "Kryyst Analysis Lab",
+     "stake_lower": "kryyst analysis lab",
+     "days_won": 3
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f23d864ee4e985ee2771"
+     },
+     "name": "Corvos",
+     "name_lower": "corvos",
+     "station_id": null,
+     "stake": "Jordan Legacy",
+     "stake_lower": "jordan legacy",
+     "days_won": 1
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f23d864ee4e985ee276b"
+  },
+  "system_name": "Epsilon Hydri",
+  "system_name_lower": "epsilon hydri",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23d6a7c9c7dea7be2cf"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:58:21.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_anarchy;",
+  "allegiance": "independent",
+  "state": "none",
+  "security": "$galaxy_map_security_low_criminal;",
+  "population": 399206,
+  "controlling_minor_faction_cased": "Diamond Frogs",
+  "controlling_minor_faction": "diamond frogs",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f23a864ee4e985ee2742"
+  },
+  "factions": [
+   {
+    "name": "Social Ascella Resistance",
+    "name_lower": "social ascella resistance",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee2775"
+    }
+   },
+   {
+    "name": "New Baldur Nationalists",
+    "name_lower": "new baldur nationalists",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee2777"
+    }
+   },
+   {
+    "name": "United Kokojina Future",
+    "name_lower": "united kokojina future",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee2776"
+    }
+   },
+   {
+    "name": "Boloo Jet Ring",
+    "name_lower": "boloo jet ring",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee2778"
+    }
+   },
+   {
+    "name": "Diamond Frogs",
+    "name_lower": "diamond frogs",
+    "faction_id": {
+     "$oid": "6b26f23a864ee4e985ee2742"
+    }
+   },
+   {
+    "name": "The Altruists",
+    "name_lower": "the altruists",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee2779"
+    }
+   }
+  ],
+  "conflicts": [],
+  "system_id": {
+   "$oid": "6b26f23d864ee4e985ee2774"
+  },
+  "system_name": "R Coronae Austrini",
+  "system_name_lower": "r coronae austrini",
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b26f23d6a7c9c7dea7be331"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T20:59:19.000Z"
+  },
+  "updated_by": "EDDN",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "security": "$system_security_high;",
+  "population": 26734923,
+  "controlling_minor_faction_cased": "Celestial Light Brigade",
+  "controlling_minor_faction": "celestial light brigade",
+  "controlling_minor_faction_id": {
+   "$oid": "6b26f233864ee4e985ee266e"
+  },
+  "factions": [
+   {
+    "name": "Beta-1 Tucanae Empire Consulate",
+    "name_lower": "beta-1 tucanae empire consulate",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee277b"
+    }
+   },
+   {
+    "name": "Beta-1 Tucanae Power Network",
+    "name_lower": "beta-1 tucanae power network",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee277e"
+    }
+   },
+   {
+    "name": "Beta-1 Tucanae Council",
+    "name_lower": "beta-1 tucanae council",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee277d"
+    }
+   },
+   {
+    "name": "Beta-1 Tucanae Resistance",
+    "name_lower": "beta-1 tucanae resistance",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee277f"
+    }
+   },
+   {
+    "name": "Emperor's Will",
+    "name_lower": "emperor's will",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee277c"
+    }
+   },
+   {
+    "name": "Prismatic Knights",
+    "name_lower": "prismatic knights",
+    "faction_id": {
+     "$oid": "6b26f23d864ee4e985ee2780"
+    }
+   },
+   {
+    "name": "Celestial Light Brigade",
+    "name_lower": "celestial light brigade",
+    "faction_id": {
+     "$oid": "6b26f233864ee4e985ee266e"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "status": "active",
+    "faction1": {
+     "faction_id": {
+      "$oid": "6b26f23d864ee4e985ee277b"
+     },
+     "name": "Beta-1 Tucanae Empire Consulate",
+     "name_lower": "beta-1 tucanae empire consulate",
+     "station_id": null,
+     "stake": "Rocklynne Camp",
+     "stake_lower": "rocklynne camp",
+     "days_won": 2
+    },
+    "faction2": {
+     "faction_id": {
+      "$oid": "6b26f23d864ee4e985ee277e"
+     },
+     "name": "Beta-1 Tucanae Power Network",
+     "name_lower": "beta-1 tucanae power network",
+     "station_id": null,
+     "stake": "Humphreys Oasis",
+     "stake_lower": "humphreys oasis",
+     "days_won": 0
+    }
+   }
+  ],
+  "system_id": {
+   "$oid": "6b26f23d864ee4e985ee277a"
+  },
+  "system_name": "Beta-1 Tucanae",
+  "system_name_lower": "beta-1 tucanae",
+  "__v": 0
+ }
+]

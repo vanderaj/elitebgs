@@ -1,0 +1,2469 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`API docs > serves the Swagger document 1`] = `
+{
+  "basePath": "/api/ebgs/v5",
+  "definitions": {
+    "EBGSAllEconomiesV5": {
+      "properties": {
+        "name": {
+          "type": "string",
+        },
+        "proportion": {
+          "type": "integer",
+        },
+      },
+    },
+    "EBGSConflictFactionV5": {
+      "properties": {
+        "days_won": {
+          "type": "integer",
+        },
+        "opponent_faction_id": {
+          "type": "string",
+        },
+        "opponent_name": {
+          "type": "string",
+        },
+        "opponent_name_lower": {
+          "type": "string",
+        },
+        "stake": {
+          "type": "string",
+        },
+        "stake_lower": {
+          "type": "string",
+        },
+        "station_id": {
+          "type": "string",
+        },
+        "status": {
+          "type": "string",
+        },
+        "type": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSConflictSystemFactionV5": {
+      "properties": {
+        "days_won": {
+          "type": "integer",
+        },
+        "faction_id": {
+          "type": "string",
+        },
+        "name": {
+          "type": "string",
+        },
+        "name_lower": {
+          "type": "string",
+        },
+        "stake": {
+          "type": "string",
+        },
+        "stake_lower": {
+          "type": "string",
+        },
+        "station_id": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSConflictSystemV5": {
+      "properties": {
+        "faction1": {
+          "$ref": "#/definitions/EBGSConflictSystemFactionV5",
+        },
+        "faction2": {
+          "$ref": "#/definitions/EBGSConflictSystemFactionV5",
+        },
+        "status": {
+          "type": "string",
+        },
+        "type": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSFactionHistorySystemV5": {
+      "properties": {
+        "__v": {
+          "type": "integer",
+        },
+        "_id": {
+          "type": "string",
+        },
+        "active_states": {
+          "items": {
+            "$ref": "#/definitions/EBGSStateActiveV5",
+          },
+          "type": "array",
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/definitions/EBGSConflictFactionV5",
+          },
+          "type": "array",
+        },
+        "faction_id": {
+          "type": "string",
+        },
+        "faction_name": {
+          "type": "string",
+        },
+        "faction_name_lower": {
+          "type": "string",
+        },
+        "happiness": {
+          "type": "string",
+        },
+        "influence": {
+          "format": "double",
+          "type": "number",
+        },
+        "pending_states": {
+          "items": {
+            "$ref": "#/definitions/EBGSStateV5",
+          },
+          "type": "array",
+        },
+        "recovering_states": {
+          "items": {
+            "$ref": "#/definitions/EBGSStateV5",
+          },
+          "type": "array",
+        },
+        "state": {
+          "type": "string",
+        },
+        "systems": {
+          "items": {
+            "$ref": "#/definitions/EBGSSystemRefV5",
+          },
+          "type": "array",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+        "updated_by": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSFactionHistoryV5": {
+      "properties": {
+        "__v": {
+          "type": "integer",
+        },
+        "_id": {
+          "type": "string",
+        },
+        "active_states": {
+          "items": {
+            "$ref": "#/definitions/EBGSStateActiveV5",
+          },
+          "type": "array",
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/definitions/EBGSConflictFactionV5",
+          },
+          "type": "array",
+        },
+        "happiness": {
+          "type": "string",
+        },
+        "influence": {
+          "format": "double",
+          "type": "number",
+        },
+        "pending_states": {
+          "items": {
+            "$ref": "#/definitions/EBGSStateV5",
+          },
+          "type": "array",
+        },
+        "recovering_states": {
+          "items": {
+            "$ref": "#/definitions/EBGSStateV5",
+          },
+          "type": "array",
+        },
+        "state": {
+          "type": "string",
+        },
+        "system": {
+          "type": "string",
+        },
+        "system_id": {
+          "type": "string",
+        },
+        "system_lower": {
+          "type": "string",
+        },
+        "systems": {
+          "items": {
+            "$ref": "#/definitions/EBGSSystemRefV5",
+          },
+          "type": "array",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+        "updated_by": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSFactionPresenceV5": {
+      "properties": {
+        "active_states": {
+          "items": {
+            "$ref": "#/definitions/EBGSStateActiveV5",
+          },
+          "type": "array",
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/definitions/EBGSConflictFactionV5",
+          },
+          "type": "array",
+        },
+        "happiness": {
+          "type": "string",
+        },
+        "influence": {
+          "format": "double",
+          "type": "number",
+        },
+        "pending_states": {
+          "items": {
+            "$ref": "#/definitions/EBGSStateV5",
+          },
+          "type": "array",
+        },
+        "recovering_states": {
+          "items": {
+            "$ref": "#/definitions/EBGSStateV5",
+          },
+          "type": "array",
+        },
+        "state": {
+          "type": "string",
+        },
+        "system_details": {
+          "$ref": "#/definitions/EBGSSystemsV5",
+        },
+        "system_id": {
+          "type": "string",
+        },
+        "system_name": {
+          "type": "string",
+        },
+        "system_name_lower": {
+          "type": "string",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSFactionRefV5": {
+      "properties": {
+        "faction_details": {
+          "$ref": "#/definitions/EBGSFactionsV5",
+        },
+        "faction_id": {
+          "type": "string",
+        },
+        "name": {
+          "type": "string",
+        },
+        "name_lower": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSFactionsPageV5": {
+      "properties": {
+        "docs": {
+          "items": {
+            "$ref": "#/definitions/EBGSFactionsV5",
+          },
+          "type": "array",
+        },
+        "limit": {
+          "type": "integer",
+        },
+        "page": {
+          "type": "integer",
+        },
+        "pages": {
+          "type": "integer",
+        },
+        "total": {
+          "type": "integer",
+        },
+      },
+    },
+    "EBGSFactionsV5": {
+      "properties": {
+        "__v": {
+          "type": "integer",
+        },
+        "_id": {
+          "type": "string",
+        },
+        "allegiance": {
+          "type": "string",
+        },
+        "eddb_id": {
+          "type": "integer",
+        },
+        "faction_presence": {
+          "items": {
+            "$ref": "#/definitions/EBGSFactionPresenceV5",
+          },
+          "type": "array",
+        },
+        "government": {
+          "type": "string",
+        },
+        "history": {
+          "items": {
+            "$ref": "#/definitions/EBGSFactionHistoryV5",
+          },
+          "type": "array",
+        },
+        "home_system_name": {
+          "type": "string",
+        },
+        "is_player_faction": {
+          "type": "boolean",
+        },
+        "name": {
+          "type": "string",
+        },
+        "name_lower": {
+          "type": "string",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSNameAliasV5": {
+      "properties": {
+        "name": {
+          "type": "string",
+        },
+        "name_lower": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSStateActiveV5": {
+      "properties": {
+        "state": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSStateV5": {
+      "properties": {
+        "state": {
+          "type": "string",
+        },
+        "trend": {
+          "type": "integer",
+        },
+      },
+    },
+    "EBGSStationHistoryV5": {
+      "properties": {
+        "__v": {
+          "type": "integer",
+        },
+        "_id": {
+          "type": "string",
+        },
+        "allegiance": {
+          "type": "string",
+        },
+        "controlling_minor_faction": {
+          "type": "string",
+        },
+        "controlling_minor_faction_cased": {
+          "type": "string",
+        },
+        "controlling_minor_faction_id": {
+          "type": "string",
+        },
+        "government": {
+          "type": "string",
+        },
+        "services": {
+          "items": {
+            "$ref": "#/definitions/EBGSStationServicesV5",
+          },
+          "type": "array",
+        },
+        "state": {
+          "type": "string",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+        "updated_by": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSStationServicesV5": {
+      "properties": {
+        "name": {
+          "type": "string",
+        },
+        "name_lower": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSStationsPageV5": {
+      "properties": {
+        "docs": {
+          "items": {
+            "$ref": "#/definitions/EBGSStationsV5",
+          },
+          "type": "array",
+        },
+        "limit": {
+          "type": "integer",
+        },
+        "page": {
+          "type": "integer",
+        },
+        "pages": {
+          "type": "integer",
+        },
+        "total": {
+          "type": "integer",
+        },
+      },
+    },
+    "EBGSStationsV5": {
+      "properties": {
+        "__v": {
+          "type": "integer",
+        },
+        "_id": {
+          "type": "string",
+        },
+        "all_economies": {
+          "items": {
+            "$ref": "#/definitions/EBGSAllEconomiesV5",
+          },
+          "type": "array",
+        },
+        "allegiance": {
+          "type": "string",
+        },
+        "controlling_minor_faction": {
+          "type": "string",
+        },
+        "controlling_minor_faction_cased": {
+          "type": "string",
+        },
+        "controlling_minor_faction_id": {
+          "type": "string",
+        },
+        "distance_from_star": {
+          "type": "integer",
+        },
+        "economy": {
+          "type": "string",
+        },
+        "eddb_id": {
+          "type": "integer",
+        },
+        "government": {
+          "type": "string",
+        },
+        "history": {
+          "items": {
+            "$ref": "#/definitions/EBGSStationHistoryV5",
+          },
+          "type": "array",
+        },
+        "market_id": {
+          "type": "string",
+        },
+        "name": {
+          "type": "string",
+        },
+        "name_aliases": {
+          "items": {
+            "$ref": "#/definitions/EBGSNameAliasV5",
+          },
+          "type": "array",
+        },
+        "name_lower": {
+          "type": "string",
+        },
+        "services": {
+          "items": {
+            "$ref": "#/definitions/EBGSStationServicesV5",
+          },
+          "type": "array",
+        },
+        "state": {
+          "type": "string",
+        },
+        "system": {
+          "type": "string",
+        },
+        "system_id": {
+          "type": "string",
+        },
+        "system_lower": {
+          "type": "string",
+        },
+        "type": {
+          "type": "string",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSSystemHistoryV5": {
+      "properties": {
+        "_id": {
+          "type": "string",
+        },
+        "allegiance": {
+          "type": "string",
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/definitions/EBGSConflictSystemV5",
+          },
+          "type": "array",
+        },
+        "controlling_minor_faction": {
+          "type": "string",
+        },
+        "controlling_minor_faction_cased": {
+          "type": "string",
+        },
+        "controlling_minor_faction_id": {
+          "type": "string",
+        },
+        "factions": {
+          "items": {
+            "$ref": "#/definitions/EBGSFactionRefV5",
+          },
+          "type": "array",
+        },
+        "government": {
+          "type": "string",
+        },
+        "population": {
+          "format": "int64",
+          "type": "integer",
+        },
+        "security": {
+          "type": "string",
+        },
+        "state": {
+          "type": "string",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+        "updated_by": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSSystemRefV5": {
+      "properties": {
+        "name": {
+          "type": "string",
+        },
+        "name_lower": {
+          "type": "string",
+        },
+        "system_id": {
+          "type": "string",
+        },
+      },
+    },
+    "EBGSSystemsPageV5": {
+      "properties": {
+        "docs": {
+          "items": {
+            "$ref": "#/definitions/EBGSSystemsV5",
+          },
+          "type": "array",
+        },
+        "limit": {
+          "type": "integer",
+        },
+        "page": {
+          "type": "integer",
+        },
+        "pages": {
+          "type": "integer",
+        },
+        "total": {
+          "type": "integer",
+        },
+      },
+    },
+    "EBGSSystemsV5": {
+      "properties": {
+        "__v": {
+          "type": "integer",
+        },
+        "_id": {
+          "type": "string",
+        },
+        "allegiance": {
+          "type": "string",
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/definitions/EBGSConflictSystemV5",
+          },
+          "type": "array",
+        },
+        "controlling_minor_faction": {
+          "type": "string",
+        },
+        "controlling_minor_faction_cased": {
+          "type": "string",
+        },
+        "controlling_minor_faction_id": {
+          "type": "string",
+        },
+        "eddb_id": {
+          "type": "integer",
+        },
+        "faction_history": {
+          "items": {
+            "$ref": "#/definitions/EBGSFactionHistorySystemV5",
+          },
+          "type": "array",
+        },
+        "factions": {
+          "items": {
+            "$ref": "#/definitions/EBGSFactionRefV5",
+          },
+          "type": "array",
+        },
+        "government": {
+          "type": "string",
+        },
+        "history": {
+          "items": {
+            "$ref": "#/definitions/EBGSSystemHistoryV5",
+          },
+          "type": "array",
+        },
+        "name": {
+          "type": "string",
+        },
+        "name_aliases": {
+          "items": {
+            "$ref": "#/definitions/EBGSNameAliasV5",
+          },
+          "type": "array",
+        },
+        "name_lower": {
+          "type": "string",
+        },
+        "needs_permit": {
+          "type": "boolean",
+        },
+        "population": {
+          "format": "int64",
+          "type": "integer",
+        },
+        "primary_economy": {
+          "type": "string",
+        },
+        "reserve_type": {
+          "type": "string",
+        },
+        "secondary_economy": {
+          "type": "string",
+        },
+        "security": {
+          "type": "string",
+        },
+        "state": {
+          "type": "string",
+        },
+        "system_address": {
+          "type": "string",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+        "x": {
+          "format": "double",
+          "type": "number",
+        },
+        "y": {
+          "format": "double",
+          "type": "number",
+        },
+        "z": {
+          "format": "double",
+          "type": "number",
+        },
+      },
+    },
+    "TickTimesHistoryV5": {
+      "properties": {
+        "__v": {
+          "type": "integer",
+        },
+        "_id": {
+          "type": "string",
+        },
+        "time": {
+          "type": "string",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+      },
+    },
+    "TickTimesV5": {
+      "properties": {
+        "__v": {
+          "type": "integer",
+        },
+        "_id": {
+          "type": "string",
+        },
+        "history": {
+          "items": {
+            "$ref": "#/definitions/TickTimesHistoryV5",
+          },
+          "type": "array",
+        },
+        "last_tick": {
+          "type": "string",
+        },
+        "updated_at": {
+          "type": "string",
+        },
+      },
+    },
+  },
+  "host": "elitebgs.app",
+  "info": {
+    "description": "An API for Elite BGS",
+    "title": "Elite BGS API",
+    "version": "5.0.0",
+  },
+  "parameters": {},
+  "paths": {
+    "/factions": {
+      "get": {
+        "description": "Get the Factions",
+        "parameters": [
+          {
+            "description": "ID of the document.",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+          },
+          {
+            "description": "EDDB ID of the faction.",
+            "in": "query",
+            "name": "eddbId",
+            "type": "string",
+          },
+          {
+            "description": "Faction name.",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+          },
+          {
+            "description": "Name of the allegiance.",
+            "in": "query",
+            "name": "allegiance",
+            "type": "string",
+          },
+          {
+            "description": "Name of the government type.",
+            "in": "query",
+            "name": "government",
+            "type": "string",
+          },
+          {
+            "description": "Starting characters of the faction.",
+            "in": "query",
+            "name": "beginsWith",
+            "type": "string",
+          },
+          {
+            "description": "Filter by system.",
+            "in": "query",
+            "name": "system",
+            "type": "string",
+          },
+          {
+            "description": "Filter by system id.",
+            "in": "query",
+            "name": "systemId",
+            "type": "string",
+          },
+          {
+            "description": "Apply the system filter in the history too.",
+            "in": "query",
+            "name": "filterSystemInHistory",
+            "type": "boolean",
+          },
+          {
+            "description": "Name of the active state of the faction.",
+            "in": "query",
+            "name": "activeState",
+            "type": "string",
+          },
+          {
+            "description": "Name of the pending state of the faction.",
+            "in": "query",
+            "name": "pendingState",
+            "type": "string",
+          },
+          {
+            "description": "Name of the recovering state of the faction.",
+            "in": "query",
+            "name": "recoveringState",
+            "type": "string",
+          },
+          {
+            "description": "Factions with influence greater than. Must be between 0 and 1.",
+            "in": "query",
+            "name": "influenceGT",
+            "type": "string",
+          },
+          {
+            "description": "Factions with influence lesser than. Must be between 0 and 1.",
+            "in": "query",
+            "name": "influenceLT",
+            "type": "string",
+          },
+          {
+            "description": "Get minimal data of the faction.",
+            "in": "query",
+            "name": "minimal",
+            "type": "boolean",
+          },
+          {
+            "description": "Get the detailed system data the faction currently is in.",
+            "in": "query",
+            "name": "systemDetails",
+            "type": "boolean",
+          },
+          {
+            "description": "Minimum time for the faction history in milliseconds.",
+            "in": "query",
+            "name": "timeMin",
+            "type": "string",
+          },
+          {
+            "description": "Maximum time for the faction history in milliseconds.",
+            "in": "query",
+            "name": "timeMax",
+            "type": "string",
+          },
+          {
+            "description": "Number of history records per system presence. Disables timeMin and timeMax",
+            "in": "query",
+            "name": "count",
+            "type": "string",
+          },
+          {
+            "description": "Page no of response.",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+          },
+        ],
+        "produces": [
+          "application/json",
+        ],
+        "responses": {
+          "200": {
+            "description": "An page of factions with historical data",
+            "schema": {
+              "$ref": "#/definitions/EBGSFactionsPageV5",
+            },
+          },
+        },
+      },
+    },
+    "/stations": {
+      "get": {
+        "description": "Get the Stations",
+        "parameters": [
+          {
+            "description": "ID of the document.",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+          },
+          {
+            "description": "EDDB ID of the station.",
+            "in": "query",
+            "name": "eddbId",
+            "type": "string",
+          },
+          {
+            "description": "Station name.",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+          },
+          {
+            "description": "Station type.",
+            "in": "query",
+            "name": "type",
+            "type": "string",
+          },
+          {
+            "description": "System name the station is in.",
+            "in": "query",
+            "name": "system",
+            "type": "string",
+          },
+          {
+            "description": "Filter by system id.",
+            "in": "query",
+            "name": "systemId",
+            "type": "string",
+          },
+          {
+            "description": "Station economy.",
+            "in": "query",
+            "name": "economy",
+            "type": "string",
+          },
+          {
+            "description": "Name of the allegiance.",
+            "in": "query",
+            "name": "allegiance",
+            "type": "string",
+          },
+          {
+            "description": "Name of the government type.",
+            "in": "query",
+            "name": "government",
+            "type": "string",
+          },
+          {
+            "description": "State the station is in.",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+          },
+          {
+            "description": "Starting characters of the station.",
+            "in": "query",
+            "name": "beginsWith",
+            "type": "string",
+          },
+          {
+            "description": "Minimum time for the station history in milliseconds.",
+            "in": "query",
+            "name": "timeMin",
+            "type": "string",
+          },
+          {
+            "description": "Maximum time for the station history in milliseconds.",
+            "in": "query",
+            "name": "timeMax",
+            "type": "string",
+          },
+          {
+            "description": "Number of history records. Disables timeMin and timeMax",
+            "in": "query",
+            "name": "count",
+            "type": "string",
+          },
+          {
+            "description": "Page no of response.",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+          },
+        ],
+        "produces": [
+          "application/json",
+        ],
+        "responses": {
+          "200": {
+            "description": "An page of stations with historical data",
+            "schema": {
+              "$ref": "#/definitions/EBGSStationsPageV5",
+            },
+          },
+        },
+      },
+    },
+    "/systems": {
+      "get": {
+        "description": "Get the Systems",
+        "parameters": [
+          {
+            "description": "ID of the document.",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+          },
+          {
+            "description": "EDDB ID of the system.",
+            "in": "query",
+            "name": "eddbId",
+            "type": "string",
+          },
+          {
+            "description": "System name.",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+          },
+          {
+            "description": "Name of the allegiance.",
+            "in": "query",
+            "name": "allegiance",
+            "type": "string",
+          },
+          {
+            "description": "Name of the government type.",
+            "in": "query",
+            "name": "government",
+            "type": "string",
+          },
+          {
+            "description": "State the system is in.",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+          },
+          {
+            "description": "The primary economy of the system.",
+            "in": "query",
+            "name": "primaryEconomy",
+            "type": "string",
+          },
+          {
+            "description": "The secondary economy of the system.",
+            "in": "query",
+            "name": "secondaryEconomy",
+            "type": "string",
+          },
+          {
+            "description": "The faction present in the system.",
+            "in": "query",
+            "name": "faction",
+            "type": "string",
+          },
+          {
+            "description": "The id of the faction present in the system.",
+            "in": "query",
+            "name": "factionId",
+            "type": "string",
+          },
+          {
+            "description": "The faction is in control present in the system.",
+            "in": "query",
+            "name": "factionControl",
+            "type": "boolean",
+          },
+          {
+            "description": "The name of the security status in the system.",
+            "in": "query",
+            "name": "security",
+            "type": "string",
+          },
+          {
+            "description": "(slow) Name of the active state of any faction in the system.",
+            "in": "query",
+            "name": "activeState",
+            "type": "string",
+          },
+          {
+            "description": "(slow) Name of the pending state of any faction in the system.",
+            "in": "query",
+            "name": "pendingState",
+            "type": "string",
+          },
+          {
+            "description": "(slow) Name of the recovering state of any faction in the system.",
+            "in": "query",
+            "name": "recoveringState",
+            "type": "string",
+          },
+          {
+            "description": "(slow) Faction present with influence greater than. Must be between 0 and 1.",
+            "in": "query",
+            "name": "influenceGT",
+            "type": "string",
+          },
+          {
+            "description": "(slow) Faction present with influence lesser than. Must be between 0 and 1.",
+            "in": "query",
+            "name": "influenceLT",
+            "type": "string",
+          },
+          {
+            "description": "(slow) Faction present with allegiance.",
+            "in": "query",
+            "name": "factionAllegiance",
+            "type": "string",
+          },
+          {
+            "description": "(slow) Faction present with government.",
+            "in": "query",
+            "name": "factionGovernment",
+            "type": "string",
+          },
+          {
+            "description": "The system centred around which the search should be made.",
+            "in": "query",
+            "name": "referenceSystem",
+            "type": "string",
+          },
+          {
+            "description": "The system id centred around which the search should be made.",
+            "in": "query",
+            "name": "referenceSystemId",
+            "type": "string",
+          },
+          {
+            "description": "The distance from the system centred around which the search should be made.",
+            "in": "query",
+            "name": "referenceDistance",
+            "type": "string",
+          },
+          {
+            "description": "The minimum distance from the system centred around which the search should be made.",
+            "in": "query",
+            "name": "referenceDistanceMin",
+            "type": "string",
+          },
+          {
+            "description": "(slow) Search by sphere instead of cube.",
+            "in": "query",
+            "name": "sphere",
+            "type": "boolean",
+          },
+          {
+            "description": "Starting characters of the system.",
+            "in": "query",
+            "name": "beginsWith",
+            "type": "string",
+          },
+          {
+            "description": "Get minimal data of the system.",
+            "in": "query",
+            "name": "minimal",
+            "type": "boolean",
+          },
+          {
+            "description": "Get the detailed faction data of the factions in the system.",
+            "in": "query",
+            "name": "factionDetails",
+            "type": "boolean",
+          },
+          {
+            "description": "Get the history of the factions along with the system history.",
+            "in": "query",
+            "name": "factionHistory",
+            "type": "boolean",
+          },
+          {
+            "description": "Minimum time for the system history in milliseconds.",
+            "in": "query",
+            "name": "timeMin",
+            "type": "string",
+          },
+          {
+            "description": "Maximum time for the system history in milliseconds.",
+            "in": "query",
+            "name": "timeMax",
+            "type": "string",
+          },
+          {
+            "description": "Number of history records. Disables timeMin and timeMax",
+            "in": "query",
+            "name": "count",
+            "type": "string",
+          },
+          {
+            "description": "Page no of response.",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+          },
+        ],
+        "produces": [
+          "application/json",
+        ],
+        "responses": {
+          "200": {
+            "description": "An page of systems with historical data",
+            "schema": {
+              "$ref": "#/definitions/EBGSSystemsPageV5",
+            },
+          },
+        },
+      },
+    },
+    "/ticks": {
+      "get": {
+        "description": "Get the last tick time and tick history",
+        "parameters": [
+          {
+            "description": "Minimum time for the tick history in milliseconds (Checks updated_at).",
+            "in": "query",
+            "name": "timeMin",
+            "type": "string",
+          },
+          {
+            "description": "Maximum time for the tick history in milliseconds (Checks updated_at).",
+            "in": "query",
+            "name": "timeMax",
+            "type": "string",
+          },
+        ],
+        "produces": [
+          "application/json",
+        ],
+        "responses": {
+          "200": {
+            "description": "An array of systems with historical data",
+            "schema": {
+              "items": {
+                "$ref": "#/definitions/TickTimesV5",
+              },
+              "type": "array",
+            },
+          },
+        },
+      },
+    },
+  },
+  "responses": {},
+  "schemes": [
+    "https",
+  ],
+  "securityDefinitions": {},
+  "swagger": "2.0",
+  "tags": [],
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > beginsWith 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by activeState 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by government 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by id 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by name 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by name, different case 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by recoveringState 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by system 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > by systemId 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > count 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > history window 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > invalid id 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Argument passed in must be a single String of 12 bytes or a string of 24 hex characters",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > minimal 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > no match 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > no parameters 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > operator injection in name 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/factions > page 2 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > beginsWith 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > by economy 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > by government 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > by id 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > by name 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > by state 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > by system 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > by type 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > history window 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > invalid id 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Argument passed in must be a single String of 12 bytes or a string of 24 hex characters",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > no match 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/stations > no parameters 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > beginsWith 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by allegiance 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by faction 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by faction, controlling only 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by government 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by id 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by name 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by name, different case 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by secondaryEconomy 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by security 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > by state 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > count 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > history window 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > invalid id 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Argument passed in must be a single String of 12 bytes or a string of 24 hex characters",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > minimal 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > no match 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > no parameters 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > operator injection in name 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > reference distance 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "referenceDistance cannot be more than 30 LY. Use referenceDistanceMin to calculate a shell",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > with conflict 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/ticks > latest tick 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`time\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/ticks > timeMin only 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`time\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ebgs/v5/ticks > window 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Invalid schema configuration: \`ClockDate\` is not a valid type at path \`time\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.",
+  },
+  "status": 500,
+}
+`;
+
+exports[`GET /api/ingameids > all 1`] = `
+{
+  "body": {
+    "economy": {
+      "$economy_agri;": {
+        "name": "Agriculture",
+      },
+      "$economy_colony;": {
+        "name": "Colony",
+      },
+      "$economy_damaged;": {
+        "name": "Damaged",
+      },
+      "$economy_extraction;": {
+        "name": "Extraction",
+      },
+      "$economy_hightech;": {
+        "name": "High Tech",
+      },
+      "$economy_industrial;": {
+        "name": "Industrial",
+      },
+      "$economy_military;": {
+        "name": "Military",
+      },
+      "$economy_none;": {
+        "name": "None",
+      },
+      "$economy_refinery;": {
+        "name": "Refinery",
+      },
+      "$economy_repair;": {
+        "name": "Repair",
+      },
+      "$economy_rescue;": {
+        "name": "Rescue",
+      },
+      "$economy_service;": {
+        "name": "Service",
+      },
+      "$economy_terraforming;": {
+        "name": "Terraforming",
+      },
+      "$economy_tourism;": {
+        "name": "Tourism",
+      },
+    },
+    "government": {
+      "$government_anarchy;": {
+        "name": "Anarchy",
+      },
+      "$government_communism;": {
+        "name": "Communism",
+      },
+      "$government_confederacy;": {
+        "name": "Confederacy",
+      },
+      "$government_cooperative;": {
+        "name": "Cooperative",
+      },
+      "$government_corporate;": {
+        "name": "Corporate",
+      },
+      "$government_democracy;": {
+        "name": "Democracy",
+      },
+      "$government_dictatorship;": {
+        "name": "Dictatorship",
+      },
+      "$government_engineer;": {
+        "name": "Workshop",
+      },
+      "$government_feudal;": {
+        "name": "Feudal",
+      },
+      "$government_imperial;": {
+        "name": "Imperial",
+      },
+      "$government_none;": {
+        "name": "None",
+      },
+      "$government_patronage;": {
+        "name": "Patronage",
+      },
+      "$government_prisoncolony;": {
+        "name": "Prison Colony",
+      },
+      "$government_theocracy;": {
+        "name": "Theocracy",
+      },
+    },
+    "happiness": {
+      "$faction_happinessband1;": {
+        "name": "Elated",
+      },
+      "$faction_happinessband2;": {
+        "name": "Happy",
+      },
+      "$faction_happinessband3;": {
+        "name": "Discontented",
+      },
+      "$faction_happinessband4;": {
+        "name": "Unhappy",
+      },
+      "$faction_happinessband5;": {
+        "name": "Despondent",
+      },
+      "none": {
+        "name": "None",
+      },
+    },
+    "security": {
+      "$galaxy_map_info_state_anarchy;": {
+        "name": "Anarchy",
+      },
+      "$galaxy_map_info_state_lawless;": {
+        "name": "Lawless",
+      },
+      "$system_security_high;": {
+        "name": "High",
+      },
+      "$system_security_low;": {
+        "name": "Low",
+      },
+      "$system_security_medium;": {
+        "name": "Medium",
+      },
+    },
+    "state": {
+      "blight": {
+        "name": "Blight",
+      },
+      "boom": {
+        "name": "Boom",
+      },
+      "bust": {
+        "name": "Bust",
+      },
+      "civilliberty": {
+        "name": "Civil Liberty",
+      },
+      "civilunrest": {
+        "name": "Civil Unrest",
+      },
+      "civilwar": {
+        "name": "Civil War",
+      },
+      "drought": {
+        "name": "Drought",
+      },
+      "election": {
+        "name": "Election",
+      },
+      "expansion": {
+        "name": "Expansion",
+      },
+      "famine": {
+        "name": "Famine",
+      },
+      "infrastructurefailure": {
+        "name": "Infrastructure Failure",
+      },
+      "investment": {
+        "name": "Investment",
+      },
+      "lockdown": {
+        "name": "Lockdown",
+      },
+      "naturaldisaster": {
+        "name": "Natural Disaster",
+      },
+      "none": {
+        "name": "None",
+      },
+      "null": {
+        "name": "None",
+      },
+      "outbreak": {
+        "name": "Outbreak",
+      },
+      "pirateattack": {
+        "name": "Pirate Attack",
+      },
+      "publicholiday": {
+        "name": "Public Holiday",
+      },
+      "retreat": {
+        "name": "Retreat",
+      },
+      "terrorism": {
+        "name": "Terrorist Attack",
+      },
+      "war": {
+        "name": "War",
+      },
+    },
+    "station": {
+      "asteroidbase": {
+        "name": "Asteroid Base",
+      },
+      "bernal": {
+        "name": "Ocellus Starport",
+      },
+      "civilian outpost": {
+        "name": "Outpost",
+      },
+      "commercial outpost": {
+        "name": "Outpost",
+      },
+      "coriolis": {
+        "name": "Coriolis Starport",
+      },
+      "coriolis starport": {
+        "name": "Coriolis Starport",
+      },
+      "crateroutpost": {
+        "name": "Planetary Outpost",
+      },
+      "craterport": {
+        "name": "Planetary Port",
+      },
+      "industrial outpost": {
+        "name": "Outpost",
+      },
+      "megaship": {
+        "name": "Mega Ship",
+      },
+      "military outpost": {
+        "name": "Outpost",
+      },
+      "mining outpost": {
+        "name": "Outpost",
+      },
+      "ocellus starport": {
+        "name": "Ocellus Starport",
+      },
+      "orbis": {
+        "name": "Orbis Starport",
+      },
+      "orbis starport": {
+        "name": "Orbis Starport",
+      },
+      "outpost": {
+        "name": "Outpost",
+      },
+      "planetary outpost": {
+        "name": "Planetary Outpost",
+      },
+      "planetary port": {
+        "name": "Planetary Port",
+      },
+      "scientific outpost": {
+        "name": "Outpost",
+      },
+      "surfacestation": {
+        "name": "Planetary Outpost",
+      },
+    },
+    "superpower": {
+      "$pirate": {
+        "name": "Pirate",
+      },
+      "alliance": {
+        "name": "Alliance",
+      },
+      "empire": {
+        "name": "Empire",
+      },
+      "federation": {
+        "name": "Federation",
+      },
+      "guardian": {
+        "name": "Guardian",
+      },
+      "independent": {
+        "name": "Independent",
+      },
+      "none": {
+        "name": "None",
+      },
+      "pilotsfederation": {
+        "name": "Pilots Federation",
+      },
+      "thargoid": {
+        "name": "Thargoid",
+      },
+    },
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ingameids > economy 1`] = `
+{
+  "body": {
+    "$economy_agri;": {
+      "name": "Agriculture",
+    },
+    "$economy_colony;": {
+      "name": "Colony",
+    },
+    "$economy_damaged;": {
+      "name": "Damaged",
+    },
+    "$economy_extraction;": {
+      "name": "Extraction",
+    },
+    "$economy_hightech;": {
+      "name": "High Tech",
+    },
+    "$economy_industrial;": {
+      "name": "Industrial",
+    },
+    "$economy_military;": {
+      "name": "Military",
+    },
+    "$economy_none;": {
+      "name": "None",
+    },
+    "$economy_refinery;": {
+      "name": "Refinery",
+    },
+    "$economy_repair;": {
+      "name": "Repair",
+    },
+    "$economy_rescue;": {
+      "name": "Rescue",
+    },
+    "$economy_service;": {
+      "name": "Service",
+    },
+    "$economy_terraforming;": {
+      "name": "Terraforming",
+    },
+    "$economy_tourism;": {
+      "name": "Tourism",
+    },
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ingameids > government 1`] = `
+{
+  "body": {
+    "$government_anarchy;": {
+      "name": "Anarchy",
+    },
+    "$government_communism;": {
+      "name": "Communism",
+    },
+    "$government_confederacy;": {
+      "name": "Confederacy",
+    },
+    "$government_cooperative;": {
+      "name": "Cooperative",
+    },
+    "$government_corporate;": {
+      "name": "Corporate",
+    },
+    "$government_democracy;": {
+      "name": "Democracy",
+    },
+    "$government_dictatorship;": {
+      "name": "Dictatorship",
+    },
+    "$government_engineer;": {
+      "name": "Workshop",
+    },
+    "$government_feudal;": {
+      "name": "Feudal",
+    },
+    "$government_imperial;": {
+      "name": "Imperial",
+    },
+    "$government_none;": {
+      "name": "None",
+    },
+    "$government_patronage;": {
+      "name": "Patronage",
+    },
+    "$government_prisoncolony;": {
+      "name": "Prison Colony",
+    },
+    "$government_theocracy;": {
+      "name": "Theocracy",
+    },
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ingameids > happiness 1`] = `
+{
+  "body": {
+    "$faction_happinessband1;": {
+      "name": "Elated",
+    },
+    "$faction_happinessband2;": {
+      "name": "Happy",
+    },
+    "$faction_happinessband3;": {
+      "name": "Discontented",
+    },
+    "$faction_happinessband4;": {
+      "name": "Unhappy",
+    },
+    "$faction_happinessband5;": {
+      "name": "Despondent",
+    },
+    "none": {
+      "name": "None",
+    },
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ingameids > security 1`] = `
+{
+  "body": {
+    "$galaxy_map_info_state_anarchy;": {
+      "name": "Anarchy",
+    },
+    "$galaxy_map_info_state_lawless;": {
+      "name": "Lawless",
+    },
+    "$system_security_high;": {
+      "name": "High",
+    },
+    "$system_security_low;": {
+      "name": "Low",
+    },
+    "$system_security_medium;": {
+      "name": "Medium",
+    },
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ingameids > state 1`] = `
+{
+  "body": {
+    "blight": {
+      "name": "Blight",
+    },
+    "boom": {
+      "name": "Boom",
+    },
+    "bust": {
+      "name": "Bust",
+    },
+    "civilliberty": {
+      "name": "Civil Liberty",
+    },
+    "civilunrest": {
+      "name": "Civil Unrest",
+    },
+    "civilwar": {
+      "name": "Civil War",
+    },
+    "drought": {
+      "name": "Drought",
+    },
+    "election": {
+      "name": "Election",
+    },
+    "expansion": {
+      "name": "Expansion",
+    },
+    "famine": {
+      "name": "Famine",
+    },
+    "infrastructurefailure": {
+      "name": "Infrastructure Failure",
+    },
+    "investment": {
+      "name": "Investment",
+    },
+    "lockdown": {
+      "name": "Lockdown",
+    },
+    "naturaldisaster": {
+      "name": "Natural Disaster",
+    },
+    "none": {
+      "name": "None",
+    },
+    "null": {
+      "name": "None",
+    },
+    "outbreak": {
+      "name": "Outbreak",
+    },
+    "pirateattack": {
+      "name": "Pirate Attack",
+    },
+    "publicholiday": {
+      "name": "Public Holiday",
+    },
+    "retreat": {
+      "name": "Retreat",
+    },
+    "terrorism": {
+      "name": "Terrorist Attack",
+    },
+    "war": {
+      "name": "War",
+    },
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ingameids > station 1`] = `
+{
+  "body": {
+    "asteroidbase": {
+      "name": "Asteroid Base",
+    },
+    "bernal": {
+      "name": "Ocellus Starport",
+    },
+    "civilian outpost": {
+      "name": "Outpost",
+    },
+    "commercial outpost": {
+      "name": "Outpost",
+    },
+    "coriolis": {
+      "name": "Coriolis Starport",
+    },
+    "coriolis starport": {
+      "name": "Coriolis Starport",
+    },
+    "crateroutpost": {
+      "name": "Planetary Outpost",
+    },
+    "craterport": {
+      "name": "Planetary Port",
+    },
+    "industrial outpost": {
+      "name": "Outpost",
+    },
+    "megaship": {
+      "name": "Mega Ship",
+    },
+    "military outpost": {
+      "name": "Outpost",
+    },
+    "mining outpost": {
+      "name": "Outpost",
+    },
+    "ocellus starport": {
+      "name": "Ocellus Starport",
+    },
+    "orbis": {
+      "name": "Orbis Starport",
+    },
+    "orbis starport": {
+      "name": "Orbis Starport",
+    },
+    "outpost": {
+      "name": "Outpost",
+    },
+    "planetary outpost": {
+      "name": "Planetary Outpost",
+    },
+    "planetary port": {
+      "name": "Planetary Port",
+    },
+    "scientific outpost": {
+      "name": "Outpost",
+    },
+    "surfacestation": {
+      "name": "Planetary Outpost",
+    },
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ingameids > superpower 1`] = `
+{
+  "body": {
+    "$pirate": {
+      "name": "Pirate",
+    },
+    "alliance": {
+      "name": "Alliance",
+    },
+    "empire": {
+      "name": "Empire",
+    },
+    "federation": {
+      "name": "Federation",
+    },
+    "guardian": {
+      "name": "Guardian",
+    },
+    "independent": {
+      "name": "Independent",
+    },
+    "none": {
+      "name": "None",
+    },
+    "pilotsfederation": {
+      "name": "Pilots Federation",
+    },
+    "thargoid": {
+      "name": "Thargoid",
+    },
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ingameids > unknown 1`] = `
+{
+  "body": {},
+  "status": 200,
+}
+`;

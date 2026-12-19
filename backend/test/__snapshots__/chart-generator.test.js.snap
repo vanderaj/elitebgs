@@ -1,0 +1,112 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GET /api/chartgenerator > factions/active 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > factions/happiness 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > factions/influence 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > factions/pending 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > factions/recovering 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > factions/state 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > systems/active 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > systems/happiness 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > systems/influence 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > systems/pending 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > systems/recovering 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > systems/state 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > tick 1`] = `
+{
+  "contentType": "application/json; charset=utf-8",
+  "sent": null,
+  "status": 500,
+}
+`;
+
+exports[`GET /api/chartgenerator > unknown name 1`] = `
+{
+  "body": "{"message":"500 - {\\"message\\":\\"Invalid schema configuration: \`ClockDate\` is not a valid type at path \`updated_at\`. See http://bit.ly/mongoose-schematypes for a list of valid schema types.\\",\\"error\\",
+  "status": 500,
+}
+`;
