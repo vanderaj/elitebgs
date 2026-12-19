@@ -82,7 +82,7 @@ setInterval(async () => {
           connectToEDDN()
         }
       }
-    } catch (err) {
+    } catch {
       // Do nothing
     }
     timer = Date.now()

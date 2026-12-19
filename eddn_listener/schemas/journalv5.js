@@ -330,7 +330,7 @@ function Journal() {
           // Fetch the EDDB ID if not present already
           try {
             system.eddb_id = await this.getSystemEDDBIdByAddress(message.SystemAddress)
-          } catch (err) {
+          } catch {
             // Set the eddb id to null if any error occurs while fetching
             system.eddb_id = null
           }
@@ -452,7 +452,7 @@ function Journal() {
         if (!factionObject.eddb_id) {
           try {
             factionObject.eddb_id = await this.getFactionEDDBId(factionObject.name)
-          } catch (err) {
+          } catch {
             // Set the eddb id to null if any error occurs while fetching
             factionObject.eddb_id = null
           }
@@ -562,7 +562,7 @@ function Journal() {
             if (!factionObject.eddb_id) {
               try {
                 factionObject.eddb_id = await this.getFactionEDDBId(messageFaction.Name)
-              } catch (err) {
+              } catch {
                 factionObject.eddb_id = null
               }
             }
@@ -705,7 +705,7 @@ function Journal() {
           // Fetch the EDDB ID if not present already
           try {
             station.eddb_id = await this.getStationEDDBIdByMarketId(message.MarketID)
-          } catch (err) {
+          } catch {
             // Set the eddb id to null if any error occurs while fetching
             station.eddb_id = null
           }
@@ -1004,7 +1004,7 @@ function Journal() {
   // Used in V4
   this.doFactionUpdate = async (messageFaction, dbFaction, message, factions, stations, system) => {
     // Set the happiness value to "none" if there is no happiness field or if the happiness string is empty
-    let happiness = ''
+    let happiness
     if (!messageFaction.Happiness || messageFaction.Happiness.length === 0) {
       happiness = 'none'
     } else {
