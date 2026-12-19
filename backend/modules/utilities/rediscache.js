@@ -16,15 +16,17 @@
 
 'use strict'
 
-const redis = require('redis')
+const { createClient } = require('@redis/client')
 
 const config = require('../../config')
 const redis_use = config.redis.enabled
 const redis_timeout = config.redis.ttl
 
+// Reconnect after 0.5 s, doubling up to 30 s, for as long as it takes.
+const reconnectStrategy = (retries) => Math.min(500 * 2 ** retries, 30000)
+
 // singleton
-let redisClient
-let objCache
+let redisClient = null
 
 class CacheNone {
   constructor() {
@@ -37,7 +39,7 @@ class CacheNone {
   }
 
   getKey() {
-    return null
+    return Promise.resolve(null)
   }
 
   setKey() {
@@ -45,59 +47,67 @@ class CacheNone {
   }
 }
 
+/**
+ * A cache in front of the API routes. Redis being down is never an error for callers:
+ * lookups are cache misses and stores are skipped until the client has reconnected.
+ */
 class CacheRedis {
   constructor() {
-    this.redisReady = false
     redisClient = null
+    this.down = false
   }
 
   connect() {
     if (redis_use && redisClient === null) {
       const redisUrl = new URL(config.redis.url)
       console.log(`Attempting to connect to Redis at ${redisUrl.host}`)
-      redisClient = redis.createClient(config.redis.url)
-
-      redisClient.on('connected', () => {
-        console.log('Connected to Redis')
-        this.redisReady = true
+      redisClient = createClient({
+        url: config.redis.url,
+        socket: { connectTimeout: 5000, reconnectStrategy },
+        // Fail commands at once while disconnected instead of queueing them
+        disableOfflineQueue: true
       })
-
       redisClient.on('ready', () => {
+        this.down = false
         console.log('Redis is ready')
-        this.redisReady = true
       })
-
-      //log error to the console if any occurs
+      // The client keeps retrying; log the outage once, not on every attempt.
       redisClient.on('error', (err) => {
-        this.redisReady = false
-        console.log('Redis error: disabling Redis')
-        redisClient.quit()
-        redisClient = null
-        objCache = new CacheNone()
-        console.log(err)
+        if (!this.down) {
+          this.down = true
+          console.log(`Redis unavailable, caching paused until it reconnects: ${err.message}`)
+        }
+      })
+      redisClient.connect().catch(() => {
+        // Reported by the 'error' handler; reconnectStrategy keeps trying.
       })
     }
     return redisClient
   }
 
-  getKey(key) {
-    return new Promise((resolve, reject) => {
-      if (redis_use && redisClient !== null && this.redisReady) {
-        redisClient.get(key, (err, data) => {
-          if (err) return reject(err)
-          return resolve(data)
-        })
-      } else {
-        // Redis is unavailable: behave as a cache miss. (This used to return without
-        // resolving, so every cached API request hung forever once Redis went away.)
-        return resolve(null)
-      }
-    })
+  async getKey(key) {
+    if (!redis_use || redisClient === null || !redisClient.isReady) {
+      return null
+    }
+    try {
+      return await redisClient.get(key)
+    } catch {
+      return null
+    }
   }
 
   setKey(urlHash, data) {
-    if (redis_use && redisClient !== null && this.redisReady) {
-      redisClient.setex(urlHash, redis_timeout, data)
+    if (redis_use && redisClient !== null && redisClient.isReady) {
+      redisClient.set(urlHash, data, { EX: redis_timeout }).catch(() => {})
+    }
+  }
+
+  /** Close the connection (tests and shutdown). */
+  async close() {
+    if (redisClient !== null) {
+      const client = redisClient
+      redisClient = null
+      client.destroy()
     }
   }
 }
@@ -118,7 +128,7 @@ function setObjCache(objCache) {
 
 module.exports = {
   CacheFactory,
-  objCache,
-  redisClient,
+  // The cache the routes use, set once at startup by setObjCache()
+  objCache: null,
   setObjCache
 }

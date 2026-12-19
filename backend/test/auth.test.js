@@ -72,6 +72,14 @@ describe('logged-in user', () => {
     expect(res.body).toBe(true)
   })
 
+  it('is logged out by /auth/logout', async () => {
+    const { cookie } = await loginAs(ctx.mongoose)
+    const out = await request(ctx.app).get('/auth/logout').set('Cookie', cookie)
+    expect(out.status).toBe(302)
+    const check = await request(ctx.app).get('/auth/check').set('Cookie', cookie)
+    expect(check.body).toBe(false)
+  })
+
   it('cannot list users without admin access', async () => {
     const { cookie } = await loginAs(ctx.mongoose)
     const res = await request(ctx.app).get('/frontend/users').set('Cookie', cookie)
@@ -175,6 +183,9 @@ describe('admin user', () => {
     const res = await request(ctx.app).get('/frontend/users').set('Cookie', cookie)
     expect(res.status).toBe(200)
     expect(res.body.docs.length).toBeGreaterThan(0)
+    // The admin page reads docs and total; keep the mongoose-paginate shape.
+    expect(Object.keys(res.body).sort()).toEqual(['docs', 'limit', 'page', 'pages', 'total'])
+    expect(res.body).toMatchObject({ limit: 10, page: 1, total: expect.any(Number), pages: expect.any(Number) })
   })
 })
 

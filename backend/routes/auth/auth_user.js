@@ -56,7 +56,7 @@ router.post('/monitor/factions', async (req, res) => {
       let user = req.user
       let newFactions = []
       await Promise.all(
-        arrayfy(req.body.factions)
+        arrayfy(req.body?.factions)
           .filter((faction) => {
             return (
               user.factions.findIndex((element) => {
@@ -112,7 +112,7 @@ router.post('/monitor/systems', async (req, res) => {
       let user = req.user
       let newSystems = []
       await Promise.all(
-        arrayfy(req.body.systems)
+        arrayfy(req.body?.systems)
           .filter((system) => {
             return (
               user.systems.findIndex((element) => {
@@ -226,7 +226,7 @@ router.delete('/delete', async (req, res) => {
   }
   try {
     let users = require('../../models/ebgs_users')
-    await users.findByIdAndRemove(userid)
+    await users.findByIdAndDelete(userid)
     res.send(true)
   } catch (err) {
     fail(req, res, err)

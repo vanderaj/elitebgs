@@ -28,6 +28,8 @@ const utilities = require('../../../modules/utilities')
 
 let router = express.Router()
 let ObjectId = mongoose.Types.ObjectId
+// ObjectId is a class from Mongoose 7 (bson 5) on; it can't be called as a converter
+const toObjectId = (id) => new ObjectId(id)
 let recordsPerPage = 10
 let aggregateOptions = {
   maxTimeMS: 60000
@@ -148,7 +150,7 @@ router.get('/', cors(), async (req, res, next) => {
     let count
 
     if (req.query.id) {
-      query._id = utilities.arrayOrNot(req.query.id, ObjectId)
+      query._id = utilities.arrayOrNot(req.query.id, toObjectId)
     }
     if (req.query.eddbId) {
       query.eddb_id = utilities.arrayOrNot(req.query.eddbId, parseInt)
@@ -171,7 +173,7 @@ router.get('/', cors(), async (req, res, next) => {
       query['faction_presence.system_name_lower'] = utilities.arrayOrNot(req.query.system, _.toLower)
     }
     if (req.query.systemId) {
-      query['faction_presence.system_id'] = utilities.arrayOrNot(req.query.system, ObjectId)
+      query['faction_presence.system_id'] = utilities.arrayOrNot(req.query.system, toObjectId)
     }
     if (req.query.activeState) {
       query['faction_presence'] = {

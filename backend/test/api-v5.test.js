@@ -93,6 +93,13 @@ describe('GET /api/ebgs/v5/factions', () => {
       expect(await get(url, query())).toMatchSnapshot()
     })
   }
+  it('selects several values with a repeated key', async () => {
+    const names = [pick.faction.name, pick.multiSystemFaction.name]
+    const qs = new URLSearchParams([['minimal', 'true'], ...names.map((n) => ['name', n])])
+    const res = await request(ctx.app).get(`${url}?${qs}`)
+    expect(res.status).toBe(200)
+    expect(res.body.docs.map((d) => d.name).sort()).toEqual([...new Set(names)].sort())
+  })
 })
 
 describe('GET /api/ebgs/v5/systems', () => {
@@ -112,6 +119,8 @@ describe('GET /api/ebgs/v5/systems', () => {
     'by faction': () => ({ faction: pick.system.controlling_minor_faction }),
     'by faction, controlling only': () => ({ faction: pick.system.controlling_minor_faction, factionControl: true }),
     'reference distance': () => ({ referenceDistance: 50, referenceDistanceMin: 0, name: pick.system.name }),
+    'near a reference system': () => ({ referenceSystem: pick.system.name, referenceDistance: 30 }),
+    'near a reference system id': () => ({ referenceSystemId: pick.system._id.$oid, referenceDistance: 30 }),
     'with conflict': () => ({ name: pick.systemWithConflict.name }),
     minimal: () => ({ name: pick.system.name, minimal: true }),
     count: () => ({ count: 2 }),

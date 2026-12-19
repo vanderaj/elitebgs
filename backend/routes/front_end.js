@@ -17,8 +17,6 @@
 'use strict'
 
 const express = require('express')
-const path = require('path')
-const fs = require('fs')
 const _ = require('lodash')
 
 const ebgsUsers = require('../models/ebgs_users')
@@ -41,11 +39,6 @@ let requireAdmin = (req, res, next) => {
   }
   next()
 }
-
-router.get('/backgroundimages', (req, res) => {
-  let pathToFile = path.resolve(__dirname, '../../dist/assets/backgrounds')
-  res.send(fs.readdirSync(pathToFile))
-})
 
 router.get('/users', requireAdmin, async (req, res, next) => {
   try {
@@ -76,7 +69,17 @@ router.get('/users', requireAdmin, async (req, res, next) => {
       lean: true,
       page: page,
       limit: 10,
-      leanWithId: false
+      leanWithId: false,
+      // Keep the response shape of the old mongoose-paginate plugin: { docs, total, limit, page, pages }
+      customLabels: {
+        totalDocs: 'total',
+        totalPages: 'pages',
+        pagingCounter: false,
+        hasPrevPage: false,
+        hasNextPage: false,
+        prevPage: false,
+        nextPage: false
+      }
     }
     let result = await users.paginate(query, paginateOptions)
     res.status(200).json(result)

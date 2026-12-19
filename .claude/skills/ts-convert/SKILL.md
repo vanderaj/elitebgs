@@ -20,6 +20,31 @@ This is phase 2. Services are **already upgraded** (see `dep-upgrade`) and cover
   - EDDN messages: typed from the EDDN journal JSON schema, validated at runtime before use.
 - Errors: a small typed error hierarchy (`NotFound`, `BadRequest`, ...) mapped to HTTP responses in a single error middleware.
 
+## Formatting and code style (user requirement, 2026-12-20)
+
+Every file is reformatted to one known-good standard during the TypeScript phase, and each construct below is written one way, following current practice. Lint rules enforce these where possible, so they don't depend on review.
+
+**Formatting**
+- One Prettier 3 config at the repo root (`prettier.config.mjs`) and one `.editorconfig` covering every file type (ts, vue, js, json, md, yaml). Delete the per-package `.prettierrc` copies and their stray `"prettier/prettier"` key.
+- The house settings stay unless the user asks otherwise: 2-space indent, no semicolons, single quotes, `printWidth` 120, LF line endings. Change one setting: `trailingComma: "all"`, the Prettier 3 default, which gives cleaner diffs.
+- Run Prettier as its own tool (`prettier --check` in CI, format on save), not through `eslint-plugin-prettier`. Use `eslint-config-prettier` to turn off the formatting rules that clash.
+- Reformat the whole repo in one formatting-only commit, with no other changes. Add its hash to `.git-blame-ignore-revs` so `git blame` skips it.
+
+**Constructs**
+- **Functions:** use `function` declarations for top-level and exported named functions (they hoist and give clear stack traces). Use arrow functions for callbacks, closures and inline handlers. No `function` expressions, and no `.bind(this)`. Rules: `func-style: declaration`, `prefer-arrow-callback`.
+- **Closures:** arrow functions that capture `const` bindings. Use `for...of` over index loops that capture a mutable `let`. No IIFEs; modules already give you scope.
+- **Enums:** no TypeScript `enum`. Use an `as const` object and derive the union type from it (`type State = (typeof State)[keyof typeof State]`), or a plain string-literal union when no runtime object is needed. Enum-like sets such as faction states and economies come from the FDevIDs data this way.
+- **Namespaces:** none (`@typescript-eslint/no-namespace`). Use ES modules only.
+- **Modules:** ESM with named exports only, no default exports (`import/no-default-export`; a framework that requires them, such as a Vue SFC, is the exception). Use `import type` for type-only imports (`verbatimModuleSyntax`), the `node:` prefix for built-ins, and explicit `.js` extensions in relative imports (NodeNext).
+- **Erasable syntax only:** `erasableSyntaxOnly: true` in tsconfig. This rules out enums, namespaces, parameter properties and `import =`. The code can then run with Node's built-in type stripping as well as `tsc`.
+- **Generics:** use `T` for a single obvious type parameter and descriptive `TName` names otherwise. Constrain with `extends` and let inference supply type arguments where it can. Use `T[]` over `Array<T>` (`@typescript-eslint/array-type`). No `<T>(x as any)` tricks.
+- **Optional parameters:** use a default value (`limit = 10`) or a trailing `?`. A function with more than two parameters, or any boolean flag, takes a single options object instead. With `exactOptionalPropertyTypes`, don't write `prop?: T | undefined` unless `undefined` is a meaningful value. Use `??` and `?.`, never `||` for defaults.
+- **Classes:** only for state plus behaviour (the error hierarchy, connection or cache wrappers). Use ECMAScript `#private` fields, not the TS `private` keyword. Use `readonly` where possible. No parameter properties and no `public` modifier. Prefer plain functions and modules otherwise.
+- **Types:** `interface` for object shapes and `type` for unions and derived types (`consistent-type-definitions`). Use `unknown` plus narrowing, never `any`.
+- **General:** `const` by default, never `var`. `async`/`await` over `.then()` chains. Template literals. Strict equality. Early returns over nested `if`/`else`.
+
+The frontend rewrite (Vue 3 + TS) follows the same rules. See the `vue3-migration` skill.
+
 ## Procedure per service
 
 1. Add `tsconfig.json`, switch scripts, and rename `bin/start.js` → `src/index.ts`. Keep the folder structure for now; architecture changes come in phase 3.

@@ -8,7 +8,7 @@ Elite BGS tracks the Elite Dangerous background simulation (factions, systems, s
 
 ## Repository layout
 
-Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet). Run `npm i` inside each package.
+Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet). Run `npm i` inside each package. Each package pins its Node major in `.node-version` (CI reads it with `node-version-file`). Packages move to Node 26 (current LTS) as they are upgraded.
 
 | Package | Role | Dev port | Prod port |
 |---|---|---|---|
@@ -53,7 +53,8 @@ docker compose -f dev/compose.yaml --env-file .env up -d --wait
 npm run start:dev                 # backend, eddn_listener, frontend, guild_bot, tick_listener (nodemon)
 npm run start:dev:backend         # one service; likewise :frontend, :eddn_listener, :guild_bot, :tick_listener
 npm start --prefix dev_proxy      # then browse http://localhost:3010
-npm run lint --prefix <package>   # eslint . (every package)
+npm run lint --prefix <package>   # eslint . (every package; backend uses ESLint 10 flat config)
+npm run format:check --prefix backend   # Prettier 3, run separately from ESLint
 
 # backend tests: Vitest + supertest against the elite_bgs_test database (needs the compose MongoDB)
 cd backend && npm test
