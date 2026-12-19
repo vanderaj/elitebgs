@@ -58,7 +58,7 @@
       </v-menu>
 
       <template v-if="$vuetify.breakpoint.mdAndUp">
-        <v-btn text :to="{ name: 'donate' }"> Support Elite BGS </v-btn>
+        <v-btn v-if="donateEnabled" text :to="{ name: 'donate' }"> Support Elite BGS </v-btn>
         <v-btn text :to="{ name: 'tick' }">
           <v-icon>alarm</v-icon>
           {{ currentTick.time_formatted }}
@@ -126,7 +126,7 @@
               <v-icon>info</v-icon>
             </v-list-item-icon>
           </v-list-item>
-          <v-list-item :ripple="false" :to="{ name: 'donate' }">
+          <v-list-item v-if="donateEnabled" :ripple="false" :to="{ name: 'donate' }">
             <v-list-item-icon class="mr-0">
               <v-icon>attach_money</v-icon>
             </v-list-item-icon>
@@ -166,7 +166,9 @@ export default {
       bannedAccess: 'BANNED',
       normalAccess: 'NORMAL',
       adminAccess: 'ADMIN',
-      loginDialog: false
+      loginDialog: false,
+      // The donation page is off unless VUE_APP_DONATE_ENABLED=true at build time
+      donateEnabled: process.env.VUE_APP_DONATE_ENABLED === 'true'
     }
   },
   computed: {

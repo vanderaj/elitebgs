@@ -196,11 +196,16 @@ export default new Router({
           component: PrivacyPolicy,
           name: 'privacy-policy'
         },
-        {
-          path: '/donate',
-          component: Donate,
-          name: 'donate'
-        },
+        // The donation page is off unless VUE_APP_DONATE_ENABLED=true at build time
+        ...(process.env.VUE_APP_DONATE_ENABLED === 'true'
+          ? [
+              {
+                path: '/donate',
+                component: Donate,
+                name: 'donate'
+              }
+            ]
+          : []),
         {
           path: '/guide',
           component: Guide,
