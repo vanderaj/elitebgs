@@ -11,8 +11,9 @@ description: Elite Dangerous background simulation (BGS) domain knowledge and th
 |---|---|
 | EDDN service, schemas, developer rules | https://github.com/EDCD/EDDN: schemas in `schemas/` on the **`live` branch** (that's what the live relay enforces; `master` may be ahead). `docs/Developers.md`, `schemas/README-EDDN-schemas.md`, `schemas/<name>-README.md` |
 | Enums: faction states, economies, governments, allegiances, security, happiness, station types | https://github.com/EDCD/FDevIDs (`factionstate.csv`, `economy.csv`, `government.csv`, `systemallegiance.csv`, `security.csv`, `happiness.csv`, ...) |
-| Journal event semantics | Frontier's Journal Manual (latest `Journal_Manual-v*`, from the Frontier forums' Elite API and Tools section). Ask the user for the current PDF if needed. The docs are sometimes wrong, so trust real messages over them |
-| Tick | `tick_listener` uses `https://tick.edcd.io/` (socket.io). `tick_detector` is the in-house detector |
+| Journal event fields (current) | https://github.com/jixxed/ed-journal-schemas: one JSON Schema per event (`schemas/<Event>/<Event>.json`), kept up to date since Odyssey (v31), including fields Frontier never documented. Docs at https://schemas.edomh.nl. **Use this first.** It has no enums by design, so take enum values from FDevIDs |
+| Journal Manual (historical) | Frontier's last published manual is v31 (http://hosting.zaonce.net/community/journal/v31/Journal_Manual_v31.pdf). It's old: use it only for background on what an event means, never for current field lists |
+| Tick | **`https://tick.edcd.io/`** (socket.io), consumed by `tick_listener`. This is the only tick source. The in-house `tick_detector` was removed as unreliable |
 
 Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -H "Accept: application/vnd.github.raw"`. Vendor the schemas Elite BGS validates against into `eddn_listener/schemas/eddn/`, with a sync script that records the upstream commit. Diff them when EDDN changes.
 
@@ -44,7 +45,13 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
   - **`MarketID`** identifies a station.
   - Factions are keyed by name (lower-cased). There is no stable faction ID in the journal.
 - Values arrive in the `$` symbol form in some fields (e.g. `$economy_Industrial;`, `$government_Democracy;`, `$SYSTEM_SECURITY_medium;`, `$Faction_HappinessBand2;`). Normalise them with FDevIDs mappings, and keep the raw form only if needed.
-- **Fields we don't track yet** (check the current Journal Manual and live messages before adding): the Powerplay fields on system events, Thargoid war fields, colonisation-related data, and `Scan`, `SAASignalsFound` and `CodexEntry` (not BGS).
+- **Scope: classic BGS only until the modernization is finished.** Don't add these fields:
+  - Powerplay 2.0 fields (`ControllingPower`, `Powers`, `PowerplayState*`, `PowerplayConflictProgress`): **planned for later**.
+  - Colonisation data: **planned for later**.
+  - `ThargoidWar`: the war is over, so it's never needed.
+  - `Scan`, `SAASignalsFound`, `CodexEntry`: not BGS.
+
+  Design models and the importer so Powerplay and colonisation can be added later without reshaping existing data.
 
 ## BGS concepts
 
@@ -54,7 +61,7 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 - **Conflicts:** war, civil war and election between two factions in one system. `Stake` is the asset at risk and `WonDays` the days won. Conflicts are pending → active → over, and the outcome changes control and assets.
 - **Controlling faction:** `SystemFaction.Name` controls the system. Changes are history events.
 - **Non-BGS factions:** engineer-owned and `Pilots' Federation Local Branch` factions show in messages but don't take part in the BGS. They're filtered via `eddn_listener/nonBGSFactions.js`. Keep this list current as new engineers or non-BGS factions appear.
-- **Software trust:** the `configs` document's `blacklisted_software`, `whitelisted_software` and `version_software` decide which senders are accepted. Changes to these lists change data quality: confirm them with the user.
+- **Software trust policy (decided):** **allow every tool** (`whitelisted_software` empty), but **reject versions more than six months old**. The journal format changed recently, and older tools send stale or wrong shapes. This lives in `version_software` (minimum version per `softwareName`), and `blacklisted_software` holds only tools that are known bad. Build the list from real traffic: sample the EDDN feed to collect the active `softwareName`/`softwareVersion` pairs, then find each tool's release from about six months ago (GitHub releases, etc.) and set that as its minimum. Record the date the list was computed. Refresh it periodically (a script under `scripts/` that proposes updates), and confirm changes with the user before they reach production.
 
 ## Data quality rules for the listener
 
@@ -64,6 +71,23 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 4. Treat every string as untrusted (names end up in the UI and in MCP output).
 5. **No EDDB.** Remove the `eddb_id` lookups against `eddbapi.elitebgs.app` and the `eddb_id` fields (see `db-migrations` for removing stored fields).
 6. Health: track the time since the last message. Don't alert during the Thursday relay restart window. The current check against `hosting.zaonce.net/launcher-status/status.json` (game server status) needs verifying that it still exists before it's kept.
+
+## Seeding from Spansh dumps (planned, after the EDDN changes)
+
+The production DB starts empty and grows to about **20 GB** on disk once the listener runs. To start with a populated galaxy, build an **import tool, committed to the repo** (also for others running their own copy) that streams Spansh's nightly dumps into our schema:
+
+- Systems: https://downloads.spansh.co.uk/galaxy_populated.json.gz
+- Stations: https://downloads.spansh.co.uk/galaxy_stations.json.gz
+- Factions: https://downloads.spansh.co.uk/factions.json.gz
+
+Build it **only after** the EDDN and schema changes are done, so it targets the final models once. Requirements:
+- **Streaming:** gunzip plus a streaming JSON parser; never load a whole file into memory.
+- **Bulk upserts:** batched `bulkWrite` keyed by `SystemAddress`, `MarketID` and the lower-cased faction name.
+- **Safe re-runs:** idempotent, and it never overwrites newer EDDN-sourced data (compare timestamps).
+- **Dry-run mode and progress output.**
+- **History:** writes an initial history entry so charts have a starting point.
+- **Tests:** a small fixture slice of each file.
+- **Downloads:** stored in their own directory, treated as untrusted input, never executed.
 
 ## Testing
 
