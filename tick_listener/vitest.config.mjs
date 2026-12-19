@@ -14,11 +14,13 @@
  * limitations under the License.
  */
 
-module.exports = {
-  env: {
-    commonjs: true,
-    es2017: true,
-    node: true
-  },
-  extends: ['eslint:recommended', 'plugin:prettier/recommended']
-}
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: {
+    include: ['test/**/*.test.js'],
+    fileParallelism: false,
+    testTimeout: 60000,
+    hookTimeout: 60000
+  }
+})

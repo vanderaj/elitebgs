@@ -45,8 +45,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Both run against the compose MongoDB (a replica set: the listener writes in transactions)
-        package: [backend, eddn_listener]
+        # All run against the compose MongoDB (a replica set: eddn_listener writes in transactions)
+        package: [backend, eddn_listener, tick_listener]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -100,7 +100,7 @@ jobs:
     name: npm audit (${{ matrix.package }})
     runs-on: ubuntu-latest
     # Blocking for packages already upgraded in Phase 1; report-only for the rest until theirs.
-    continue-on-error: ${{ !contains(fromJSON('["backend", "eddn_listener", "tools/eddn-capture"]'), matrix.package) }}
+    continue-on-error: ${{ !contains(fromJSON('["backend", "eddn_listener", "tick_listener", "tools/eddn-capture"]'), matrix.package) }}
     strategy:
       fail-fast: false
       matrix:

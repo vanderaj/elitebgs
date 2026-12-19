@@ -104,9 +104,11 @@ Then browse to `http://localhost:3010`. To run one service, use `npm run start:d
 
 `eddn_listener` connects to the live EDDN feed and stores real data. Start only the services you need if you want a quiet database.
 
+`tick_listener` records ticks from tick.edcd.io. Whenever it connects, it also fetches tick.edcd.io's tick history and stores any ticks it doesn't have, so on a new database it loads every tick since 2018 within a few seconds.
+
 ## Test
 
-The backend tests need MongoDB from `dev/compose.yaml`. They use their own `elite_bgs_test` database:
+The tests need MongoDB from `dev/compose.yaml`. Each package uses its own test database (`elite_bgs_test`, `elite_bgs_test_listener`, `elite_bgs_test_tick`). Run `npm test` in `backend`, `eddn_listener` or `tick_listener`. For the backend:
 
 ```console
 cd backend

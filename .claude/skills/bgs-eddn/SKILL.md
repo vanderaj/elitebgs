@@ -13,7 +13,7 @@ description: Elite Dangerous background simulation (BGS) domain knowledge and th
 | Enums: faction states, economies, governments, allegiances, security, happiness, station types | https://github.com/EDCD/FDevIDs (`factionstate.csv`, `economy.csv`, `government.csv`, `systemallegiance.csv`, `security.csv`, `happiness.csv`, ...) |
 | Journal event fields (current) | https://github.com/jixxed/ed-journal-schemas: one JSON Schema per event (`schemas/<Event>/<Event>.json`), kept up to date since Odyssey (v31), including fields Frontier never documented. Docs at https://schemas.edomh.nl. **Use this first.** It has no enums by design, so take enum values from FDevIDs |
 | Journal Manual (historical) | Frontier's last published manual is v31 (http://hosting.zaonce.net/community/journal/v31/Journal_Manual_v31.pdf). It's old: use it only for background on what an event means, never for current field lists |
-| Tick | **`https://tick.edcd.io/`** (socket.io), consumed by `tick_listener`. This is the only tick source. The in-house `tick_detector` was removed as unreliable |
+| Tick | **`https://tick.edcd.io/`** (Socket.IO 4 server: the `message` event carries the latest tick on connect and each new tick; `GET /api/ticks` returns the full history as `[{ "TIME": ISO8601 }]`), consumed by `tick_listener`. This is the only tick source. The in-house `tick_detector` was removed as unreliable |
 
 Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -H "Accept: application/vnd.github.raw"`. Vendor the schemas Elite BGS validates against into `eddn_listener/schemas/eddn/`, with a sync script that records the upstream commit. Diff them when EDDN changes.
 

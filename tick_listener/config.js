@@ -25,6 +25,13 @@ const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
 
 const schema = z
   .object({
+    // The HTTP port only serves /health: keep it on localhost unless a monitor elsewhere needs it
+    HOST: z.string().min(1).default('127.0.0.1'),
+    PORT: z.string().min(1).default('3014'),
+
+    // tick.edcd.io is the only tick source: socket.io for live ticks, /api/ticks for history
+    TICK_URL: z.url({ protocol: /^https?$/ }).default('https://tick.edcd.io'),
+
     MONGO_URL: z.string().min(1),
     MONGO_USER: z.string().optional(),
     MONGO_PASSWORD: z.string().optional(),
@@ -46,6 +53,8 @@ if (!parsed.success) {
 const env = parsed.data
 
 module.exports = Object.freeze({
+  http: { host: env.HOST, port: env.PORT },
+  tick: { url: env.TICK_URL.replace(/\/+$/, '') },
   mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY }
 })
