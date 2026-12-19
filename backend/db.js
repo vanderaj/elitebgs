@@ -17,8 +17,8 @@
 'use strict'
 
 let mongoose = require('mongoose')
-// Mongoose 6 filters out query fields that aren't in the schema by default; keep the
-// Mongoose 5 behaviour (and the Mongoose 7+ default) of passing them through.
+// Pass query fields that aren't in the schema through to MongoDB instead of silently
+// dropping them (the default since Mongoose 7; set explicitly so it can't change under us).
 mongoose.set('strictQuery', false)
 
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
