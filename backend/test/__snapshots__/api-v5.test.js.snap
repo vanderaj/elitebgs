@@ -13489,6 +13489,12 @@ exports[`GET /api/ingameids > all 1`] = `
       "civilwar": {
         "name": "Civil War",
       },
+      "coldwar": {
+        "name": "Cold War",
+      },
+      "colonisation": {
+        "name": "Colonisation",
+      },
       "drought": {
         "name": "Drought",
       },
@@ -13500,6 +13506,9 @@ exports[`GET /api/ingameids > all 1`] = `
       },
       "famine": {
         "name": "Famine",
+      },
+      "historicevent": {
+        "name": "Historic Event",
       },
       "infrastructurefailure": {
         "name": "Infrastructure Failure",
@@ -13531,8 +13540,17 @@ exports[`GET /api/ingameids > all 1`] = `
       "retreat": {
         "name": "Retreat",
       },
+      "revolution": {
+        "name": "Revolution",
+      },
+      "technologicalleap": {
+        "name": "Technological Leap",
+      },
       "terrorism": {
         "name": "Terrorist Attack",
+      },
+      "tradewar": {
+        "name": "Trade War",
       },
       "war": {
         "name": "War",
@@ -13804,6 +13822,12 @@ exports[`GET /api/ingameids > state 1`] = `
     "civilwar": {
       "name": "Civil War",
     },
+    "coldwar": {
+      "name": "Cold War",
+    },
+    "colonisation": {
+      "name": "Colonisation",
+    },
     "drought": {
       "name": "Drought",
     },
@@ -13815,6 +13839,9 @@ exports[`GET /api/ingameids > state 1`] = `
     },
     "famine": {
       "name": "Famine",
+    },
+    "historicevent": {
+      "name": "Historic Event",
     },
     "infrastructurefailure": {
       "name": "Infrastructure Failure",
@@ -13846,8 +13873,17 @@ exports[`GET /api/ingameids > state 1`] = `
     "retreat": {
       "name": "Retreat",
     },
+    "revolution": {
+      "name": "Revolution",
+    },
+    "technologicalleap": {
+      "name": "Technological Leap",
+    },
     "terrorism": {
       "name": "Terrorist Attack",
+    },
+    "tradewar": {
+      "name": "Trade War",
     },
     "war": {
       "name": "War",
