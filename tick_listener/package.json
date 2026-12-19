@@ -1,5 +1,6 @@
 {
     "name": "elitebgs-tick-listener",
+    "license": "Apache-2.0",
     "scripts": {
         "start": "cross-env PORT=4014 pm2 start process.json --env production",
         "startdev": "cross-env NODE_ENV=development nodemon --inspect=localhost:9429 ./bin/start.js",

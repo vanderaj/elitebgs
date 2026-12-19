@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 The Elite BGS contributors
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,7 +38,11 @@ const schema = z
       ctx.addIssue({ code: 'custom', path: ['BUGSNAG_API_KEY'], message: 'required when BUGSNAG_ENABLED=true' })
     }
     if (env.BUGSNAG_SOURCEMAP_UPLOAD && !process.env.VUE_APP_BUGSNAG_API_KEY) {
-      ctx.addIssue({ code: 'custom', path: ['VUE_APP_BUGSNAG_API_KEY'], message: 'required when BUGSNAG_SOURCEMAP_UPLOAD=true' })
+      ctx.addIssue({
+        code: 'custom',
+        path: ['VUE_APP_BUGSNAG_API_KEY'],
+        message: 'required when BUGSNAG_SOURCEMAP_UPLOAD=true'
+      })
     }
   })
 
