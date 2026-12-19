@@ -32,7 +32,24 @@ router.get('/', (req, res) => {
   }
 })
 
-router.post('/monitor/factions', async (req, res, next) => {
+// Everything below changes the logged-in user's account.
+router.use((req, res, next) => {
+  if (!req.user) {
+    return res.status(401).send(false)
+  }
+  next()
+})
+
+/** Report an error without sending a second response; the client gets `false`. */
+function fail(req, res, err) {
+  console.log(err)
+  if (req.bugsnag) {
+    req.bugsnag.notify(err)
+  }
+  res.send(false)
+}
+
+router.post('/monitor/factions', async (req, res) => {
   if (req.user) {
     try {
       let users = require('../../models/ebgs_users')
@@ -83,14 +100,12 @@ router.post('/monitor/factions', async (req, res, next) => {
       )
       res.send(true)
     } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
+      fail(req, res, err)
     }
   }
 })
 
-router.post('/monitor/systems', async (req, res, next) => {
+router.post('/monitor/systems', async (req, res) => {
   if (req.user) {
     try {
       let users = require('../../models/ebgs_users')
@@ -141,14 +156,12 @@ router.post('/monitor/systems', async (req, res, next) => {
       )
       res.send(true)
     } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
+      fail(req, res, err)
     }
   }
 })
 
-router.delete('/monitor/factions', async (req, res, next) => {
+router.delete('/monitor/factions', async (req, res) => {
   if (req.user) {
     try {
       let users = require('../../models/ebgs_users')
@@ -172,14 +185,12 @@ router.delete('/monitor/factions', async (req, res, next) => {
       }
       res.send(true)
     } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
+      fail(req, res, err)
     }
   }
 })
 
-router.delete('/monitor/systems', async (req, res, next) => {
+router.delete('/monitor/systems', async (req, res) => {
   if (req.user) {
     try {
       let users = require('../../models/ebgs_users')
@@ -203,30 +214,31 @@ router.delete('/monitor/systems', async (req, res, next) => {
       }
       res.send(true)
     } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
+      fail(req, res, err)
     }
   }
 })
 
-router.delete('/delete', async (req, res, next) => {
-  if (req.user && (req.user._id === req.query.userid || req.user.access === adminAccess)) {
-    try {
-      let users = require('../../models/ebgs_users')
-      await users.findByIdAndRemove(req.query.userid)
-      res.send(true)
-    } catch (err) {
-      console.log(err)
-      res.send(false)
-      next(err)
-    }
+router.delete('/delete', async (req, res) => {
+  const userid = req.query.userid
+  if (typeof userid !== 'string' || !(String(req.user._id) === userid || req.user.access === adminAccess)) {
+    return res.status(403).send(false)
+  }
+  try {
+    let users = require('../../models/ebgs_users')
+    await users.findByIdAndRemove(userid)
+    res.send(true)
+  } catch (err) {
+    fail(req, res, err)
   }
 })
 
 let arrayfy = (requestParam) => {
+  if (typeof requestParam !== 'string') {
+    return []
+  }
   let regex = /\s*,\s*/
-  let mainArray = requestParam.split(regex)
+  let mainArray = requestParam.split(regex).filter((element) => element !== '')
 
   mainArray.forEach((element, index, allElements) => {
     allElements[index] = element

@@ -63,13 +63,15 @@ if (config.bugsnag.enabled) {
   bugsnagClientMiddleware = bugsnagClient.getPlugin('express')
   app.use(bugsnagClientMiddleware.requestHandler)
 }
+// JSON only: the frontend never posts forms, and accepting form bodies would let a
+// cross-site HTML form drive the cookie-authenticated routes (CSRF).
 app.use(bodyParser.json())
-app.use(bodyParser.urlencoded({ extended: false }))
 app.use(
   session({
     name: 'EliteBGS',
     secret: config.sessionSecret,
-    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000 },
+    // SameSite=Lax keeps the session cookie off cross-site POST/PUT/DELETE requests (CSRF).
+    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax' },
     store: new mongoStore({ mongooseConnection: mongoose.connection }),
     resave: true,
     saveUninitialized: false

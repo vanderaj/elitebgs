@@ -50,6 +50,13 @@ describe('anonymous access', () => {
     expect(res.status).toBe(401)
   })
 
+  it('cannot change monitored factions or delete accounts', async () => {
+    const post = await request(ctx.app).post('/auth/user/monitor/factions').send({ factions: 'x' })
+    expect(post.status).toBe(401)
+    const del = await request(ctx.app).delete('/auth/user/delete').query({ userid: '000000000000000000000000' })
+    expect(del.status).toBe(401)
+  })
+
   it('cannot update users', async () => {
     const res = await request(ctx.app)
       .put('/frontend/users')
@@ -79,6 +86,51 @@ describe('logged-in user', () => {
       .send({ _id: user._id.toString(), username: user.username, discriminator: user.discriminator, access: 'ADMIN' })
     const stored = await ctx.mongoose.connection.db.collection('ebgsusers').findOne({ _id: user._id })
     expect(stored.access).toBe('NORMAL')
+  })
+
+  it('ignores form-encoded bodies, so cross-site forms cannot change the account', async () => {
+    const { cookie, user } = await loginAs(ctx.mongoose)
+    const faction = await ctx.mongoose.connection.db.collection('ebgsfactionv5').findOne({})
+    const users = ctx.mongoose.connection.db.collection('ebgsusers')
+    await request(ctx.app)
+      .post('/auth/user/monitor/factions')
+      .set('Cookie', cookie)
+      .type('form')
+      .send({ factions: faction._id.toString() })
+    expect((await users.findOne({ _id: user._id })).factions).toHaveLength(0)
+
+    await request(ctx.app)
+      .post('/auth/user/monitor/factions')
+      .set('Cookie', cookie)
+      .send({ factions: faction._id.toString() })
+    expect((await users.findOne({ _id: user._id })).factions).toHaveLength(1)
+  })
+
+  it('answers false once for a malformed monitor request', async () => {
+    const { cookie } = await loginAs(ctx.mongoose)
+    for (const body of [{}, { factions: ['a', 'b'] }, { factions: 'not-an-id' }]) {
+      const res = await request(ctx.app).post('/auth/user/monitor/factions').set('Cookie', cookie).send(body)
+      expect(res.status).toBe(200)
+      expect(res.body).toBe(body.factions === 'not-an-id' ? false : true)
+    }
+  })
+
+  it('can delete its own account but not another', async () => {
+    const { user: other } = await loginAs(ctx.mongoose)
+    const { cookie, user } = await loginAs(ctx.mongoose)
+    const users = ctx.mongoose.connection.db.collection('ebgsusers')
+    const denied = await request(ctx.app)
+      .delete('/auth/user/delete')
+      .set('Cookie', cookie)
+      .query({ userid: other._id.toString() })
+    expect(denied.status).toBe(403)
+    expect(await users.findOne({ _id: other._id })).not.toBeNull()
+    const ok = await request(ctx.app)
+      .delete('/auth/user/delete')
+      .set('Cookie', cookie)
+      .query({ userid: user._id.toString() })
+    expect(ok.body).toBe(true)
+    expect(await users.findOne({ _id: user._id })).toBeNull()
   })
 })
 
