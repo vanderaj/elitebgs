@@ -101,10 +101,22 @@ function normalize(collections) {
     }
     return value
   }
+  // Key order differs between Mongoose versions; sort keys so the documents order the same
+  const canonical = (value) => {
+    if (Array.isArray(value)) return value.map(canonical)
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(
+        Object.keys(value)
+          .sort()
+          .map((key) => [key, canonical(value[key])])
+      )
+    }
+    return value
+  }
   const out = {}
   for (const [name, docs] of Object.entries(collections)) {
     out[name] = docs
-      .map((doc) => relabel(doc))
+      .map((doc) => canonical(relabel(doc)))
       .map((doc) => JSON.stringify(doc))
       .sort()
       .map((doc) => JSON.parse(doc))
