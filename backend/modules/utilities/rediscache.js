@@ -88,7 +88,9 @@ class CacheRedis {
           return resolve(data)
         })
       } else {
-        return null
+        // Redis is unavailable: behave as a cache miss. (This used to return without
+        // resolving, so every cached API request hung forever once Redis went away.)
+        return resolve(null)
       }
     })
   }
