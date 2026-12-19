@@ -17,6 +17,7 @@
 'use strict'
 
 const express = require('express')
+const { rateLimit } = require('express-rate-limit')
 const mongoose = require('mongoose')
 const cors = require('cors')
 const swaggerUi = require('swagger-ui-express')
@@ -51,6 +52,7 @@ const ingameIds = require('./routes/ingame_ids')
 const bugsnagClient = require('./bugsnag').bugsnagClient
 
 const app = express()
+app.set('trust proxy', config.trustProxy)
 
 require('./db')
 let objCache = new redisCache.CacheFactory()
@@ -80,11 +82,20 @@ app.use(
 app.use(passport.initialize())
 app.use(passport.session())
 
-app.use('/auth/check', authCheck)
-app.use('/auth/discord', authDiscord)
-app.use('/auth/logout', authLogout)
-app.use('/auth/user', authUser)
-app.use('/frontend', frontEnd)
+// Login, account and admin routes touch the session store and user records on every
+// request; limit them per client IP. The public API gets its own limits later.
+const accountLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: config.accountRateLimit,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false
+})
+
+app.use('/auth/check', accountLimiter, authCheck)
+app.use('/auth/discord', accountLimiter, authDiscord)
+app.use('/auth/logout', accountLimiter, authLogout)
+app.use('/auth/user', accountLimiter, authUser)
+app.use('/frontend', accountLimiter, frontEnd)
 
 if (app.get('env') === 'development') {
   app.use(cors())

@@ -177,3 +177,17 @@ describe('admin user', () => {
     expect(res.body.docs.length).toBeGreaterThan(0)
   })
 })
+
+describe('rate limiting', () => {
+  it('limits account routes per client IP but not the public API', async () => {
+    const first = await request(ctx.app).get('/auth/check').set('X-Forwarded-For', '203.0.113.7')
+    const second = await request(ctx.app).get('/auth/check').set('X-Forwarded-For', '203.0.113.7')
+    const other = await request(ctx.app).get('/auth/check').set('X-Forwarded-For', '203.0.113.8')
+    const remaining = (res) => Number(/r=(\d+)/.exec(res.headers.ratelimit)[1])
+    expect(remaining(second)).toBe(remaining(first) - 1)
+    expect(remaining(other)).toBe(remaining(first))
+
+    const api = await request(ctx.app).get('/api/ebgs/v5/ticks')
+    expect(api.headers.ratelimit).toBeUndefined()
+  })
+})

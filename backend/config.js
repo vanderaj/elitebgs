@@ -30,6 +30,15 @@ const schema = z
     MONGO_PASSWORD: z.string().optional(),
 
     SESSION_SECRET: z.string().min(32, 'must be at least 32 characters'),
+    // Express 'trust proxy': which peers may set X-Forwarded-For (client IP for rate limits).
+    // Accepts true/false, a hop count, or address/subnet names such as 'loopback' or '10.0.0.0/8'.
+    TRUST_PROXY: z
+      .string()
+      .min(1)
+      .default('loopback')
+      .transform((v) => (v === 'true' ? true : v === 'false' ? false : /^\d+$/.test(v) ? Number(v) : v)),
+    // Requests per client IP per 15 minutes to the login, account and admin routes
+    ACCOUNT_RATE_LIMIT: z.coerce.number().int().positive().default(300),
     DISCORD_CLIENT_ID: z.string().min(1),
     DISCORD_CLIENT_SECRET: z.string().min(1),
 
@@ -62,6 +71,8 @@ const env = parsed.data
 module.exports = Object.freeze({
   mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
   sessionSecret: env.SESSION_SECRET,
+  trustProxy: env.TRUST_PROXY,
+  accountRateLimit: env.ACCOUNT_RATE_LIMIT,
   discord: { clientId: env.DISCORD_CLIENT_ID, clientSecret: env.DISCORD_CLIENT_SECRET },
   guildBot: { enabled: env.GUILD_BOT_ENABLED, url: env.GUILD_BOT_URL },
   redis: { enabled: env.REDIS_ENABLED, url: env.REDIS_URL, ttl: env.REDIS_CACHE_TTL },

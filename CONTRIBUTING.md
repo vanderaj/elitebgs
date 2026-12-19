@@ -142,7 +142,7 @@ Set `BUGSNAG_ENABLED=true` and `BUGSNAG_API_KEY`. Use a `<service>/.env` file to
 
 ## Production
 
-Production deployment is moving to systemd on Debian, with secrets supplied by systemd credentials. That guide is still being written. Until then, `npm start` builds the frontend and starts every service with pm2, using the production ports above. Put a TLS reverse proxy (nginx, Caddy or similar) in front, and keep MongoDB and Redis reachable only from the host.
+Production deployment is moving to systemd on Debian, with secrets supplied by systemd credentials. That guide is still being written. Until then, `npm start` builds the frontend and starts every service with pm2, using the production ports above. Put a TLS reverse proxy (nginx, Caddy or similar) in front, and keep MongoDB and Redis reachable only from the host. The login, account and admin routes are rate limited per client IP (`ACCOUNT_RATE_LIMIT` requests per 15 minutes). The backend takes the client IP from `X-Forwarded-For` only when the request comes from a proxy that `TRUST_PROXY` trusts. The default, `loopback`, is right for a proxy on the same host.
 
 ## Contributing fixes and enhancements back to Elite BGS
 
