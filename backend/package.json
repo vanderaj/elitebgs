@@ -11,8 +11,8 @@
     },
     "private": true,
     "dependencies": {
-        "@bugsnag/js": "^7.9.0",
-        "@bugsnag/plugin-express": "^7.9.0",
+        "@bugsnag/js": "^9.1.0",
+        "@bugsnag/plugin-express": "^9.1.0",
         "@redis/client": "^6.4.0",
         "connect-mongo": "^6.0.0",
         "cors": "^2.8.6",
