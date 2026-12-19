@@ -23,7 +23,6 @@
 const express = require('express')
 const _ = require('lodash')
 const un_eval = require('un-eval')
-const request = require('request-promise-native')
 const moment = require('moment')
 
 const processVars = require('../processVars')
@@ -31,6 +30,38 @@ const FDevIDs = require('../fdevids')
 const highchartsTheme = require('../modules/highcharts/highChartsTheme')
 
 let router = express.Router()
+
+// The chart routes fetch their data from this site's own public API, then send the
+// chart options to the Highcharts export server. Both calls time out instead of
+// hanging the request. (Querying the database directly comes with the ECharts rewrite.)
+const API_TIMEOUT_MS = 15000
+const EXPORT_TIMEOUT_MS = 30000
+
+/** GET JSON from `url` with query `qs` (undefined values skipped); throws on a non-2xx status. */
+async function getJson({ url, qs = {} }) {
+  const target = new URL(url)
+  for (const [key, value] of Object.entries(qs)) {
+    if (value !== undefined) target.searchParams.append(key, value)
+  }
+  const res = await fetch(target, { signal: AbortSignal.timeout(API_TIMEOUT_MS) })
+  if (!res.ok) {
+    throw new Error(`${res.status} - ${await res.text()}`)
+  }
+  return { statusCode: res.status, body: await res.json() }
+}
+
+/** POST `formData` fields as multipart to `url`; returns the headers and body as a Buffer. */
+async function postForm({ url, formData }) {
+  const form = new FormData()
+  for (const [key, value] of Object.entries(formData)) {
+    form.append(key, String(value))
+  }
+  const res = await fetch(url, { method: 'POST', body: form, signal: AbortSignal.timeout(EXPORT_TIMEOUT_MS) })
+  if (!res.ok) {
+    throw new Error(`${res.status} - ${await res.text()}`)
+  }
+  return { headers: Object.fromEntries(res.headers), body: Buffer.from(await res.arrayBuffer()) }
+}
 
 router.get('/factions/influence', async (req, res, next) => {
   try {
@@ -41,11 +72,9 @@ router.get('/factions/influence', async (req, res, next) => {
         timeMin: req.query.timeMin,
         timeMax: req.query.timeMax,
         systemDetails: 'true'
-      },
-      json: true,
-      resolveWithFullResponse: true
+      }
     }
-    let response = await request.get(requestOptions)
+    let response = await getJson(requestOptions)
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
@@ -133,11 +162,9 @@ router.get('/factions/influence', async (req, res, next) => {
           js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
         }),
         scale: 2
-      },
-      encoding: null,
-      resolveWithFullResponse: true
+      }
     }
-    let imageResponse = await request.post(highchartsRequestOptions)
+    let imageResponse = await postForm(highchartsRequestOptions)
     res.set('Content-Type', imageResponse.headers['content-type'])
     res.set('Content-Disposition', imageResponse.headers['content-disposition'])
     res.send(imageResponse.body)
@@ -155,11 +182,9 @@ router.get('/factions/state', async (req, res, next) => {
         timeMin: req.query.timeMin,
         timeMax: req.query.timeMax,
         systemDetails: 'true'
-      },
-      json: true,
-      resolveWithFullResponse: true
+      }
     }
-    let response = await request.get(requestOptions)
+    let response = await getJson(requestOptions)
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
@@ -287,11 +312,9 @@ router.get('/factions/state', async (req, res, next) => {
           js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
         }),
         scale: 2
-      },
-      encoding: null,
-      resolveWithFullResponse: true
+      }
     }
-    let imageResponse = await request.post(highchartsRequestOptions)
+    let imageResponse = await postForm(highchartsRequestOptions)
     res.set('Content-Type', imageResponse.headers['content-type'])
     res.set('Content-Disposition', imageResponse.headers['content-disposition'])
     res.send(imageResponse.body)
@@ -321,11 +344,9 @@ let factionActivePendingRecovering = async (req, res, next, type) => {
         timeMin: req.query.timeMin,
         timeMax: req.query.timeMax,
         systemDetails: 'true'
-      },
-      json: true,
-      resolveWithFullResponse: true
+      }
     }
-    let response = await request.get(requestOptions)
+    let response = await getJson(requestOptions)
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
@@ -596,11 +617,9 @@ let factionActivePendingRecovering = async (req, res, next, type) => {
           js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
         }),
         scale: 2
-      },
-      encoding: null,
-      resolveWithFullResponse: true
+      }
     }
-    let imageResponse = await request.post(highchartsRequestOptions)
+    let imageResponse = await postForm(highchartsRequestOptions)
     res.set('Content-Type', imageResponse.headers['content-type'])
     res.set('Content-Disposition', imageResponse.headers['content-disposition'])
     res.send(imageResponse.body)
@@ -618,11 +637,9 @@ router.get('/factions/happiness', async (req, res, next) => {
         timeMin: req.query.timeMin,
         timeMax: req.query.timeMax,
         systemDetails: 'true'
-      },
-      json: true,
-      resolveWithFullResponse: true
+      }
     }
-    let response = await request.get(requestOptions)
+    let response = await getJson(requestOptions)
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
@@ -746,11 +763,9 @@ router.get('/factions/happiness', async (req, res, next) => {
           js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
         }),
         scale: 2
-      },
-      encoding: null,
-      resolveWithFullResponse: true
+      }
     }
-    let imageResponse = await request.post(highchartsRequestOptions)
+    let imageResponse = await postForm(highchartsRequestOptions)
     res.set('Content-Type', imageResponse.headers['content-type'])
     res.set('Content-Disposition', imageResponse.headers['content-disposition'])
     res.send(imageResponse.body)
@@ -769,11 +784,9 @@ router.get('/systems/influence', async (req, res, next) => {
         timeMax: req.query.timeMax,
         factionDetails: 'true',
         factionHistory: 'true'
-      },
-      json: true,
-      resolveWithFullResponse: true
+      }
     }
-    let response = await request.get(requestOptions)
+    let response = await getJson(requestOptions)
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
@@ -869,11 +882,9 @@ router.get('/systems/influence', async (req, res, next) => {
           js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
         }),
         scale: 2
-      },
-      encoding: null,
-      resolveWithFullResponse: true
+      }
     }
-    let imageResponse = await request.post(highchartsRequestOptions)
+    let imageResponse = await postForm(highchartsRequestOptions)
     res.set('Content-Type', imageResponse.headers['content-type'])
     res.set('Content-Disposition', imageResponse.headers['content-disposition'])
     res.send(imageResponse.body)
@@ -892,11 +903,9 @@ router.get('/systems/state', async (req, res, next) => {
         timeMax: req.query.timeMax,
         factionDetails: 'true',
         factionHistory: 'true'
-      },
-      json: true,
-      resolveWithFullResponse: true
+      }
     }
-    let response = await request.get(requestOptions)
+    let response = await getJson(requestOptions)
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
@@ -1024,11 +1033,9 @@ router.get('/systems/state', async (req, res, next) => {
           js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
         }),
         scale: 2
-      },
-      encoding: null,
-      resolveWithFullResponse: true
+      }
     }
-    let imageResponse = await request.post(highchartsRequestOptions)
+    let imageResponse = await postForm(highchartsRequestOptions)
     res.set('Content-Type', imageResponse.headers['content-type'])
     res.set('Content-Disposition', imageResponse.headers['content-disposition'])
     res.send(imageResponse.body)
@@ -1059,11 +1066,9 @@ let systemActivePendingRecovering = async (req, res, next, type) => {
         timeMax: req.query.timeMax,
         factionDetails: 'true',
         factionHistory: 'true'
-      },
-      json: true,
-      resolveWithFullResponse: true
+      }
     }
-    let response = await request.get(requestOptions)
+    let response = await getJson(requestOptions)
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
@@ -1334,11 +1339,9 @@ let systemActivePendingRecovering = async (req, res, next, type) => {
           js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
         }),
         scale: 2
-      },
-      encoding: null,
-      resolveWithFullResponse: true
+      }
     }
-    let imageResponse = await request.post(highchartsRequestOptions)
+    let imageResponse = await postForm(highchartsRequestOptions)
     res.set('Content-Type', imageResponse.headers['content-type'])
     res.set('Content-Disposition', imageResponse.headers['content-disposition'])
     res.send(imageResponse.body)
@@ -1357,11 +1360,9 @@ router.get('/systems/happiness', async (req, res, next) => {
         timeMax: req.query.timeMax,
         factionDetails: 'true',
         factionHistory: 'true'
-      },
-      json: true,
-      resolveWithFullResponse: true
+      }
     }
-    let response = await request.get(requestOptions)
+    let response = await getJson(requestOptions)
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
@@ -1485,11 +1486,9 @@ router.get('/systems/happiness', async (req, res, next) => {
           js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
         }),
         scale: 2
-      },
-      encoding: null,
-      resolveWithFullResponse: true
+      }
     }
-    let imageResponse = await request.post(highchartsRequestOptions)
+    let imageResponse = await postForm(highchartsRequestOptions)
     res.set('Content-Type', imageResponse.headers['content-type'])
     res.set('Content-Disposition', imageResponse.headers['content-disposition'])
     res.send(imageResponse.body)
@@ -1505,11 +1504,9 @@ router.get('/tick', async (req, res, next) => {
       qs: {
         timeMin: req.query.timeMin,
         timeMax: req.query.timeMax
-      },
-      json: true,
-      resolveWithFullResponse: true
+      }
     }
-    let response = await request.get(requestOptions)
+    let response = await getJson(requestOptions)
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
@@ -1589,11 +1586,9 @@ router.get('/tick', async (req, res, next) => {
           js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
         }),
         scale: 2
-      },
-      encoding: null,
-      resolveWithFullResponse: true
+      }
     }
-    let imageResponse = await request.post(highchartsRequestOptions)
+    let imageResponse = await postForm(highchartsRequestOptions)
     res.set('Content-Type', imageResponse.headers['content-type'])
     res.set('Content-Disposition', imageResponse.headers['content-disposition'])
     res.send(imageResponse.body)

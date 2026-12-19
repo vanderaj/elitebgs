@@ -22,8 +22,6 @@ const mongoose = require('mongoose')
 const cors = require('cors')
 const swaggerUi = require('swagger-ui-express')
 const logger = require('morgan')
-const bodyParser = require('body-parser')
-const axios = require('axios')
 const session = require('express-session')
 const mongoStore = require('connect-mongo')(session)
 const passport = require('passport')
@@ -67,7 +65,7 @@ if (config.bugsnag.enabled) {
 }
 // JSON only: the frontend never posts forms, and accepting form bodies would let a
 // cross-site HTML form drive the cookie-authenticated routes (CSRF).
-app.use(bodyParser.json())
+app.use(express.json())
 app.use(
   session({
     name: 'EliteBGS',
@@ -200,13 +198,30 @@ let onAuthentication = async (accessToken, refreshToken, profile, done) => {
         runValidators: true
       })
       if (config.guildBot.enabled) {
-        await axios.post(`${config.guildBot.url}/new-member`, { id: profile.id })
+        await notifyGuildBot(profile.id)
       }
       done(null, user)
     }
   } catch (err) {
     bugsnagCaller(err)
     done(err)
+  }
+}
+
+/** Tell guild_bot about a new member. A bot that is down or slow must not block the login. */
+async function notifyGuildBot(id) {
+  try {
+    const res = await fetch(`${config.guildBot.url}/new-member`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+      signal: AbortSignal.timeout(5000)
+    })
+    if (!res.ok) {
+      throw new Error(`guild_bot /new-member answered ${res.status}`)
+    }
+  } catch (err) {
+    bugsnagCaller(err)
   }
 }
 

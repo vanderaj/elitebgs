@@ -23,6 +23,8 @@ module.exports = {
   parserOptions: {
     ecmaVersion: 2021
   },
+  // Web APIs built into current Node that ESLint 7's node env predates
+  globals: { fetch: 'readonly', FormData: 'readonly', AbortSignal: 'readonly', Response: 'readonly' },
   extends: ['eslint:recommended', 'plugin:prettier/recommended'],
   overrides: [
     {

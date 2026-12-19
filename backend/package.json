@@ -13,35 +13,27 @@
     "dependencies": {
         "@bugsnag/js": "^7.9.0",
         "@bugsnag/plugin-express": "^7.9.0",
-        "axios": "^0.21.1",
-        "body-parser": "^1.19.0",
         "connect-mongo": "^3.2.0",
         "cors": "^2.8.5",
         "express": "^4.17.1",
         "express-rate-limit": "^8.7.6",
         "express-session": "^1.17.1",
         "lodash": "^4.17.20",
-        "lodash-es": "^4.17.15",
         "moment": "^2.29.1",
         "mongoose": "^5.12.3",
-        "mongoose-aggregate-paginate": "^2.0.1",
         "mongoose-aggregate-paginate-v2": "^1.0.42",
         "mongoose-paginate": "^5.0.3",
         "morgan": "^1.10.0",
         "passport": "^0.4.1",
         "passport-discord": "^0.1.4",
         "redis": "^3.1.1",
-        "request": "^2.88.2",
-        "request-promise-native": "^1.0.9",
         "swagger-jsdoc": "^6.1.0",
         "swagger-ui-express": "^4.1.4",
         "un-eval": "^1.2.0",
         "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@types/mongoose-paginate": "^5.0.8",
         "@types/node": "^24.19.5",
-        "@types/swagger-schema-official": "^2.0.21",
         "cross-env": "^7.0.2",
         "eslint": "^7.25.0",
         "eslint-config-prettier": "^8.3.0",
@@ -51,5 +43,8 @@
         "prettier": "^2.2.1",
         "supertest": "^7.3.2",
         "vitest": "^5.1.2"
+    },
+    "engines": {
+        "node": ">=26"
     }
 }
