@@ -82,6 +82,12 @@ async function startApp() {
   configureEnv()
   const mongoose = require('mongoose')
   const app = require('../../server')
+  // Load every model now: routes require some lazily, and a schema built after the
+  // tests fake Date would see the fake class and reject `type: Date`.
+  const modelsDir = path.join(__dirname, '../../models')
+  for (const file of fs.readdirSync(modelsDir).filter((f) => f.endsWith('.js'))) {
+    require(path.join(modelsDir, file))
+  }
   // Some routes (chart_generator) call the site's own public API over HTTP at
   // processVars.protocol://processVars.host. Never let tests reach the real site:
   // point it at a closed local port unless a test serves the app (see serveSelf).

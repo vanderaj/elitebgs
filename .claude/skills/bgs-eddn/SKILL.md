@@ -55,7 +55,7 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 
 ## BGS concepts
 
-- **Tick:** the daily (roughly) BGS update, when influence and states recompute. Data received after a tick but generated before it belongs to the previous period. `time_offset` in the `configs` document rejects messages whose `timestamp` is too far from now. Ticks are stored in `tick_times_v5` and used to bucket history and charts.
+- **Tick:** the daily (roughly) BGS update, when influence and states recompute. Data received after a tick but generated before it belongs to the previous period. `time_offset` in the `configs` document rejects messages whose `timestamp` is too far from now. Ticks are stored in the `ticktimesv4` collection (model `tickTimesV4` in `models/tick_times_v5.js`) and used to bucket history and charts.
 - **Influence:** each faction's share in a system. The figures in a system sum to roughly 1. Store them as received and round only for display.
 - **States:** a faction can have several `ActiveStates`, plus `PendingStates`/`RecoveringStates` with a `Trend`. `FactionState` is the legacy single "primary" state. The current enum list comes from FDevIDs `factionstate.csv`. `backend/fdevids.js` **is currently missing** `coldwar`, `colonisation`, `historicevent`, `revolution`, `technologicalleap` and `tradewar`, so sync it with FDevIDs and keep it generated, not hand-written.
 - **Conflicts:** war, civil war and election between two factions in one system. `Stake` is the asset at risk and `WonDays` the days won. Conflicts are pending → active → over, and the outcome changes control and assets.

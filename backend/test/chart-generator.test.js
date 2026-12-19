@@ -58,12 +58,12 @@ afterAll(async () => {
 
 /** Extract the multipart form fields the backend sent to the export server. */
 function formFields(body) {
-  const fields = {}
+  const fields = new Map()
   for (const part of body.split(/--[-\w]+\r\n/)) {
     const m = part.match(/name="([^"]+)"\r\n(?:[^\r\n]+\r\n)*\r\n([\s\S]*?)\r\n(--|$)/)
-    if (m) fields[m[1]] = m[2]
+    if (m) fields.set(m[1], m[2])
   }
-  return fields
+  return Object.fromEntries(fields)
 }
 
 const endpoints = [
@@ -87,7 +87,7 @@ describe('GET /api/chartgenerator', () => {
       const kind = endpoint.split('/')[0]
       const docs = kind === 'factions' ? ctx.fixtures.ebgsfactionv5 : ctx.fixtures.ebgssystemv5
       const name = [...docs].sort((a, b) => a.name_lower.localeCompare(b.name_lower))[0].name
-      const ticks = ctx.fixtures.tick_times_v5.map((t) => Date.parse(t.time.$date)).sort()
+      const ticks = ctx.fixtures.ticktimesv4.map((t) => Date.parse(t.time.$date)).sort()
       lastExportRequest = undefined
       const res = await request(ctx.app)
         .get(`/api/chartgenerator/${endpoint}`)

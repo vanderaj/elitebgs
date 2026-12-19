@@ -145,7 +145,8 @@ async function main() {
   const response = await fetch('https://tick.edcd.io/api/ticks')
   const allTicks = await response.json()
   const ticks = allTicks.slice(-Number(args.ticks)).map((t) => ({ time: new Date(t.TIME), updated_at: new Date(t.TIME) }))
-  await db.collection('tick_times_v5').insertMany(ticks)
+  // The tickTimesV4 model (models/tick_times_v5.js) maps to the ticktimesv4 collection.
+  await db.collection('ticktimesv4').insertMany(ticks)
 
   const outDir = path.join(root, 'test', 'fixtures', 'db')
   fs.rmSync(outDir, { recursive: true, force: true })

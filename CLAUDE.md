@@ -16,7 +16,7 @@ Six separate npm packages, each with its own `package.json` and lockfile (no wor
 | `backend` | Express REST API, Discord OAuth login, sessions, Redis cache | 3011 | 4011 |
 | `frontend` | Vue 2 + Vuetify 2 + Vuex SPA (Vue CLI/webpack), plus a tiny Express server that serves `dist/` with an SPA fallback | 3012 | 4012 |
 | `eddn_listener` | ZeroMQ subscriber to EDDN (`tcp://eddn.edcd.io:9500`). The **only writer** of system/faction/station data | 3013 | 4013 |
-| `tick_listener` | socket.io client to `https://tick.edcd.io/` (the only tick source), stores ticks in `tick_times_v5` | 3014 | 4014 |
+| `tick_listener` | socket.io client to `https://tick.edcd.io/` (the only tick source), stores ticks in the `ticktimesv4` collection (model file `tick_times_v5.js`) | 3014 | 4014 |
 | `guild_bot` | discord.js bot. Backend POSTs `/new-member` to it when a new user signs up (`companion_bot_endpoint`, when `discord_use` is set) | 3015 | 4015 |
 
 ### Data flow

@@ -39,7 +39,7 @@ beforeAll(async () => {
   const withActive = presence.find(({ p }) => p.active_states?.length)
   const withPending = presence.find(({ p }) => p.pending_states?.length)
   const withRecovering = presence.find(({ p }) => p.recovering_states?.length)
-  const ticks = ctx.fixtures.tick_times_v5.map((t) => t.time.$date).sort()
+  const ticks = ctx.fixtures.ticktimesv4.map((t) => t.time.$date).sort()
   pick = {
     faction: factions[0],
     multiSystemFaction: [...factions].sort((a, b) => b.faction_presence.length - a.faction_presence.length)[0],
