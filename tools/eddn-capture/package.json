@@ -1,0 +1,17 @@
+{
+  "name": "elitebgs-eddn-capture",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "Record a sample of the live EDDN journal feed and summarise which software and versions are sending",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "capture": "node capture.js"
+  },
+  "dependencies": {
+    "zeromq": "^6.8.0"
+  }
+}

@@ -213,3 +213,6 @@ frontend/src/assets/backgrounds
 .env.*
 !.env.example
 !*.enc.env
+
+# EDDN captures (raw data; curated fixtures live under test/fixtures)
+*.ndjson.gz
