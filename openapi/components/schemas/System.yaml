@@ -1,0 +1,57 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [_id, __v, name, name_lower, name_aliases, system_address, x, y, z, population, government, allegiance, state, security, primary_economy, secondary_economy, controlling_minor_faction, controlling_minor_faction_cased, controlling_minor_faction_id, updated_at]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  __v: { $ref: ./Version.yaml }
+  name: { type: string, examples: [Colonia] }
+  name_lower: { type: string, examples: [colonia] }
+  name_aliases: { type: array, items: { $ref: ./NameAlias.yaml } }
+  system_address:
+    type: string
+    description: The game's 64-bit system address, as a decimal string.
+    examples: ['3238296097059']
+  x: { type: number, description: Galactic X coordinate in light years from Sol. }
+  y: { type: number }
+  z: { type: number }
+  population: { type: integer, minimum: 0 }
+  government:
+    type: string
+    description: FDev government symbol, such as `$government_cooperative;`. See `/api/ingameids/government`.
+  allegiance: { type: string, description: 'Superpower key, such as `independent`.' }
+  state: { type: string, description: The controlling faction's legacy single state. }
+  security:
+    type: string
+    description: FDev security symbol, such as `$system_security_high;`. See `/api/ingameids/security`.
+  primary_economy:
+    type: string
+    description: FDev economy symbol, such as `$economy_tourism;`. See `/api/ingameids/economy`.
+  secondary_economy: { type: string }
+  needs_permit: { type: boolean, description: Only on records imported before 2021. }
+  reserve_type: { type: string, description: Only on records imported before 2021. }
+  controlling_minor_faction: { type: string, description: Name of the controlling faction in lower case. }
+  controlling_minor_faction_cased: { type: string }
+  controlling_minor_faction_id: { $ref: ./NullableObjectId.yaml }
+  factions:
+    type: array
+    description: Factions present. Left out when `minimal=true`.
+    items: { $ref: ./SystemFactionRef.yaml }
+  conflicts:
+    type: array
+    description: Current conflicts. Left out when `minimal=true`.
+    items: { $ref: ./SystemConflict.yaml }
+  updated_at: { $ref: ./DateTime.yaml }
+  distanceFromReferenceSystem:
+    type: number
+    minimum: 0
+    description: Present when `referenceSystem` or `referenceSystemId` is given. Distance in light years.
+  history:
+    type: array
+    description: Present when `timeMin`, `timeMax` or `count` is given.
+    items: { $ref: ./SystemHistory.yaml }
+  faction_history:
+    type: array
+    description: Present when history is requested and `factionHistory=true`.
+    items: { $ref: ./SystemFactionHistory.yaml }

@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: beginsWith
+in: query
+description: Names that start with this text, ignoring case. Overrides `name`. An empty value matches every name, but only together with `page`.
+schema: { type: string, maxLength: 200 }

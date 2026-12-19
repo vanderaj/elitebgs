@@ -1,0 +1,7 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: Something failed on the server. Details go to the server log, not the response.
+content:
+  application/json:
+    schema: { $ref: ../schemas/Error.yaml }
+    example: { message: Internal Server Error, error: {} }

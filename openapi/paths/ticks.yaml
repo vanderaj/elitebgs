@@ -1,0 +1,30 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listTicks
+  summary: Background simulation ticks
+  description: >-
+    With no parameters, returns the latest tick. With `timeMin` and/or
+    `timeMax`, returns every tick recorded in that window (7 days from or up to
+    the one given), newest first. Ticks come from tick.edcd.io.
+  tags: [Ticks]
+  parameters:
+    - name: timeMin
+      in: query
+      description: Start of the window, in milliseconds since the Unix epoch.
+      schema: { type: integer, minimum: 0 }
+    - name: timeMax
+      in: query
+      description: End of the window, in milliseconds since the Unix epoch.
+      schema: { type: integer, minimum: 0 }
+  responses:
+    "200":
+      description: Ticks, newest first.
+      content:
+        application/json:
+          schema:
+            type: array
+            items: { $ref: ../components/schemas/Tick.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

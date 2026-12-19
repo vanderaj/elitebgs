@@ -1,0 +1,15 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+allOf:
+  - $ref: ./FactionCore.yaml
+properties:
+  faction_presence:
+    description: >-
+      The faction's standing in the system that contains it, or null when the
+      faction's own record does not list that system (the system and faction
+      records disagree, usually because the system's data is newer).
+    oneOf:
+      - $ref: ./FactionPresenceCore.yaml
+        unevaluatedProperties: false
+      - type: 'null'
+unevaluatedProperties: false

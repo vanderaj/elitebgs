@@ -1,0 +1,7 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: A parameter is missing, malformed or out of range. The message says which.
+content:
+  application/json:
+    schema: { $ref: ../schemas/Error.yaml }
+    example: { message: 'query parameter "page" must be integer', error: {} }

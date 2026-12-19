@@ -1,0 +1,27 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A faction's standing in one system.
+required: [system_name, system_name_lower, system_id, state, influence, happiness, active_states, pending_states, recovering_states, conflicts, updated_at]
+properties:
+  system_name: { type: string }
+  system_name_lower: { type: string }
+  system_id: { $ref: ./ObjectId.yaml }
+  state:
+    type: string
+    description: Legacy single state, kept for older clients. Use `active_states`.
+  influence:
+    type: number
+    minimum: 0
+    maximum: 1
+    description: Influence as a fraction (0.409 means 40.9%).
+  happiness:
+    type: string
+    description: Happiness symbol such as `$faction_happinessband2;`, or `none`. See `/api/ingameids/happiness`.
+  active_states: { type: array, items: { $ref: ./ActiveState.yaml } }
+  pending_states: { type: array, items: { $ref: ./TrendingState.yaml } }
+  recovering_states: { type: array, items: { $ref: ./TrendingState.yaml } }
+  conflicts: { type: array, items: { $ref: ./FactionConflict.yaml } }
+  updated_at:
+    $ref: ./DateTime.yaml
+    description: When this system's data for the faction last changed.

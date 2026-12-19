@@ -1,0 +1,33 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [_id, __v, name, name_lower, name_aliases, market_id, type, system, system_lower, system_id, government, economy, all_economies, allegiance, state, distance_from_star, controlling_minor_faction, controlling_minor_faction_cased, controlling_minor_faction_id, services, updated_at]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  __v: { $ref: ./Version.yaml }
+  name: { type: string, examples: [Jaques Station] }
+  name_lower: { type: string }
+  name_aliases: { type: array, items: { $ref: ./NameAlias.yaml } }
+  market_id: { type: string, description: "The game's market ID, as a decimal string." }
+  type:
+    type: string
+    description: Station type in lower case, such as `coriolis`, `orbis`, `outpost` or `surfacestation`. See `/api/ingameids/station`.
+  system: { type: string }
+  system_lower: { type: string }
+  system_id: { $ref: ./ObjectId.yaml }
+  government: { type: string, description: FDev government symbol. }
+  economy: { type: string, description: FDev economy symbol of the main economy. }
+  all_economies: { type: array, items: { $ref: ./Economy.yaml } }
+  allegiance: { type: string }
+  state: { type: string }
+  distance_from_star: { type: number, minimum: 0, description: Distance from the arrival star in light seconds. }
+  controlling_minor_faction: { type: string }
+  controlling_minor_faction_cased: { type: string }
+  controlling_minor_faction_id: { $ref: ./NullableObjectId.yaml }
+  services: { type: array, items: { $ref: ./Service.yaml } }
+  updated_at: { $ref: ./DateTime.yaml }
+  history:
+    type: array
+    description: Present when `timeMin`, `timeMax` or `count` is given.
+    items: { $ref: ./StationHistory.yaml }

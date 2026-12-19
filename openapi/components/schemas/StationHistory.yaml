@@ -1,0 +1,18 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [_id, __v, updated_at, updated_by, type, government, allegiance, state, controlling_minor_faction, controlling_minor_faction_cased, controlling_minor_faction_id, services]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  __v: { $ref: ./Version.yaml }
+  updated_at: { $ref: ./DateTime.yaml }
+  updated_by: { type: string }
+  type: { type: string }
+  government: { type: string }
+  allegiance: { type: string }
+  state: { type: string }
+  controlling_minor_faction: { type: string }
+  controlling_minor_faction_cased: { type: string }
+  controlling_minor_faction_id: { $ref: ./NullableObjectId.yaml }
+  services: { type: array, items: { $ref: ./Service.yaml } }

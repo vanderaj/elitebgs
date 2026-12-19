@@ -1,0 +1,11 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: A faction history entry, as returned with a system (`factionHistory=true`). Names the faction it applies to.
+allOf:
+  - $ref: ./FactionHistoryCore.yaml
+required: [faction_id, faction_name, faction_name_lower]
+properties:
+  faction_id: { $ref: ./ObjectId.yaml }
+  faction_name: { type: string }
+  faction_name_lower: { type: string }
+unevaluatedProperties: false

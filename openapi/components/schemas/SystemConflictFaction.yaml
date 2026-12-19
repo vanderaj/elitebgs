@@ -1,0 +1,17 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [faction_id, name, name_lower, station_id, stake, stake_lower, days_won]
+properties:
+  faction_id: { $ref: ./NullableObjectId.yaml }
+  name: { type: string }
+  name_lower: { type: string }
+  station_id:
+    $ref: ./NullableObjectId.yaml
+    description: The station at stake, when Elite BGS knows it.
+  stake:
+    type: string
+    description: Name of the asset at stake, or an empty string.
+  stake_lower: { type: string }
+  days_won: { type: integer, minimum: 0 }

@@ -1,0 +1,4 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: 'The limit that applies, for example `"api"; q=300; w=60` (300 requests per 60 seconds per client IP).'
+schema: { type: string }

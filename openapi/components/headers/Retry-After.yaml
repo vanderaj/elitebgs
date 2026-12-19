@@ -1,0 +1,4 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: Seconds to wait before retrying.
+schema: { type: integer, minimum: 0 }

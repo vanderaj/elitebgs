@@ -1,0 +1,26 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A conflict seen from one faction's side.
+additionalProperties: false
+required: [type, status, opponent_name, opponent_name_lower, opponent_faction_id, station_id, stake, stake_lower, days_won]
+properties:
+  type:
+    type: string
+    description: '`war`, `civilwar` or `election`.'
+    examples: [war]
+  status:
+    type: string
+    description: '`pending`, `active`, or an empty string once the conflict has ended.'
+    examples: [active]
+  opponent_name: { type: string }
+  opponent_name_lower: { type: string }
+  opponent_faction_id: { $ref: ./NullableObjectId.yaml }
+  station_id:
+    $ref: ./NullableObjectId.yaml
+    description: The station at stake, when Elite BGS knows it.
+  stake:
+    type: string
+    description: Name of the asset at stake, or an empty string.
+  stake_lower: { type: string }
+  days_won: { type: integer, minimum: 0 }

@@ -1,0 +1,13 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: Maps each key or FDev symbol used in API data to its display name.
+additionalProperties:
+  type: object
+  additionalProperties: false
+  required: [name]
+  properties:
+    name: { type: string }
+examples:
+  - boom: { name: Boom }
+    civilwar: { name: Civil War }

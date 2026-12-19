@@ -1,0 +1,38 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: renderSystemChart
+  summary: Render a system chart as an image
+  description: >-
+    Renders one chart of a system's history, the same chart the website
+    shows, as a PNG. Returns 404 when no system has that name or there is no
+    history in the window. The image format will change to SVG when charts move
+    to Apache ECharts.
+  tags: [Charts]
+  parameters:
+    - name: chart
+      in: path
+      required: true
+      schema:
+        type: string
+        enum: [influence, state, active, pending, recovering, happiness]
+    - name: name
+      in: query
+      required: true
+      description: System name, ignoring case.
+      schema: { type: string, minLength: 1, maxLength: 200 }
+    - $ref: ../components/parameters/timeMin.yaml
+    - $ref: ../components/parameters/timeMax.yaml
+    - name: theme
+      in: query
+      schema: { type: string, enum: [light, dark], default: light }
+  responses:
+    "200":
+      description: The chart.
+      content:
+        image/png:
+          schema: { type: string, contentMediaType: image/png }
+    "404": { $ref: ../components/responses/NotFound.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

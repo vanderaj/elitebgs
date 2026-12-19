@@ -1,0 +1,13 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [state, trend]
+properties:
+  state:
+    type: string
+    description: Faction state key in lower case. See `/api/ingameids/state`.
+    examples: [expansion]
+  trend:
+    type: number
+    description: Trend reported by the game (positive, zero or negative). Frontier no longer varies it, so it is usually 0.

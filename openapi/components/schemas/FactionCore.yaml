@@ -1,0 +1,22 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+required: [_id, __v, name, name_lower, government, allegiance, updated_at]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  __v: { $ref: ./Version.yaml }
+  name: { type: string, examples: [Jaques] }
+  name_lower: { type: string, examples: [jaques] }
+  government:
+    type: string
+    description: Government in lower case, as a plain word such as `cooperative` (unlike systems and stations, which store the FDev symbol).
+  allegiance:
+    type: string
+    description: Superpower key in lower case, such as `independent`. See `/api/ingameids/superpower`.
+  home_system_name:
+    type: string
+    description: Only on records imported before 2021. The journal does not report it.
+  is_player_faction:
+    type: boolean
+    description: Only on records imported before 2021. The journal does not report it.
+  updated_at: { $ref: ./DateTime.yaml }

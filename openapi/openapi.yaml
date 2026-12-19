@@ -1,0 +1,161 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+openapi: 3.1.1
+info:
+  title: Elite BGS API
+  version: 5.1.0
+  summary: History of the Elite Dangerous background simulation.
+  description: |
+    Elite BGS records the state of minor factions, star systems and stations in
+    Elite Dangerous, as reported by players' game clients through EDDN, and
+    keeps every change. This API is read-only and needs no key.
+
+    ## Conventions
+
+    - **Paging:** list endpoints return 10 results per page in a pagination
+      envelope. Ask for more with `page`.
+    - **Filters** are combined with AND. A filter you can repeat
+      (`name=a&name=b`) matches any of its values. Name filters ignore case.
+      List endpoints need at least one filter.
+    - **Game values:** economies, governments (of systems and stations),
+      security and happiness use Frontier's symbols, such as
+      `$economy_industrial;`. States, allegiances, station types and faction
+      governments are plain lower-case words. `/ingameids/all` maps all of
+      them to display names.
+    - **Times** in parameters are milliseconds since the Unix epoch. Times in
+      responses are ISO 8601 in UTC. `influence` is a fraction from 0 to 1.
+    - **History:** add `timeMin`, `timeMax` or `count` to get a `history`
+      list. A history entry is written each time the data changes, not once per
+      tick. See `/ebgs/v5/ticks` for tick times.
+    - **Caching:** responses may be served from a cache for a short time, so
+      very recent changes can take a few minutes to appear.
+    - **Unknown parameters** are ignored. Known parameters with invalid values
+      get a 400 response.
+
+    ## Limits
+
+    Each client IP may make a limited number of requests per minute. Every
+    response carries `RateLimit` and `RateLimit-Policy` headers; when the limit
+    is reached you get a 429 response with `Retry-After`.
+
+    ## Versions
+
+    Paths under `/ebgs/v5` keep their meaning. Fields may be added. A breaking
+    change gets a new version path, and the old one is marked deprecated with a
+    `Sunset` header before it is removed.
+
+    Browsers may call the API from any origin (CORS).
+  contact:
+    name: Elite BGS on GitHub
+    url: https://github.com/vanderaj/elitebgs/issues
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+  termsOfService: https://elitebgs.app/about/termsandconditions
+servers:
+  - url: https://elitebgs.app/api
+    description: Production
+  - url: http://localhost:3010/api
+    description: Local development (dev_proxy)
+tags:
+  - name: Factions
+    description: Minor factions and their standing in each system.
+  - name: Systems
+    description: Star systems.
+  - name: Stations
+    description: Stations, outposts and settlements.
+  - name: Ticks
+    description: Times of the daily background simulation update.
+  - name: Reference
+    description: Display names for game keys.
+  - name: Charts
+    description: Pre-rendered charts.
+paths:
+  /ebgs/v5/factions:
+    $ref: paths/factions.yaml
+  /ebgs/v5/systems:
+    $ref: paths/systems.yaml
+  /ebgs/v5/stations:
+    $ref: paths/stations.yaml
+  /ebgs/v5/ticks:
+    $ref: paths/ticks.yaml
+  /ingameids/all:
+    $ref: paths/ingameids-all.yaml
+  /ingameids/{entity}:
+    $ref: paths/ingameids-entity.yaml
+  /chartgenerator/factions/{chart}:
+    $ref: paths/chart-factions.yaml
+  /chartgenerator/systems/{chart}:
+    $ref: paths/chart-systems.yaml
+  /chartgenerator/tick:
+    $ref: paths/chart-tick.yaml
+components:
+  schemas:
+    ActiveState:
+      $ref: components/schemas/ActiveState.yaml
+    DateTime:
+      $ref: components/schemas/DateTime.yaml
+    Economy:
+      $ref: components/schemas/Economy.yaml
+    Error:
+      $ref: components/schemas/Error.yaml
+    FactionConflict:
+      $ref: components/schemas/FactionConflict.yaml
+    FactionCore:
+      $ref: components/schemas/FactionCore.yaml
+    FactionHistoryCore:
+      $ref: components/schemas/FactionHistoryCore.yaml
+    FactionHistory:
+      $ref: components/schemas/FactionHistory.yaml
+    FactionInSystem:
+      $ref: components/schemas/FactionInSystem.yaml
+    FactionPage:
+      $ref: components/schemas/FactionPage.yaml
+    FactionPresenceCore:
+      $ref: components/schemas/FactionPresenceCore.yaml
+    FactionPresence:
+      $ref: components/schemas/FactionPresence.yaml
+    Faction:
+      $ref: components/schemas/Faction.yaml
+    HistorySystemRef:
+      $ref: components/schemas/HistorySystemRef.yaml
+    InGameIdMap:
+      $ref: components/schemas/InGameIdMap.yaml
+    InGameIds:
+      $ref: components/schemas/InGameIds.yaml
+    NameAlias:
+      $ref: components/schemas/NameAlias.yaml
+    NullableObjectId:
+      $ref: components/schemas/NullableObjectId.yaml
+    ObjectId:
+      $ref: components/schemas/ObjectId.yaml
+    Page:
+      $ref: components/schemas/Page.yaml
+    Service:
+      $ref: components/schemas/Service.yaml
+    StationHistory:
+      $ref: components/schemas/StationHistory.yaml
+    StationPage:
+      $ref: components/schemas/StationPage.yaml
+    Station:
+      $ref: components/schemas/Station.yaml
+    SystemConflictFaction:
+      $ref: components/schemas/SystemConflictFaction.yaml
+    SystemConflict:
+      $ref: components/schemas/SystemConflict.yaml
+    SystemFactionHistory:
+      $ref: components/schemas/SystemFactionHistory.yaml
+    SystemFactionRef:
+      $ref: components/schemas/SystemFactionRef.yaml
+    SystemHistory:
+      $ref: components/schemas/SystemHistory.yaml
+    SystemPage:
+      $ref: components/schemas/SystemPage.yaml
+    System:
+      $ref: components/schemas/System.yaml
+    Tick:
+      $ref: components/schemas/Tick.yaml
+    TrendingState:
+      $ref: components/schemas/TrendingState.yaml
+    Version:
+      $ref: components/schemas/Version.yaml

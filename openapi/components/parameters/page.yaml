@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: page
+in: query
+description: Page number, from 1. Each page holds 10 results.
+schema: { type: integer, minimum: 1, default: 1 }

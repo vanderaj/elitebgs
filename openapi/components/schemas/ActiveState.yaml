@@ -1,0 +1,10 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [state]
+properties:
+  state:
+    type: string
+    description: Faction state key in lower case, such as `boom` or `civilwar`. See `/api/ingameids/state`.
+    examples: [boom]

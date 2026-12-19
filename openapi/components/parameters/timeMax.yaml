@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: timeMax
+in: query
+description: End of the history window, in milliseconds since the Unix epoch. See `timeMin`.
+schema: { type: integer, minimum: 0, examples: [1766448000000] }

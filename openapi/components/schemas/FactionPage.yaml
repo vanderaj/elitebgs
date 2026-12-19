@@ -1,0 +1,9 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+allOf:
+  - $ref: ./Page.yaml
+properties:
+  docs:
+    type: array
+    items: { $ref: ./Faction.yaml }
+unevaluatedProperties: false

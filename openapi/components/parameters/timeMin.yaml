@@ -1,0 +1,9 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: timeMin
+in: query
+description: >-
+  Start of the history window, in milliseconds since the Unix epoch. Giving
+  `timeMin` or `timeMax` adds a `history` list to each result. With only one of
+  the two, the window is 7 days from (or up to) that time.
+schema: { type: integer, minimum: 0, examples: [1765843200000] }

@@ -1,0 +1,13 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [state, superpower, economy, government, security, station, happiness]
+properties:
+  state: { $ref: ./InGameIdMap.yaml }
+  superpower: { $ref: ./InGameIdMap.yaml }
+  economy: { $ref: ./InGameIdMap.yaml }
+  government: { $ref: ./InGameIdMap.yaml }
+  security: { $ref: ./InGameIdMap.yaml }
+  station: { $ref: ./InGameIdMap.yaml }
+  happiness: { $ref: ./InGameIdMap.yaml }

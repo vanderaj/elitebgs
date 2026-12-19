@@ -1,0 +1,9 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A previous name of a renamed system or station.
+additionalProperties: false
+required: [name, name_lower]
+properties:
+  name: { type: string }
+  name_lower: { type: string }
