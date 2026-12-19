@@ -12,6 +12,13 @@ services:
   mongo:
     image: docker.io/library/mongo:8.0
     restart: unless-stopped
+    # Single-node replica set: the listener writes in transactions, which need one.
+    # A replica set with auth needs a keyfile; a throwaway one is generated per start.
+    entrypoint: ['bash', '-c']
+    command:
+      - >-
+        openssl rand -base64 756 > /tmp/keyfile && chmod 400 /tmp/keyfile && chown mongodb:mongodb /tmp/keyfile &&
+        exec docker-entrypoint.sh mongod --replSet rs0 --keyFile /tmp/keyfile --bind_ip_all
     ports:
       - '127.0.0.1:27017:27017'
     environment:
@@ -24,10 +31,17 @@ services:
       - mongo-data:/data/db
       - ./mongo-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping").ok']
+      # Initiates the replica set on first start, then just reports its status.
+      test:
+        - CMD-SHELL
+        - >-
+          mongosh --quiet -u "$$MONGO_INITDB_ROOT_USERNAME" -p "$$MONGO_INITDB_ROOT_PASSWORD" --eval
+          "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }"
+          | grep -q 1
       interval: 10s
-      timeout: 5s
+      timeout: 10s
       retries: 10
+      start_period: 20s
 
   redis:
     image: docker.io/library/redis:8
