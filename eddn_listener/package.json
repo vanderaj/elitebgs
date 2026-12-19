@@ -23,10 +23,8 @@
         "mongoose-aggregate-paginate-v2": "^1.0.42",
         "mongoose-paginate": "^5.0.3",
         "morgan": "^1.10.0",
-        "request": "^2.88.2",
-        "request-promise-native": "^1.0.9",
         "semver": "^7.3.5",
-        "zeromq": "^5.2.0",
+        "zeromq": "^6.8.0",
         "zod": "^4.6.7"
     },
     "devDependencies": {

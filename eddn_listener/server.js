@@ -22,9 +22,22 @@ const config = require('./config')
 
 const bugsnagClient = require('./bugsnag').bugsnagClient
 
-require('./listener')
+const listener = require('./listener')
 
 const app = express()
+
+// For systemd/monitoring: healthy while EDDN messages keep arriving.
+app.get('/health', (req, res) => {
+  const { status, SILENCE_LIMIT_MS } = listener
+  const lastActivity = status.lastMessageAt ?? status.connectedAt
+  const healthy = Date.now() - lastActivity <= SILENCE_LIMIT_MS
+  res.status(healthy ? 200 : 503).json({
+    healthy,
+    lastMessageAt: status.lastMessageAt && new Date(status.lastMessageAt).toISOString(),
+    messages: status.messages,
+    reconnects: status.reconnects
+  })
+})
 
 require('./db')
 
