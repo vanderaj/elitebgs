@@ -76,7 +76,17 @@ router.get('/users', requireAdmin, async (req, res, next) => {
       lean: true,
       page: page,
       limit: 10,
-      leanWithId: false
+      leanWithId: false,
+      // Keep the response shape of the old mongoose-paginate plugin: { docs, total, limit, page, pages }
+      customLabels: {
+        totalDocs: 'total',
+        totalPages: 'pages',
+        pagingCounter: false,
+        hasPrevPage: false,
+        hasNextPage: false,
+        prevPage: false,
+        nextPage: false
+      }
     }
     let result = await users.paginate(query, paginateOptions)
     res.status(200).json(result)

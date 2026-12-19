@@ -16,7 +16,6 @@
 
 'use strict'
 const mongoose = require('mongoose')
-const mongoosePaginate = require('mongoose-paginate')
 const mongooseAggregatePaginate = require('mongoose-aggregate-paginate-v2')
 
 let ObjectId = mongoose.Schema.Types.ObjectId
@@ -87,7 +86,6 @@ let ebgsSystem = new mongoose.Schema(
   { runSettersOnQuery: true }
 )
 
-ebgsSystem.plugin(mongoosePaginate)
 ebgsSystem.plugin(mongooseAggregatePaginate)
 
 module.exports = mongoose.model('ebgsSystemV5', ebgsSystem)

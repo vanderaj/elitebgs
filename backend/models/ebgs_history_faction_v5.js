@@ -16,7 +16,6 @@
 
 'use strict'
 const mongoose = require('mongoose')
-const mongoosePaginate = require('mongoose-paginate')
 
 let ObjectId = mongoose.Schema.Types.ObjectId
 
@@ -78,7 +77,5 @@ let ebgsHistoryFaction = new mongoose.Schema(
   },
   { runSettersOnQuery: true }
 )
-
-ebgsHistoryFaction.plugin(mongoosePaginate)
 
 module.exports = mongoose.model('ebgsHistoryFactionV5', ebgsHistoryFaction)

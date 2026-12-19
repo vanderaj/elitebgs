@@ -175,6 +175,9 @@ describe('admin user', () => {
     const res = await request(ctx.app).get('/frontend/users').set('Cookie', cookie)
     expect(res.status).toBe(200)
     expect(res.body.docs.length).toBeGreaterThan(0)
+    // The admin page reads docs and total; keep the mongoose-paginate shape.
+    expect(Object.keys(res.body).sort()).toEqual(['docs', 'limit', 'page', 'pages', 'total'])
+    expect(res.body).toMatchObject({ limit: 10, page: 1, total: expect.any(Number), pages: expect.any(Number) })
   })
 })
 
