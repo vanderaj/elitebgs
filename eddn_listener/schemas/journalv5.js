@@ -17,7 +17,6 @@
 'use strict'
 
 const _ = require('lodash')
-const request = require('request-promise-native')
 const semver = require('semver')
 const mongoose = require('mongoose')
 
@@ -326,14 +325,9 @@ function Journal() {
         }
 
         let historyObject = {}
+        // EDDB is gone: keep a historic eddb_id if there is one, otherwise store null
         if (!system.eddb_id) {
-          // Fetch the EDDB ID if not present already
-          try {
-            system.eddb_id = await this.getSystemEDDBIdByAddress(message.SystemAddress)
-          } catch {
-            // Set the eddb id to null if any error occurs while fetching
-            system.eddb_id = null
-          }
+          system.eddb_id = null
         }
         // Check if the incoming details are the same as existing main record details
         if (
@@ -449,13 +443,9 @@ function Journal() {
         )
         factionObject.updated_at = message.timestamp
 
+        // EDDB is gone: keep a historic eddb_id if there is one, otherwise store null
         if (!factionObject.eddb_id) {
-          try {
-            factionObject.eddb_id = await this.getFactionEDDBId(factionObject.name)
-          } catch {
-            // Set the eddb id to null if any error occurs while fetching
-            factionObject.eddb_id = null
-          }
+          factionObject.eddb_id = null
         }
         // Do the actual db operations
         await this.setFactionRecord(factionObject.name_lower, factionObject)
@@ -558,13 +548,9 @@ function Journal() {
             // Update the faction presence and time
             factionObject.updated_at = message.timestamp
             factionObject.faction_presence = factionPresence
-            // Get and set the eddb id if not present
+            // EDDB is gone: keep a historic eddb_id if there is one, otherwise store null
             if (!factionObject.eddb_id) {
-              try {
-                factionObject.eddb_id = await this.getFactionEDDBId(messageFaction.Name)
-              } catch {
-                factionObject.eddb_id = null
-              }
+              factionObject.eddb_id = null
             }
             // Do the actual db operation
             await this.setFactionRecord(factionObject.name_lower, factionObject)
@@ -701,14 +687,9 @@ function Journal() {
         }
 
         let historyObject = {}
+        // EDDB is gone: keep a historic eddb_id if there is one, otherwise store null
         if (!station.eddb_id) {
-          // Fetch the EDDB ID if not present already
-          try {
-            station.eddb_id = await this.getStationEDDBIdByMarketId(message.MarketID)
-          } catch {
-            // Set the eddb id to null if any error occurs while fetching
-            station.eddb_id = null
-          }
+          station.eddb_id = null
         }
 
         // Temporary fix
@@ -1135,75 +1116,6 @@ function Journal() {
     let floatValue = Number.parseFloat(value)
     let intValue = Math.round(floatValue * 32)
     return intValue / 32
-  }
-
-  // Used in V5
-  this.getSystemEDDBIdByAddress = async (systemAddress) => {
-    let requestOptions = {
-      url: 'https://eddbapi.elitebgs.app/api/v4/populatedsystems',
-      qs: {
-        systemaddress: systemAddress
-      },
-      json: true,
-      resolveWithFullResponse: true
-    }
-    let response = await request.get(requestOptions)
-    if (response.statusCode === 200) {
-      let responseObject = response.body
-      if (responseObject.total > 0) {
-        return responseObject.docs[0].id
-      } else {
-        throw new Error(response)
-      }
-    } else {
-      throw new Error(response)
-    }
-  }
-
-  // Used in V3 and V4 and v5
-  this.getFactionEDDBId = async (name) => {
-    let requestOptions = {
-      url: 'https://eddbapi.elitebgs.app/api/v4/factions',
-      qs: {
-        name: name.toLowerCase()
-      },
-      json: true,
-      resolveWithFullResponse: true
-    }
-    let response = await request.get(requestOptions)
-    if (response.statusCode === 200) {
-      let responseObject = response.body
-      if (responseObject.total > 0) {
-        return responseObject.docs[0].id
-      } else {
-        throw new Error(response)
-      }
-    } else {
-      throw new Error(response)
-    }
-  }
-
-  // Used in V5
-  this.getStationEDDBIdByMarketId = async (marketId) => {
-    let requestOptions = {
-      url: 'https://eddbapi.elitebgs.app/api/v4/stations',
-      qs: {
-        marketid: marketId
-      },
-      json: true,
-      resolveWithFullResponse: true
-    }
-    let response = await request.get(requestOptions)
-    if (response.statusCode === 200) {
-      let responseObject = response.body
-      if (responseObject.total > 0) {
-        return responseObject.docs[0].id
-      } else {
-        throw new Error(response)
-      }
-    } else {
-      throw new Error(response)
-    }
   }
 
   // Used in V5

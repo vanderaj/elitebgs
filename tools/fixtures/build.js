@@ -133,10 +133,6 @@ async function main() {
 
   const Journal = require(path.join(listenerDir, 'schemas', 'journalv5'))
   const journal = new Journal()
-  // EDDB is gone: its lookups only ever return null now, so skip the network calls.
-  journal.getSystemEDDBIdByAddress = async () => null
-  journal.getFactionEDDBId = async () => null
-  journal.getStationEDDBIdByMarketId = async () => null
 
   for (const m of slice) {
     await journal.trackSystem(m.message, m.header)
