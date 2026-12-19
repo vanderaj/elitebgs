@@ -29,7 +29,7 @@ Each collection has a current-state record (`ebgs_systems_v5`, `ebgs_factions_v5
 
 - `server.js` wires everything: session (stored in Mongo via connect-mongo), passport-discord, then routes under `/auth/*`, `/frontend`, `/api/ebgs/v5/{factions,systems,stations,ticks}`, `/api/chartgenerator`, `/api/ingameids`.
 - `routes/elite_bgs_api/v5/*.js` hold the public API. Swagger 2 docs come from JSDoc comments in the route files plus `swaggerDefinitions/*`, assembled by `swagger.js`. They're served at `/api/ebgs/v5/docs` and `/api/ebgs/v5/api-docs.json`.
-- `routes/chart_generator.js` builds Highcharts options on the server.
+- `routes/chart_generator.js` builds Highcharts options, serializes them with `un-eval` and POSTs them to a Highcharts export server on `localhost:7801` for PNG rendering (to be replaced by in-process ECharts SVG rendering).
 - `modules/utilities/rediscache.js` is an optional Redis cache (`redis_use`).
 
 ### Duplicated code across services
@@ -76,7 +76,7 @@ Code style: Prettier + ESLint per package. JS services are CommonJS with `'use s
 
 A planned overhaul is under way. Respect these decisions when changing code:
 
-- Target the latest Node LTS, MongoDB, Redis, Vue 3 + Vite + Vuetify 3 + Pinia. The frontend is rewritten in TypeScript as part of the Vue 3 move. Backend services are upgraded in JS first, then converted to TS in a later phase. After that comes architecture work (shared models/config package, reliability).
+- Target the latest Node LTS, MongoDB, Redis, Vue 3 + Vite + Vuetify 3 + Pinia, and **Apache ECharts** instead of Highcharts (browser and server-side rendering). The frontend is rewritten in TypeScript as part of the Vue 3 move. Backend services are upgraded in JS first, then converted to TS in a later phase. After that comes architecture work (shared models/config package, reliability).
 - **systemd replaces pm2** on both dev (Fedora 44) and production (Debian 13 VPS).
 - Secrets move from `secrets.js` to validated environment config. A gitignored `.env` is acceptable for local dev for now. The target is **SOPS** (age keys) for dev, CI and the VPS.
 - **EDDB is dead.** Delete EDDB API code, docs and references rather than preserving them.

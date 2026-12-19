@@ -9,9 +9,9 @@ The frontend is **rewritten in TypeScript as part of this migration**. Every com
 
 ## Target stack
 
-Vue 3, Vite, TypeScript (strict), Vuetify 3 (`vite-plugin-vuetify`), Pinia, Vue Router 4, `@unhead/vue` (replaces `vue-meta`), current Highcharts with `highcharts-vue` 2+ (or a thin wrapper of our own), current `highlight.js` with `@highlightjs/vue-plugin` for Vue 3, `@bugsnag/plugin-vue` for Vue 3 (or whatever crash reporter the user settles on), Vitest + `@vue/test-utils` 2, Playwright for e2e.
+Vue 3, Vite, TypeScript (strict), Vuetify 3 (`vite-plugin-vuetify`), Pinia, Vue Router 4, `@unhead/vue` (replaces `vue-meta`), **Apache ECharts** with `vue-echarts` (replaces Highcharts; decided 2026-12-20), current `highlight.js` with `@highlightjs/vue-plugin` for Vue 3, `@bugsnag/plugin-vue` for Vue 3 (or whatever crash reporter the user settles on), Vitest + `@vue/test-utils` 2, Playwright for e2e.
 
-These are dropped and replaced: `vue-rx`/`rxjs` (use composables with `async`/`await`), `vue-numeric` (`Intl.NumberFormat`), `moment` (`Intl`/`date-fns`), `vue-template-compiler`, `vuetify-loader`, `@vue/cli-*`, `babel-*`, `core-js`, `consolidate`, `webpack-bugsnag-plugins` (use the Bugsnag source map CLI in CI, or drop it). The frontend must not depend on `mongoose`.
+These are dropped and replaced: `highcharts`, `highcharts-vue`, `vue-rx`/`rxjs` (use composables with `async`/`await`), `vue-numeric` (`Intl.NumberFormat`), `moment` (`Intl`/`date-fns`), `vue-template-compiler`, `vuetify-loader`, `@vue/cli-*`, `babel-*`, `core-js`, `consolidate`, `webpack-bugsnag-plugins` (use the Bugsnag source map CLI in CI, or drop it). The frontend must not depend on `mongoose`.
 
 ## Strategy
 
@@ -25,12 +25,20 @@ Order:
 4. Pages, leaf components first, then pages: home, system, faction, station, charts, profile, admin, about/docs.
 5. Express static server: replace with nginx serving `dist/` in production (see `deploy-vps`) unless the server does more than static files plus SPA fallback. Check first.
 
+## Charts: Apache ECharts
+
+- Charts move from Highcharts to **Apache ECharts** (Apache-2.0) in this rewrite, not before.
+- **One definition per chart:** put each chart's option builder (influence, state, active/pending/recovering, happiness, tick) in a shared, framework-free TypeScript module. The website (via `vue-echarts`) and the backend's `/api/chartgenerator` use the same builders.
+- **Server rendering:** the backend renders in-process with ECharts SSR (`echarts.init(null, null, { renderer: 'svg', ssr: true, width, height })`, then `renderToSVGString()`). This removes the Highcharts export server on `:7801` and `un-eval`. Return SVG. Add PNG (e.g. `@resvg/resvg-js`) only if a consumer such as a Discord bot needs it, and confirm that with the user first.
+- **Proof of equal data:** `backend/test/chart-generator.test.js` pins the series data each chart receives today. The new builders must produce the same data (series names, points and time ranges), even though the options format changes.
+- Import only the chart types and components in use (`echarts/core`), to keep the bundle small. Light and dark themes come from the Vuetify theme.
+
 ## Per-component recipe
 
 - `<script setup lang="ts">`, `defineProps`/`defineEmits` with types, composables instead of mixins (`src/mixins/*` become `src/composables/*`).
 - Vuetify 2→3: check the official upgrade guide for every component used. Common ones: `v-list-item-content` removed, `v-data-table` API changes (`headers` `title`/`key`, `items-per-page`, server-side `v-data-table-server`), slot names (`item.<key>`), `v-model` → `modelValue`, `dense` → `density="compact"`, grid/`v-row` props, `v-app-bar` + `v-navigation-drawer` layout, icons (`mdi-` via `@mdi/js` or the font).
 - Vue 3 breaking changes: `v-model` on components, `$listeners` removed, `$set` gone, filters removed (use functions), `v-if`/`v-for` precedence, `emits` declaration, `key` on `<template v-for>`, global API (`app.use`).
-- XSS: there should be no `v-html` with API or user data. If it's unavoidable, sanitize with DOMPurify and leave a comment explaining why. Highcharts options built on the server must arrive as JSON, never as code to evaluate (the backend currently uses `un-eval`. Coordinate with the backend change).
+- XSS: there should be no `v-html` with API or user data. If it's unavoidable, sanitize with DOMPurify and leave a comment explaining why.
 - Accessibility: real buttons and links, labels on inputs, colour contrast in both themes.
 
 ## Done criteria per page

@@ -34,7 +34,7 @@ CodeQL and Dependabot run in GitHub Actions (set them up if they're missing).
   - Admin routes check the role on the server for every request.
   - Logout invalidates the server session.
 - **CORS:** dev-only `cors()` is currently wide open. For the public API, allow any origin on read-only endpoints **without credentials**, and lock down the credentialed `/auth`, `/frontend` and admin routes.
-- **Headers:** `helmet` (or nginx) with a CSP that fits Vuetify/Highcharts (no `unsafe-eval`), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`.
+- **Headers:** `helmet` (or nginx) with a CSP that fits Vuetify/ECharts (no `unsafe-eval`), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`.
 - **Rate limiting and abuse:** per-IP limits for the public API and MCP (Redis-backed store), limits on page size and history window, request body limits, timeouts on outbound calls (EDDN status, Discord, guild_bot).
 - **Error handling:** no stack traces or internal errors in production responses. Bugsnag metadata must not include cookies, tokens or session data.
 - **Supply chain:** no git/fork dependencies, lockfiles committed, `npm ci` in CI, GitHub Actions pinned to SHAs with minimal `permissions:`, `ignore-scripts` considered for CI installs.
