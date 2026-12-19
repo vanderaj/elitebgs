@@ -108,7 +108,7 @@ Then browse to `http://localhost:3010`. To run one service, use `npm run start:d
 
 ## Test
 
-The tests need MongoDB from `dev/compose.yaml`. Each package uses its own test database (`elite_bgs_test`, `elite_bgs_test_listener`, `elite_bgs_test_tick`). Run `npm test` in `backend`, `eddn_listener` or `tick_listener`. For the backend:
+The tests need MongoDB from `dev/compose.yaml`. Each package uses its own test database (`elite_bgs_test`, `elite_bgs_test_listener`, `elite_bgs_test_tick`, `elite_bgs_test_guild`). Run `npm test` in `backend`, `eddn_listener`, `tick_listener` or `guild_bot`. For the backend:
 
 ```console
 cd backend
@@ -136,9 +136,12 @@ Set `REDIS_ENABLED=true` and `REDIS_URL` in `.env`. `REDIS_CACHE_TTL` is the cac
 
 ### Admin notifications with `guild_bot`
 
-1. In the Discord Developer Portal, add a bot to your application and copy its token into `DISCORD_BOT_TOKEN`.
-2. Set `GUILD_BOT_ENABLED=true` and `GUILD_BOT_URL` (default `http://localhost:3015`).
-3. Set `guild_id`, `admin_channel_id` and `user_role_id` in the `configs` document.
+1. In the Discord Developer Portal, add a bot to your application and copy its token into `DISCORD_BOT_TOKEN`. Under **Privileged Gateway Intents**, turn on **Server Members Intent**: without it the bot never hears about members joining.
+2. Invite the bot to your server with the **Manage Roles** permission (its role must be above the user role) and access to the admin channel.
+3. Set `GUILD_BOT_ENABLED=true`, `GUILD_BOT_URL` (default `http://localhost:3015`) and `GUILD_BOT_SECRET` (generate one with `openssl rand -hex 32`). The backend and the bot must share the same secret.
+4. Set `guild_id`, `admin_channel_id` and `user_role_id` in the `configs` document.
+
+The bot announces new website users and new Discord members in the admin channel, and gives members who join the user role. It acts only in the `guild_id` server and never pings anyone.
 
 ### Crash reporting with Bugsnag
 

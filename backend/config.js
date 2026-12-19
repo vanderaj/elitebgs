@@ -44,6 +44,12 @@ const schema = z
 
     GUILD_BOT_ENABLED: bool.prefault('false'),
     GUILD_BOT_URL: z.string().url().optional(),
+    // Shared with guild_bot, which rejects /new-member calls without it
+    // An empty value (as in .env.example) means unset
+    GUILD_BOT_SECRET: z.preprocess(
+      (v) => (v === '' ? undefined : v),
+      z.string().min(32, 'must be at least 32 characters (openssl rand -hex 32)').optional()
+    ),
 
     REDIS_ENABLED: bool.prefault('false'),
     REDIS_URL: z.string().url().optional(),
@@ -57,6 +63,7 @@ const schema = z
       if (env[flag] && !env[key]) ctx.addIssue({ code: 'custom', path: [key], message: `required when ${flag}=true` })
     }
     requireWhen('GUILD_BOT_ENABLED', 'GUILD_BOT_URL')
+    requireWhen('GUILD_BOT_ENABLED', 'GUILD_BOT_SECRET')
     requireWhen('REDIS_ENABLED', 'REDIS_URL')
     requireWhen('BUGSNAG_ENABLED', 'BUGSNAG_API_KEY')
   })
@@ -74,7 +81,7 @@ module.exports = Object.freeze({
   trustProxy: env.TRUST_PROXY,
   accountRateLimit: env.ACCOUNT_RATE_LIMIT,
   discord: { clientId: env.DISCORD_CLIENT_ID, clientSecret: env.DISCORD_CLIENT_SECRET },
-  guildBot: { enabled: env.GUILD_BOT_ENABLED, url: env.GUILD_BOT_URL },
+  guildBot: { enabled: env.GUILD_BOT_ENABLED, url: env.GUILD_BOT_URL, secret: env.GUILD_BOT_SECRET },
   redis: { enabled: env.REDIS_ENABLED, url: env.REDIS_URL, ttl: env.REDIS_CACHE_TTL },
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY }
 })
