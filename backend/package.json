@@ -5,7 +5,9 @@
         "start": "cross-env PORT=4011 pm2 start process.json --env production",
         "startdev": "cross-env NODE_ENV=development nodemon --inspect=localhost:9129 ./bin/start.js",
         "lint": "eslint **/*.js",
-        "lint:fix": "eslint **/*.js --fix"
+        "lint:fix": "eslint **/*.js --fix",
+        "test": "vitest run",
+        "test:watch": "vitest"
     },
     "private": true,
     "dependencies": {
@@ -37,7 +39,7 @@
     },
     "devDependencies": {
         "@types/mongoose-paginate": "^5.0.8",
-        "@types/node": "^12.11.1",
+        "@types/node": "^24.19.5",
         "@types/swagger-schema-official": "^2.0.21",
         "cross-env": "^7.0.2",
         "eslint": "^7.25.0",
@@ -45,6 +47,8 @@
         "eslint-plugin-prettier": "^3.4.0",
         "nodemon": "^2.0.4",
         "pm2": "^4.5.6",
-        "prettier": "^2.2.1"
+        "prettier": "^2.2.1",
+        "supertest": "^7.3.2",
+        "vitest": "^5.1.2"
     }
 }

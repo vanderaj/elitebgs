@@ -25,7 +25,12 @@ if (!appDb.getUser(process.env.MONGO_APP_USER)) {
   appDb.createUser({
     user: process.env.MONGO_APP_USER,
     pwd: process.env.MONGO_APP_PASSWORD,
-    roles: [{ role: 'readWrite', db: 'elite_bgs' }]
+    roles: [
+      { role: 'readWrite', db: 'elite_bgs' },
+      // Throwaway databases used by the automated tests
+      { role: 'readWrite', db: 'elite_bgs_test' },
+      { role: 'readWrite', db: 'elite_bgs_fixtures' }
+    ]
   })
 }
 
@@ -40,7 +45,8 @@ appDb.configs.updateOne(
       user_role_id: '',
       blacklisted_software: [],
       version_software: [],
-      whitelisted_software: []
+      // The listener rejects everything when this list is empty; '.*' allows every tool.
+      whitelisted_software: ['.*']
     }
   },
   { upsert: true }
