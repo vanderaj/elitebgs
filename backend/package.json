@@ -28,8 +28,8 @@
         "passport": "^0.7.0",
         "passport-discord": "^0.1.4",
         "redis": "^3.1.1",
-        "swagger-jsdoc": "^6.1.0",
-        "swagger-ui-express": "^4.1.4",
+        "swagger-jsdoc": "^6.3.0",
+        "swagger-ui-express": "^5.0.1",
         "un-eval": "^1.2.0",
         "zod": "^4.6.7"
     },
