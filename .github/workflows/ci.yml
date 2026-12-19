@@ -12,9 +12,6 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  NODE_VERSION: '24'
-
 jobs:
   lint:
     name: Lint (${{ matrix.package }})
@@ -29,7 +26,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          # Each package pins its Node major in .node-version (fnm reads it locally too).
+          node-version-file: ${{ matrix.package }}/.node-version
           cache: npm
           cache-dependency-path: ${{ matrix.package }}/package-lock.json
       - run: npm ci --ignore-scripts --no-audit --no-fund
@@ -48,7 +46,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version-file: backend/.node-version
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Create a throwaway .env for the test containers
@@ -78,7 +76,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version-file: frontend/.node-version
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci --ignore-scripts --no-audit --no-fund
@@ -106,7 +104,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version-file: ${{ matrix.package }}/.node-version
       - run: npm audit --omit=dev --audit-level=high
         working-directory: ${{ matrix.package }}
 

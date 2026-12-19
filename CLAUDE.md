@@ -8,7 +8,7 @@ Elite BGS tracks the Elite Dangerous background simulation (factions, systems, s
 
 ## Repository layout
 
-Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet). Run `npm i` inside each package.
+Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet). Run `npm i` inside each package. Each package pins its Node major in `.node-version` (CI reads it with `node-version-file`). Packages move to Node 26 (current LTS) as they are upgraded.
 
 | Package | Role | Dev port | Prod port |
 |---|---|---|---|
