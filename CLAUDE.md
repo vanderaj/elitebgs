@@ -38,42 +38,39 @@ Mongoose models, `db.js`, `bugsnag.js` and `bin/start.js` are **copied** into ea
 
 ## Configuration and secrets
 
-- Each JS service does `require('./secrets')`. `secrets.js` is gitignored (`secrets.*`), and the expected keys are documented in `CONTRIBUTING.md`. That file is partly stale: it still describes an Angular frontend. In current code, backend `secrets.js` also needs `session_secret`, `client_id`, `client_secret`, `discord_use`, `companion_bot_endpoint` and the `redis_*` keys.
-- `processVars.js` (tracked) holds non-secret host/protocol per `NODE_ENV`. The backend's `host` builds the Discord OAuth callback URL.
-- MongoDB needs an `elite_bgs` database with a single document in `configs` (schema in `CONTRIBUTING.md`), or `eddn_listener` won't behave.
+- Every service loads settings once, from the environment, in its `config.js`, validated with zod (startup fails naming missing keys, never values). Nothing else reads `process.env` or a secrets file; `secrets.js` is gone.
+- `shared/load-env.js` (required by relative path) fills `process.env` from `$CREDENTIALS_DIRECTORY/secrets.env` (systemd), then `<service>/.env`, then the root `.env`, without overriding variables already set. `.env.example` documents every variable.
+- Browser values are `VUE_APP_*` only (public). The frontend's Express server and build use `frontend/config.js`.
+- `processVars.js` (tracked) holds non-secret host/protocol per `NODE_ENV`; the backend uses it for the Discord OAuth callback URL and the Swagger host.
+- MongoDB needs the `configs` document; the listener rejects every message when `whitelisted_software` is empty (seed uses `['.*']`). The listener writes in transactions, so MongoDB must be a replica set (the dev compose runs a single-node one).
 
 ## Commands
 
-From the repo root (uses `npm-run-all`):
-
 ```bash
-npm run start:dev            # backend, eddn_listener, frontend, guild_bot, tick_listener with nodemon
-npm run start:dev:backend    # one service; likewise :frontend, :eddn_listener, :guild_bot, :tick_listener
-npm run lint:fix             # eslint --fix across services
+# Local MongoDB 8.0 (replica set, auth) + Redis, bound to 127.0.0.1; init creates the app user and configs doc
+docker compose -f dev/compose.yaml --env-file .env up -d --wait
+
+npm run start:dev                 # backend, eddn_listener, frontend, guild_bot, tick_listener (nodemon)
+npm run start:dev:backend         # one service; likewise :frontend, :eddn_listener, :guild_bot, :tick_listener
+npm start --prefix dev_proxy      # then browse http://localhost:3010
+npm run lint --prefix <package>   # eslint . (every package)
+
+# backend tests: Vitest + supertest against the elite_bgs_test database (needs the compose MongoDB)
+cd backend && npm test
+npx vitest run test/api-v5.test.js -t "by name"   # single file / test
+npx vitest run -u                                  # accept intended snapshot changes
+
+# frontend (Vue CLI 4 / webpack 4: scripts set --openssl-legacy-provider for current Node)
+npm run dev | npm run buildprod | npm run lint      # in frontend/
+
+# Rebuild fixtures from a fresh EDDN sample
+node tools/eddn-capture/capture.js --minutes 30 --out /tmp/c.ndjson.gz   # after npm ci in tools/eddn-capture
+node tools/fixtures/build.js --capture /tmp/c.ndjson.gz
 ```
 
-`dev_proxy` is not in `start:dev`. Run `npm start --prefix dev_proxy` and browse `http://localhost:3010`.
+Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. `api-v5.test.js` and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, backend tests against `dev/compose.yaml`, frontend build with a bundle secret check, npm audit (report-only for now), gitleaks and CodeQL.
 
-Per package:
-
-```bash
-# JS services (backend, eddn_listener, guild_bot, tick_listener, dev_proxy)
-npm run startdev             # nodemon with --inspect (debug ports 9129/9329/9529/9429)
-npm run lint                 # eslint **/*.js
-
-# frontend
-npm run dev                  # vue-cli-service serve (hot reload, standalone)
-npm run startdev             # build --watch + Express server on 3012
-npm run buildprod
-npm run test:unit -- tests/unit/<file>.spec.js   # Jest, single file
-npm run test:e2e             # Cypress
-npm run lint                 # lint:vue + lint:node (separate eslint configs)
-
-```
-
-There are effectively no tests yet. The frontend unit and e2e specs are unmodified Vue CLI samples. Production `start` scripts use pm2 (`process.json`).
-
-Code style: Prettier + ESLint per package (`.prettierrc`, `.eslintrc*.js`). JS services are CommonJS with `'use strict'` and Apache-2.0 license headers.
+Code style: Prettier + ESLint per package. JS services are CommonJS with `'use strict'`. Every source file carries the header "Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay" with the Apache-2.0 notice.
 
 ## Modernization in progress
 
