@@ -25,30 +25,6 @@ const crypto = require('crypto')
 
 let router = express.Router()
 
-/**
- * @swagger
- * /ticks:
- *   get:
- *     description: Get the last tick time and tick history
- *     produces:
- *       - application/json
- *     parameters:
- *       - name: timeMin
- *         description: Minimum time for the tick history in milliseconds (Checks updated_at).
- *         in: query
- *         type: string
- *       - name: timeMax
- *         description: Maximum time for the tick history in milliseconds (Checks updated_at).
- *         in: query
- *         type: string
- *     responses:
- *       200:
- *         description: An array of systems with historical data
- *         schema:
- *           type: array
- *           items:
- *             $ref: '#/definitions/TickTimesV5'
- */
 router.get('/', cors(), async (req, res, next) => {
   // SHA 256 is a strong hash function that will produce unique hashes on even similar URLs
   let urlHash = crypto.createHash('sha256').update(req.originalUrl).digest('hex')

@@ -394,7 +394,7 @@ exports[`GET /api/chartgenerator > tick 1`] = `
 
 exports[`GET /api/chartgenerator > unknown name 1`] = `
 {
-  "body": "{"message":"[object Object]","error":{}}",
-  "status": 500,
+  "body": "{"message":"No data for this name and time window","error":{}}",
+  "status": 404,
 }
 `;

@@ -25,6 +25,7 @@ const redisCache = require('../../../modules/utilities/rediscache')
 const crypto = require('crypto')
 
 const utilities = require('../../../modules/utilities')
+const { HttpError } = require('../../../modules/utilities/http_error')
 
 let router = express.Router()
 let ObjectId = mongoose.Types.ObjectId
@@ -35,96 +36,6 @@ let aggregateOptions = {
   maxTimeMS: 60000
 }
 
-/**
- * @swagger
- * /factions:
- *   get:
- *     description: Get the Factions
- *     produces:
- *       - application/json
- *     parameters:
- *       - name: id
- *         description: ID of the document.
- *         in: query
- *         type: string
- *       - name: name
- *         description: Faction name.
- *         in: query
- *         type: string
- *       - name: allegiance
- *         description: Name of the allegiance.
- *         in: query
- *         type: string
- *       - name: government
- *         description: Name of the government type.
- *         in: query
- *         type: string
- *       - name: beginsWith
- *         description: Starting characters of the faction.
- *         in: query
- *         type: string
- *       - name: system
- *         description: Filter by system.
- *         in: query
- *         type: string
- *       - name: systemId
- *         description: Filter by system id.
- *         in: query
- *         type: string
- *       - name: filterSystemInHistory
- *         description: Apply the system filter in the history too.
- *         in: query
- *         type: boolean
- *       - name: activeState
- *         description: Name of the active state of the faction.
- *         in: query
- *         type: string
- *       - name: pendingState
- *         description: Name of the pending state of the faction.
- *         in: query
- *         type: string
- *       - name: recoveringState
- *         description: Name of the recovering state of the faction.
- *         in: query
- *         type: string
- *       - name: influenceGT
- *         description: Factions with influence greater than. Must be between 0 and 1.
- *         in: query
- *         type: string
- *       - name: influenceLT
- *         description: Factions with influence lesser than. Must be between 0 and 1.
- *         in: query
- *         type: string
- *       - name: minimal
- *         description: Get minimal data of the faction.
- *         in: query
- *         type: boolean
- *       - name: systemDetails
- *         description: Get the detailed system data the faction currently is in.
- *         in: query
- *         type: boolean
- *       - name: timeMin
- *         description: Minimum time for the faction history in milliseconds.
- *         in: query
- *         type: string
- *       - name: timeMax
- *         description: Maximum time for the faction history in milliseconds.
- *         in: query
- *         type: string
- *       - name: count
- *         description: Number of history records per system presence. Disables timeMin and timeMax
- *         in: query
- *         type: string
- *       - name: page
- *         description: Page no of response.
- *         in: query
- *         type: integer
- *     responses:
- *       200:
- *         description: An page of factions with historical data
- *         schema:
- *           $ref: '#/definitions/EBGSFactionsPageV5'
- */
 router.get('/', cors(), async (req, res, next) => {
   // SHA 256 is a strong hash function that will produce unique hashes on even similar URLs
   let urlHash = crypto.createHash('sha256').update(req.originalUrl).digest('hex')
@@ -166,66 +77,26 @@ router.get('/', cors(), async (req, res, next) => {
       query['faction_presence.system_name_lower'] = utilities.arrayOrNot(req.query.system, _.toLower)
     }
     if (req.query.systemId) {
-      query['faction_presence.system_id'] = utilities.arrayOrNot(req.query.system, toObjectId)
+      query['faction_presence.system_id'] = utilities.arrayOrNot(req.query.systemId, toObjectId)
     }
-    if (req.query.activeState) {
-      query['faction_presence'] = {
-        $elemMatch: {
-          active_states: {
-            $elemMatch: {
-              state: utilities.arrayOrNot(req.query.activeState, _.toLower)
-            }
-          }
-        }
-      }
-    }
-    if (req.query.pendingState) {
-      query['faction_presence'] = {
-        $elemMatch: {
-          pending_states: {
-            $elemMatch: {
-              state: utilities.arrayOrNot(req.query.pendingState, _.toLower)
-            }
-          }
-        }
+    // The state and influence filters must all hold in the same system
+    const presence = {}
+    for (const [param, field] of [
+      ['activeState', 'active_states'],
+      ['pendingState', 'pending_states'],
+      ['recoveringState', 'recovering_states']
+    ]) {
+      if (req.query[param]) {
+        presence[field] = { $elemMatch: { state: utilities.arrayOrNot(req.query[param], _.toLower) } }
       }
     }
-    if (req.query.recoveringState) {
-      query['faction_presence'] = {
-        $elemMatch: {
-          recovering_states: {
-            $elemMatch: {
-              state: utilities.arrayOrNot(req.query.recoveringState, _.toLower)
-            }
-          }
-        }
-      }
+    if (req.query.influenceGT || req.query.influenceLT) {
+      presence.influence = {}
+      if (req.query.influenceGT) presence.influence.$gt = +req.query.influenceGT
+      if (req.query.influenceLT) presence.influence.$lt = +req.query.influenceLT
     }
-    if (req.query.influenceGT && req.query.influenceLT) {
-      query['faction_presence'] = {
-        $elemMatch: {
-          influence: {
-            $gt: +req.query.influenceGT,
-            $lt: +req.query.influenceLT
-          }
-        }
-      }
-    } else if (req.query.influenceGT) {
-      query['faction_presence'] = {
-        $elemMatch: {
-          influence: {
-            $gt: +req.query.influenceGT
-          }
-        }
-      }
-    } else if (req.query.influenceLT) {
-      query['faction_presence'] = {
-        $elemMatch: {
-          influence: {
-            $gt: +req.query.influenceLT
-          }
-        }
-      }
+    if (!_.isEmpty(presence)) {
+      query['faction_presence'] = { $elemMatch: presence }
     }
     if (req.query.minimal === 'true') {
       minimal = true
@@ -282,6 +153,19 @@ router.get('/', cors(), async (req, res, next) => {
   }
 })
 
+// With filterSystemInHistory, an $expr condition that keeps only the requested systems' history
+function historySystemFilter(request) {
+  if (request.query.filterSystemInHistory !== 'true') return null
+  const list = (v) => (Array.isArray(v) ? v : [v])
+  if (request.query.system) {
+    return { $in: ['$system_lower', list(request.query.system).map(_.toLower)] }
+  }
+  if (request.query.systemId) {
+    return { $in: ['$system_id', list(request.query.systemId).map(toObjectId)] }
+  }
+  return null
+}
+
 async function getFactions(query, history, minimal, page, request) {
   let factionModel = require('../../../models/ebgs_factions_v5')
   let aggregate = factionModel.aggregate().option(aggregateOptions)
@@ -300,7 +184,7 @@ async function getFactions(query, history, minimal, page, request) {
 
   if (!_.isEmpty(history)) {
     if (minimal) {
-      throw new Error('Minimal cannot work with History')
+      throw new HttpError(400, 'Minimal cannot work with History')
     }
     let lookupMatchAndArray = [
       {
@@ -308,10 +192,9 @@ async function getFactions(query, history, minimal, page, request) {
       }
     ]
     if (history.count) {
-      if (request.query.system && request.query.filterSystemInHistory === 'true') {
-        lookupMatchAndArray.push(query.faction_presence.system_name_lower)
-      } else if (request.query.systemId && request.query.filterSystemInHistory === 'true') {
-        lookupMatchAndArray.push(query.faction_presence.system_id)
+      const systemFilter = historySystemFilter(request)
+      if (systemFilter) {
+        lookupMatchAndArray.push(systemFilter)
       } else {
         lookupMatchAndArray.push({
           $in: ['$system_id', '$$system_id']
@@ -363,6 +246,10 @@ async function getFactions(query, history, minimal, page, request) {
             }
           },
           {
+            // $group does not keep order
+            $sort: { system_id: 1, updated_at: -1 }
+          },
+          {
             $project: {
               faction_id: 0,
               faction_name: 0,
@@ -380,10 +267,9 @@ async function getFactions(query, history, minimal, page, request) {
           $lte: ['$updated_at', new Date(history.lesser)]
         }
       )
-      if (request.query.system && request.query.filterSystemInHistory === 'true') {
-        lookupMatchAndArray.push(query.faction_presence.system_name_lower)
-      } else if (request.query.systemId && request.query.filterSystemInHistory === 'true') {
-        lookupMatchAndArray.push(query.faction_presence.system_id)
+      const systemFilter = historySystemFilter(request)
+      if (systemFilter) {
+        lookupMatchAndArray.push(systemFilter)
       }
       aggregate.lookup({
         from: 'ebgshistoryfactionv5',
@@ -466,7 +352,7 @@ async function getFactions(query, history, minimal, page, request) {
   })
 
   if (_.isEmpty(query)) {
-    throw new Error('Add at least 1 query parameter to limit traffic')
+    throw new HttpError(400, 'Add at least 1 query parameter to limit traffic')
   }
 
   aggregate.allowDiskUse(true)

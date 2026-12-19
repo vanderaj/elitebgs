@@ -27,7 +27,7 @@ const { MongoStore } = require('connect-mongo')
 const passport = require('passport')
 const DiscordStrategy = require('passport-discord').Strategy
 const config = require('./config')
-const swagger = require('./swagger')
+const openapi = require('./modules/openapi')
 const processVars = require('./processVars')
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
 const { notifyGuildBot } = require('./modules/utilities/guild_bot')
@@ -101,17 +101,32 @@ if (app.get('env') === 'development') {
   app.use(cors())
 }
 
-app.use('/api/ebgs/v5/api-docs.json', (req, res) => {
-  res.setHeader('Content-Type', 'application/json')
-  res.send(swagger.EBGSAPIv5)
+// The public API: any origin may read it (no cookies are involved), and each client IP
+// gets a quota. The limits and headers are documented in the OpenAPI spec.
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: config.apiRateLimit,
+  identifier: 'api',
+  standardHeaders: 'draft-8',
+  legacyHeaders: false
+})
+app.use('/api', cors(), apiLimiter)
+
+app.get('/api/ebgs/v5/openapi.json', (req, res) => {
+  res.json(openapi.spec)
+})
+// The Swagger 2 document's old address
+app.get('/api/ebgs/v5/api-docs.json', (req, res) => {
+  res.redirect(301, '/api/ebgs/v5/openapi.json')
 })
 
-app.use('/api/ebgs/v5/docs', swaggerUi.serve, swaggerUi.setup(swagger.EBGSAPIv5))
+app.use('/api/ebgs/v5/docs', swaggerUi.serve, swaggerUi.setup(openapi.spec))
 
-app.use('/api/ebgs/v5/factions', ebgsFactionsV5)
-app.use('/api/ebgs/v5/systems', ebgsSystemsV5)
-app.use('/api/ebgs/v5/stations', ebgsStationsV5)
-app.use('/api/ebgs/v5/ticks', tickTimesV5)
+const { validateQuery } = openapi
+app.use('/api/ebgs/v5/factions', validateQuery('listFactions'), ebgsFactionsV5)
+app.use('/api/ebgs/v5/systems', validateQuery('listSystems'), ebgsSystemsV5)
+app.use('/api/ebgs/v5/stations', validateQuery('listStations'), ebgsStationsV5)
+app.use('/api/ebgs/v5/ticks', validateQuery('listTicks'), tickTimesV5)
 
 app.use('/api/chartgenerator', chartGenerator)
 app.use('/api/ingameids', ingameIds)
@@ -142,9 +157,12 @@ if (app.get('env') === 'production') {
   app.use(logger('combined'))
   // eslint-disable-next-line no-unused-vars
   app.use(function (err, req, res, next) {
-    res.status(err.status || 500)
+    const status = err.status || err.statusCode || 500
+    res.status(status)
+    // Client errors say what was wrong; server errors keep their details in the log.
+    if (status >= 500) console.error(err)
     res.send({
-      message: err.message,
+      message: status < 500 && err.expose !== false ? err.message : 'Internal Server Error',
       error: {}
     })
   })

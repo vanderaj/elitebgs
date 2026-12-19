@@ -20,6 +20,7 @@ const express = require('express')
 const cors = require('cors')
 
 const FDevIDs = require('../fdevids')
+const { HttpError } = require('../modules/utilities/http_error')
 
 let router = express.Router()
 
@@ -27,7 +28,11 @@ router.get('/all', cors(), (req, res) => {
   res.send(FDevIDs)
 })
 
-router.get('/:entity', cors(), (req, res) => {
+router.get('/:entity', cors(), (req, res, next) => {
+  // Own keys only: names such as "constructor" must not reach Object.prototype
+  if (!Object.hasOwn(FDevIDs, req.params.entity)) {
+    return next(new HttpError(404, 'Not Found'))
+  }
   res.send(FDevIDs[req.params.entity])
 })
 

@@ -25,6 +25,7 @@ const redisCache = require('../../../modules/utilities/rediscache')
 const crypto = require('crypto')
 
 const utilities = require('../../../modules/utilities')
+const { HttpError } = require('../../../modules/utilities/http_error')
 
 let router = express.Router()
 let ObjectId = mongoose.Types.ObjectId
@@ -35,76 +36,6 @@ let aggregateOptions = {
   maxTimeMS: 60000
 }
 
-/**
- * @swagger
- * /stations:
- *   get:
- *     description: Get the Stations
- *     produces:
- *       - application/json
- *     parameters:
- *       - name: id
- *         description: ID of the document.
- *         in: query
- *         type: string
- *       - name: name
- *         description: Station name.
- *         in: query
- *         type: string
- *       - name: type
- *         description: Station type.
- *         in: query
- *         type: string
- *       - name: system
- *         description: System name the station is in.
- *         in: query
- *         type: string
- *       - name: systemId
- *         description: Filter by system id.
- *         in: query
- *         type: string
- *       - name: economy
- *         description: Station economy.
- *         in: query
- *         type: string
- *       - name: allegiance
- *         description: Name of the allegiance.
- *         in: query
- *         type: string
- *       - name: government
- *         description: Name of the government type.
- *         in: query
- *         type: string
- *       - name: state
- *         description: State the station is in.
- *         in: query
- *         type: string
- *       - name: beginsWith
- *         description: Starting characters of the station.
- *         in: query
- *         type: string
- *       - name: timeMin
- *         description: Minimum time for the station history in milliseconds.
- *         in: query
- *         type: string
- *       - name: timeMax
- *         description: Maximum time for the station history in milliseconds.
- *         in: query
- *         type: string
- *       - name: count
- *         description: Number of history records. Disables timeMin and timeMax
- *         in: query
- *         type: string
- *       - name: page
- *         description: Page no of response.
- *         in: query
- *         type: integer
- *     responses:
- *       200:
- *         description: An page of stations with historical data
- *         schema:
- *           $ref: '#/definitions/EBGSStationsPageV5'
- */
 router.get('/', cors(), async (req, res, next) => {
   // SHA 256 is a strong hash function that will produce unique hashes on even similar URLs
   let urlHash = crypto.createHash('sha256').update(req.originalUrl).digest('hex')
@@ -241,6 +172,10 @@ async function getStations(query, history, page) {
             }
           },
           {
+            // newest first, so count returns the latest entries
+            $sort: { updated_at: -1 }
+          },
+          {
             $limit: history.count
           }
         ]
@@ -280,7 +215,7 @@ async function getStations(query, history, page) {
   }
 
   if (_.isEmpty(query)) {
-    throw new Error('Add at least 1 query parameter to limit traffic')
+    throw new HttpError(400, 'Add at least 1 query parameter to limit traffic')
   }
 
   aggregate.allowDiskUse(true)

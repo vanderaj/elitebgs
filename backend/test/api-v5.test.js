@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-// Characterization tests: pin what the public v5 API returns today, so upgrades
-// and refactors can prove they changed nothing. Inputs are picked from the
+// Characterization and contract tests: pin what the public v5 API returns, so
+// upgrades and refactors can prove they changed nothing, and check every response
+// against the OpenAPI spec (openapi/dist/openapi.json). Inputs are picked from the
 // committed fixtures; if a snapshot changes, the behaviour changed.
 
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest'
@@ -24,6 +25,7 @@ import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
 const { startApp, stopApp } = require('./helpers/app')
+const { spec, checkResponse } = require('../modules/openapi')
 
 let ctx
 let pick
@@ -59,8 +61,21 @@ afterAll(async () => {
   await stopApp(ctx.mongoose)
 })
 
+/** The spec's operationId for a request path under /api, or undefined. */
+function operationFor(url) {
+  const path = url.replace(/^\/api/, '')
+  for (const [template, item] of Object.entries(spec.paths)) {
+    if (new RegExp(`^${template.replace(/\{[^}]+\}/g, '[^/]+')}$`).test(path)) return item.get.operationId
+  }
+  return undefined
+}
+
+/** GET, check the response against the OpenAPI spec, and return what to snapshot. */
 async function get(url, query) {
   const res = await request(ctx.app).get(url).query(query)
+  const operationId = operationFor(url)
+  expect(operationId, `${url} is in the OpenAPI spec`).toBeDefined()
+  expect(checkResponse(operationId, res.status, res.body), `${url} ${res.status} matches the spec`).toBeNull()
   return { status: res.status, body: res.body }
 }
 
@@ -68,7 +83,7 @@ describe('GET /api/ebgs/v5/factions', () => {
   const url = '/api/ebgs/v5/factions'
   const cases = {
     'no parameters': () => ({}),
-    'page 2': () => ({ page: 2 }),
+    'page 2': () => ({ allegiance: pick.faction.allegiance, page: 2 }),
     'by name': () => ({ name: pick.faction.name }),
     'by name, different case': () => ({ name: pick.faction.name.toUpperCase() }),
     'by id': () => ({ id: pick.faction._id.$oid }),
@@ -82,11 +97,24 @@ describe('GET /api/ebgs/v5/factions', () => {
     'by recoveringState': () => ({ recoveringState: pick.recoveringState }),
     'influence range': () => ({ influenceGT: 0.1, influenceLT: 0.5 }),
     minimal: () => ({ name: pick.faction.name, minimal: true }),
-    count: () => ({ count: 2 }),
+    count: () => ({ name: pick.multiSystemFaction.name, count: 2 }),
     'history window': () => ({ name: pick.multiSystemFaction.name, timeMin: pick.timeMin, timeMax: pick.timeMax }),
     'no match': () => ({ name: 'No Such Faction Anywhere' }),
     'invalid id': () => ({ id: 'not-an-object-id' }),
-    'operator injection in name': () => ({ 'name[$ne]': 'x' })
+    'operator injection in name': () => ({ 'name[$ne]': 'x' }),
+    systemDetails: () => ({ name: pick.multiSystemFaction.name, systemDetails: true }),
+    'history for one system only': () => ({
+      system: pick.multiSystemFaction.faction_presence[0].system_name,
+      filterSystemInHistory: true,
+      timeMin: pick.timeMin,
+      timeMax: pick.timeMax
+    }),
+    'state and influence in the same system': () => ({ activeState: pick.activeState, influenceGT: 0.05 }),
+    'influenceLT alone': () => ({ influenceLT: 0.02 }),
+    'minimal with history': () => ({ name: pick.faction.name, minimal: true, count: 1 }),
+    'page is not a number': () => ({ name: pick.faction.name, page: 'two' }),
+    'count over the limit': () => ({ name: pick.faction.name, count: 101 }),
+    'influence out of range': () => ({ influenceGT: 40 })
   }
   for (const [label, query] of Object.entries(cases)) {
     it(label, async () => {
@@ -123,11 +151,32 @@ describe('GET /api/ebgs/v5/systems', () => {
     'near a reference system id': () => ({ referenceSystemId: pick.system._id.$oid, referenceDistance: 30 }),
     'with conflict': () => ({ name: pick.systemWithConflict.name }),
     minimal: () => ({ name: pick.system.name, minimal: true }),
-    count: () => ({ count: 2 }),
+    count: () => ({ name: pick.system.name, count: 2 }),
     'history window': () => ({ name: pick.system.name, timeMin: pick.timeMin, timeMax: pick.timeMax }),
     'no match': () => ({ name: 'No Such System' }),
     'invalid id': () => ({ id: 'nope' }),
-    'operator injection in name': () => ({ 'name[$gt]': '' })
+    'operator injection in name': () => ({ 'name[$gt]': '' }),
+    factionDetails: () => ({ name: pick.systemWithConflict.name, factionDetails: true }),
+    'factionHistory with count': () => ({ name: pick.system.name, count: 2, factionHistory: true }),
+    'by activeState': () => ({ activeState: pick.activeState }),
+    'by pendingState': () => ({ pendingState: pick.pendingState }),
+    'by recoveringState': () => ({ recoveringState: pick.recoveringState }),
+    'influence range': () => ({ influenceGT: 0.3, influenceLT: 0.5 }),
+    'by factionAllegiance': () => ({ factionAllegiance: pick.faction.allegiance }),
+    'by factionGovernment': () => ({ factionGovernment: pick.faction.government }),
+    'by faction id, controlling only': () => ({
+      factionId: pick.system.controlling_minor_faction_id.$oid,
+      factionControl: true
+    }),
+    sphere: () => ({ referenceSystem: pick.system.name, referenceDistance: 30, sphere: true }),
+    shell: () => ({ referenceSystem: pick.system.name, referenceDistanceMin: 10, referenceDistance: 20 }),
+    'reference distance over 30': () => ({ referenceSystem: pick.system.name, referenceDistance: 31 }),
+    'shell wider than 10': () => ({
+      referenceSystem: pick.system.name,
+      referenceDistanceMin: 5,
+      referenceDistance: 16
+    }),
+    'minimal with history': () => ({ name: pick.system.name, minimal: true, count: 1 })
   }
   for (const [label, query] of Object.entries(cases)) {
     it(label, async () => {
@@ -151,7 +200,9 @@ describe('GET /api/ebgs/v5/stations', () => {
     'by state': () => ({ state: pick.station.state }),
     'history window': () => ({ name: pick.station.name, timeMin: pick.timeMin, timeMax: pick.timeMax }),
     'no match': () => ({ name: 'No Such Station' }),
-    'invalid id': () => ({ id: 'nope' })
+    'invalid id': () => ({ id: 'nope' }),
+    count: () => ({ name: pick.station.name, count: 2 }),
+    'by systemId': () => ({ systemId: pick.station.system_id.$oid })
   }
   for (const [label, query] of Object.entries(cases)) {
     it(label, async () => {
@@ -171,6 +222,10 @@ describe('GET /api/ebgs/v5/ticks', () => {
   it('timeMin only', async () => {
     expect(await get(url, { timeMin: pick.timeMin })).toMatchSnapshot()
   })
+  it('rejects a timeMin that is not a number', async () => {
+    const res = await get(url, { timeMin: 'yesterday' })
+    expect(res).toEqual({ status: 400, body: { message: 'query parameter "timeMin" must be integer', error: {} } })
+  })
 })
 
 describe('GET /api/ingameids', () => {
@@ -185,7 +240,8 @@ describe('GET /api/ingameids', () => {
     'security',
     'station',
     'happiness',
-    'unknown'
+    'unknown',
+    'constructor'
   ]) {
     it(entity, async () => {
       expect(await get(`/api/ingameids/${entity}`, {})).toMatchSnapshot()
@@ -194,10 +250,63 @@ describe('GET /api/ingameids', () => {
 })
 
 describe('API docs', () => {
-  it('serves the Swagger document', async () => {
-    const res = await request(ctx.app).get('/api/ebgs/v5/api-docs.json')
+  it('serves the OpenAPI document', async () => {
+    const res = await request(ctx.app).get('/api/ebgs/v5/openapi.json')
     expect(res.status).toBe(200)
-    expect(JSON.parse(res.text)).toMatchSnapshot()
+    expect(res.body.openapi).toMatch(/^3\.1\./)
+    expect(res.body).toEqual(spec)
+  })
+  it('redirects the old Swagger address', async () => {
+    const res = await request(ctx.app).get('/api/ebgs/v5/api-docs.json')
+    expect(res.status).toBe(301)
+    expect(res.headers.location).toBe('/api/ebgs/v5/openapi.json')
+  })
+  it('serves the docs page', async () => {
+    const res = await request(ctx.app).get('/api/ebgs/v5/docs/')
+    expect(res.status).toBe(200)
+    expect(res.text).toContain('swagger-ui')
+  })
+  it('documents every public route', () => {
+    const operations = Object.values(spec.paths).flatMap((item) => Object.values(item).map((op) => op.operationId))
+    expect(operations.sort()).toEqual([
+      'getInGameIds',
+      'getInGameIdsFor',
+      'listFactions',
+      'listStations',
+      'listSystems',
+      'listTicks',
+      'renderFactionChart',
+      'renderSystemChart',
+      'renderTickChart'
+    ])
+  })
+})
+
+describe('contract check', () => {
+  it('rejects fields the spec does not list', () => {
+    const errors = checkResponse('listTicks', 200, [
+      {
+        _id: '6b26f2406a7c9c7dea7be56d',
+        time: '2026-11-23T17:02:47.000Z',
+        updated_at: '2026-11-23T17:02:47.000Z',
+        x: 1
+      }
+    ])
+    expect(errors?.[0].keyword).toBe('additionalProperties')
+  })
+})
+
+describe('public API headers', () => {
+  it('allows any origin and reports the rate limit', async () => {
+    const res = await request(ctx.app).get('/api/ebgs/v5/ticks').set('Origin', 'https://example.org')
+    expect(res.headers['access-control-allow-origin']).toBe('*')
+    expect(res.headers['ratelimit-policy']).toMatch(/^"api"; q=\d+; w=60/)
+    expect(res.headers.ratelimit).toMatch(/^"api"; r=\d+; t=\d+/)
+  })
+  it('keeps CORS headers on 400 responses', async () => {
+    const res = await request(ctx.app).get('/api/ebgs/v5/factions?page=x').set('Origin', 'https://example.org')
+    expect(res.status).toBe(400)
+    expect(res.headers['access-control-allow-origin']).toBe('*')
   })
 })
 

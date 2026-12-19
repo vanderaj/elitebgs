@@ -28,8 +28,15 @@ const moment = require('moment')
 const processVars = require('../processVars')
 const FDevIDs = require('../fdevids')
 const highchartsTheme = require('../modules/highcharts/highChartsTheme')
+const { HttpError } = require('../modules/utilities/http_error')
+const { validateQuery } = require('../modules/openapi')
 
 let router = express.Router()
+
+// Check the query string against the OpenAPI spec before doing any work
+router.use('/factions', validateQuery('renderFactionChart'))
+router.use('/systems', validateQuery('renderSystemChart'))
+router.use('/tick', validateQuery('renderTickChart'))
 
 // The chart routes fetch their data from this site's own public API, then send the
 // chart options to the Highcharts export server. Both calls time out instead of
@@ -78,11 +85,9 @@ router.get('/factions/influence', async (req, res, next) => {
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
-      if (responseObject.total <= 0) {
-        throw new Error(response)
+      if (responseObject.total <= 0 || responseObject.length === 0) {
+        throw new HttpError(404, 'No data for this name and time window')
       }
-    } else {
-      throw new Error(response)
     }
     // Copied over from src\app\charts\faction-influence-chart.component.ts
     const history = responseObject.docs[0].history
@@ -188,11 +193,9 @@ router.get('/factions/state', async (req, res, next) => {
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
-      if (responseObject.total <= 0) {
-        throw new Error(response)
+      if (responseObject.total <= 0 || responseObject.length === 0) {
+        throw new HttpError(404, 'No data for this name and time window')
       }
-    } else {
-      throw new Error(response)
     }
     // Copied over from src\app\charts\faction-state-chart.component.ts
     const history = responseObject.docs[0].history
@@ -350,11 +353,9 @@ let factionActivePendingRecovering = async (req, res, next, type) => {
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
-      if (responseObject.total <= 0) {
-        throw new Error(response)
+      if (responseObject.total <= 0 || responseObject.length === 0) {
+        throw new HttpError(404, 'No data for this name and time window')
       }
-    } else {
-      throw new Error(response)
     }
     // Copied over from src\app\charts\faction-a-p-r-state-chart.component.ts
     let stateType
@@ -643,11 +644,9 @@ router.get('/factions/happiness', async (req, res, next) => {
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
-      if (responseObject.total <= 0) {
-        throw new Error(response)
+      if (responseObject.total <= 0 || responseObject.length === 0) {
+        throw new HttpError(404, 'No data for this name and time window')
       }
-    } else {
-      throw new Error(response)
     }
     // Copied over from src\app\charts\faction-happiness-chart.component.ts
     const history = responseObject.docs[0].history
@@ -790,11 +789,9 @@ router.get('/systems/influence', async (req, res, next) => {
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
-      if (responseObject.total <= 0) {
-        throw new Error(response)
+      if (responseObject.total <= 0 || responseObject.length === 0) {
+        throw new HttpError(404, 'No data for this name and time window')
       }
-    } else {
-      throw new Error(response)
     }
     // Copied over from src\app\charts\system-influence-chart.component.ts
     const factionHistory = responseObject.docs[0].faction_history
@@ -909,11 +906,9 @@ router.get('/systems/state', async (req, res, next) => {
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
-      if (responseObject.total <= 0) {
-        throw new Error(response)
+      if (responseObject.total <= 0 || responseObject.length === 0) {
+        throw new HttpError(404, 'No data for this name and time window')
       }
-    } else {
-      throw new Error(response)
     }
     // Copied over from src\app\charts\system-state-chart.component.ts
     const factionHistory = responseObject.docs[0].faction_history
@@ -1072,11 +1067,9 @@ let systemActivePendingRecovering = async (req, res, next, type) => {
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
-      if (responseObject.total <= 0) {
-        throw new Error(response)
+      if (responseObject.total <= 0 || responseObject.length === 0) {
+        throw new HttpError(404, 'No data for this name and time window')
       }
-    } else {
-      throw new Error(response)
     }
     // Copied over from src\app\charts\system-a-p-r-state-chart.component.ts
     let stateType
@@ -1366,11 +1359,9 @@ router.get('/systems/happiness', async (req, res, next) => {
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
-      if (responseObject.total <= 0) {
-        throw new Error(response)
+      if (responseObject.total <= 0 || responseObject.length === 0) {
+        throw new HttpError(404, 'No data for this name and time window')
       }
-    } else {
-      throw new Error(response)
     }
     // Copied over from src\app\charts\system-happiness-chart.component.ts
     const factionHistory = responseObject.docs[0].faction_history
@@ -1510,11 +1501,9 @@ router.get('/tick', async (req, res, next) => {
     let responseObject = {}
     if (response.statusCode === 200) {
       responseObject = response.body
-      if (responseObject.total <= 0) {
-        throw new Error(response)
+      if (responseObject.total <= 0 || responseObject.length === 0) {
+        throw new HttpError(404, 'No data for this name and time window')
       }
-    } else {
-      throw new Error(response)
     }
     // Copied over from src\app\charts\tick-chart.component.ts
     const tickData = responseObject
