@@ -1,0 +1,70 @@
+---
+name: bgs-eddn
+description: Elite Dangerous background simulation (BGS) domain knowledge and the EDDN feed. Covers EDDN endpoints, message envelope and journal schema, which journal events and fields Elite BGS consumes, faction states, influence, conflicts, ticks, and the enum sources (EDCD FDevIDs). Use when working on eddn_listener, tick_listener or tick_detector, on models or API fields for systems/factions/stations/conflicts, on state/economy/government enums, MCP tool descriptions, or when data looks wrong.
+---
+
+# BGS and EDDN
+
+## Authoritative sources (check these; don't rely on memory)
+
+| What | Where |
+|---|---|
+| EDDN service, schemas, developer rules | https://github.com/EDCD/EDDN: schemas in `schemas/` on the **`live` branch** (that's what the live relay enforces; `master` may be ahead). `docs/Developers.md`, `schemas/README-EDDN-schemas.md`, `schemas/<name>-README.md` |
+| Enums: faction states, economies, governments, allegiances, security, happiness, station types | https://github.com/EDCD/FDevIDs (`factionstate.csv`, `economy.csv`, `government.csv`, `systemallegiance.csv`, `security.csv`, `happiness.csv`, ...) |
+| Journal event semantics | Frontier's Journal Manual (latest `Journal_Manual-v*`, from the Frontier forums' Elite API and Tools section). Ask the user for the current PDF if needed. The docs are sometimes wrong, so trust real messages over them |
+| Tick | `tick_listener` uses `https://tick.edcd.io/` (socket.io). `tick_detector` is the in-house detector |
+
+Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -H "Accept: application/vnd.github.raw"`. Vendor the schemas Elite BGS validates against into `eddn_listener/schemas/eddn/`, with a sync script that records the upstream commit. Diff them when EDDN changes.
+
+## EDDN essentials
+
+- **Listener endpoint:** live `tcp://eddn.edcd.io:9500` (ZeroMQ SUB, no TLS, subscribe to `''`). Beta `tcp://beta.eddn.edcd.io:9510` and dev `tcp://dev.eddn.edcd.io:9520` are only up while being tested. The live relay **restarts every Thursday at 07:06 UTC**: reconnect logic must handle this quietly, not page anyone.
+- **Payload:** each frame is zlib-deflated JSON: `{ "$schemaRef", "header", "message" }`. Current zeromq (v6) idiom: `const sock = new zmq.Subscriber(); sock.connect(url); sock.subscribe(''); for await (const [frame] of sock) JSON.parse(zlib.inflateSync(frame))`.
+- **`header`:** `uploaderID` (obfuscated by the relay; never treat it as identity), `softwareName`, `softwareVersion`, `gameversion`, `gamebuild`, `gatewayTimestamp` (set by the relay, so trust it over the message's `timestamp` for receipt time).
+- **Test traffic** uses `$schemaRef` ending in `/test`. Ignore it in production. Accept it only in test mode.
+- Elite BGS currently consumes only `https://eddn.edcd.io/schemas/journal/1`. EDDN calls this "all journal events" schema historical and slated for future deprecation, with event-specific schemas taking over. **Watch the EDDN repo** and plan for the replacement schemas covering the events we use.
+- We are a **listener only**. If we ever upload, follow `docs/Developers.md` strictly (`https://eddn.edcd.io:4430/upload/`, POST JSON, never retry 400/426, wait at least 1 minute before other retries, `/test` schemas while developing).
+
+## Journal schema (`journal/1`) as it affects us
+
+- Required: `timestamp`, `event` ∈ {`Docked`, `FSDJump`, `Scan`, `Location`, `SAASignalsFound`, `CarrierJump`, `CodexEntry`}, `StarSystem`, `StarPos` [x,y,z], `SystemAddress`.
+- `horizons`/`odyssey` booleans may be absent. Absence means unknown, not false.
+- Personal data is removed by senders (`Wanted`, fuel/jump details, `Latitude`/`Longitude`, faction `MyReputation`/`HomeSystem`/`HappiestSystem`/`SquadronFaction`, all `*_Localised`). Never rely on those fields, and **never store them** if a sender leaks them.
+- **Live vs Legacy galaxy:** `gameversion` ≥ 4 (or `CAPI-Live-*`) is the Live galaxy. 3.8 / `CAPI-Legacy-*` is Legacy, a separate frozen galaxy whose data must not be mixed into Live BGS records. The listener currently only reports legacy messages to Bugsnag. Make sure it also **drops** them.
+
+### Events and fields Elite BGS uses (from `eddn_listener/schemas/journalv5.js`)
+
+- **`FSDJump`, `Location`, `CarrierJump`** → system + factions + conflicts:
+  - System: `StarSystem`, `SystemAddress`, `StarPos`, `SystemEconomy`, `SystemSecondEconomy`, `SystemGovernment`, `SystemAllegiance`, `SystemSecurity`, `Population`, `SystemFaction{Name, FactionState}`.
+  - `Factions[]`: `Name`, `Government`, `Allegiance`, `Influence` (0–1 float), `Happiness`, `FactionState`, `ActiveStates[]`, `PendingStates[]{State, Trend}`, `RecoveringStates[]{State, Trend}`.
+  - `Conflicts[]`: `WarType` (war, civilwar, election), `Status` (active, pending, ""), `Faction1`/`Faction2` `{Name, Stake, WonDays}`.
+- **`Docked`, `Location` with `Docked: true`** → station: `StationName`, `MarketID` (station key), `StationType`, `StationFaction{Name}`, `StationGovernment`, `StationAllegiance`, `StationEconomy`, `StationEconomies[]`, `StationServices[]`, `DistFromStarLS`.
+- **Keys and identity:**
+  - **`SystemAddress`** identifies a system, not the name. Systems get renamed; the listener handles name changes at the same coordinates.
+  - **`MarketID`** identifies a station.
+  - Factions are keyed by name (lower-cased). There is no stable faction ID in the journal.
+- Values arrive in the `$` symbol form in some fields (e.g. `$economy_Industrial;`, `$government_Democracy;`, `$SYSTEM_SECURITY_medium;`, `$Faction_HappinessBand2;`). Normalise them with FDevIDs mappings, and keep the raw form only if needed.
+- **Fields we don't track yet** (check the current Journal Manual and live messages before adding): the Powerplay fields on system events, Thargoid war fields, colonisation-related data, and `Scan`, `SAASignalsFound` and `CodexEntry` (not BGS).
+
+## BGS concepts
+
+- **Tick:** the daily (roughly) BGS update, when influence and states recompute. Data received after a tick but generated before it belongs to the previous period. `time_offset` in the `configs` document rejects messages whose `timestamp` is too far from now. Ticks are stored in `tick_times_v5` and used to bucket history and charts.
+- **Influence:** each faction's share in a system. The figures in a system sum to roughly 1. Store them as received and round only for display.
+- **States:** a faction can have several `ActiveStates`, plus `PendingStates`/`RecoveringStates` with a `Trend`. `FactionState` is the legacy single "primary" state. The current enum list comes from FDevIDs `factionstate.csv`. `backend/fdevids.js` **is currently missing** `coldwar`, `colonisation`, `historicevent`, `revolution`, `technologicalleap` and `tradewar`, so sync it with FDevIDs and keep it generated, not hand-written.
+- **Conflicts:** war, civil war and election between two factions in one system. `Stake` is the asset at risk and `WonDays` the days won. Conflicts are pending → active → over, and the outcome changes control and assets.
+- **Controlling faction:** `SystemFaction.Name` controls the system. Changes are history events.
+- **Non-BGS factions:** engineer-owned and `Pilots' Federation Local Branch` factions show in messages but don't take part in the BGS. They're filtered via `eddn_listener/nonBGSFactions.js`. Keep this list current as new engineers or non-BGS factions appear.
+- **Software trust:** the `configs` document's `blacklisted_software`, `whitelisted_software` and `version_software` decide which senders are accepted. Changes to these lists change data quality: confirm them with the user.
+
+## Data quality rules for the listener
+
+1. Validate every message against the vendored schema (Ajv) before any DB work. Reject oversize or invalid ones, with a counted metric rather than a Bugsnag event per message.
+2. Drop Legacy-galaxy, `/test`, blacklisted, too-old-software and out-of-window messages before touching the DB.
+3. Last write wins by message `timestamp`. Never overwrite newer data with an older message, and keep master and history consistent in one transaction.
+4. Treat every string as untrusted (names end up in the UI and in MCP output).
+5. **No EDDB.** Remove the `eddb_id` lookups against `eddbapi.elitebgs.app` and the `eddb_id` fields (see `db-migrations` for removing stored fields).
+6. Health: track the time since the last message. Don't alert during the Thursday relay restart window. The current check against `hosting.zaonce.net/launcher-status/status.json` (game server status) needs verifying that it still exists before it's kept.
+
+## Testing
+
+Record real messages (redacting nothing further, since EDDN has already removed personal data) into `test/fixtures/eddn/`. Cover a renamed system, a carrier jump, a docked `Location`, legacy `gameversion`, pending/recovering states, an election → war conflict progression, a tick boundary, and a non-BGS faction. See `api-tests`.
