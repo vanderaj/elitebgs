@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # npm updates are grouped per package. Majors are left to the Phase 1 upgrade work.
+  - package-ecosystem: npm
+    directories:
+      - /backend
+      - /eddn_listener
+      - /frontend
+      - /guild_bot
+      - /tick_listener
+      - /dev_proxy
+      - /tools/eddn-capture
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
