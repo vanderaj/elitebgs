@@ -133,6 +133,9 @@ async function main() {
 
   const Journal = require(path.join(listenerDir, 'schemas', 'journalv5'))
   const journal = new Journal()
+  // The same clock as test/replay.test.js: one hour after the newest message
+  const newest = Math.max(...slice.map((m) => Date.parse(m.message.timestamp)))
+  journal.now = () => newest + 60 * 60 * 1000
 
   for (const m of slice) {
     await journal.trackSystem(m.message, m.header)

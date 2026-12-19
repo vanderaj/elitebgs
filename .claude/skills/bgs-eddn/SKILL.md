@@ -67,10 +67,10 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 
 1. Validate every message against the vendored schema (Ajv) before any DB work. Reject oversize or invalid ones, with a counted metric rather than a Bugsnag event per message.
 2. Drop Legacy-galaxy, `/test`, blacklisted, too-old-software and out-of-window messages before touching the DB.
-3. Last write wins by message `timestamp`. Never overwrite newer data with an older message, and keep master and history consistent in one transaction.
+3. Last write wins by message `timestamp`. Never overwrite newer data with an older message, and keep master and history consistent in one transaction. The listener does this with `mongoose.connection.transaction()` and `transactionAsyncLocalStorage` (every query in the callback joins automatically); `test/replay.test.js` has a rollback test.
 4. Treat every string as untrusted (names end up in the UI and in MCP output).
 5. **No EDDB.** EDDB lookups, `eddb_id` fields and the `eddbId` API filter are gone (migration `backend/migrations/20261220-drop-eddb-id.js` removes stored values). Do not add them back.
-6. Health: track the time since the last message. Don't alert during the Thursday relay restart window. The current check against `hosting.zaonce.net/launcher-status/status.json` (game server status) needs verifying that it still exists before it's kept.
+6. Health: `GET /health` on the listener returns 503 after 5 minutes without a message, and the watchdog in `listener.js` reconnects the socket after the same silence (the old Frontier status check is gone). It also reports rejection counts by reason. Expected rejections (old software, fleet carriers, legacy game versions...) are counted as `MessageRejected`, not sent to Bugsnag.
 
 ## Seeding from Spansh dumps (planned, after the EDDN changes)
 

@@ -39,18 +39,23 @@ jobs:
       - run: npm run format:check --if-present
         working-directory: ${{ matrix.package }}
 
-  backend-tests:
-    name: Backend tests
+  tests:
+    name: Tests (${{ matrix.package }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Both run against the compose MongoDB (a replica set: the listener writes in transactions)
+        package: [backend, eddn_listener]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: backend/.node-version
+          node-version-file: ${{ matrix.package }}/.node-version
           cache: npm
-          cache-dependency-path: backend/package-lock.json
+          cache-dependency-path: ${{ matrix.package }}/package-lock.json
       - name: Create a throwaway .env for the test containers
         run: |
           umask 077
@@ -62,9 +67,9 @@ jobs:
       - name: Start MongoDB and Redis
         run: docker compose -f dev/compose.yaml --env-file .env up -d --wait
       - run: npm ci --ignore-scripts --no-audit --no-fund
-        working-directory: backend
+        working-directory: ${{ matrix.package }}
       - run: npm test
-        working-directory: backend
+        working-directory: ${{ matrix.package }}
       - name: Container logs on failure
         if: failure()
         run: docker compose -f dev/compose.yaml --env-file .env logs
@@ -95,7 +100,7 @@ jobs:
     name: npm audit (${{ matrix.package }})
     runs-on: ubuntu-latest
     # Blocking for packages already upgraded in Phase 1; report-only for the rest until theirs.
-    continue-on-error: ${{ !contains(fromJSON('["backend", "tools/eddn-capture"]'), matrix.package) }}
+    continue-on-error: ${{ !contains(fromJSON('["backend", "eddn_listener", "tools/eddn-capture"]'), matrix.package) }}
     strategy:
       fail-fast: false
       matrix:
