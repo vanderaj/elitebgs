@@ -816,42 +816,47 @@ function Journal() {
       if (!message.Conflicts) {
         message.Conflicts = []
       }
-      let configRecord = await configModel.findOne({}).lean()
-      if (
-        configRecord.blacklisted_software.findIndex((software) => {
-          let regexp = new RegExp(software, 'i')
-          return regexp.test(header.softwareName)
-        }) !== -1
-      ) {
-        throw new Error('Message from blacklisted software ' + header.softwareName)
-      }
-      let pass = true
-      configRecord.version_software.forEach((software) => {
-        if (header.softwareName.toLowerCase() === software.name.toLowerCase()) {
-          if (semver.lt(semver.coerce(header.softwareVersion), semver.coerce(software.version))) {
-            pass = false
-          }
-        }
-      })
-      if (!pass) {
-        throw new Error('Message from old version ' + header.softwareVersion + ' software ' + header.softwareName)
-      }
-      if (
-        configRecord.whitelisted_software.findIndex((software) => {
-          let regexp = new RegExp(software, 'i')
-          return regexp.test(header.softwareName)
-        }) === -1
-      ) {
-        throw new Error('Message not from whitelisted software ' + header.softwareName)
-      }
-      let messageTimestamp = new Date(message.timestamp)
-      let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
-      let currentTimestamp = new Date(Date.now() + configRecord.time_offset)
-      if (messageTimestamp < oldestTimestamp || messageTimestamp > currentTimestamp) {
-        throw new Error('Message timestamp too old or in the future')
-      }
+      await this.checkSoftwareAndTimestamp(message, header)
     } else {
       throw new Error('Message is not valid')
+    }
+  }
+
+  /**
+   * Shared by FSDJump/Location/CarrierJump and Docked: reject blacklisted software,
+   * versions below the configured minimum, software not on the whitelist, and
+   * timestamps before 2017-10-07 or further in the future than time_offset allows.
+   */
+  this.checkSoftwareAndTimestamp = async (message, header) => {
+    let configRecord = await configModel.findOne({}).lean()
+    const matches = (patterns) => patterns.some((pattern) => new RegExp(pattern, 'i').test(header.softwareName))
+    if (matches(configRecord.blacklisted_software)) {
+      throw new Error('Message from blacklisted software ' + header.softwareName)
+    }
+    // Minimum versions name the software exactly (case-insensitive); names such as
+    // "E:D Market Connector [Windows]" are not regular expressions.
+    const minimum = configRecord.version_software.find(
+      (software) => software.name.toLowerCase() === header.softwareName.toLowerCase()
+    )
+    if (minimum) {
+      const version = semver.coerce(header.softwareVersion)
+      if (version === null) {
+        throw new Error(
+          'Message from unparseable version ' + header.softwareVersion + ' software ' + header.softwareName
+        )
+      }
+      if (semver.lt(version, semver.coerce(minimum.version))) {
+        throw new Error('Message from old version ' + header.softwareVersion + ' software ' + header.softwareName)
+      }
+    }
+    if (!matches(configRecord.whitelisted_software)) {
+      throw new Error('Message not from whitelisted software ' + header.softwareName)
+    }
+    let messageTimestamp = new Date(message.timestamp)
+    let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
+    let currentTimestamp = new Date(Date.now() + configRecord.time_offset)
+    if (messageTimestamp < oldestTimestamp || messageTimestamp > currentTimestamp) {
+      throw new Error('Message timestamp too old or in the future')
     }
   }
 
@@ -893,41 +898,7 @@ function Journal() {
       if (!message.StationAllegiance) {
         message.StationAllegiance = 'Independent'
       }
-      let configRecord = await configModel.findOne({}).lean()
-      if (
-        configRecord.blacklisted_software.findIndex((software) => {
-          let regexp = new RegExp(software, 'i')
-          return regexp.test(header.softwareName)
-        }) !== -1
-      ) {
-        throw new Error('Message from blacklisted software ' + header.softwareName)
-      }
-      let pass = true
-      configRecord.version_software.forEach((software) => {
-        let regexp = new RegExp(software.name, 'i')
-        if (regexp.test(header.softwareName)) {
-          if (semver.lt(semver.coerce(header.softwareVersion), semver.coerce(software.version))) {
-            pass = false
-          }
-        }
-      })
-      if (!pass) {
-        throw new Error('Message from old version ' + header.softwareVersion + ' software ' + header.softwareName)
-      }
-      if (
-        configRecord.whitelisted_software.findIndex((software) => {
-          let regexp = new RegExp(software, 'i')
-          return regexp.test(header.softwareName)
-        }) === -1
-      ) {
-        throw new Error('Message not from whitelisted software ' + header.softwareName)
-      }
-      let messageTimestamp = new Date(message.timestamp)
-      let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
-      let currentTimestamp = new Date(Date.now() + configRecord.time_offset)
-      if (messageTimestamp < oldestTimestamp || messageTimestamp > currentTimestamp) {
-        throw new Error('Message timestamp too old or in the future')
-      }
+      await this.checkSoftwareAndTimestamp(message, header)
     } else {
       throw new Error('Message is not valid')
     }

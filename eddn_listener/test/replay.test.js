@@ -142,3 +142,68 @@ describe('replaying the EDDN sample', () => {
     }
   })
 })
+
+describe('message filter', () => {
+  const jump = sample.find((m) => m.message.event === 'FSDJump')
+  // A Docked message for a station the listener stored (others are fleet carriers, megaships
+  // or stations owned by non-BGS factions, which it rejects for those reasons)
+  const storedMarkets = new Set(
+    JSON.parse(fs.readFileSync(path.join(fixtureDir, 'ebgsstationv5.json'), 'utf8')).map((s) => s.market_id)
+  )
+  const docked = sample.find((m) => m.message.event === 'Docked' && storedMarkets.has(String(m.message.MarketID)))
+  const baseConfig = {
+    time_offset: 60000,
+    blacklisted_software: [],
+    version_software: [{ name: 'E:D Market Connector [Windows]', version: '6.1.2' }],
+    whitelisted_software: ['.*']
+  }
+  let journal
+
+  beforeAll(() => {
+    const Journal = require(path.join(listenerDir, 'schemas', 'journalv5'))
+    journal = new Journal()
+  })
+
+  async function check(kind, header, config = {}, timestamp) {
+    await db.collection('configs').replaceOne({}, { ...baseConfig, ...config })
+    const source = kind === 'dock' ? docked : jump
+    const message = structuredClone(source.message)
+    if (timestamp) message.timestamp = timestamp
+    const fn = kind === 'dock' ? journal.checkMessageDock : journal.checkMessageJump
+    try {
+      await fn(message, { ...source.header, ...header })
+      return 'accepted'
+    } catch (err) {
+      return err.message
+    }
+  }
+
+  const edmc = (version) => ({ softwareName: 'E:D Market Connector [Windows]', softwareVersion: version })
+
+  for (const kind of ['jump', 'dock']) {
+    it(`${kind}: applies minimum versions, blacklist and whitelist`, async () => {
+      expect(await check(kind, edmc('6.1.2'))).toBe('accepted')
+      expect(await check(kind, edmc('6.1.3-beta3'))).toBe('accepted')
+      expect(await check(kind, edmc('6.1.1'))).toMatch(/old version/)
+      expect(await check(kind, edmc('5.13.1'))).toMatch(/old version/)
+      // Tools without a minimum are accepted at any version
+      expect(await check(kind, { softwareName: 'SomeTool', softwareVersion: '0.0.1' })).toBe('accepted')
+      expect(await check(kind, edmc('6.1.2'), { blacklisted_software: ['market connector'] })).toMatch(/blacklisted/)
+      expect(await check(kind, edmc('6.1.2'), { whitelisted_software: [] })).toMatch(/not from whitelisted/)
+      expect(await check(kind, edmc('6.1.2'), { whitelisted_software: ['^EDDiscovery$'] })).toMatch(
+        /not from whitelisted/
+      )
+      // A listed tool with a version semver can't read is rejected with a clear reason
+      const limpet = { softwareName: 'Journal Limpet', softwareVersion: '2026.04.08.1907' }
+      expect(
+        await check(kind, limpet, { version_software: [{ name: 'Journal Limpet', version: '2026.1.1' }] })
+      ).toMatch(/unparseable version/)
+    })
+
+    it(`${kind}: rejects timestamps before 2017-10-07 or in the future`, async () => {
+      expect(await check(kind, edmc('6.1.2'), {}, '2017-01-01T00:00:00Z')).toMatch(/too old or in the future/)
+      const future = new Date(Date.now() + 10 * 60 * 1000).toISOString()
+      expect(await check(kind, edmc('6.1.2'), {}, future)).toMatch(/too old or in the future/)
+    })
+  }
+})
