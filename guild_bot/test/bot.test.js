@@ -117,6 +117,15 @@ describe('POST /new-member', () => {
   })
 })
 
+describe('POST /new-member rate limit', () => {
+  // Runs after the other /new-member tests, which stay well under the limit
+  it('refuses callers who go over the limit', async () => {
+    const statuses = []
+    for (let i = 0; i < 40; i++) statuses.push((await post({ id: USER }, 'Bearer wrong')).status)
+    expect(statuses).toContain(429)
+  })
+})
+
 describe('a member joins the Discord server', () => {
   const member = (guildId = GUILD) => ({ id: USER, guild: { id: guildId }, roles: { add: vi.fn(async () => {}) } })
 

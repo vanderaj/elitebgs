@@ -18,6 +18,7 @@
 
 const crypto = require('crypto')
 const express = require('express')
+const { rateLimit } = require('express-rate-limit')
 const config = require('../config')
 const { announce } = require('../client')
 
@@ -36,6 +37,9 @@ function authorized(req) {
 }
 
 let router = express.Router()
+
+// Sign-ups are rare: this caps channel spam and guessing at the secret
+router.use(rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false }))
 
 // The backend calls this when a new user signs up on the website
 router.post('/', async (req, res) => {
