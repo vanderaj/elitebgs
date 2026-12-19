@@ -197,7 +197,7 @@ describe('message filter', () => {
       await journal.trackSystem(message, { ...jump.header, gameversion })
     }
     expect(rejections['legacy-game-version']).toBe(before + 3)
-    expect(await db.collection('ebgssystemv5').findOne({ system_address: 1 })).toBeNull()
+    expect(await db.collection('ebgssystemv5').findOne({ name_lower: 'legacy only system' })).toBeNull()
   })
 
   it('counts expected rejections instead of reporting them as errors', async () => {
@@ -206,6 +206,30 @@ describe('message filter', () => {
     const before = rejections['old-software-version'] ?? 0
     await journal.trackSystem(structuredClone(jump.message), { ...jump.header, ...edmc('5.0.0') })
     expect(rejections['old-software-version']).toBe(before + 1)
+  })
+
+  it('rolls back the master record when the history write fails', async () => {
+    await db.collection('configs').replaceOne({}, baseConfig)
+    const message = structuredClone(jump.message)
+    message.StarSystem = 'Rollback Test System'
+    message.SystemAddress = 2
+    const { rejections } = require(path.join(listenerDir, 'schemas', 'journalv5'))
+    const rejectedBefore = JSON.stringify(rejections)
+    const original = journal.setSystemHistory
+    let historyCalls = 0
+    journal.setSystemHistory = async () => {
+      historyCalls++
+      throw new Error('history write failed')
+    }
+    try {
+      await journal.trackSystem(message, jump.header)
+    } finally {
+      journal.setSystemHistory = original
+    }
+    expect(JSON.stringify(rejections)).toBe(rejectedBefore)
+    expect(historyCalls).toBeGreaterThan(0)
+    expect(await db.collection('ebgssystemv5').findOne({ name_lower: 'rollback test system' })).toBeNull()
+    expect(await db.collection('ebgshistorysystemv5').countDocuments({ system: 'Rollback Test System' })).toBe(0)
   })
 
   for (const kind of ['jump', 'dock']) {

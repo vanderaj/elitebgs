@@ -20,6 +20,9 @@ let mongoose = require('mongoose')
 // Pass query fields that aren't in the schema through to MongoDB instead of silently
 // dropping them (the default since Mongoose 7; set explicitly so it can't change under us).
 mongoose.set('strictQuery', false)
+// Pass the session of mongoose.connection.transaction() to every query inside its
+// callback automatically, so the listener's master and history writes commit together.
+mongoose.set('transactionAsyncLocalStorage', true)
 
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
 const config = require('./config')
