@@ -16,7 +16,7 @@ Six separate npm packages, each with its own `package.json` and lockfile (no wor
 | `backend` | Express REST API, Discord OAuth login, sessions, Redis cache | 3011 | 4011 |
 | `frontend` | Vue 2 + Vuetify 2 + Vuex SPA (Vue CLI/webpack), plus a tiny Express server that serves `dist/` with an SPA fallback | 3012 | 4012 |
 | `eddn_listener` | ZeroMQ subscriber to EDDN (`tcp://eddn.edcd.io:9500`). The **only writer** of system/faction/station data | 3013 | 4013 |
-| `tick_listener` | socket.io client to `https://tick.edcd.io/` (the only tick source), stores ticks in the `ticktimesv4` collection (model file `tick_times_v5.js`) | 3014 | 4014 |
+| `tick_listener` | socket.io 4 client to `https://tick.edcd.io/` (the only tick source), stores ticks in the `ticktimesv4` collection (model file `tick_times_v5.js`, unique on `time`); backfills from `/api/ticks` after every (re)connect | 3014 | 4014 |
 | `guild_bot` | discord.js bot. Backend POSTs `/new-member` to it when a new user signs up (`companion_bot_endpoint`, when `discord_use` is set) | 3015 | 4015 |
 
 ### Data flow
@@ -63,6 +63,8 @@ npx vitest run -u                                  # accept intended snapshot ch
 
 # listener tests: replay the EDDN sample into elite_bgs_test_listener and compare with test/fixtures/db
 cd eddn_listener && npm test
+# tick_listener tests: against a local socket.io server and elite_bgs_test_tick
+cd tick_listener && npm test
 
 # frontend (Vue CLI 4 / webpack 4: scripts set --openssl-legacy-provider for current Node)
 npm run dev | npm run buildprod | npm run lint      # in frontend/
@@ -72,7 +74,7 @@ node tools/eddn-capture/capture.js --minutes 30 --out /tmp/c.ndjson.gz   # after
 node tools/fixtures/build.js --capture /tmp/c.ndjson.gz
 ```
 
-Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v5.test.js` and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, backend and listener tests against `dev/compose.yaml`, frontend build with a bundle secret check, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
+Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v5.test.js` and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, backend, eddn_listener and tick_listener tests against `dev/compose.yaml`, frontend build with a bundle secret check, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
 
 Code style: Prettier + ESLint per package. JS services are CommonJS with `'use strict'`. Every source file carries the header "Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay" with the Apache-2.0 notice.
 
