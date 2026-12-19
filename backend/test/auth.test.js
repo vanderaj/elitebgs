@@ -1,0 +1,127 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest'
+import request from 'supertest'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const { startApp, stopApp, loginAs } = require('./helpers/app')
+
+let ctx
+
+beforeAll(async () => {
+  ctx = await startApp()
+  vi.useFakeTimers({ toFake: ['Date'], now: ctx.now })
+})
+
+afterAll(async () => {
+  vi.useRealTimers()
+  await stopApp(ctx.mongoose)
+})
+
+describe('anonymous access', () => {
+  it('reports not logged in', async () => {
+    const res = await request(ctx.app).get('/auth/check')
+    expect(res.status).toBe(200)
+    expect(res.body).toBe(false)
+  })
+
+  it('returns no user profile', async () => {
+    const res = await request(ctx.app).get('/auth/user')
+    expect(res.status).toMatchInlineSnapshot(`200`)
+  })
+
+  it('cannot list users', async () => {
+    const res = await request(ctx.app).get('/frontend/users')
+    expect(res.status).toBe(401)
+  })
+
+  it('cannot update users', async () => {
+    const res = await request(ctx.app)
+      .put('/frontend/users')
+      .send({ _id: 'x', username: 'x', discriminator: 'x', access: 'ADMIN' })
+    expect(res.status).toBe(401)
+  })
+})
+
+describe('logged-in user', () => {
+  it('is reported as logged in', async () => {
+    const { cookie } = await loginAs(ctx.mongoose)
+    const res = await request(ctx.app).get('/auth/check').set('Cookie', cookie)
+    expect(res.body).toBe(true)
+  })
+
+  it('cannot list users without admin access', async () => {
+    const { cookie } = await loginAs(ctx.mongoose)
+    const res = await request(ctx.app).get('/frontend/users').set('Cookie', cookie)
+    expect(res.status).toBe(403)
+  })
+
+  it('cannot grant itself admin access', async () => {
+    const { cookie, user } = await loginAs(ctx.mongoose)
+    await request(ctx.app)
+      .put('/frontend/users')
+      .set('Cookie', cookie)
+      .send({ _id: user._id.toString(), username: user.username, discriminator: user.discriminator, access: 'ADMIN' })
+    const stored = await ctx.mongoose.connection.db.collection('ebgsusers').findOne({ _id: user._id })
+    expect(stored.access).toBe('NORMAL')
+  })
+})
+
+describe('admin user', () => {
+  it('can change another user, but only allowed fields', async () => {
+    const { user } = await loginAs(ctx.mongoose)
+    const { cookie } = await loginAs(ctx.mongoose, { access: 'ADMIN' })
+    const res = await request(ctx.app).put('/frontend/users').set('Cookie', cookie).send({
+      _id: user._id.toString(),
+      username: 'Renamed',
+      discriminator: user.discriminator,
+      access: 'BANNED',
+      id: 'spoofed-discord-id',
+      $where: 'sleep(1000)'
+    })
+    expect(res.body).toBe(true)
+    const stored = await ctx.mongoose.connection.db.collection('ebgsusers').findOne({ _id: user._id })
+    expect(stored).toMatchObject({ username: 'Renamed', access: 'BANNED', id: user.id })
+  })
+
+  it('rejects updates with an invalid id or shape', async () => {
+    const { cookie } = await loginAs(ctx.mongoose, { access: 'ADMIN' })
+    const bad = [
+      { _id: { $ne: null }, username: 'x', discriminator: 'x', access: 'NORMAL' },
+      {
+        _id: '0123456789abcdef01234567',
+        username: 'x',
+        discriminator: 'x',
+        access: 'NORMAL',
+        factions: [{ name: 'A', name_lower: 'b' }]
+      },
+      { _id: '0123456789abcdef01234567', username: { $gt: '' }, discriminator: 'x', access: 'NORMAL' }
+    ]
+    for (const body of bad) {
+      const res = await request(ctx.app).put('/frontend/users').set('Cookie', cookie).send(body)
+      expect(res.body).toBe(false)
+    }
+  })
+
+  it('can list users', async () => {
+    const { cookie } = await loginAs(ctx.mongoose, { access: 'ADMIN' })
+    const res = await request(ctx.app).get('/frontend/users').set('Cookie', cookie)
+    expect(res.status).toBe(200)
+    expect(res.body.docs.length).toBeGreaterThan(0)
+  })
+})
