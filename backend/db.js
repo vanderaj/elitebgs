@@ -34,11 +34,8 @@ let options = {
   pass: elite_bgs_db_pwd
 }
 
-mongoose.connect(elite_bgs_url, options, (err) => {
-  if (err) {
-    bugsnagCaller(err)
-    console.log(err)
-  }
+mongoose.connect(elite_bgs_url, options).catch((err) => {
+  bugsnagCaller(err)
 })
 
 mongoose.connection.on('connected', () => {
