@@ -11,7 +11,7 @@ MongoDB and Redis run in containers via **Docker Desktop** (`docker` is on PATH 
 
 The stack is defined in `dev/compose.yaml` at the repo root. If it doesn't exist yet, create it:
 
-- `mongo`: the **same major version as production** (check `docs/ops/versions.md` if present, or ask). Bound to `127.0.0.1:27017` with a named volume `elitebgs-mongo`.
+- `mongo`: the **same major version as production** (`docs/ops/versions.md`: MongoDB 9.0). Bound to `127.0.0.1:27017` with a named volume `elitebgs-mongo`.
 - `redis` (or `valkey`, matching production): bound to `127.0.0.1:6379` with `--requirepass` taken from `.env`.
 - Always bind to `127.0.0.1`, never `0.0.0.0`. WSL2 can forward ports to the LAN.
 - Mongo credentials come from `.env` (`MONGO_INITDB_ROOT_USERNAME`, `..._PASSWORD`) plus an app user created by an init script in `dev/mongo-init/`. Even in dev, run with auth enabled, so auth bugs show up locally.

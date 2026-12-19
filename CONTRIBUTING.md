@@ -73,13 +73,15 @@ The "Support Elite BGS" donation link and `/donate` page are hidden unless `VUE_
 docker compose -f dev/compose.yaml --env-file .env up -d --wait
 ```
 
-This starts MongoDB 8.0 and Redis, listening only on `127.0.0.1`. On first start it:
+This starts MongoDB 9.0 and Redis 8, listening only on `127.0.0.1`. On first start it:
 
-- creates the `elite_bgs` database and an application user with access to it (and to the two test databases),
+- creates the `elite_bgs` database and an application user with access to it (and to the test databases),
 - sets up a single-node replica set (the EDDN listener writes in transactions, which need one),
 - adds the `configs` document described below.
 
 Stop them with `docker compose -f dev/compose.yaml down`. Add `-v` to delete the data as well.
+
+If you have a data volume from an older setup (MongoDB 8.0), either delete it with `down -v`, or upgrade it as described in [docs/ops/versions.md](docs/ops/versions.md). The application user's grants come from `dev/mongo-init/01-app-user.js`, which runs only on a fresh volume: on an old one, grant any test database that's missing by hand.
 
 ### The `configs` document
 
