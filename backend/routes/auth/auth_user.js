@@ -237,14 +237,11 @@ let arrayfy = (requestParam) => {
   if (typeof requestParam !== 'string') {
     return []
   }
-  let regex = /\s*,\s*/
-  let mainArray = requestParam.split(regex).filter((element) => element !== '')
-
-  mainArray.forEach((element, index, allElements) => {
-    allElements[index] = element
-  })
-
-  return mainArray
+  // Split on plain commas and trim: a regex like /\s*,\s*/ is quadratic on long runs of spaces.
+  return requestParam
+    .split(',')
+    .map((element) => element.trim())
+    .filter((element) => element !== '')
 }
 
 module.exports = router
