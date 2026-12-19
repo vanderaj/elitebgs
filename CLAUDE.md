@@ -42,7 +42,7 @@ Mongoose models, `db.js`, `bugsnag.js` and `bin/start.js` are **copied** into ea
 - `shared/load-env.js` (required by relative path) fills `process.env` from `$CREDENTIALS_DIRECTORY/secrets.env` (systemd), then `<service>/.env`, then the root `.env`, without overriding variables already set. `.env.example` documents every variable.
 - Browser values are `VUE_APP_*` only (public). The frontend's Express server and build use `frontend/config.js`.
 - `processVars.js` (tracked) holds non-secret host/protocol per `NODE_ENV`; the backend uses it for the Discord OAuth callback URL and the Swagger host.
-- MongoDB needs the `configs` document; the listener rejects every message when `whitelisted_software` is empty (seed uses `['.*']`). The listener writes in transactions, so MongoDB must be a replica set (the dev compose runs a single-node one).
+- MongoDB needs the `configs` document; the listener rejects every message when `whitelisted_software` is empty (seed uses `['.*']`). The listener writes each message's master and history records in one transaction (`mongoose.connection.transaction()` with `transactionAsyncLocalStorage`, set in its `db.js`), so MongoDB must be a replica set (the dev compose runs a single-node one). Write any new listener queries inside that callback so they join the transaction.
 
 ## Commands
 
@@ -61,6 +61,9 @@ cd backend && npm test
 npx vitest run test/api-v5.test.js -t "by name"   # single file / test
 npx vitest run -u                                  # accept intended snapshot changes
 
+# listener tests: replay the EDDN sample into elite_bgs_test_listener and compare with test/fixtures/db
+cd eddn_listener && npm test
+
 # frontend (Vue CLI 4 / webpack 4: scripts set --openssl-legacy-provider for current Node)
 npm run dev | npm run buildprod | npm run lint      # in frontend/
 
@@ -69,7 +72,7 @@ node tools/eddn-capture/capture.js --minutes 30 --out /tmp/c.ndjson.gz   # after
 node tools/fixtures/build.js --capture /tmp/c.ndjson.gz
 ```
 
-Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. `api-v5.test.js` and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, backend tests against `dev/compose.yaml`, frontend build with a bundle secret check, npm audit (report-only for now), gitleaks and CodeQL.
+Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v5.test.js` and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, backend and listener tests against `dev/compose.yaml`, frontend build with a bundle secret check, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
 
 Code style: Prettier + ESLint per package. JS services are CommonJS with `'use strict'`. Every source file carries the header "Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay" with the Apache-2.0 notice.
 

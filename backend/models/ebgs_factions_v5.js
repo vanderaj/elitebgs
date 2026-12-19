@@ -22,7 +22,6 @@ let ObjectId = mongoose.Schema.Types.ObjectId
 
 let ebgsFaction = new mongoose.Schema(
   {
-    eddb_id: { type: Number, index: true },
     name: String,
     name_lower: { type: String, lowercase: true, index: true },
     updated_at: { type: Date, index: true },

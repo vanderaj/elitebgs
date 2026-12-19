@@ -318,9 +318,6 @@ exports[`API docs > serves the Swagger document 1`] = `
         "allegiance": {
           "type": "string",
         },
-        "eddb_id": {
-          "type": "integer",
-        },
         "faction_presence": {
           "items": {
             "$ref": "#/definitions/EBGSFactionPresenceV5",
@@ -484,9 +481,6 @@ exports[`API docs > serves the Swagger document 1`] = `
         "economy": {
           "type": "string",
         },
-        "eddb_id": {
-          "type": "integer",
-        },
         "government": {
           "type": "string",
         },
@@ -648,9 +642,6 @@ exports[`API docs > serves the Swagger document 1`] = `
         "controlling_minor_faction_id": {
           "type": "string",
         },
-        "eddb_id": {
-          "type": "integer",
-        },
         "faction_history": {
           "items": {
             "$ref": "#/definitions/EBGSFactionHistorySystemV5",
@@ -781,12 +772,6 @@ exports[`API docs > serves the Swagger document 1`] = `
             "description": "ID of the document.",
             "in": "query",
             "name": "id",
-            "type": "string",
-          },
-          {
-            "description": "EDDB ID of the faction.",
-            "in": "query",
-            "name": "eddbId",
             "type": "string",
           },
           {
@@ -922,12 +907,6 @@ exports[`API docs > serves the Swagger document 1`] = `
             "type": "string",
           },
           {
-            "description": "EDDB ID of the station.",
-            "in": "query",
-            "name": "eddbId",
-            "type": "string",
-          },
-          {
             "description": "Station name.",
             "in": "query",
             "name": "name",
@@ -1027,12 +1006,6 @@ exports[`API docs > serves the Swagger document 1`] = `
             "description": "ID of the document.",
             "in": "query",
             "name": "id",
-            "type": "string",
-          },
-          {
-            "description": "EDDB ID of the system.",
-            "in": "query",
-            "name": "eddbId",
             "type": "string",
           },
           {
@@ -1281,7 +1254,6 @@ exports[`GET /api/ebgs/v5/factions > beginsWith 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1325,7 +1297,6 @@ exports[`GET /api/ebgs/v5/factions > by activeState 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265c",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -1362,7 +1333,6 @@ exports[`GET /api/ebgs/v5/factions > by activeState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee268b",
         "allegiance": "federation",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -1411,7 +1381,6 @@ exports[`GET /api/ebgs/v5/factions > by activeState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee268c",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -1448,7 +1417,6 @@ exports[`GET /api/ebgs/v5/factions > by activeState 1`] = `
         "__v": 0,
         "_id": "6b26f235864ee4e985ee26dc",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -1492,7 +1460,6 @@ exports[`GET /api/ebgs/v5/factions > by activeState 1`] = `
         "__v": 0,
         "_id": "6b26f235864ee4e985ee26e4",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -1540,7 +1507,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265b",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -1580,7 +1546,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265c",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -1617,7 +1582,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265d",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1647,7 +1611,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265e",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1677,7 +1640,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee2662",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1707,7 +1669,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee266a",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1732,7 +1693,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee266c",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1757,7 +1717,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee266d",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -1791,7 +1750,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee266e",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -1840,7 +1798,6 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee266f",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1884,7 +1841,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265e",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1914,7 +1870,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee2662",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1944,7 +1899,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee266a",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1969,7 +1923,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee266b",
         "allegiance": "empire",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -1994,7 +1947,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee266f",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2019,7 +1971,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2044,7 +1995,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee267d",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2076,7 +2026,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee2684",
         "allegiance": "federation",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2106,7 +2055,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee2689",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2143,7 +2091,6 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee268c",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2199,7 +2146,6 @@ exports[`GET /api/ebgs/v5/factions > by id 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2243,7 +2189,6 @@ exports[`GET /api/ebgs/v5/factions > by name 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2287,7 +2232,6 @@ exports[`GET /api/ebgs/v5/factions > by name, different case 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2331,7 +2275,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee2667",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2361,7 +2304,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee2684",
         "allegiance": "federation",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2391,7 +2333,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee269b",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2421,7 +2362,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2498,7 +2438,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26ab",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2537,7 +2476,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26bd",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2567,7 +2505,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26c4",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2597,7 +2534,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26c9",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2634,7 +2570,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f235864ee4e985ee26d1",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2664,7 +2599,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
         "__v": 0,
         "_id": "6b26f237864ee4e985ee2716",
         "allegiance": "empire",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2713,7 +2647,6 @@ exports[`GET /api/ebgs/v5/factions > by recoveringState 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee267f",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2759,7 +2692,6 @@ exports[`GET /api/ebgs/v5/factions > by recoveringState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee268b",
         "allegiance": "federation",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2808,7 +2740,6 @@ exports[`GET /api/ebgs/v5/factions > by recoveringState 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26a5",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2860,7 +2791,6 @@ exports[`GET /api/ebgs/v5/factions > by recoveringState 1`] = `
         "__v": 0,
         "_id": "6b26f236864ee4e985ee270e",
         "allegiance": "empire",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2890,7 +2820,6 @@ exports[`GET /api/ebgs/v5/factions > by recoveringState 1`] = `
         "__v": 0,
         "_id": "6b26f23d864ee4e985ee276d",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -2939,7 +2868,6 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26a5",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -2991,7 +2919,6 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26a6",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3032,7 +2959,6 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3109,7 +3035,6 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26a8",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3159,7 +3084,6 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26a9",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3203,7 +3127,6 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26aa",
         "allegiance": "federation",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3258,7 +3181,6 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26ab",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3344,7 +3266,6 @@ exports[`GET /api/ebgs/v5/factions > history window 1`] = `
         "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3585,7 +3506,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265b",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3625,7 +3545,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265c",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3662,7 +3581,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265d",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -3692,7 +3610,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f232864ee4e985ee265e",
         "allegiance": "independent",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -3722,7 +3639,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee2661",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -3747,7 +3663,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee2663",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [
@@ -3776,7 +3691,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee2664",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -3801,7 +3715,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee2665",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -3826,7 +3739,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee2666",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -3851,7 +3763,6 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee2667",
         "allegiance": "alliance",
-        "eddb_id": null,
         "faction_presence": [
           {
             "active_states": [],
@@ -3910,7 +3821,6 @@ exports[`GET /api/ebgs/v5/factions > minimal 1`] = `
         "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
-        "eddb_id": null,
         "government": "corporate",
         "name": "14 i Orionis Vision Systems",
         "name_lower": "14 i orionis vision systems",
@@ -3998,7 +3908,6 @@ exports[`GET /api/ebgs/v5/stations > beginsWith 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 655.42021,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "127000000",
         "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
@@ -4071,7 +3980,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f232864ee4e985ee265b",
         "distance_from_star": 1575.467735,
         "economy": "$economy_hightech;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "128667761",
         "name": "Jaques Station",
@@ -4241,7 +4149,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26a3",
         "distance_from_star": 10.002918,
         "economy": "$economy_extraction;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "4322248963",
         "name": "Duncan's Den",
@@ -4387,7 +4294,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2679",
         "distance_from_star": 180.983624,
         "economy": "$economy_agri;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "4402581507",
         "name": "Clebsch Oasis",
@@ -4513,7 +4419,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee266e",
         "distance_from_star": 256.514656,
         "economy": "$economy_extraction;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "3224992512",
         "name": "Riess Hub",
@@ -4659,7 +4564,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee2696",
         "distance_from_star": 82.979256,
         "economy": "$economy_agri;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "3225450752",
         "name": "Hammel Terminal",
@@ -4809,7 +4713,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26c9",
         "distance_from_star": 578.106577,
         "economy": "$economy_hightech;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "3223343616",
         "name": "Ray Gateway",
@@ -4979,7 +4882,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26a3",
         "distance_from_star": 9.998825,
         "economy": "$economy_tourism;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "4211290371",
         "name": "Huggy's Haven",
@@ -5097,7 +4999,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f232864ee4e985ee265c",
         "distance_from_star": 2550.264612,
         "economy": "$economy_agri;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "3810705920",
         "name": "Soulier Horticultural Complex",
@@ -5183,7 +5084,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f232864ee4e985ee265c",
         "distance_from_star": 1011.245353,
         "economy": "$economy_tourism;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "128789730",
         "name": "Colonia Orbital",
@@ -5329,7 +5229,6 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
         "controlling_minor_faction_id": "6b26f236864ee4e985ee26f5",
         "distance_from_star": 524.558753,
         "economy": "$economy_refinery;",
-        "eddb_id": null,
         "government": "$government_feudal;",
         "market_id": "4209075715",
         "name": "Moon Landing",
@@ -5466,7 +5365,6 @@ exports[`GET /api/ebgs/v5/stations > by economy 1`] = `
         "controlling_minor_faction_id": "6b26f235864ee4e985ee26db",
         "distance_from_star": 31.761891,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_corporate;",
         "market_id": "127000256",
         "name": "Rescue Ship",
@@ -5512,7 +5410,6 @@ exports[`GET /api/ebgs/v5/stations > by economy 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 655.42021,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "127000000",
         "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
@@ -5601,7 +5498,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2679",
         "distance_from_star": 180.983624,
         "economy": "$economy_agri;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "4402581507",
         "name": "Clebsch Oasis",
@@ -5731,7 +5627,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26c9",
         "distance_from_star": 578.106577,
         "economy": "$economy_hightech;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "3223343616",
         "name": "Ray Gateway",
@@ -5885,7 +5780,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2672",
         "distance_from_star": 4709.961025,
         "economy": "$economy_refinery;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "128018176",
         "name": "Titan City",
@@ -6027,7 +5921,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2672",
         "distance_from_star": 506.994939,
         "economy": "$economy_service;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "128016896",
         "name": "Abraham Lincoln",
@@ -6193,7 +6086,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2679",
         "distance_from_star": 137.944745,
         "economy": "$economy_refinery;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "4405460227",
         "name": "Carey Depot",
@@ -6315,7 +6207,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2673",
         "distance_from_star": 831.245136,
         "economy": "$economy_service;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "128017664",
         "name": "Mars High",
@@ -6457,7 +6348,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26bb",
         "distance_from_star": 199.306877,
         "economy": "$economy_refinery;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "3230427648",
         "name": "Stjepan Seljan Hub",
@@ -6603,7 +6493,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 655.42021,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "127000000",
         "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
@@ -6653,7 +6542,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26bb",
         "distance_from_star": 1282.111391,
         "economy": "$economy_refinery;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "3230427904",
         "name": "Rotsler Station",
@@ -6803,7 +6691,6 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 650.443866,
         "economy": "$economy_refinery;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "3229422592",
         "name": "Pawelczyk Hangar",
@@ -6968,7 +6855,6 @@ exports[`GET /api/ebgs/v5/stations > by id 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 655.42021,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "127000000",
         "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
@@ -7037,7 +6923,6 @@ exports[`GET /api/ebgs/v5/stations > by name 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 655.42021,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "127000000",
         "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
@@ -7110,7 +6995,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f232864ee4e985ee265b",
         "distance_from_star": 1575.467735,
         "economy": "$economy_hightech;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "128667761",
         "name": "Jaques Station",
@@ -7264,7 +7148,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee266e",
         "distance_from_star": 256.514656,
         "economy": "$economy_extraction;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "3224992512",
         "name": "Riess Hub",
@@ -7410,7 +7293,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee2696",
         "distance_from_star": 82.979256,
         "economy": "$economy_agri;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "3225450752",
         "name": "Hammel Terminal",
@@ -7556,7 +7438,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2672",
         "distance_from_star": 4709.961025,
         "economy": "$economy_refinery;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "128018176",
         "name": "Titan City",
@@ -7698,7 +7579,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f232864ee4e985ee265c",
         "distance_from_star": 2550.264612,
         "economy": "$economy_agri;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "3810705920",
         "name": "Soulier Horticultural Complex",
@@ -7784,7 +7664,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26a1",
         "distance_from_star": 10.005058,
         "economy": "$economy_tourism;",
-        "eddb_id": null,
         "government": "$government_feudal;",
         "market_id": "4234135555",
         "name": "Takeuchi Tourist Resort",
@@ -7878,7 +7757,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f232864ee4e985ee265c",
         "distance_from_star": 1011.245353,
         "economy": "$economy_tourism;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "128789730",
         "name": "Colonia Orbital",
@@ -8008,7 +7886,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2672",
         "distance_from_star": 506.994939,
         "economy": "$economy_service;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "128016896",
         "name": "Abraham Lincoln",
@@ -8150,7 +8027,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee2689",
         "distance_from_star": 134.027048,
         "economy": "$economy_extraction;",
-        "eddb_id": null,
         "government": "$government_corporate;",
         "market_id": "128139000",
         "name": "Cregglezone",
@@ -8296,7 +8172,6 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee2696",
         "distance_from_star": 31.830048,
         "economy": "$economy_extraction;",
-        "eddb_id": null,
         "government": "$government_cooperative;",
         "market_id": "3222838784",
         "name": "Al-Khujandi Enterprise",
@@ -8469,7 +8344,6 @@ exports[`GET /api/ebgs/v5/stations > by system 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 655.42021,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "127000000",
         "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
@@ -8523,7 +8397,6 @@ exports[`GET /api/ebgs/v5/stations > by system 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 650.443866,
         "economy": "$economy_refinery;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "3229422592",
         "name": "Pawelczyk Hangar",
@@ -8688,7 +8561,6 @@ exports[`GET /api/ebgs/v5/stations > by type 1`] = `
         "controlling_minor_faction_id": "6b26f235864ee4e985ee26db",
         "distance_from_star": 31.761891,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_corporate;",
         "market_id": "127000256",
         "name": "Rescue Ship",
@@ -8734,7 +8606,6 @@ exports[`GET /api/ebgs/v5/stations > by type 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 655.42021,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "market_id": "127000000",
         "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
@@ -8803,7 +8674,6 @@ exports[`GET /api/ebgs/v5/stations > history window 1`] = `
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
         "distance_from_star": 655.42021,
         "economy": "$economy_carrier;",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "history": [
           {
@@ -8940,7 +8810,6 @@ exports[`GET /api/ebgs/v5/systems > beginsWith 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -9020,7 +8889,6 @@ exports[`GET /api/ebgs/v5/systems > by allegiance 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -9126,7 +8994,6 @@ exports[`GET /api/ebgs/v5/systems > by allegiance 1`] = `
         "controlling_minor_faction": "wolf 406 transport & co",
         "controlling_minor_faction_cased": "Wolf 406 Transport & Co",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee2689",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee268b",
@@ -9187,7 +9054,6 @@ exports[`GET /api/ebgs/v5/systems > by allegiance 1`] = `
         "controlling_minor_faction": "terran colonial forces",
         "controlling_minor_faction_cased": "Terran Colonial Forces",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee269e",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee269a",
@@ -9315,7 +9181,6 @@ exports[`GET /api/ebgs/v5/systems > by allegiance 1`] = `
         "controlling_minor_faction": "alliance rapid-reaction corps",
         "controlling_minor_faction_cased": "Alliance Rapid-reaction Corps",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26ab",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26a5",
@@ -9376,7 +9241,6 @@ exports[`GET /api/ebgs/v5/systems > by allegiance 1`] = `
         "controlling_minor_faction": "nobles of dagr",
         "controlling_minor_faction_cased": "Nobles of Dagr",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26a1",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f235864ee4e985ee26e8",
@@ -9451,7 +9315,6 @@ exports[`GET /api/ebgs/v5/systems > by faction 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -9531,7 +9394,6 @@ exports[`GET /api/ebgs/v5/systems > by faction, controlling only 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -9611,7 +9473,6 @@ exports[`GET /api/ebgs/v5/systems > by government 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -9672,7 +9533,6 @@ exports[`GET /api/ebgs/v5/systems > by government 1`] = `
         "controlling_minor_faction": "mother gaia",
         "controlling_minor_faction_cased": "Mother Gaia",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2672",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2671",
@@ -9728,7 +9588,6 @@ exports[`GET /api/ebgs/v5/systems > by government 1`] = `
         "controlling_minor_faction": "values party of velniat",
         "controlling_minor_faction_cased": "Values Party of Velniat",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2679",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee267a",
@@ -9774,7 +9633,6 @@ exports[`GET /api/ebgs/v5/systems > by government 1`] = `
         "controlling_minor_faction": "intergalactic nova republic",
         "controlling_minor_faction_cased": "Intergalactic Nova Republic",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26bb",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26b5",
@@ -9835,7 +9693,6 @@ exports[`GET /api/ebgs/v5/systems > by government 1`] = `
         "controlling_minor_faction": "pilots' federation local branch",
         "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
         "controlling_minor_faction_id": null,
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26bd",
@@ -9919,7 +9776,6 @@ exports[`GET /api/ebgs/v5/systems > by government 1`] = `
         "controlling_minor_faction": "exo",
         "controlling_minor_faction_cased": "EXO",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26c9",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26c7",
@@ -10003,7 +9859,6 @@ exports[`GET /api/ebgs/v5/systems > by government 1`] = `
         "controlling_minor_faction": "the dark wheel",
         "controlling_minor_faction_cased": "The Dark Wheel",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26a7",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f235864ee4e985ee26cf",
@@ -10109,7 +9964,6 @@ exports[`GET /api/ebgs/v5/systems > by government 1`] = `
         "controlling_minor_faction": "sidewinder syndicate",
         "controlling_minor_faction_cased": "Sidewinder Syndicate",
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f23a864ee4e985ee274e",
@@ -10184,7 +10038,6 @@ exports[`GET /api/ebgs/v5/systems > by id 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -10264,7 +10117,6 @@ exports[`GET /api/ebgs/v5/systems > by name 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -10344,7 +10196,6 @@ exports[`GET /api/ebgs/v5/systems > by name, different case 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -10424,7 +10275,6 @@ exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -10508,7 +10358,6 @@ exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
         "controlling_minor_faction": "nut empire league",
         "controlling_minor_faction_cased": "Nut Empire League",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26b1",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26b0",
@@ -10564,7 +10413,6 @@ exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
         "controlling_minor_faction": "pilots' federation local branch",
         "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
         "controlling_minor_faction_id": null,
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26bd",
@@ -10648,7 +10496,6 @@ exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
         "controlling_minor_faction": "exo",
         "controlling_minor_faction_cased": "EXO",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26c9",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26c7",
@@ -10709,7 +10556,6 @@ exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
         "controlling_minor_faction": "co-op of omana",
         "controlling_minor_faction_cased": "Co-op of Omana",
         "controlling_minor_faction_id": "6b26f236864ee4e985ee26ef",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f236864ee4e985ee26f1",
@@ -10773,7 +10619,6 @@ exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
         "controlling_minor_faction": "steel wolves aegis tactical",
         "controlling_minor_faction_cased": "Steel Wolves Aegis Tactical",
         "controlling_minor_faction_id": "6b26f23c864ee4e985ee2764",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f23c864ee4e985ee2765",
@@ -10824,7 +10669,6 @@ exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
         "controlling_minor_faction": "diamond frogs",
         "controlling_minor_faction_cased": "Diamond Frogs",
         "controlling_minor_faction_id": "6b26f23a864ee4e985ee2742",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f23d864ee4e985ee2775",
@@ -10903,7 +10747,6 @@ exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
         "controlling_minor_faction": "celestial light brigade",
         "controlling_minor_faction_cased": "Celestial Light Brigade",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee266e",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f23d864ee4e985ee277b",
@@ -10983,7 +10826,6 @@ exports[`GET /api/ebgs/v5/systems > by secondaryEconomy 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -11044,7 +10886,6 @@ exports[`GET /api/ebgs/v5/systems > by secondaryEconomy 1`] = `
         "controlling_minor_faction": "mother gaia",
         "controlling_minor_faction_cased": "Mother Gaia",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2672",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2671",
@@ -11119,7 +10960,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -11180,7 +11020,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "mother gaia",
         "controlling_minor_faction_cased": "Mother Gaia",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2672",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2671",
@@ -11236,7 +11075,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "values party of velniat",
         "controlling_minor_faction_cased": "Values Party of Velniat",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2679",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee267a",
@@ -11282,7 +11120,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "the dark armada",
         "controlling_minor_faction_cased": "The Dark Armada",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee2687",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee2682",
@@ -11338,7 +11175,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "terran colonial forces",
         "controlling_minor_faction_cased": "Terran Colonial Forces",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee269e",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee269a",
@@ -11399,7 +11235,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "elite fleet republican consortium",
         "controlling_minor_faction_cased": "Elite Fleet Republican Consortium",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26a3",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26a2",
@@ -11463,7 +11298,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "nut empire league",
         "controlling_minor_faction_cased": "Nut Empire League",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26b1",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26b0",
@@ -11519,7 +11353,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "intergalactic nova republic",
         "controlling_minor_faction_cased": "Intergalactic Nova Republic",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26bb",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26b5",
@@ -11580,7 +11413,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "pilots' federation local branch",
         "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
         "controlling_minor_faction_id": null,
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26bd",
@@ -11686,7 +11518,6 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
         "controlling_minor_faction": "hidden tradition",
         "controlling_minor_faction_cased": "Hidden Tradition",
         "controlling_minor_faction_id": "6b26f235864ee4e985ee26d8",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f235864ee4e985ee26d4",
@@ -11761,7 +11592,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "jaques",
         "controlling_minor_faction_cased": "Jaques",
         "controlling_minor_faction_id": "6b26f232864ee4e985ee265b",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f232864ee4e985ee265b",
@@ -11807,7 +11637,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -11868,7 +11697,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "celestial light brigade",
         "controlling_minor_faction_cased": "Celestial Light Brigade",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee266e",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2669",
@@ -11929,7 +11757,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "mother gaia",
         "controlling_minor_faction_cased": "Mother Gaia",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2672",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2671",
@@ -12008,7 +11835,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "ukraine colonist alliance",
         "controlling_minor_faction_cased": "Ukraine Colonist Alliance",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee267d",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee267d",
@@ -12099,7 +11925,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "wolf 406 transport & co",
         "controlling_minor_faction_cased": "Wolf 406 Transport & Co",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee2689",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee268b",
@@ -12160,7 +11985,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "the winged hussars",
         "controlling_minor_faction_cased": "The Winged Hussars",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee2696",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee2691",
@@ -12221,7 +12045,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "terran colonial forces",
         "controlling_minor_faction_cased": "Terran Colonial Forces",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee269e",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee269a",
@@ -12327,7 +12150,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "the winged hussars",
         "controlling_minor_faction_cased": "The Winged Hussars",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee2696",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f235864ee4e985ee26dd",
@@ -12388,7 +12210,6 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
         "controlling_minor_faction": "nobles of dagr",
         "controlling_minor_faction_cased": "Nobles of Dagr",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26a1",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f235864ee4e985ee26e8",
@@ -12473,7 +12294,6 @@ exports[`GET /api/ebgs/v5/systems > history window 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -12616,7 +12436,6 @@ exports[`GET /api/ebgs/v5/systems > minimal 1`] = `
         "controlling_minor_faction": "alioth independents",
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
-        "eddb_id": null,
         "government": "$government_democracy;",
         "name": "Alioth",
         "name_aliases": [],
@@ -12660,7 +12479,6 @@ exports[`GET /api/ebgs/v5/systems > near a reference system 1`] = `
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
         "distanceFromReferenceSystem": 0,
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -12722,7 +12540,6 @@ exports[`GET /api/ebgs/v5/systems > near a reference system 1`] = `
         "controlling_minor_faction_cased": "Terran Colonial Forces",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee269e",
         "distanceFromReferenceSystem": 13.54250398052369,
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee269a",
@@ -12803,7 +12620,6 @@ exports[`GET /api/ebgs/v5/systems > near a reference system id 1`] = `
         "controlling_minor_faction_cased": "Alioth Independents",
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
         "distanceFromReferenceSystem": 0,
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f233864ee4e985ee2661",
@@ -12865,7 +12681,6 @@ exports[`GET /api/ebgs/v5/systems > near a reference system id 1`] = `
         "controlling_minor_faction_cased": "Terran Colonial Forces",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee269e",
         "distanceFromReferenceSystem": 13.54250398052369,
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee269a",
@@ -13060,7 +12875,6 @@ exports[`GET /api/ebgs/v5/systems > with conflict 1`] = `
         "controlling_minor_faction": "alliance rapid-reaction corps",
         "controlling_minor_faction_cased": "Alliance Rapid-reaction Corps",
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26ab",
-        "eddb_id": null,
         "factions": [
           {
             "faction_id": "6b26f234864ee4e985ee26a5",
@@ -13489,6 +13303,12 @@ exports[`GET /api/ingameids > all 1`] = `
       "civilwar": {
         "name": "Civil War",
       },
+      "coldwar": {
+        "name": "Cold War",
+      },
+      "colonisation": {
+        "name": "Colonisation",
+      },
       "drought": {
         "name": "Drought",
       },
@@ -13500,6 +13320,9 @@ exports[`GET /api/ingameids > all 1`] = `
       },
       "famine": {
         "name": "Famine",
+      },
+      "historicevent": {
+        "name": "Historic Event",
       },
       "infrastructurefailure": {
         "name": "Infrastructure Failure",
@@ -13531,8 +13354,17 @@ exports[`GET /api/ingameids > all 1`] = `
       "retreat": {
         "name": "Retreat",
       },
+      "revolution": {
+        "name": "Revolution",
+      },
+      "technologicalleap": {
+        "name": "Technological Leap",
+      },
       "terrorism": {
         "name": "Terrorist Attack",
+      },
+      "tradewar": {
+        "name": "Trade War",
       },
       "war": {
         "name": "War",
@@ -13804,6 +13636,12 @@ exports[`GET /api/ingameids > state 1`] = `
     "civilwar": {
       "name": "Civil War",
     },
+    "coldwar": {
+      "name": "Cold War",
+    },
+    "colonisation": {
+      "name": "Colonisation",
+    },
     "drought": {
       "name": "Drought",
     },
@@ -13815,6 +13653,9 @@ exports[`GET /api/ingameids > state 1`] = `
     },
     "famine": {
       "name": "Famine",
+    },
+    "historicevent": {
+      "name": "Historic Event",
     },
     "infrastructurefailure": {
       "name": "Infrastructure Failure",
@@ -13846,8 +13687,17 @@ exports[`GET /api/ingameids > state 1`] = `
     "retreat": {
       "name": "Retreat",
     },
+    "revolution": {
+      "name": "Revolution",
+    },
+    "technologicalleap": {
+      "name": "Technological Leap",
+    },
     "terrorism": {
       "name": "Terrorist Attack",
+    },
+    "tradewar": {
+      "name": "Trade War",
     },
     "war": {
       "name": "War",

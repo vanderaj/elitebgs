@@ -22,51 +22,42 @@ const config = require('./config')
 
 const bugsnagClient = require('./bugsnag').bugsnagClient
 
-require('./listener')
+const listener = require('./listener')
+const { rejections } = require('./schemas/journalv5')
 
 const app = express()
+const production = app.get('env') === 'production'
+
+const bugsnagExpress = config.bugsnag.enabled ? bugsnagClient.getPlugin('express') : null
+
+// Middleware runs in order: Bugsnag and the request log must come before the routes
+if (bugsnagExpress) app.use(bugsnagExpress.requestHandler)
+app.use(logger(production ? 'combined' : 'dev'))
+
+// For systemd/monitoring: healthy while EDDN messages keep arriving.
+app.get('/health', (req, res) => {
+  const { status, SILENCE_LIMIT_MS } = listener
+  const lastActivity = status.lastMessageAt ?? status.connectedAt
+  const healthy = Date.now() - lastActivity <= SILENCE_LIMIT_MS
+  res.status(healthy ? 200 : 503).json({
+    healthy,
+    lastMessageAt: status.lastMessageAt && new Date(status.lastMessageAt).toISOString(),
+    messages: status.messages,
+    reconnects: status.reconnects,
+    // Messages ignored on purpose since startup, by reason (old software, fleet carriers...)
+    rejections
+  })
+})
 
 require('./db')
 
-let bugsnagClientMiddleware = {}
+if (bugsnagExpress) app.use(bugsnagExpress.errorHandler)
 
-if (config.bugsnag.enabled) {
-  bugsnagClientMiddleware = bugsnagClient.getPlugin('express')
-  app.use(bugsnagClientMiddleware.requestHandler)
-}
-
-// error handlers
-if (config.bugsnag.enabled) {
-  app.use(bugsnagClientMiddleware.errorHandler)
-}
-
-// development error handler
-// will print stacktrace
-if (app.get('env') === 'development') {
-  app.use(logger('dev'))
-  // eslint-disable-next-line no-unused-vars
-  app.use(function (err, req, res, next) {
-    res.status(err.status || 500)
-    res.send({
-      message: err.message,
-      error: err
-    })
-    console.log(err)
-  })
-}
-
-// production error handler
-// no stacktraces leaked to user
-if (app.get('env') === 'production') {
-  app.use(logger('combined'))
-  // eslint-disable-next-line no-unused-vars
-  app.use(function (err, req, res, next) {
-    res.status(err.status || 500)
-    res.send({
-      message: err.message,
-      error: {}
-    })
-  })
-}
+// Error handler: stack traces only outside production
+// eslint-disable-next-line no-unused-vars
+app.use(function (err, req, res, next) {
+  if (!production) console.log(err)
+  res.status(err.status || 500).send({ message: err.message, error: production ? {} : err })
+})
 
 module.exports = app

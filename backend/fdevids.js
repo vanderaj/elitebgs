@@ -83,6 +83,26 @@ module.exports = {
     },
     terrorism: {
       name: 'Terrorist Attack'
+    },
+    // Added to EDCD FDevIDs factionstate.csv after this list was made. The listener stores
+    // whatever state the journal reports, so every state needs a display name.
+    coldwar: {
+      name: 'Cold War'
+    },
+    colonisation: {
+      name: 'Colonisation'
+    },
+    historicevent: {
+      name: 'Historic Event'
+    },
+    revolution: {
+      name: 'Revolution'
+    },
+    technologicalleap: {
+      name: 'Technological Leap'
+    },
+    tradewar: {
+      name: 'Trade War'
     }
   },
   superpower: {

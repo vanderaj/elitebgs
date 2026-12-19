@@ -47,10 +47,6 @@ let aggregateOptions = {
  *         description: ID of the document.
  *         in: query
  *         type: string
- *       - name: eddbId
- *         description: EDDB ID of the system.
- *         in: query
- *         type: string
  *       - name: name
  *         description: System name.
  *         in: query
@@ -199,9 +195,6 @@ router.get('/', cors(), async (req, res, next) => {
 
     if (req.query.id) {
       query._id = utilities.arrayOrNot(req.query.id, toObjectId)
-    }
-    if (req.query.eddbId) {
-      query.eddb_id = utilities.arrayOrNot(req.query.eddbId, parseInt)
     }
     if (req.query.name) {
       query.name_lower = utilities.arrayOrNot(req.query.name, _.toLower)

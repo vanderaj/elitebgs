@@ -19,7 +19,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f232864ee4e985ee265b"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Jaques",
@@ -79,7 +78,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee2663"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Turner Research Group",
@@ -160,7 +158,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee266e"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Lambda-1 Tucanae Citizen's Party",
@@ -241,7 +238,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee2672"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Federal Congress",
@@ -315,7 +311,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee2679"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Deep Space Clan",
@@ -402,7 +397,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee267d"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Ukraine Colonist Alliance",
@@ -462,7 +456,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee2687"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Workers of Manite Labour Union",
@@ -589,7 +582,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee2689"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "89 Leonis Republic Party",
@@ -670,7 +662,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee2696"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "HIP 115888 Transport Inc",
@@ -751,7 +742,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee269e"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Social Kuk Liberals",
@@ -832,7 +822,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26a3"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "LHS 411 Republic Party",
@@ -964,7 +953,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26ab"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Arque Commodities",
@@ -1072,7 +1060,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26b1"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Ambirikar Imperial Society",
@@ -1146,7 +1133,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26bb"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Laksak Liberals",
@@ -1225,7 +1211,6 @@
   "controlling_minor_faction": "pilots' federation local branch",
   "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
   "controlling_minor_faction_id": null,
-  "eddb_id": null,
   "factions": [
    {
     "name": "Fire Lotus Coalition",
@@ -1333,7 +1318,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26c9"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Diaguandri Interstellar",
@@ -1441,7 +1425,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26a7"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Workers of Wolf 629 Alliance",
@@ -1577,7 +1560,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f235864ee4e985ee26d8"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "New Kali Law Party",
@@ -1704,7 +1686,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee2696"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "New Muang Defence Force",
@@ -1785,7 +1766,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f235864ee4e985ee26e4"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Rackham Capital Investments",
@@ -1824,7 +1804,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee26a1"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Liberals of Togher",
@@ -1898,7 +1877,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f236864ee4e985ee26ef"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Official HIP 35661 Regulatory State",
@@ -1951,7 +1929,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f236864ee4e985ee26f5"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Liberals of Fusang",
@@ -2004,7 +1981,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f236864ee4e985ee26fd"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Iota-2 Fornacis Industries",
@@ -2138,7 +2114,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f236864ee4e985ee2702"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Independent Deciat Green Party",
@@ -2246,7 +2221,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f236864ee4e985ee270c"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Eurybia Empire Consulate",
@@ -2327,7 +2301,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f237864ee4e985ee2716"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Cubeo Patron's Principles",
@@ -2461,7 +2434,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f237864ee4e985ee2721"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "HIP 22006 Guardians of Tradition",
@@ -2542,7 +2514,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f238864ee4e985ee2727"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Lords of HIP 99551",
@@ -2602,7 +2573,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f234864ee4e985ee2696"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Social Songa Democrats",
@@ -2715,7 +2685,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f236864ee4e985ee26f0"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Wyrd People's Party",
@@ -2849,7 +2818,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23a864ee4e985ee2742"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Shou Xing Labour",
@@ -2923,7 +2891,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23a864ee4e985ee2749"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Haroingori Co",
@@ -3050,7 +3017,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23a864ee4e985ee2751"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Independent Wolf 1060 Future",
@@ -3151,7 +3117,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23b864ee4e985ee275b"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Independent HIP 29241 Green Party",
@@ -3259,7 +3224,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23c864ee4e985ee2764"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "HIP 27305 Purple Bridge Group",
@@ -3326,7 +3290,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23c864ee4e985ee276a"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Urvasini Revolutionary Party",
@@ -3432,7 +3395,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23d864ee4e985ee276f"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Purple Vision Services",
@@ -3513,7 +3475,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f23a864ee4e985ee2742"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Social Ascella Resistance",
@@ -3614,7 +3575,6 @@
   "controlling_minor_faction_id": {
    "$oid": "6b26f233864ee4e985ee266e"
   },
-  "eddb_id": null,
   "factions": [
    {
     "name": "Beta-1 Tucanae Empire Consulate",

@@ -35,7 +35,6 @@
         <span class="font-weight-light">BGS</span>
       </v-toolbar-title>
       <template v-if="$vuetify.breakpoint.mdAndUp">
-        <v-btn text :to="{ name: 'eddb-api-overview' }"> EDDB API </v-btn>
         <v-btn text :to="{ name: 'ebgs-api-overview' }"> Elite BGS API </v-btn>
         <v-btn text :to="{ name: 'bgsbot-api-overview' }"> BGSBot </v-btn>
       </template>
@@ -49,9 +48,6 @@
         </template>
 
         <v-list>
-          <v-list-item :ripple="false" exact :to="{ name: 'eddb-api-overview' }">
-            <v-list-item-content class="mr-0"> EDDB API </v-list-item-content>
-          </v-list-item>
           <v-list-item :ripple="false" exact :to="{ name: 'ebgs-api-overview' }">
             <v-list-item-content class="mr-0"> Elite BGS API </v-list-item-content>
           </v-list-item>
@@ -62,7 +58,7 @@
       </v-menu>
 
       <template v-if="$vuetify.breakpoint.mdAndUp">
-        <v-btn text :to="{ name: 'donate' }"> Support Elite BGS </v-btn>
+        <v-btn v-if="donateEnabled" text :to="{ name: 'donate' }"> Support Elite BGS </v-btn>
         <v-btn text :to="{ name: 'tick' }">
           <v-icon>alarm</v-icon>
           {{ currentTick.time_formatted }}
@@ -130,7 +126,7 @@
               <v-icon>info</v-icon>
             </v-list-item-icon>
           </v-list-item>
-          <v-list-item :ripple="false" :to="{ name: 'donate' }">
+          <v-list-item v-if="donateEnabled" :ripple="false" :to="{ name: 'donate' }">
             <v-list-item-icon class="mr-0">
               <v-icon>attach_money</v-icon>
             </v-list-item-icon>
@@ -170,7 +166,9 @@ export default {
       bannedAccess: 'BANNED',
       normalAccess: 'NORMAL',
       adminAccess: 'ADMIN',
-      loginDialog: false
+      loginDialog: false,
+      // The donation page is off unless VUE_APP_DONATE_ENABLED=true at build time
+      donateEnabled: process.env.VUE_APP_DONATE_ENABLED === 'true'
     }
   },
   computed: {

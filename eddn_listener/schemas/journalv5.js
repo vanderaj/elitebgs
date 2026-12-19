@@ -17,7 +17,6 @@
 'use strict'
 
 const _ = require('lodash')
-const request = require('request-promise-native')
 const semver = require('semver')
 const mongoose = require('mongoose')
 
@@ -34,9 +33,29 @@ const configModel = require('../models/configs')
 
 const nonBGSFactions = require('../nonBGSFactions')
 
+/**
+ * An EDDN message the listener deliberately ignores (old or unknown software, fleet
+ * carriers, non-BGS factions...). Expected and frequent, so counted rather than reported.
+ */
+class MessageRejected extends Error {
+  constructor(reason, message) {
+    super(message)
+    this.name = 'MessageRejected'
+    this.reason = reason
+  }
+}
+
+// Rejections since startup, by reason (shown by the listener's /health endpoint)
+const rejections = {}
+
 module.exports = Journal
+module.exports.MessageRejected = MessageRejected
+module.exports.rejections = rejections
 
 function Journal() {
+  // The current time in ms. Tests replace it to replay old messages as if they were live.
+  this.now = () => Date.now()
+
   this.schemaId = [
     // "http://schemas.elite-markets.net/eddn/journal/1",
     'https://eddn.edcd.io/schemas/journal/1'
@@ -44,14 +63,11 @@ function Journal() {
   ]
 
   this.trackSystem = async (message, header) => {
-    let mongoSession = await mongoose.startSession()
-    if (!header.gameversion || parseFloat(header.gameversion) < 4) {
-      const errorMessage = 'Message from Legacy Game Version ' + header.gameversion
-      bugsnagCaller(new Error(errorMessage), {
-        metaData: {
-          message: errorMessage
-        }
-      })
+    // Game versions below 4 (or none) come from the separate Legacy galaxy or from
+    // clients too old to say: their BGS data doesn't belong with the live galaxy's.
+    if (!header.gameversion || !(parseFloat(header.gameversion) >= 4)) {
+      rejections['legacy-game-version'] = (rejections['legacy-game-version'] ?? 0) + 1
+      return
     }
     if (message.event === 'FSDJump' || message.event === 'Location' || message.event === 'CarrierJump') {
       try {
@@ -62,7 +78,7 @@ function Journal() {
         message.Factions = message.Factions.filter((faction) => {
           return nonBGSFactions.indexOf(faction.Name) === -1
         })
-        await mongoSession.withTransaction(async () => {
+        await mongoose.connection.transaction(async () => {
           // First get the system from the db which matches the system address
           let system = await ebgsSystemsV5Model
             .findOne({
@@ -190,7 +206,9 @@ function Journal() {
           await this.formAndSetFactionRecord(message, factions, stations, system)
         })
       } catch (err) {
-        if (err.message !== 'Message is not valid') {
+        if (err instanceof MessageRejected) {
+          rejections[err.reason] = (rejections[err.reason] ?? 0) + 1
+        } else {
           bugsnagCaller(err, {
             metaData: {
               message: message
@@ -211,7 +229,7 @@ function Journal() {
             name_lower: service.toLowerCase()
           }
         })
-        await mongoSession.withTransaction(async () => {
+        await mongoose.connection.transaction(async () => {
           // First, try to get the system record for this station which matches the system address
           let system = await ebgsSystemsV5Model
             .findOne({
@@ -227,7 +245,10 @@ function Journal() {
 
           // If the system or faction for this station doesn't exist in the db yet, don't proceed
           if (!system || !faction) {
-            throw new Error('System or faction for station not present: ' + JSON.stringify(message))
+            throw new MessageRejected(
+              'station-system-or-faction-unknown',
+              'System or faction for station not present: ' + message.StarSystem
+            )
           }
 
           // Get the station from the db which matches the market id
@@ -259,7 +280,9 @@ function Journal() {
           await this.formAndSetStationRecord(message, station, faction, serviceArray)
         })
       } catch (err) {
-        if (err.message !== 'Message is not valid') {
+        if (err instanceof MessageRejected) {
+          rejections[err.reason] = (rejections[err.reason] ?? 0) + 1
+        } else {
           bugsnagCaller(err, {
             metaData: {
               message: message
@@ -268,7 +291,6 @@ function Journal() {
         }
       }
     }
-    mongoSession.endSession()
   }
 
   this.formAndSetSystemRecord = async (message, system, factionArray, conflictsArray) => {
@@ -326,15 +348,6 @@ function Journal() {
         }
 
         let historyObject = {}
-        if (!system.eddb_id) {
-          // Fetch the EDDB ID if not present already
-          try {
-            system.eddb_id = await this.getSystemEDDBIdByAddress(message.SystemAddress)
-          } catch (err) {
-            // Set the eddb id to null if any error occurs while fetching
-            system.eddb_id = null
-          }
-        }
         // Check if the incoming details are the same as existing main record details
         if (
           system.government !== message.SystemGovernment.toLowerCase() ||
@@ -351,7 +364,7 @@ function Journal() {
           ) ||
           !_.isEqual(_.sortBy(system.factions, ['name_lower']), _.sortBy(factionArray, ['name_lower']))
         ) {
-          let timeNow = Date.now()
+          let timeNow = this.now()
           // Get all history records which are less than 48 hours old
           let systemHistory = await ebgsHistorySystemV5Model
             .find({
@@ -449,14 +462,6 @@ function Journal() {
         )
         factionObject.updated_at = message.timestamp
 
-        if (!factionObject.eddb_id) {
-          try {
-            factionObject.eddb_id = await this.getFactionEDDBId(factionObject.name)
-          } catch (err) {
-            // Set the eddb id to null if any error occurs while fetching
-            factionObject.eddb_id = null
-          }
-        }
         // Do the actual db operations
         await this.setFactionRecord(factionObject.name_lower, factionObject)
       }
@@ -558,14 +563,6 @@ function Journal() {
             // Update the faction presence and time
             factionObject.updated_at = message.timestamp
             factionObject.faction_presence = factionPresence
-            // Get and set the eddb id if not present
-            if (!factionObject.eddb_id) {
-              try {
-                factionObject.eddb_id = await this.getFactionEDDBId(messageFaction.Name)
-              } catch (err) {
-                factionObject.eddb_id = null
-              }
-            }
             // Do the actual db operation
             await this.setFactionRecord(factionObject.name_lower, factionObject)
           } else {
@@ -701,15 +698,6 @@ function Journal() {
         }
 
         let historyObject = {}
-        if (!station.eddb_id) {
-          // Fetch the EDDB ID if not present already
-          try {
-            station.eddb_id = await this.getStationEDDBIdByMarketId(message.MarketID)
-          } catch (err) {
-            // Set the eddb id to null if any error occurs while fetching
-            station.eddb_id = null
-          }
-        }
 
         // Temporary fix
         if (!station.distance_from_star) {
@@ -725,7 +713,7 @@ function Journal() {
           nameIsDifferent ||
           !_.isEqual(_.sortBy(station.services, ['name_lower']), _.sortBy(serviceArray, ['name_lower']))
         ) {
-          let timeNow = Date.now()
+          let timeNow = this.now()
           // Get all history records which are less than 48 hours old
           let stationHistory = await ebgsHistoryStationV5Model
             .find({
@@ -816,42 +804,54 @@ function Journal() {
       if (!message.Conflicts) {
         message.Conflicts = []
       }
-      let configRecord = await configModel.findOne({}).lean()
-      if (
-        configRecord.blacklisted_software.findIndex((software) => {
-          let regexp = new RegExp(software, 'i')
-          return regexp.test(header.softwareName)
-        }) !== -1
-      ) {
-        throw new Error('Message from blacklisted software ' + header.softwareName)
-      }
-      let pass = true
-      configRecord.version_software.forEach((software) => {
-        if (header.softwareName.toLowerCase() === software.name.toLowerCase()) {
-          if (semver.lt(semver.coerce(header.softwareVersion), semver.coerce(software.version))) {
-            pass = false
-          }
-        }
-      })
-      if (!pass) {
-        throw new Error('Message from old version ' + header.softwareVersion + ' software ' + header.softwareName)
-      }
-      if (
-        configRecord.whitelisted_software.findIndex((software) => {
-          let regexp = new RegExp(software, 'i')
-          return regexp.test(header.softwareName)
-        }) === -1
-      ) {
-        throw new Error('Message not from whitelisted software ' + header.softwareName)
-      }
-      let messageTimestamp = new Date(message.timestamp)
-      let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
-      let currentTimestamp = new Date(Date.now() + configRecord.time_offset)
-      if (messageTimestamp < oldestTimestamp || messageTimestamp > currentTimestamp) {
-        throw new Error('Message timestamp too old or in the future')
-      }
+      await this.checkSoftwareAndTimestamp(message, header)
     } else {
-      throw new Error('Message is not valid')
+      throw new MessageRejected('invalid-message', 'Message is not valid')
+    }
+  }
+
+  /**
+   * Shared by FSDJump/Location/CarrierJump and Docked: reject blacklisted software,
+   * versions below the configured minimum, software not on the whitelist, and
+   * timestamps before 2017-10-07 or further in the future than time_offset allows.
+   */
+  this.checkSoftwareAndTimestamp = async (message, header) => {
+    let configRecord = await configModel.findOne({}).lean()
+    const matches = (patterns) => patterns.some((pattern) => new RegExp(pattern, 'i').test(header.softwareName))
+    if (matches(configRecord.blacklisted_software)) {
+      throw new MessageRejected('blacklisted-software', 'Message from blacklisted software ' + header.softwareName)
+    }
+    // Minimum versions name the software exactly (case-insensitive); names such as
+    // "E:D Market Connector [Windows]" are not regular expressions.
+    const minimum = configRecord.version_software.find(
+      (software) => software.name.toLowerCase() === header.softwareName.toLowerCase()
+    )
+    if (minimum) {
+      const version = semver.coerce(header.softwareVersion)
+      if (version === null) {
+        throw new MessageRejected(
+          'unparseable-software-version',
+          'Message from unparseable version ' + header.softwareVersion + ' software ' + header.softwareName
+        )
+      }
+      if (semver.lt(version, semver.coerce(minimum.version))) {
+        throw new MessageRejected(
+          'old-software-version',
+          'Message from old version ' + header.softwareVersion + ' software ' + header.softwareName
+        )
+      }
+    }
+    if (!matches(configRecord.whitelisted_software)) {
+      throw new MessageRejected(
+        'not-whitelisted-software',
+        'Message not from whitelisted software ' + header.softwareName
+      )
+    }
+    let messageTimestamp = new Date(message.timestamp)
+    let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
+    let currentTimestamp = new Date(this.now() + configRecord.time_offset)
+    if (messageTimestamp < oldestTimestamp || messageTimestamp > currentTimestamp) {
+      throw new MessageRejected('timestamp-out-of-range', 'Message timestamp too old or in the future')
     }
   }
 
@@ -875,17 +875,17 @@ function Journal() {
       message.StationType
     ) {
       if (message.StationType === 'FleetCarrier') {
-        throw new Error('Message from Fleet Carrier')
+        throw new MessageRejected('fleet-carrier', 'Message from Fleet Carrier')
       }
       if (message.StationType === 'MegaShip') {
-        throw new Error('Message from Mega Ship')
+        throw new MessageRejected('megaship', 'Message from Mega Ship')
       }
       if (
         nonBGSFactions.find((factionName) => {
           return factionName.toLowerCase() === message.StationFaction.Name.toLowerCase()
         })
       ) {
-        throw new Error('Station owned by Non BGS Faction')
+        throw new MessageRejected('non-bgs-faction-station', 'Station owned by Non BGS Faction')
       }
       if (!message.StationFaction.FactionState) {
         message.StationFaction.FactionState = 'None'
@@ -893,43 +893,9 @@ function Journal() {
       if (!message.StationAllegiance) {
         message.StationAllegiance = 'Independent'
       }
-      let configRecord = await configModel.findOne({}).lean()
-      if (
-        configRecord.blacklisted_software.findIndex((software) => {
-          let regexp = new RegExp(software, 'i')
-          return regexp.test(header.softwareName)
-        }) !== -1
-      ) {
-        throw new Error('Message from blacklisted software ' + header.softwareName)
-      }
-      let pass = true
-      configRecord.version_software.forEach((software) => {
-        let regexp = new RegExp(software.name, 'i')
-        if (regexp.test(header.softwareName)) {
-          if (semver.lt(semver.coerce(header.softwareVersion), semver.coerce(software.version))) {
-            pass = false
-          }
-        }
-      })
-      if (!pass) {
-        throw new Error('Message from old version ' + header.softwareVersion + ' software ' + header.softwareName)
-      }
-      if (
-        configRecord.whitelisted_software.findIndex((software) => {
-          let regexp = new RegExp(software, 'i')
-          return regexp.test(header.softwareName)
-        }) === -1
-      ) {
-        throw new Error('Message not from whitelisted software ' + header.softwareName)
-      }
-      let messageTimestamp = new Date(message.timestamp)
-      let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
-      let currentTimestamp = new Date(Date.now() + configRecord.time_offset)
-      if (messageTimestamp < oldestTimestamp || messageTimestamp > currentTimestamp) {
-        throw new Error('Message timestamp too old or in the future')
-      }
+      await this.checkSoftwareAndTimestamp(message, header)
     } else {
-      throw new Error('Message is not valid')
+      throw new MessageRejected('invalid-message', 'Message is not valid')
     }
   }
 
@@ -1004,7 +970,7 @@ function Journal() {
   // Used in V4
   this.doFactionUpdate = async (messageFaction, dbFaction, message, factions, stations, system) => {
     // Set the happiness value to "none" if there is no happiness field or if the happiness string is empty
-    let happiness = ''
+    let happiness
     if (!messageFaction.Happiness || messageFaction.Happiness.length === 0) {
       happiness = 'none'
     } else {
@@ -1114,7 +1080,7 @@ function Journal() {
       // The presence data in the master record is the same as the incoming message so dont update
       doUpdate = false
     } else {
-      let timeNow = Date.now()
+      let timeNow = this.now()
       let factionHistory = await ebgsHistoryFactionV5Model
         .find({
           faction_id: dbFaction._id,
@@ -1167,75 +1133,6 @@ function Journal() {
   }
 
   // Used in V5
-  this.getSystemEDDBIdByAddress = async (systemAddress) => {
-    let requestOptions = {
-      url: 'https://eddbapi.elitebgs.app/api/v4/populatedsystems',
-      qs: {
-        systemaddress: systemAddress
-      },
-      json: true,
-      resolveWithFullResponse: true
-    }
-    let response = await request.get(requestOptions)
-    if (response.statusCode === 200) {
-      let responseObject = response.body
-      if (responseObject.total > 0) {
-        return responseObject.docs[0].id
-      } else {
-        throw new Error(response)
-      }
-    } else {
-      throw new Error(response)
-    }
-  }
-
-  // Used in V3 and V4 and v5
-  this.getFactionEDDBId = async (name) => {
-    let requestOptions = {
-      url: 'https://eddbapi.elitebgs.app/api/v4/factions',
-      qs: {
-        name: name.toLowerCase()
-      },
-      json: true,
-      resolveWithFullResponse: true
-    }
-    let response = await request.get(requestOptions)
-    if (response.statusCode === 200) {
-      let responseObject = response.body
-      if (responseObject.total > 0) {
-        return responseObject.docs[0].id
-      } else {
-        throw new Error(response)
-      }
-    } else {
-      throw new Error(response)
-    }
-  }
-
-  // Used in V5
-  this.getStationEDDBIdByMarketId = async (marketId) => {
-    let requestOptions = {
-      url: 'https://eddbapi.elitebgs.app/api/v4/stations',
-      qs: {
-        marketid: marketId
-      },
-      json: true,
-      resolveWithFullResponse: true
-    }
-    let response = await request.get(requestOptions)
-    if (response.statusCode === 200) {
-      let responseObject = response.body
-      if (responseObject.total > 0) {
-        return responseObject.docs[0].id
-      } else {
-        throw new Error(response)
-      }
-    } else {
-      throw new Error(response)
-    }
-  }
-
-  // Used in V5
   this.setSystemRecord = async (systemAddress, systemObject) => {
     return await ebgsSystemsV5Model
       .findOneAndUpdate(
@@ -1246,7 +1143,7 @@ function Journal() {
         {
           upsert: true,
           runValidators: true,
-          new: true
+          returnDocument: 'after'
         }
       )
       .lean()
@@ -1263,7 +1160,7 @@ function Journal() {
         {
           upsert: true,
           runValidators: true,
-          new: true
+          returnDocument: 'after'
         }
       )
       .lean()
@@ -1280,7 +1177,7 @@ function Journal() {
         {
           upsert: true,
           runValidators: true,
-          new: true
+          returnDocument: 'after'
         }
       )
       .lean()

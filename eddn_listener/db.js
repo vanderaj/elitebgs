@@ -17,7 +17,12 @@
 'use strict'
 
 let mongoose = require('mongoose')
-mongoose.Promise = global.Promise
+// Pass query fields that aren't in the schema through to MongoDB instead of silently
+// dropping them (the default since Mongoose 7; set explicitly so it can't change under us).
+mongoose.set('strictQuery', false)
+// Pass the session of mongoose.connection.transaction() to every query inside its
+// callback automatically, so the listener's master and history writes commit together.
+mongoose.set('transactionAsyncLocalStorage', true)
 
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
 const config = require('./config')
@@ -28,19 +33,12 @@ let elite_bgs_db_user = config.mongo.user
 let elite_bgs_db_pwd = config.mongo.password
 
 let options = {
-  keepAlive: true,
-  keepAliveInitialDelay: 120000,
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
   user: elite_bgs_db_user,
   pass: elite_bgs_db_pwd
 }
 
-mongoose.connect(elite_bgs_url, options, (err) => {
-  if (err) {
-    bugsnagCaller(err)
-    console.log(err)
-  }
+mongoose.connect(elite_bgs_url, options).catch((err) => {
+  bugsnagCaller(err)
 })
 
 mongoose.connection.on('connected', () => {

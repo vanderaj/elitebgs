@@ -16,75 +16,75 @@
 
 'use strict'
 
-const zlib = require('zlib')
+const zlib = require('node:zlib')
 const zmq = require('zeromq')
-const request = require('request-promise-native')
 
 const schemas = require('./schemas')
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
 
-const sock = zmq.socket('sub')
+const EDDN_RELAY = 'tcp://eddn.edcd.io:9500'
+// EDDN relays around 20 messages a second, so five silent minutes means the connection is
+// dead (or the relay is restarting, e.g. its weekly Thursday restart): start a fresh socket.
+const SILENCE_LIMIT_MS = 5 * 60 * 1000
 
-let timer = Date.now()
+const status = {
+  connectedAt: null,
+  lastMessageAt: null,
+  messages: 0,
+  reconnects: 0
+}
 
-const connectToEDDN = () => {
-  sock.connect('tcp://eddn.edcd.io:9500')
-  console.log('Connected to EDDN relay at port 9500')
+let sock
 
-  sock.subscribe('')
-  console.log('Subscribed to EDDN')
+function connectToEDDN() {
+  sock = new zmq.Subscriber()
+  sock.connect(EDDN_RELAY)
+  sock.subscribe()
+  status.connectedAt = Date.now()
+  console.log(`Subscribed to the EDDN relay at ${EDDN_RELAY}`)
+  receive(sock)
+}
+
+async function receive(socket) {
+  try {
+    for await (const [frame] of socket) {
+      status.lastMessageAt = Date.now()
+      status.messages++
+      handle(frame)
+    }
+  } catch (err) {
+    // Closing the socket ends the loop; anything else is worth knowing about.
+    if (!socket.closed) {
+      bugsnagCaller(err)
+    }
+  }
+}
+
+function handle(frame) {
+  let message
+  try {
+    message = JSON.parse(zlib.inflateSync(frame))
+  } catch (err) {
+    bugsnagCaller(err)
+    return
+  }
+  const journalV5 = new schemas.journalV5()
+  if (journalV5.schemaId.includes(message.$schemaRef)) {
+    // Not awaited: messages are processed concurrently, as they always have been.
+    journalV5.trackSystem(message.message, message.header).catch((err) => bugsnagCaller(err))
+  }
 }
 
 connectToEDDN()
 
-sock.on('message', (topic) => {
-  timer = Date.now()
-  let message = JSON.parse(zlib.inflateSync(topic))
-  let journalV5 = new schemas.journalV5()
-
-  switch (message['$schemaRef']) {
-    // case Blackmarket.schemaId:
-    //     let blackmarket = new Blackmarket(message.message);
-    // blackmarket.display();
-    // break;
-    // case Commodity.schemaId:
-    // let commodity = new Commodity(message.message);
-    // commodity.display();
-    // break;
-    case journalV5.schemaId[0]:
-    case journalV5.schemaId[1]:
-      journalV5.trackSystem(message.message, message.header)
-      break
-    // case Outfitting.schemaId:
-    // let outfitting = new Outfitting(message.message);
-    // outfitting.display();
-    // break;
-    // case Shipyard.schemaId:
-    // let shipyard = new Shipyard(message.message);
-    // shipyard.display();
-    // break;
-    default: //console.log("Schema not Found" + message['$schemaRef']);
+setInterval(() => {
+  const lastActivity = status.lastMessageAt ?? status.connectedAt
+  if (Date.now() - lastActivity > SILENCE_LIMIT_MS) {
+    bugsnagCaller(new Error('No message received from EDDN for more than 5 minutes, reconnecting'))
+    sock.close()
+    status.reconnects++
+    connectToEDDN()
   }
-})
+}, 10000).unref()
 
-setInterval(async () => {
-  if (Date.now() - timer > 300000) {
-    let requestOptions = {
-      url: 'http://hosting.zaonce.net/launcher-status/status.json',
-      resolveWithFullResponse: true
-    }
-    try {
-      let response = await request.get(requestOptions)
-      if (response.statusCode === 200) {
-        let responseObject = JSON.parse(response.body)
-        if (responseObject.status === 2) {
-          bugsnagCaller(new Error('No message received from EDDN for more than 5 minutes'))
-          connectToEDDN()
-        }
-      }
-    } catch (err) {
-      // Do nothing
-    }
-    timer = Date.now()
-  }
-}, 10000)
+module.exports = { status, SILENCE_LIMIT_MS }

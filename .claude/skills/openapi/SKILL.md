@@ -41,4 +41,4 @@ Contract tests (see `api-tests`) check every response against the spec. Lint mus
 
 ## Docs UI
 
-Serve the bundled spec at `/api/ebgs/v5/openapi.json` (keep a redirect from the old `api-docs.json`). Render it with a maintained viewer (Scalar, Redoc or a current swagger-ui) in the frontend's API docs page. Replace the old `frontend/src/components/swagger/*` and the EDDB docs (EDDB is dead, so delete it). Then update the user-facing API overview text (see `user-docs`).
+Serve the bundled spec at `/api/ebgs/v5/openapi.json` (keep a redirect from the old `api-docs.json`). Render it with a maintained viewer (Scalar, Redoc or a current swagger-ui) in the frontend's API docs page. Replace the old `frontend/src/components/swagger/*`. Then update the user-facing API overview text (see `user-docs`).
