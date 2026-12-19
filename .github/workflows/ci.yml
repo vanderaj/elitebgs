@@ -36,6 +36,8 @@ jobs:
         working-directory: ${{ matrix.package }}
         env:
           NODE_OPTIONS: ${{ matrix.package == 'frontend' && '--openssl-legacy-provider' || '' }}
+      - run: npm run format:check --if-present
+        working-directory: ${{ matrix.package }}
 
   backend-tests:
     name: Backend tests

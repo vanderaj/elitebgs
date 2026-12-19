@@ -26,8 +26,7 @@ const redis_timeout = config.redis.ttl
 const reconnectStrategy = (retries) => Math.min(500 * 2 ** retries, 30000)
 
 // singleton
-let redisClient
-let objCache
+let redisClient = null
 
 class CacheNone {
   constructor() {
@@ -129,7 +128,7 @@ function setObjCache(objCache) {
 
 module.exports = {
   CacheFactory,
-  objCache,
-  redisClient,
+  // The cache the routes use, set once at startup by setObjCache()
+  objCache: null,
   setObjCache
 }
