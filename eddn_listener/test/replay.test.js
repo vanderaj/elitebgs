@@ -176,6 +176,27 @@ describe('message filter', () => {
 
   const edmc = (version) => ({ softwareName: 'E:D Market Connector [Windows]', softwareVersion: version })
 
+  it('rejects legacy or unknown game versions before any database work', async () => {
+    const { rejections } = require(path.join(listenerDir, 'schemas', 'journalv5'))
+    const before = rejections['legacy-game-version'] ?? 0
+    const message = structuredClone(jump.message)
+    message.StarSystem = 'Legacy Only System'
+    message.SystemAddress = 1
+    for (const gameversion of ['3.8.0.407', '', undefined]) {
+      await journal.trackSystem(message, { ...jump.header, gameversion })
+    }
+    expect(rejections['legacy-game-version']).toBe(before + 3)
+    expect(await db.collection('ebgssystemv5').findOne({ system_address: 1 })).toBeNull()
+  })
+
+  it('counts expected rejections instead of reporting them as errors', async () => {
+    const { rejections } = require(path.join(listenerDir, 'schemas', 'journalv5'))
+    await db.collection('configs').replaceOne({}, baseConfig)
+    const before = rejections['old-software-version'] ?? 0
+    await journal.trackSystem(structuredClone(jump.message), { ...jump.header, ...edmc('5.0.0') })
+    expect(rejections['old-software-version']).toBe(before + 1)
+  })
+
   for (const kind of ['jump', 'dock']) {
     it(`${kind}: applies minimum versions, blacklist and whitelist`, async () => {
       expect(await check(kind, edmc('6.1.2'))).toBe('accepted')

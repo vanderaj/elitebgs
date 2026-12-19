@@ -33,7 +33,24 @@ const configModel = require('../models/configs')
 
 const nonBGSFactions = require('../nonBGSFactions')
 
+/**
+ * An EDDN message the listener deliberately ignores (old or unknown software, fleet
+ * carriers, non-BGS factions...). Expected and frequent, so counted rather than reported.
+ */
+class MessageRejected extends Error {
+  constructor(reason, message) {
+    super(message)
+    this.name = 'MessageRejected'
+    this.reason = reason
+  }
+}
+
+// Rejections since startup, by reason (shown by the listener's /health endpoint)
+const rejections = {}
+
 module.exports = Journal
+module.exports.MessageRejected = MessageRejected
+module.exports.rejections = rejections
 
 function Journal() {
   this.schemaId = [
@@ -43,231 +60,239 @@ function Journal() {
   ]
 
   this.trackSystem = async (message, header) => {
+    // Game versions below 4 (or none) come from the separate Legacy galaxy or from
+    // clients too old to say: their BGS data doesn't belong with the live galaxy's.
+    if (!header.gameversion || !(parseFloat(header.gameversion) >= 4)) {
+      rejections['legacy-game-version'] = (rejections['legacy-game-version'] ?? 0) + 1
+      return
+    }
     let mongoSession = await mongoose.startSession()
-    if (!header.gameversion || parseFloat(header.gameversion) < 4) {
-      const errorMessage = 'Message from Legacy Game Version ' + header.gameversion
-      bugsnagCaller(new Error(errorMessage), {
-        metaData: {
-          message: errorMessage
-        }
-      })
-    }
-    if (message.event === 'FSDJump' || message.event === 'Location' || message.event === 'CarrierJump') {
-      try {
-        // Check if the message is well formed
-        await this.checkMessageJump(message, header)
+    try {
+      if (message.event === 'FSDJump' || message.event === 'Location' || message.event === 'CarrierJump') {
+        try {
+          // Check if the message is well formed
+          await this.checkMessageJump(message, header)
 
-        // Filter out factions that don't contribute to the BGS
-        message.Factions = message.Factions.filter((faction) => {
-          return nonBGSFactions.indexOf(faction.Name) === -1
-        })
-        await mongoSession.withTransaction(async () => {
-          // First get the system from the db which matches the system address
-          let system = await ebgsSystemsV5Model
-            .findOne({
-              system_address: message.SystemAddress
-            })
-            .lean()
-          if (!system) {
-            // If no system with the system address is found, create a basic system
-            system = await this.setSystemRecord(message.SystemAddress, {
-              name: message.StarSystem,
-              name_lower: message.StarSystem.toLowerCase(),
-              system_address: message.SystemAddress,
-              x: this.correctCoordinates(message.StarPos[0]),
-              y: this.correctCoordinates(message.StarPos[1]),
-              z: this.correctCoordinates(message.StarPos[2]),
-              primary_economy: message.SystemEconomy,
-              secondary_economy: message.SystemSecondEconomy
-            })
-          }
-
-          // Get the faction records next
-          let factions = await Promise.all(
-            message.Factions.map(async (messageFaction) => {
-              // First try to get the faction data
-              let factionNameLower = messageFaction.Name.toLowerCase()
-              let faction = await ebgsFactionsV5Model
-                .findOne({
-                  name_lower: factionNameLower
-                })
-                .lean()
-              if (!faction) {
-                // If no faction with the name is found, create a basic faction
-                faction = await this.setFactionRecord(factionNameLower, {
-                  name: messageFaction.Name,
-                  name_lower: factionNameLower,
-                  government: messageFaction.Government,
-                  allegiance: messageFaction.Allegiance
-                })
-              }
-              return faction
-            })
-          )
-
-          // Generate the faction array that needs to be inserted
-          let factionArray = message.Factions.map((faction) => {
-            return {
-              name: faction.Name,
-              name_lower: faction.Name.toLowerCase(),
-              faction_id: factions.find((dbfaction) => {
-                return dbfaction.name_lower === faction.Name.toLowerCase()
-              })._id
-            }
+          // Filter out factions that don't contribute to the BGS
+          message.Factions = message.Factions.filter((faction) => {
+            return nonBGSFactions.indexOf(faction.Name) === -1
           })
-
-          // Get the list of stations that are at stake in an ongoing conflict
-          let stationsAtStake = _.flatten(
-            message.Conflicts.map((conflict) => {
-              return [conflict.Faction1.Stake.toLowerCase(), conflict.Faction2.Stake.toLowerCase()]
-            })
-          )
-          // Get the station records of the stations that are at stake
-          let stations = await ebgsStationsV5Model
-            .find({
-              name_lower: {
-                $in: stationsAtStake
-              },
-              system_id: {
-                $in: [system._id]
-              }
-            })
-            .lean()
-
-          // Generate the conflicts array that needs to be inserted
-          let conflictsArray = message.Conflicts.map((conflict) => {
-            return {
-              type: conflict.WarType,
-              status: conflict.Status,
-              faction1: {
-                faction_id: factions.find((dbFaction) => {
-                  return dbFaction.name_lower === conflict.Faction1.Name.toLowerCase()
-                })._id,
-                name: conflict.Faction1.Name,
-                name_lower: conflict.Faction1.Name.toLowerCase(),
-                station_id: _.get(
-                  stations.find((dbStation) => {
-                    return (
-                      dbStation.system_id.equals(system._id) &&
-                      dbStation.name_lower === conflict.Faction1.Stake.toLowerCase()
-                    )
-                  }),
-                  '_id',
-                  null
-                ), // Get the station id of the station if it exists in db else null
-                stake: conflict.Faction1.Stake,
-                stake_lower: conflict.Faction1.Stake.toLowerCase(),
-                days_won: conflict.Faction1.WonDays
-              },
-              faction2: {
-                faction_id: factions.find((dbFaction) => {
-                  return dbFaction.name_lower === conflict.Faction2.Name.toLowerCase()
-                })._id,
-                name: conflict.Faction2.Name,
-                name_lower: conflict.Faction2.Name.toLowerCase(),
-                station_id: _.get(
-                  stations.find((dbStation) => {
-                    return (
-                      dbStation.system_id.equals(system._id) &&
-                      dbStation.name_lower === conflict.Faction2.Stake.toLowerCase()
-                    )
-                  }),
-                  '_id',
-                  null
-                ),
-                stake: conflict.Faction2.Stake,
-                stake_lower: conflict.Faction2.Stake.toLowerCase(),
-                days_won: conflict.Faction2.WonDays
-              }
+          await mongoSession.withTransaction(async () => {
+            // First get the system from the db which matches the system address
+            let system = await ebgsSystemsV5Model
+              .findOne({
+                system_address: message.SystemAddress
+              })
+              .lean()
+            if (!system) {
+              // If no system with the system address is found, create a basic system
+              system = await this.setSystemRecord(message.SystemAddress, {
+                name: message.StarSystem,
+                name_lower: message.StarSystem.toLowerCase(),
+                system_address: message.SystemAddress,
+                x: this.correctCoordinates(message.StarPos[0]),
+                y: this.correctCoordinates(message.StarPos[1]),
+                z: this.correctCoordinates(message.StarPos[2]),
+                primary_economy: message.SystemEconomy,
+                secondary_economy: message.SystemSecondEconomy
+              })
             }
-          })
-          let returnedSystem = await this.formAndSetSystemRecord(message, system, factionArray, conflictsArray)
-          // The above function returns undefined when an update operation hasn't happened.
-          if (returnedSystem) {
-            system = returnedSystem
-          }
-          await this.formAndSetFactionRecord(message, factions, stations, system)
-        })
-      } catch (err) {
-        if (err.message !== 'Message is not valid') {
-          bugsnagCaller(err, {
-            metaData: {
-              message: message
-            }
-          })
-        }
-      }
-    }
-    if (message.event === 'Docked' || (message.event === 'Location' && message.Docked)) {
-      try {
-        // Check if the message is well formed
-        await this.checkMessageDock(message, header)
 
-        // Create the array to store the station services
-        let serviceArray = message.StationServices.map((service) => {
-          return {
-            name: service,
-            name_lower: service.toLowerCase()
-          }
-        })
-        await mongoSession.withTransaction(async () => {
-          // First, try to get the system record for this station which matches the system address
-          let system = await ebgsSystemsV5Model
-            .findOne({
-              system_address: message.SystemAddress
-            })
-            .lean()
-          // Try to get the faction record for the station owner
-          let faction = await ebgsFactionsV5Model
-            .findOne({
-              name_lower: message.StationFaction.Name.toLowerCase()
-            })
-            .lean()
-
-          // If the system or faction for this station doesn't exist in the db yet, don't proceed
-          if (!system || !faction) {
-            throw new Error('System or faction for station not present: ' + JSON.stringify(message))
-          }
-
-          // Get the station from the db which matches the market id
-          let station = await ebgsStationsV5Model
-            .findOne({
-              market_id: message.MarketID
-            })
-            .lean()
-
-          if (!station) {
-            // If no station with the market id us found, create a basic station
-            station = await this.setStationRecord(message.MarketID, {
-              name: message.StationName,
-              name_lower: message.StationName.toLowerCase(),
-              market_id: message.MarketID,
-              system: message.StarSystem,
-              system_lower: message.StarSystem.toLowerCase(),
-              system_id: system._id,
-              economy: message.StationEconomy,
-              all_economies: message.StationEconomies.map((economy) => {
-                return {
-                  name: economy.Name,
-                  proportion: economy.Proportion
+            // Get the faction records next
+            let factions = await Promise.all(
+              message.Factions.map(async (messageFaction) => {
+                // First try to get the faction data
+                let factionNameLower = messageFaction.Name.toLowerCase()
+                let faction = await ebgsFactionsV5Model
+                  .findOne({
+                    name_lower: factionNameLower
+                  })
+                  .lean()
+                if (!faction) {
+                  // If no faction with the name is found, create a basic faction
+                  faction = await this.setFactionRecord(factionNameLower, {
+                    name: messageFaction.Name,
+                    name_lower: factionNameLower,
+                    government: messageFaction.Government,
+                    allegiance: messageFaction.Allegiance
+                  })
                 }
-              }),
-              distance_from_star: message.DistFromStarLS
+                return faction
+              })
+            )
+
+            // Generate the faction array that needs to be inserted
+            let factionArray = message.Factions.map((faction) => {
+              return {
+                name: faction.Name,
+                name_lower: faction.Name.toLowerCase(),
+                faction_id: factions.find((dbfaction) => {
+                  return dbfaction.name_lower === faction.Name.toLowerCase()
+                })._id
+              }
+            })
+
+            // Get the list of stations that are at stake in an ongoing conflict
+            let stationsAtStake = _.flatten(
+              message.Conflicts.map((conflict) => {
+                return [conflict.Faction1.Stake.toLowerCase(), conflict.Faction2.Stake.toLowerCase()]
+              })
+            )
+            // Get the station records of the stations that are at stake
+            let stations = await ebgsStationsV5Model
+              .find({
+                name_lower: {
+                  $in: stationsAtStake
+                },
+                system_id: {
+                  $in: [system._id]
+                }
+              })
+              .lean()
+
+            // Generate the conflicts array that needs to be inserted
+            let conflictsArray = message.Conflicts.map((conflict) => {
+              return {
+                type: conflict.WarType,
+                status: conflict.Status,
+                faction1: {
+                  faction_id: factions.find((dbFaction) => {
+                    return dbFaction.name_lower === conflict.Faction1.Name.toLowerCase()
+                  })._id,
+                  name: conflict.Faction1.Name,
+                  name_lower: conflict.Faction1.Name.toLowerCase(),
+                  station_id: _.get(
+                    stations.find((dbStation) => {
+                      return (
+                        dbStation.system_id.equals(system._id) &&
+                        dbStation.name_lower === conflict.Faction1.Stake.toLowerCase()
+                      )
+                    }),
+                    '_id',
+                    null
+                  ), // Get the station id of the station if it exists in db else null
+                  stake: conflict.Faction1.Stake,
+                  stake_lower: conflict.Faction1.Stake.toLowerCase(),
+                  days_won: conflict.Faction1.WonDays
+                },
+                faction2: {
+                  faction_id: factions.find((dbFaction) => {
+                    return dbFaction.name_lower === conflict.Faction2.Name.toLowerCase()
+                  })._id,
+                  name: conflict.Faction2.Name,
+                  name_lower: conflict.Faction2.Name.toLowerCase(),
+                  station_id: _.get(
+                    stations.find((dbStation) => {
+                      return (
+                        dbStation.system_id.equals(system._id) &&
+                        dbStation.name_lower === conflict.Faction2.Stake.toLowerCase()
+                      )
+                    }),
+                    '_id',
+                    null
+                  ),
+                  stake: conflict.Faction2.Stake,
+                  stake_lower: conflict.Faction2.Stake.toLowerCase(),
+                  days_won: conflict.Faction2.WonDays
+                }
+              }
+            })
+            let returnedSystem = await this.formAndSetSystemRecord(message, system, factionArray, conflictsArray)
+            // The above function returns undefined when an update operation hasn't happened.
+            if (returnedSystem) {
+              system = returnedSystem
+            }
+            await this.formAndSetFactionRecord(message, factions, stations, system)
+          })
+        } catch (err) {
+          if (err instanceof MessageRejected) {
+            rejections[err.reason] = (rejections[err.reason] ?? 0) + 1
+          } else {
+            bugsnagCaller(err, {
+              metaData: {
+                message: message
+              }
             })
           }
-          await this.formAndSetStationRecord(message, station, faction, serviceArray)
-        })
-      } catch (err) {
-        if (err.message !== 'Message is not valid') {
-          bugsnagCaller(err, {
-            metaData: {
-              message: message
-            }
-          })
         }
       }
+      if (message.event === 'Docked' || (message.event === 'Location' && message.Docked)) {
+        try {
+          // Check if the message is well formed
+          await this.checkMessageDock(message, header)
+
+          // Create the array to store the station services
+          let serviceArray = message.StationServices.map((service) => {
+            return {
+              name: service,
+              name_lower: service.toLowerCase()
+            }
+          })
+          await mongoSession.withTransaction(async () => {
+            // First, try to get the system record for this station which matches the system address
+            let system = await ebgsSystemsV5Model
+              .findOne({
+                system_address: message.SystemAddress
+              })
+              .lean()
+            // Try to get the faction record for the station owner
+            let faction = await ebgsFactionsV5Model
+              .findOne({
+                name_lower: message.StationFaction.Name.toLowerCase()
+              })
+              .lean()
+
+            // If the system or faction for this station doesn't exist in the db yet, don't proceed
+            if (!system || !faction) {
+              throw new MessageRejected(
+                'station-system-or-faction-unknown',
+                'System or faction for station not present: ' + message.StarSystem
+              )
+            }
+
+            // Get the station from the db which matches the market id
+            let station = await ebgsStationsV5Model
+              .findOne({
+                market_id: message.MarketID
+              })
+              .lean()
+
+            if (!station) {
+              // If no station with the market id us found, create a basic station
+              station = await this.setStationRecord(message.MarketID, {
+                name: message.StationName,
+                name_lower: message.StationName.toLowerCase(),
+                market_id: message.MarketID,
+                system: message.StarSystem,
+                system_lower: message.StarSystem.toLowerCase(),
+                system_id: system._id,
+                economy: message.StationEconomy,
+                all_economies: message.StationEconomies.map((economy) => {
+                  return {
+                    name: economy.Name,
+                    proportion: economy.Proportion
+                  }
+                }),
+                distance_from_star: message.DistFromStarLS
+              })
+            }
+            await this.formAndSetStationRecord(message, station, faction, serviceArray)
+          })
+        } catch (err) {
+          if (err instanceof MessageRejected) {
+            rejections[err.reason] = (rejections[err.reason] ?? 0) + 1
+          } else {
+            bugsnagCaller(err, {
+              metaData: {
+                message: message
+              }
+            })
+          }
+        }
+      }
+    } finally {
+      await mongoSession.endSession()
     }
-    mongoSession.endSession()
   }
 
   this.formAndSetSystemRecord = async (message, system, factionArray, conflictsArray) => {
@@ -799,7 +824,7 @@ function Journal() {
       }
       await this.checkSoftwareAndTimestamp(message, header)
     } else {
-      throw new Error('Message is not valid')
+      throw new MessageRejected('invalid-message', 'Message is not valid')
     }
   }
 
@@ -812,7 +837,7 @@ function Journal() {
     let configRecord = await configModel.findOne({}).lean()
     const matches = (patterns) => patterns.some((pattern) => new RegExp(pattern, 'i').test(header.softwareName))
     if (matches(configRecord.blacklisted_software)) {
-      throw new Error('Message from blacklisted software ' + header.softwareName)
+      throw new MessageRejected('blacklisted-software', 'Message from blacklisted software ' + header.softwareName)
     }
     // Minimum versions name the software exactly (case-insensitive); names such as
     // "E:D Market Connector [Windows]" are not regular expressions.
@@ -822,22 +847,29 @@ function Journal() {
     if (minimum) {
       const version = semver.coerce(header.softwareVersion)
       if (version === null) {
-        throw new Error(
+        throw new MessageRejected(
+          'unparseable-software-version',
           'Message from unparseable version ' + header.softwareVersion + ' software ' + header.softwareName
         )
       }
       if (semver.lt(version, semver.coerce(minimum.version))) {
-        throw new Error('Message from old version ' + header.softwareVersion + ' software ' + header.softwareName)
+        throw new MessageRejected(
+          'old-software-version',
+          'Message from old version ' + header.softwareVersion + ' software ' + header.softwareName
+        )
       }
     }
     if (!matches(configRecord.whitelisted_software)) {
-      throw new Error('Message not from whitelisted software ' + header.softwareName)
+      throw new MessageRejected(
+        'not-whitelisted-software',
+        'Message not from whitelisted software ' + header.softwareName
+      )
     }
     let messageTimestamp = new Date(message.timestamp)
     let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
     let currentTimestamp = new Date(Date.now() + configRecord.time_offset)
     if (messageTimestamp < oldestTimestamp || messageTimestamp > currentTimestamp) {
-      throw new Error('Message timestamp too old or in the future')
+      throw new MessageRejected('timestamp-out-of-range', 'Message timestamp too old or in the future')
     }
   }
 
@@ -861,17 +893,17 @@ function Journal() {
       message.StationType
     ) {
       if (message.StationType === 'FleetCarrier') {
-        throw new Error('Message from Fleet Carrier')
+        throw new MessageRejected('fleet-carrier', 'Message from Fleet Carrier')
       }
       if (message.StationType === 'MegaShip') {
-        throw new Error('Message from Mega Ship')
+        throw new MessageRejected('megaship', 'Message from Mega Ship')
       }
       if (
         nonBGSFactions.find((factionName) => {
           return factionName.toLowerCase() === message.StationFaction.Name.toLowerCase()
         })
       ) {
-        throw new Error('Station owned by Non BGS Faction')
+        throw new MessageRejected('non-bgs-faction-station', 'Station owned by Non BGS Faction')
       }
       if (!message.StationFaction.FactionState) {
         message.StationFaction.FactionState = 'None'
@@ -881,7 +913,7 @@ function Journal() {
       }
       await this.checkSoftwareAndTimestamp(message, header)
     } else {
-      throw new Error('Message is not valid')
+      throw new MessageRejected('invalid-message', 'Message is not valid')
     }
   }
 

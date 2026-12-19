@@ -23,6 +23,7 @@ const config = require('./config')
 const bugsnagClient = require('./bugsnag').bugsnagClient
 
 const listener = require('./listener')
+const { rejections } = require('./schemas/journalv5')
 
 const app = express()
 
@@ -35,7 +36,9 @@ app.get('/health', (req, res) => {
     healthy,
     lastMessageAt: status.lastMessageAt && new Date(status.lastMessageAt).toISOString(),
     messages: status.messages,
-    reconnects: status.reconnects
+    reconnects: status.reconnects,
+    // Messages ignored on purpose since startup, by reason (old software, fleet carriers...)
+    rejections
   })
 })
 
