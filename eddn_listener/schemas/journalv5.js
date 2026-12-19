@@ -1148,7 +1148,7 @@ function Journal() {
         {
           upsert: true,
           runValidators: true,
-          new: true
+          returnDocument: 'after'
         }
       )
       .lean()
@@ -1165,7 +1165,7 @@ function Journal() {
         {
           upsert: true,
           runValidators: true,
-          new: true
+          returnDocument: 'after'
         }
       )
       .lean()
@@ -1182,7 +1182,7 @@ function Journal() {
         {
           upsert: true,
           runValidators: true,
-          new: true
+          returnDocument: 'after'
         }
       )
       .lean()
