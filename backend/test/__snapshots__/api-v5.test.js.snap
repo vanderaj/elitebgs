@@ -3896,7 +3896,7 @@ exports[`GET /api/ebgs/v5/factions > invalid id 1`] = `
 {
   "body": {
     "error": {},
-    "message": "Argument passed in must be a string of 12 bytes or a string of 24 hex characters or an integer",
+    "message": "input must be a 24 character hex string, 12 byte Uint8Array, or an integer",
   },
   "status": 500,
 }
@@ -8902,7 +8902,7 @@ exports[`GET /api/ebgs/v5/stations > invalid id 1`] = `
 {
   "body": {
     "error": {},
-    "message": "Argument passed in must be a string of 12 bytes or a string of 24 hex characters or an integer",
+    "message": "input must be a 24 character hex string, 12 byte Uint8Array, or an integer",
   },
   "status": 500,
 }
@@ -12607,7 +12607,7 @@ exports[`GET /api/ebgs/v5/systems > invalid id 1`] = `
 {
   "body": {
     "error": {},
-    "message": "Argument passed in must be a string of 12 bytes or a string of 24 hex characters or an integer",
+    "message": "input must be a 24 character hex string, 12 byte Uint8Array, or an integer",
   },
   "status": 500,
 }

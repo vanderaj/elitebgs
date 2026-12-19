@@ -226,7 +226,7 @@ router.delete('/delete', async (req, res) => {
   }
   try {
     let users = require('../../models/ebgs_users')
-    await users.findByIdAndRemove(userid)
+    await users.findByIdAndDelete(userid)
     res.send(true)
   } catch (err) {
     fail(req, res, err)
