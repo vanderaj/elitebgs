@@ -23,7 +23,7 @@ const cors = require('cors')
 const swaggerUi = require('swagger-ui-express')
 const logger = require('morgan')
 const session = require('express-session')
-const mongoStore = require('connect-mongo')(session)
+const MongoStore = require('connect-mongo')
 const passport = require('passport')
 const DiscordStrategy = require('passport-discord').Strategy
 const config = require('./config')
@@ -72,7 +72,8 @@ app.use(
     secret: config.sessionSecret,
     // SameSite=Lax keeps the session cookie off cross-site POST/PUT/DELETE requests (CSRF).
     cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax' },
-    store: new mongoStore({ mongooseConnection: mongoose.connection }),
+    // Share Mongoose's client (one connection pool) instead of opening another
+    store: MongoStore.create({ client: mongoose.connection.getClient() }),
     resave: true,
     saveUninitialized: false
   })

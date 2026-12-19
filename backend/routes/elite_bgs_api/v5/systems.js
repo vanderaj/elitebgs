@@ -347,7 +347,7 @@ async function getSystems(query, history, minimal, page, request) {
           {
             $match: {
               $expr: {
-                $eq: ['$_id', ObjectId(request.query.referenceSystemId)]
+                $eq: ['$_id', new ObjectId(request.query.referenceSystemId)]
               }
             }
           }

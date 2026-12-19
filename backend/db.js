@@ -17,7 +17,9 @@
 'use strict'
 
 let mongoose = require('mongoose')
-mongoose.Promise = global.Promise
+// Mongoose 6 filters out query fields that aren't in the schema by default; keep the
+// Mongoose 5 behaviour (and the Mongoose 7+ default) of passing them through.
+mongoose.set('strictQuery', false)
 
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
 const config = require('./config')
@@ -28,10 +30,6 @@ let elite_bgs_db_user = config.mongo.user
 let elite_bgs_db_pwd = config.mongo.password
 
 let options = {
-  keepAlive: true,
-  keepAliveInitialDelay: 120000,
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
   user: elite_bgs_db_user,
   pass: elite_bgs_db_pwd
 }

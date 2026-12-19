@@ -3896,7 +3896,7 @@ exports[`GET /api/ebgs/v5/factions > invalid id 1`] = `
 {
   "body": {
     "error": {},
-    "message": "Argument passed in must be a single String of 12 bytes or a string of 24 hex characters",
+    "message": "Argument passed in must be a string of 12 bytes or a string of 24 hex characters or an integer",
   },
   "status": 500,
 }
@@ -8902,7 +8902,7 @@ exports[`GET /api/ebgs/v5/stations > invalid id 1`] = `
 {
   "body": {
     "error": {},
-    "message": "Argument passed in must be a single String of 12 bytes or a string of 24 hex characters",
+    "message": "Argument passed in must be a string of 12 bytes or a string of 24 hex characters or an integer",
   },
   "status": 500,
 }
@@ -12607,7 +12607,7 @@ exports[`GET /api/ebgs/v5/systems > invalid id 1`] = `
 {
   "body": {
     "error": {},
-    "message": "Argument passed in must be a single String of 12 bytes or a string of 24 hex characters",
+    "message": "Argument passed in must be a string of 12 bytes or a string of 24 hex characters or an integer",
   },
   "status": 500,
 }
@@ -12650,6 +12650,292 @@ exports[`GET /api/ebgs/v5/systems > minimal 1`] = `
     "pagingCounter": 1,
     "prevPage": null,
     "total": 1,
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > near a reference system 1`] = `
+{
+  "body": {
+    "docs": [
+      {
+        "__v": 0,
+        "_id": "6b26f233864ee4e985ee2660",
+        "allegiance": "alliance",
+        "conflicts": [],
+        "controlling_minor_faction": "alioth independents",
+        "controlling_minor_faction_cased": "Alioth Independents",
+        "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
+        "distanceFromReferenceSystem": 0,
+        "eddb_id": null,
+        "factions": [
+          {
+            "faction_id": "6b26f233864ee4e985ee2661",
+            "name": "Turner Research Group",
+            "name_lower": "turner research group",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2662",
+            "name": "Sirius Corporation",
+            "name_lower": "sirius corporation",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2663",
+            "name": "Alioth Independents",
+            "name_lower": "alioth independents",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2665",
+            "name": "Natural Growth Party",
+            "name_lower": "natural growth party",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2666",
+            "name": "Alioth Pro-Alliance Group",
+            "name_lower": "alioth pro-alliance group",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2664",
+            "name": "Independent Constitution Party",
+            "name_lower": "independent constitution party",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2667",
+            "name": "Alioth Council",
+            "name_lower": "alioth council",
+          },
+        ],
+        "government": "$government_democracy;",
+        "name": "Alioth",
+        "name_aliases": [],
+        "name_lower": "alioth",
+        "population": 14900167328,
+        "primary_economy": "$economy_hightech;",
+        "secondary_economy": "$economy_service;",
+        "security": "$system_security_high;",
+        "state": "expansion",
+        "system_address": "1109989017963",
+        "updated_at": "2026-12-19T20:57:25.000Z",
+        "x": -33.65625,
+        "y": 72.46875,
+        "z": -20.65625,
+      },
+      {
+        "__v": 0,
+        "_id": "6b26f234864ee4e985ee2698",
+        "allegiance": "alliance",
+        "conflicts": [],
+        "controlling_minor_faction": "terran colonial forces",
+        "controlling_minor_faction_cased": "Terran Colonial Forces",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee269e",
+        "distanceFromReferenceSystem": 13.54250398052369,
+        "eddb_id": null,
+        "factions": [
+          {
+            "faction_id": "6b26f234864ee4e985ee269a",
+            "name": "Social Kuk Liberals",
+            "name_lower": "social kuk liberals",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269f",
+            "name": "Kuk Jet Comms & Co",
+            "name_lower": "kuk jet comms & co",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269c",
+            "name": "Kuk Bureau",
+            "name_lower": "kuk bureau",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269d",
+            "name": "Kuk Silver Fortune Company",
+            "name_lower": "kuk silver fortune company",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269e",
+            "name": "Terran Colonial Forces",
+            "name_lower": "terran colonial forces",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269b",
+            "name": "Perez Ring Brewery",
+            "name_lower": "perez ring brewery",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee2699",
+            "name": "Order of Kuk",
+            "name_lower": "order of kuk",
+          },
+        ],
+        "government": "$government_confederacy;",
+        "name": "Kuk",
+        "name_aliases": [],
+        "name_lower": "kuk",
+        "population": 60950917,
+        "primary_economy": "$economy_industrial;",
+        "secondary_economy": "$economy_refinery;",
+        "security": "$system_security_high;",
+        "state": "expansion",
+        "system_address": "24859942069665",
+        "updated_at": "2026-12-19T20:57:50.000Z",
+        "x": -21.28125,
+        "y": 69.09375,
+        "z": -16.3125,
+      },
+    ],
+    "hasNextPage": false,
+    "hasPrevPage": false,
+    "limit": 10,
+    "nextPage": null,
+    "page": 1,
+    "pages": 1,
+    "pagingCounter": 1,
+    "prevPage": null,
+    "total": 2,
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ebgs/v5/systems > near a reference system id 1`] = `
+{
+  "body": {
+    "docs": [
+      {
+        "__v": 0,
+        "_id": "6b26f233864ee4e985ee2660",
+        "allegiance": "alliance",
+        "conflicts": [],
+        "controlling_minor_faction": "alioth independents",
+        "controlling_minor_faction_cased": "Alioth Independents",
+        "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
+        "distanceFromReferenceSystem": 0,
+        "eddb_id": null,
+        "factions": [
+          {
+            "faction_id": "6b26f233864ee4e985ee2661",
+            "name": "Turner Research Group",
+            "name_lower": "turner research group",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2662",
+            "name": "Sirius Corporation",
+            "name_lower": "sirius corporation",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2663",
+            "name": "Alioth Independents",
+            "name_lower": "alioth independents",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2665",
+            "name": "Natural Growth Party",
+            "name_lower": "natural growth party",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2666",
+            "name": "Alioth Pro-Alliance Group",
+            "name_lower": "alioth pro-alliance group",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2664",
+            "name": "Independent Constitution Party",
+            "name_lower": "independent constitution party",
+          },
+          {
+            "faction_id": "6b26f233864ee4e985ee2667",
+            "name": "Alioth Council",
+            "name_lower": "alioth council",
+          },
+        ],
+        "government": "$government_democracy;",
+        "name": "Alioth",
+        "name_aliases": [],
+        "name_lower": "alioth",
+        "population": 14900167328,
+        "primary_economy": "$economy_hightech;",
+        "secondary_economy": "$economy_service;",
+        "security": "$system_security_high;",
+        "state": "expansion",
+        "system_address": "1109989017963",
+        "updated_at": "2026-12-19T20:57:25.000Z",
+        "x": -33.65625,
+        "y": 72.46875,
+        "z": -20.65625,
+      },
+      {
+        "__v": 0,
+        "_id": "6b26f234864ee4e985ee2698",
+        "allegiance": "alliance",
+        "conflicts": [],
+        "controlling_minor_faction": "terran colonial forces",
+        "controlling_minor_faction_cased": "Terran Colonial Forces",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee269e",
+        "distanceFromReferenceSystem": 13.54250398052369,
+        "eddb_id": null,
+        "factions": [
+          {
+            "faction_id": "6b26f234864ee4e985ee269a",
+            "name": "Social Kuk Liberals",
+            "name_lower": "social kuk liberals",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269f",
+            "name": "Kuk Jet Comms & Co",
+            "name_lower": "kuk jet comms & co",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269c",
+            "name": "Kuk Bureau",
+            "name_lower": "kuk bureau",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269d",
+            "name": "Kuk Silver Fortune Company",
+            "name_lower": "kuk silver fortune company",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269e",
+            "name": "Terran Colonial Forces",
+            "name_lower": "terran colonial forces",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee269b",
+            "name": "Perez Ring Brewery",
+            "name_lower": "perez ring brewery",
+          },
+          {
+            "faction_id": "6b26f234864ee4e985ee2699",
+            "name": "Order of Kuk",
+            "name_lower": "order of kuk",
+          },
+        ],
+        "government": "$government_confederacy;",
+        "name": "Kuk",
+        "name_aliases": [],
+        "name_lower": "kuk",
+        "population": 60950917,
+        "primary_economy": "$economy_industrial;",
+        "secondary_economy": "$economy_refinery;",
+        "security": "$system_security_high;",
+        "state": "expansion",
+        "system_address": "24859942069665",
+        "updated_at": "2026-12-19T20:57:50.000Z",
+        "x": -21.28125,
+        "y": 69.09375,
+        "z": -16.3125,
+      },
+    ],
+    "hasNextPage": false,
+    "hasPrevPage": false,
+    "limit": 10,
+    "nextPage": null,
+    "page": 1,
+    "pages": 1,
+    "pagingCounter": 1,
+    "prevPage": null,
+    "total": 2,
   },
   "status": 200,
 }
