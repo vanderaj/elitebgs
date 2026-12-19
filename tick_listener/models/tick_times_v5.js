@@ -18,7 +18,8 @@
 const mongoose = require('mongoose')
 
 let tickTimes = new mongoose.Schema({
-  time: Date,
+  // One document per tick: the listener upserts on time
+  time: { type: Date, index: { unique: true } },
   updated_at: Date
 })
 
