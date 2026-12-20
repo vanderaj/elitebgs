@@ -92,6 +92,25 @@ const accountLimiter = rateLimit({
   legacyHeaders: false
 })
 
+// For systemd and monitoring, from the host only: the reverse proxy doesn't pass /health on.
+// 503 when MongoDB can't be reached; Redis is only a cache, so it is reported but not required.
+app.get('/health', async (req, res) => {
+  let mongo = 'down'
+  if (mongoose.connection.readyState === 1) {
+    try {
+      await Promise.race([
+        mongoose.connection.db.admin().ping(),
+        new Promise((resolve, reject) => setTimeout(() => reject(new Error('timeout')), 2000).unref())
+      ])
+      mongo = 'up'
+    } catch {
+      mongo = 'down'
+    }
+  }
+  res.set('Cache-Control', 'no-store')
+  res.status(mongo === 'up' ? 200 : 503).json({ mongo, redis: objCache.status() })
+})
+
 app.use('/auth/check', accountLimiter, authCheck)
 app.use('/auth/discord', accountLimiter, authDiscord)
 app.use('/auth/logout', accountLimiter, authLogout)

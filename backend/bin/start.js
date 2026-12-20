@@ -27,7 +27,8 @@ let http = require('http')
  * Get port from environment and store in Express.
  */
 
-let port = normalizePort(process.env.PORT || '3011')
+const config = require('../config')
+let port = normalizePort(config.http.port)
 app.set('port', port)
 
 /**
@@ -37,10 +38,10 @@ app.set('port', port)
 let server = http.createServer(app)
 
 /**
- * Listen on provided port, on all network interfaces.
+ * Listen on the configured address and port (localhost unless HOST says otherwise).
  */
 
-server.listen(port)
+server.listen(port, config.http.host)
 server.on('error', onError)
 server.on('listening', onListening)
 

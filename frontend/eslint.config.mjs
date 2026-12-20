@@ -18,7 +18,6 @@ import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescri
 import prettier from 'eslint-config-prettier'
 import pluginVue from 'eslint-plugin-vue'
 import pluginVueA11y from 'eslint-plugin-vuejs-accessibility'
-import globals from 'globals'
 
 export default defineConfigWithVueTs(
   // legacy/ is the Vue 2 app, kept only as a reference while pages are ported
@@ -27,12 +26,5 @@ export default defineConfigWithVueTs(
   // Alt text, labels, roles and interactive elements in templates (see the accessibility skill)
   pluginVueA11y.configs['flat/recommended'],
   vueTsConfigs.recommendedTypeChecked,
-  {
-    // The Express server that serves dist/ in production (CommonJS, Node)
-    files: ['server.js', 'config.js', 'processVars.js', 'version.js', 'bin/**/*.js', 'server/**/*.js'],
-    extends: [vueTsConfigs.disableTypeChecked],
-    languageOptions: { sourceType: 'commonjs', globals: globals.node },
-    rules: { '@typescript-eslint/no-require-imports': 'off' }
-  },
   prettier
 )

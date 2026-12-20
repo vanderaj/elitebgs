@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-let backend = 'http://localhost:3011'
-let frontend = 'http://localhost:3012'
+let backend = 'http://127.0.0.1:3011'
+let frontend = 'http://127.0.0.1:3012'
 
 module.exports = {
   backend,

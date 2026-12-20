@@ -1,0 +1,62 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+#
+# EDDN listener: the only writer of BGS data
+# Installed by deploy/scripts/install.sh. Non-secret settings: /etc/elitebgs/eddn-listener.env
+# (optional). Secrets: /etc/elitebgs/credentials/eddn-listener.env (root:root 0600, required),
+# passed in as a systemd credential, never as environment.
+
+[Unit]
+Description=Elite BGS EDDN listener: the only writer of BGS data
+Documentation=https://github.com/vanderaj/elitebgs/blob/master/docs/ops/deploy.md
+Wants=network-online.target
+After=network-online.target mongod.service
+PartOf=elitebgs.target
+
+[Service]
+Type=simple
+User=elitebgs
+Group=elitebgs
+WorkingDirectory=/opt/elitebgs/current/eddn_listener
+ExecStart=/usr/bin/node --enable-source-maps bin/start.js
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4013 ELITEBGS_SKIP_DOTENV=true
+EnvironmentFile=-/etc/elitebgs/eddn-listener.env
+LoadCredential=secrets.env:/etc/elitebgs/credentials/eddn-listener.env
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+# Logs go to journald: journalctl -u elitebgs-eddn-listener
+
+# Hardening (check with: systemd-analyze security elitebgs-eddn-listener)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+DevicePolicy=closed
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RemoveIPC=yes
+LockPersonality=yes
+# V8's JIT needs writable and executable memory
+MemoryDenyWriteExecute=no
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+
+[Install]
+WantedBy=elitebgs.target

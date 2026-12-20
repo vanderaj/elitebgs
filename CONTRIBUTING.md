@@ -8,7 +8,7 @@ Thank you for contributing to this project. All contributions are welcome. Pleas
 | -- | -- | -- | -- |
 | `dev_proxy` | Development only: one address (`http://localhost:3010`) for the whole site. Sends `/api`, `/auth` and `/frontend` to the backend, everything else to the frontend | 3010 | — |
 | `backend` | The Elite BGS REST API, Discord login and sessions. Read-only over the BGS data | 3011 | 4011 |
-| `frontend` | The website (Vue 3, Vuetify, TypeScript, built with Vite) and a small server that serves the build | 3012 | 4012 |
+| `frontend` | The website (Vue 3, Vuetify, TypeScript, built with Vite). In development Vite serves it; in production nginx serves the build | 3012 | — |
 | `eddn_listener` | Listens to the [EDDN](https://github.com/EDCD/EDDN) feed and stores systems, factions and stations, with history | 3013 | 4013 |
 | `tick_listener` | Records the daily BGS tick from [tick.edcd.io](https://tick.edcd.io/) | 3014 | 4014 |
 | `guild_bot` | Optional: posts admin notifications to a Discord server you run. This is not BGS Bot | 3015 | 4015 |
@@ -166,7 +166,9 @@ Set `BUGSNAG_ENABLED=true` and `BUGSNAG_API_KEY`. Use a `<service>/.env` file to
 
 ## Production
 
-Production deployment is moving to systemd on Debian, with secrets supplied by systemd credentials. That guide is still being written. Until then, `npm start` builds the frontend and starts every service with pm2, using the production ports above. Put a TLS reverse proxy (nginx, Caddy or similar) in front, and keep MongoDB and Redis reachable only from the host. The login, account and admin routes are rate limited per client IP (`ACCOUNT_RATE_LIMIT` requests per 15 minutes). The backend takes the client IP from `X-Forwarded-For` only when the request comes from a proxy that `TRUST_PROXY` trusts. The default, `loopback`, is right for a proxy on the same host.
+Production runs on Debian 13 with systemd: one unit per service, under its own user, with secrets supplied as systemd credentials. nginx terminates TLS, serves the built website and proxies `/api`, `/auth` and `/frontend` to the backend. Every service listens only on localhost, on the production ports above. [docs/ops/deploy.md](docs/ops/deploy.md) covers setting up a host, building a release, deploying it and rolling back; the files are in `deploy/`.
+
+The login, account and admin routes are rate limited per client IP (`ACCOUNT_RATE_LIMIT` requests per 15 minutes), and the public API per minute (`API_RATE_LIMIT`). The backend takes the client IP from `X-Forwarded-For` only when the request comes from a proxy that `TRUST_PROXY` trusts. The default, `loopback`, is right for nginx on the same host.
 
 ## Contributing fixes and enhancements back to Elite BGS
 

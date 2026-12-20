@@ -14,7 +14,7 @@ Six separate npm packages, each with its own `package.json` and lockfile (no wor
 |---|---|---|---|
 | `dev_proxy` | Dev only. Single entry point at `localhost:3010`: `/api`, `/auth`, `/frontend` → backend, everything else → frontend | 3010 | — |
 | `backend` | Express REST API, Discord OAuth login, sessions, Redis cache | 3011 | 4011 |
-| `frontend` | Vue 3 + Vuetify 4 + Pinia SPA in strict TypeScript, built with Vite, plus a tiny Express 5 server that serves `dist/` with an SPA fallback. Being rewritten page by page: the Vue 2 app is kept in `frontend/legacy/` (not built or linted) until every page is ported | 3012 | 4012 |
+| `frontend` | Vue 3 + Vuetify 4 + Pinia SPA in strict TypeScript, built with Vite (dev server on 3012). No Node server in production: nginx serves `dist/`. Being rewritten page by page: the Vue 2 app is kept in `frontend/legacy/` (not built or linted) until every page is ported | 3012 | — |
 | `eddn_listener` | ZeroMQ subscriber to EDDN (`tcp://eddn.edcd.io:9500`). The **only writer** of system/faction/station data | 3013 | 4013 |
 | `tick_listener` | socket.io 4 client to `https://tick.edcd.io/` (the only tick source), stores ticks in the `ticktimesv4` collection (model file `tick_times_v5.js`, unique on `time`); backfills from `/api/ticks` after every (re)connect | 3014 | 4014 |
 | `guild_bot` | discord.js 14 bot. Backend POSTs `/new-member` to it (bearer `GUILD_BOT_SECRET`, body `{ id }`) when a new user signs up and `GUILD_BOT_ENABLED` is set; it also gives joining members the user role | 3015 | 4015 |
@@ -46,8 +46,9 @@ Mongoose models, `db.js`, `bugsnag.js` and `bin/start.js` are **copied** into ea
 
 - Every service loads settings once, from the environment, in its `config.js`, validated with zod (startup fails naming missing keys, never values). Nothing else reads `process.env` or a secrets file; `secrets.js` is gone.
 - `shared/load-env.js` (required by relative path) fills `process.env` from `$CREDENTIALS_DIRECTORY/secrets.env` (systemd), then `<service>/.env`, then the root `.env`, without overriding variables already set. `.env.example` documents every variable.
-- Browser values are `VUE_APP_*` only (public). The frontend's Express server and build use `frontend/config.js`.
+- Browser values are `VUE_APP_*` only (public), read by the Vite build.
 - Server and runtime versions (dev, CI, a new host) and the MongoDB upgrade steps are in `docs/ops/versions.md`.
+- Production (`docs/ops/deploy.md`, files in `deploy/`): a hardened systemd unit per service (user `elitebgs`, `LoadCredential=secrets.env:/etc/elitebgs/credentials/<service>.env`, code in `/opt/elitebgs/current`), nginx serving `frontend/dist` and proxying `/api`, `/auth`, `/frontend` (CSP and security headers live in `deploy/nginx/snippets/`), and POSIX `sh` scripts (`build-release.sh` tarball, `deploy.sh` with health check and automatic rollback). Every service listens on `HOST` (default 127.0.0.1) and `PORT`; each has `GET /health`, which nginx doesn't expose. Run `deploy/check.sh` (shellcheck, `systemd-analyze`, `nginx -t`) after changing `deploy/`.
 - The backend's `PUBLIC_URL` (required in production, https only) is the site's address: it builds the Discord OAuth callback and the server URL in the served OpenAPI spec. The chart generator calls its own API on the request's local socket address, not a configured host. `processVars.js` holds only each service's version (and dev_proxy's targets).
 - MongoDB needs the `configs` document; the listener rejects every message when `whitelisted_software` is empty (seed uses `['.*']`). The listener writes each message's master and history records in one transaction (`mongoose.connection.transaction()` with `transactionAsyncLocalStorage`, set in its `db.js`), so MongoDB must be a replica set (the dev compose runs a single-node one). Write any new listener queries inside that callback so they join the transaction.
 
@@ -57,7 +58,7 @@ Mongoose models, `db.js`, `bugsnag.js` and `bin/start.js` are **copied** into ea
 # Local MongoDB 9.0 (replica set, auth) + Redis 8, bound to 127.0.0.1; init creates the app user and configs doc
 docker compose -f dev/compose.yaml --env-file .env up -d --wait
 
-npm run start:dev                 # backend, eddn_listener, frontend, guild_bot, tick_listener (nodemon)
+npm run start:dev                 # backend, eddn_listener, frontend, guild_bot, tick_listener (node --watch)
 npm run start:dev:backend         # one service; likewise :frontend, :eddn_listener, :guild_bot, :tick_listener
 npm start --prefix dev_proxy      # then browse http://localhost:3010
 npm run lint --prefix <package>   # eslint . (every package; backend uses ESLint 10 flat config)
@@ -89,7 +90,7 @@ node tools/eddn-capture/capture.js --minutes 30 --out /tmp/c.ndjson.gz   # after
 node tools/fixtures/build.js --capture /tmp/c.ndjson.gz
 ```
 
-Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v6.test.js` checks every response against the OpenAPI spec (`checkResponse`, strict: unknown fields fail) as well as snapshotting it; `chart-data.test.js` checks the chart builders against the data the old Highcharts generator sent (`test/fixtures/charts/legacy-series.json`), and `chart-generator.test.js` checks the rendered PNG/SVG responses. CI (`.github/workflows/ci.yml`) runs lint, the OpenAPI check, backend, eddn_listener, tick_listener and guild_bot tests against `dev/compose.yaml`, frontend unit tests (Vitest, happy-dom), API-type freshness, typecheck and build with a bundle secret check, HTML validation and the Playwright accessibility run, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
+Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v6.test.js` checks every response against the OpenAPI spec (`checkResponse`, strict: unknown fields fail) as well as snapshotting it; `chart-data.test.js` checks the chart builders against the data the old Highcharts generator sent (`test/fixtures/charts/legacy-series.json`), and `chart-generator.test.js` checks the rendered PNG/SVG responses. CI (`.github/workflows/ci.yml`) runs lint, the OpenAPI check, `deploy/check.sh`, backend, eddn_listener, tick_listener and guild_bot tests against `dev/compose.yaml`, frontend unit tests (Vitest, happy-dom), API-type freshness, typecheck and build with a bundle secret check, HTML validation and the Playwright accessibility run, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
 
 Code style: Prettier + ESLint per package. JS services are CommonJS with `'use strict'`. Every source file carries the header "Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay" with the Apache-2.0 notice.
 
@@ -98,7 +99,7 @@ Code style: Prettier + ESLint per package. JS services are CommonJS with `'use s
 A planned overhaul is under way. Respect these decisions when changing code:
 
 - Target the latest Node LTS, MongoDB, Redis, Vue 3 + Vite + Vuetify 4 + Pinia, and **Apache ECharts** instead of Highcharts (browser and server-side rendering). The frontend is rewritten in TypeScript as part of the Vue 3 move. Backend services are upgraded in JS first, then converted to TS in a later phase. After that comes architecture work (shared models/config package, reliability).
-- **systemd replaces pm2** on both dev (Fedora 44) and production (Debian 13 VPS).
+- **systemd replaces pm2** (done: pm2 and the frontend's Express server are gone). Production is a Debian 13 VPS; dev runs the services with `npm run start:dev`.
 - Secrets move from `secrets.js` to validated environment config. A gitignored `.env` is acceptable for local dev for now. The target is **SOPS** (age keys) for dev, CI and the VPS.
 - **EDDB is dead.** Delete EDDB API code, docs and references rather than preserving them.
 - The API is to be made publicly usable, with an **OpenAPI 3.1** spec covering every endpoint (replacing Swagger 2) and an **MCP server** built on top of it.

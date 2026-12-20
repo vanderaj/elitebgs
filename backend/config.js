@@ -37,6 +37,9 @@ const publicUrl = z
 
 const schema = z
   .object({
+    // Where the HTTP server listens. Keep it on localhost behind the reverse proxy.
+    HOST: z.string().min(1).default('127.0.0.1'),
+    PORT: z.string().min(1).default('3011'),
     MONGO_URL: z.string().min(1),
     MONGO_USER: z.string().optional(),
     MONGO_PASSWORD: z.string().optional(),
@@ -93,6 +96,7 @@ if (!parsed.success) {
 const env = parsed.data
 
 module.exports = Object.freeze({
+  http: { host: env.HOST, port: env.PORT },
   mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
   publicUrl: env.PUBLIC_URL,
   sessionSecret: env.SESSION_SECRET,

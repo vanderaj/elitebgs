@@ -51,7 +51,7 @@ If Discord shows "Invalid OAuth2 redirect_uri", the redirect in the portal doesn
    ```
 
 3. Set `PUBLIC_URL` for the backend to the site's address, scheme and host only, for example `https://bgs.example.org`. The backend refuses to start in production without it, or with a URL that isn't `https://` or that has a path. It builds the callback above from it, so the two must match exactly. The API docs page (`/api/ebgs/v6/docs`) also uses it as the server for "Try it out".
-4. Put `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` and `SESSION_SECRET` in the backend's systemd credentials (`$CREDENTIALS_DIRECTORY/secrets.env`, read by `shared/load-env.js`), not in a `.env` in the checkout. Generate `SESSION_SECRET` fresh for production; never reuse the development one.
+4. Put `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` and `SESSION_SECRET` in the backend's credentials file, `/etc/elitebgs/credentials/backend.env` (see [deploy.md](deploy.md)), not in a `.env` in the checkout. Generate `SESSION_SECRET` fresh for production; never reuse the development one.
 5. Serve the site over HTTPS through a reverse proxy on the same host, and leave `TRUST_PROXY=loopback` (or set it to the proxy's address). The proxy must send `X-Forwarded-Proto`, so the backend knows the request was HTTPS and marks the cookie `Secure`. Never set `TRUST_PROXY=true` while the backend port is reachable directly.
 
 Rotating secrets:
