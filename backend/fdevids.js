@@ -176,6 +176,9 @@ module.exports = {
     },
     '$economy_damaged;': {
       name: 'Damaged'
+    },
+    '$economy_carrier;': {
+      name: 'Private Enterprise'
     }
   },
   government: {
@@ -237,6 +240,16 @@ module.exports = {
     },
     '$system_security_medium;': {
       name: 'Medium'
+    },
+    // Law & Disorder (4.5): systems run by criminal (anarchy) factions
+    '$galaxy_map_security_high_criminal;': {
+      name: 'High Criminal'
+    },
+    '$galaxy_map_security_medium_criminal;': {
+      name: 'Medium Criminal'
+    },
+    '$galaxy_map_security_low_criminal;': {
+      name: 'Low Criminal'
     }
   },
   station: {
@@ -251,6 +264,12 @@ module.exports = {
     },
     'ocellus starport': {
       name: 'Ocellus Starport'
+    },
+    ocellus: {
+      name: 'Ocellus Starport'
+    },
+    dodec: {
+      name: 'Dodec Starport'
     },
     orbis: {
       name: 'Orbis Starport'
@@ -299,6 +318,9 @@ module.exports = {
     },
     megaship: {
       name: 'Mega Ship'
+    },
+    onfootsettlement: {
+      name: 'Settlement'
     }
   },
   happiness: {

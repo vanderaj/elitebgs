@@ -19526,6 +19526,9 @@ exports[`GET /api/ingameids > all 1`] = `
       "$economy_agri;": {
         "name": "Agriculture",
       },
+      "$economy_carrier;": {
+        "name": "Private Enterprise",
+      },
       "$economy_colony;": {
         "name": "Colony",
       },
@@ -19636,6 +19639,15 @@ exports[`GET /api/ingameids > all 1`] = `
       },
       "$galaxy_map_info_state_lawless;": {
         "name": "Lawless",
+      },
+      "$galaxy_map_security_high_criminal;": {
+        "name": "High Criminal",
+      },
+      "$galaxy_map_security_low_criminal;": {
+        "name": "Low Criminal",
+      },
+      "$galaxy_map_security_medium_criminal;": {
+        "name": "Medium Criminal",
       },
       "$system_security_high;": {
         "name": "High",
@@ -19758,6 +19770,9 @@ exports[`GET /api/ingameids > all 1`] = `
       "craterport": {
         "name": "Planetary Port",
       },
+      "dodec": {
+        "name": "Dodec Starport",
+      },
       "industrial outpost": {
         "name": "Outpost",
       },
@@ -19770,8 +19785,14 @@ exports[`GET /api/ingameids > all 1`] = `
       "mining outpost": {
         "name": "Outpost",
       },
+      "ocellus": {
+        "name": "Ocellus Starport",
+      },
       "ocellus starport": {
         "name": "Ocellus Starport",
+      },
+      "onfootsettlement": {
+        "name": "Settlement",
       },
       "orbis": {
         "name": "Orbis Starport",
@@ -19844,6 +19865,9 @@ exports[`GET /api/ingameids > economy 1`] = `
   "body": {
     "$economy_agri;": {
       "name": "Agriculture",
+    },
+    "$economy_carrier;": {
+      "name": "Private Enterprise",
     },
     "$economy_colony;": {
       "name": "Colony",
@@ -19973,6 +19997,15 @@ exports[`GET /api/ingameids > security 1`] = `
     },
     "$galaxy_map_info_state_lawless;": {
       "name": "Lawless",
+    },
+    "$galaxy_map_security_high_criminal;": {
+      "name": "High Criminal",
+    },
+    "$galaxy_map_security_low_criminal;": {
+      "name": "Low Criminal",
+    },
+    "$galaxy_map_security_medium_criminal;": {
+      "name": "Medium Criminal",
     },
     "$system_security_high;": {
       "name": "High",
@@ -20107,6 +20140,9 @@ exports[`GET /api/ingameids > station 1`] = `
     "craterport": {
       "name": "Planetary Port",
     },
+    "dodec": {
+      "name": "Dodec Starport",
+    },
     "industrial outpost": {
       "name": "Outpost",
     },
@@ -20119,8 +20155,14 @@ exports[`GET /api/ingameids > station 1`] = `
     "mining outpost": {
       "name": "Outpost",
     },
+    "ocellus": {
+      "name": "Ocellus Starport",
+    },
     "ocellus starport": {
       "name": "Ocellus Starport",
+    },
+    "onfootsettlement": {
+      "name": "Settlement",
     },
     "orbis": {
       "name": "Orbis Starport",
