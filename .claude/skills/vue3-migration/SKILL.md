@@ -44,7 +44,7 @@ Order:
 
 - Charts move from Highcharts to **Apache ECharts** (Apache-2.0) in this rewrite, not before.
 - **One definition per chart:** put each chart's option builder (influence, state, active/pending/recovering, happiness, tick) in a shared, framework-free TypeScript module. The website (via `vue-echarts`) and the backend's `/api/chartgenerator` use the same builders.
-- **Server rendering (done):** `backend/routes/chart_generator.js` renders in-process with ECharts SSR and converts to PNG with `@resvg/resvg-js` (PNG by default, `format=svg` for SVG; decided with the user). Images pass `width` to the builders so legends wrap instead of paging.
+- **Server rendering (done):** `backend/src/routes/chart_generator.ts` renders in-process with ECharts SSR and converts to PNG with `@resvg/resvg-js` (PNG by default, `format=svg` for SVG; decided with the user). Images pass `width` to the builders so legends wrap instead of paging.
 - **Proof of equal data:** `backend/test/chart-data.test.js` checks the builders against `test/fixtures/charts/legacy-series.json`, the data the old Highcharts generator sent. Keep it passing when a builder changes, or update the fixture only for an intended data change.
 - Import only the chart types and components in use (`echarts/core`), to keep the bundle small. Light and dark themes come from the Vuetify theme.
 

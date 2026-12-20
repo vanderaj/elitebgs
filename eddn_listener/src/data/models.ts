@@ -15,7 +15,7 @@
  */
 
 // The collections the listener writes, and their indexes. The backend holds a copy of these
-// models (backend/models); keep the two in step until phase 3 merges them.
+// models (backend/src/data/models.ts); keep the two in step until phase 3 merges them.
 //
 // (The old runSettersOnQuery option is gone: Mongoose has ignored it since version 5 and runs
 // setters such as lowercase on queries anyway.)

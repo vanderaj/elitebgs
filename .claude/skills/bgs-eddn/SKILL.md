@@ -57,7 +57,7 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 
 - **Tick:** the daily (roughly) BGS update, when influence and states recompute. Data received after a tick but generated before it belongs to the previous period. `time_offset` in the `configs` document rejects messages whose `timestamp` is too far from now. Ticks are stored in the `ticktimesv4` collection (model `tickTimesV4` in `models/tick_times_v5.js`) and used to bucket history and charts.
 - **Influence:** each faction's share in a system. The figures in a system sum to roughly 1. Store them as received and round only for display.
-- **States:** a faction can have several `ActiveStates`, plus `PendingStates`/`RecoveringStates` with a `Trend`. `FactionState` is the legacy single "primary" state. The current enum list comes from FDevIDs `factionstate.csv`. `backend/fdevids.js` **is currently missing** `coldwar`, `colonisation`, `historicevent`, `revolution`, `technologicalleap` and `tradewar`, so sync it with FDevIDs and keep it generated, not hand-written.
+- **States:** a faction can have several `ActiveStates`, plus `PendingStates`/`RecoveringStates` with a `Trend`. `FactionState` is the legacy single "primary" state. The current enum list comes from FDevIDs `factionstate.csv`. `backend/src/fdevids.ts` **is currently missing** `coldwar`, `colonisation`, `historicevent`, `revolution`, `technologicalleap` and `tradewar`, so sync it with FDevIDs and keep it generated, not hand-written.
 - **Conflicts:** war, civil war and election between two factions in one system. `Stake` is the asset at risk and `WonDays` the days won. Conflicts are pending → active → over, and the outcome changes control and assets.
 - **Controlling faction:** `SystemFaction.Name` controls the system. Changes are history events.
 - **Non-BGS factions:** engineer-owned and `Pilots' Federation Local Branch` factions show in messages but don't take part in the BGS. They're filtered via `eddn_listener/src/non-bgs-factions.ts`. Keep this list current as new engineers or non-BGS factions appear.
@@ -69,7 +69,7 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 2. Drop Legacy-galaxy, `/test`, blacklisted, too-old-software and out-of-window messages before touching the DB.
 3. Last write wins by message `timestamp`. Never overwrite newer data with an older message, and keep master and history consistent in one transaction. The listener does this with `mongoose.connection.transaction()` and `transactionAsyncLocalStorage` (every query in the callback joins automatically); `test/replay.test.js` has a rollback test.
 4. Treat every string as untrusted (names end up in the UI and in MCP output).
-5. **No EDDB.** EDDB lookups, `eddb_id` fields and the `eddbId` API filter are gone (migration `backend/migrations/20261220-drop-eddb-id.js` removes stored values). Do not add them back.
+5. **No EDDB.** EDDB lookups, `eddb_id` fields and the `eddbId` API filter are gone (migration `backend/migrations/20261220-drop-eddb-id.ts` removes stored values). Do not add them back.
 6. Health: `GET /health` on the listener returns 503 after 5 minutes without a message, and the watchdog in `listener.js` reconnects the socket after the same silence (the old Frontier status check is gone). It also reports rejection counts by reason. Expected rejections (old software, fleet carriers, legacy game versions...) are counted as `MessageRejected`, not sent to Bugsnag.
 
 ## Seeding from Spansh dumps (planned, after the EDDN changes)

@@ -143,7 +143,7 @@ Use the EDCD FDevIDs CSVs (`economy.csv`, `government.csv`, `security.csv`, `fac
 | `Anarchy` (government) | `government.csv` calls it `Criminal` | `$government_Anarchy;` |
 | `Anarchy` (security) | `security.csv` calls it `Un-Policed` | `$GAlAXY_MAP_INFO_state_anarchy;` (Frontier's spelling) |
 
-State names that differ from the journal: `Terrorist Attack` → `Terrorism`. FDevIDs already maps this. Our `backend/fdevids.js` is missing six states that appear in FDevIDs (`coldwar`, `colonisation`, `historicevent`, `revolution`, `technologicalleap`, `tradewar`). Generate it from the CSVs in Phase 1.
+State names that differ from the journal: `Terrorist Attack` → `Terrorism`. FDevIDs already maps this. Our `backend/src/fdevids.ts` is missing six states that appear in FDevIDs (`coldwar`, `colonisation`, `historicevent`, `revolution`, `technologicalleap`, `tradewar`). Generate it from the CSVs in Phase 1.
 
 ## Present in Spansh but out of scope for now
 
@@ -160,7 +160,7 @@ Conflicts, faction happiness, and any history before the dump date. The importer
 - **Through the listener:** each system record becomes an `FSDJump`-shaped message and each station a `Docked`-shaped one, and both go through the listener's own `trackSystem`. Stored shapes, history and the master/history transaction are therefore exactly what EDDN data produces. `journal.source = 'Spansh'` sets `updated_by`, and `journal.trustedSource` skips the software lists but keeps the timestamp checks.
 - **Newer data wins:** a system or station is skipped when the database already has a copy updated at or after the Spansh timestamp, so EDDN data that arrived after the dump survives a re-import. A faction's presence is updated only when its system's message was accepted.
 - **Safe to re-run:** a second run imports only what is still missing or older. Stations whose owner faction is first seen in a system processed later are rejected on the first pass (`station-system-or-faction-unknown`) and picked up by a second pass.
-- **Concurrency:** the work is CPU-bound, so the import shards across processes (`--shard k/N` takes every Nth system), with `--concurrency` records in flight per process. Unique indexes on faction `name_lower`, system `system_address` and station `market_id` (migration `backend/migrations/20261220-unique-keys.js`) stop concurrent writers from creating duplicates; the listener retries a transaction that hits one.
+- **Concurrency:** the work is CPU-bound, so the import shards across processes (`--shard k/N` takes every Nth system), with `--concurrency` records in flight per process. Unique indexes on faction `name_lower`, system `system_address` and station `market_id` (migration `backend/migrations/20261220-unique-keys.ts`) stop concurrent writers from creating duplicates; the listener retries a transaction that hits one.
 - **No BGS, not imported:** systems with no minor factions besides the non-BGS ones, and prison megaship systems (government `Prison`, run by e.g. the Independent Detention Foundation; two in the 2026-12-19 dump). The listener rejects the same systems from EDDN (`no-bgs-factions`). A non-BGS faction in control is not enough: the Pilots' Federation controls Shinrarta Dezhra, which has a normal BGS.
 - **Untrusted input:** each line is parsed on its own; a value missing from the mapping tables is counted and the record skipped, never stored as is.
 - **Memory:** streamed with `zlib` and `readline`; the decompressed file is tens of GB.

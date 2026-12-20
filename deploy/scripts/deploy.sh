@@ -7,7 +7,7 @@
 #
 #   deploy.sh [--migrate NAME]... [--keep N] [--url https://example.org/] TARBALL
 #
-#   --migrate NAME  run backend/migrations/NAME.js from the new release, as the
+#   --migrate NAME  run backend/migrations/NAME.ts from the new release, as the
 #                   elitebgs user with the backend's credentials, before switching
 #                   (repeatable; in the order given). Migrations are not tracked: name
 #                   only the ones the release notes ask for.
@@ -63,7 +63,7 @@ for name in $migrations; do
     case "$name" in
         *[!A-Za-z0-9._-]*) echo "deploy: bad migration name $name" >&2; exit 2 ;;
     esac
-    [ -f "$target/backend/migrations/$name.js" ] || { echo "deploy: no migration $name" >&2; exit 1; }
+    [ -f "$target/backend/migrations/$name.ts" ] || { echo "deploy: no migration $name" >&2; exit 1; }
     echo "migration $name"
     systemd-run --quiet --wait --pipe --collect \
         --unit="elitebgs-migrate-$(date +%s)" \
@@ -72,7 +72,7 @@ for name in $migrations; do
         -p LoadCredential=secrets.env:/etc/elitebgs/credentials/backend.env \
         -p EnvironmentFile=-/etc/elitebgs/backend.env \
         -E NODE_ENV=production -E ELITEBGS_SKIP_DOTENV=true \
-        /usr/bin/node "migrations/$name.js"
+        /usr/bin/node "migrations/$name.ts"
 done
 
 previous=$(current_release)

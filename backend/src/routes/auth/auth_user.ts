@@ -1,0 +1,152 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import express, { type Request, type Response } from 'express'
+
+import { findFactionName } from '../../data/factions.ts'
+import { endSessionsOf } from '../../data/sessions.ts'
+import { findSystemName } from '../../data/systems.ts'
+import { type MonitoredItem, addMonitored, deleteUser, removeMonitored } from '../../data/users.ts'
+
+const bannedAccess = 'BANNED'
+const adminAccess = 'ADMIN'
+
+export const router = express.Router()
+
+router.get('/', (req, res) => {
+  if (req.user) {
+    res.send(req.user)
+  } else {
+    res.send({})
+  }
+})
+
+// Everything below changes the logged-in user's account.
+router.use((req, res, next) => {
+  if (!req.user) {
+    res.status(401).send(false)
+    return
+  }
+  // A banned account can't change what it monitors, but can still delete itself
+  if (req.user.access === bannedAccess && req.path !== '/delete') {
+    res.status(403).send(false)
+    return
+  }
+  next()
+})
+
+/** Report an error without sending a second response; the client gets `false`. */
+function fail(req: Request, res: Response, err: unknown): void {
+  console.log(err)
+  req.bugsnag?.notify(err instanceof Error ? err : new Error(String(err)))
+  res.send(false)
+}
+
+/** A comma-separated list of ids from a request body field; empty when it isn't a string. */
+function arrayfy(requestParam: unknown): string[] {
+  if (typeof requestParam !== 'string') {
+    return []
+  }
+  // Split on plain commas and trim: a regex like /\s*,\s*/ is quadratic on long runs of spaces.
+  return requestParam
+    .split(',')
+    .map((element) => element.trim())
+    .filter((element) => element !== '')
+}
+
+/** POST handler adding factions or systems (by id, comma-separated) to what the user monitors. */
+function monitor(list: 'factions' | 'systems') {
+  const find = list === 'factions' ? findFactionName : findSystemName
+  const missing = list === 'factions' ? 'Faction not present' : 'System not present'
+  return async (req: Request, res: Response) => {
+    const user = req.user
+    if (!user) return
+    try {
+      const body = req.body as Record<string, unknown> | undefined
+      const newItems: MonitoredItem[] = []
+      await Promise.all(
+        arrayfy(body?.[list])
+          .filter((id) => user[list].findIndex((element) => element.id.toString() === id) === -1)
+          .map(async (id) => {
+            const found = await find(id)
+            if (!found) throw new Error(missing)
+            newItems.push({ id: found._id, name: found.name, name_lower: found.name_lower })
+          }),
+      )
+      await addMonitored(user._id, list, newItems)
+      res.send(true)
+    } catch (err) {
+      fail(req, res, err)
+    }
+  }
+}
+
+/** DELETE handler: stop monitoring the faction or system named by `param` in the query. */
+function unmonitor(list: 'factions' | 'systems', param: 'faction' | 'system') {
+  return async (req: Request, res: Response) => {
+    const user = req.user
+    if (!user) return
+    try {
+      const id = req.query[param]
+      // Only a single value can name the entry; anything else matches none
+      if (id) {
+        await removeMonitored(user._id, list, id as string)
+      }
+      res.send(true)
+    } catch (err) {
+      fail(req, res, err)
+    }
+  }
+}
+
+router.post('/monitor/factions', monitor('factions'))
+router.post('/monitor/systems', monitor('systems'))
+router.delete('/monitor/factions', unmonitor('factions', 'faction'))
+router.delete('/monitor/systems', unmonitor('systems', 'system'))
+
+router.delete('/delete', async (req, res) => {
+  const user = req.user
+  const userid = req.query.userid
+  if (!user || typeof userid !== 'string' || !(String(user._id) === userid || user.access === adminAccess)) {
+    res.status(403).send(false)
+    return
+  }
+  if (!/^[a-f0-9]{24}$/i.test(userid)) {
+    res.send(false)
+    return
+  }
+  try {
+    const deleted = await deleteUser(userid)
+    if (!deleted) {
+      res.send(false)
+      return
+    }
+    // End every session of the deleted account, on every device, so none is left holding its
+    // Discord id
+    await endSessionsOf(deleted.id)
+    if (String(user._id) === userid) {
+      // This session's record is gone: drop it here too, so it isn't saved back
+      req.session.destroy(() => {
+        res.clearCookie('EliteBGS', { path: '/', httpOnly: true, sameSite: 'lax' })
+        res.send(true)
+      })
+      return
+    }
+    res.send(true)
+  } catch (err) {
+    fail(req, res, err)
+  }
+})

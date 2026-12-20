@@ -16,5 +16,5 @@
 
 import packageJson from '../package.json' with { type: 'json' }
 
-// The application version, from package.json (npm run versionfile at the root sets it)
+// The application version, from package.json
 export const version: string = packageJson.version

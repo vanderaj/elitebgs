@@ -17,24 +17,22 @@
 import js from '@eslint/js'
 import prettier from 'eslint-config-prettier'
 import globals from 'globals'
+import tseslint from 'typescript-eslint'
 
-// Formatting is Prettier's job (npm run format:check); eslint-config-prettier turns off
-// the stylistic rules that would clash with it.
+import { typescriptService } from '../eslint.config.base.mjs'
+
 export default [
-  { ignores: ['node_modules/', 'coverage/'] },
-  js.configs.recommended,
+  ...typescriptService({ js, prettier, globals, tseslint, tsconfigRootDir: import.meta.dirname }),
   {
-    files: ['**/*.js'],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'commonjs',
-      globals: { ...globals.node },
+    // supertest types every response body as any; the tests check bodies with assertions and
+    // against the OpenAPI spec, so reading their fields untyped is the point
+    files: ['test/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/no-unsafe-return': 'off',
     },
   },
-  {
-    // Vitest test files and config are ES modules
-    files: ['test/**/*.test.js', '**/*.mjs'],
-    languageOptions: { sourceType: 'module' },
-  },
-  prettier,
 ]
