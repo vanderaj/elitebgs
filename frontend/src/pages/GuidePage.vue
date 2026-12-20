@@ -43,6 +43,18 @@
     </ul>
     <p>When several states are pending, the trends suggest which is likely to become active first.</p>
 
+    <h2>History charts</h2>
+    <p>
+      Below the tables, a system's or faction's page charts its history over the last 7, 10 or 30 days: influence,
+      state, active, pending and recovering states, and happiness, one tab each. Point at or tap a line or bar to see
+      its values. In the influence chart, select a name in the legend to hide or show its line. Under each chart, open
+      the table to read the same data as text. The tick page charts the time of day of each tick.
+    </p>
+    <p>
+      Elite BGS records a faction only when its data changes, so a line runs on at the last value until the next change.
+      Gaps in a line are times when the faction was not present.
+    </p>
+
     <h2>Logging in</h2>
     <p>
       Everything on Elite BGS can be viewed without an account. Logging in lets you keep a list of factions and systems
@@ -58,9 +70,10 @@
       the <router-link :to="{ name: 'home' }">home</router-link> page. Factions and systems are monitored separately.
     </p>
     <p>
-      The home page lists everything you monitor, each with a one-line summary. Select one to see its full table, open
-      its page, or stop monitoring it. Your <router-link :to="{ name: 'profile-data' }">profile</router-link> lists them
-      too, and is where you can delete your account.
+      The home page lists everything you monitor, each with a one-line summary. Select one to see its full table and
+      influence chart, open its page, or stop monitoring it. Your
+      <router-link :to="{ name: 'profile-data' }">profile</router-link> lists them too, and is where you can delete your
+      account.
     </p>
 
     <h2>Where the data comes from</h2>

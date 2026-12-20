@@ -40,6 +40,8 @@
       </v-row>
       <presence-table :rows="rows" :filter="filter" link-to="faction" class="mt-2" />
 
+      <history-charts :id="systemId" kind="systems" :name="system.name" class="mt-8" />
+
       <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
       <p v-if="!system.conflicts?.length">No conflicts in this system.</p>
       <v-row v-else>
@@ -88,7 +90,7 @@
 <script setup lang="ts">
 import { mdiFilterVariant } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import { computed, onMounted, ref, toRef } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref, toRef } from 'vue'
 import type { System } from '@/api/client'
 import { fetchSystem } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
@@ -102,6 +104,8 @@ import { formatCount } from '@/utils/bgs'
 import { systemRows } from '@/utils/presence'
 
 const props = defineProps<{ systemId: string }>()
+// The charts load ECharts, so they come in their own chunk
+const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
 const names = useGameNamesStore()
 onMounted(() => void names.load())
 

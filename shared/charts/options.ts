@@ -1,0 +1,218 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// ECharts options for the charts, from the data in series.ts. The website and the backend's
+// renderer use the same options; only the theme colours and sizes come from the caller.
+// Plain objects (no ECharts import), so this module has no dependencies.
+
+import type { Line, Timeline } from './series.ts'
+
+export interface ChartTheme {
+  text: string
+  muted: string
+  grid: string
+  background: string
+  palette: string[]
+}
+
+export interface ChartOptions {
+  theme: ChartTheme
+  // Off when the user prefers reduced motion, and for server rendering
+  animation?: boolean
+}
+
+// Names in tooltips come from players' data: tooltips are HTML, so escape them
+export const escapeHtml = (text: string): string =>
+  text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c)
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+// "15 Dec 2026, 03:20 UTC": the game runs on UTC
+export const formatUtc = (ms: number): string => {
+  const d = new Date(ms)
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`
+}
+
+export const formatTimeOfDay = (ms: number): string => {
+  const d = new Date(ms)
+  return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`
+}
+
+const base = ({ theme, animation = false }: ChartOptions) => ({
+  animation,
+  useUTC: true,
+  backgroundColor: theme.background,
+  color: theme.palette,
+  textStyle: { color: theme.text, fontFamily: 'Roboto, sans-serif' },
+  aria: { enabled: true },
+  legend: { type: 'scroll' as const, top: 0, textStyle: { color: theme.text }, pageTextStyle: { color: theme.text } },
+  tooltip: { confine: true }
+})
+
+const timeAxis = (theme: ChartTheme) => ({
+  type: 'time' as const,
+  axisLabel: { color: theme.muted, hideOverlap: true },
+  axisLine: { lineStyle: { color: theme.grid } },
+  splitLine: { show: true, lineStyle: { color: theme.grid, opacity: 0.5 } }
+})
+
+// Influence over time: one line per faction or system, gaps where it was absent
+export const influenceOption = (lines: Line[], options: ChartOptions) => {
+  const { theme } = options
+  const common = base(options)
+  return {
+    ...common,
+    tooltip: {
+      ...common.tooltip,
+      trigger: 'axis' as const,
+      formatter: (params: unknown) => {
+        const items = (Array.isArray(params) ? params : [params]) as {
+          seriesName: string
+          marker: string
+          value: [number, number | null]
+        }[]
+        const time = items[0]?.value[0]
+        const rows = items
+          .filter((i) => i.value[1] !== null)
+          .sort((a, b) => (b.value[1] ?? 0) - (a.value[1] ?? 0))
+          .map((i) => `${i.marker}${escapeHtml(i.seriesName)}: <b>${(i.value[1] ?? 0).toFixed(2)}%</b>`)
+        return [time === undefined ? '' : formatUtc(time), ...rows].join('<br>')
+      }
+    },
+    grid: { left: 8, right: 16, top: 48, bottom: 8, containLabel: true },
+    xAxis: timeAxis(theme),
+    yAxis: {
+      type: 'value' as const,
+      name: 'Influence',
+      nameTextStyle: { color: theme.muted },
+      axisLabel: { color: theme.muted, formatter: '{value}%' },
+      splitLine: { lineStyle: { color: theme.grid, opacity: 0.5 } }
+    },
+    series: lines.map((line) => ({
+      type: 'line' as const,
+      name: line.name,
+      data: line.points,
+      connectNulls: false,
+      symbolSize: 5,
+      emphasis: { focus: 'series' as const }
+    }))
+  }
+}
+
+// Height for a timeline: a band per row, taller for rows with several lanes
+export const timelineHeight = (timeline: Timeline): number =>
+  90 + timeline.rows.reduce((sum, row) => sum + 14 + 16 * (timeline.lanes[row] ?? 1), 0)
+
+interface RenderApi {
+  value: (dimension: number) => number
+  coord: (point: [number, number]) => [number, number]
+  size: (span: [number, number]) => [number, number]
+  style: () => Record<string, unknown>
+}
+
+// Periods (states or happiness) as bars along time, one series per value so the legend shows
+// each value's colour. label names a value (game names come from the caller).
+export const timelineOption = (
+  timeline: Timeline,
+  label: (value: string) => string,
+  // labelWidth: room for the row names, in pixels (less on a narrow screen)
+  options: ChartOptions & { labelWidth?: number }
+) => {
+  const { theme } = options
+  const common = base(options)
+  const values = [...new Set(timeline.periods.map((p) => p.value))].sort((a, b) => label(a).localeCompare(label(b)))
+  const rowIndex = new Map(timeline.rows.map((row, i) => [row, i]))
+  return {
+    ...common,
+    tooltip: {
+      ...common.tooltip,
+      trigger: 'item' as const,
+      formatter: (params: unknown) => {
+        const { seriesName, marker, value } = params as {
+          seriesName: string
+          marker: string
+          value: [number, number, number, number, number]
+        }
+        const row = timeline.rows[value[0]] ?? ''
+        return `${escapeHtml(row)}<br>${marker}<b>${escapeHtml(seriesName)}</b><br>${formatUtc(value[1])} – ${formatUtc(value[2])}`
+      }
+    },
+    grid: { left: 8, right: 16, top: 48, bottom: 8, containLabel: true },
+    xAxis: timeAxis(theme),
+    yAxis: {
+      type: 'category' as const,
+      data: timeline.rows,
+      inverse: true,
+      axisLabel: { color: theme.text, width: options.labelWidth ?? 180, overflow: 'truncate' as const },
+      axisLine: { lineStyle: { color: theme.grid } },
+      splitLine: { show: true, lineStyle: { color: theme.grid, opacity: 0.5 } }
+    },
+    series: values.map((value) => ({
+      type: 'custom' as const,
+      name: label(value),
+      clip: true,
+      encode: { x: [1, 2], y: 0 },
+      data: timeline.periods
+        .filter((p) => p.value === value)
+        .map((p) => [rowIndex.get(p.row) ?? 0, p.start, p.end, p.lane, timeline.lanes[p.row] ?? 1]),
+      renderItem: (_params: unknown, api: RenderApi) => {
+        const row = api.value(0)
+        const [x0, y] = api.coord([api.value(1), row])
+        const [x1] = api.coord([api.value(2), row])
+        const band = api.size([0, 1])[1] * 0.8
+        const lanes = api.value(4)
+        const height = band / lanes
+        return {
+          type: 'rect',
+          shape: { x: x0, y: y - band / 2 + api.value(3) * height, width: Math.max(x1 - x0, 2), height: height - 1 },
+          style: api.style()
+        }
+      }
+    }))
+  }
+}
+
+const DAY = 24 * 60 * 60 * 1000
+
+// When each tick happened: the date along, the time of day (UTC) up
+export const tickOption = (points: [number, number][], options: ChartOptions) => {
+  const { theme } = options
+  const common = base(options)
+  return {
+    ...common,
+    legend: { show: false },
+    tooltip: {
+      ...common.tooltip,
+      trigger: 'item' as const,
+      formatter: (params: unknown) => `Tick: <b>${formatUtc((params as { value: [number, number] }).value[0])}</b>`
+    },
+    grid: { left: 8, right: 16, top: 24, bottom: 8, containLabel: true },
+    xAxis: timeAxis(theme),
+    yAxis: {
+      type: 'value' as const,
+      name: 'Time (UTC)',
+      nameTextStyle: { color: theme.muted },
+      min: 0,
+      max: DAY,
+      interval: DAY / 6,
+      // The top of the axis is the end of the day
+      axisLabel: { color: theme.muted, formatter: (ms: number) => (ms >= DAY ? '24:00' : formatTimeOfDay(ms)) },
+      splitLine: { lineStyle: { color: theme.grid, opacity: 0.5 } }
+    },
+    series: [{ type: 'line' as const, name: 'Tick', data: points, symbolSize: 6 }]
+  }
+}

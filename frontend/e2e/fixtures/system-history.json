@@ -1,0 +1,931 @@
+{
+  "docs": [
+    {
+      "_id": "6b2701f9864ee4e985ee35b0",
+      "system_address": "3932277478106",
+      "__v": 0,
+      "name": "Shinrarta Dezhra",
+      "name_lower": "shinrarta dezhra",
+      "primary_economy": "$economy_hightech;",
+      "secondary_economy": "$economy_industrial;",
+      "x": 55.71875,
+      "y": 17.59375,
+      "z": 27.15625,
+      "allegiance": "pilotsfederation",
+      "conflicts": [],
+      "controlling_minor_faction": "pilots' federation local branch",
+      "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
+      "controlling_minor_faction_id": null,
+      "factions": [
+        {
+          "faction_id": "6b2701f9864ee4e985ee35b1",
+          "name": "Fire Lotus Coalition",
+          "name_lower": "fire lotus coalition",
+          "faction_details": {
+            "_id": "6b2701f9864ee4e985ee35b1",
+            "name_lower": "fire lotus coalition",
+            "__v": 0,
+            "allegiance": "independent",
+            "government": "anarchy",
+            "name": "Fire Lotus Coalition",
+            "faction_presence": {
+              "system_name": "Shinrarta Dezhra",
+              "system_name_lower": "shinrarta dezhra",
+              "system_id": "6b2701f9864ee4e985ee35b0",
+              "state": "none",
+              "influence": 0.136273,
+              "happiness": "$faction_happinessband2;",
+              "active_states": [],
+              "pending_states": [
+                {
+                  "state": "expansion",
+                  "trend": 0
+                }
+              ],
+              "recovering_states": [],
+              "conflicts": [],
+              "updated_at": "2026-12-20T10:07:43.000Z"
+            },
+            "updated_at": "2026-12-20T10:07:43.000Z"
+          }
+        },
+        {
+          "faction_id": "6b2701f9864ee4e985ee35b2",
+          "name": "Sorbago Mastopolos Mining Inc",
+          "name_lower": "sorbago mastopolos mining inc",
+          "faction_details": {
+            "_id": "6b2701f9864ee4e985ee35b2",
+            "name_lower": "sorbago mastopolos mining inc",
+            "__v": 0,
+            "allegiance": "empire",
+            "government": "patronage",
+            "name": "Sorbago Mastopolos Mining Inc",
+            "faction_presence": {
+              "system_name": "Shinrarta Dezhra",
+              "system_name_lower": "shinrarta dezhra",
+              "system_id": "6b2701f9864ee4e985ee35b0",
+              "state": "none",
+              "influence": 0.143287,
+              "happiness": "$faction_happinessband2;",
+              "active_states": [],
+              "pending_states": [],
+              "recovering_states": [],
+              "conflicts": [],
+              "updated_at": "2026-12-20T10:07:43.000Z"
+            },
+            "updated_at": "2026-12-20T10:07:43.000Z"
+          }
+        },
+        {
+          "faction_id": "6b2701f9864ee4e985ee35b3",
+          "name": "LTT 4487 Industry",
+          "name_lower": "ltt 4487 industry",
+          "faction_details": {
+            "_id": "6b2701f9864ee4e985ee35b3",
+            "name_lower": "ltt 4487 industry",
+            "__v": 0,
+            "allegiance": "federation",
+            "government": "corporate",
+            "name": "LTT 4487 Industry",
+            "faction_presence": {
+              "system_name": "Shinrarta Dezhra",
+              "system_name_lower": "shinrarta dezhra",
+              "system_id": "6b2701f9864ee4e985ee35b0",
+              "state": "none",
+              "influence": 0.124248,
+              "happiness": "$faction_happinessband2;",
+              "active_states": [],
+              "pending_states": [],
+              "recovering_states": [],
+              "conflicts": [],
+              "updated_at": "2026-12-20T10:07:43.000Z"
+            },
+            "updated_at": "2026-12-20T10:07:43.000Z"
+          }
+        },
+        {
+          "faction_id": "6b2701f9864ee4e985ee35b4",
+          "name": "Future of Arro Naga",
+          "name_lower": "future of arro naga",
+          "faction_details": {
+            "_id": "6b2701f9864ee4e985ee35b4",
+            "name_lower": "future of arro naga",
+            "__v": 0,
+            "allegiance": "federation",
+            "government": "democracy",
+            "name": "Future of Arro Naga",
+            "faction_presence": {
+              "system_name": "Shinrarta Dezhra",
+              "system_name_lower": "shinrarta dezhra",
+              "system_id": "6b2701f9864ee4e985ee35b0",
+              "state": "boom",
+              "influence": 0.174349,
+              "happiness": "none",
+              "active_states": [
+                {
+                  "state": "boom"
+                }
+              ],
+              "pending_states": [],
+              "recovering_states": [],
+              "conflicts": [],
+              "updated_at": "2026-12-20T09:35:54.000Z"
+            },
+            "updated_at": "2026-12-20T09:59:05.000Z"
+          }
+        },
+        {
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "name": "The Dark Wheel",
+          "name_lower": "the dark wheel",
+          "faction_details": {
+            "_id": "6b2701f4864ee4e985ee359b",
+            "name_lower": "the dark wheel",
+            "__v": 0,
+            "allegiance": "independent",
+            "government": "democracy",
+            "name": "The Dark Wheel",
+            "faction_presence": {
+              "system_name": "Shinrarta Dezhra",
+              "system_name_lower": "shinrarta dezhra",
+              "system_id": "6b2701f9864ee4e985ee35b0",
+              "state": "drought",
+              "influence": 0.155311,
+              "happiness": "$faction_happinessband2;",
+              "active_states": [],
+              "pending_states": [
+                {
+                  "state": "expansion",
+                  "trend": 0
+                }
+              ],
+              "recovering_states": [],
+              "conflicts": [],
+              "updated_at": "2026-12-20T05:04:13.000Z"
+            },
+            "updated_at": "2026-12-20T10:08:25.000Z"
+          }
+        },
+        {
+          "faction_id": "6b2701f9864ee4e985ee35b5",
+          "name": "Gallant Investment Brokers",
+          "name_lower": "gallant investment brokers",
+          "faction_details": {
+            "_id": "6b2701f9864ee4e985ee35b5",
+            "name_lower": "gallant investment brokers",
+            "__v": 0,
+            "allegiance": "independent",
+            "government": "corporate",
+            "name": "Gallant Investment Brokers",
+            "faction_presence": {
+              "system_name": "Shinrarta Dezhra",
+              "system_name_lower": "shinrarta dezhra",
+              "system_id": "6b2701f9864ee4e985ee35b0",
+              "state": "none",
+              "influence": 0.132265,
+              "happiness": "$faction_happinessband2;",
+              "active_states": [],
+              "pending_states": [],
+              "recovering_states": [],
+              "conflicts": [],
+              "updated_at": "2026-12-20T10:07:43.000Z"
+            },
+            "updated_at": "2026-12-20T10:07:43.000Z"
+          }
+        },
+        {
+          "faction_id": "6b2701f9864ee4e985ee35b6",
+          "name": "Los Chupacabras",
+          "name_lower": "los chupacabras",
+          "faction_details": {
+            "_id": "6b2701f9864ee4e985ee35b6",
+            "name_lower": "los chupacabras",
+            "__v": 0,
+            "allegiance": "independent",
+            "government": "prisoncolony",
+            "name": "Los Chupacabras",
+            "faction_presence": {
+              "system_name": "Shinrarta Dezhra",
+              "system_name_lower": "shinrarta dezhra",
+              "system_id": "6b2701f9864ee4e985ee35b0",
+              "state": "none",
+              "influence": 0.134269,
+              "happiness": "none",
+              "active_states": [],
+              "pending_states": [],
+              "recovering_states": [],
+              "conflicts": [],
+              "updated_at": "2026-12-20T01:52:28.000Z"
+            },
+            "updated_at": "2026-12-20T10:07:18.000Z"
+          }
+        }
+      ],
+      "government": "$government_democracy;",
+      "name_aliases": [],
+      "population": 85287324,
+      "security": "$system_security_high;",
+      "state": "none",
+      "updated_at": "2026-12-20T10:07:43.000Z",
+      "history": [
+        {
+          "_id": "6b2701f94c7db50c794499d9",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "government": "$government_democracy;",
+          "allegiance": "pilotsfederation",
+          "state": "none",
+          "security": "$system_security_high;",
+          "population": 85287324,
+          "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
+          "controlling_minor_faction": "pilots' federation local branch",
+          "controlling_minor_faction_id": null,
+          "factions": [
+            {
+              "name": "Fire Lotus Coalition",
+              "name_lower": "fire lotus coalition",
+              "faction_id": "6b2701f9864ee4e985ee35b1"
+            },
+            {
+              "name": "Sorbago Mastopolos Mining Inc",
+              "name_lower": "sorbago mastopolos mining inc",
+              "faction_id": "6b2701f9864ee4e985ee35b2"
+            },
+            {
+              "name": "LTT 4487 Industry",
+              "name_lower": "ltt 4487 industry",
+              "faction_id": "6b2701f9864ee4e985ee35b3"
+            },
+            {
+              "name": "Future of Arro Naga",
+              "name_lower": "future of arro naga",
+              "faction_id": "6b2701f9864ee4e985ee35b4"
+            },
+            {
+              "name": "The Dark Wheel",
+              "name_lower": "the dark wheel",
+              "faction_id": "6b2701f4864ee4e985ee359b"
+            },
+            {
+              "name": "Gallant Investment Brokers",
+              "name_lower": "gallant investment brokers",
+              "faction_id": "6b2701f9864ee4e985ee35b5"
+            },
+            {
+              "name": "Los Chupacabras",
+              "name_lower": "los chupacabras",
+              "faction_id": "6b2701f9864ee4e985ee35b6"
+            }
+          ],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c794499db",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "government": "$government_democracy;",
+          "allegiance": "pilotsfederation",
+          "state": "none",
+          "security": "$system_security_high;",
+          "population": 85287324,
+          "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
+          "controlling_minor_faction": "pilots' federation local branch",
+          "controlling_minor_faction_id": null,
+          "factions": [
+            {
+              "name": "Fire Lotus Coalition",
+              "name_lower": "fire lotus coalition",
+              "faction_id": "6b2701f9864ee4e985ee35b1"
+            },
+            {
+              "name": "Sorbago Mastopolos Mining Inc",
+              "name_lower": "sorbago mastopolos mining inc",
+              "faction_id": "6b2701f9864ee4e985ee35b2"
+            },
+            {
+              "name": "LTT 4487 Industry",
+              "name_lower": "ltt 4487 industry",
+              "faction_id": "6b2701f9864ee4e985ee35b3"
+            },
+            {
+              "name": "Future of Arro Naga",
+              "name_lower": "future of arro naga",
+              "faction_id": "6b2701f9864ee4e985ee35b4"
+            },
+            {
+              "name": "The Dark Wheel",
+              "name_lower": "the dark wheel",
+              "faction_id": "6b2701f4864ee4e985ee359b"
+            },
+            {
+              "name": "Gallant Investment Brokers",
+              "name_lower": "gallant investment brokers",
+              "faction_id": "6b2701f9864ee4e985ee35b5"
+            },
+            {
+              "name": "Los Chupacabras",
+              "name_lower": "los chupacabras",
+              "faction_id": "6b2701f9864ee4e985ee35b6"
+            }
+          ],
+          "conflicts": [],
+          "__v": 0
+        }
+      ],
+      "faction_history": [
+        {
+          "_id": "6b2701f94c7db50c794499e2",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b1",
+          "faction_name": "Fire Lotus Coalition",
+          "faction_name_lower": "fire lotus coalition",
+          "state": "none",
+          "influence": 0.136273,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c794499e5",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b1",
+          "faction_name": "Fire Lotus Coalition",
+          "faction_name_lower": "fire lotus coalition",
+          "state": "none",
+          "influence": 0.136273,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c794499eb",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b2",
+          "faction_name": "Sorbago Mastopolos Mining Inc",
+          "faction_name_lower": "sorbago mastopolos mining inc",
+          "state": "none",
+          "influence": 0.143287,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c794499ed",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b2",
+          "faction_name": "Sorbago Mastopolos Mining Inc",
+          "faction_name_lower": "sorbago mastopolos mining inc",
+          "state": "none",
+          "influence": 0.143287,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c794499f3",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b3",
+          "faction_name": "LTT 4487 Industry",
+          "faction_name_lower": "ltt 4487 industry",
+          "state": "none",
+          "influence": 0.124248,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c794499f5",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b3",
+          "faction_name": "LTT 4487 Industry",
+          "faction_name_lower": "ltt 4487 industry",
+          "state": "none",
+          "influence": 0.124248,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c794499fb",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b4",
+          "faction_name": "Future of Arro Naga",
+          "faction_name_lower": "future of arro naga",
+          "state": "boom",
+          "influence": 0.174349,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c794499fd",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b4",
+          "faction_name": "Future of Arro Naga",
+          "faction_name_lower": "future of arro naga",
+          "state": "boom",
+          "influence": 0.174349,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c79449a03",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "state": "none",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c79449a05",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "state": "none",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c79449a0b",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b5",
+          "faction_name": "Gallant Investment Brokers",
+          "faction_name_lower": "gallant investment brokers",
+          "state": "none",
+          "influence": 0.132265,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c79449a0d",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b5",
+          "faction_name": "Gallant Investment Brokers",
+          "faction_name_lower": "gallant investment brokers",
+          "state": "none",
+          "influence": 0.132265,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c79449a13",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b6",
+          "faction_name": "Los Chupacabras",
+          "faction_name_lower": "los chupacabras",
+          "state": "none",
+          "influence": 0.134269,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c79449a15",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f9864ee4e985ee35b6",
+          "faction_name": "Los Chupacabras",
+          "faction_name_lower": "los chupacabras",
+          "state": "none",
+          "influence": 0.134269,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b27031550a6ca12ad503020",
+          "updated_at": "2026-12-19T22:20:09.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "state": "boom",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2704b850a6ca12ad506dc4",
+          "updated_at": "2026-12-19T22:27:14.000Z",
+          "updated_by": "EDDN",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "state": "outbreak",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2707a7039564d814603061",
+          "faction_id": "6b2701f9864ee4e985ee35b6",
+          "faction_name": "Los Chupacabras",
+          "faction_name_lower": "los chupacabras",
+          "updated_at": "2026-12-19T22:39:45.000Z",
+          "updated_by": "EDDN",
+          "state": "war",
+          "influence": 0.134269,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b270a16039564d814607973",
+          "faction_id": "6b2701f9864ee4e985ee35b4",
+          "faction_name": "Future of Arro Naga",
+          "faction_name_lower": "future of arro naga",
+          "updated_at": "2026-12-19T22:48:24.000Z",
+          "updated_by": "EDDN",
+          "state": "boom",
+          "influence": 0.174349,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b270a16039564d814607978",
+          "faction_id": "6b2701f9864ee4e985ee35b6",
+          "faction_name": "Los Chupacabras",
+          "faction_name_lower": "los chupacabras",
+          "updated_at": "2026-12-19T22:48:24.000Z",
+          "updated_by": "EDDN",
+          "state": "none",
+          "influence": 0.134269,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b27184e1cf66078b2071242",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "updated_at": "2026-12-19T23:49:47.000Z",
+          "updated_by": "EDDN",
+          "state": "war",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b271c161cf66078b2071b27",
+          "faction_id": "6b2701f9864ee4e985ee35b6",
+          "faction_name": "Los Chupacabras",
+          "faction_name_lower": "los chupacabras",
+          "updated_at": "2026-12-20T00:06:55.000Z",
+          "updated_by": "EDDN",
+          "state": "civilliberty",
+          "influence": 0.134269,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2722ef047cfa7ee1665795",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "updated_at": "2026-12-20T00:36:09.000Z",
+          "updated_by": "EDDN",
+          "state": "none",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b272586047cfa7ee1665d97",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "updated_at": "2026-12-20T00:45:31.000Z",
+          "updated_by": "EDDN",
+          "state": "boom",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband1;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b272967bb0cd4b4692dd620",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "updated_at": "2026-12-20T01:03:41.000Z",
+          "updated_by": "EDDN",
+          "state": "boom",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b272b9793222e24bf4c66b8",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "updated_at": "2026-12-20T01:13:05.000Z",
+          "updated_by": "EDDN",
+          "state": "war",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b272e0a93222e24bf4c6c11",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "updated_at": "2026-12-20T01:23:32.000Z",
+          "updated_by": "EDDN",
+          "state": "publicholiday",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband1;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b27319293222e24bf4c72e5",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "updated_at": "2026-12-20T01:38:34.000Z",
+          "updated_by": "EDDN",
+          "state": "outbreak",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2734d63522dec6b078697a",
+          "faction_id": "6b2701f9864ee4e985ee35b6",
+          "faction_name": "Los Chupacabras",
+          "faction_name_lower": "los chupacabras",
+          "updated_at": "2026-12-20T01:52:28.000Z",
+          "updated_by": "EDDN",
+          "state": "none",
+          "influence": 0.134269,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2752cb0c995455a704df28",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "updated_at": "2026-12-20T04:00:21.000Z",
+          "updated_by": "EDDN",
+          "state": "civilliberty",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2761c30c995455a704f637",
+          "faction_id": "6b2701f4864ee4e985ee359b",
+          "faction_name": "The Dark Wheel",
+          "faction_name_lower": "the dark wheel",
+          "updated_at": "2026-12-20T05:04:13.000Z",
+          "updated_by": "EDDN",
+          "state": "drought",
+          "influence": 0.155311,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b2799570c995455a7053c02",
+          "faction_id": "6b2701f9864ee4e985ee35b4",
+          "faction_name": "Future of Arro Naga",
+          "faction_name_lower": "future of arro naga",
+          "updated_at": "2026-12-20T09:01:20.000Z",
+          "updated_by": "EDDN",
+          "state": "boom",
+          "influence": 0.174349,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        },
+        {
+          "_id": "6b27a1700c995455a7054875",
+          "faction_id": "6b2701f9864ee4e985ee35b4",
+          "faction_name": "Future of Arro Naga",
+          "faction_name_lower": "future of arro naga",
+          "updated_at": "2026-12-20T09:35:54.000Z",
+          "updated_by": "EDDN",
+          "state": "boom",
+          "influence": 0.174349,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "__v": 0
+        }
+      ]
+    }
+  ],
+  "total": 1,
+  "limit": 10,
+  "page": 1,
+  "pages": 1,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": false,
+  "prevPage": null,
+  "nextPage": null
+}

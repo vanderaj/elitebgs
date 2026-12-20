@@ -1,0 +1,5958 @@
+{
+  "docs": [
+    {
+      "_id": "6b2701f9864ee4e985ee35b1",
+      "name_lower": "fire lotus coalition",
+      "__v": 0,
+      "allegiance": "independent",
+      "government": "anarchy",
+      "name": "Fire Lotus Coalition",
+      "faction_presence": [
+        {
+          "system_name": "Shinrarta Dezhra",
+          "system_name_lower": "shinrarta dezhra",
+          "system_id": "6b2701f9864ee4e985ee35b0",
+          "state": "none",
+          "influence": 0.136273,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T10:07:43.000Z"
+        },
+        {
+          "system_name": "Exphiay",
+          "system_name_lower": "exphiay",
+          "system_id": "6b270440864ee4e985ee4624",
+          "state": "war",
+          "influence": 0.198789,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [
+            {
+              "state": "outbreak",
+              "trend": 0
+            }
+          ],
+          "conflicts": [
+            {
+              "type": "war",
+              "status": "active",
+              "opponent_name": "Exphiay for Equality",
+              "opponent_name_lower": "exphiay for equality",
+              "opponent_faction_id": "6b2702d4864ee4e985ee39d4",
+              "station_id": "6b270450864ee4e985ee464e",
+              "stake": "Worlidge Hub",
+              "stake_lower": "worlidge hub",
+              "days_won": 3
+            }
+          ],
+          "updated_at": "2026-12-20T09:39:16.000Z"
+        },
+        {
+          "system_name": "Rosette Sector TJ-Q b5-1",
+          "system_name_lower": "rosette sector tj-q b5-1",
+          "system_id": "6b270521864ee4e985ee4a0f",
+          "state": "war",
+          "influence": 0.18981,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [
+            {
+              "type": "war",
+              "status": "active",
+              "opponent_name": "Orion's Guardians",
+              "opponent_name_lower": "orion's guardians",
+              "opponent_faction_id": "6b2701f8864ee4e985ee35ae",
+              "station_id": null,
+              "stake": "Cockrell City",
+              "stake_lower": "cockrell city",
+              "days_won": 1
+            }
+          ],
+          "updated_at": "2026-12-19T22:28:58.000Z"
+        },
+        {
+          "system_name": "Swoilz BG-X b5-0",
+          "system_name_lower": "swoilz bg-x b5-0",
+          "system_id": "6b270569864ee4e985ee4aea",
+          "state": "retreat",
+          "influence": 0.015306,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "retreat"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-19T23:17:19.000Z"
+        },
+        {
+          "system_name": "Col 285 Sector UO-G a40-1",
+          "system_name_lower": "col 285 sector uo-g a40-1",
+          "system_id": "6b2707d2864ee4e985ee5263",
+          "state": "none",
+          "influence": 0.153,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-19T22:40:28.000Z"
+        },
+        {
+          "system_name": "Swoilz XZ-Y b4-0",
+          "system_name_lower": "swoilz xz-y b4-0",
+          "system_id": "6b270830864ee4e985ee5366",
+          "state": "war",
+          "influence": 0.322,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [
+            {
+              "type": "war",
+              "status": "active",
+              "opponent_name": "Mors Universalis Demolition Division",
+              "opponent_name_lower": "mors universalis demolition division",
+              "opponent_faction_id": "6b2702e6864ee4e985ee3a49",
+              "station_id": "6b270b6c864ee4e985ee6a81",
+              "stake": "Possum Kingdom",
+              "stake_lower": "possum kingdom",
+              "days_won": 0
+            }
+          ],
+          "updated_at": "2026-12-19T23:41:21.000Z"
+        },
+        {
+          "system_name": "Pegasi Sector MJ-N a8-3",
+          "system_name_lower": "pegasi sector mj-n a8-3",
+          "system_id": "6b270acd864ee4e985ee6984",
+          "state": "boom",
+          "influence": 0.464677,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T00:53:45.000Z"
+        },
+        {
+          "system_name": "Swoilz YK-X b5-0",
+          "system_name_lower": "swoilz yk-x b5-0",
+          "system_id": "6b270e07864ee4e985ee735e",
+          "state": "war",
+          "influence": 0.623377,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-19T23:11:27.000Z"
+        },
+        {
+          "system_name": "Sorbago",
+          "system_name_lower": "sorbago",
+          "system_id": "6b270ef0864ee4e985ee8515",
+          "state": "none",
+          "influence": 0.426573,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T08:01:37.000Z"
+        },
+        {
+          "system_name": "Soul Sector IR-W d1-34",
+          "system_name_lower": "soul sector ir-w d1-34",
+          "system_id": "6b270fe2864ee4e985ee86dd",
+          "state": "none",
+          "influence": 0.152,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-19T23:14:51.000Z"
+        },
+        {
+          "system_name": "Swoilz CB-X b5-1",
+          "system_name_lower": "swoilz cb-x b5-1",
+          "system_id": "6b2710b9864ee4e985ee883e",
+          "state": "investment",
+          "influence": 0.866867,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "investment"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T09:03:59.000Z"
+        },
+        {
+          "system_name": "Swoilz MS-Y c2-3",
+          "system_name_lower": "swoilz ms-y c2-3",
+          "system_id": "6b271139864ee4e985ee8926",
+          "state": "none",
+          "influence": 0.596,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T01:18:11.000Z"
+        },
+        {
+          "system_name": "HIP 14052",
+          "system_name_lower": "hip 14052",
+          "system_id": "6b271166864ee4e985ee8994",
+          "state": "none",
+          "influence": 0.56986,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T03:09:41.000Z"
+        },
+        {
+          "system_name": "Swoilz MS-Y c2-4",
+          "system_name_lower": "swoilz ms-y c2-4",
+          "system_id": "6b2713149118d6590e4d8c41",
+          "state": "none",
+          "influence": 0.43487,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T01:03:27.000Z"
+        },
+        {
+          "system_name": "Swoilz SD-A d1-3",
+          "system_name_lower": "swoilz sd-a d1-3",
+          "system_id": "6b2722079118d6590e4e58b8",
+          "state": "none",
+          "influence": 0.113,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T21:49:34.000Z"
+        },
+        {
+          "system_name": "Swoilz PI-A d1-13",
+          "system_name_lower": "swoilz pi-a d1-13",
+          "system_id": "6b2723809118d6590e4f030b",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-11-09T22:54:21.000Z"
+        },
+        {
+          "system_name": "Swoilz ON-Y c2-1",
+          "system_name_lower": "swoilz on-y c2-1",
+          "system_id": "6b2723dd9118d6590e4f211e",
+          "state": "none",
+          "influence": 0.56957,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-17T21:41:23.000Z"
+        },
+        {
+          "system_name": "Swoilz NS-Y c2-2",
+          "system_name_lower": "swoilz ns-y c2-2",
+          "system_id": "6b2726049118d6590e4fbae9",
+          "state": "none",
+          "influence": 0.596,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T21:59:38.000Z"
+        },
+        {
+          "system_name": "Byeia Eurk YN-K a118-0",
+          "system_name_lower": "byeia eurk yn-k a118-0",
+          "system_id": "6b2726829118d6590e4fd145",
+          "state": "none",
+          "influence": 0.539,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T00:51:22.000Z"
+        },
+        {
+          "system_name": "Swoilz FM-V b6-0",
+          "system_name_lower": "swoilz fm-v b6-0",
+          "system_id": "6b2729b59118d6590e509532",
+          "state": "war",
+          "influence": 0.342657,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T01:13:02.000Z"
+        },
+        {
+          "system_name": "Swoilz SD-A d1-22",
+          "system_name_lower": "swoilz sd-a d1-22",
+          "system_id": "6b2729f89118d6590e50c7d4",
+          "state": "none",
+          "influence": 0.586,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-16T13:30:14.000Z"
+        },
+        {
+          "system_name": "Swoilz WZ-Y b4-0",
+          "system_name_lower": "swoilz wz-y b4-0",
+          "system_id": "6b272a339118d6590e50fe84",
+          "state": "retreat",
+          "influence": 0.534861,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T21:57:49.000Z"
+        },
+        {
+          "system_name": "Synuefe ZG-Z b47-0",
+          "system_name_lower": "synuefe zg-z b47-0",
+          "system_id": "6b272a479118d6590e510fa0",
+          "state": "war",
+          "influence": 0.497503,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T10:28:22.000Z"
+        },
+        {
+          "system_name": "Swoilz OE-Y b5-0",
+          "system_name_lower": "swoilz oe-y b5-0",
+          "system_id": "6b272a609118d6590e5122c4",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-11-09T22:47:21.000Z"
+        },
+        {
+          "system_name": "Swoilz TK-W b6-0",
+          "system_name_lower": "swoilz tk-w b6-0",
+          "system_id": "6b272a619118d6590e512392",
+          "state": "none",
+          "influence": 0.154,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-09T23:59:45.000Z"
+        },
+        {
+          "system_name": "Swoilz IS-T b7-0",
+          "system_name_lower": "swoilz is-t b7-0",
+          "system_id": "6b272a639118d6590e512565",
+          "state": "war",
+          "influence": 0.069,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-14T13:53:15.000Z"
+        },
+        {
+          "system_name": "Swoilz AG-X b5-0",
+          "system_name_lower": "swoilz ag-x b5-0",
+          "system_id": "6b272a6f9118d6590e512e58",
+          "state": "retreat",
+          "influence": 0.574,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-10T19:06:25.000Z"
+        },
+        {
+          "system_name": "Swoilz HH-V b6-0",
+          "system_name_lower": "swoilz hh-v b6-0",
+          "system_id": "6b272a719118d6590e513017",
+          "state": "none",
+          "influence": 0.079,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T01:49:32.000Z"
+        },
+        {
+          "system_name": "Swoilz GH-V b6-0",
+          "system_name_lower": "swoilz gh-v b6-0",
+          "system_id": "6b272a949118d6590e5145ae",
+          "state": "none",
+          "influence": 0.069,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-05T16:23:04.000Z"
+        },
+        {
+          "system_name": "Swoilz ZK-X b5-0",
+          "system_name_lower": "swoilz zk-x b5-0",
+          "system_id": "6b272a9f9118d6590e514cd5",
+          "state": "retreat",
+          "influence": 0.577,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T02:39:57.000Z"
+        },
+        {
+          "system_name": "Swoilz AL-X b5-0",
+          "system_name_lower": "swoilz al-x b5-0",
+          "system_id": "6b272aa29118d6590e514e72",
+          "state": "war",
+          "influence": 0.602,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-16T23:19:53.000Z"
+        },
+        {
+          "system_name": "Swoilz EM-V b6-0",
+          "system_name_lower": "swoilz em-v b6-0",
+          "system_id": "6b272ab49118d6590e515bd6",
+          "state": "none",
+          "influence": 0.154,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-17T12:26:47.000Z"
+        },
+        {
+          "system_name": "Swoilz PI-A d1-22",
+          "system_name_lower": "swoilz pi-a d1-22",
+          "system_id": "6b272ae79118d6590e518004",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-11-09T23:16:15.000Z"
+        },
+        {
+          "system_name": "Swoilz SD-A d1-20",
+          "system_name_lower": "swoilz sd-a d1-20",
+          "system_id": "6b272aec9118d6590e5183d9",
+          "state": "war",
+          "influence": 0.321037,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "investment",
+              "trend": 0
+            },
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T12:50:46.000Z"
+        },
+        {
+          "system_name": "Swoilz ON-Y c2-3",
+          "system_name_lower": "swoilz on-y c2-3",
+          "system_id": "6b272b449118d6590e51c6f0",
+          "state": "war",
+          "influence": 0.175175,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T13:06:53.000Z"
+        },
+        {
+          "system_name": "Soul Sector IR-W d1-27",
+          "system_name_lower": "soul sector ir-w d1-27",
+          "system_id": "6b272b959118d6590e51ff9c",
+          "state": "none",
+          "influence": 0.128,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T19:46:10.000Z"
+        },
+        {
+          "system_name": "Dumbbell Sector DL-Y d33",
+          "system_name_lower": "dumbbell sector dl-y d33",
+          "system_id": "6b272b9a9118d6590e5203e9",
+          "state": "none",
+          "influence": 0.062937,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-17T12:28:08.000Z"
+        },
+        {
+          "system_name": "Swoilz UO-W c3-4",
+          "system_name_lower": "swoilz uo-w c3-4",
+          "system_id": "6b272bef9118d6590e523df2",
+          "state": "none",
+          "influence": 0.239521,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-16T20:21:09.000Z"
+        },
+        {
+          "system_name": "Swoilz SD-A d1-35",
+          "system_name_lower": "swoilz sd-a d1-35",
+          "system_id": "6b272cdd9118d6590e52c9af",
+          "state": "none",
+          "influence": 0.6,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-17T13:51:42.000Z"
+        },
+        {
+          "system_name": "Soul Sector EL-Y d54",
+          "system_name_lower": "soul sector el-y d54",
+          "system_id": "6b272d629118d6590e531f97",
+          "state": "none",
+          "influence": 0.109,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-14T08:31:09.000Z"
+        },
+        {
+          "system_name": "Swoilz MS-Y c2-6",
+          "system_name_lower": "swoilz ms-y c2-6",
+          "system_id": "6b272dd39118d6590e536140",
+          "state": "none",
+          "influence": 0.526527,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-12T18:16:40.000Z"
+        },
+        {
+          "system_name": "Swoilz LS-Y c2-8",
+          "system_name_lower": "swoilz ls-y c2-8",
+          "system_id": "6b272e859118d6590e53b89f",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-11-09T22:30:31.000Z"
+        },
+        {
+          "system_name": "Swoilz ST-W c3-6",
+          "system_name_lower": "swoilz st-w c3-6",
+          "system_id": "6b272ea09118d6590e53c72b",
+          "state": "war",
+          "influence": 0.067932,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-14T13:52:00.000Z"
+        },
+        {
+          "system_name": "Swoilz MS-Y c2-8",
+          "system_name_lower": "swoilz ms-y c2-8",
+          "system_id": "6b272f2b9118d6590e54109d",
+          "state": "none",
+          "influence": 0.116,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T09:46:45.000Z"
+        },
+        {
+          "system_name": "Swoilz NS-Y c2-7",
+          "system_name_lower": "swoilz ns-y c2-7",
+          "system_id": "6b272fc09118d6590e545f32",
+          "state": "retreat",
+          "influence": 0.585586,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-15T23:30:27.000Z"
+        },
+        {
+          "system_name": "Synuefai MQ-N c23-9",
+          "system_name_lower": "synuefai mq-n c23-9",
+          "system_id": "6b27304e9118d6590e54ac71",
+          "state": "none",
+          "influence": 0.129,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-17T04:16:16.000Z"
+        },
+        {
+          "system_name": "Swoilz NS-Y c2-10",
+          "system_name_lower": "swoilz ns-y c2-10",
+          "system_id": "6b2730b99118d6590e54dfc0",
+          "state": "none",
+          "influence": 0.573,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T02:51:25.000Z"
+        },
+        {
+          "system_name": "Swoilz RT-W c3-8",
+          "system_name_lower": "swoilz rt-w c3-8",
+          "system_id": "6b2730fe9118d6590e550295",
+          "state": "none",
+          "influence": 0.07,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-11-28T07:37:32.000Z"
+        },
+        {
+          "system_name": "Swoilz FM-V b6-1",
+          "system_name_lower": "swoilz fm-v b6-1",
+          "system_id": "6b27322e9118d6590e5592e2",
+          "state": "war",
+          "influence": 0.223,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-17T23:02:30.000Z"
+        },
+        {
+          "system_name": "Swoilz BG-X b5-1",
+          "system_name_lower": "swoilz bg-x b5-1",
+          "system_id": "6b2734969118d6590e563661",
+          "state": "none",
+          "influence": 0.082752,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T02:15:51.000Z"
+        },
+        {
+          "system_name": "Swoilz KN-T b7-1",
+          "system_name_lower": "swoilz kn-t b7-1",
+          "system_id": "6b2734bd9118d6590e56494d",
+          "state": "none",
+          "influence": 0.07,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-02T22:22:49.000Z"
+        },
+        {
+          "system_name": "Swoilz EM-V b6-1",
+          "system_name_lower": "swoilz em-v b6-1",
+          "system_id": "6b2734c29118d6590e564bf1",
+          "state": "none",
+          "influence": 0.202595,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T12:39:33.000Z"
+        },
+        {
+          "system_name": "Swoilz YK-X b5-1",
+          "system_name_lower": "swoilz yk-x b5-1",
+          "system_id": "6b2735109118d6590e566c0b",
+          "state": "none",
+          "influence": 0.581419,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-10T02:37:13.000Z"
+        },
+        {
+          "system_name": "Swoilz WZ-Y b4-1",
+          "system_name_lower": "swoilz wz-y b4-1",
+          "system_id": "6b2735319118d6590e56772f",
+          "state": "retreat",
+          "influence": 0.6,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T03:25:02.000Z"
+        },
+        {
+          "system_name": "Hind Sector HL-X b1-1",
+          "system_name_lower": "hind sector hl-x b1-1",
+          "system_id": "6b27354a9118d6590e56810f",
+          "state": "war",
+          "influence": 0.187,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-17T05:14:47.000Z"
+        },
+        {
+          "system_name": "Synuefe YM-H d11-92",
+          "system_name_lower": "synuefe ym-h d11-92",
+          "system_id": "6b2735c69118d6590e56b2dc",
+          "state": "none",
+          "influence": 0.28028,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-09T21:04:09.000Z"
+        },
+        {
+          "system_name": "Swoilz HH-V b6-1",
+          "system_name_lower": "swoilz hh-v b6-1",
+          "system_id": "6b2736049118d6590e56d22e",
+          "state": "none",
+          "influence": 0.210152,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T12:58:24.000Z"
+        },
+        {
+          "system_name": "Swoilz GH-V b6-1",
+          "system_name_lower": "swoilz gh-v b6-1",
+          "system_id": "6b2736539118d6590e56ecf4",
+          "state": "none",
+          "influence": 0.235,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T21:20:55.000Z"
+        },
+        {
+          "system_name": "Swoilz ZK-X b5-1",
+          "system_name_lower": "swoilz zk-x b5-1",
+          "system_id": "6b2736539118d6590e56ed3a",
+          "state": "none",
+          "influence": 0.606,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T21:58:33.000Z"
+        },
+        {
+          "system_name": "Dumbbell Sector DL-Y d96",
+          "system_name_lower": "dumbbell sector dl-y d96",
+          "system_id": "6b2736539118d6590e56ed67",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-11-26T21:25:46.000Z"
+        },
+        {
+          "system_name": "Swoilz HH-V b6-2",
+          "system_name_lower": "swoilz hh-v b6-2",
+          "system_id": "6b273c209118d6590e591ac2",
+          "state": "war",
+          "influence": 0.228,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T12:59:08.000Z"
+        },
+        {
+          "system_name": "Swoilz HX-G b2-2",
+          "system_name_lower": "swoilz hx-g b2-2",
+          "system_id": "6b273d139118d6590e5970f2",
+          "state": "none",
+          "influence": 0.6,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-17T22:51:43.000Z"
+        },
+        {
+          "system_name": "Swoilz VF-W b6-2",
+          "system_name_lower": "swoilz vf-w b6-2",
+          "system_id": "6b273d4e9118d6590e5985db",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-11-09T23:23:31.000Z"
+        },
+        {
+          "system_name": "Swoilz WP-X b5-2",
+          "system_name_lower": "swoilz wp-x b5-2",
+          "system_id": "6b273d4e9118d6590e5985ef",
+          "state": "none",
+          "influence": 0.140719,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-18T09:38:39.000Z"
+        },
+        {
+          "system_name": "Swoilz ZK-X b5-2",
+          "system_name_lower": "swoilz zk-x b5-2",
+          "system_id": "6b273dbd9118d6590e59a0cc",
+          "state": "none",
+          "influence": 0.11976,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-08T10:04:47.000Z"
+        },
+        {
+          "system_name": "Swoilz TK-W b6-2",
+          "system_name_lower": "swoilz tk-w b6-2",
+          "system_id": "6b273e5d9118d6590e59ce6b",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-11-20T09:01:41.000Z"
+        },
+        {
+          "system_name": "Swoilz XA-W b6-2",
+          "system_name_lower": "swoilz xa-w b6-2",
+          "system_id": "6b273fd59118d6590e5a31f9",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-11-23T17:51:35.000Z"
+        },
+        {
+          "system_name": "Swoilz YK-X b5-2",
+          "system_name_lower": "swoilz yk-x b5-2",
+          "system_id": "6b273fd69118d6590e5a3218",
+          "state": "none",
+          "influence": 0.18018,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-17T21:46:48.000Z"
+        },
+        {
+          "system_name": "Swoilz HX-G b2-3",
+          "system_name_lower": "swoilz hx-g b2-3",
+          "system_id": "6b27449f9118d6590e5b64e6",
+          "state": "boom",
+          "influence": 0.42957,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-09T21:36:09.000Z"
+        },
+        {
+          "system_name": "Synuefe AH-Z b47-3",
+          "system_name_lower": "synuefe ah-z b47-3",
+          "system_id": "6b2744a29118d6590e5b65f7",
+          "state": "bust",
+          "influence": 0.062062,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "bust"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [
+            {
+              "state": "pirateattack",
+              "trend": 0
+            }
+          ],
+          "conflicts": [],
+          "updated_at": "2026-12-14T04:20:25.000Z"
+        },
+        {
+          "system_name": "Col 285 Sector EE-W b16-4",
+          "system_name_lower": "col 285 sector ee-w b16-4",
+          "system_id": "6b27465c9118d6590e5bcd56",
+          "state": "none",
+          "influence": 0.08483,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T05:18:05.000Z"
+        },
+        {
+          "system_name": "Byeia Eurk QO-Z d13-282",
+          "system_name_lower": "byeia eurk qo-z d13-282",
+          "system_id": "6b27489b9118d6590e5c5ade",
+          "state": "none",
+          "influence": 0.395,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-15T19:49:06.000Z"
+        },
+        {
+          "system_name": "Praea Euq KL-P c5-34",
+          "system_name_lower": "praea euq kl-p c5-34",
+          "system_id": "6b2748bf9118d6590e5c6411",
+          "state": "none",
+          "influence": 0.128,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-08T22:40:24.000Z"
+        },
+        {
+          "system_name": "Wregoe ZF-Y b55-5",
+          "system_name_lower": "wregoe zf-y b55-5",
+          "system_id": "6b274eec9118d6590e5dc2a7",
+          "state": "none",
+          "influence": 0.134,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T08:52:40.000Z"
+        },
+        {
+          "system_name": "Col 285 Sector EE-W b16-6",
+          "system_name_lower": "col 285 sector ee-w b16-6",
+          "system_id": "6b27502e9118d6590e5df2b8",
+          "state": "none",
+          "influence": 0.374,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "boom",
+              "trend": 0
+            },
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T06:39:21.000Z"
+        },
+        {
+          "system_name": "Shui Wei Sector TU-O b6-7",
+          "system_name_lower": "shui wei sector tu-o b6-7",
+          "system_id": "6b2750c09118d6590e5e1bb7",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T05:23:31.000Z"
+        },
+        {
+          "system_name": "Synuefe ZG-Z b47-6",
+          "system_name_lower": "synuefe zg-z b47-6",
+          "system_id": "6b2750df9118d6590e5e231c",
+          "state": "none",
+          "influence": 0.195,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-13T15:05:28.000Z"
+        },
+        {
+          "system_name": "Thailooe YI-P a115-6",
+          "system_name_lower": "thailooe yi-p a115-6",
+          "system_id": "6b275afb9118d6590e5fab96",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-01T22:52:21.000Z"
+        },
+        {
+          "system_name": "Col 285 Sector JF-R a34-1",
+          "system_name_lower": "col 285 sector jf-r a34-1",
+          "system_id": "6b275dd99118d6590e60082e",
+          "state": "none",
+          "influence": 0.481294,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [
+            {
+              "state": "infrastructurefailure",
+              "trend": 0
+            }
+          ],
+          "conflicts": [],
+          "updated_at": "2026-12-11T19:41:47.000Z"
+        },
+        {
+          "system_name": "Rosette Sector LC-V c2-14",
+          "system_name_lower": "rosette sector lc-v c2-14",
+          "system_id": "6b2796fa9118d6590e604732",
+          "state": "none",
+          "influence": 0.6,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T08:51:16.000Z"
+        }
+      ],
+      "updated_at": "2026-12-20T10:07:43.000Z",
+      "history": [
+        {
+          "_id": "6b2701f94c7db50c794499e2",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "system": "Shinrarta Dezhra",
+          "system_lower": "shinrarta dezhra",
+          "system_id": "6b2701f9864ee4e985ee35b0",
+          "state": "none",
+          "influence": 0.136273,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2701f9864ee4e985ee35b0",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2701f94c7db50c794499e5",
+          "updated_at": "2026-12-19T22:15:30.000Z",
+          "updated_by": "EDDN",
+          "system": "Shinrarta Dezhra",
+          "system_lower": "shinrarta dezhra",
+          "system_id": "6b2701f9864ee4e985ee35b0",
+          "state": "none",
+          "influence": 0.136273,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2701f9864ee4e985ee35b0",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27044050a6ca12ad505d19",
+          "updated_at": "2026-12-19T22:25:14.000Z",
+          "updated_by": "EDDN",
+          "system": "Exphiay",
+          "system_lower": "exphiay",
+          "system_id": "6b270440864ee4e985ee4624",
+          "state": "war",
+          "influence": 0.198789,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [
+            {
+              "state": "outbreak",
+              "trend": 0
+            }
+          ],
+          "conflicts": [
+            {
+              "type": "war",
+              "status": "active",
+              "opponent_name": "Exphiay for Equality",
+              "opponent_name_lower": "exphiay for equality",
+              "opponent_faction_id": "6b2702d4864ee4e985ee39d4",
+              "station_id": null,
+              "stake": "Worlidge Hub",
+              "stake_lower": "worlidge hub",
+              "days_won": 3
+            }
+          ],
+          "systems": [
+            {
+              "system_id": "6b270440864ee4e985ee4624",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270440864ee4e985ee4624",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27052150a6ca12ad507bf7",
+          "updated_at": "2026-12-19T22:28:58.000Z",
+          "updated_by": "EDDN",
+          "system": "Rosette Sector TJ-Q b5-1",
+          "system_lower": "rosette sector tj-q b5-1",
+          "system_id": "6b270521864ee4e985ee4a0f",
+          "state": "war",
+          "influence": 0.18981,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [
+            {
+              "type": "war",
+              "status": "active",
+              "opponent_name": "Orion's Guardians",
+              "opponent_name_lower": "orion's guardians",
+              "opponent_faction_id": "6b2701f8864ee4e985ee35ae",
+              "station_id": null,
+              "stake": "Cockrell City",
+              "stake_lower": "cockrell city",
+              "days_won": 1
+            }
+          ],
+          "systems": [
+            {
+              "system_id": "6b270521864ee4e985ee4a0f",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270521864ee4e985ee4a0f",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270521864ee4e985ee4a0f",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b270569039564d8145fe000",
+          "updated_at": "2026-12-19T22:30:11.000Z",
+          "updated_by": "EDDN",
+          "system": "Swoilz BG-X b5-0",
+          "system_lower": "swoilz bg-x b5-0",
+          "system_id": "6b270569864ee4e985ee4aea",
+          "state": "retreat",
+          "influence": 0.015306,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "retreat"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b270569864ee4e985ee4aea",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270569864ee4e985ee4aea",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270569864ee4e985ee4aea",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b270569864ee4e985ee4aea",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2707d2039564d8146034e4",
+          "updated_at": "2026-12-19T22:40:28.000Z",
+          "updated_by": "EDDN",
+          "system": "Col 285 Sector UO-G a40-1",
+          "system_lower": "col 285 sector uo-g a40-1",
+          "system_id": "6b2707d2864ee4e985ee5263",
+          "state": "none",
+          "influence": 0.153,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2707d2864ee4e985ee5263",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2707d2864ee4e985ee5263",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2707d2864ee4e985ee5263",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2707d2864ee4e985ee5263",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2707d2864ee4e985ee5263",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b270830039564d814604186",
+          "updated_at": "2026-12-19T22:42:01.000Z",
+          "updated_by": "EDDN",
+          "system": "Swoilz XZ-Y b4-0",
+          "system_lower": "swoilz xz-y b4-0",
+          "system_id": "6b270830864ee4e985ee5366",
+          "state": "war",
+          "influence": 0.322,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [
+            {
+              "type": "war",
+              "status": "active",
+              "opponent_name": "Mors Universalis Demolition Division",
+              "opponent_name_lower": "mors universalis demolition division",
+              "opponent_faction_id": "6b2702e6864ee4e985ee3a49",
+              "station_id": null,
+              "stake": "Possum Kingdom",
+              "stake_lower": "possum kingdom",
+              "days_won": 0
+            }
+          ],
+          "systems": [
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b270acd039564d814609224",
+          "updated_at": "2026-12-19T22:53:10.000Z",
+          "updated_by": "EDDN",
+          "system": "Pegasi Sector MJ-N a8-3",
+          "system_lower": "pegasi sector mj-n a8-3",
+          "system_id": "6b270acd864ee4e985ee6984",
+          "state": "boom",
+          "influence": 0.464677,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b270acd864ee4e985ee6984",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270acd864ee4e985ee6984",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270acd864ee4e985ee6984",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b270acd864ee4e985ee6984",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b270acd864ee4e985ee6984",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b270acd864ee4e985ee6984",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b270acd864ee4e985ee6984",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b270bbb29be188b9950e76f",
+          "updated_at": "2026-12-19T22:57:02.000Z",
+          "updated_by": "EDDN",
+          "system": "Swoilz XZ-Y b4-0",
+          "system_lower": "swoilz xz-y b4-0",
+          "system_id": "6b270830864ee4e985ee5366",
+          "state": "war",
+          "influence": 0.322,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [
+            {
+              "type": "war",
+              "status": "active",
+              "opponent_name": "Mors Universalis Demolition Division",
+              "opponent_name_lower": "mors universalis demolition division",
+              "opponent_faction_id": "6b2702e6864ee4e985ee3a49",
+              "station_id": "6b270b6c864ee4e985ee6a81",
+              "stake": "Possum Kingdom",
+              "stake_lower": "possum kingdom",
+              "days_won": 0
+            }
+          ],
+          "systems": [
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b270830864ee4e985ee5366",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b270d8a1cf66078b206f3e0",
+          "updated_at": "2026-12-19T23:04:51.000Z",
+          "updated_by": "EDDN",
+          "system": "Exphiay",
+          "system_lower": "exphiay",
+          "system_id": "6b270440864ee4e985ee4624",
+          "state": "war",
+          "influence": 0.198789,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [
+            {
+              "state": "outbreak",
+              "trend": 0
+            }
+          ],
+          "conflicts": [
+            {
+              "type": "war",
+              "status": "active",
+              "opponent_name": "Exphiay for Equality",
+              "opponent_name_lower": "exphiay for equality",
+              "opponent_faction_id": "6b2702d4864ee4e985ee39d4",
+              "station_id": "6b270450864ee4e985ee464e",
+              "stake": "Worlidge Hub",
+              "stake_lower": "worlidge hub",
+              "days_won": 3
+            }
+          ],
+          "systems": [
+            {
+              "system_id": "6b270440864ee4e985ee4624",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270440864ee4e985ee4624",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270440864ee4e985ee4624",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b270440864ee4e985ee4624",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b270440864ee4e985ee4624",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b270440864ee4e985ee4624",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b270440864ee4e985ee4624",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b270e071cf66078b206f486",
+          "updated_at": "2026-12-19T23:06:56.000Z",
+          "updated_by": "EDDN",
+          "system": "Swoilz YK-X b5-0",
+          "system_lower": "swoilz yk-x b5-0",
+          "system_id": "6b270e07864ee4e985ee735e",
+          "state": "war",
+          "influence": 0.623377,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b270e07864ee4e985ee735e",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270e07864ee4e985ee735e",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270e07864ee4e985ee735e",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b270e07864ee4e985ee735e",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b270e07864ee4e985ee735e",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b270e07864ee4e985ee735e",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b270e07864ee4e985ee735e",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b270e07864ee4e985ee735e",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b270ef01cf66078b206f7c8",
+          "updated_at": "2026-12-19T23:10:48.000Z",
+          "updated_by": "EDDN",
+          "system": "Sorbago",
+          "system_lower": "sorbago",
+          "system_id": "6b270ef0864ee4e985ee8515",
+          "state": "none",
+          "influence": 0.406,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b270fe21cf66078b206fac4",
+          "updated_at": "2026-12-19T23:14:51.000Z",
+          "updated_by": "EDDN",
+          "system": "Soul Sector IR-W d1-34",
+          "system_lower": "soul sector ir-w d1-34",
+          "system_id": "6b270fe2864ee4e985ee86dd",
+          "state": "none",
+          "influence": 0.152,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b270fe2864ee4e985ee86dd",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270fe2864ee4e985ee86dd",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270fe2864ee4e985ee86dd",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b270fe2864ee4e985ee86dd",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b270fe2864ee4e985ee86dd",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b270fe2864ee4e985ee86dd",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b270fe2864ee4e985ee86dd",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b270fe2864ee4e985ee86dd",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2710b91cf66078b206fd35",
+          "updated_at": "2026-12-19T23:18:26.000Z",
+          "updated_by": "EDDN",
+          "system": "Swoilz CB-X b5-1",
+          "system_lower": "swoilz cb-x b5-1",
+          "system_id": "6b2710b9864ee4e985ee883e",
+          "state": "investment",
+          "influence": 0.833834,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "investment"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2711391cf66078b206fed1",
+          "updated_at": "2026-12-19T23:20:35.000Z",
+          "updated_by": "EDDN",
+          "system": "Swoilz MS-Y c2-3",
+          "system_lower": "swoilz ms-y c2-3",
+          "system_id": "6b271139864ee4e985ee8926",
+          "state": "none",
+          "influence": 0.596,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b271139864ee4e985ee8926",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b271139864ee4e985ee8926",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b271139864ee4e985ee8926",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b271139864ee4e985ee8926",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b271139864ee4e985ee8926",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b271139864ee4e985ee8926",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b271139864ee4e985ee8926",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b271139864ee4e985ee8926",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2711661cf66078b206ff81",
+          "updated_at": "2026-12-19T23:21:18.000Z",
+          "updated_by": "EDDN",
+          "system": "HIP 14052",
+          "system_lower": "hip 14052",
+          "system_id": "6b271166864ee4e985ee8994",
+          "state": "none",
+          "influence": 0.57984,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2713141cf66078b2070475",
+          "updated_at": "2026-12-19T23:28:28.000Z",
+          "updated_by": "EDDN",
+          "system": "Swoilz MS-Y c2-4",
+          "system_lower": "swoilz ms-y c2-4",
+          "system_id": "6b2713149118d6590e4d8c41",
+          "state": "none",
+          "influence": 0.43487,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2713149118d6590e4d8c41",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2713149118d6590e4d8c41",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2713149118d6590e4d8c41",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2713149118d6590e4d8c41",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2713149118d6590e4d8c41",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2713149118d6590e4d8c41",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2713149118d6590e4d8c41",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2713149118d6590e4d8c41",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27220727b15f3e397155ba",
+          "updated_at": "2026-12-18T21:49:34.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz SD-A d1-3",
+          "system_lower": "swoilz sd-a d1-3",
+          "system_id": "6b2722079118d6590e4e58b8",
+          "state": "none",
+          "influence": 0.113,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2722079118d6590e4e58b8",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2722079118d6590e4e58b8",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2722079118d6590e4e58b8",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2722079118d6590e4e58b8",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2722079118d6590e4e58b8",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2722079118d6590e4e58b8",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2722079118d6590e4e58b8",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2722079118d6590e4e58b8",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2723dde167851cdb1e4d0e",
+          "updated_at": "2026-12-17T21:41:23.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz ON-Y c2-1",
+          "system_lower": "swoilz on-y c2-1",
+          "system_id": "6b2723dd9118d6590e4f211e",
+          "state": "none",
+          "influence": 0.56957,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2723dd9118d6590e4f211e",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2723dd9118d6590e4f211e",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2723dd9118d6590e4f211e",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2723dd9118d6590e4f211e",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2723dd9118d6590e4f211e",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2723dd9118d6590e4f211e",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2723dd9118d6590e4f211e",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2723dd9118d6590e4f211e",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272604e167851cdb1e6d90",
+          "updated_at": "2026-12-18T21:59:38.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz NS-Y c2-2",
+          "system_lower": "swoilz ns-y c2-2",
+          "system_id": "6b2726049118d6590e4fbae9",
+          "state": "none",
+          "influence": 0.596,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2726049118d6590e4fbae9",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2726049118d6590e4fbae9",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2726049118d6590e4fbae9",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2726049118d6590e4fbae9",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2726049118d6590e4fbae9",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2726049118d6590e4fbae9",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2726049118d6590e4fbae9",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2726049118d6590e4fbae9",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272682047cfa7ee1666014",
+          "updated_at": "2026-12-20T00:51:22.000Z",
+          "updated_by": "EDDN",
+          "system": "Byeia Eurk YN-K a118-0",
+          "system_lower": "byeia eurk yn-k a118-0",
+          "system_id": "6b2726829118d6590e4fd145",
+          "state": "none",
+          "influence": 0.539,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2726829118d6590e4fd145",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2726829118d6590e4fd145",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2726829118d6590e4fd145",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2726829118d6590e4fd145",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2726829118d6590e4fd145",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2726829118d6590e4fd145",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2726829118d6590e4fd145",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2726829118d6590e4fd145",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2729b50e29641e38002faa",
+          "updated_at": "2026-12-18T01:13:02.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz FM-V b6-0",
+          "system_lower": "swoilz fm-v b6-0",
+          "system_id": "6b2729b59118d6590e509532",
+          "state": "war",
+          "influence": 0.342657,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2729b59118d6590e509532",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2729b59118d6590e509532",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2729b59118d6590e509532",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2729b59118d6590e509532",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2729b59118d6590e509532",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2729b59118d6590e509532",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2729b59118d6590e509532",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2729b59118d6590e509532",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2729f80e29641e380039a2",
+          "updated_at": "2026-12-16T13:30:14.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz SD-A d1-22",
+          "system_lower": "swoilz sd-a d1-22",
+          "system_id": "6b2729f89118d6590e50c7d4",
+          "state": "none",
+          "influence": 0.586,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2729f89118d6590e50c7d4",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2729f89118d6590e50c7d4",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2729f89118d6590e50c7d4",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2729f89118d6590e50c7d4",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2729f89118d6590e50c7d4",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2729f89118d6590e50c7d4",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2729f89118d6590e50c7d4",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2729f89118d6590e50c7d4",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272a33befb2e26ff405c13",
+          "updated_at": "2026-12-18T21:57:49.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz WZ-Y b4-0",
+          "system_lower": "swoilz wz-y b4-0",
+          "system_id": "6b272a339118d6590e50fe84",
+          "state": "retreat",
+          "influence": 0.534861,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272a339118d6590e50fe84",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272a339118d6590e50fe84",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272a339118d6590e50fe84",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272a339118d6590e50fe84",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272a339118d6590e50fe84",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272a339118d6590e50fe84",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272a339118d6590e50fe84",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272a339118d6590e50fe84",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272a48e68dab977b7ecfa7",
+          "updated_at": "2026-12-18T10:28:22.000Z",
+          "updated_by": "Spansh",
+          "system": "Synuefe ZG-Z b47-0",
+          "system_lower": "synuefe zg-z b47-0",
+          "system_id": "6b272a479118d6590e510fa0",
+          "state": "war",
+          "influence": 0.497503,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272a479118d6590e510fa0",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272a479118d6590e510fa0",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272a479118d6590e510fa0",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272a479118d6590e510fa0",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272a479118d6590e510fa0",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272a479118d6590e510fa0",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272a479118d6590e510fa0",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272a479118d6590e510fa0",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272a63e68dab977b7ed38a",
+          "updated_at": "2026-12-14T13:53:15.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz IS-T b7-0",
+          "system_lower": "swoilz is-t b7-0",
+          "system_id": "6b272a639118d6590e512565",
+          "state": "war",
+          "influence": 0.069,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272a639118d6590e512565",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272a639118d6590e512565",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272a639118d6590e512565",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272a639118d6590e512565",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272a639118d6590e512565",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272a639118d6590e512565",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272a639118d6590e512565",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272a639118d6590e512565",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272a6f97923e493cffa673",
+          "updated_at": "2026-12-10T19:06:25.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz AG-X b5-0",
+          "system_lower": "swoilz ag-x b5-0",
+          "system_id": "6b272a6f9118d6590e512e58",
+          "state": "retreat",
+          "influence": 0.574,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272a6f9118d6590e512e58",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272a6f9118d6590e512e58",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272a6f9118d6590e512e58",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272a6f9118d6590e512e58",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272a6f9118d6590e512e58",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272a6f9118d6590e512e58",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272a6f9118d6590e512e58",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272a6f9118d6590e512e58",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272a7197923e493cffa6bc",
+          "updated_at": "2026-12-18T01:49:32.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz HH-V b6-0",
+          "system_lower": "swoilz hh-v b6-0",
+          "system_id": "6b272a719118d6590e513017",
+          "state": "none",
+          "influence": 0.079,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272a719118d6590e513017",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272a719118d6590e513017",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272a719118d6590e513017",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272a719118d6590e513017",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272a719118d6590e513017",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272a719118d6590e513017",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272a719118d6590e513017",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272a719118d6590e513017",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272a9f80dea04014d1bc46",
+          "updated_at": "2026-12-18T02:39:57.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz ZK-X b5-0",
+          "system_lower": "swoilz zk-x b5-0",
+          "system_id": "6b272a9f9118d6590e514cd5",
+          "state": "retreat",
+          "influence": 0.577,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272a9f9118d6590e514cd5",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272a9f9118d6590e514cd5",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272a9f9118d6590e514cd5",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272a9f9118d6590e514cd5",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272a9f9118d6590e514cd5",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272a9f9118d6590e514cd5",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272a9f9118d6590e514cd5",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272a9f9118d6590e514cd5",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272aa280dea04014d1bc82",
+          "updated_at": "2026-12-16T23:19:53.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz AL-X b5-0",
+          "system_lower": "swoilz al-x b5-0",
+          "system_id": "6b272aa29118d6590e514e72",
+          "state": "war",
+          "influence": 0.602,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272aa29118d6590e514e72",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272aa29118d6590e514e72",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272aa29118d6590e514e72",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272aa29118d6590e514e72",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272aa29118d6590e514e72",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272aa29118d6590e514e72",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272aa29118d6590e514e72",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272aa29118d6590e514e72",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272ab4d402f78c43b8b180",
+          "updated_at": "2026-12-17T12:26:47.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz EM-V b6-0",
+          "system_lower": "swoilz em-v b6-0",
+          "system_id": "6b272ab49118d6590e515bd6",
+          "state": "none",
+          "influence": 0.154,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272ab49118d6590e515bd6",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272ab49118d6590e515bd6",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272ab49118d6590e515bd6",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272ab49118d6590e515bd6",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272ab49118d6590e515bd6",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272ab49118d6590e515bd6",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272ab49118d6590e515bd6",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272ab49118d6590e515bd6",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272aecd402f78c43b8b810",
+          "updated_at": "2026-12-18T12:50:46.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz SD-A d1-20",
+          "system_lower": "swoilz sd-a d1-20",
+          "system_id": "6b272aec9118d6590e5183d9",
+          "state": "war",
+          "influence": 0.321037,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "investment",
+              "trend": 0
+            },
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272aec9118d6590e5183d9",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272aec9118d6590e5183d9",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272aec9118d6590e5183d9",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272aec9118d6590e5183d9",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272aec9118d6590e5183d9",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272aec9118d6590e5183d9",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272aec9118d6590e5183d9",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272aec9118d6590e5183d9",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272b4497923e493cffc787",
+          "updated_at": "2026-12-18T13:06:53.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz ON-Y c2-3",
+          "system_lower": "swoilz on-y c2-3",
+          "system_id": "6b272b449118d6590e51c6f0",
+          "state": "war",
+          "influence": 0.175175,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272b449118d6590e51c6f0",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272b449118d6590e51c6f0",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272b449118d6590e51c6f0",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272b449118d6590e51c6f0",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272b449118d6590e51c6f0",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272b449118d6590e51c6f0",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272b449118d6590e51c6f0",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272b449118d6590e51c6f0",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272b96d402f78c43b8d2a7",
+          "updated_at": "2026-12-18T19:46:10.000Z",
+          "updated_by": "Spansh",
+          "system": "Soul Sector IR-W d1-27",
+          "system_lower": "soul sector ir-w d1-27",
+          "system_id": "6b272b959118d6590e51ff9c",
+          "state": "none",
+          "influence": 0.128,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272b959118d6590e51ff9c",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272b959118d6590e51ff9c",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272b959118d6590e51ff9c",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272b959118d6590e51ff9c",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272b959118d6590e51ff9c",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272b959118d6590e51ff9c",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272b959118d6590e51ff9c",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272b959118d6590e51ff9c",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272b9b97923e493cffd433",
+          "updated_at": "2026-12-17T12:28:08.000Z",
+          "updated_by": "Spansh",
+          "system": "Dumbbell Sector DL-Y d33",
+          "system_lower": "dumbbell sector dl-y d33",
+          "system_id": "6b272b9a9118d6590e5203e9",
+          "state": "none",
+          "influence": 0.062937,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272b9a9118d6590e5203e9",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272b9a9118d6590e5203e9",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272b9a9118d6590e5203e9",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272b9a9118d6590e5203e9",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272b9a9118d6590e5203e9",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272b9a9118d6590e5203e9",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272b9a9118d6590e5203e9",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272b9a9118d6590e5203e9",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272befe68dab977b7f1269",
+          "updated_at": "2026-12-16T20:21:09.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz UO-W c3-4",
+          "system_lower": "swoilz uo-w c3-4",
+          "system_id": "6b272bef9118d6590e523df2",
+          "state": "none",
+          "influence": 0.239521,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272bef9118d6590e523df2",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272bef9118d6590e523df2",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272bef9118d6590e523df2",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272bef9118d6590e523df2",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272bef9118d6590e523df2",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272bef9118d6590e523df2",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272bef9118d6590e523df2",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272bef9118d6590e523df2",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272cddd402f78c43b8f6a3",
+          "updated_at": "2026-12-17T13:51:42.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz SD-A d1-35",
+          "system_lower": "swoilz sd-a d1-35",
+          "system_id": "6b272cdd9118d6590e52c9af",
+          "state": "none",
+          "influence": 0.6,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272cdd9118d6590e52c9af",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272cdd9118d6590e52c9af",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272cdd9118d6590e52c9af",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272cdd9118d6590e52c9af",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272cdd9118d6590e52c9af",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272cdd9118d6590e52c9af",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272cdd9118d6590e52c9af",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272cdd9118d6590e52c9af",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272d62befb2e26ff40d418",
+          "updated_at": "2026-12-14T08:31:09.000Z",
+          "updated_by": "Spansh",
+          "system": "Soul Sector EL-Y d54",
+          "system_lower": "soul sector el-y d54",
+          "system_id": "6b272d629118d6590e531f97",
+          "state": "none",
+          "influence": 0.109,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272d629118d6590e531f97",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272d629118d6590e531f97",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272d629118d6590e531f97",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272d629118d6590e531f97",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272d629118d6590e531f97",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272d629118d6590e531f97",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272d629118d6590e531f97",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272d629118d6590e531f97",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272dd32c4352bae511c68c",
+          "updated_at": "2026-12-12T18:16:40.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz MS-Y c2-6",
+          "system_lower": "swoilz ms-y c2-6",
+          "system_id": "6b272dd39118d6590e536140",
+          "state": "none",
+          "influence": 0.526527,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272dd39118d6590e536140",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272dd39118d6590e536140",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272dd39118d6590e536140",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272dd39118d6590e536140",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272dd39118d6590e536140",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272dd39118d6590e536140",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272dd39118d6590e536140",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272dd39118d6590e536140",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272ea080dea04014d237ae",
+          "updated_at": "2026-12-14T13:52:00.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz ST-W c3-6",
+          "system_lower": "swoilz st-w c3-6",
+          "system_id": "6b272ea09118d6590e53c72b",
+          "state": "war",
+          "influence": 0.067932,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272ea09118d6590e53c72b",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272ea09118d6590e53c72b",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272ea09118d6590e53c72b",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272ea09118d6590e53c72b",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272ea09118d6590e53c72b",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272ea09118d6590e53c72b",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272ea09118d6590e53c72b",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272ea09118d6590e53c72b",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272f2bbefb2e26ff410338",
+          "updated_at": "2026-12-18T09:46:45.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz MS-Y c2-8",
+          "system_lower": "swoilz ms-y c2-8",
+          "system_id": "6b272f2b9118d6590e54109d",
+          "state": "none",
+          "influence": 0.116,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272f2b9118d6590e54109d",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272f2b9118d6590e54109d",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272f2b9118d6590e54109d",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272f2b9118d6590e54109d",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272f2b9118d6590e54109d",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272f2b9118d6590e54109d",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272f2b9118d6590e54109d",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272f2b9118d6590e54109d",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b272fc080dea04014d25489",
+          "updated_at": "2026-12-15T23:30:27.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz NS-Y c2-7",
+          "system_lower": "swoilz ns-y c2-7",
+          "system_id": "6b272fc09118d6590e545f32",
+          "state": "retreat",
+          "influence": 0.585586,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b272fc09118d6590e545f32",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b272fc09118d6590e545f32",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b272fc09118d6590e545f32",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b272fc09118d6590e545f32",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b272fc09118d6590e545f32",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b272fc09118d6590e545f32",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b272fc09118d6590e545f32",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b272fc09118d6590e545f32",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27304e2c4352bae5120937",
+          "updated_at": "2026-12-17T04:16:16.000Z",
+          "updated_by": "Spansh",
+          "system": "Synuefai MQ-N c23-9",
+          "system_lower": "synuefai mq-n c23-9",
+          "system_id": "6b27304e9118d6590e54ac71",
+          "state": "none",
+          "influence": 0.129,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27304e9118d6590e54ac71",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27304e9118d6590e54ac71",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27304e9118d6590e54ac71",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27304e9118d6590e54ac71",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27304e9118d6590e54ac71",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27304e9118d6590e54ac71",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27304e9118d6590e54ac71",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27304e9118d6590e54ac71",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2730b9befb2e26ff412f31",
+          "updated_at": "2026-12-16T15:53:32.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz NS-Y c2-10",
+          "system_lower": "swoilz ns-y c2-10",
+          "system_id": "6b2730b99118d6590e54dfc0",
+          "state": "none",
+          "influence": 0.578579,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27322f0e29641e38014100",
+          "updated_at": "2026-12-17T23:02:30.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz FM-V b6-1",
+          "system_lower": "swoilz fm-v b6-1",
+          "system_id": "6b27322e9118d6590e5592e2",
+          "state": "war",
+          "influence": 0.223,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27322e9118d6590e5592e2",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27322e9118d6590e5592e2",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27322e9118d6590e5592e2",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27322e9118d6590e5592e2",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27322e9118d6590e5592e2",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27322e9118d6590e5592e2",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27322e9118d6590e5592e2",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27322e9118d6590e5592e2",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b273496dc455101561dbaa7",
+          "updated_at": "2026-12-18T02:15:51.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz BG-X b5-1",
+          "system_lower": "swoilz bg-x b5-1",
+          "system_id": "6b2734969118d6590e563661",
+          "state": "none",
+          "influence": 0.082752,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2734969118d6590e563661",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2734969118d6590e563661",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2734969118d6590e563661",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2734969118d6590e563661",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2734969118d6590e563661",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2734969118d6590e563661",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2734969118d6590e563661",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2734969118d6590e563661",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2734c25b25c6e20a223de7",
+          "updated_at": "2026-12-18T12:39:33.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz EM-V b6-1",
+          "system_lower": "swoilz em-v b6-1",
+          "system_id": "6b2734c29118d6590e564bf1",
+          "state": "none",
+          "influence": 0.202595,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2734c29118d6590e564bf1",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2734c29118d6590e564bf1",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2734c29118d6590e564bf1",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2734c29118d6590e564bf1",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2734c29118d6590e564bf1",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2734c29118d6590e564bf1",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2734c29118d6590e564bf1",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2734c29118d6590e564bf1",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2735318740e215d579ef6b",
+          "updated_at": "2026-12-18T03:25:02.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz WZ-Y b4-1",
+          "system_lower": "swoilz wz-y b4-1",
+          "system_id": "6b2735319118d6590e56772f",
+          "state": "retreat",
+          "influence": 0.6,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2735319118d6590e56772f",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2735319118d6590e56772f",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2735319118d6590e56772f",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2735319118d6590e56772f",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2735319118d6590e56772f",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2735319118d6590e56772f",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2735319118d6590e56772f",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2735319118d6590e56772f",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27354bcca5c61a1fc56ee3",
+          "updated_at": "2026-12-17T05:14:47.000Z",
+          "updated_by": "Spansh",
+          "system": "Hind Sector HL-X b1-1",
+          "system_lower": "hind sector hl-x b1-1",
+          "system_id": "6b27354a9118d6590e56810f",
+          "state": "war",
+          "influence": 0.187,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27354a9118d6590e56810f",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27354a9118d6590e56810f",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27354a9118d6590e56810f",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27354a9118d6590e56810f",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27354a9118d6590e56810f",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27354a9118d6590e56810f",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27354a9118d6590e56810f",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27354a9118d6590e56810f",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b273604cca5c61a1fc58376",
+          "updated_at": "2026-12-18T12:58:24.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz HH-V b6-1",
+          "system_lower": "swoilz hh-v b6-1",
+          "system_id": "6b2736049118d6590e56d22e",
+          "state": "none",
+          "influence": 0.210152,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2736049118d6590e56d22e",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2736049118d6590e56d22e",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2736049118d6590e56d22e",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2736049118d6590e56d22e",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2736049118d6590e56d22e",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2736049118d6590e56d22e",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2736049118d6590e56d22e",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2736049118d6590e56d22e",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b273653c4b3e491383d64ba",
+          "updated_at": "2026-12-18T21:20:55.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz GH-V b6-1",
+          "system_lower": "swoilz gh-v b6-1",
+          "system_id": "6b2736539118d6590e56ecf4",
+          "state": "none",
+          "influence": 0.235,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2736539118d6590e56ecf4",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ecf4",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ecf4",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ecf4",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ecf4",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ecf4",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ecf4",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ecf4",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b273653c4b3e491383d64c4",
+          "updated_at": "2026-12-18T21:58:33.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz ZK-X b5-1",
+          "system_lower": "swoilz zk-x b5-1",
+          "system_id": "6b2736539118d6590e56ed3a",
+          "state": "none",
+          "influence": 0.606,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2736539118d6590e56ed3a",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ed3a",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ed3a",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ed3a",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ed3a",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ed3a",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ed3a",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2736539118d6590e56ed3a",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b273c20175014851e5da4b9",
+          "updated_at": "2026-12-18T12:59:08.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz HH-V b6-2",
+          "system_lower": "swoilz hh-v b6-2",
+          "system_id": "6b273c209118d6590e591ac2",
+          "state": "war",
+          "influence": 0.228,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b273c209118d6590e591ac2",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b273c209118d6590e591ac2",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b273c209118d6590e591ac2",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b273c209118d6590e591ac2",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b273c209118d6590e591ac2",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b273c209118d6590e591ac2",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b273c209118d6590e591ac2",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b273c209118d6590e591ac2",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b273d137cd16aa621e5660a",
+          "updated_at": "2026-12-17T22:51:43.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz HX-G b2-2",
+          "system_lower": "swoilz hx-g b2-2",
+          "system_id": "6b273d139118d6590e5970f2",
+          "state": "none",
+          "influence": 0.6,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b273d139118d6590e5970f2",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b273d139118d6590e5970f2",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b273d139118d6590e5970f2",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b273d139118d6590e5970f2",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b273d139118d6590e5970f2",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b273d139118d6590e5970f2",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b273d139118d6590e5970f2",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b273d139118d6590e5970f2",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b273d4edc455101561e63cd",
+          "updated_at": "2026-12-18T09:38:39.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz WP-X b5-2",
+          "system_lower": "swoilz wp-x b5-2",
+          "system_id": "6b273d4e9118d6590e5985ef",
+          "state": "none",
+          "influence": 0.140719,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b273d4e9118d6590e5985ef",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b273d4e9118d6590e5985ef",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b273d4e9118d6590e5985ef",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b273d4e9118d6590e5985ef",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b273d4e9118d6590e5985ef",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b273d4e9118d6590e5985ef",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b273d4e9118d6590e5985ef",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b273d4e9118d6590e5985ef",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b273fd6cca5c61a1fc6363d",
+          "updated_at": "2026-12-17T21:46:48.000Z",
+          "updated_by": "Spansh",
+          "system": "Swoilz YK-X b5-2",
+          "system_lower": "swoilz yk-x b5-2",
+          "system_id": "6b273fd69118d6590e5a3218",
+          "state": "none",
+          "influence": 0.18018,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b273fd69118d6590e5a3218",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b273fd69118d6590e5a3218",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b273fd69118d6590e5a3218",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b273fd69118d6590e5a3218",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b273fd69118d6590e5a3218",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b273fd69118d6590e5a3218",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b273fd69118d6590e5a3218",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b273fd69118d6590e5a3218",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2742a40c995455a704c604",
+          "updated_at": "2026-12-20T02:51:25.000Z",
+          "updated_by": "EDDN",
+          "system": "Swoilz NS-Y c2-10",
+          "system_lower": "swoilz ns-y c2-10",
+          "system_id": "6b2730b99118d6590e54dfc0",
+          "state": "none",
+          "influence": 0.573,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2730b99118d6590e54dfc0",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2744a2dc455101561ed6c4",
+          "updated_at": "2026-12-14T04:20:25.000Z",
+          "updated_by": "Spansh",
+          "system": "Synuefe AH-Z b47-3",
+          "system_lower": "synuefe ah-z b47-3",
+          "system_id": "6b2744a29118d6590e5b65f7",
+          "state": "bust",
+          "influence": 0.062062,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "bust"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [
+            {
+              "state": "pirateattack",
+              "trend": 0
+            }
+          ],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2744a29118d6590e5b65f7",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2744a29118d6590e5b65f7",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2744a29118d6590e5b65f7",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2744a29118d6590e5b65f7",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2744a29118d6590e5b65f7",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2744a29118d6590e5b65f7",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2744a29118d6590e5b65f7",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2744a29118d6590e5b65f7",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27465cdc455101561eee7e",
+          "updated_at": "2026-12-18T17:35:22.000Z",
+          "updated_by": "Spansh",
+          "system": "Col 285 Sector EE-W b16-4",
+          "system_lower": "col 285 sector ee-w b16-4",
+          "system_id": "6b27465c9118d6590e5bcd56",
+          "state": "none",
+          "influence": 0.080838,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2746ec0c995455a704cc2b",
+          "updated_at": "2026-12-20T03:09:41.000Z",
+          "updated_by": "EDDN",
+          "system": "HIP 14052",
+          "system_lower": "hip 14052",
+          "system_id": "6b271166864ee4e985ee8994",
+          "state": "none",
+          "influence": 0.56986,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b271166864ee4e985ee8994",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27489bdc455101561f148a",
+          "updated_at": "2026-12-15T19:49:06.000Z",
+          "updated_by": "Spansh",
+          "system": "Byeia Eurk QO-Z d13-282",
+          "system_lower": "byeia eurk qo-z d13-282",
+          "system_id": "6b27489b9118d6590e5c5ade",
+          "state": "none",
+          "influence": 0.395,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27489b9118d6590e5c5ade",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27489b9118d6590e5c5ade",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27489b9118d6590e5c5ade",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27489b9118d6590e5c5ade",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27489b9118d6590e5c5ade",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27489b9118d6590e5c5ade",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27489b9118d6590e5c5ade",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27489b9118d6590e5c5ade",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b274eecb1941588aede3e58",
+          "updated_at": "2026-12-17T10:15:04.000Z",
+          "updated_by": "Spansh",
+          "system": "Wregoe ZF-Y b55-5",
+          "system_lower": "wregoe zf-y b55-5",
+          "system_id": "6b274eec9118d6590e5dc2a7",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27502e5b25c6e20a23d54c",
+          "updated_at": "2026-12-18T15:35:09.000Z",
+          "updated_by": "Spansh",
+          "system": "Col 285 Sector EE-W b16-6",
+          "system_lower": "col 285 sector ee-w b16-6",
+          "system_id": "6b27502e9118d6590e5df2b8",
+          "state": "none",
+          "influence": 0.33966,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2750c0175014851e5eb377",
+          "updated_at": "2026-12-16T15:11:53.000Z",
+          "updated_by": "Spansh",
+          "system": "Shui Wei Sector TU-O b6-7",
+          "system_lower": "shui wei sector tu-o b6-7",
+          "system_id": "6b2750c09118d6590e5e1bb7",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2750e0c4b3e491383f0412",
+          "updated_at": "2026-12-13T15:05:28.000Z",
+          "updated_by": "Spansh",
+          "system": "Synuefe ZG-Z b47-6",
+          "system_lower": "synuefe zg-z b47-6",
+          "system_id": "6b2750df9118d6590e5e231c",
+          "state": "none",
+          "influence": 0.195,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2750df9118d6590e5e231c",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2750df9118d6590e5e231c",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2750df9118d6590e5e231c",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2750df9118d6590e5e231c",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2750df9118d6590e5e231c",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2750df9118d6590e5e231c",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2750df9118d6590e5e231c",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2750df9118d6590e5e231c",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b275cc20c995455a704eee7",
+          "updated_at": "2026-12-20T04:42:52.000Z",
+          "updated_by": "EDDN",
+          "system": "Col 285 Sector EE-W b16-4",
+          "system_lower": "col 285 sector ee-w b16-4",
+          "system_id": "6b27465c9118d6590e5bcd56",
+          "state": "none",
+          "influence": 0.08483,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b275db30c995455a704f0ac",
+          "updated_at": "2026-12-20T04:46:53.000Z",
+          "updated_by": "EDDN",
+          "system": "Col 285 Sector EE-W b16-6",
+          "system_lower": "col 285 sector ee-w b16-6",
+          "system_id": "6b27502e9118d6590e5df2b8",
+          "state": "none",
+          "influence": 0.374,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "boom",
+              "trend": 0
+            },
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b275dd9cca5c61a1fc78696",
+          "updated_at": "2026-12-11T19:41:47.000Z",
+          "updated_by": "Spansh",
+          "system": "Col 285 Sector JF-R a34-1",
+          "system_lower": "col 285 sector jf-r a34-1",
+          "system_id": "6b275dd99118d6590e60082e",
+          "state": "none",
+          "influence": 0.481294,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [],
+          "recovering_states": [
+            {
+              "state": "infrastructurefailure",
+              "trend": 0
+            }
+          ],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b275dd99118d6590e60082e",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b275dd99118d6590e60082e",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b275dd99118d6590e60082e",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b275dd99118d6590e60082e",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b275dd99118d6590e60082e",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b275dd99118d6590e60082e",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b275dd99118d6590e60082e",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b275dd99118d6590e60082e",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2765030c995455a704fa39",
+          "updated_at": "2026-12-20T05:18:05.000Z",
+          "updated_by": "EDDN",
+          "system": "Col 285 Sector EE-W b16-4",
+          "system_lower": "col 285 sector ee-w b16-4",
+          "system_id": "6b27465c9118d6590e5bcd56",
+          "state": "none",
+          "influence": 0.08483,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27465c9118d6590e5bcd56",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2766490c995455a704fc31",
+          "updated_at": "2026-12-20T05:23:31.000Z",
+          "updated_by": "EDDN",
+          "system": "Shui Wei Sector TU-O b6-7",
+          "system_lower": "shui wei sector tu-o b6-7",
+          "system_id": "6b2750c09118d6590e5e1bb7",
+          "state": "none",
+          "influence": 0.13,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2750c09118d6590e5e1bb7",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27780f0c995455a7051171",
+          "updated_at": "2026-12-20T06:39:21.000Z",
+          "updated_by": "EDDN",
+          "system": "Col 285 Sector EE-W b16-6",
+          "system_lower": "col 285 sector ee-w b16-6",
+          "system_id": "6b27502e9118d6590e5df2b8",
+          "state": "none",
+          "influence": 0.374,
+          "happiness": "none",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "boom",
+              "trend": 0
+            },
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b27502e9118d6590e5df2b8",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b278b570c995455a7052963",
+          "updated_at": "2026-12-20T08:01:37.000Z",
+          "updated_by": "EDDN",
+          "system": "Sorbago",
+          "system_lower": "sorbago",
+          "system_id": "6b270ef0864ee4e985ee8515",
+          "state": "none",
+          "influence": 0.426573,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b270ef0864ee4e985ee8515",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2796fa0c995455a7053881",
+          "updated_at": "2026-12-20T08:51:16.000Z",
+          "updated_by": "EDDN",
+          "system": "Rosette Sector LC-V c2-14",
+          "system_lower": "rosette sector lc-v c2-14",
+          "system_id": "6b2796fa9118d6590e604732",
+          "state": "none",
+          "influence": 0.6,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2796fa9118d6590e604732",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2796fa9118d6590e604732",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2796fa9118d6590e604732",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2796fa9118d6590e604732",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2796fa9118d6590e604732",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2796fa9118d6590e604732",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2796fa9118d6590e604732",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2796fa9118d6590e604732",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b27974e0c995455a7053910",
+          "updated_at": "2026-12-20T08:52:40.000Z",
+          "updated_by": "EDDN",
+          "system": "Wregoe ZF-Y b55-5",
+          "system_lower": "wregoe zf-y b55-5",
+          "system_id": "6b274eec9118d6590e5dc2a7",
+          "state": "none",
+          "influence": 0.134,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b274eec9118d6590e5dc2a7",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        },
+        {
+          "_id": "6b2799f60c995455a7053cc0",
+          "updated_at": "2026-12-20T09:03:59.000Z",
+          "updated_by": "EDDN",
+          "system": "Swoilz CB-X b5-1",
+          "system_lower": "swoilz cb-x b5-1",
+          "system_id": "6b2710b9864ee4e985ee883e",
+          "state": "investment",
+          "influence": 0.866867,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "investment"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "systems": [
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Shinrarta Dezhra",
+              "name_lower": "shinrarta dezhra"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Exphiay",
+              "name_lower": "exphiay"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Rosette Sector TJ-Q b5-1",
+              "name_lower": "rosette sector tj-q b5-1"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Swoilz BG-X b5-0",
+              "name_lower": "swoilz bg-x b5-0"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Col 285 Sector UO-G a40-1",
+              "name_lower": "col 285 sector uo-g a40-1"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Swoilz XZ-Y b4-0",
+              "name_lower": "swoilz xz-y b4-0"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Pegasi Sector MJ-N a8-3",
+              "name_lower": "pegasi sector mj-n a8-3"
+            },
+            {
+              "system_id": "6b2710b9864ee4e985ee883e",
+              "name": "Swoilz YK-X b5-0",
+              "name_lower": "swoilz yk-x b5-0"
+            }
+          ],
+          "__v": 0
+        }
+      ]
+    }
+  ],
+  "total": 1,
+  "limit": 10,
+  "page": 1,
+  "pages": 1,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": false,
+  "prevPage": null,
+  "nextPage": null
+}

@@ -16,10 +16,12 @@
 
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import factionHistory from './fixtures/faction-history.json' with { type: 'json' }
 import faction from './fixtures/faction.json' with { type: 'json' }
 import factions from './fixtures/factions-list.json' with { type: 'json' }
 import ingameids from './fixtures/ingameids.json' with { type: 'json' }
 import station from './fixtures/station.json' with { type: 'json' }
+import systemHistory from './fixtures/system-history.json' with { type: 'json' }
 import stations from './fixtures/stations-list.json' with { type: 'json' }
 import system from './fixtures/system.json' with { type: 'json' }
 import systems from './fixtures/systems-list.json' with { type: 'json' }
@@ -78,13 +80,18 @@ const mockApi = async (page: Page, loggedIn = false) => {
   await page.route('**/auth/check', (route) => route.fulfill({ json: loggedIn }))
   await page.route('**/frontend/users**', (route) => route.fulfill({ json: users }))
   await page.route('**/api/ingameids/all', (route) => route.fulfill({ json: ingameids }))
-  // Real responses from a seeded database, trimmed (e2e/fixtures): a request with an id gets the
-  // detail record, any other gets a page of the list
-  const entities = { systems: [system, systems], factions: [faction, factions], stations: [station, stations] }
-  for (const [path, [one, list]] of Object.entries(entities)) {
-    await page.route(`**/api/ebgs/v6/${path}?**`, (route) =>
-      route.fulfill({ json: new URL(route.request().url()).searchParams.has('id') ? one : list })
-    )
+  // Real responses from a seeded database, trimmed (e2e/fixtures): a request with a time window
+  // gets a record with history, one with an id the detail record, any other a page of the list
+  const entities = {
+    systems: [system, systems, systemHistory],
+    factions: [faction, factions, factionHistory],
+    stations: [station, stations, station]
+  }
+  for (const [path, [one, list, history]] of Object.entries(entities)) {
+    await page.route(`**/api/ebgs/v6/${path}?**`, (route) => {
+      const query = new URL(route.request().url()).searchParams
+      void route.fulfill({ json: query.has('timeMin') ? history : query.has('id') ? one : list })
+    })
   }
 }
 
@@ -169,6 +176,24 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(page.getByRole('dialog')).toBeVisible()
       await expectNoViolations(page)
     })
+
+    for (const [kind, doc] of [
+      ['systems', system.docs[0]],
+      ['factions', faction.docs[0]]
+    ] as const) {
+      test(`the ${kind} history charts and their tables have no accessibility violations`, async ({ page }) => {
+        await mockApi(page)
+        await page.goto(`/${kind}/${doc._id}`)
+        const history = page.locator('section', { has: page.getByRole('heading', { name: 'History' }) })
+        await expect(history.getByRole('img', { name: /Influence of each/ })).toBeVisible()
+        await expectNoViolations(page)
+        await history.getByRole('tab', { name: 'Pending states', exact: true }).click()
+        await expect(history.getByRole('img', { name: /Pending states of each/ })).toBeVisible()
+        await history.getByText('Pending states as a table').click()
+        await expect(history.getByRole('table')).toBeVisible()
+        await expectNoViolations(page)
+      })
+    }
 
     test('the narrow-screen menu has no accessibility violations', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 })
