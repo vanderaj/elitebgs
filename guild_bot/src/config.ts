@@ -14,12 +14,13 @@
  * limitations under the License.
  */
 
-'use strict'
+import path from 'node:path'
 
-const { z } = require('zod')
-const { loadEnv, formatConfigError } = require('../shared/load-env')
+import { z } from 'zod'
 
-loadEnv(__dirname)
+import { formatConfigError, loadEnv } from '../../shared/load-env.js'
+
+loadEnv(path.join(import.meta.dirname, '..'))
 
 const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
 
@@ -53,7 +54,7 @@ if (!parsed.success) {
 }
 const env = parsed.data
 
-module.exports = Object.freeze({
+export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT, secret: env.GUILD_BOT_SECRET },
   mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
   discord: { botToken: env.DISCORD_BOT_TOKEN },

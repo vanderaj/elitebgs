@@ -14,42 +14,49 @@
  * limitations under the License.
  */
 
-'use strict'
+import { createHash, timingSafeEqual } from 'node:crypto'
 
-const crypto = require('crypto')
-const express = require('express')
-const { rateLimit } = require('express-rate-limit')
-const config = require('../config')
-const { announce } = require('../client')
+import express, { type Request } from 'express'
+import { rateLimit } from 'express-rate-limit'
+
+import { announce } from '../client.ts'
+import { config } from '../config.ts'
 
 // Discord ids ("snowflakes") are 17 to 20 digit numbers
 const SNOWFLAKE = /^\d{17,20}$/
 
-const expected = crypto.createHash('sha256').update(`Bearer ${config.http.secret}`).digest()
+const expected = createHash('sha256').update(`Bearer ${config.http.secret}`).digest()
 
 /** Constant-time check of the bearer token shared with the backend. */
-function authorized(req) {
-  const given = crypto
-    .createHash('sha256')
+function authorized(req: Request): boolean {
+  const given = createHash('sha256')
     .update(req.get('authorization') ?? '')
     .digest()
-  return crypto.timingSafeEqual(given, expected)
+  return timingSafeEqual(given, expected)
 }
 
-let router = express.Router()
+/** The id in a request body, if it has one. */
+function bodyId(body: unknown): unknown {
+  return typeof body === 'object' && body !== null && 'id' in body ? body.id : undefined
+}
+
+export const newMemberRouter = express.Router()
 
 // Sign-ups are rare: this caps channel spam and guessing at the secret
-router.use(rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false }))
+newMemberRouter.use(rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false }))
 
 // The backend calls this when a new user signs up on the website
-router.post('/', async (req, res) => {
-  if (!authorized(req)) return res.sendStatus(401)
-  const id = req.body?.id
-  if (typeof id !== 'string' || !SNOWFLAKE.test(id))
-    return res.status(400).json({ message: 'id must be a Discord user id' })
+newMemberRouter.post('/', async (req, res) => {
+  if (!authorized(req)) {
+    res.sendStatus(401)
+    return
+  }
+  const id = bodyId(req.body)
+  if (typeof id !== 'string' || !SNOWFLAKE.test(id)) {
+    res.status(400).json({ message: 'id must be a Discord user id' })
+    return
+  }
   const announced = await announce(`User ${id} has joined Elite BGS`)
   // 503 tells the backend (which logs it) that the bot isn't configured
   res.sendStatus(announced ? 200 : 503)
 })
-
-module.exports = router

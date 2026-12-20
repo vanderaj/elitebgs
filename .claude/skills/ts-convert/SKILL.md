@@ -15,7 +15,7 @@ This is phase 2. Services are **already upgraded** (see `dep-upgrade`) and cover
 - One shared `tsconfig.base.json` at the repo root, extended by each package's `tsconfig.json` (add `../shared/load-env.d.ts` to `include`). The ESLint config is the root `eslint.config.base.mjs`: packages aren't workspaces, so it exports `typescriptService({ js, prettier, globals, tseslint, tsconfigRootDir })` and each package passes its own plugin instances. One root `prettier.config.mjs`.
 - CommonJS packages that set `module.exports.default` (Bugsnag) are imported as `import BugsnagModule from '@bugsnag/js'; const Bugsnag = BugsnagModule.default`.
 - Modules that read config when imported are loaded in tests with `await import()` after the test sets the environment; `import type * as X from '../src/x.ts'` gives their types.
-- `tick_listener` is converted: copy its layout (`src/index.ts`, `config.ts`, `db.ts`, `bugsnag.ts`, `server.ts`, `data/*.ts`).
+- `tick_listener` and `guild_bot` are converted: copy their layout (`src/index.ts`, `config.ts`, `db.ts`, `bugsnag.ts`, `server.ts`, `data/*.ts`).
 - No `any`. `unknown` + narrowing at boundaries. `// @ts-expect-error` only with a reason.
 - Boundaries are typed from schemas, never hand-written twice:
   - HTTP: request/response types generated from the OpenAPI spec (`openapi-typescript`), or zod schemas the spec is generated from. Pick one direction per the `openapi` skill.
