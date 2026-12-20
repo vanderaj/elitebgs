@@ -128,27 +128,24 @@ function Journal() {
           }
 
           // Get the faction records next
-          let factions = await Promise.all(
-            message.Factions.map(async (messageFaction) => {
-              // First try to get the faction data
-              let factionNameLower = messageFaction.Name.toLowerCase()
-              let faction = await ebgsFactionsV5Model
-                .findOne({
-                  name_lower: factionNameLower
-                })
-                .lean()
-              if (!faction) {
-                // If no faction with the name is found, create a basic faction
-                faction = await this.setFactionRecord(factionNameLower, {
-                  name: messageFaction.Name,
-                  name_lower: factionNameLower,
-                  government: messageFaction.Government,
-                  allegiance: messageFaction.Allegiance
-                })
-              }
-              return faction
-            })
-          )
+          // One at a time: MongoDB doesn't support parallel operations in a transaction, and a
+          // retry started while a sibling is still running fails with ConflictingOperationInProgress
+          let factions = []
+          for (const messageFaction of message.Factions) {
+            // First try to get the faction data
+            let factionNameLower = messageFaction.Name.toLowerCase()
+            let faction = await this.getFactionForSystem(factionNameLower, system._id)
+            if (!faction) {
+              // If no faction with the name is found, create a basic faction
+              faction = await this.setFactionRecord(factionNameLower, {
+                name: messageFaction.Name,
+                name_lower: factionNameLower,
+                government: messageFaction.Government,
+                allegiance: messageFaction.Allegiance
+              })
+            }
+            factions.push(faction)
+          }
 
           // Generate the faction array that needs to be inserted
           let factionArray = message.Factions.map((faction) => {
@@ -470,12 +467,14 @@ function Journal() {
     // Check if all the parameters are valid
     if (message && system && factions.length > 0 && stations) {
       // Get all factions from the db which has the current system as a presence system
+      // Names only: a faction that has left is removed with $pull, without reading its presences
       let allFactionsPresentInSystemDB = await ebgsFactionsV5Model
         .find({
           faction_presence: {
             $elemMatch: { system_id: system._id }
           }
         })
+        .select({ _id: 1, name: 1, name_lower: 1 })
         .lean()
 
       // Get the difference between the factions present initially vs in the message
@@ -488,13 +487,7 @@ function Journal() {
       // Such factions need to be updated too
       // Todo: This doesnt take into consideration old and cached records
       for (let factionObject of toRemove) {
-        // Filtering out the current system from the faction presence list of this faction
-        factionObject.faction_presence = factionObject.faction_presence.filter(
-          (system) => system.system_name_lower !== message.StarSystem.toLowerCase()
-        )
-        factionObject.updated_at = message.timestamp
-
-        // Do the actual db operations
+        // Remove the current system from the faction presence list of this faction
         await this.removeFactionPresence(factionObject.name_lower, message.StarSystem.toLowerCase(), message.timestamp)
       }
 
@@ -1210,6 +1203,37 @@ function Journal() {
         }
       )
       .lean()
+  }
+
+  // Used in V5. A faction with its presence in this system in full, and only the names of its
+  // other presence systems (for the history's systems list). Large factions are present in
+  // thousands of systems, so reading every presence in full made each message cost megabytes.
+  this.getFactionForSystem = async (nameLower, systemId) => {
+    const [faction] = await ebgsFactionsV5Model.aggregate([
+      { $match: { name_lower: nameLower } },
+      {
+        $set: {
+          faction_presence: {
+            $map: {
+              input: { $ifNull: ['$faction_presence', []] },
+              as: 'p',
+              in: {
+                $cond: [
+                  { $eq: ['$$p.system_id', systemId] },
+                  '$$p',
+                  {
+                    system_id: '$$p.system_id',
+                    system_name: '$$p.system_name',
+                    system_name_lower: '$$p.system_name_lower'
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ])
+    return faction ?? null
   }
 
   // Used in V5. Replace this system's entry in a faction's presence list, or add it, and
