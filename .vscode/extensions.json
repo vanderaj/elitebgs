@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "Vue.volar",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "EditorConfig.EditorConfig",
+    "vitest.explorer",
+    "ms-playwright.playwright",
+    "html-validate.vscode-html-validate",
+    "Redocly.openapi-vs-code",
+    "redhat.vscode-yaml",
+    "mongodb.mongodb-vscode"
+  ]
+}
