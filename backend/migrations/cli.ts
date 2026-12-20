@@ -17,7 +17,7 @@
 // Running a migration from the command line: connect with the backend's MONGO_URL, MONGO_USER
 // and MONGO_PASSWORD, run up() (with --dry-run, only count), and print its report.
 
-import { type Db, MongoClient } from 'mongodb'
+import type { Db } from 'mongodb'
 
 export type Log = (message: string) => void
 
@@ -26,9 +26,10 @@ export async function runFromCommandLine<TReport>(
   up: (db: Db, options: { dryRun: boolean }) => Promise<TReport>,
   failed: (report: TReport) => boolean = () => false,
 ): Promise<void> {
-  // Loaded here, not at the top: the migration tests import the migrations without the
-  // backend's full configuration
+  // Loaded here, not at the top: tests import the migrations without the backend's
+  // configuration, and eddn_listener's tests without its node_modules
   const { config } = await import('../src/config.ts')
+  const { MongoClient } = await import('mongodb')
   const dryRun = process.argv.includes('--dry-run')
   const client = new MongoClient(
     config.mongo.url,

@@ -23,6 +23,13 @@ shellcheck -s sh "$here/check.sh"
 
 echo "== systemd units"
 cp "$here"/systemd/* "$work/"
+# verify needs each ExecStart binary to exist. The units use /usr/bin/node (Node from
+# NodeSource on the VPS); where Node lives elsewhere (CI's setup-node, fnm), check the
+# copies against the node on PATH instead.
+if [ ! -x /usr/bin/node ]; then
+    node=$(command -v node) || { echo "check.sh: needs node on PATH to verify the units" >&2; exit 1; }
+    sed -i "s|/usr/bin/node|$node|g" "$work"/elitebgs-*.service
+fi
 # mongod and redis-server are only ordering hints: they needn't exist here
 (cd "$work" && SYSTEMD_LOG_LEVEL=notice systemd-analyze verify --man=no ./elitebgs-*.service ./elitebgs.target)
 for unit in "$work"/elitebgs-*.service; do

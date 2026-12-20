@@ -16,6 +16,7 @@ The full version is `info.version` in the [OpenAPI document](dist/openapi.json),
 
 - Faction history entries (`history` on factions, `faction_history` on systems) no longer carry `systems`, the list of every system the faction was in at the time. It made up 99% of the stored history, and made history for large factions too big to return: a 10-day window for The Dukes of Mikunn came to 1.5 GB and failed with a 500.
 - A history list longer than 10,000 entries gets `400` asking for a shorter time window, instead of failing.
+- History in a time window (`timeMin`, `timeMax`) is in time order, oldest first. Before, it came in whatever order the database returned, which could differ between servers.
 
 ### Additions
 

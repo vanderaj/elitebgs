@@ -218,7 +218,8 @@ describe('a faction leaving a system', () => {
     expect(await history.countDocuments({ systems: { $exists: true } })).toBe(0)
 
     // The migration writes the same entry for data recorded before the listener did
-    const { up } = require(path.join(root, 'backend', 'migrations', '20261221-faction-history-left.js')) as {
+    // (loaded by path: the backend is its own package, and the migration needs nothing from its node_modules)
+    const { up } = (await import(path.join(root, 'backend', 'migrations', '20261221-faction-history-left.ts'))) as {
       up: (db: mongo.Db, options: { log: () => void }) => Promise<{ left: Record<string, number> }>
     }
     await history.deleteMany({ left: true })
