@@ -159,6 +159,25 @@ describe('logged-in user', () => {
     expect((await request(ctx.app).get('/auth/check').set('Cookie', bystander)).body).toBe(true)
   })
 
+  it('cannot change what it monitors while banned, but can delete its account', async () => {
+    const { cookie, user } = await loginAs(ctx.mongoose, { access: 'BANNED' })
+    const monitor = await request(ctx.app)
+      .post('/auth/user/monitor/factions')
+      .set('Cookie', cookie)
+      .send({ factions: '0123456789abcdef01234567' })
+    expect(monitor.status).toBe(403)
+    const unmonitor = await request(ctx.app)
+      .delete('/auth/user/monitor/systems')
+      .set('Cookie', cookie)
+      .query({ system: '0123456789abcdef01234567' })
+    expect(unmonitor.status).toBe(403)
+    const deleted = await request(ctx.app)
+      .delete('/auth/user/delete')
+      .set('Cookie', cookie)
+      .query({ userid: user._id.toString() })
+    expect(deleted.body).toBe(true)
+  })
+
   it('answers false for a malformed or unknown account id', async () => {
     const { cookie } = await loginAs(ctx.mongoose, { access: 'ADMIN' })
     for (const userid of ['not-an-id', '0123456789abcdef01234567']) {

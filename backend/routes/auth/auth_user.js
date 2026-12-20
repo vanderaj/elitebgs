@@ -20,7 +20,7 @@ const express = require('express')
 const _ = require('lodash')
 const mongoose = require('mongoose')
 
-// let bannedAccess = 'BANNED'
+const bannedAccess = 'BANNED'
 // let normalAccess = 'NORMAL'
 let adminAccess = 'ADMIN'
 
@@ -38,6 +38,10 @@ router.get('/', (req, res) => {
 router.use((req, res, next) => {
   if (!req.user) {
     return res.status(401).send(false)
+  }
+  // A banned account can't change what it monitors, but can still delete itself
+  if (req.user.access === bannedAccess && req.path !== '/delete') {
+    return res.status(403).send(false)
   }
   next()
 })
