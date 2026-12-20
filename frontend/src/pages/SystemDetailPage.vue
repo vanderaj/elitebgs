@@ -1,0 +1,167 @@
+<!--
+  Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<template>
+  <v-container fluid class="page-wide">
+    <entity-status :state="state" noun="system" back="systems" />
+    <template v-if="system">
+      <h1 class="text-headline-large mb-4">{{ system.name }}</h1>
+      <monitor-button :id="system._id" class="mb-6" kind="systems" :name="system.name" />
+
+      <detail-list :items="details" :updated="system.updated_at" />
+
+      <h2 class="text-headline-small mt-8 mb-4">Factions</h2>
+      <v-row>
+        <v-col cols="12" sm="8" md="6">
+          <v-text-field
+            v-model="filter"
+            type="search"
+            label="Filter factions"
+            hint="By name, state or happiness"
+            persistent-hint
+            clearable
+            autocomplete="off"
+            :prepend-inner-icon="mdiFilterVariant"
+          />
+        </v-col>
+      </v-row>
+      <presence-table :rows="rows" :filter="filter" link-to="faction" class="mt-2" />
+
+      <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
+      <p v-if="!system.conflicts?.length">No conflicts in this system.</p>
+      <v-row v-else>
+        <v-col v-for="(conflict, i) in system.conflicts" :key="i" cols="12" lg="6">
+          <v-card variant="outlined">
+            <v-card-title class="text-wrap">
+              <h3 class="text-title-large">
+                {{ conflict.faction1.name }} <span class="font-weight-regular">vs</span> {{ conflict.faction2.name }}
+              </h3>
+            </v-card-title>
+            <v-card-subtitle
+              >{{ titleCase(conflict.type)
+              }}<template v-if="conflict.status">, {{ conflict.status }}</template></v-card-subtitle
+            >
+            <v-table density="compact">
+              <thead>
+                <tr>
+                  <th scope="col">{{ FIELDS.faction.label }}</th>
+                  <th scope="col">{{ FIELDS.stake.label }}</th>
+                  <th scope="col">{{ FIELDS.daysWon.label }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="side in [conflict.faction1, conflict.faction2]" :key="side.name">
+                  <th scope="row">
+                    <router-link
+                      v-if="side.faction_id"
+                      class="entity-link"
+                      :to="{ name: 'faction-detail', params: { factionId: side.faction_id } }"
+                      >{{ side.name }}</router-link
+                    >
+                    <template v-else>{{ side.name }}</template>
+                  </th>
+                  <td>{{ side.stake || 'Nothing' }}</td>
+                  <td>{{ side.days_won }}</td>
+                </tr>
+              </tbody>
+            </v-table>
+          </v-card>
+        </v-col>
+      </v-row>
+    </template>
+  </v-container>
+</template>
+
+<script setup lang="ts">
+import { mdiFilterVariant } from '@mdi/js'
+import { useHead } from '@unhead/vue'
+import { computed, onMounted, ref, toRef } from 'vue'
+import { api, docsOf, type System } from '@/api/client'
+import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
+import EntityStatus from '@/components/bgs/EntityStatus.vue'
+import MonitorButton from '@/components/bgs/MonitorButton.vue'
+import PresenceTable, { type PresenceRow } from '@/components/bgs/PresenceTable.vue'
+import { useEntity } from '@/composables/useEntity'
+import { FIELDS } from '@/fields'
+import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
+import { formatCount } from '@/utils/bgs'
+
+const props = defineProps<{ systemId: string }>()
+const names = useGameNamesStore()
+onMounted(() => void names.load())
+
+const { entity: system, state } = useEntity<System>(toRef(props, 'systemId'), async (id) => {
+  const { data, response } = await api.GET('/ebgs/v6/systems', {
+    params: { query: { id: [id], factionDetails: true } }
+  })
+  // An id that isn't an ObjectId is answered 400: there is no such system
+  if (response.status === 400) return null
+  if (!data) throw new Error(`systems: ${response.status}`)
+  return docsOf<System>(data)[0] ?? null
+})
+
+useHead({ title: () => system.value?.name ?? 'System' })
+
+const filter = ref('')
+
+const details = computed((): DetailItem[] => {
+  const s = system.value as System
+  return [
+    { field: FIELDS.government, value: names.name('government', s.government) },
+    { field: FIELDS.allegiance, value: names.name('superpower', s.allegiance) },
+    { field: FIELDS.primaryEconomy, value: names.name('economy', s.primary_economy) },
+    { field: FIELDS.secondaryEconomy, value: names.name('economy', s.secondary_economy) },
+    { field: FIELDS.security, value: names.name('security', s.security) },
+    { field: FIELDS.population, value: formatCount(s.population) },
+    { field: FIELDS.state, value: names.name('state', s.state) },
+    {
+      field: FIELDS.controllingFaction,
+      value: s.controlling_minor_faction_cased,
+      to: s.controlling_minor_faction_id
+        ? { name: 'faction-detail', params: { factionId: s.controlling_minor_faction_id } }
+        : undefined
+    }
+  ]
+})
+
+const rows = computed((): PresenceRow[] =>
+  (system.value?.factions ?? []).flatMap((f) => {
+    const p = f.faction_details?.faction_presence
+    if (!p) return []
+    return [
+      {
+        id: f.faction_id,
+        name: f.name,
+        controlling: f.faction_id === system.value?.controlling_minor_faction_id,
+        influence: p.influence,
+        state: names.name('state', p.state),
+        happiness: names.name('happiness', p.happiness),
+        active: p.active_states,
+        pending: p.pending_states,
+        recovering: p.recovering_states,
+        updated: p.updated_at
+      }
+    ]
+  })
+)
+</script>
+
+<style scoped>
+.entity-link {
+  color: rgb(var(--v-theme-secondary));
+  text-decoration: underline;
+}
+</style>

@@ -16,7 +16,7 @@
 
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { type AuthUser, fetchAuthUser } from '@/api/auth'
+import { type AuthUser, fetchAuthUser, monitor, type MonitorKind, unmonitor } from '@/api/auth'
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<AuthUser | null>(null)
@@ -35,5 +35,15 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { user, loaded, authenticated, isAdmin, load }
+  const isMonitored = (kind: MonitorKind, id: string) => user.value?.[kind]?.some((entity) => entity.id === id) ?? false
+
+  // Start or stop monitoring, then reload the user so every page sees the new list. Answers
+  // whether the server accepted the change.
+  const setMonitored = async (kind: MonitorKind, id: string, on: boolean) => {
+    const ok = await (on ? monitor(kind, id) : unmonitor(kind, id)).catch(() => false)
+    await load()
+    return ok
+  }
+
+  return { user, loaded, authenticated, isAdmin, load, isMonitored, setMonitored }
 })

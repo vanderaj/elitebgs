@@ -1,0 +1,364 @@
+{
+  "docs": [
+    {
+      "_id": "6b273dd39118d6590e59a64a",
+      "market_id": "4282684419",
+      "__v": 0,
+      "all_economies": [
+        {
+          "name": "$economy_extraction;",
+          "proportion": 1.8
+        }
+      ],
+      "distance_from_star": 17.057962,
+      "economy": "$economy_extraction;",
+      "name": "!wakawaka",
+      "name_aliases": [],
+      "name_lower": "!wakawaka",
+      "services": [
+        {
+          "name": "dock",
+          "name_lower": "dock"
+        },
+        {
+          "name": "autodock",
+          "name_lower": "autodock"
+        },
+        {
+          "name": "blackmarket",
+          "name_lower": "blackmarket"
+        },
+        {
+          "name": "commodities",
+          "name_lower": "commodities"
+        },
+        {
+          "name": "contacts",
+          "name_lower": "contacts"
+        },
+        {
+          "name": "missions",
+          "name_lower": "missions"
+        },
+        {
+          "name": "outfitting",
+          "name_lower": "outfitting"
+        },
+        {
+          "name": "crewlounge",
+          "name_lower": "crewlounge"
+        },
+        {
+          "name": "rearm",
+          "name_lower": "rearm"
+        },
+        {
+          "name": "refuel",
+          "name_lower": "refuel"
+        },
+        {
+          "name": "repair",
+          "name_lower": "repair"
+        },
+        {
+          "name": "shipyard",
+          "name_lower": "shipyard"
+        },
+        {
+          "name": "engineer",
+          "name_lower": "engineer"
+        },
+        {
+          "name": "missionsgenerated",
+          "name_lower": "missionsgenerated"
+        },
+        {
+          "name": "UnderworldContact",
+          "name_lower": "underworldcontact"
+        },
+        {
+          "name": "flightcontroller",
+          "name_lower": "flightcontroller"
+        },
+        {
+          "name": "stationoperations",
+          "name_lower": "stationoperations"
+        },
+        {
+          "name": "powerplay",
+          "name_lower": "powerplay"
+        },
+        {
+          "name": "searchrescue",
+          "name_lower": "searchrescue"
+        },
+        {
+          "name": "stationMenu",
+          "name_lower": "stationmenu"
+        },
+        {
+          "name": "shop",
+          "name_lower": "shop"
+        },
+        {
+          "name": "livery",
+          "name_lower": "livery"
+        },
+        {
+          "name": "socialspace",
+          "name_lower": "socialspace"
+        },
+        {
+          "name": "registeringcolonisation",
+          "name_lower": "registeringcolonisation"
+        }
+      ],
+      "system": "Hyades Sector NH-M b7-2",
+      "system_id": "6b273dd39118d6590e59a646",
+      "system_lower": "hyades sector nh-m b7-2",
+      "allegiance": "independent",
+      "controlling_minor_faction": "misfit's of science and research",
+      "controlling_minor_faction_cased": "Misfit's of Science and Research",
+      "controlling_minor_faction_id": "6b270cc9864ee4e985ee70ba",
+      "government": "$government_cooperative;",
+      "state": "none",
+      "type": "coriolis",
+      "updated_at": "2026-09-06T12:48:05.000Z"
+    },
+    {
+      "_id": "6b2748a59118d6590e5c5cac",
+      "market_id": "4225831427",
+      "__v": 0,
+      "all_economies": [
+        {
+          "name": "$economy_extraction;",
+          "proportion": 1.15
+        }
+      ],
+      "distance_from_star": 1826.992214,
+      "economy": "$economy_extraction;",
+      "name": "\"some\" Rats",
+      "name_aliases": [],
+      "name_lower": "\"some\" rats",
+      "services": [
+        {
+          "name": "dock",
+          "name_lower": "dock"
+        },
+        {
+          "name": "autodock",
+          "name_lower": "autodock"
+        },
+        {
+          "name": "commodities",
+          "name_lower": "commodities"
+        },
+        {
+          "name": "contacts",
+          "name_lower": "contacts"
+        },
+        {
+          "name": "missions",
+          "name_lower": "missions"
+        },
+        {
+          "name": "rearm",
+          "name_lower": "rearm"
+        },
+        {
+          "name": "refuel",
+          "name_lower": "refuel"
+        },
+        {
+          "name": "repair",
+          "name_lower": "repair"
+        },
+        {
+          "name": "engineer",
+          "name_lower": "engineer"
+        },
+        {
+          "name": "missionsgenerated",
+          "name_lower": "missionsgenerated"
+        },
+        {
+          "name": "UnderworldContact",
+          "name_lower": "underworldcontact"
+        },
+        {
+          "name": "flightcontroller",
+          "name_lower": "flightcontroller"
+        },
+        {
+          "name": "stationoperations",
+          "name_lower": "stationoperations"
+        },
+        {
+          "name": "searchrescue",
+          "name_lower": "searchrescue"
+        },
+        {
+          "name": "stationMenu",
+          "name_lower": "stationmenu"
+        },
+        {
+          "name": "colonisationcontribution",
+          "name_lower": "colonisationcontribution"
+        }
+      ],
+      "system": "Hyades Sector IB-O b6-4",
+      "system_id": "6b2748a59118d6590e5c5c98",
+      "system_lower": "hyades sector ib-o b6-4",
+      "allegiance": "independent",
+      "controlling_minor_faction": "mbayame partners",
+      "controlling_minor_faction_cased": "Mbayame Partners",
+      "controlling_minor_faction_id": "6b272b869118d6590e51f5eb",
+      "government": "$government_corporate;",
+      "state": "none",
+      "type": "onfootsettlement",
+      "updated_at": "2025-04-25T17:17:52.000Z"
+    },
+    {
+      "_id": "6b2725799118d6590e4f94f6",
+      "market_id": "4223321347",
+      "__v": 0,
+      "all_economies": [
+        {
+          "name": "$economy_hightech;",
+          "proportion": 1
+        },
+        {
+          "name": "$economy_industrial;",
+          "proportion": 1.4
+        }
+      ],
+      "distance_from_star": 2505.042588,
+      "economy": "$economy_industrial;",
+      "name": "#283250",
+      "name_aliases": [],
+      "name_lower": "#283250",
+      "services": [
+        {
+          "name": "dock",
+          "name_lower": "dock"
+        },
+        {
+          "name": "autodock",
+          "name_lower": "autodock"
+        },
+        {
+          "name": "commodities",
+          "name_lower": "commodities"
+        },
+        {
+          "name": "contacts",
+          "name_lower": "contacts"
+        },
+        {
+          "name": "exploration",
+          "name_lower": "exploration"
+        },
+        {
+          "name": "missions",
+          "name_lower": "missions"
+        },
+        {
+          "name": "outfitting",
+          "name_lower": "outfitting"
+        },
+        {
+          "name": "crewlounge",
+          "name_lower": "crewlounge"
+        },
+        {
+          "name": "rearm",
+          "name_lower": "rearm"
+        },
+        {
+          "name": "refuel",
+          "name_lower": "refuel"
+        },
+        {
+          "name": "repair",
+          "name_lower": "repair"
+        },
+        {
+          "name": "shipyard",
+          "name_lower": "shipyard"
+        },
+        {
+          "name": "engineer",
+          "name_lower": "engineer"
+        },
+        {
+          "name": "missionsgenerated",
+          "name_lower": "missionsgenerated"
+        },
+        {
+          "name": "UnderworldContact",
+          "name_lower": "underworldcontact"
+        },
+        {
+          "name": "flightcontroller",
+          "name_lower": "flightcontroller"
+        },
+        {
+          "name": "stationoperations",
+          "name_lower": "stationoperations"
+        },
+        {
+          "name": "powerplay",
+          "name_lower": "powerplay"
+        },
+        {
+          "name": "searchrescue",
+          "name_lower": "searchrescue"
+        },
+        {
+          "name": "stationMenu",
+          "name_lower": "stationmenu"
+        },
+        {
+          "name": "shop",
+          "name_lower": "shop"
+        },
+        {
+          "name": "livery",
+          "name_lower": "livery"
+        },
+        {
+          "name": "socialspace",
+          "name_lower": "socialspace"
+        },
+        {
+          "name": "vistagenomics",
+          "name_lower": "vistagenomics"
+        },
+        {
+          "name": "registeringcolonisation",
+          "name_lower": "registeringcolonisation"
+        }
+      ],
+      "system": "HIP 97344",
+      "system_id": "6b2725799118d6590e4f94e6",
+      "system_lower": "hip 97344",
+      "allegiance": "empire",
+      "controlling_minor_faction": "hlwn interstellar inc.",
+      "controlling_minor_faction_cased": "HLWN Interstellar Inc.",
+      "controlling_minor_faction_id": "6b270bcd864ee4e985ee6b30",
+      "government": "$government_patronage;",
+      "state": "expansion",
+      "type": "orbis",
+      "updated_at": "2026-11-29T23:18:04.000Z"
+    }
+  ],
+  "total": 597400,
+  "limit": 10,
+  "page": 1,
+  "pages": 59740,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": true,
+  "prevPage": null,
+  "nextPage": 2
+}

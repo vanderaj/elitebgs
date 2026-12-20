@@ -1,0 +1,163 @@
+<!--
+  Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<template>
+  <v-container fluid class="page-wide">
+    <entity-status :state="state" noun="faction" back="factions" />
+    <template v-if="faction">
+      <h1 class="text-headline-large mb-4">{{ faction.name }}</h1>
+      <monitor-button :id="faction._id" class="mb-6" kind="factions" :name="faction.name" />
+
+      <detail-list :items="details" :updated="faction.updated_at" />
+
+      <h2 class="text-headline-small mt-8 mb-4">Systems</h2>
+      <v-row>
+        <v-col cols="12" sm="8" md="6">
+          <v-text-field
+            v-model="filter"
+            type="search"
+            label="Filter systems"
+            hint="By name, state or happiness"
+            persistent-hint
+            clearable
+            autocomplete="off"
+            :prepend-inner-icon="mdiFilterVariant"
+          />
+        </v-col>
+      </v-row>
+      <presence-table :rows="rows" :filter="filter" link-to="system" class="mt-2" />
+
+      <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
+      <p v-if="!conflicts.length">Not in a conflict anywhere.</p>
+      <v-data-table
+        v-else
+        mobile-breakpoint="sm"
+        :headers="CONFLICT_HEADERS"
+        :items="conflicts"
+        :items-per-page="-1"
+        hide-default-footer
+        density="comfortable"
+      >
+        <template #[`item.system`]="{ item }">
+          <router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: item.systemId } }">{{
+            item.system
+          }}</router-link>
+        </template>
+        <template #[`item.opponent`]="{ item }">
+          <router-link
+            v-if="item.opponentId"
+            class="entity-link"
+            :to="{ name: 'faction-detail', params: { factionId: item.opponentId } }"
+            >{{ item.opponent }}</router-link
+          >
+          <template v-else>{{ item.opponent }}</template>
+        </template>
+      </v-data-table>
+    </template>
+  </v-container>
+</template>
+
+<script setup lang="ts">
+import { mdiFilterVariant } from '@mdi/js'
+import { useHead } from '@unhead/vue'
+import { computed, onMounted, ref, toRef } from 'vue'
+import { api, docsOf, type Faction } from '@/api/client'
+import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
+import EntityStatus from '@/components/bgs/EntityStatus.vue'
+import MonitorButton from '@/components/bgs/MonitorButton.vue'
+import PresenceTable, { type PresenceRow } from '@/components/bgs/PresenceTable.vue'
+import { useEntity } from '@/composables/useEntity'
+import { FIELDS } from '@/fields'
+import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
+import { formatCount } from '@/utils/bgs'
+
+const props = defineProps<{ factionId: string }>()
+const names = useGameNamesStore()
+onMounted(() => void names.load())
+
+const { entity: faction, state } = useEntity<Faction>(toRef(props, 'factionId'), async (id) => {
+  const { data, response } = await api.GET('/ebgs/v6/factions', {
+    params: { query: { id: [id], systemDetails: true } }
+  })
+  if (response.status === 400) return null
+  if (!data) throw new Error(`factions: ${response.status}`)
+  return docsOf<Faction>(data)[0] ?? null
+})
+
+useHead({ title: () => faction.value?.name ?? 'Faction' })
+
+const filter = ref('')
+const presence = computed(() => faction.value?.faction_presence ?? [])
+const controls = (p: (typeof presence.value)[number]) =>
+  p.system_details?.controlling_minor_faction_id === faction.value?._id
+
+const details = computed((): DetailItem[] => {
+  const f = faction.value as Faction
+  return [
+    { field: FIELDS.government, value: names.name('government', f.government) },
+    { field: FIELDS.allegiance, value: names.name('superpower', f.allegiance) },
+    { field: FIELDS.systemsPresent, value: formatCount(presence.value.length) },
+    { field: FIELDS.systemsControlled, value: formatCount(presence.value.filter(controls).length) }
+  ]
+})
+
+const rows = computed((): PresenceRow[] =>
+  presence.value.map((p) => ({
+    id: p.system_id,
+    name: p.system_name,
+    controlling: controls(p),
+    influence: p.influence,
+    state: names.name('state', p.state),
+    happiness: names.name('happiness', p.happiness),
+    active: p.active_states,
+    pending: p.pending_states,
+    recovering: p.recovering_states,
+    population: p.system_details?.population,
+    updated: p.updated_at
+  }))
+)
+
+const CONFLICT_HEADERS = [
+  { title: FIELDS.system.label, key: 'system' },
+  { title: FIELDS.conflictType.label, key: 'type' },
+  { title: FIELDS.conflictStatus.label, key: 'status' },
+  { title: FIELDS.opponent.label, key: 'opponent' },
+  { title: FIELDS.stake.label, key: 'stake' },
+  { title: FIELDS.daysWon.label, key: 'daysWon', align: 'end' as const }
+]
+
+const conflicts = computed(() =>
+  presence.value.flatMap((p) =>
+    p.conflicts.map((c) => ({
+      system: p.system_name,
+      systemId: p.system_id,
+      type: titleCase(c.type),
+      status: c.status ? titleCase(c.status) : '—',
+      opponent: c.opponent_name,
+      opponentId: c.opponent_faction_id,
+      stake: c.stake || 'Nothing',
+      daysWon: c.days_won ?? 0
+    }))
+  )
+)
+</script>
+
+<style scoped>
+.entity-link {
+  color: rgb(var(--v-theme-secondary));
+  text-decoration: underline;
+}
+</style>

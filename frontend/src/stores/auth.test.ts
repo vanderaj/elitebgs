@@ -51,3 +51,59 @@ describe('auth store', () => {
     expect(auth.authenticated).toBe(false)
   })
 })
+
+describe('monitoring', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+  afterEach(() => vi.unstubAllGlobals())
+
+  const user = (systems: string[]) => ({
+    _id: 'a',
+    id: '123',
+    username: 'Cmdr Test',
+    access: 'NORMAL',
+    systems: systems.map((id) => ({ id, name: id, name_lower: id }))
+  })
+  const json = (body: unknown) =>
+    new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
+
+  it('posts JSON to monitor, then reloads the user', async () => {
+    const calls: Array<[string, RequestInit | undefined]> = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string, init?: RequestInit) => {
+        calls.push([url, init])
+        return Promise.resolve(json(url === '/auth/user' ? user(['s1']) : true))
+      })
+    )
+    const auth = useAuthStore()
+    expect(await auth.setMonitored('systems', 's1', true)).toBe(true)
+    expect(calls[0]![0]).toBe('/auth/user/monitor/systems')
+    expect(calls[0]![1]).toMatchObject({ method: 'POST', headers: { 'Content-Type': 'application/json' } })
+    expect(JSON.parse(calls[0]![1]?.body as string)).toEqual({ systems: ['s1'] })
+    expect(auth.isMonitored('systems', 's1')).toBe(true)
+  })
+
+  it('names the entity in the delete query', async () => {
+    const urls: string[] = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) => {
+        urls.push(url)
+        return Promise.resolve(json(url === '/auth/user' ? user([]) : true))
+      })
+    )
+    const auth = useAuthStore()
+    expect(await auth.setMonitored('factions', 'f 1', false)).toBe(true)
+    expect(urls[0]).toBe('/auth/user/monitor/factions?faction=f+1')
+  })
+
+  it('treats the server’s false as a failure', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) => Promise.resolve(json(url === '/auth/user' ? user([]) : false)))
+    )
+    const auth = useAuthStore()
+    expect(await auth.setMonitored('systems', 's1', true)).toBe(false)
+    expect(auth.isMonitored('systems', 's1')).toBe(false)
+  })
+})

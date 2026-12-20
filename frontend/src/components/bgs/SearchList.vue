@@ -1,0 +1,145 @@
+<!--
+  Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<!-- The search page for systems, factions or stations: a name search and a page of results
+     from the server. The search and page live in the URL (?q=&page=), so links, reloads and
+     the back button keep them. -->
+<template>
+  <v-container>
+    <h1 class="text-headline-large mb-4">{{ title }}</h1>
+    <v-row>
+      <v-col cols="12" sm="8" md="6">
+        <v-text-field
+          v-model="text"
+          type="search"
+          :label="searchLabel"
+          :hint="`Matches the start of the name, for example ${example}`"
+          persistent-hint
+          clearable
+          autocomplete="off"
+          spellcheck="false"
+          :prepend-inner-icon="mdiMagnify"
+          @update:model-value="onInput"
+        />
+      </v-col>
+    </v-row>
+    <p class="text-body-medium my-2" role="status">{{ status }}</p>
+    <v-data-table-server
+      mobile-breakpoint="sm"
+      :headers="headers"
+      :items="rows"
+      :items-length="total"
+      :page="page"
+      :items-per-page="10"
+      :items-per-page-options="[10]"
+      :loading="loading"
+      :no-data-text="loading ? 'Loading…' : 'No results'"
+      density="comfortable"
+      item-value="id"
+      @update:page="setPage"
+    >
+      <template #[`item.name`]="{ item }">
+        <router-link class="entity-link" :to="itemRoute(item.id)">{{ item.name }}</router-link>
+      </template>
+    </v-data-table-server>
+  </v-container>
+</template>
+
+<script setup lang="ts" generic="T">
+import { mdiMagnify } from '@mdi/js'
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { type RouteLocationRaw, useRoute, useRouter } from 'vue-router'
+
+export interface SearchRow {
+  id: string
+  name: string
+  [column: string]: string
+}
+
+const props = defineProps<{
+  title: string
+  searchLabel: string
+  example: string
+  noun: string
+  headers: Array<{ title: string; key: string; sortable?: boolean }>
+  search: (page: number, beginsWith: string) => Promise<{ docs: T[]; total: number } | null>
+  toRow: (item: T) => SearchRow
+  itemRoute: (id: string) => RouteLocationRaw
+}>()
+
+const route = useRoute()
+const router = useRouter()
+
+const query = computed(() => (typeof route.query.q === 'string' ? route.query.q : ''))
+const page = computed(() => Math.max(1, Number(route.query.page) || 1))
+
+const items = shallowRef<T[]>([])
+const total = ref(0)
+const loading = ref(false)
+const failed = ref(false)
+const rows = computed(() => items.value.map(props.toRow))
+
+// What is in the search box; follows the URL when it changes some other way (back button)
+const text = ref(query.value)
+watch(query, (q) => {
+  if (q !== (text.value ?? '').trim()) text.value = q
+})
+
+// A new search starts again at page 1
+let typing: ReturnType<typeof setTimeout> | undefined
+const onInput = (value: string | null) => {
+  clearTimeout(typing)
+  typing = setTimeout(() => {
+    const q = (value ?? '').trim()
+    void router.replace({ query: { ...route.query, q: q || undefined, page: undefined } })
+  }, 300)
+}
+onBeforeUnmount(() => clearTimeout(typing))
+
+const setPage = (next: number) =>
+  void router.replace({ query: { ...route.query, page: next > 1 ? String(next) : undefined } })
+
+let latest = 0
+const load = async () => {
+  const request = ++latest
+  loading.value = true
+  const result = await props.search(page.value, query.value).catch(() => null)
+  if (request !== latest) return
+  failed.value = result === null
+  items.value = result?.docs ?? []
+  total.value = result?.total ?? 0
+  loading.value = false
+}
+
+watch([query, page], load, { immediate: true })
+
+const status = computed(() => {
+  if (loading.value) return 'Searching…'
+  if (failed.value) return 'The search failed. Try again later.'
+  if (!total.value) return query.value ? `No ${props.noun} start with “${query.value}”.` : `No ${props.noun} found.`
+  const first = (page.value - 1) * 10 + 1
+  const last = first + items.value.length - 1
+  const matching = query.value ? ` starting with “${query.value}”` : ''
+  return `${props.noun.charAt(0).toUpperCase() + props.noun.slice(1)}${matching}: ${first} to ${last} of ${total.value.toLocaleString('en-GB')}.`
+})
+</script>
+
+<style scoped>
+.entity-link {
+  color: rgb(var(--v-theme-secondary));
+  text-decoration: underline;
+}
+</style>

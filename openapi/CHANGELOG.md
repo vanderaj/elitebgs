@@ -36,6 +36,7 @@ The first version of this fork. It changes the original Elite BGS API (v5) incom
 - Systems with no background simulation (no factions, or prison megaship systems) are not recorded.
 - Station services use the keys the game sends today. Since Law & Disorder, the Record Cleaner (which replaced Interstellar Factors) is `UnderworldContact`, where it used to be `facilitator`.
 - History entries imported from Spansh's galaxy dump have `updated_by: "Spansh"`.
+- `/ingameids` names the Law & Disorder security levels (`$galaxy_map_security_{high,medium,low}_criminal;`: High, Medium and Low Criminal), Dodec and Ocellus starports, settlements (`onfootsettlement`) and the carrier economy (`$economy_carrier;`: Private Enterprise).
 
 ### Added
 

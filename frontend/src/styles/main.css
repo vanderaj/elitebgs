@@ -14,6 +14,10 @@
  * limitations under the License.
  */
 
+/* The layer order, stated here because this file is imported before Vuetify's styles: the first
+   mention of a layer fixes its place, and a later layer wins whatever the selectors' specificity */
+@layer vuetify-core, vuetify-components, vuetify-overrides, vuetify-utilities, overrides;
+
 /* Site-wide accessibility styles (see the accessibility skill). In a layer after Vuetify's, so
    no !important is needed. */
 @layer overrides {
@@ -112,5 +116,22 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* Pages with wide tables (system and faction details) use more of a large screen */
+@layer overrides {
+  .page-wide {
+    max-width: 1600px;
+  }
+
+  /* A field's hint and a card's subtitle are dimmed twice (a translucent colour, then their own
+     opacity) to 4.3:1 in the light theme; the colour alone is enough, and error messages keep theirs */
+  .v-messages {
+    opacity: 1;
+  }
+
+  .v-card-subtitle {
+    --v-card-subtitle-opacity: 1;
   }
 }

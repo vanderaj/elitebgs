@@ -30,9 +30,10 @@
 
     <h2>Reading a system or faction page</h2>
     <p>
-      A system's page shows its details, the factions present with their influence and states, and charts of the last 10
-      days. A faction's page shows every system it is present in. You can sort and filter the tables by their column
-      headers.
+      A system's page shows its details, the factions present with their influence and states, and any conflicts. A
+      faction's page shows every system it is present in and the conflicts it is fighting. Select a column header to
+      sort a table, and type in the filter box above it to narrow it down. The controlling faction of a system is marked
+      with a crown. Each page shows when it was last updated, and whether that was since the last tick.
     </p>
     <p>Pending and recovering states show their trend:</p>
     <ul>
@@ -41,7 +42,6 @@
       <li>trending up: the state is gaining ground.</li>
     </ul>
     <p>When several states are pending, the trends suggest which is likely to become active first.</p>
-    <p>In a chart, select a faction in the legend to hide or show its line.</p>
 
     <h2>Logging in</h2>
     <p>
