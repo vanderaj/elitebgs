@@ -19,7 +19,7 @@
 const express = require('express')
 const _ = require('lodash')
 
-const ebgsUsers = require('../models/ebgs_users')
+const { listUsersPage, updateUserFields } = require('../data/users')
 
 // let bannedAccess = 'BANNED'
 // let normalAccess = 'NORMAL'
@@ -42,9 +42,6 @@ let requireAdmin = (req, res, next) => {
 
 router.get('/users', requireAdmin, async (req, res, next) => {
   try {
-    let users = await ebgsUsers
-    let query = new Object()
-    let page = 1
     const { id, beginsWith } = req.query
     // Each parameter must be a single string: a repeated one arrives as an array
     if (id !== undefined && (typeof id !== 'string' || !/^[a-f0-9]{24}$/i.test(id))) {
@@ -56,43 +53,8 @@ router.get('/users', requireAdmin, async (req, res, next) => {
     if (req.query.page !== undefined && !/^[1-9][0-9]{0,5}$/.test(String(req.query.page))) {
       return res.status(400).json({ message: 'page must be a positive whole number' })
     }
-    if (id) {
-      query._id = id
-    }
-    if (beginsWith) {
-      query['$or'] = [
-        {
-          username: {
-            $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`, 'i'),
-          },
-        },
-        {
-          id: {
-            $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`, 'i'),
-          },
-        },
-      ]
-    }
-    if (req.query.page) {
-      page = Number(req.query.page)
-    }
-    let paginateOptions = {
-      lean: true,
-      page: page,
-      limit: 10,
-      leanWithId: false,
-      // Keep the response shape of the old mongoose-paginate plugin: { docs, total, limit, page, pages }
-      customLabels: {
-        totalDocs: 'total',
-        totalPages: 'pages',
-        pagingCounter: false,
-        hasPrevPage: false,
-        hasNextPage: false,
-        prevPage: false,
-        nextPage: false,
-      },
-    }
-    let result = await users.paginate(query, paginateOptions)
+    const page = req.query.page ? Number(req.query.page) : 1
+    let result = await listUsersPage({ id, beginsWith }, page)
     res.status(200).json(result)
   } catch (err) {
     next(err)
@@ -105,26 +67,20 @@ router.put('/users', requireAdmin, async (req, res, next) => {
     if (typeof body._id !== 'string' || !/^[a-f0-9]{24}$/i.test(body._id) || !validateUser(body)) {
       return res.send(false)
     }
-    const $set = {}
-    const $unset = {}
+    const set = {}
+    const unset = []
     for (const field of editableUserFields) {
       if (!Object.prototype.hasOwnProperty.call(body, field)) continue
       if (body[field] === null) {
-        $unset[field] = 1
+        unset.push(field)
       } else {
-        $set[field] = body[field]
+        set[field] = body[field]
       }
     }
-    const update = {}
-    if (!_.isEmpty($set)) update.$set = $set
-    if (!_.isEmpty($unset)) update.$unset = $unset
-    if (_.isEmpty(update)) {
+    if (_.isEmpty(set) && unset.length === 0) {
       return res.send(false)
     }
-    await ebgsUsers.findOneAndUpdate({ _id: body._id }, update, {
-      upsert: false,
-      runValidators: true,
-    })
+    await updateUserFields(body._id, set, unset)
     res.send(true)
   } catch (error) {
     next(error)

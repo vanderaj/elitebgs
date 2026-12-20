@@ -17,25 +17,17 @@
 'use strict'
 
 const express = require('express')
-const mongoose = require('mongoose')
 const cors = require('cors')
-const _ = require('lodash')
 
 const redisCache = require('../../../modules/utilities/rediscache')
 const crypto = require('crypto')
 
-const utilities = require('../../../modules/utilities')
 const { HttpError } = require('../../../modules/utilities/http_error')
-const { dropSystemLists, capHistory, checkHistoryLimit } = require('../../../modules/utilities/history_limit')
+const { checkHistoryLimit } = require('../../../modules/utilities/history_limit')
+const { findSystemsPage } = require('../../../data/systems')
+const { optionalList, lowerList, beginsWith, historyWindow, hasFilter } = require('./query')
 
 let router = express.Router()
-let ObjectId = mongoose.Types.ObjectId
-// ObjectId is a class from Mongoose 7 (bson 5) on; it can't be called as a converter
-const toObjectId = (id) => new ObjectId(id)
-let recordsPerPage = 10
-let aggregateOptions = {
-  maxTimeMS: 60000,
-}
 
 router.get('/', cors(), async (req, res, next) => {
   // SHA 256 is a strong hash function that will produce unique hashes on even similar URLs
@@ -49,807 +41,81 @@ router.get('/', cors(), async (req, res, next) => {
   }
 
   try {
-    let query = {}
-    let page = 1
-    let history = false
-    let minimal = false
-    let greaterThanTime
-    let lesserThanTime
-    let count
-
-    if (req.query.id) {
-      query._id = utilities.arrayOrNot(req.query.id, toObjectId)
-    }
-    if (req.query.name) {
-      query.name_lower = utilities.arrayOrNot(req.query.name, _.toLower)
-    }
-    if (req.query.allegiance) {
-      query.allegiance = utilities.arrayOrNot(req.query.allegiance, _.toLower)
-    }
-    if (req.query.government) {
-      query.government = utilities.arrayOrNot(req.query.government, _.toLower)
-    }
-    if (req.query.state) {
-      query.state = utilities.arrayOrNot(req.query.state, _.toLower)
-    }
-    if (req.query.primaryEconomy) {
-      query.primary_economy = utilities.arrayOrNot(req.query.primaryEconomy, _.toLower)
-    }
-    if (req.query.secondaryEconomy) {
-      query.secondary_economy = utilities.arrayOrNot(req.query.secondaryEconomy, _.toLower)
-    }
-    if (req.query.faction) {
-      query['factions'] = {
-        $elemMatch: {
-          name_lower: utilities.arrayOrNot(req.query.faction, _.toLower),
-        },
-      }
-    }
-    if (req.query.factionId) {
-      query['factions'] = {
-        $elemMatch: {
-          faction_id: utilities.arrayOrNot(req.query.factionId, toObjectId),
-        },
-      }
-    }
-    if (req.query.factionControl === 'true') {
-      if (req.query.faction) {
-        query.controlling_minor_faction = utilities.arrayOrNot(req.query.faction, _.toLower)
-      }
-      if (req.query.factionId) {
-        query.controlling_minor_faction_id = utilities.arrayOrNot(req.query.factionId, toObjectId)
-      }
-    }
-    if (req.query.security) {
-      query.security = utilities.arrayOrNot(req.query.security, _.toLower)
-    }
-    if (req.query.beginsWith || (req.query.beginsWith === '' && req.query.page)) {
-      query.name_lower = {
-        $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`),
-      }
-    }
-    if (req.query.minimal === 'true') {
-      minimal = true
-    }
-    if (+req.query.referenceDistanceMin && +req.query.referenceDistanceMin !== 0) {
-      if (+req.query.referenceDistance > +req.query.referenceDistanceMin + 10) {
+    const q = req.query
+    if (+q.referenceDistanceMin && +q.referenceDistanceMin !== 0) {
+      if (+q.referenceDistance > +q.referenceDistanceMin + 10) {
         throw new HttpError(400, 'referenceDistance cannot be more than 10 LY of referenceDistanceMin')
       }
-    } else {
-      if (+req.query.referenceDistance > 30) {
-        throw new HttpError(
-          400,
-          'referenceDistance cannot be more than 30 LY. Use referenceDistanceMin to calculate a shell',
-        )
+    } else if (+q.referenceDistance > 30) {
+      throw new HttpError(
+        400,
+        'referenceDistance cannot be more than 30 LY. Use referenceDistanceMin to calculate a shell',
+      )
+    }
+    let reference
+    if (q.referenceSystem || q.referenceSystemId) {
+      reference = {
+        ...(q.referenceSystem ? { name: q.referenceSystem.toLowerCase() } : { id: q.referenceSystemId }),
+        distance: q.referenceDistance ? +q.referenceDistance : 20,
+        distanceMin: q.referenceDistanceMin ? +q.referenceDistanceMin : 0,
+        excludeInner: q.sphere !== 'true' && Boolean(q.referenceDistanceMin),
+        sphere: q.sphere === 'true',
       }
     }
-    if (req.query.page) {
-      page = req.query.page
+    const filter = {
+      ids: optionalList(q.id),
+      names: lowerList(q.name),
+      nameBeginsWith: beginsWith(q),
+      allegiances: lowerList(q.allegiance),
+      governments: lowerList(q.government),
+      states: lowerList(q.state),
+      primaryEconomies: lowerList(q.primaryEconomy),
+      secondaryEconomies: lowerList(q.secondaryEconomy),
+      securities: lowerList(q.security),
+      factionNames: lowerList(q.faction),
+      factionIds: optionalList(q.factionId),
+      reference,
+      activeStates: lowerList(q.activeState),
+      pendingStates: lowerList(q.pendingState),
+      recoveringStates: lowerList(q.recoveringState),
+      influence:
+        q.influenceGT || q.influenceLT
+          ? {
+              ...(q.influenceGT ? { gt: +q.influenceGT } : {}),
+              ...(q.influenceLT ? { lt: +q.influenceLT } : {}),
+            }
+          : undefined,
+      factionAllegiances: lowerList(q.factionAllegiance),
+      factionGovernments: lowerList(q.factionGovernment),
     }
-    if (req.query.timeMin && req.query.timeMax) {
-      history = true
-      greaterThanTime = new Date(Number(req.query.timeMin))
-      lesserThanTime = new Date(Number(req.query.timeMax))
+    const history = historyWindow(q)
+    const minimal = q.minimal === 'true'
+    if (history && minimal) {
+      throw new HttpError(400, 'Minimal cannot work with History')
     }
-    if (req.query.timeMin && !req.query.timeMax) {
-      history = true
-      greaterThanTime = new Date(Number(req.query.timeMin))
-      lesserThanTime = new Date(Number(+req.query.timeMin + 604800000)) // Adding seven days worth of milliseconds
+    if (!hasFilter(filter)) {
+      throw new HttpError(400, 'Add at least 1 query parameter to limit traffic')
     }
-    if (!req.query.timeMin && req.query.timeMax) {
-      history = true
-      greaterThanTime = new Date(Number(+req.query.timeMax - 604800000)) // Subtracting seven days worth of milliseconds
-      lesserThanTime = new Date(Number(req.query.timeMax))
-    }
-    if (req.query.count) {
-      history = true
-      count = +req.query.count
-    }
-    if (history) {
-      let result = await getSystems(
-        query,
-        {
-          greater: greaterThanTime,
-          lesser: lesserThanTime,
-          count: count,
-        },
+    // Only with a faction filter: it narrows which factions count, it isn't a filter itself
+    filter.factionControl = q.factionControl === 'true'
+    const result = checkHistoryLimit(
+      await findSystemsPage(filter, {
+        history,
+        factionHistory: q.factionHistory === 'true',
+        factionDetails: q.factionDetails === 'true',
         minimal,
-        page,
-        req,
-      )
+        page: q.page || 1,
+      }),
+      ['history', 'faction_history'],
+    )
 
-      // Store the result in redis
-      redisCache.objCache.setKey(urlHash, JSON.stringify(result))
+    // Store the result in redis
+    redisCache.objCache.setKey(urlHash, JSON.stringify(result))
 
-      res.status(200).json(result)
-    } else {
-      let result = await getSystems(query, {}, minimal, page, req)
-
-      // Store the result in redis
-      redisCache.objCache.setKey(urlHash, JSON.stringify(result))
-
-      res.status(200).json(result)
-    }
+    res.status(200).json(result)
   } catch (err) {
     next(err)
   }
 })
-
-async function getSystems(query, history, minimal, page, request) {
-  let referenceDistance = 20
-  let referenceDistanceMin = 0
-  let systemModel = require('../../../models/ebgs_systems_v5')
-  let aggregate = systemModel.aggregate().option(aggregateOptions)
-  let countAggregate = systemModel.aggregate().option(aggregateOptions)
-  if (request.query.referenceSystem || request.query.referenceSystemId) {
-    if (request.query.referenceDistance) {
-      referenceDistance = request.query.referenceDistance
-    }
-
-    if (request.query.referenceDistanceMin) {
-      referenceDistanceMin = request.query.referenceDistanceMin
-    }
-
-    let lookupPipeline = {}
-
-    if (request.query.referenceSystem) {
-      lookupPipeline = {
-        from: 'ebgssystemv5',
-        as: 'referenceSystem',
-        pipeline: [
-          {
-            $match: {
-              $expr: {
-                $eq: ['$name_lower', request.query.referenceSystem.toLowerCase()],
-              },
-            },
-          },
-        ],
-      }
-    } else if (request.query.referenceSystemId) {
-      lookupPipeline = {
-        from: 'ebgssystemv5',
-        as: 'referenceSystem',
-        pipeline: [
-          {
-            $match: {
-              $expr: {
-                $eq: ['$_id', new ObjectId(request.query.referenceSystemId)],
-              },
-            },
-          },
-        ],
-      }
-    }
-
-    let addFieldsPipeline = {
-      referenceSystem: {
-        $arrayElemAt: ['$referenceSystem', 0],
-      },
-    }
-
-    aggregate.lookup(lookupPipeline).addFields(addFieldsPipeline)
-    countAggregate.lookup(lookupPipeline).addFields(addFieldsPipeline)
-
-    query['$expr'] = {
-      $and: [
-        {
-          $gt: [
-            '$x',
-            {
-              $subtract: ['$referenceSystem.x', +referenceDistance],
-            },
-          ],
-        },
-        {
-          $lt: [
-            '$x',
-            {
-              $add: ['$referenceSystem.x', +referenceDistance],
-            },
-          ],
-        },
-        {
-          $gt: [
-            '$y',
-            {
-              $subtract: ['$referenceSystem.y', +referenceDistance],
-            },
-          ],
-        },
-        {
-          $lt: [
-            '$y',
-            {
-              $add: ['$referenceSystem.y', +referenceDistance],
-            },
-          ],
-        },
-        {
-          $gt: [
-            '$z',
-            {
-              $subtract: ['$referenceSystem.z', +referenceDistance],
-            },
-          ],
-        },
-        {
-          $lt: [
-            '$z',
-            {
-              $add: ['$referenceSystem.z', +referenceDistance],
-            },
-          ],
-        },
-      ],
-    }
-
-    if (request.query.sphere !== 'true' && request.query.referenceDistanceMin) {
-      query['$expr']['$and'].push({
-        $not: {
-          $and: [
-            {
-              $gt: [
-                '$x',
-                {
-                  $subtract: ['$referenceSystem.x', +referenceDistanceMin],
-                },
-              ],
-            },
-            {
-              $lt: [
-                '$x',
-                {
-                  $add: ['$referenceSystem.x', +referenceDistanceMin],
-                },
-              ],
-            },
-            {
-              $gt: [
-                '$y',
-                {
-                  $subtract: ['$referenceSystem.y', +referenceDistanceMin],
-                },
-              ],
-            },
-            {
-              $lt: [
-                '$y',
-                {
-                  $add: ['$referenceSystem.y', +referenceDistanceMin],
-                },
-              ],
-            },
-            {
-              $gt: [
-                '$z',
-                {
-                  $subtract: ['$referenceSystem.z', +referenceDistanceMin],
-                },
-              ],
-            },
-            {
-              $lt: [
-                '$z',
-                {
-                  $add: ['$referenceSystem.z', +referenceDistanceMin],
-                },
-              ],
-            },
-          ],
-        },
-      })
-    }
-  }
-
-  aggregate.match(query)
-  countAggregate.match(query)
-
-  let spherePipeline = {}
-
-  if (request.query.referenceSystem || request.query.referenceSystemId) {
-    let addFieldsPipeline = {
-      distanceFromReferenceSystem: {
-        $sqrt: {
-          $add: [
-            {
-              $pow: [
-                {
-                  $subtract: ['$x', '$referenceSystem.x'],
-                },
-                2,
-              ],
-            },
-            {
-              $pow: [
-                {
-                  $subtract: ['$y', '$referenceSystem.y'],
-                },
-                2,
-              ],
-            },
-            {
-              $pow: [
-                {
-                  $subtract: ['$z', '$referenceSystem.z'],
-                },
-                2,
-              ],
-            },
-          ],
-        },
-      },
-    }
-    aggregate.addFields(addFieldsPipeline)
-    countAggregate.addFields(addFieldsPipeline)
-
-    if (request.query.sphere === 'true') {
-      spherePipeline = {
-        distanceFromReferenceSystem: {
-          $lte: +referenceDistance,
-          $gte: +referenceDistanceMin,
-        },
-      }
-      aggregate.match(spherePipeline)
-      countAggregate.match(spherePipeline)
-    }
-
-    aggregate
-      .project({
-        referenceSystem: 0,
-      })
-      .sort({
-        distanceFromReferenceSystem: 1,
-      })
-  }
-
-  if (!_.isEmpty(history)) {
-    if (minimal) {
-      throw new HttpError(400, 'Minimal cannot work with History')
-    }
-    let lookupMatchAndArray = [
-      {
-        $eq: ['$system_id', '$$id'],
-      },
-    ]
-    if (history.count) {
-      aggregate.lookup({
-        from: 'ebgshistorysystemv5',
-        as: 'history',
-        let: { id: '$_id' },
-        pipeline: [
-          {
-            $match: {
-              $expr: {
-                $and: lookupMatchAndArray,
-              },
-            },
-          },
-          {
-            $project: {
-              system_id: 0,
-              system_name: 0,
-              system_name_lower: 0,
-            },
-          },
-          {
-            // newest first, so count returns the latest entries
-            $sort: { updated_at: -1 },
-          },
-          {
-            $limit: history.count,
-          },
-        ],
-      })
-      if (request.query.factionHistory === 'true') {
-        aggregate.lookup({
-          from: 'ebgshistoryfactionv5',
-          as: 'faction_history',
-          let: { id: '$_id' },
-          pipeline: [
-            {
-              $match: {
-                $expr: {
-                  $and: lookupMatchAndArray,
-                },
-              },
-            },
-            dropSystemLists,
-            {
-              $sort: {
-                faction_id: 1.0,
-                updated_at: -1.0,
-              },
-            },
-            {
-              $group: {
-                _id: {
-                  faction_id: '$faction_id',
-                },
-                docs: {
-                  $push: '$$ROOT',
-                },
-              },
-            },
-            {
-              $project: {
-                top: {
-                  $slice: ['$docs', history.count],
-                },
-              },
-            },
-            {
-              $unwind: {
-                path: '$top',
-              },
-            },
-            {
-              $replaceRoot: {
-                newRoot: '$top',
-              },
-            },
-            {
-              // $group does not keep order
-              $sort: { faction_id: 1, updated_at: -1 },
-            },
-            {
-              $project: {
-                system_id: 0,
-                system: 0,
-                system_lower: 0,
-              },
-            },
-            capHistory,
-          ],
-        })
-      }
-    } else {
-      lookupMatchAndArray.push(
-        {
-          $gte: ['$updated_at', new Date(history.greater)],
-        },
-        {
-          $lte: ['$updated_at', new Date(history.lesser)],
-        },
-      )
-
-      aggregate.lookup({
-        from: 'ebgshistorysystemv5',
-        as: 'history',
-        let: { id: '$_id' },
-        pipeline: [
-          {
-            $match: {
-              $expr: {
-                $and: lookupMatchAndArray,
-              },
-            },
-          },
-          {
-            $project: {
-              system_id: 0,
-              system_name: 0,
-              system_name_lower: 0,
-            },
-          },
-          capHistory,
-        ],
-      })
-      if (request.query.factionHistory === 'true') {
-        aggregate.lookup({
-          from: 'ebgshistoryfactionv5',
-          as: 'faction_history',
-          let: { id: '$_id' },
-          pipeline: [
-            {
-              $match: {
-                $expr: {
-                  $and: lookupMatchAndArray,
-                },
-              },
-            },
-            dropSystemLists,
-            {
-              $project: {
-                system_id: 0,
-                system: 0,
-                system_lower: 0,
-              },
-            },
-            capHistory,
-          ],
-        })
-      }
-    }
-  }
-
-  // Optimisation not working when deployed on server. Always returning only 10 records total.
-
-  // if (!request.query.activeState && !request.query.pendingState && !request.query.recoveringState
-  //     && !request.query.influenceGT && !request.query.influenceLT
-  //     && !request.query.factionAllegiance && !request.query.factionGovernment) {
-  //     aggregate.skip((page - 1) * recordsPerPage).limit(recordsPerPage);  // Optimisation for limit and skip when filters on lookups are not present
-  // }
-
-  let detailsLookup = {}
-  let detailsAddFields = {}
-
-  if (
-    request.query.activeState ||
-    request.query.pendingState ||
-    request.query.recoveringState ||
-    request.query.influenceGT ||
-    request.query.influenceLT ||
-    request.query.factionAllegiance ||
-    request.query.factionGovernment ||
-    request.query.factionDetails === 'true'
-  ) {
-    detailsLookup = {
-      from: 'ebgsfactionv5',
-      as: 'faction_details',
-      let: {
-        faction_ids: {
-          $map: {
-            input: '$factions',
-            in: '$$this.faction_id',
-          },
-        },
-      },
-      pipeline: [
-        {
-          $match: {
-            $expr: {
-              $in: ['$_id', '$$faction_ids'],
-            },
-          },
-        },
-      ],
-    }
-
-    detailsAddFields = {
-      faction_details: {
-        $map: {
-          input: '$faction_details',
-          as: 'faction_info',
-          in: {
-            $mergeObjects: [
-              '$$faction_info',
-              {
-                // null when the faction's record does not list this system (the two records disagree)
-                faction_presence: {
-                  $ifNull: [
-                    {
-                      $arrayElemAt: [
-                        {
-                          $filter: {
-                            input: '$$faction_info.faction_presence',
-                            as: 'faction',
-                            cond: {
-                              $eq: ['$$faction.system_id', '$_id'],
-                            },
-                          },
-                        },
-                        0,
-                      ],
-                    },
-                    null,
-                  ],
-                },
-              },
-            ],
-          },
-        },
-      },
-    }
-
-    aggregate.lookup(detailsLookup).addFields(detailsAddFields)
-  }
-
-  let metadataQuery = {}
-
-  if (
-    request.query.activeState ||
-    request.query.pendingState ||
-    request.query.recoveringState ||
-    request.query.influenceGT ||
-    request.query.influenceLT ||
-    request.query.factionAllegiance ||
-    request.query.factionGovernment
-  ) {
-    let metadataAddFieldsPipeline = {
-      active_states: {
-        $reduce: {
-          input: {
-            $map: {
-              input: '$faction_details',
-              as: 'faction_info',
-              in: {
-                $map: {
-                  input: { $ifNull: ['$$faction_info.faction_presence.active_states', []] },
-                  as: 'state_object',
-                  in: '$$state_object.state',
-                },
-              },
-            },
-          },
-          initialValue: [],
-          in: {
-            $concatArrays: ['$$value', '$$this'],
-          },
-        },
-      },
-      pending_states: {
-        $reduce: {
-          input: {
-            $map: {
-              input: '$faction_details',
-              as: 'faction_info',
-              in: {
-                $map: {
-                  input: { $ifNull: ['$$faction_info.faction_presence.pending_states', []] },
-                  as: 'state_object',
-                  in: '$$state_object.state',
-                },
-              },
-            },
-          },
-          initialValue: [],
-          in: {
-            $concatArrays: ['$$value', '$$this'],
-          },
-        },
-      },
-      recovering_states: {
-        $reduce: {
-          input: {
-            $map: {
-              input: '$faction_details',
-              as: 'faction_info',
-              in: {
-                $map: {
-                  input: { $ifNull: ['$$faction_info.faction_presence.recovering_states', []] },
-                  as: 'state_object',
-                  in: '$$state_object.state',
-                },
-              },
-            },
-          },
-          initialValue: [],
-          in: {
-            $concatArrays: ['$$value', '$$this'],
-          },
-        },
-      },
-      influences: {
-        $map: {
-          input: '$faction_details',
-          as: 'faction_info',
-          in: '$$faction_info.faction_presence.influence',
-        },
-      },
-      faction_allegiances: {
-        $map: {
-          input: '$faction_details',
-          as: 'faction_info',
-          in: '$$faction_info.allegiance',
-        },
-      },
-      faction_governments: {
-        $map: {
-          input: '$faction_details',
-          as: 'faction_info',
-          in: '$$faction_info.government',
-        },
-      },
-    }
-    aggregate.addFields(metadataAddFieldsPipeline)
-    countAggregate.lookup(detailsLookup).addFields(detailsAddFields).addFields(metadataAddFieldsPipeline)
-
-    if (request.query.activeState) {
-      metadataQuery['active_states'] = {
-        $elemMatch: utilities.arrayOrNot(request.query.activeState, _.toLower, true),
-      }
-    }
-    if (request.query.pendingState) {
-      metadataQuery['pending_states'] = {
-        $elemMatch: utilities.arrayOrNot(request.query.pendingState, _.toLower, true),
-      }
-    }
-    if (request.query.recoveringState) {
-      metadataQuery['recovering_states'] = {
-        $elemMatch: utilities.arrayOrNot(request.query.recoveringState, _.toLower, true),
-      }
-    }
-    if (request.query.influenceGT || request.query.influenceLT) {
-      // $elemMatch so that one faction meets both bounds
-      const range = {}
-      if (request.query.influenceGT) range.$gt = +request.query.influenceGT
-      if (request.query.influenceLT) range.$lt = +request.query.influenceLT
-      metadataQuery['influences'] = { $elemMatch: range }
-    }
-    if (request.query.factionAllegiance) {
-      metadataQuery['faction_allegiances'] = {
-        $elemMatch: utilities.arrayOrNot(request.query.factionAllegiance, _.toLower, true),
-      }
-    }
-    if (request.query.factionGovernment) {
-      metadataQuery['faction_governments'] = {
-        $elemMatch: utilities.arrayOrNot(request.query.factionGovernment, _.toLower, true),
-      }
-    }
-    aggregate.match(metadataQuery)
-    countAggregate.match(metadataQuery)
-
-    aggregate.project({
-      active_states: 0,
-      pending_states: 0,
-      recovering_states: 0,
-      influences: 0,
-      faction_allegiances: 0,
-      faction_governments: 0,
-    })
-  }
-
-  let objectToMerge = {}
-
-  if (request.query.factionDetails === 'true') {
-    objectToMerge['faction_details'] = {
-      $arrayElemAt: [
-        {
-          $filter: {
-            input: '$faction_details',
-            as: 'faction',
-            cond: {
-              $eq: ['$$faction._id', '$$faction_list.faction_id'],
-            },
-          },
-        },
-        0,
-      ],
-    }
-  }
-
-  aggregate.addFields({
-    factions: {
-      $map: {
-        input: '$factions',
-        as: 'faction_list',
-        in: {
-          $mergeObjects: ['$$faction_list', objectToMerge],
-        },
-      },
-    },
-  })
-
-  if (minimal) {
-    aggregate.project({
-      factions: 0,
-      conflicts: 0,
-    })
-  }
-
-  aggregate.project({
-    faction_details: 0,
-  })
-
-  if (_.isEmpty(query) && _.isEmpty(spherePipeline) && _.isEmpty(metadataQuery)) {
-    throw new HttpError(400, 'Add at least 1 query parameter to limit traffic')
-  }
-
-  aggregate.allowDiskUse(true)
-
-  return checkHistoryLimit(
-    await systemModel.aggregatePaginate(aggregate, {
-      page,
-      countQuery: countAggregate,
-      limit: recordsPerPage,
-      customLabels: {
-        totalDocs: 'total',
-        totalPages: 'pages',
-      },
-    }),
-    ['history', 'faction_history'],
-  )
-}
 
 module.exports = router

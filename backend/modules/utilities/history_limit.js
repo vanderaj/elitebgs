@@ -25,15 +25,6 @@ const { HttpError } = require('./http_error')
 // The most history entries one faction or system may return in one list
 const MAX_HISTORY = 10000
 
-// Faction history entries once carried every system the faction was in (`systems`), which
-// made a large faction's entries megabytes each. The listener no longer writes the list and
-// the migration 20261221-faction-history-left removes it; until a database is migrated, drop
-// it as early as possible in the lookup, before any $group copies it.
-const dropSystemLists = { $project: { systems: 0 } }
-
-// Stop a lookup one entry past the limit: enough to know it was exceeded
-const capHistory = { $limit: MAX_HISTORY + 1 }
-
 /**
  * Throw a 400 if any document in an API page has a history list over the limit.
  *
@@ -54,4 +45,4 @@ function checkHistoryLimit(page, fields) {
   return page
 }
 
-module.exports = { MAX_HISTORY, dropSystemLists, capHistory, checkHistoryLimit }
+module.exports = { MAX_HISTORY, checkHistoryLimit }

@@ -18,10 +18,11 @@
 
 const express = require('express')
 const cors = require('cors')
-const _ = require('lodash')
 
 const redisCache = require('../../../modules/utilities/rediscache')
 const crypto = require('crypto')
+
+const { listTicks } = require('../../../data/ticks')
 
 let router = express.Router()
 
@@ -37,21 +38,14 @@ router.get('/', cors(), async (req, res, next) => {
   }
 
   try {
-    // The window is on when the tick happened (time), not when the record was written
-    // (updated_at): tick_listener backfills old ticks with a recent updated_at
     const WEEK = 604800000
     const timeMin = req.query.timeMin === undefined ? undefined : Number(req.query.timeMin)
     const timeMax = req.query.timeMax === undefined ? undefined : Number(req.query.timeMax)
-    let query = {}
-    if (timeMin !== undefined || timeMax !== undefined) {
-      query = {
-        time: {
-          $gte: new Date(timeMin ?? timeMax - WEEK),
-          $lte: new Date(timeMax ?? timeMin + WEEK),
-        },
-      }
-    }
-    let result = await getTicks(query)
+    const window =
+      timeMin !== undefined || timeMax !== undefined
+        ? { from: new Date(timeMin ?? timeMax - WEEK), to: new Date(timeMax ?? timeMin + WEEK) }
+        : null
+    let result = await listTicks(window)
 
     // Store the result in redis
     redisCache.objCache.setKey(urlHash, JSON.stringify(result))
@@ -61,15 +55,5 @@ router.get('/', cors(), async (req, res, next) => {
     next(err)
   }
 })
-
-async function getTicks(query) {
-  let tickTimesV5Model = require('../../../models/tick_times_v5')
-  let tickTimesResult = tickTimesV5Model.find(query, { __v: 0 }).sort({ time: -1 }).lean()
-  if (_.isEmpty(query)) {
-    return tickTimesResult.limit(1)
-  } else {
-    return tickTimesResult
-  }
-}
 
 module.exports = router
