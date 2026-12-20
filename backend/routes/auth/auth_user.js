@@ -17,8 +17,10 @@
 'use strict'
 
 const express = require('express')
-const _ = require('lodash')
-const mongoose = require('mongoose')
+const { findFactionName } = require('../../data/factions')
+const { findSystemName } = require('../../data/systems')
+const { addMonitored, removeMonitored, deleteUser } = require('../../data/users')
+const { endSessionsOf } = require('../../data/sessions')
 
 const bannedAccess = 'BANNED'
 // let normalAccess = 'NORMAL'
@@ -58,52 +60,31 @@ function fail(req, res, err) {
 router.post('/monitor/factions', async (req, res) => {
   if (req.user) {
     try {
-      let users = require('../../models/ebgs_users')
       let user = req.user
       let newFactions = []
       await Promise.all(
         arrayfy(req.body?.factions)
-          .filter((faction) => {
+          .filter((id) => {
             return (
               user.factions.findIndex((element) => {
-                return element.id.toString() === faction
+                return element.id.toString() === id
               }) === -1
             )
           })
-          .map(async (faction) => {
-            let model = require('../../models/ebgs_factions_v5')
-            let factionGot = await model
-              .findOne({
-                _id: faction,
-              })
-              .lean()
-            if (factionGot) {
+          .map(async (id) => {
+            const found = await findFactionName(id)
+            if (found) {
               newFactions.push({
-                id: factionGot._id,
-                name: factionGot.name,
-                name_lower: factionGot.name_lower,
+                id: found._id,
+                name: found.name,
+                name_lower: found.name_lower,
               })
             } else {
               throw new Error('Faction not present')
             }
           }),
       )
-      await users.findOneAndUpdate(
-        {
-          _id: req.user._id,
-        },
-        {
-          $addToSet: {
-            factions: {
-              $each: newFactions,
-            },
-          },
-        },
-        {
-          upsert: false,
-          runValidators: true,
-        },
-      )
+      await addMonitored(req.user._id, 'factions', newFactions)
       res.send(true)
     } catch (err) {
       fail(req, res, err)
@@ -114,52 +95,31 @@ router.post('/monitor/factions', async (req, res) => {
 router.post('/monitor/systems', async (req, res) => {
   if (req.user) {
     try {
-      let users = require('../../models/ebgs_users')
       let user = req.user
       let newSystems = []
       await Promise.all(
         arrayfy(req.body?.systems)
-          .filter((system) => {
+          .filter((id) => {
             return (
               user.systems.findIndex((element) => {
-                return element.id.toString() === system
+                return element.id.toString() === id
               }) === -1
             )
           })
-          .map(async (system) => {
-            let model = require('../../models/ebgs_systems_v5')
-            let systemGot = await model
-              .findOne({
-                _id: system,
-              })
-              .lean()
-            if (systemGot) {
+          .map(async (id) => {
+            const found = await findSystemName(id)
+            if (found) {
               newSystems.push({
-                id: systemGot._id,
-                name: systemGot.name,
-                name_lower: systemGot.name_lower,
+                id: found._id,
+                name: found.name,
+                name_lower: found.name_lower,
               })
             } else {
               throw new Error('System not present')
             }
           }),
       )
-      await users.findOneAndUpdate(
-        {
-          _id: req.user._id,
-        },
-        {
-          $addToSet: {
-            systems: {
-              $each: newSystems,
-            },
-          },
-        },
-        {
-          upsert: false,
-          runValidators: true,
-        },
-      )
+      await addMonitored(req.user._id, 'systems', newSystems)
       res.send(true)
     } catch (err) {
       fail(req, res, err)
@@ -170,24 +130,8 @@ router.post('/monitor/systems', async (req, res) => {
 router.delete('/monitor/factions', async (req, res) => {
   if (req.user) {
     try {
-      let users = require('../../models/ebgs_users')
       if (req.query.faction) {
-        await users.findOneAndUpdate(
-          {
-            _id: req.user._id,
-          },
-          {
-            $pull: {
-              factions: {
-                id: req.query.faction,
-              },
-            },
-          },
-          {
-            upsert: false,
-            runValidators: true,
-          },
-        )
+        await removeMonitored(req.user._id, 'factions', req.query.faction)
       }
       res.send(true)
     } catch (err) {
@@ -199,24 +143,8 @@ router.delete('/monitor/factions', async (req, res) => {
 router.delete('/monitor/systems', async (req, res) => {
   if (req.user) {
     try {
-      let users = require('../../models/ebgs_users')
       if (req.query.system) {
-        await users.findOneAndUpdate(
-          {
-            _id: req.user._id,
-          },
-          {
-            $pull: {
-              systems: {
-                id: req.query.system,
-              },
-            },
-          },
-          {
-            upsert: false,
-            runValidators: true,
-          },
-        )
+        await removeMonitored(req.user._id, 'systems', req.query.system)
       }
       res.send(true)
     } catch (err) {
@@ -234,17 +162,13 @@ router.delete('/delete', async (req, res) => {
     return res.send(false)
   }
   try {
-    let users = require('../../models/ebgs_users')
-    const deleted = await users.findByIdAndDelete(userid).lean()
+    const deleted = await deleteUser(userid)
     if (!deleted) {
       return res.send(false)
     }
     // End every session of the deleted account, on every device, so none is left holding its
-    // Discord id. A session's data is a JSON string with passport.user set to that id.
-    const discordId = JSON.stringify(String(deleted.id))
-    await mongoose.connection
-      .collection('sessions')
-      .deleteMany({ session: { $regex: `"passport":\\{"user":${_.escapeRegExp(discordId)}\\}` } })
+    // Discord id
+    await endSessionsOf(deleted.id)
     if (String(req.user._id) === userid) {
       // This session's record is gone: drop it here too, so it isn't saved back
       req.session.destroy(() => {

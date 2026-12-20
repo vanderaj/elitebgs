@@ -18,7 +18,6 @@
 
 const express = require('express')
 const { rateLimit } = require('express-rate-limit')
-const mongoose = require('mongoose')
 const cors = require('cors')
 const swaggerUi = require('swagger-ui-express')
 const logger = require('morgan')
@@ -30,6 +29,8 @@ const config = require('./config')
 const openapi = require('./modules/openapi')
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
 const { notifyGuildBot } = require('./modules/utilities/guild_bot')
+const { findUserByDiscordId, updateUserProfile, createUser } = require('./data/users')
+const { sessionStoreClient, databaseIsUp } = require('./data/sessions')
 
 const authCheck = require('./routes/auth/auth_check')
 const authDiscord = require('./routes/auth/discord')
@@ -75,7 +76,7 @@ app.use(
     // proxy, see trust proxy above), and leaves plain-HTTP development working.
     cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax', secure: 'auto' },
     // Share Mongoose's client (one connection pool) instead of opening another
-    store: MongoStore.create({ client: mongoose.connection.getClient() }),
+    store: MongoStore.create({ client: sessionStoreClient() }),
     resave: true,
     saveUninitialized: false,
   }),
@@ -95,18 +96,7 @@ const accountLimiter = rateLimit({
 // For systemd and monitoring, from the host only: the reverse proxy doesn't pass /health on.
 // 503 when MongoDB can't be reached; Redis is only a cache, so it is reported but not required.
 app.get('/health', async (req, res) => {
-  let mongo = 'down'
-  if (mongoose.connection.readyState === 1) {
-    try {
-      await Promise.race([
-        mongoose.connection.db.admin().ping(),
-        new Promise((resolve, reject) => setTimeout(() => reject(new Error('timeout')), 2000).unref()),
-      ])
-      mongo = 'up'
-    } catch {
-      mongo = 'down'
-    }
-  }
+  const mongo = (await databaseIsUp()) ? 'up' : 'down'
   res.set('Cache-Control', 'no-store')
   res.status(mongo === 'up' ? 200 : 503).json({ mongo, redis: objCache.status() })
 })
@@ -209,9 +199,7 @@ passport.serializeUser(function (user, done) {
 })
 passport.deserializeUser(async (id, done) => {
   try {
-    let model = require('./models/ebgs_users')
-    let user = await model.findOne({ id: id })
-    done(null, user)
+    done(null, await findUserByDiscordId(id))
   } catch (err) {
     bugsnagCaller(err)
     done(err)
@@ -220,8 +208,7 @@ passport.deserializeUser(async (id, done) => {
 
 let onAuthentication = async (accessToken, refreshToken, profile, done) => {
   try {
-    let model = require('./models/ebgs_users')
-    let user = await model.findOne({ id: profile.id }).lean()
+    let user = await findUserByDiscordId(profile.id)
     if (user) {
       let updatedUser = {
         id: profile.id,
@@ -232,10 +219,7 @@ let onAuthentication = async (accessToken, refreshToken, profile, done) => {
         updatedUser.avatar = profile.avatar
       }
       try {
-        await model.findOneAndUpdate({ id: profile.id }, updatedUser, {
-          upsert: false,
-          runValidators: true,
-        })
+        await updateUserProfile(profile.id, updatedUser)
         done(null, user)
       } catch (err) {
         bugsnagCaller(err)
@@ -249,10 +233,7 @@ let onAuthentication = async (accessToken, refreshToken, profile, done) => {
         discriminator: profile.discriminator,
         access: 'NORMAL',
       }
-      await model.findOneAndUpdate({ id: profile.id }, user, {
-        upsert: true,
-        runValidators: true,
-      })
+      await createUser(user)
       if (config.guildBot.enabled) {
         await notifyGuildBot(profile.id)
       }
