@@ -19,6 +19,7 @@
 const express = require('express')
 const path = require('path')
 const logger = require('morgan')
+const { rateLimit } = require('express-rate-limit')
 const config = require('./config')
 
 const bugsnagClient = require('./server/bugsnag').bugsnagClient
@@ -27,6 +28,7 @@ const app = express()
 const production = app.get('env') === 'production'
 
 app.disable('x-powered-by')
+app.set('trust proxy', config.trustProxy)
 app.use(logger(production ? 'combined' : 'dev'))
 
 let bugsnagClientMiddleware = {}
@@ -38,8 +40,15 @@ if (config.bugsnag.enabled) {
 
 app.use(express.static(path.join(__dirname, 'dist')))
 
-// Single-page app: every other path is a client-side route
-app.use((req, res) => {
+// Single-page app: every other path is a client-side route. Each one reads index.html from disk,
+// so it is rate limited; the static assets above are not, as a page load fetches many of them.
+const pageLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: config.pageRateLimit,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false
+})
+app.use(pageLimiter, (req, res) => {
   res.status(200).sendFile(path.join(__dirname, 'dist', 'index.html'))
 })
 

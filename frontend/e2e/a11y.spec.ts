@@ -31,6 +31,8 @@ const mockApi = async (page: Page, loggedIn = false) => {
 }
 
 const expectNoViolations = async (page: Page) => {
+  // Measure the page at rest: a menu fading in has text below its final contrast
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze()
