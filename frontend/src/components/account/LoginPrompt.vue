@@ -14,16 +14,23 @@
   limitations under the License.
 -->
 
+<!-- For a page that needs a logged-in user: says why, with a button that opens the login dialog -->
 <template>
-  <v-container>
-    <h1 class="text-headline-small mb-2">Coming soon</h1>
-    <p class="text-body-medium">This page hasn't been moved to the new site yet.</p>
-    <v-btn class="mt-4" :to="{ name: 'home' }" variant="tonal">Home</v-btn>
-  </v-container>
+  <v-card variant="outlined" class="pa-2" max-width="560">
+    <v-card-text class="text-body-large">
+      <slot />
+    </v-card-text>
+    <v-card-actions>
+      <v-btn color="primary" variant="flat" :prepend-icon="mdiLogin" @click="open = true">Log in</v-btn>
+    </v-card-actions>
+  </v-card>
+  <login-dialog v-model="open" />
 </template>
 
 <script setup lang="ts">
-import { useHead } from '@unhead/vue'
+import { mdiLogin } from '@mdi/js'
+import { ref } from 'vue'
+import LoginDialog from '@/components/LoginDialog.vue'
 
-useHead({ title: 'Coming soon' })
+const open = ref(false)
 </script>

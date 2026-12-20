@@ -1,0 +1,54 @@
+<!--
+  Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<!-- The current presence table of one monitored faction (its systems) or system (its factions).
+     Mounted when its panel is first opened, so the larger detailed records load only on demand. -->
+<template>
+  <p v-if="state === 'loading'" role="status">Loading…</p>
+  <p v-else-if="state === 'failed'" role="alert">Could not load the {{ noun }}'s details. Try again later.</p>
+  <presence-table
+    v-else-if="entity"
+    :rows="rows"
+    :link-to="kind === 'factions' ? 'system' : 'faction'"
+    :aria-label="`${name}: ${kind === 'factions' ? 'systems' : 'factions'}`"
+  />
+</template>
+
+<script setup lang="ts">
+import { computed, toRef } from 'vue'
+import type { MonitorKind } from '@/api/auth'
+import type { Faction, System } from '@/api/client'
+import { fetchFaction, fetchSystem } from '@/api/entities'
+import PresenceTable from '@/components/bgs/PresenceTable.vue'
+import { useEntity } from '@/composables/useEntity'
+import { useGameNamesStore } from '@/stores/gameNames'
+import { factionRows, systemRows } from '@/utils/presence'
+
+const props = defineProps<{ kind: MonitorKind; id: string; name: string }>()
+const names = useGameNamesStore()
+
+const noun = computed(() => (props.kind === 'factions' ? 'faction' : 'system'))
+const { entity, state } = useEntity<Faction | System>(toRef(props, 'id'), (id) =>
+  props.kind === 'factions' ? fetchFaction(id, true) : fetchSystem(id, true)
+)
+
+const rows = computed(() => {
+  if (!entity.value) return []
+  return props.kind === 'factions'
+    ? factionRows(entity.value as Faction, names.name)
+    : systemRows(entity.value as System, names.name)
+})
+</script>

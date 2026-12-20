@@ -58,8 +58,15 @@ export const FIELDS = {
   conflictStatus: field('Status', 'Pending, active or ended.'),
   opponent: field('Opponent', 'The faction on the other side.'),
   stake: field('At stake', 'The station or settlement the winner gains from the loser.'),
-  daysWon: field('Days won', 'Days won so far. The first faction to win four days wins the conflict.')
+  daysWon: field('Days won', 'Days won so far. The first faction to win four days wins the conflict.'),
+  username: field('User name', 'The Discord user name, updated each time the user logs in.'),
+  discordId: field('Discord ID', "The user's Discord account number, which never changes."),
+  access: field('Access', 'Normal, administrator, or banned (can no longer change what it monitors).'),
+  monitoredFactions: field('Monitored factions', 'Factions shown on the home page.'),
+  monitoredSystems: field('Monitored systems', 'Systems shown on the home page.')
 } as const satisfies Record<string, Field>
+
+export const ACCESS_NAMES = { NORMAL: 'Normal', ADMIN: 'Administrator', BANNED: 'Banned' } as const
 
 // Station services as the game names them. Keys are the journal's StationServices values.
 const SERVICE_NAMES: Record<string, string> = {

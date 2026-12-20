@@ -34,6 +34,8 @@ const ROUTES = [
   `/factions/${faction.docs[0]._id}`,
   '/stations',
   `/stations/${station.docs[0]._id}`,
+  '/profile',
+  '/admin',
   '/about',
   '/about/termsandconditions',
   '/about/disclaimer',
@@ -45,12 +47,36 @@ const ROUTES = [
 ]
 
 const tick = [{ _id: 't1', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' }]
-const user = { _id: 'u1', id: '1', username: 'Cmdr Test', access: 'ADMIN' }
+const monitored = (doc: { _id: string; name: string }) => ({
+  id: doc._id,
+  name: doc.name,
+  name_lower: doc.name.toLowerCase()
+})
+const user = {
+  _id: 'u1',
+  id: '1',
+  username: 'Cmdr Test',
+  discriminator: '0',
+  access: 'ADMIN',
+  factions: [monitored(faction.docs[0])],
+  systems: [monitored(system.docs[0])]
+}
+const users = {
+  docs: [
+    user,
+    { _id: 'u2', id: '2', username: 'Another Cmdr', discriminator: '0', access: 'NORMAL', factions: [], systems: [] }
+  ],
+  total: 2,
+  limit: 10,
+  page: 1,
+  pages: 1
+}
 
 const mockApi = async (page: Page, loggedIn = false) => {
   await page.route('**/api/ebgs/v6/ticks**', (route) => route.fulfill({ json: tick }))
   await page.route('**/auth/user', (route) => route.fulfill({ json: loggedIn ? user : {} }))
   await page.route('**/auth/check', (route) => route.fulfill({ json: loggedIn }))
+  await page.route('**/frontend/users**', (route) => route.fulfill({ json: users }))
   await page.route('**/api/ingameids/all', (route) => route.fulfill({ json: ingameids }))
   // Real responses from a seeded database, trimmed (e2e/fixtures): a request with an id gets the
   // detail record, any other gets a page of the list
@@ -92,7 +118,7 @@ for (const theme of ['light', 'dark'] as const) {
     test('the login dialog has no accessibility violations', async ({ page }) => {
       await mockApi(page)
       await page.goto('/')
-      await page.getByRole('button', { name: 'Log in' }).click()
+      await page.getByRole('banner').getByRole('button', { name: 'Log in' }).click()
       await expect(page.getByRole('dialog')).toBeVisible()
       await expectNoViolations(page)
     })
@@ -109,6 +135,38 @@ for (const theme of ['light', 'dark'] as const) {
       await mockApi(page, true)
       await page.goto(`/factions/${faction.docs[0]._id}`)
       await expect(page.getByRole('button', { name: /monitor/i })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    test('the home page with a monitored faction open has no accessibility violations', async ({ page }) => {
+      await mockApi(page, true)
+      await page.goto('/')
+      await page.getByRole('button', { name: new RegExp(faction.docs[0].name) }).click()
+      await expect(page.getByRole('button', { name: 'Stop monitoring' })).toBeVisible()
+      await expect(page.getByRole('table')).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    for (const path of ['/profile', '/admin']) {
+      test(`${path} logged in has no accessibility violations`, async ({ page }) => {
+        await mockApi(page, true)
+        await page.goto(path)
+        await expect(page.getByText('Cmdr Test').first()).toBeVisible()
+        await expectNoViolations(page)
+      })
+    }
+
+    test('the delete account dialogs have no accessibility violations', async ({ page }) => {
+      await mockApi(page, true)
+      await page.goto('/profile')
+      // On a small screen the cookie notice covers the button, as it would for a new visitor
+      await page.getByRole('button', { name: 'Got it' }).click()
+      await page.getByRole('button', { name: 'Delete account' }).click()
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await expectNoViolations(page)
+      await page.goto('/admin')
+      await page.getByRole('button', { name: 'Delete Another Cmdr' }).click()
+      await expect(page.getByRole('dialog')).toBeVisible()
       await expectNoViolations(page)
     })
 

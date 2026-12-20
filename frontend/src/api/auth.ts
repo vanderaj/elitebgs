@@ -30,6 +30,7 @@ export interface AuthUser {
   _id: string
   id: string
   username: string
+  discriminator?: string
   avatar?: string
   access: Access
   factions?: MonitoredEntity[]
@@ -62,6 +63,11 @@ export const unmonitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = 
   )
 
 type Fetch = typeof fetch
+
+// Deletes an account: users may delete their own, administrators anyone's. The server ends every
+// session of that account; when it is the caller's own, the caller is logged out.
+export const deleteAccount = async (userId: string, fetchFn: Fetch = fetch): Promise<boolean> =>
+  succeeded(await fetchFn(`/auth/user/delete?${new URLSearchParams({ userid: userId })}`, { method: 'DELETE' }))
 
 export const fetchAuthenticated = async (fetchFn: Fetch = fetch): Promise<boolean> => {
   const response = await fetchFn('/auth/check')

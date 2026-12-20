@@ -89,29 +89,23 @@
 import { mdiFilterVariant } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { computed, onMounted, ref, toRef } from 'vue'
-import { api, docsOf, type System } from '@/api/client'
+import type { System } from '@/api/client'
+import { fetchSystem } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
-import PresenceTable, { type PresenceRow } from '@/components/bgs/PresenceTable.vue'
+import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
 import { formatCount } from '@/utils/bgs'
+import { systemRows } from '@/utils/presence'
 
 const props = defineProps<{ systemId: string }>()
 const names = useGameNamesStore()
 onMounted(() => void names.load())
 
-const { entity: system, state } = useEntity<System>(toRef(props, 'systemId'), async (id) => {
-  const { data, response } = await api.GET('/ebgs/v6/systems', {
-    params: { query: { id: [id], factionDetails: true } }
-  })
-  // An id that isn't an ObjectId is answered 400: there is no such system
-  if (response.status === 400) return null
-  if (!data) throw new Error(`systems: ${response.status}`)
-  return docsOf<System>(data)[0] ?? null
-})
+const { entity: system, state } = useEntity<System>(toRef(props, 'systemId'), (id) => fetchSystem(id, true))
 
 useHead({ title: () => system.value?.name ?? 'System' })
 
@@ -137,26 +131,7 @@ const details = computed((): DetailItem[] => {
   ]
 })
 
-const rows = computed((): PresenceRow[] =>
-  (system.value?.factions ?? []).flatMap((f) => {
-    const p = f.faction_details?.faction_presence
-    if (!p) return []
-    return [
-      {
-        id: f.faction_id,
-        name: f.name,
-        controlling: f.faction_id === system.value?.controlling_minor_faction_id,
-        influence: p.influence,
-        state: names.name('state', p.state),
-        happiness: names.name('happiness', p.happiness),
-        active: p.active_states,
-        pending: p.pending_states,
-        recovering: p.recovering_states,
-        updated: p.updated_at
-      }
-    ]
-  })
-)
+const rows = computed(() => (system.value ? systemRows(system.value, names.name) : []))
 </script>
 
 <style scoped>

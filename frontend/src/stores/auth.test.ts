@@ -107,3 +107,45 @@ describe('monitoring', () => {
     expect(auth.isMonitored('systems', 's1')).toBe(false)
   })
 })
+
+describe('deleting the account', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+  afterEach(() => vi.unstubAllGlobals())
+
+  const json = (body: unknown) =>
+    new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
+
+  it('asks the server to delete the user by record id and forgets the user', async () => {
+    const calls: Array<[string, RequestInit | undefined]> = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string, init?: RequestInit) => {
+        calls.push([url, init])
+        return Promise.resolve(
+          json(url === '/auth/user' ? { _id: 'rec1', id: '123', username: 'x', access: 'NORMAL' } : true)
+        )
+      })
+    )
+    const auth = useAuthStore()
+    await auth.load()
+    expect(await auth.deleteAccount()).toBe(true)
+    expect(calls[1]).toEqual(['/auth/user/delete?userid=rec1', { method: 'DELETE' }])
+    expect(auth.authenticated).toBe(false)
+  })
+
+  it('keeps the user when the server refuses', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) =>
+        Promise.resolve(
+          json(url === '/auth/user' ? { _id: 'rec1', id: '123', username: 'x', access: 'BANNED' } : false)
+        )
+      )
+    )
+    const auth = useAuthStore()
+    await auth.load()
+    expect(auth.isBanned).toBe(true)
+    expect(await auth.deleteAccount()).toBe(false)
+    expect(auth.authenticated).toBe(true)
+  })
+})

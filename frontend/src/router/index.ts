@@ -19,12 +19,6 @@ import MainLayout from '@/layouts/MainLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
 import type { LegalDocument } from '@/pages/LegalPage.vue'
 
-// Pages still to be ported from the Vue 2 site (legacy/) show a placeholder. Route names and
-// paths are the old ones, so links keep working as pages arrive.
-const notPorted = () => import('@/pages/NotPortedPage.vue')
-
-const page = (path: string, name: string): RouteRecordRaw => ({ path, name, component: notPorted })
-
 const legal = (path: string, name: string, doc: LegalDocument): RouteRecordRaw => ({
   path,
   name,
@@ -61,9 +55,10 @@ export const routes: RouteRecordRaw[] = [
       },
       { path: 'ebgs', name: 'ebgs-api-overview', component: () => import('@/pages/ApiOverviewPage.vue') },
       { path: 'tick', name: 'tick', component: () => import('@/pages/TickPage.vue') },
-      page('profile', 'profile-data'),
-      page('admin', 'admin-data'),
-      page('admin/users', 'admin-users'),
+      { path: 'profile', name: 'profile-data', component: () => import('@/pages/ProfilePage.vue') },
+      { path: 'admin', name: 'admin-data', component: () => import('@/pages/AdminPage.vue') },
+      // The old site's user list had its own address; it is the whole admin page now
+      { path: 'admin/users', name: 'admin-users', redirect: { name: 'admin-data' } },
       { path: 'about', name: 'about', component: () => import('@/pages/AboutPage.vue') },
       legal('about/termsandconditions', 'tandc', 'terms'),
       legal('about/disclaimer', 'disclaimer', 'disclaimer'),

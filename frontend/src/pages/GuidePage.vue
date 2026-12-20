@@ -54,9 +54,13 @@
     <h2>Monitoring factions and systems</h2>
     <p>
       When you are logged in, open a faction's or system's page and choose <code>Monitor faction</code> or
-      <code>Monitor system</code>. Factions and systems are monitored separately. Everything you monitor is listed on
-      the <router-link :to="{ name: 'home' }">home</router-link> page and in your
-      <router-link :to="{ name: 'profile-data' }">profile</router-link>, where you can remove it again.
+      <code>Monitor system</code>, or use the <code>Add a faction</code> and <code>Add a system</code> search boxes on
+      the <router-link :to="{ name: 'home' }">home</router-link> page. Factions and systems are monitored separately.
+    </p>
+    <p>
+      The home page lists everything you monitor, each with a one-line summary. Select one to see its full table, open
+      its page, or stop monitoring it. Your <router-link :to="{ name: 'profile-data' }">profile</router-link> lists them
+      too, and is where you can delete your account.
     </p>
 
     <h2>Where the data comes from</h2>
