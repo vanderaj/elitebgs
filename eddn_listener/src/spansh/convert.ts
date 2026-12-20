@@ -14,19 +14,79 @@
  * limitations under the License.
  */
 
-'use strict'
-
 // Turns one record of a Spansh galaxy dump (https://spansh.co.uk/dumps) into the journal
 // messages the listener already understands, so imported data is stored exactly as EDDN
 // data is. Spansh uses display names ("Civil War", "Low Criminal"); the tables below map
 // them to what the game writes in the journal. Anything not in a table is reported by the
 // caller instead of guessed.
 
-const nonBGSFactions = require('../nonBGSFactions')
+import type { DockMessageInput, JumpMessageInput, MessageHeader } from '../eddn/messages.ts'
+import { nonBGSFactions } from '../non-bgs-factions.ts'
 
-const SOFTWARE = { softwareName: 'Spansh import', softwareVersion: '1.0.0', gameversion: '4.0.0' }
+// The parts of a dump record used here. The dump isn't validated against this: lookups
+// tolerate missing values, and the messages built from it pass the journal's own checks.
+export interface SpanshState {
+  state: string
+  trend?: number
+}
 
-const ALLEGIANCE = {
+export interface SpanshFaction {
+  name: string
+  allegiance?: string
+  government?: string
+  influence?: number
+  state?: string
+  activeStates?: SpanshState[]
+  pendingStates?: SpanshState[]
+  recoveringStates?: SpanshState[]
+}
+
+export interface SpanshStation {
+  id: number
+  name: string
+  type?: string
+  updateTime?: string
+  government?: string
+  allegiance?: string
+  primaryEconomy?: string
+  economies?: Record<string, number>
+  services?: string[]
+  controllingFaction?: string
+  controllingFactionState?: string
+  distanceToArrival?: number
+}
+
+export interface SpanshRecord {
+  id64: number
+  name: string
+  coords: { x: number; y: number; z: number }
+  date?: string
+  timestamps?: { factions?: string }
+  allegiance?: string
+  government?: string
+  primaryEconomy?: string
+  secondaryEconomy?: string
+  security?: string
+  population?: number
+  controllingFaction?: SpanshFaction
+  factions?: SpanshFaction[]
+  stations?: SpanshStation[]
+  bodies?: { distanceToArrival?: number; stations?: SpanshStation[] }[]
+}
+
+/** Unmapped values seen, as "field: value" → count */
+export type UnknownValues = Record<string, number>
+
+export type JumpResult = { message: JumpMessageInput; header: MessageHeader } | { skip: string }
+
+export interface DockResult {
+  messages: { message: DockMessageInput; header: MessageHeader }[]
+  skipped: Record<string, number>
+}
+
+const SOFTWARE: MessageHeader = { softwareName: 'Spansh import', softwareVersion: '1.0.0', gameversion: '4.0.0' }
+
+const ALLEGIANCE: Readonly<Record<string, string>> = {
   Alliance: 'Alliance',
   Empire: 'Empire',
   Federation: 'Federation',
@@ -38,7 +98,7 @@ const ALLEGIANCE = {
 }
 
 // Plain government words, as factions carry them; systems and stations use $government_x;
-const GOVERNMENT = {
+const GOVERNMENT: Readonly<Record<string, string>> = {
   Anarchy: 'Anarchy',
   Communism: 'Communism',
   Confederacy: 'Confederacy',
@@ -54,7 +114,7 @@ const GOVERNMENT = {
   None: 'None',
 }
 
-const ECONOMY = {
+const ECONOMY: Readonly<Record<string, string>> = {
   Agriculture: 'Agri',
   Colony: 'Colony',
   Extraction: 'Extraction',
@@ -72,7 +132,7 @@ const ECONOMY = {
   Prison: 'Prison',
 }
 
-const SECURITY = {
+const SECURITY: Readonly<Record<string, string>> = {
   High: '$system_security_high;',
   Medium: '$system_security_medium;',
   Low: '$system_security_low;',
@@ -83,7 +143,7 @@ const SECURITY = {
   'Low Criminal': '$galaxy_map_security_low_criminal;',
 }
 
-const STATE = {
+const STATE: Readonly<Record<string, string>> = {
   None: 'None',
   Blight: 'Blight',
   Boom: 'Boom',
@@ -108,7 +168,7 @@ const STATE = {
 }
 
 // Station types the BGS tracks; null means skip (carriers, megaships, colonisation depots)
-const STATION_TYPE = {
+const STATION_TYPE: Readonly<Record<string, string | null>> = {
   'Coriolis Starport': 'Coriolis',
   'Orbis Starport': 'Orbis',
   'Ocellus Starport': 'Ocellus',
@@ -126,7 +186,7 @@ const STATION_TYPE = {
   'Planetary Construction Depot': null,
 }
 
-const SERVICE = {
+const SERVICE: Readonly<Record<string, string | null>> = {
   Dock: 'dock',
   Autodock: 'autodock',
   Market: 'commodities',
@@ -178,29 +238,41 @@ const SERVICE = {
 
 /**
  * Look a display name up in a table. Unknown names are counted in `unknown` under
- * `field` and returned as undefined.
+ * `field` and returned as undefined; null means "known, but not BGS data".
  */
-function lookup(table, field, value, unknown) {
+function lookup<T extends string | null>(
+  table: Readonly<Record<string, T>>,
+  field: string,
+  value: string | null | undefined,
+  unknown: UnknownValues,
+): T | undefined {
   if (value === undefined || value === null) return undefined
   if (Object.hasOwn(table, value)) return table[value]
-  unknown[`${field}: ${value}`] = (unknown[`${field}: ${value}`] ?? 0) + 1
+  const key = `${field}: ${value}`
+  unknown[key] = (unknown[key] ?? 0) + 1
   return undefined
 }
 
-const states = (list, field, unknown, withTrend) =>
-  (list ?? [])
-    .map((s) => {
-      const state = lookup(STATE, field, s.state, unknown)
-      if (!state) return null
-      return withTrend ? { State: state, Trend: s.trend ?? 0 } : { State: state }
-    })
-    .filter(Boolean)
+function states(list: SpanshState[] | undefined, field: string, unknown: UnknownValues): { State: string }[] {
+  return (list ?? []).flatMap((s) => {
+    const state = lookup(STATE, field, s.state, unknown)
+    return state ? [{ State: state }] : []
+  })
+}
 
-/**
- * The FSDJump-like message for a system, or null with a reason.
- * Returns { message, header } or { skip: reason }.
- */
-function toJumpMessage(record, unknown = {}) {
+function trendingStates(
+  list: SpanshState[] | undefined,
+  field: string,
+  unknown: UnknownValues,
+): { State: string; Trend: number }[] {
+  return (list ?? []).flatMap((s) => {
+    const state = lookup(STATE, field, s.state, unknown)
+    return state ? [{ State: state, Trend: s.trend ?? 0 }] : []
+  })
+}
+
+/** The FSDJump-like message for a system, or the reason it is skipped. */
+export function toJumpMessage(record: SpanshRecord, unknown: UnknownValues = {}): JumpResult {
   const controlling = record.controllingFaction
   const factions = (record.factions ?? []).filter((f) => !nonBGSFactions.includes(f.name))
   if (!controlling || factions.length === 0) return { skip: 'no-factions' }
@@ -217,7 +289,7 @@ function toJumpMessage(record, unknown = {}) {
   const allegiance = lookup(ALLEGIANCE, 'allegiance', record.allegiance, unknown)
   if (!government || !economy || !security || !allegiance) return { skip: 'unknown-system-value' }
 
-  const messageFactions = []
+  const messageFactions: JumpMessageInput['Factions'] = []
   for (const f of factions) {
     const factionGovernment = lookup(GOVERNMENT, 'faction government', f.government, unknown)
     const factionAllegiance = lookup(ALLEGIANCE, 'allegiance', f.allegiance, unknown)
@@ -230,14 +302,15 @@ function toJumpMessage(record, unknown = {}) {
       FactionState: state,
       Government: factionGovernment,
       Allegiance: factionAllegiance,
-      Influence: f.influence,
+      ...(f.influence === undefined ? {} : { Influence: f.influence }),
       Happiness: '', // not in Spansh dumps: stored as "none"
-      ActiveStates: states(source.activeStates, 'active state', unknown, false),
-      PendingStates: states(source.pendingStates, 'pending state', unknown, true),
-      RecoveringStates: states(source.recoveringStates, 'recovering state', unknown, true),
+      ActiveStates: states(source.activeStates, 'active state', unknown),
+      PendingStates: trendingStates(source.pendingStates, 'pending state', unknown),
+      RecoveringStates: trendingStates(source.recoveringStates, 'recovering state', unknown),
     })
   }
-  if (!messageFactions.some((f) => f.Name === controlling.name)) return { skip: 'controlling-faction-missing' }
+  const controllingFaction = messageFactions.find((f) => f.Name === controlling.name)
+  if (!controllingFaction) return { skip: 'controlling-faction-missing' }
 
   return {
     header: SOFTWARE,
@@ -249,14 +322,11 @@ function toJumpMessage(record, unknown = {}) {
       StarPos: [record.coords.x, record.coords.y, record.coords.z],
       SystemAllegiance: allegiance,
       SystemEconomy: `$economy_${economy};`,
-      SystemSecondEconomy: `$economy_${secondEconomy};`,
+      SystemSecondEconomy: `$economy_${secondEconomy ?? 'None'};`,
       SystemGovernment: `$government_${government};`,
       SystemSecurity: security,
       Population: record.population ?? 0,
-      SystemFaction: {
-        Name: controlling.name,
-        FactionState: messageFactions.find((f) => f.Name === controlling.name).FactionState,
-      },
+      SystemFaction: { Name: controlling.name, FactionState: controllingFaction.FactionState },
       Factions: messageFactions,
       Conflicts: [], // not in Spansh dumps
     },
@@ -267,24 +337,26 @@ function toJumpMessage(record, unknown = {}) {
  * Every station of a system record (orbital ones and those on bodies). A station on a
  * body without its own distance gets the body's distance from the arrival star.
  */
-function stationsOf(record) {
+export function stationsOf(record: SpanshRecord): SpanshStation[] {
   const stations = [...(record.stations ?? [])]
   for (const body of record.bodies ?? []) {
     for (const station of body.stations ?? []) {
-      stations.push({ distanceToArrival: body.distanceToArrival, ...station })
+      stations.push({
+        ...(body.distanceToArrival === undefined ? {} : { distanceToArrival: body.distanceToArrival }),
+        ...station,
+      })
     }
   }
   return stations
 }
 
-/**
- * Docked-like messages for a system's stations. Returns { messages, skipped } where
- * skipped counts stations left out, by reason.
- */
-function toDockMessages(record, unknown = {}) {
-  const messages = []
-  const skipped = {}
-  const skip = (reason) => (skipped[reason] = (skipped[reason] ?? 0) + 1)
+/** Docked-like messages for a system's stations, and the stations left out by reason. */
+export function toDockMessages(record: SpanshRecord, unknown: UnknownValues = {}): DockResult {
+  const messages: DockResult['messages'] = []
+  const skipped: Record<string, number> = {}
+  const skip = (reason: string): void => {
+    skipped[reason] = (skipped[reason] ?? 0) + 1
+  }
   const factionAllegiance = new Map((record.factions ?? []).map((f) => [f.name, f.allegiance]))
 
   for (const s of stationsOf(record)) {
@@ -301,12 +373,12 @@ function toDockMessages(record, unknown = {}) {
       skip('unknown-type')
       continue
     }
-    // The listener needs a distance; 0 would read as missing
     // Colonisation builds, not yet part of the BGS
     if (s.government === 'Megaconstruction') {
       skip('under construction')
       continue
     }
+    // The listener needs a distance; 0 would read as missing
     if (!s.controllingFaction || !s.updateTime || !s.government || !s.primaryEconomy || !s.distanceToArrival) {
       skip('incomplete')
       continue
@@ -325,15 +397,18 @@ function toDockMessages(record, unknown = {}) {
       skip('unknown-value')
       continue
     }
-    const economies = Object.entries(s.economies ?? {})
-      .map(([name, share]) => {
-        const e = lookup(ECONOMY, 'economy', name, unknown)
-        // Spansh gives proportions as percentages; the journal uses fractions
-        return e ? { Name: `$economy_${e};`, Proportion: share / 100 } : null
-      })
-      .filter(Boolean)
+    const economies = Object.entries(s.economies ?? {}).flatMap(([name, share]) => {
+      const e = lookup(ECONOMY, 'economy', name, unknown)
+      // Spansh gives proportions as percentages; the journal uses fractions
+      return e ? [{ Name: `$economy_${e};`, Proportion: share / 100 }] : []
+    })
     const services = [
-      ...new Set((s.services ?? []).map((name) => lookup(SERVICE, 'service', name, unknown)).filter(Boolean)),
+      ...new Set(
+        (s.services ?? []).flatMap((name) => {
+          const service = lookup(SERVICE, 'service', name, unknown)
+          return service ? [service] : []
+        }),
+      ),
     ]
 
     messages.push({
@@ -361,10 +436,8 @@ function toDockMessages(record, unknown = {}) {
 }
 
 /** Parse one line of a Spansh dump (a JSON array written one record per line). */
-function parseLine(line) {
+export function parseLine(line: string): SpanshRecord | null {
   const text = line.trim().replace(/,$/, '')
   if (text === '' || text === '[' || text === ']') return null
-  return JSON.parse(text)
+  return JSON.parse(text) as SpanshRecord
 }
-
-module.exports = { toJumpMessage, toDockMessages, stationsOf, parseLine }

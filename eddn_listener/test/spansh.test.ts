@@ -18,27 +18,39 @@
 // fixture is a real record (a large colonisation hub, NGC 6357 Sector BQ-Y d146, from the
 // 2026-12-19 galaxy_populated dump) with markets, shipyards and outfitting removed.
 
-import { describe, it, expect } from 'vitest'
-import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const require = createRequire(import.meta.url)
-const { toJumpMessage, toDockMessages, parseLine } = require('../spansh/convert')
+import { describe, expect, it } from 'vitest'
+
+import {
+  parseLine,
+  toDockMessages,
+  toJumpMessage,
+  type JumpResult,
+  type SpanshRecord,
+  type UnknownValues,
+} from '../src/spansh/convert.ts'
+
+/** The message of a record that converts, failing the test when it is skipped. */
+function jumpOf(result: JumpResult): Extract<JumpResult, { message: unknown }> {
+  if ('skip' in result) throw new Error(`Skipped: ${result.skip}`)
+  return result
+}
 
 const record = JSON.parse(
   fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'spansh-ngc-6357-sector-bq-y-d146.json'), 'utf8'),
-)
+) as SpanshRecord & { factions: NonNullable<SpanshRecord['factions']> }
 
 describe('Spansh system records', () => {
   it('become FSDJump messages with journal symbols and keys', () => {
-    const unknown = {}
-    const { message, header } = toJumpMessage(record, unknown)
+    const unknown: UnknownValues = {}
+    const { message, header } = jumpOf(toJumpMessage(record, unknown))
     expect(unknown).toEqual({})
     expect(header.softwareName).toBe('Spansh import')
     expect(message).toMatchObject({
       event: 'FSDJump',
-      timestamp: record.timestamps.factions,
+      timestamp: record.timestamps?.factions,
       StarSystem: 'NGC 6357 Sector BQ-Y d146',
       SystemAddress: record.id64,
       SystemGovernment: '$government_Democracy;',
@@ -68,20 +80,22 @@ describe('Spansh system records', () => {
     const variant = structuredClone(record)
     variant.security = 'Low Criminal'
     variant.government = 'Prison Colony'
-    variant.factions[0].state = 'Terrorist Attack'
-    variant.factions[0].activeStates = [{ state: 'Civil War' }]
-    const { message } = toJumpMessage(variant)
+    const first = variant.factions[0]
+    if (!first) throw new Error('The fixture has no factions')
+    first.state = 'Terrorist Attack'
+    first.activeStates = [{ state: 'Civil War' }]
+    const { message } = jumpOf(toJumpMessage(variant))
     expect(message.SystemSecurity).toBe('$galaxy_map_security_low_criminal;')
     expect(message.SystemGovernment).toBe('$government_PrisonColony;')
-    const faction = message.Factions.find((f) => f.Name === variant.factions[0].name)
-    expect(faction.FactionState).toBe('Terrorism')
-    expect(faction.ActiveStates).toEqual([{ State: 'CivilWar' }])
+    const faction = message.Factions.find((f) => f.Name === first.name)
+    expect(faction?.FactionState).toBe('Terrorism')
+    expect(faction?.ActiveStates).toEqual([{ State: 'CivilWar' }])
   })
 
   it('reports values it cannot map instead of guessing', () => {
     const variant = structuredClone(record)
     variant.government = 'Robocracy'
-    const unknown = {}
+    const unknown: UnknownValues = {}
     expect(toJumpMessage(variant, unknown)).toEqual({ skip: 'unknown-system-value' })
     expect(unknown).toEqual({ 'system government: Robocracy': 1 })
   })
@@ -95,7 +109,9 @@ describe('Spansh system records', () => {
       influence: 0,
       state: 'None',
     })
-    expect(toJumpMessage(variant).message.Factions.map((f) => f.Name)).not.toContain('Pilots Federation Local Branch')
+    expect(jumpOf(toJumpMessage(variant)).message.Factions.map((f) => f.Name)).not.toContain(
+      'Pilots Federation Local Branch',
+    )
     expect(toJumpMessage({ ...record, factions: [] })).toEqual({ skip: 'no-factions' })
   })
 
@@ -106,9 +122,9 @@ describe('Spansh system records', () => {
       ...record,
       government: 'Prison',
       controllingFaction: { name: 'Independent Detention Foundation' },
-      factions: [record.factions[0]],
+      factions: record.factions.slice(0, 1),
     }
-    const unknown = {}
+    const unknown: UnknownValues = {}
     expect(toJumpMessage(prison, unknown)).toEqual({ skip: 'prison megaship' })
     expect(unknown).toEqual({})
   })
@@ -116,7 +132,11 @@ describe('Spansh system records', () => {
 
 describe('Spansh station records', () => {
   const { messages, skipped } = toDockMessages(record)
-  const byName = (name) => messages.find((m) => m.message.StationName === name).message
+  function byName(name: string) {
+    const found = messages.find((m) => m.message.StationName === name)
+    if (!found) throw new Error(`No station ${name}`)
+    return found.message
+  }
 
   it('skip carriers, colonisation depots and stations without a type', () => {
     expect(skipped).toEqual({
@@ -152,11 +172,13 @@ describe('Spansh station records', () => {
     // A finished starport's colonisation contact, not a depot's construction service
     expect(forge.StationServices).toContain('registeringcolonisation')
     expect(forge.StationServices).not.toContain('colonisationcontribution')
-    expect(forge.StationFaction.Name).toBe(record.stations.find((s) => s.name === 'Bhujerba Forge').controllingFaction)
+    expect(forge.StationFaction.Name).toBe(
+      record.stations?.find((s) => s.name === 'Bhujerba Forge')?.controllingFaction,
+    )
   })
 
   it('give planetary stations without their own distance the body distance', () => {
-    const onBody = record.bodies.flatMap((b) => b.stations.map((s) => ({ body: b, s })))
+    const onBody = (record.bodies ?? []).flatMap((b) => (b.stations ?? []).map((s) => ({ body: b, s })))
     const withoutDistance = onBody.find(({ s }) => s.distanceToArrival === undefined && s.type)
     if (withoutDistance) {
       expect(byName(withoutDistance.s.name).DistFromStarLS).toBe(withoutDistance.body.distanceToArrival)

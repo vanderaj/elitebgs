@@ -18,7 +18,7 @@ Type=simple
 User=elitebgs
 Group=elitebgs
 WorkingDirectory=/opt/elitebgs/current/eddn_listener
-ExecStart=/usr/bin/node --enable-source-maps bin/start.js
+ExecStart=/usr/bin/node src/index.ts
 Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4013 ELITEBGS_SKIP_DOTENV=true
 EnvironmentFile=-/etc/elitebgs/eddn-listener.env
 LoadCredential=secrets.env:/etc/elitebgs/credentials/eddn-listener.env

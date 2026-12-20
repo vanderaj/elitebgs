@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-'use strict'
-const mongoose = require('mongoose')
+import { defineConfig } from 'vitest/config'
 
-let tickTimes = new mongoose.Schema({
-  // One document per tick: tick_listener upserts on time
-  time: { type: Date, index: { unique: true } },
-  updated_at: Date,
+export default defineConfig({
+  test: {
+    include: ['test/**/*.test.ts'],
+    fileParallelism: false,
+    testTimeout: 60000,
+    hookTimeout: 60000,
+  },
 })
-
-module.exports = mongoose.model('tickTimesV4', tickTimes)

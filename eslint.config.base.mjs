@@ -61,6 +61,9 @@ export function typescriptService({ js, prettier, globals, tseslint, tsconfigRoo
         '@typescript-eslint/no-import-type-side-effects': 'error',
         // A leading underscore marks a parameter a signature requires but the body doesn't use
         '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+        // Mongoose's types describe plain option objects (schema definitions, Date filters) as class
+        // instances, so this rule flags ordinary Mongoose code
+        '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
         'no-restricted-syntax': [
           'error',
           { selector: 'ExportDefaultDeclaration', message: 'Use named exports.' },
@@ -68,7 +71,12 @@ export function typescriptService({ js, prettier, globals, tseslint, tsconfigRoo
           { selector: 'TSParameterProperty', message: 'Declare the field in the class body.' },
           { selector: "[accessibility='private']", message: 'Use an ECMAScript #private field.' },
           { selector: "[accessibility='public']", message: 'Members are public by default.' },
-          { selector: 'FunctionExpression', message: 'Use a function declaration or an arrow function.' },
+          {
+            // Class and object methods are function expressions in the syntax tree: allow those
+            selector:
+              ":not(MethodDefinition, Property[method=true], Property[kind='get'], Property[kind='set']) > FunctionExpression",
+            message: 'Use a function declaration or an arrow function.',
+          },
         ],
         'no-restricted-imports': [
           'error',
