@@ -18,7 +18,7 @@ Type=simple
 User=elitebgs
 Group=elitebgs
 WorkingDirectory=/opt/elitebgs/current/guild_bot
-ExecStart=/usr/bin/node --enable-source-maps bin/start.js
+ExecStart=/usr/bin/node src/index.ts
 Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4015 ELITEBGS_SKIP_DOTENV=true
 EnvironmentFile=-/etc/elitebgs/guild-bot.env
 LoadCredential=secrets.env:/etc/elitebgs/credentials/guild-bot.env

@@ -14,16 +14,16 @@
  * limitations under the License.
  */
 
-import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest'
-import { createRequire } from 'module'
+import path from 'node:path'
 
-const require = createRequire(import.meta.url)
-const path = require('path')
-const request = require('supertest')
+import type { Express } from 'express'
+import mongoose from 'mongoose'
+import request from 'supertest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const root = path.join(__dirname, '..', '..')
-const botDir = path.join(__dirname, '..')
-const { loadEnv } = require(path.join(root, 'shared', 'load-env'))
+import { loadEnv } from '../../shared/load-env.js'
+import type * as ClientModule from '../src/client.ts'
+import type * as DbModule from '../src/db.ts'
 
 const TEST_DB = 'elite_bgs_test_guild'
 const SECRET = 'test-secret-'.padEnd(40, 'x')
@@ -32,51 +32,61 @@ const CHANNEL = '222222222222222222'
 const ROLE = '333333333333333333'
 const USER = '444444444444444444'
 
-let app
-let bot
-let mongoose
-let db
-let channel
+// The modules read their configuration when imported, so they are loaded once the test
+// environment is set up (in beforeAll); the type-only imports above load nothing
+let app: Express
+let bot: typeof ClientModule
+let dbModule: typeof DbModule
+
+/** Stand-in for the Discord admin channel */
+interface FakeChannel {
+  guildId: string
+  isTextBased: () => boolean
+  send: ReturnType<typeof vi.fn>
+}
+let channel: FakeChannel
+
+function collection(name: string) {
+  const db = mongoose.connection.db
+  if (!db) throw new Error('Not connected')
+  return db.collection(name)
+}
 
 beforeAll(async () => {
-  loadEnv(botDir)
-  const url = new URL(process.env.MONGO_URL)
+  loadEnv(path.join(import.meta.dirname, '..'))
+  const url = new URL(process.env.MONGO_URL ?? '')
   url.pathname = `/${TEST_DB}`
   process.env.MONGO_URL = url.toString()
   process.env.BUGSNAG_ENABLED = 'false'
   process.env.GUILD_BOT_SECRET = SECRET
   process.env.DISCORD_BOT_TOKEN = 'not-used-the-tests-never-log-in'
 
-  mongoose = require(path.join(botDir, 'node_modules', 'mongoose'))
-  app = require(path.join(botDir, 'server'))
-  bot = require(path.join(botDir, 'client'))
-  await new Promise((resolve, reject) => {
-    if (mongoose.connection.readyState === 1) return resolve()
-    mongoose.connection.once('connected', resolve)
-    mongoose.connection.once('error', reject)
-  })
-  db = mongoose.connection.db
-  if (db.databaseName !== TEST_DB) throw new Error('Refusing to run outside the test database')
+  dbModule = await import('../src/db.ts')
+  await dbModule.connectDb()
+  if (dbModule.connectedDbName() !== TEST_DB) throw new Error('Refusing to run outside the test database')
+  app = (await import('../src/server.ts')).app
+  bot = await import('../src/client.ts')
 })
 
 afterAll(async () => {
-  await mongoose?.connection.close()
+  await dbModule.closeDb()
 })
 
 beforeEach(async () => {
   vi.restoreAllMocks()
-  await db.collection('configs').deleteMany({})
-  await db.collection('ebgsusers').deleteMany({})
-  await db.collection('configs').insertOne({ guild_id: GUILD, admin_channel_id: CHANNEL, user_role_id: ROLE })
-  // Stand-in for the Discord admin channel
-  channel = { guildId: GUILD, isTextBased: () => true, send: vi.fn(async () => ({})) }
-  vi.spyOn(bot.client.channels, 'fetch').mockImplementation(async (id) => (id === CHANNEL ? channel : null))
+  await collection('configs').deleteMany({})
+  await collection('ebgsusers').deleteMany({})
+  await collection('configs').insertOne({ guild_id: GUILD, admin_channel_id: CHANNEL, user_role_id: ROLE })
+  channel = { guildId: GUILD, isTextBased: () => true, send: vi.fn(() => Promise.resolve({})) }
+  vi.spyOn(bot.client.channels, 'fetch').mockImplementation((id) =>
+    Promise.resolve((id === CHANNEL ? channel : null) as never),
+  )
 })
 
-const post = (body, auth = `Bearer ${SECRET}`) => {
+function post(body: unknown, auth: string | null = `Bearer ${SECRET}`) {
   const req = request(app).post('/new-member')
-  if (auth) req.set('Authorization', auth)
-  return req.send(body)
+  if (auth) void req.set('Authorization', auth)
+  return req.send(body as object)
 }
 
 describe('POST /new-member', () => {
@@ -105,7 +115,7 @@ describe('POST /new-member', () => {
   })
 
   it('answers 503 when the Discord settings are not configured', async () => {
-    await db.collection('configs').updateOne({}, { $set: { admin_channel_id: '' } })
+    await collection('configs').updateOne({}, { $set: { admin_channel_id: '' } })
     expect((await post({ id: USER })).status).toBe(503)
     expect(channel.send).not.toHaveBeenCalled()
   })
@@ -120,24 +130,32 @@ describe('POST /new-member', () => {
 describe('POST /new-member rate limit', () => {
   // Runs after the other /new-member tests, which stay well under the limit
   it('refuses callers who go over the limit', async () => {
-    const statuses = []
+    const statuses: number[] = []
     for (let i = 0; i < 40; i++) statuses.push((await post({ id: USER }, 'Bearer wrong')).status)
     expect(statuses).toContain(429)
   })
 })
 
 describe('a member joins the Discord server', () => {
-  const member = (guildId = GUILD) => ({ id: USER, guild: { id: guildId }, roles: { add: vi.fn(async () => {}) } })
+  function member(guildId = GUILD) {
+    return { id: USER, guild: { id: guildId }, roles: { add: vi.fn(() => Promise.resolve()) } }
+  }
 
   it('gets the user role, and the admins learn whether they are registered', async () => {
     const m = member()
     await bot.onGuildMemberAdd(m)
     expect(m.roles.add).toHaveBeenCalledWith(ROLE)
-    expect(channel.send.mock.calls[0][0].content).toBe(`Unregistered user ${USER} has joined`)
+    expect(channel.send).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({ content: `Unregistered user ${USER} has joined` }),
+    )
 
-    await db.collection('ebgsusers').insertOne({ id: USER, username: 'cmdr', access: 'NORMAL' })
+    await collection('ebgsusers').insertOne({ id: USER, username: 'cmdr', access: 'NORMAL' })
     await bot.onGuildMemberAdd(member())
-    expect(channel.send.mock.calls[1][0].content).toBe(`Registered user ${USER} has joined`)
+    expect(channel.send).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({ content: `Registered user ${USER} has joined` }),
+    )
   })
 
   it('ignores joins in other guilds', async () => {
