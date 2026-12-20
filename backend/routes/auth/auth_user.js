@@ -17,6 +17,8 @@
 'use strict'
 
 const express = require('express')
+const _ = require('lodash')
+const mongoose = require('mongoose')
 
 // let bannedAccess = 'BANNED'
 // let normalAccess = 'NORMAL'
@@ -224,9 +226,29 @@ router.delete('/delete', async (req, res) => {
   if (typeof userid !== 'string' || !(String(req.user._id) === userid || req.user.access === adminAccess)) {
     return res.status(403).send(false)
   }
+  if (!/^[a-f0-9]{24}$/i.test(userid)) {
+    return res.send(false)
+  }
   try {
     let users = require('../../models/ebgs_users')
-    await users.findByIdAndDelete(userid)
+    const deleted = await users.findByIdAndDelete(userid).lean()
+    if (!deleted) {
+      return res.send(false)
+    }
+    // End every session of the deleted account, on every device, so none is left holding its
+    // Discord id. A session's data is a JSON string with passport.user set to that id.
+    const discordId = JSON.stringify(String(deleted.id))
+    await mongoose.connection
+      .collection('sessions')
+      .deleteMany({ session: { $regex: `"passport":\\{"user":${_.escapeRegExp(discordId)}\\}` } })
+    if (String(req.user._id) === userid) {
+      // This session's record is gone: drop it here too, so it isn't saved back
+      req.session.destroy(() => {
+        res.clearCookie('EliteBGS', { path: '/', httpOnly: true, sameSite: 'lax' })
+        res.send(true)
+      })
+      return
+    }
     res.send(true)
   } catch (err) {
     fail(req, res, err)
