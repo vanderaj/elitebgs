@@ -52,6 +52,56 @@
     top: 8px;
   }
 
+  /* Running text on the content pages (about, legal, guide, API). Vuetify's reset removes the
+     browser's spacing and list markers, and the browser's link blue fails contrast in the dark
+     theme. Links use secondary (tested as text on surface and background in both themes) and
+     stay underlined, so they don't rely on colour alone (1.4.1). */
+  .prose {
+    max-width: 75ch;
+  }
+
+  .prose h2,
+  .prose h3 {
+    margin: 1.5em 0 0.5em;
+  }
+
+  .prose p,
+  .prose ul,
+  .prose ol {
+    margin-bottom: 1em;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.5em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li > ul {
+    margin: 0.25em 0 0;
+  }
+
+  .prose a {
+    color: rgb(var(--v-theme-secondary));
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+
+  .prose code {
+    padding: 0 0.25em;
+    border-radius: 4px;
+    background: rgba(var(--v-theme-on-surface), 0.08);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
   /* The one place !important is right: it must beat every component's own animation */
   @media (prefers-reduced-motion: reduce) {
     *,
