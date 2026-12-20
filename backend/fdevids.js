@@ -182,8 +182,9 @@ module.exports = {
     }
   },
   government: {
+    // Law & Disorder (4.5): the game now calls anarchy factions Criminal
     '$government_anarchy;': {
-      name: 'Anarchy'
+      name: 'Criminal'
     },
     '$government_communism;': {
       name: 'Communism'

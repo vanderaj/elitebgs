@@ -290,7 +290,19 @@ describe('API docs', () => {
     const res = await request(ctx.app).get('/api/ebgs/v6/openapi.json')
     expect(res.status).toBe(200)
     expect(res.body.openapi).toMatch(/^3\.1\./)
-    expect(res.body).toEqual(spec)
+    // The committed spec names elitebgs.app; each installation serves its own PUBLIC_URL
+    const { servers, info, ...rest } = res.body
+    expect({ ...rest, servers: spec.servers, info: spec.info }).toEqual(spec)
+    const specInfo = spec.info
+    expect(servers).toEqual([{ url: 'https://bgs.example.test/api', description: 'This installation' }])
+    expect(info).toEqual({ ...specInfo, termsOfService: 'https://bgs.example.test/about/termsandconditions' })
+  })
+  it('sends Discord the callback under PUBLIC_URL', async () => {
+    const res = await request(ctx.app).get('/auth/discord')
+    expect(res.status).toBe(302)
+    const target = new URL(res.headers.location)
+    expect(target.origin).toBe('https://discord.com')
+    expect(target.searchParams.get('redirect_uri')).toBe('https://bgs.example.test/auth/discord/callback')
   })
   it('serves the docs page', async () => {
     const res = await request(ctx.app).get('/api/ebgs/v6/docs/')

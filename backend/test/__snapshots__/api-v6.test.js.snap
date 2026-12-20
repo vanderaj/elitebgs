@@ -19571,7 +19571,7 @@ exports[`GET /api/ingameids > all 1`] = `
     },
     "government": {
       "$government_anarchy;": {
-        "name": "Anarchy",
+        "name": "Criminal",
       },
       "$government_communism;": {
         "name": "Communism",
@@ -19917,7 +19917,7 @@ exports[`GET /api/ingameids > government 1`] = `
 {
   "body": {
     "$government_anarchy;": {
-      "name": "Anarchy",
+      "name": "Criminal",
     },
     "$government_communism;": {
       "name": "Communism",

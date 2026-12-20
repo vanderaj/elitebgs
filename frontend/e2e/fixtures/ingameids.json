@@ -163,7 +163,7 @@
   },
   "government": {
     "$government_anarchy;": {
-      "name": "Anarchy"
+      "name": "Criminal"
     },
     "$government_communism;": {
       "name": "Communism"

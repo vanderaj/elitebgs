@@ -48,7 +48,7 @@ Mongoose models, `db.js`, `bugsnag.js` and `bin/start.js` are **copied** into ea
 - `shared/load-env.js` (required by relative path) fills `process.env` from `$CREDENTIALS_DIRECTORY/secrets.env` (systemd), then `<service>/.env`, then the root `.env`, without overriding variables already set. `.env.example` documents every variable.
 - Browser values are `VUE_APP_*` only (public). The frontend's Express server and build use `frontend/config.js`.
 - Server and runtime versions (dev, CI, a new host) and the MongoDB upgrade steps are in `docs/ops/versions.md`.
-- `processVars.js` (tracked) holds non-secret host/protocol per `NODE_ENV`; the backend uses it for the Discord OAuth callback URL and for the chart generator's calls to its own API.
+- The backend's `PUBLIC_URL` (required in production, https only) is the site's address: it builds the Discord OAuth callback and the server URL in the served OpenAPI spec. The chart generator calls its own API on the request's local socket address, not a configured host. `processVars.js` holds only each service's version (and dev_proxy's targets).
 - MongoDB needs the `configs` document; the listener rejects every message when `whitelisted_software` is empty (seed uses `['.*']`). The listener writes each message's master and history records in one transaction (`mongoose.connection.transaction()` with `transactionAsyncLocalStorage`, set in its `db.js`), so MongoDB must be a replica set (the dev compose runs a single-node one). Write any new listener queries inside that callback so they join the transaction.
 
 ## Commands
