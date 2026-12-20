@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-// Characterization and contract tests: pin what the public v5 API returns, so
+// Characterization and contract tests: pin what the public v6 API returns, so
 // upgrades and refactors can prove they changed nothing, and check every response
 // against the OpenAPI spec (openapi/dist/openapi.json). Inputs are picked from the
 // committed fixtures; if a snapshot changes, the behaviour changed.
@@ -79,8 +79,8 @@ async function get(url, query) {
   return { status: res.status, body: res.body }
 }
 
-describe('GET /api/ebgs/v5/factions', () => {
-  const url = '/api/ebgs/v5/factions'
+describe('GET /api/ebgs/v6/factions', () => {
+  const url = '/api/ebgs/v6/factions'
   const cases = {
     'no parameters': () => ({}),
     'page 2': () => ({ allegiance: pick.faction.allegiance, page: 2 }),
@@ -130,8 +130,8 @@ describe('GET /api/ebgs/v5/factions', () => {
   })
 })
 
-describe('GET /api/ebgs/v5/systems', () => {
-  const url = '/api/ebgs/v5/systems'
+describe('GET /api/ebgs/v6/systems', () => {
+  const url = '/api/ebgs/v6/systems'
   const cases = {
     'no parameters': () => ({}),
     'by name': () => ({ name: pick.system.name }),
@@ -185,8 +185,8 @@ describe('GET /api/ebgs/v5/systems', () => {
   }
 })
 
-describe('GET /api/ebgs/v5/stations', () => {
-  const url = '/api/ebgs/v5/stations'
+describe('GET /api/ebgs/v6/stations', () => {
+  const url = '/api/ebgs/v6/stations'
   const cases = {
     'no parameters': () => ({}),
     'by name': () => ({ name: pick.station.name }),
@@ -211,8 +211,8 @@ describe('GET /api/ebgs/v5/stations', () => {
   }
 })
 
-describe('GET /api/ebgs/v5/ticks', () => {
-  const url = '/api/ebgs/v5/ticks'
+describe('GET /api/ebgs/v6/ticks', () => {
+  const url = '/api/ebgs/v6/ticks'
   it('latest tick', async () => {
     expect(await get(url, {})).toMatchSnapshot()
   })
@@ -251,18 +251,13 @@ describe('GET /api/ingameids', () => {
 
 describe('API docs', () => {
   it('serves the OpenAPI document', async () => {
-    const res = await request(ctx.app).get('/api/ebgs/v5/openapi.json')
+    const res = await request(ctx.app).get('/api/ebgs/v6/openapi.json')
     expect(res.status).toBe(200)
     expect(res.body.openapi).toMatch(/^3\.1\./)
     expect(res.body).toEqual(spec)
   })
-  it('redirects the old Swagger address', async () => {
-    const res = await request(ctx.app).get('/api/ebgs/v5/api-docs.json')
-    expect(res.status).toBe(301)
-    expect(res.headers.location).toBe('/api/ebgs/v5/openapi.json')
-  })
   it('serves the docs page', async () => {
-    const res = await request(ctx.app).get('/api/ebgs/v5/docs/')
+    const res = await request(ctx.app).get('/api/ebgs/v6/docs/')
     expect(res.status).toBe(200)
     expect(res.text).toContain('swagger-ui')
   })
@@ -282,6 +277,26 @@ describe('API docs', () => {
   })
 })
 
+describe('versions', () => {
+  it('uses Semantic Versioning, with only the major in the paths', () => {
+    expect(spec.info.version).toMatch(/^6\.\d+\.\d+$/)
+    for (const p of Object.keys(spec.paths).filter((p) => p.startsWith('/ebgs/'))) {
+      expect(p).toMatch(/^\/ebgs\/v6\//)
+    }
+  })
+  it('reports the full version on API responses', async () => {
+    const res = await request(ctx.app).get('/api/ebgs/v6/ticks')
+    expect(res.headers['api-version']).toBe(spec.info.version)
+  })
+  it('does not serve v5', async () => {
+    for (const path of ['/api/ebgs/v5/factions?name=x', '/api/ebgs/v5/openapi.json', '/api/ebgs/v5/api-docs.json']) {
+      const res = await request(ctx.app).get(path)
+      expect(res.status, path).toBe(410)
+      expect(res.body.message, path).toContain('/api/ebgs/v6')
+    }
+  })
+})
+
 describe('contract check', () => {
   it('rejects fields the spec does not list', () => {
     const errors = checkResponse('listTicks', 200, [
@@ -298,13 +313,15 @@ describe('contract check', () => {
 
 describe('public API headers', () => {
   it('allows any origin and reports the rate limit', async () => {
-    const res = await request(ctx.app).get('/api/ebgs/v5/ticks').set('Origin', 'https://example.org')
+    const res = await request(ctx.app).get('/api/ebgs/v6/ticks').set('Origin', 'https://example.org')
     expect(res.headers['access-control-allow-origin']).toBe('*')
     expect(res.headers['ratelimit-policy']).toMatch(/^"api"; q=\d+; w=60/)
     expect(res.headers.ratelimit).toMatch(/^"api"; r=\d+; t=\d+/)
+    // Browsers only let scripts read these when they are exposed
+    expect(res.headers['access-control-expose-headers']).toBe('API-Version,RateLimit,RateLimit-Policy,Retry-After')
   })
   it('keeps CORS headers on 400 responses', async () => {
-    const res = await request(ctx.app).get('/api/ebgs/v5/factions?page=x').set('Origin', 'https://example.org')
+    const res = await request(ctx.app).get('/api/ebgs/v6/factions?page=x').set('Origin', 'https://example.org')
     expect(res.status).toBe(400)
     expect(res.headers['access-control-allow-origin']).toBe('*')
   })
@@ -312,7 +329,7 @@ describe('public API headers', () => {
 
 describe('unknown routes', () => {
   it('returns 404', async () => {
-    const res = await request(ctx.app).get('/api/ebgs/v5/nothing-here')
+    const res = await request(ctx.app).get('/api/ebgs/v6/nothing-here')
     expect(res.status).toBe(404)
   })
 })

@@ -199,7 +199,7 @@ describe('rate limiting', () => {
     expect(remaining(other)).toBe(remaining(first))
 
     // The public API has its own quota, so account traffic does not use it up
-    const api = await request(ctx.app).get('/api/ebgs/v5/ticks').set('X-Forwarded-For', '203.0.113.7')
+    const api = await request(ctx.app).get('/api/ebgs/v6/ticks').set('X-Forwarded-For', '203.0.113.7')
     expect(api.headers['ratelimit-policy']).toMatch(/^"api"; q=\d+; w=60/)
     expect(remaining(api)).toBe(Number(/q=(\d+)/.exec(api.headers['ratelimit-policy'])[1]) - 1)
   })

@@ -37,13 +37,13 @@
       <v-card-text>
         <div>
           <h3>Factions</h3>
-          <code>https://elitebgs.app/api/ebgs/v5/factions?&lt;params&gt;</code>
+          <code>https://elitebgs.app/api/ebgs/v6/factions?&lt;params&gt;</code>
           <h3>Systems</h3>
-          <code>https://elitebgs.app/api/ebgs/v5/systems?&lt;params&gt;</code>
+          <code>https://elitebgs.app/api/ebgs/v6/systems?&lt;params&gt;</code>
           <h3>Stations</h3>
-          <code>https://elitebgs.app/api/ebgs/v5/stations?&lt;params&gt;</code>
+          <code>https://elitebgs.app/api/ebgs/v6/stations?&lt;params&gt;</code>
           <h3>Ticks</h3>
-          <code>https://elitebgs.app/api/ebgs/v5/ticks?&lt;params&gt;</code>
+          <code>https://elitebgs.app/api/ebgs/v6/ticks?&lt;params&gt;</code>
           <h3>Display names for game values</h3>
           <code>https://elitebgs.app/api/ingameids/all</code>
           <h3>Chart images</h3>
@@ -69,8 +69,19 @@
           <li>A parameter with an invalid value gets a 400 response that names it.</li>
         </ul>
         Every endpoint, parameter and field is described in the
-        <a href="/api/ebgs/v5/docs" target="_blank" rel="noopener noreferrer">API reference</a>, generated from the
-        <a href="/api/ebgs/v5/openapi.json" target="_blank" rel="noopener noreferrer">OpenAPI 3.1 specification</a>.
+        <a href="/api/ebgs/v6/docs" target="_blank" rel="noopener noreferrer">API reference</a>, generated from the
+        <a href="/api/ebgs/v6/openapi.json" target="_blank" rel="noopener noreferrer">OpenAPI 3.1 specification</a>.
+      </v-card-text>
+    </v-card>
+    <v-card class="mt-2">
+      <v-card-title>Versions</v-card-title>
+      <v-card-text>
+        This is version 6 of the API. Its full version, such as <code>6.0.0</code>, is in the
+        <code>API-Version</code> header of every response. Fixes and additions (new endpoints, parameters or fields)
+        keep the <code>/v6</code> path, so ignore fields you don't know. A change that would break existing clients
+        gets a new path. Version 5, the original Elite BGS API, is no longer served. The
+        <a href="https://github.com/vanderaj/elitebgs/blob/master/openapi/CHANGELOG.md" target="_blank" rel="noopener noreferrer">changelog</a>
+        lists what changed.
       </v-card-text>
     </v-card>
   </div>

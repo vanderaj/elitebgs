@@ -20,8 +20,8 @@
     <v-card-title>API reference</v-card-title>
     <v-card-text>
       The Elite BGS API is described by an OpenAPI 3.1 specification. Browse it, and try requests, in the
-      <a href="/api/ebgs/v5/docs" target="_blank" rel="noopener noreferrer">API reference</a>, or download
-      <a href="/api/ebgs/v5/openapi.json" target="_blank" rel="noopener noreferrer">openapi.json</a> to generate a
+      <a href="/api/ebgs/v6/docs" target="_blank" rel="noopener noreferrer">API reference</a>, or download
+      <a href="/api/ebgs/v6/openapi.json" target="_blank" rel="noopener noreferrer">openapi.json</a> to generate a
       client.
     </v-card-text>
   </v-card>

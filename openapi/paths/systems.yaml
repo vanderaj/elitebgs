@@ -142,6 +142,8 @@ get:
     - $ref: ../components/parameters/page.yaml
   responses:
     "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
       description: A page of systems.
       content:
         application/json:

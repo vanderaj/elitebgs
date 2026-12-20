@@ -1,0 +1,42 @@
+# Elite BGS API changelog
+
+The API follows [Semantic Versioning](https://semver.org):
+
+- **Patch** (6.0.x): documentation and bug fixes. Requests and responses keep their meaning.
+- **Minor** (6.x.0): additions that existing clients can ignore, such as new endpoints, parameters or response fields.
+- **Major**: breaking changes. A new major version gets a new path (`/api/ebgs/v7`). Only the major version is in the path.
+
+The full version is `info.version` in the [OpenAPI document](dist/openapi.json), and every response carries it in an `API-Version` header.
+
+## 6.0.0 (in development)
+
+The first version of this fork. It changes the original Elite BGS API (v5) incompatibly, and v5 is not served.
+
+### Breaking changes
+
+- The API moves from `/api/ebgs/v5` to `/api/ebgs/v6`. Requests to `/api/ebgs/v5/...` get `410 Gone`.
+- The OpenAPI 3.1 document is at `/api/ebgs/v6/openapi.json`, with a browsable reference at `/api/ebgs/v6/docs`. The Swagger 2 `api-docs.json` is gone.
+- EDDB has shut down: the `eddbId` filter and the `eddb_id` field are removed from factions, systems and stations.
+- Query parameters are checked against the OpenAPI document. A known parameter with an invalid value gets `400` (it used to give `500` or be ignored), and so do invalid combinations. Unknown parameters are still ignored. `count` is capped at 100.
+- Unknown `/ingameids` entities and charts with no data get `404`.
+- `5xx` responses carry only a generic message.
+- Each client IP has a per-minute request quota. Responses carry `RateLimit` and `RateLimit-Policy` headers (IETF draft 8), and `429` with `Retry-After` when the quota is used up.
+
+### Fixes
+
+- Factions: the `systemId` filter matched on the system name; `influenceLT` on its own was treated as greater-than; state and influence filters overwrote each other; filtering a system in history failed.
+- Systems: `factionAllegiance` and `factionGovernment` never matched; influence bounds could be met by different factions; `factionControl` ignored `factionId`; the sphere search had a wrong x bound; internal helper fields appeared in responses; repeated `economy`, `security` or `state` parameters failed.
+- History with `count` returns the latest entries, in a stable order.
+- A faction's `faction_details` presence is `null`, not the whole list, when the records disagree.
+- Requests no longer hang when the cache (Redis) is unavailable.
+
+### Data
+
+- Systems with no background simulation (no factions, or prison megaship systems) are not recorded.
+- Station services use the keys the game sends today. Since Law & Disorder, the Record Cleaner (which replaced Interstellar Factors) is `UnderworldContact`, where it used to be `facilitator`.
+- History entries imported from Spansh's galaxy dump have `updated_by: "Spansh"`.
+
+### Added
+
+- `API-Version` response header.
+- Any origin may call the API (CORS); the rate limit headers and `API-Version` are readable from browsers.

@@ -45,11 +45,11 @@ const mutations = {
 }
 const actions = {
   async fetchFactions(context, { page, beginsWith }) {
-    let response = await axios.get('/api/ebgs/v5/factions', { params: { page, minimal: true, beginsWith } })
+    let response = await axios.get('/api/ebgs/v6/factions', { params: { page, minimal: true, beginsWith } })
     return response.data
   },
   async fetchFactionWithHistoryById(context, { id, timeMin, timeMax }) {
-    let response = await axios.get('/api/ebgs/v5/factions', {
+    let response = await axios.get('/api/ebgs/v6/factions', {
       params: {
         id,
         timeMin,

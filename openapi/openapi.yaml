@@ -3,7 +3,7 @@
 openapi: 3.1.1
 info:
   title: Elite BGS API
-  version: 5.1.0
+  version: 6.0.0
   summary: History of the Elite Dangerous background simulation.
   description: |
     Elite BGS records the state of minor factions, star systems and stations in
@@ -26,7 +26,7 @@ info:
       responses are ISO 8601 in UTC. `influence` is a fraction from 0 to 1.
     - **History:** add `timeMin`, `timeMax` or `count` to get a `history`
       list. A history entry is written each time the data changes, not once per
-      tick. See `/ebgs/v5/ticks` for tick times.
+      tick. See `/ebgs/v6/ticks` for tick times.
     - **Caching:** responses may be served from a cache for a short time, so
       very recent changes can take a few minutes to appear.
     - **Unknown parameters** are ignored. Known parameters with invalid values
@@ -40,9 +40,22 @@ info:
 
     ## Versions
 
-    Paths under `/ebgs/v5` keep their meaning. Fields may be added. A breaking
-    change gets a new version path, and the old one is marked deprecated with a
-    `Sunset` header before it is removed.
+    The API follows [Semantic Versioning](https://semver.org). The full
+    version is `info.version` in this document, and every response carries
+    it in an `API-Version` header. Changes are listed in the
+    [changelog](https://github.com/vanderaj/elitebgs/blob/master/openapi/CHANGELOG.md).
+
+    - **Patch** (6.0.x): documentation and bug fixes.
+    - **Minor** (6.x.0): additions that existing clients can ignore, such as
+      new endpoints, parameters or response fields. Ignore fields you don't
+      know.
+    - **Major**: a breaking change, which gets a new path (`/ebgs/v7`).
+      Only the major version is in the path, so a client keeps working across
+      minor and patch versions.
+
+    Version 6 is the first version of this fork, and changes the
+    original Elite BGS API (v5) incompatibly. The `/ebgs/v5` paths are not
+    served: they answer `410 Gone`.
 
     Browsers may call the API from any origin (CORS).
   contact:
@@ -71,13 +84,13 @@ tags:
   - name: Charts
     description: Pre-rendered charts.
 paths:
-  /ebgs/v5/factions:
+  /ebgs/v6/factions:
     $ref: paths/factions.yaml
-  /ebgs/v5/systems:
+  /ebgs/v6/systems:
     $ref: paths/systems.yaml
-  /ebgs/v5/stations:
+  /ebgs/v6/stations:
     $ref: paths/stations.yaml
-  /ebgs/v5/ticks:
+  /ebgs/v6/ticks:
     $ref: paths/ticks.yaml
   /ingameids/all:
     $ref: paths/ingameids-all.yaml

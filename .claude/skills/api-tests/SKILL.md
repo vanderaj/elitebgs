@@ -17,7 +17,7 @@ description: Write and run Elite BGS tests (characterization tests that pin curr
 
 Before upgrading or refactoring a route, pin what it does **now**:
 
-- For each endpoint under `/api/ebgs/v5/*`, `/api/chartgenerator`, `/api/ingameids`, `/frontend/*` and `/auth/*`, run requests that cover every query parameter documented in the route's JSDoc, plus pagination, `timeMin`/`timeMax`, empty results, bad input, and the `minimal`/history flags.
+- For each endpoint under `/api/ebgs/v6/*`, `/api/chartgenerator`, `/api/ingameids`, `/frontend/*` and `/auth/*`, run requests that cover every query parameter documented in the route's JSDoc, plus pagination, `timeMin`/`timeMax`, empty results, bad input, and the `minimal`/history flags.
 - Snapshot the response status, headers that matter and body shape (`toMatchSnapshot` with volatile fields such as `_id` and dates masked).
 - If current behaviour is clearly a bug, keep the snapshot, add a `// BUG:` note and a separate failing `it.todo`, and tell the user. Don't silently "fix" behaviour during an upgrade.
 

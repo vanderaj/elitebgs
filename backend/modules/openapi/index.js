@@ -28,6 +28,16 @@ const { HttpError } = require('../utilities/http_error')
 const SPEC_ID = 'openapi'
 const spec = require(path.join(__dirname, '..', '..', '..', 'openapi', 'dist', 'openapi.json'))
 
+// Semantic Versioning: the full version is info.version, and only its major is in the paths
+const version = spec.info.version
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`OpenAPI info.version ${version} is not MAJOR.MINOR.PATCH`)
+const major = Number(version.split('.')[0])
+for (const p of Object.keys(spec.paths)) {
+  const m = /^\/ebgs\/v(\d+)\//.exec(p)
+  if (m && Number(m[1]) !== major)
+    throw new Error(`OpenAPI path ${p} is not under /ebgs/v${major} (info.version ${version})`)
+}
+
 /** Ajv that knows the whole spec, so `openapi#/components/...` references resolve. */
 function makeAjv(options) {
   // strict: false because OpenAPI adds keywords (examples on parameters, contentMediaType, ...)
@@ -135,4 +145,4 @@ function checkResponse(operationId, status, body, contentType = 'application/jso
   return validate(body) ? null : validate.errors
 }
 
-module.exports = { spec, validateQuery, checkResponse, findOperation }
+module.exports = { spec, version, major, validateQuery, checkResponse, findOperation }

@@ -48,11 +48,11 @@ const mutations = {
 }
 const actions = {
   async fetchSystems(context, { page, beginsWith }) {
-    let response = await axios.get('/api/ebgs/v5/systems', { params: { page, minimal: true, beginsWith } })
+    let response = await axios.get('/api/ebgs/v6/systems', { params: { page, minimal: true, beginsWith } })
     return response.data
   },
   async fetchSystemWithHistoryById(context, { id, timeMin, timeMax }) {
-    let response = await axios.get('/api/ebgs/v5/systems', {
+    let response = await axios.get('/api/ebgs/v6/systems', {
       params: {
         id,
         timeMin,
