@@ -216,3 +216,6 @@ frontend/src/assets/backgrounds
 
 # EDDN captures (raw data; curated fixtures live under test/fixtures)
 *.ndjson.gz
+
+# Claude Code agent worktrees
+.claude/worktrees/

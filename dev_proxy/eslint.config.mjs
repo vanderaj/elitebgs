@@ -14,13 +14,22 @@
  * limitations under the License.
  */
 
-export default {
-  methods: {
-    fetchSystemsCall(page, systemName) {
-      return this.$store.dispatch('fetchSystems', {
-        page: page,
-        beginsWith: systemName.trim()
-      })
+import js from '@eslint/js'
+import prettier from 'eslint-config-prettier'
+import globals from 'globals'
+
+// Formatting is Prettier's job (npm run format:check); eslint-config-prettier turns off
+// the stylistic rules that would clash with it.
+export default [
+  { ignores: ['node_modules/', 'coverage/'] },
+  js.configs.recommended,
+  {
+    files: ['**/*.js'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'commonjs',
+      globals: { ...globals.node }
     }
-  }
-}
+  },
+  prettier
+]

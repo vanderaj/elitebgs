@@ -14,7 +14,7 @@ Six separate npm packages, each with its own `package.json` and lockfile (no wor
 |---|---|---|---|
 | `dev_proxy` | Dev only. Single entry point at `localhost:3010`: `/api`, `/auth`, `/frontend` → backend, everything else → frontend | 3010 | — |
 | `backend` | Express REST API, Discord OAuth login, sessions, Redis cache | 3011 | 4011 |
-| `frontend` | Vue 3 + Vuetify 4 + Pinia SPA in strict TypeScript, built with Vite (dev server on 3012). No Node server in production: nginx serves `dist/`. Being rewritten page by page: the Vue 2 app is kept in `frontend/legacy/` (not built or linted) until every page is ported | 3012 | — |
+| `frontend` | Vue 3 + Vuetify 4 + Pinia SPA in strict TypeScript, built with Vite (dev server on 3012). No Node server in production: nginx serves `dist/`. Every page of the old Vue 2 site has been ported | 3012 | — |
 | `eddn_listener` | ZeroMQ subscriber to EDDN (`tcp://eddn.edcd.io:9500`). The **only writer** of system/faction/station data | 3013 | 4013 |
 | `tick_listener` | socket.io 4 client to `https://tick.edcd.io/` (the only tick source), stores ticks in the `ticktimesv4` collection (model file `tick_times_v5.js`, unique on `time`); backfills from `/api/ticks` after every (re)connect | 3014 | 4014 |
 | `guild_bot` | discord.js 14 bot. Backend POSTs `/new-member` to it (bearer `GUILD_BOT_SECRET`, body `{ id }`) when a new user signs up and `GUILD_BOT_ENABLED` is set; it also gives joining members the user role | 3015 | 4015 |
@@ -103,6 +103,6 @@ A planned overhaul is under way. Respect these decisions when changing code:
 - Secrets move from `secrets.js` to validated environment config. A gitignored `.env` is acceptable for local dev for now. The target is **SOPS** (age keys) for dev, CI and the VPS.
 - **EDDB is dead.** Delete EDDB API code, docs and references rather than preserving them.
 - The API is to be made publicly usable, with an **OpenAPI 3.1** spec covering every endpoint (replacing Swagger 2) and an **MCP server** built on top of it.
-- Every change should look for and fix security issues, and keep the end-user docs (`frontend/legacy/src/components/{about,docs}` until those pages are ported to `frontend/src/pages`) and the README matching what the site does.
+- Every change should look for and fix security issues, and keep the end-user docs (the About, Guide and API pages in `frontend/src/pages`) and the README matching what the site does.
 
 Project skills for these workflows live in `.claude/skills/`: dev-stack, secrets-config, deploy-vps, dep-upgrade, db-migrations, api-tests, openapi, vue3-migration, accessibility, ts-convert, mcp-server, bgs-eddn, security-sweep, user-docs.

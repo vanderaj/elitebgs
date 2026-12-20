@@ -18,7 +18,7 @@ Debug ports (Node inspector, dev mode only): backend 9129, eddn_listener 9329, t
 ## Requirements
 
 - Git and a GitHub account
-- Node.js: each package pins its major in `.node-version` (backend 26, the others 24 until they are upgraded). With fnm and `--use-on-cd`, the right version is picked up when you `cd` into a package; `fnm install` fetches it.
+- Node.js 26: each package pins its major in `.node-version`. With fnm and `--use-on-cd`, the right version is picked up when you `cd` into a package; `fnm install` fetches it.
 - A container runtime for MongoDB and Redis: Docker (on WSL, turn on WSL integration for your distro in Docker Desktop) or Podman with `podman-compose`
 - A Discord application for login (see [Discord login](#discord-login))
 - Optional: a Bugsnag account for crash reporting, and a Discord server for `guild_bot` notifications

@@ -147,8 +147,6 @@ jobs:
   audit:
     name: npm audit (${{ matrix.package }})
     runs-on: ubuntu-latest
-    # Blocking for packages already upgraded in Phase 1; report-only for the rest until theirs.
-    continue-on-error: ${{ !contains(fromJSON('["backend", "eddn_listener", "tick_listener", "guild_bot", "frontend", "tools/eddn-capture"]'), matrix.package) }}
     strategy:
       fail-fast: false
       matrix:
