@@ -108,6 +108,8 @@ Then browse to `http://localhost:3010`. To run one service, use `npm run start:d
 
 `tick_listener` records ticks from tick.edcd.io. Whenever it connects, it also fetches tick.edcd.io's tick history and stores any ticks it doesn't have, so on a new database it loads every tick since 2018 within a few seconds.
 
+A new database has no systems, factions or stations until players visit them. To fill it with the whole populated galaxy, import a Spansh dump as described in [docs/ops/seeding.md](docs/ops/seeding.md).
+
 ## Test
 
 The tests need MongoDB from `dev/compose.yaml`. Each package uses its own test database (`elite_bgs_test`, `elite_bgs_test_listener`, `elite_bgs_test_tick`, `elite_bgs_test_guild`). Run `npm test` in `backend`, `eddn_listener`, `tick_listener` or `guild_bot`. For the backend:
