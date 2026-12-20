@@ -36,6 +36,10 @@ jobs:
         working-directory: ${{ matrix.package }}
       - run: npm run format:check --if-present
         working-directory: ${{ matrix.package }}
+      # TypeScript services (the frontend type-checks in its own job)
+      - run: npm run typecheck --if-present
+        if: matrix.package != 'frontend'
+        working-directory: ${{ matrix.package }}
 
   openapi:
     name: OpenAPI spec

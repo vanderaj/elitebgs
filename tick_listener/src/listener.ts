@@ -14,13 +14,11 @@
  * limitations under the License.
  */
 
-'use strict'
+import { io, type Socket } from 'socket.io-client'
 
-const { io } = require('socket.io-client')
-
-const config = require('./config')
-const bugsnagCaller = require('./bugsnag').bugsnagCaller
-const tickTimesModel = require('./models/tick_times_v5')
+import { reportError } from './bugsnag.ts'
+import { config } from './config.ts'
+import { saveTicks } from './data/ticks.ts'
 
 // Elite Dangerous launched on 2014-12-16: an earlier "tick" is bad data.
 const EARLIEST_TICK_MS = Date.parse('2014-12-16T00:00:00Z')
@@ -28,7 +26,16 @@ const EARLIEST_TICK_MS = Date.parse('2014-12-16T00:00:00Z')
 const FUTURE_TOLERANCE_MS = 60 * 60 * 1000
 const API_TIMEOUT_MS = 30 * 1000
 
-const status = {
+export interface ListenerStatus {
+  connected: boolean
+  /** When the current (or last) connection was made, in ms since 1970 */
+  connectedAt: number | null
+  lastTickAt: Date | null
+  ticksSaved: number
+  reconnects: number
+}
+
+export const status: ListenerStatus = {
   connected: false,
   connectedAt: null,
   lastTickAt: null,
@@ -39,78 +46,55 @@ const status = {
 /**
  * Turn a tick value from tick.edcd.io (an ISO 8601 string) into a Date, or null when it
  * isn't a plausible tick time. The value comes from the network, so it is untrusted.
- *
- * @param {unknown} value
- * @param {number} [now]
- * @returns {Date | null}
  */
-function parseTick(value, now = Date.now()) {
+export function parseTick(value: unknown, now = Date.now()): Date | null {
   if (typeof value !== 'string' || value.length > 40) return null
   const ms = Date.parse(value)
   if (Number.isNaN(ms) || ms < EARLIEST_TICK_MS || ms > now + FUTURE_TOLERANCE_MS) return null
   return new Date(ms)
 }
 
-/**
- * Store ticks that aren't stored yet. Idempotent: a tick already present is left alone.
- *
- * @param {Date[]} times
- * @returns {Promise<number>} how many ticks were new
- */
-async function saveTicks(times) {
-  if (times.length === 0) return 0
-  const now = new Date()
-  const result = await tickTimesModel.bulkWrite(
-    times.map((time) => ({
-      updateOne: {
-        filter: { time },
-        update: { $setOnInsert: { time, updated_at: now } },
-        upsert: true,
-      },
-    })),
-    { ordered: false },
-  )
-  status.ticksSaved += result.upsertedCount
-  return result.upsertedCount
+/** Store ticks that aren't stored yet, counting them in the status. Returns how many were new. */
+async function storeTicks(times: readonly Date[]): Promise<number> {
+  const added = await saveTicks(times)
+  status.ticksSaved += added
+  return added
 }
 
 /**
  * Fetch tick.edcd.io's full tick history and store any ticks missed while we were
- * disconnected. On an empty database this loads every tick since 2018.
- *
- * @returns {Promise<number>} how many ticks were new
+ * disconnected. On an empty database this loads every tick since 2018. Returns how many
+ * ticks were new.
  */
-async function backfill() {
+export async function backfill(): Promise<number> {
   const response = await fetch(`${config.tick.url}/api/ticks`, { signal: AbortSignal.timeout(API_TIMEOUT_MS) })
-  if (!response.ok) throw new Error(`Tick history request failed with HTTP ${response.status}`)
-  const body = await response.json()
+  if (!response.ok) throw new Error(`Tick history request failed with HTTP ${String(response.status)}`)
+  const body: unknown = await response.json()
   if (!Array.isArray(body)) throw new Error('Tick history is not an array')
   const now = Date.now()
-  const times = body.map((entry) => parseTick(entry?.TIME, now)).filter(Boolean)
-  return saveTicks(times)
+  const times = body.flatMap((entry: unknown) => {
+    const value = typeof entry === 'object' && entry !== null && 'TIME' in entry ? entry.TIME : undefined
+    const time = parseTick(value, now)
+    return time ? [time] : []
+  })
+  return storeTicks(times)
 }
 
-async function onTick(data) {
+async function onTick(data: unknown): Promise<void> {
   const time = parseTick(data)
   if (!time) {
     console.log('Ignored an invalid tick value from the tick server')
     return
   }
   status.lastTickAt = time
-  if (await saveTicks([time])) console.log(`New tick: ${time.toISOString()}`)
-}
-
-function report(err) {
-  bugsnagCaller(err, {}, true)
+  if (await storeTicks([time])) console.log(`New tick: ${time.toISOString()}`)
 }
 
 /**
  * Connect to tick.edcd.io. socket.io reconnects by itself; after every (re)connection we
  * also backfill from the REST API, so ticks announced while we were away aren't lost.
- *
- * @returns {import('socket.io-client').Socket}
  */
-function start() {
+export function start(): Socket {
   const socket = io(config.tick.url, { transports: ['websocket', 'polling'] })
 
   socket.on('connect', () => {
@@ -119,8 +103,8 @@ function start() {
     status.connectedAt = Date.now()
     console.log(`Connected to the tick server at ${config.tick.url}`)
     backfill().then((added) => {
-      if (added) console.log(`Backfilled ${added} ticks`)
-    }, report)
+      if (added) console.log(`Backfilled ${String(added)} ticks`)
+    }, reportError)
   })
 
   socket.on('disconnect', (reason) => {
@@ -134,11 +118,9 @@ function start() {
 
   // tick.edcd.io sends the latest tick on connect and each new tick as 'message' (and also
   // as 'tick'); saving is idempotent, so handling one of them is enough.
-  socket.on('message', (data) => {
-    onTick(data).catch(report)
+  socket.on('message', (data: unknown) => {
+    onTick(data).catch(reportError)
   })
 
   return socket
 }
-
-module.exports = { start, status, parseTick, saveTicks, backfill }

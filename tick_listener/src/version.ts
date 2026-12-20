@@ -14,4 +14,7 @@
  * limitations under the License.
  */
 
-module.exports = '9.0.0'
+import packageJson from '../package.json' with { type: 'json' }
+
+// The application version, from package.json (npm run versionfile at the root sets it)
+export const version: string = packageJson.version

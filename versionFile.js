@@ -22,14 +22,12 @@ const appVersion = require('./package.json').version
 const backendVersionFilePath = path.join(__dirname + '/backend/version.js')
 const eddnListenerVersionFilePath = path.join(__dirname + '/eddn_listener/version.js')
 const guildBotVersionFilePath = path.join(__dirname + '/guild_bot/version.js')
-const tickListenerVersionFilePath = path.join(__dirname + '/tick_listener/version.js')
 
 // Replace only the version line, keeping each file's licence header
 for (const file of [
   backendVersionFilePath,
   eddnListenerVersionFilePath,
   guildBotVersionFilePath,
-  tickListenerVersionFilePath,
 ]) {
   const src = fs.readFileSync(file, 'utf8').replace(/^module\.exports = .*$/m, `module.exports = '${appVersion}'`)
   fs.writeFileSync(file, src)

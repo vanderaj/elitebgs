@@ -14,8 +14,13 @@
  * limitations under the License.
  */
 
-let version = require('./version')
+// Types for load-env.js (CommonJS, shared with the services not yet in TypeScript)
 
-module.exports = {
-  version,
-}
+/** Fill process.env from secrets.env, <serviceDir>/.env and the root .env, never overriding. */
+export function loadEnv(serviceDir: string): void
+
+/** Format zod issues without echoing any values (they may be secrets). */
+export function formatConfigError(
+  service: string,
+  error: { issues: { path: PropertyKey[]; message: string }[] },
+): string
