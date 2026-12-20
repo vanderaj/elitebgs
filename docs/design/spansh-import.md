@@ -1,6 +1,6 @@
 # Spansh dump import: field mapping
 
-Status: implemented in `eddn_listener/bin/spansh-import.js` (conversion in `eddn_listener/spansh/convert.js`). How to run it on a new installation is in [docs/ops/seeding.md](../ops/seeding.md). This document records what the Spansh dumps contain and how each field maps to Elite BGS.
+Status: implemented in `eddn_listener/src/spansh/import.ts` (conversion in `eddn_listener/src/spansh/convert.ts`). How to run it on a new installation is in [docs/ops/seeding.md](../ops/seeding.md). This document records what the Spansh dumps contain and how each field maps to Elite BGS.
 
 ## Sources and sample
 
@@ -58,7 +58,7 @@ Stations appear in **two places**: top-level `stations[]` and `bodies[].stations
 | `conflicts` | — | **Not in Spansh** |
 | `updated_at` | system `timestamps.factions` | — |
 
-Non-BGS factions (engineers, Pilots' Federation) must be filtered with `nonBGSFactions.js`, as the listener does.
+Non-BGS factions (engineers, Pilots' Federation) must be filtered with `src/non-bgs-factions.ts`, as the listener does.
 
 ## Stations (`ebgsstationv5`)
 

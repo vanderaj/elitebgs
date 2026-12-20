@@ -29,7 +29,7 @@ Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fi
    npm run import:spansh -- --file ~/spansh/galaxy_populated.json.gz --limit 5000 --dry-run
    ```
 
-   `unmapped values` should be empty. If Frontier has added a government, economy, state, station type or service since the importer was written, add it to the tables in `spansh/convert.js`; records with unknown values are skipped, never stored.
+   `unmapped values` should be empty. If Frontier has added a government, economy, state, station type or service since the importer was written, add it to the tables in `eddn_listener/src/spansh/convert.ts`; records with unknown values are skipped, never stored.
 
 4. **Import**, one process per CPU core you can spare, each with its own shard:
 

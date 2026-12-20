@@ -15,13 +15,13 @@ This is phase 2. Services are **already upgraded** (see `dep-upgrade`) and cover
 - One shared `tsconfig.base.json` at the repo root, extended by each package's `tsconfig.json` (add `../shared/load-env.d.ts` to `include`). The ESLint config is the root `eslint.config.base.mjs`: packages aren't workspaces, so it exports `typescriptService({ js, prettier, globals, tseslint, tsconfigRootDir })` and each package passes its own plugin instances. One root `prettier.config.mjs`.
 - CommonJS packages that set `module.exports.default` (Bugsnag) are imported as `import BugsnagModule from '@bugsnag/js'; const Bugsnag = BugsnagModule.default`.
 - Modules that read config when imported are loaded in tests with `await import()` after the test sets the environment; `import type * as X from '../src/x.ts'` gives their types.
-- `tick_listener` and `guild_bot` are converted: copy their layout (`src/index.ts`, `config.ts`, `db.ts`, `bugsnag.ts`, `server.ts`, `data/*.ts`).
+- `tick_listener`, `guild_bot` and `eddn_listener` are converted: copy their layout (`src/index.ts`, `config.ts`, `db.ts`, `bugsnag.ts`, `server.ts`, `data/*.ts`).
 - No `any`. `unknown` + narrowing at boundaries. `// @ts-expect-error` only with a reason.
 - Boundaries are typed from schemas, never hand-written twice:
   - HTTP: request/response types generated from the OpenAPI spec (`openapi-typescript`), or zod schemas the spec is generated from. Pick one direction per the `openapi` skill.
   - Config: inferred from the zod config schema (see `secrets-config`).
   - Mongo: Mongoose schemas with `InferSchemaType`, or explicit interfaces plus `Schema<T>`. `.lean()` results get lean types.
-  - EDDN messages: typed from the EDDN journal JSON schema, validated at runtime before use.
+  - EDDN messages: zod schemas for the fields the listener reads (`eddn_listener/src/eddn/messages.ts`), validated before use. EDDN's own JSON schema leaves those fields open, so it can't be the source.
 - Errors: a small typed error hierarchy (`NotFound`, `BadRequest`, ...) mapped to HTTP responses in a single error middleware.
 - **Database access behind query functions** (decided 2026-12-21): a move from MongoDB to PostgreSQL is to be decided before phase 3 (`docs/design/postgres-prototype.md` when it lands). So routes, the listener's message handlers and the bot never call Mongoose directly. Each service gets a small typed data module (`src/data/factions.ts`: `findFactionByName`, `factionHistory`, `upsertSystemPresence`, ...) whose functions take and return plain typed objects, not Mongoose documents or query builders. Aggregation pipelines live only there. Then a database change touches the data modules, not the callers, and the API tests prove nothing else moved.
 - **TypeScript stays 5.9** until `typescript-eslint` (peer `<6.1`) and `openapi-typescript` (peer `^5`) accept a newer major. Check both before upgrading; TypeScript 7 (the native compiler) also needs `vue-tsc` support.

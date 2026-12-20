@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
-module.exports = [
+// Factions that appear in EDDN messages but take no part in the BGS: engineers, prison
+// operators and the Pilots' Federation.
+export const nonBGSFactions: readonly string[] = [
   'Aegis Defense',
   'Alliance Incarceration Concern',
   'Bill Turner',

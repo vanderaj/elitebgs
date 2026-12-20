@@ -14,30 +14,25 @@
  * limitations under the License.
  */
 
-'use strict'
+import express, { type ErrorRequestHandler } from 'express'
+import logger from 'morgan'
 
-const express = require('express')
-const logger = require('morgan')
-const config = require('./config')
+import { bugsnagClient } from './bugsnag.ts'
+import { rejections } from './journal.ts'
+import { SILENCE_LIMIT_MS, status } from './listener.ts'
 
-const bugsnagClient = require('./bugsnag').bugsnagClient
-
-const listener = require('./listener')
-const { rejections } = require('./schemas/journalv5')
-
-const app = express()
+export const app = express()
 const production = app.get('env') === 'production'
 
-const bugsnagExpress = config.bugsnag.enabled ? bugsnagClient.getPlugin('express') : null
+const bugsnagExpress = bugsnagClient?.getPlugin('express')
 
 // Middleware runs in order: Bugsnag and the request log must come before the routes
 if (bugsnagExpress) app.use(bugsnagExpress.requestHandler)
 app.use(logger(production ? 'combined' : 'dev'))
 
 // For systemd/monitoring: healthy while EDDN messages keep arriving.
-app.get('/health', (req, res) => {
-  const { status, SILENCE_LIMIT_MS } = listener
-  const lastActivity = status.lastMessageAt ?? status.connectedAt
+app.get('/health', (_req, res) => {
+  const lastActivity = status.lastMessageAt ?? status.connectedAt ?? 0
   const healthy = Date.now() - lastActivity <= SILENCE_LIMIT_MS
   res.status(healthy ? 200 : 503).json({
     healthy,
@@ -49,15 +44,11 @@ app.get('/health', (req, res) => {
   })
 })
 
-require('./db')
-
 if (bugsnagExpress) app.use(bugsnagExpress.errorHandler)
 
 // Error handler: stack traces only outside production
-// eslint-disable-next-line no-unused-vars
-app.use(function (err, req, res, next) {
+const errorHandler: ErrorRequestHandler = (err: { status?: number; message?: string }, _req, res, _next) => {
   if (!production) console.log(err)
-  res.status(err.status || 500).send({ message: err.message, error: production ? {} : err })
-})
-
-module.exports = app
+  res.status(err.status ?? 500).send({ message: err.message, error: production ? {} : err })
+}
+app.use(errorHandler)

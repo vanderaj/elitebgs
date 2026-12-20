@@ -37,6 +37,7 @@ const path = require('path')
 const zlib = require('zlib')
 const readline = require('readline')
 const { parseArgs } = require('util')
+const { pathToFileURL } = require('url')
 
 const root = path.join(__dirname, '..', '..')
 const listenerDir = path.join(root, 'eddn_listener')
@@ -110,14 +111,13 @@ async function main() {
   process.env.MONGO_URL = url.toString()
   process.env.BUGSNAG_ENABLED = 'false'
 
+  // The listener is TypeScript run directly by Node (ES modules): load it with import()
+  const listener = (file) => import(pathToFileURL(path.join(listenerDir, 'src', file)).href)
   const mongoose = require(path.join(listenerDir, 'node_modules', 'mongoose'))
-  require(path.join(listenerDir, 'db'))
-  await new Promise((resolve, reject) => {
-    if (mongoose.connection.readyState === 1) return resolve()
-    mongoose.connection.once('connected', resolve)
-    mongoose.connection.once('error', reject)
-  })
+  const { connectDb, closeDb } = await listener('db.ts')
+  await connectDb()
   const db = mongoose.connection.db
+  if (!db) throw new Error('Could not connect to MongoDB')
   if (db.databaseName !== FIXTURE_DB) throw new Error(`Refusing to run against ${db.databaseName}`)
   for (const { name } of await db.listCollections().toArray()) await db.collection(name).drop()
   await db.collection('configs').insertOne({
@@ -131,11 +131,10 @@ async function main() {
     whitelisted_software: ['.*'],
   })
 
-  const Journal = require(path.join(listenerDir, 'schemas', 'journalv5'))
-  const journal = new Journal()
-  // The same clock as test/replay.test.js: one hour after the newest message
+  const { Journal } = await listener('journal.ts')
+  // The same clock as test/replay.test.ts: one hour after the newest message
   const newest = Math.max(...slice.map((m) => Date.parse(m.message.timestamp)))
-  journal.now = () => newest + 60 * 60 * 1000
+  const journal = new Journal({ now: () => newest + 60 * 60 * 1000 })
 
   for (const m of slice) {
     await journal.trackSystem(m.message, m.header)

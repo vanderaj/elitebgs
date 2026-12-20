@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
-'use strict'
+import packageJson from '../package.json' with { type: 'json' }
 
-module.exports.journalV5 = require('./journalv5')
+// The application version, from package.json (npm run versionfile at the root sets it)
+export const version: string = packageJson.version
