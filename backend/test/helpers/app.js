@@ -128,7 +128,8 @@ async function loginAs(mongoose, user = {}) {
     systems: [],
     stations: []
   }
-  await db.collection('ebgsusers').insertOne(doc)
+  // reuse: a second session (another device) for a user already inserted with that id
+  if (!user.reuse) await db.collection('ebgsusers').insertOne(doc)
   const sid = crypto.randomBytes(24).toString('hex')
   const expires = new Date(Date.now() + 24 * 60 * 60 * 1000)
   await db.collection('sessions').insertOne({

@@ -78,7 +78,10 @@
 
     <h3>Your choices</h3>
     <ul>
-      <li>You can delete your account from your profile. Its record, including what you monitor, is removed.</li>
+      <li>
+        You can delete your account from your profile. Its record, including what you monitor, is removed, and you are
+        logged out on every device.
+      </li>
       <li>
         For anything else, such as a copy of what Elite BGS holds about you, ask on the Discord server linked from the
         <router-link :to="{ name: 'about' }">About</router-link> page.

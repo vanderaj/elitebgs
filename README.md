@@ -28,4 +28,4 @@ Thank you also to everyone who has contributed code, bug reports and ideas to El
 
 ## License
 
-Developed under [Apache License 2.0](https://choosealicense.com/licenses/apache-2.0/).
+Developed under [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).

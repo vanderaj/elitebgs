@@ -14,20 +14,52 @@
   limitations under the License.
 -->
 
+<!-- The home page: an introduction, and for a logged-in user the factions and systems they
+     monitor -->
 <template>
-  <v-container>
+  <v-container :class="{ 'page-wide': monitoring }">
     <h1 class="text-headline-large mb-4">Elite BGS</h1>
-    <p class="text-body-large mb-4">
+    <p class="text-body-large mb-6">
       Elite BGS tracks the Elite Dangerous background simulation: factions, systems and stations, and their history.
+      Search the <router-link class="entity-link" :to="{ name: 'systems' }">systems</router-link>,
+      <router-link class="entity-link" :to="{ name: 'factions' }">factions</router-link> or
+      <router-link class="entity-link" :to="{ name: 'stations' }">stations</router-link>.
     </p>
-    <p class="text-body-medium">
-      This is the new site, under construction. Search and the detail pages are being moved over from the old site.
-    </p>
+
+    <template v-if="!auth.loaded" />
+    <login-prompt v-else-if="!auth.authenticated">
+      Log in to keep a list of the factions and systems you follow, with their current state on this page.
+    </login-prompt>
+    <v-alert v-else-if="auth.isBanned" type="warning" variant="tonal" class="mb-4">
+      This account is banned: it can no longer change what it monitors. You can still delete it from your
+      <router-link class="entity-link" :to="{ name: 'profile-data' }">profile</router-link>.
+    </v-alert>
+    <template v-else>
+      <monitored-list kind="factions" :entities="auth.user?.factions ?? []" />
+      <monitored-list kind="systems" :entities="auth.user?.systems ?? []" />
+    </template>
   </v-container>
 </template>
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
+import { computed, onMounted } from 'vue'
+import LoginPrompt from '@/components/account/LoginPrompt.vue'
+import MonitoredList from '@/components/account/MonitoredList.vue'
+import { useAuthStore } from '@/stores/auth'
+import { useGameNamesStore } from '@/stores/gameNames'
 
 useHead({ title: '' })
+const auth = useAuthStore()
+const names = useGameNamesStore()
+onMounted(() => void names.load())
+
+const monitoring = computed(() => auth.authenticated && !auth.isBanned)
 </script>
+
+<style scoped>
+.entity-link {
+  color: rgb(var(--v-theme-secondary));
+  text-decoration: underline;
+}
+</style>

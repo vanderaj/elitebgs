@@ -1,0 +1,49 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// The administrators' user endpoints (/frontend/users). Like /auth/*, they are the site's own and
+// not part of the public API.
+
+import type { Access, AuthUser } from '@/api/auth'
+
+export type AdminUser = AuthUser
+
+export interface UserPage {
+  docs: AdminUser[]
+  total: number
+}
+
+type Fetch = typeof fetch
+
+// One page (10 users) whose user name or Discord id starts with beginsWith
+export const fetchUsers = async (page: number, beginsWith: string, fetchFn: Fetch = fetch): Promise<UserPage> => {
+  const query = new URLSearchParams({ page: String(page) })
+  if (beginsWith) query.set('beginsWith', beginsWith)
+  const response = await fetchFn(`/frontend/users?${query}`)
+  if (!response.ok) throw new Error(`users: ${response.status}`)
+  const body = (await response.json()) as Partial<UserPage>
+  return { docs: body.docs ?? [], total: body.total ?? 0 }
+}
+
+// The server checks the user name and discriminator are strings, and writes them back unchanged
+export const setAccess = async (user: AdminUser, access: Access, fetchFn: Fetch = fetch): Promise<boolean> => {
+  const response = await fetchFn('/frontend/users', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ _id: user._id, username: user.username, discriminator: user.discriminator ?? '', access })
+  })
+  return response.ok && (await response.json()) === true
+}

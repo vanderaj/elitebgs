@@ -72,7 +72,9 @@ app.use(
     name: 'EliteBGS',
     secret: config.sessionSecret,
     // SameSite=Lax keeps the session cookie off cross-site POST/PUT/DELETE requests (CSRF).
-    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax' },
+    // secure: 'auto' marks it Secure whenever the request came over HTTPS (through the trusted
+    // proxy, see trust proxy above), and leaves plain-HTTP development working.
+    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax', secure: 'auto' },
     // Share Mongoose's client (one connection pool) instead of opening another
     store: MongoStore.create({ client: mongoose.connection.getClient() }),
     resave: true,

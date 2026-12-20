@@ -44,7 +44,8 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
 import { computed, onMounted, toRef } from 'vue'
-import { api, docsOf, type Station } from '@/api/client'
+import type { Station } from '@/api/client'
+import { fetchStation } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
 import { useEntity } from '@/composables/useEntity'
@@ -56,12 +57,7 @@ const props = defineProps<{ stationId: string }>()
 const names = useGameNamesStore()
 onMounted(() => void names.load())
 
-const { entity: station, state } = useEntity<Station>(toRef(props, 'stationId'), async (id) => {
-  const { data, response } = await api.GET('/ebgs/v6/stations', { params: { query: { id: [id] } } })
-  if (response.status === 400) return null
-  if (!data) throw new Error(`stations: ${response.status}`)
-  return docsOf<Station>(data)[0] ?? null
-})
+const { entity: station, state } = useEntity<Station>(toRef(props, 'stationId'), fetchStation)
 
 useHead({ title: () => station.value?.name ?? 'Station' })
 

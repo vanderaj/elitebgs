@@ -15,7 +15,15 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { formatAgo, formatCount, formatDistance, formatInfluence, isSinceTick, trendOf } from './bgs'
+import { countOf, formatAgo, formatCount, formatDistance, formatInfluence, isSinceTick, trendOf } from './bgs'
+
+describe('countOf', () => {
+  it('uses the singular only for one', () => {
+    expect(countOf(0, 'system')).toBe('0 systems')
+    expect(countOf(1, 'system')).toBe('1 system')
+    expect(countOf(1500, 'faction')).toBe('1,500 factions')
+  })
+})
 
 describe('BGS formatting', () => {
   it('shows influence as a percentage to two places', () => {

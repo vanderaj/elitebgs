@@ -74,28 +74,23 @@
 import { mdiFilterVariant } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { computed, onMounted, ref, toRef } from 'vue'
-import { api, docsOf, type Faction } from '@/api/client'
+import type { Faction } from '@/api/client'
+import { fetchFaction } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
-import PresenceTable, { type PresenceRow } from '@/components/bgs/PresenceTable.vue'
+import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
 import { formatCount } from '@/utils/bgs'
+import { factionRows } from '@/utils/presence'
 
 const props = defineProps<{ factionId: string }>()
 const names = useGameNamesStore()
 onMounted(() => void names.load())
 
-const { entity: faction, state } = useEntity<Faction>(toRef(props, 'factionId'), async (id) => {
-  const { data, response } = await api.GET('/ebgs/v6/factions', {
-    params: { query: { id: [id], systemDetails: true } }
-  })
-  if (response.status === 400) return null
-  if (!data) throw new Error(`factions: ${response.status}`)
-  return docsOf<Faction>(data)[0] ?? null
-})
+const { entity: faction, state } = useEntity<Faction>(toRef(props, 'factionId'), (id) => fetchFaction(id, true))
 
 useHead({ title: () => faction.value?.name ?? 'Faction' })
 
@@ -114,21 +109,7 @@ const details = computed((): DetailItem[] => {
   ]
 })
 
-const rows = computed((): PresenceRow[] =>
-  presence.value.map((p) => ({
-    id: p.system_id,
-    name: p.system_name,
-    controlling: controls(p),
-    influence: p.influence,
-    state: names.name('state', p.state),
-    happiness: names.name('happiness', p.happiness),
-    active: p.active_states,
-    pending: p.pending_states,
-    recovering: p.recovering_states,
-    population: p.system_details?.population,
-    updated: p.updated_at
-  }))
-)
+const rows = computed(() => (faction.value ? factionRows(faction.value, names.name) : []))
 
 const CONFLICT_HEADERS = [
   { title: FIELDS.system.label, key: 'system' },

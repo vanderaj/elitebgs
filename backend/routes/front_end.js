@@ -45,10 +45,21 @@ router.get('/users', requireAdmin, async (req, res, next) => {
     let users = await ebgsUsers
     let query = new Object()
     let page = 1
-    if (req.query.id) {
-      query._id = req.query.id
+    const { id, beginsWith } = req.query
+    // Each parameter must be a single string: a repeated one arrives as an array
+    if (id !== undefined && (typeof id !== 'string' || !/^[a-f0-9]{24}$/i.test(id))) {
+      return res.status(400).json({ message: 'id must be a user id' })
     }
-    if (req.query.beginsWith) {
+    if (beginsWith !== undefined && typeof beginsWith !== 'string') {
+      return res.status(400).json({ message: 'beginsWith must be a single value' })
+    }
+    if (req.query.page !== undefined && !/^[1-9][0-9]{0,5}$/.test(String(req.query.page))) {
+      return res.status(400).json({ message: 'page must be a positive whole number' })
+    }
+    if (id) {
+      query._id = id
+    }
+    if (beginsWith) {
       query['$or'] = [
         {
           username: {
@@ -63,7 +74,7 @@ router.get('/users', requireAdmin, async (req, res, next) => {
       ]
     }
     if (req.query.page) {
-      page = req.query.page
+      page = Number(req.query.page)
     }
     let paginateOptions = {
       lean: true,

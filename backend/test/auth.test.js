@@ -140,6 +140,52 @@ describe('logged-in user', () => {
     expect(ok.body).toBe(true)
     expect(await users.findOne({ _id: user._id })).toBeNull()
   })
+
+  it('is logged out everywhere once its account is deleted', async () => {
+    const { cookie, user } = await loginAs(ctx.mongoose)
+    const { cookie: phone } = await loginAs(ctx.mongoose, { id: user.id, reuse: true })
+    const { cookie: bystander } = await loginAs(ctx.mongoose)
+    const res = await request(ctx.app)
+      .delete('/auth/user/delete')
+      .set('Cookie', cookie)
+      .query({ userid: user._id.toString() })
+    expect(res.body).toBe(true)
+    expect(res.headers['set-cookie']?.join()).toMatch(/EliteBGS=;/)
+    const sessions = ctx.mongoose.connection.db.collection('sessions')
+    expect(await sessions.countDocuments({ session: { $regex: `"user":"${user.id}"` } })).toBe(0)
+    for (const c of [cookie, phone]) {
+      expect((await request(ctx.app).get('/auth/check').set('Cookie', c)).body).toBe(false)
+    }
+    expect((await request(ctx.app).get('/auth/check').set('Cookie', bystander)).body).toBe(true)
+  })
+
+  it('cannot change what it monitors while banned, but can delete its account', async () => {
+    const { cookie, user } = await loginAs(ctx.mongoose, { access: 'BANNED' })
+    const monitor = await request(ctx.app)
+      .post('/auth/user/monitor/factions')
+      .set('Cookie', cookie)
+      .send({ factions: '0123456789abcdef01234567' })
+    expect(monitor.status).toBe(403)
+    const unmonitor = await request(ctx.app)
+      .delete('/auth/user/monitor/systems')
+      .set('Cookie', cookie)
+      .query({ system: '0123456789abcdef01234567' })
+    expect(unmonitor.status).toBe(403)
+    const deleted = await request(ctx.app)
+      .delete('/auth/user/delete')
+      .set('Cookie', cookie)
+      .query({ userid: user._id.toString() })
+    expect(deleted.body).toBe(true)
+  })
+
+  it('answers false for a malformed or unknown account id', async () => {
+    const { cookie } = await loginAs(ctx.mongoose, { access: 'ADMIN' })
+    for (const userid of ['not-an-id', '0123456789abcdef01234567']) {
+      const res = await request(ctx.app).delete('/auth/user/delete').set('Cookie', cookie).query({ userid })
+      expect(res.status).toBe(200)
+      expect(res.body).toBe(false)
+    }
+  })
 })
 
 describe('admin user', () => {
@@ -186,6 +232,29 @@ describe('admin user', () => {
     // The admin page reads docs and total; keep the mongoose-paginate shape.
     expect(Object.keys(res.body).sort()).toEqual(['docs', 'limit', 'page', 'pages', 'total'])
     expect(res.body).toMatchObject({ limit: 10, page: 1, total: expect.any(Number), pages: expect.any(Number) })
+  })
+
+  it("can delete another account, which ends that user's sessions", async () => {
+    const { cookie: theirs, user } = await loginAs(ctx.mongoose)
+    const { cookie } = await loginAs(ctx.mongoose, { access: 'ADMIN' })
+    const res = await request(ctx.app)
+      .delete('/auth/user/delete')
+      .set('Cookie', cookie)
+      .query({ userid: user._id.toString() })
+    expect(res.body).toBe(true)
+    expect(res.headers['set-cookie']).toBeUndefined()
+    expect((await request(ctx.app).get('/auth/check').set('Cookie', theirs)).body).toBe(false)
+    expect((await request(ctx.app).get('/auth/check').set('Cookie', cookie)).body).toBe(true)
+  })
+
+  it('rejects a malformed user list query', async () => {
+    const { cookie } = await loginAs(ctx.mongoose, { access: 'ADMIN' })
+    for (const query of ['id=nope', 'beginsWith=a&beginsWith=b', 'page=0', 'page=x']) {
+      const res = await request(ctx.app).get(`/frontend/users?${query}`).set('Cookie', cookie)
+      expect(res.status, query).toBe(400)
+    }
+    const found = await request(ctx.app).get('/frontend/users?beginsWith=test&page=1').set('Cookie', cookie)
+    expect(found.status).toBe(200)
   })
 })
 

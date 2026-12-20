@@ -26,6 +26,10 @@ export const formatInfluence = (influence: number): string => percent.format(inf
 // 7412624187 -> "7,412,624,187"
 export const formatCount = (value: number): string => whole.format(value)
 
+// (1, 'system') -> "1 system", (2, 'system') -> "2 systems"
+export const countOf = (value: number, noun: string): string =>
+  `${formatCount(value)} ${value === 1 ? noun : `${noun}s`}`
+
 // 1086.6 -> "1,087 ls"
 export const formatDistance = (ls: number): string => `${lightSeconds.format(ls)} ls`
 

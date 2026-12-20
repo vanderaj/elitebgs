@@ -16,7 +16,14 @@
 
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { type AuthUser, fetchAuthUser, monitor, type MonitorKind, unmonitor } from '@/api/auth'
+import {
+  type AuthUser,
+  deleteAccount as deleteAccountApi,
+  fetchAuthUser,
+  monitor,
+  type MonitorKind,
+  unmonitor
+} from '@/api/auth'
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<AuthUser | null>(null)
@@ -45,5 +52,15 @@ export const useAuthStore = defineStore('auth', () => {
     return ok
   }
 
-  return { user, loaded, authenticated, isAdmin, load, isMonitored, setMonitored }
+  const isBanned = computed(() => user.value?.access === 'BANNED')
+
+  // Deletes the logged-in user's account; the server logs them out. Answers whether it worked.
+  const deleteAccount = async () => {
+    if (!user.value) return false
+    const ok = await deleteAccountApi(user.value._id).catch(() => false)
+    if (ok) user.value = null
+    return ok
+  }
+
+  return { user, loaded, authenticated, isAdmin, isBanned, load, isMonitored, setMonitored, deleteAccount }
 })
