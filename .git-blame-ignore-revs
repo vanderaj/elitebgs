@@ -1,0 +1,5 @@
+# Formatting-only commits, skipped by git blame (GitHub reads this file; locally run
+# git config blame.ignoreRevsFile .git-blame-ignore-revs).
+
+# One root Prettier config, trailing commas, .editorconfig for every file type
+3c59d4202974c16b3d392989e5b88db0d50af7bb
