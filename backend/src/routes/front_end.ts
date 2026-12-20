@@ -1,0 +1,114 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import express, { type RequestHandler } from 'express'
+import lodash from 'lodash'
+
+import { listUsersPage, updateUserFields } from '../data/users.ts'
+
+const adminAccess = 'ADMIN'
+
+export const router = express.Router()
+
+// Fields an administrator may change on a user record. Anything else in the request is ignored.
+const editableUserFields = ['username', 'discriminator', 'avatar', 'access', 'factions', 'systems', 'stations']
+
+const requireAdmin: RequestHandler = (req, res, next) => {
+  if (!req.user) {
+    res.status(401).json({ message: 'Not logged in' })
+    return
+  }
+  if (req.user.access !== adminAccess) {
+    res.status(403).json({ message: 'Admin access required' })
+    return
+  }
+  next()
+}
+
+router.get('/users', requireAdmin, async (req, res, next) => {
+  try {
+    const { id, beginsWith } = req.query
+    // Each parameter must be a single string: a repeated one arrives as an array
+    if (id !== undefined && (typeof id !== 'string' || !/^[a-f0-9]{24}$/i.test(id))) {
+      res.status(400).json({ message: 'id must be a user id' })
+      return
+    }
+    if (beginsWith !== undefined && typeof beginsWith !== 'string') {
+      res.status(400).json({ message: 'beginsWith must be a single value' })
+      return
+    }
+    const page = req.query.page
+    if (page !== undefined && (typeof page !== 'string' || !/^[1-9][0-9]{0,5}$/.test(page))) {
+      res.status(400).json({ message: 'page must be a positive whole number' })
+      return
+    }
+    const result = await listUsersPage(
+      { ...(id === undefined ? {} : { id }), ...(beginsWith === undefined ? {} : { beginsWith }) },
+      page ? Number(page) : 1,
+    )
+    res.status(200).json(result)
+  } catch (err) {
+    next(err)
+  }
+})
+
+/** Whether a user record from the admin page has the right shape. */
+function validateUser(user: Record<string, unknown>): boolean {
+  const isString = (value: unknown): value is string => typeof value === 'string'
+  if (!isString(user.username) || !isString(user.discriminator) || !isString(user.access)) {
+    return false
+  }
+  for (const list of ['factions', 'systems', 'stations']) {
+    const items = user[list]
+    if (items === undefined || items === null) continue
+    if (!Array.isArray(items)) return false
+    const valid = items.every((item: unknown) => {
+      if (!item || typeof item !== 'object') return false
+      const { name, name_lower } = item as Record<string, unknown>
+      return isString(name) && isString(name_lower) && name.toLowerCase() === name_lower
+    })
+    if (!valid) return false
+  }
+  return true
+}
+
+router.put('/users', requireAdmin, async (req, res, next) => {
+  try {
+    const body = (req.body ?? {}) as Record<string, unknown>
+    if (typeof body._id !== 'string' || !/^[a-f0-9]{24}$/i.test(body._id) || !validateUser(body)) {
+      res.send(false)
+      return
+    }
+    const set: Record<string, unknown> = {}
+    const unset: string[] = []
+    for (const field of editableUserFields) {
+      if (!Object.hasOwn(body, field)) continue
+      if (body[field] === null) {
+        unset.push(field)
+      } else {
+        set[field] = body[field]
+      }
+    }
+    if (lodash.isEmpty(set) && unset.length === 0) {
+      res.send(false)
+      return
+    }
+    await updateUserFields(body._id, set, unset)
+    res.send(true)
+  } catch (error) {
+    next(error)
+  }
+})

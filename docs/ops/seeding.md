@@ -60,9 +60,9 @@ The import is safe to repeat with a newer dump: a system or station is only writ
 
 ## Existing databases
 
-A database created before the unique indexes (December 2026) needs `node backend/migrations/20261220-unique-keys.js` first. It reports duplicate factions, systems or stations instead of guessing how to merge them; fix those by hand and run it again.
+A database created before the unique indexes (December 2026) needs `node backend/migrations/20261220-unique-keys.ts` first. It reports duplicate factions, systems or stations instead of guessing how to merge them; fix those by hand and run it again.
 
-A database whose faction history entries still carry `systems` lists (anything written before 21 December 2026) needs `node backend/migrations/20261221-faction-history-left.js`. The lists were 99% of the collection and made history for large factions fail. The migration records each past retreat as a `left` entry, from system history, then removes the lists. Run it with `--dry-run` first to see the counts. It is safe to run while the listener is writing, and to run again. On a seeded database of about 700,000 entries it took under two minutes, and the faction history went from 40 GB of data to 0.3 GB.
+A database whose faction history entries still carry `systems` lists (anything written before 21 December 2026) needs `node backend/migrations/20261221-faction-history-left.ts`. The lists were 99% of the collection and made history for large factions fail. The migration records each past retreat as a `left` entry, from system history, then removes the lists. Run it with `--dry-run` first to see the counts. It is safe to run while the listener is writing, and to run again. On a seeded database of about 700,000 entries it took under two minutes, and the faction history went from 40 GB of data to 0.3 GB.
 
 Removing the lists frees space inside MongoDB's files but doesn't shrink them. To give the disk space back, compact the collection afterwards, in `mongosh` as a user with the `compact` privilege. Stop the listener first. On a single-node replica set (the development setup) MongoDB refuses to compact the primary unless you add `force: true`; on that seeded database it took 7 seconds and freed 10 GB.
 

@@ -11,11 +11,12 @@ This is phase 2. Services are **already upgraded** (see `dep-upgrade`) and cover
 
 - **ESM** (`"type": "module"`), `module`/`moduleResolution: "NodeNext"`, target the Node LTS's ES level, `strict: true`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`.
 - **No build step** (decided with tick_listener, 2026-12-21): Node 26 runs the `.ts` sources directly by stripping types (`node src/index.ts`, `node --watch src/index.ts` in dev; systemd `ExecStart=/usr/bin/node src/index.ts`). `tsc` only type-checks (`noEmit`, `npm run typecheck`, run in CI's lint job). No `dist/`, `tsx`, `ts-node` or `nodemon`. TypeScript and `@types/*` are devDependencies.
-- Relative imports carry the **`.ts`** extension (`allowImportingTsExtensions`), as `shared/charts` does. JSON is imported with `with { type: 'json' }` (the service version comes from `package.json` this way, so `versionFile.js` skips converted services).
+- Relative imports carry the **`.ts`** extension (`allowImportingTsExtensions`), as `shared/charts` does. JSON is imported with `with { type: 'json' }` (the service version comes from `package.json` this way).
 - One shared `tsconfig.base.json` at the repo root, extended by each package's `tsconfig.json` (add `../shared/load-env.d.ts` to `include`). The ESLint config is the root `eslint.config.base.mjs`: packages aren't workspaces, so it exports `typescriptService({ js, prettier, globals, tseslint, tsconfigRootDir })` and each package passes its own plugin instances. One root `prettier.config.mjs`.
 - CommonJS packages that set `module.exports.default` (Bugsnag) are imported as `import BugsnagModule from '@bugsnag/js'; const Bugsnag = BugsnagModule.default`.
 - Modules that read config when imported are loaded in tests with `await import()` after the test sets the environment; `import type * as X from '../src/x.ts'` gives their types.
-- `tick_listener`, `guild_bot` and `eddn_listener` are converted: copy their layout (`src/index.ts`, `config.ts`, `db.ts`, `bugsnag.ts`, `server.ts`, `data/*.ts`).
+- `tick_listener`, `guild_bot`, `eddn_listener` and `backend` are converted: copy their layout (`src/index.ts`, `config.ts`, `db.ts`, `bugsnag.ts`, `server.ts`, `data/*.ts`).
+- Lessons from the backend: supertest types bodies as `any`, so its `eslint.config.mjs` turns the `no-unsafe-*` rules off for `test/**` only. Renaming a test file makes Vitest write a new snapshot file: `git mv` the old `.snap` instead, after checking the new one is byte-identical. `strictTypeChecked` forbids both `x as T` and `x!` for a possibly-missing item, so tests use a `first()` helper that throws. Where `||` deliberately treats `''` or `0` as missing, spell that out (`pageOf`, `statusOf`) instead of switching to `??`. A child process can run a `.ts` script directly (`node file.ts`).
 - No `any`. `unknown` + narrowing at boundaries. `// @ts-expect-error` only with a reason.
 - Boundaries are typed from schemas, never hand-written twice:
   - HTTP: request/response types generated from the OpenAPI spec (`openapi-typescript`), or zod schemas the spec is generated from. Pick one direction per the `openapi` skill.
@@ -57,7 +58,7 @@ The frontend rewrite (Vue 3 + TS) follows the same rules. See the `vue3-migratio
 2. Convert leaf modules first (utilities, models), then routes, then the server/bootstrap. Commit in small steps with tests passing at each one.
 3. Replace `require` with `import`, and `module.exports` with named exports. Remove `'use strict'`. Keep the Apache-2.0 license headers.
 4. `npx tsc --noEmit`, lint, tests, and a `dev-stack` smoke test.
-5. Update `deploy/systemd` `ExecStart` to `/usr/bin/node src/index.ts`, drop the service from `versionFile.js`, and update CLAUDE.md and `docs/ops/deploy.md`.
+5. Update `deploy/systemd` `ExecStart` to `/usr/bin/node src/index.ts`, and update CLAUDE.md and `docs/ops/deploy.md`.
 
 ## Shared code
 

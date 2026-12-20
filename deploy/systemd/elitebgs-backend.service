@@ -18,7 +18,7 @@ Type=simple
 User=elitebgs
 Group=elitebgs
 WorkingDirectory=/opt/elitebgs/current/backend
-ExecStart=/usr/bin/node --enable-source-maps bin/start.js
+ExecStart=/usr/bin/node src/index.ts
 Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4011 ELITEBGS_SKIP_DOTENV=true
 EnvironmentFile=-/etc/elitebgs/backend.env
 LoadCredential=secrets.env:/etc/elitebgs/credentials/backend.env
