@@ -19,6 +19,8 @@ This is phase 2. Services are **already upgraded** (see `dep-upgrade`) and cover
   - Mongo: Mongoose schemas with `InferSchemaType`, or explicit interfaces plus `Schema<T>`. `.lean()` results get lean types.
   - EDDN messages: typed from the EDDN journal JSON schema, validated at runtime before use.
 - Errors: a small typed error hierarchy (`NotFound`, `BadRequest`, ...) mapped to HTTP responses in a single error middleware.
+- **Database access behind query functions** (decided 2026-12-21): a move from MongoDB to PostgreSQL is to be decided before phase 3 (`docs/design/postgres-prototype.md` when it lands). So routes, the listener's message handlers and the bot never call Mongoose directly. Each service gets a small typed data module (`src/data/factions.ts`: `findFactionByName`, `factionHistory`, `upsertSystemPresence`, ...) whose functions take and return plain typed objects, not Mongoose documents or query builders. Aggregation pipelines live only there. Then a database change touches the data modules, not the callers, and the API tests prove nothing else moved.
+- **TypeScript stays 5.9** until `typescript-eslint` (peer `<6.1`) and `openapi-typescript` (peer `^5`) accept a newer major. Check both before upgrading; TypeScript 7 (the native compiler) also needs `vue-tsc` support.
 
 ## Formatting and code style (user requirement, 2026-12-20)
 

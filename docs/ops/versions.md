@@ -14,6 +14,11 @@ Checked 2026-12-20. Update this file when a version moves.
 - MongoDB Node.js driver 7.9 (through Mongoose 9, and directly in the backend). Driver 7.3 and later speak MongoDB 9.0's wire protocol.
 - `@redis/client` 6 in the backend.
 
+## Held back on purpose
+
+- The backend's own `mongodb` dependency stays on the minor Mongoose pins (`~7.9`): the session store shares Mongoose's client, and two driver copies would not mix.
+- TypeScript stays on 5.9: `typescript-eslint` accepts only `<6.1` and `openapi-typescript` only `^5`. TypeScript 7, the native compiler, also needs `vue-tsc` to support it.
+
 ## Upgrading an existing MongoDB
 
 Upgrade one major release at a time: 7.0 → 8.0 → 9.0 (the 8.1–8.3 rapid releases are not steps). At each step:

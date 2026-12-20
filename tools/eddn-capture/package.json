@@ -6,7 +6,7 @@
   "description": "Record a sample of the live EDDN journal feed and summarise which software and versions are sending",
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "capture": "node capture.js"

@@ -7,7 +7,7 @@ description: Keep Elite BGS end-user and contributor documentation in step with 
 
 ## Where the docs live
 
-- **In-site, for players and API users:** `frontend/src/components/about/*` (About, Guide, Disclaimer, Privacy Policy, T&C) and `frontend/src/components/docs/*` (Elite BGS API overview/docs, BGS Bot docs). During and after the Vue 3 migration, these move with the frontend.
+- **In-site, for players and API users:** the pages in `frontend/src/pages/` (About, Guide, the legal pages, the API overview). The full API reference is generated from the OpenAPI spec (`openapi/`), served by the backend at `/api/ebgs/v6/docs`.
 - **API reference:** generated from the OpenAPI spec (see `openapi`). Prose overviews must not contradict the spec.
 - **Repo:** `README.md` (what the project is, links), `CONTRIBUTING.md` (local setup; currently stale: it still describes Angular, Node 12, per-service `secrets.js`). As the work progresses, split it into `docs/dev-setup.md` (Fedora 44 + Docker, see `dev-stack`), `docs/configuration.md` (env keys, SOPS, see `secrets-config`) and `docs/deployment.md` (Debian 13 + systemd, see `deploy-vps`).
 - **MCP:** a page explaining how to connect an MCP client, the tools it offers, and the rate limits.

@@ -17,7 +17,7 @@ These are dropped and replaced: `highcharts`, `highcharts-vue`, `vue-rx`/`rxjs` 
 
 Build a **new Vite app in place** (`frontend/`), branch by branch, not a compat-build crawl. `@vue/compat` is only worth it if the user wants the site live in between. Ask before choosing that.
 
-**Done so far (scaffold PR):** the Vue 2 app moved to `frontend/legacy/` as a read-only reference (port from it, then delete it in the last PR). The new shell lives in `src/`:
+**Done so far (scaffold PR):** the Vue 2 app moved to `frontend/legacy/` as a read-only reference; every page has since been ported and `legacy/` deleted (December 2026: see git history for the old code). The new shell lives in `src/`:
 - `layouts/MainLayout.vue` with `components/AppBar.vue` (tick, theme, login/account, admin, about)
 - `CookieNotice.vue`, replacing the cookieconsent CDN script
 - stores `theme`, `auth` and `ticks`
