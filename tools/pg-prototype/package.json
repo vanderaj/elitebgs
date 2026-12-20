@@ -1,0 +1,15 @@
+{
+  "name": "elitebgs-pg-prototype",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Prototype: Elite BGS data in PostgreSQL, benchmarked against MongoDB",
+  "license": "Apache-2.0",
+  "scripts": {
+    "load": "node load.js",
+    "bench": "node bench.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.1",
+    "pg": "^8.23.1"
+  }
+}

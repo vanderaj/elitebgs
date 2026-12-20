@@ -1,0 +1,3 @@
+node_modules/
+# The generated Postgres password (pg.sh)
+.secret/
