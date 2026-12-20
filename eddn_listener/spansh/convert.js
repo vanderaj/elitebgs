@@ -154,7 +154,8 @@ const SERVICE = {
   'Social Space': 'socialspace',
   Bartender: 'bartender',
   'Black Market': 'blackmarket',
-  'Interstellar Factors Contact': 'facilitator',
+  // Law & Disorder (4.5) replaced Interstellar Factors with the Record Cleaner
+  'Interstellar Factors Contact': 'UnderworldContact',
   'Vista Genomics': 'vistagenomics',
   'Pioneer Supplies': 'pioneersupplies',
   'Apex Interstellar': 'apexinterstellar',
@@ -203,6 +204,8 @@ function toJumpMessage(record, unknown = {}) {
   const controlling = record.controllingFaction
   const factions = (record.factions ?? []).filter((f) => !nonBGSFactions.includes(f.name))
   if (!controlling || factions.length === 0) return { skip: 'no-factions' }
+  // Prison megaship systems: a detention company "controls" them and there is no BGS
+  if (record.government === 'Prison') return { skip: 'prison megaship' }
   // The faction data's own time when Spansh has it: the record date can be newer (a body scan)
   const timestamp = record.timestamps?.factions ?? record.date
   if (!timestamp) return { skip: 'no-timestamp' }
@@ -329,7 +332,9 @@ function toDockMessages(record, unknown = {}) {
         return e ? { Name: `$economy_${e};`, Proportion: share / 100 } : null
       })
       .filter(Boolean)
-    const services = (s.services ?? []).map((name) => lookup(SERVICE, 'service', name, unknown)).filter(Boolean)
+    const services = [
+      ...new Set((s.services ?? []).map((name) => lookup(SERVICE, 'service', name, unknown)).filter(Boolean))
+    ]
 
     messages.push({
       header: SOFTWARE,

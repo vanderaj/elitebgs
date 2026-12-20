@@ -98,6 +98,20 @@ describe('Spansh system records', () => {
     expect(toJumpMessage(variant).message.Factions.map((f) => f.Name)).not.toContain('Pilots Federation Local Branch')
     expect(toJumpMessage({ ...record, factions: [] })).toEqual({ skip: 'no-factions' })
   })
+
+  it('skips prison megaship systems, which have no BGS', () => {
+    // As Omega Sector OD-S b4-0 appears in the dump: a minor faction listed, but the
+    // megaship's operator in control and government "Prison"
+    const prison = {
+      ...record,
+      government: 'Prison',
+      controllingFaction: { name: 'Independent Detention Foundation' },
+      factions: [record.factions[0]]
+    }
+    const unknown = {}
+    expect(toJumpMessage(prison, unknown)).toEqual({ skip: 'prison megaship' })
+    expect(unknown).toEqual({})
+  })
 })
 
 describe('Spansh station records', () => {

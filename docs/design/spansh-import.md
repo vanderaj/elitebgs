@@ -126,11 +126,13 @@ Verified on stations present in both sources, unless marked.
 | Record Cleaner | `UnderworldContact` | | Fleet Carrier Fuel | `carrierfuel` (carrier only; skipped) |
 | Fleet Carrier Management | `carriermanagement` (carrier only; skipped) | | Fleet Carrier Administration | unverified (carrier only; skipped) |
 | Material Trader | `materialtrader` (unverified) | | Technology Broker | `techBroker` (unverified) |
-| Interstellar Factors Contact | `facilitator` (unverified) | | Refinery Contact | `refinery` (unverified) |
+| Interstellar Factors Contact | `UnderworldContact`: replaced by the Record Cleaner in Law & Disorder (4.5) | | Refinery Contact | `refinery` (unverified) |
 | Redemption Office | `voucherredemption` (unverified) | | Squadron Bank | `squadronBank` (unverified) |
 | System Colonisation | `registeringcolonisation` | | Missions | `missions` |
 
-`System Colonisation` (offered by finished starports and outposts) was checked against EDDN on Kojima Enterprise; `Construction Services` is offered by construction depots. A Spansh service missing from the table is counted as unmapped in the import report rather than guessed.
+`System Colonisation` (offered by finished starports and outposts) was checked against EDDN on Kojima Enterprise; `Construction Services` is offered by construction depots. Law & Disorder (4.5) changed no BGS journal events (FSDJump, Location, Docked); its new events are player crimes and bounties, which Elite BGS ignores for now. It renamed Anarchy to "Criminal" and unoccupied security to "Un-policed" in the game's display only: the journal symbols and Spansh's values (`Anarchy`) are unchanged.
+
+A Spansh service missing from the table is counted as unmapped in the import report rather than guessed.
 
 ## Enum translation
 
@@ -159,5 +161,6 @@ Conflicts, faction happiness, and any history before the dump date. The importer
 - **Newer data wins:** a system or station is skipped when the database already has a copy updated at or after the Spansh timestamp, so EDDN data that arrived after the dump survives a re-import. A faction's presence is updated only when its system's message was accepted.
 - **Safe to re-run:** a second run imports only what is still missing or older. Stations whose owner faction is first seen in a system processed later are rejected on the first pass (`station-system-or-faction-unknown`) and picked up by a second pass.
 - **Concurrency:** the work is CPU-bound, so the import shards across processes (`--shard k/N` takes every Nth system), with `--concurrency` records in flight per process. Unique indexes on faction `name_lower`, system `system_address` and station `market_id` (migration `backend/migrations/20261220-unique-keys.js`) stop concurrent writers from creating duplicates; the listener retries a transaction that hits one.
+- **No BGS, not imported:** systems with no minor factions besides the non-BGS ones, and prison megaship systems (government `Prison`, run by e.g. the Independent Detention Foundation; two in the 2026-12-19 dump). The listener rejects the same systems from EDDN (`no-bgs-factions`). A non-BGS faction in control is not enough: the Pilots' Federation controls Shinrarta Dezhra, which has a normal BGS.
 - **Untrusted input:** each line is parsed on its own; a value missing from the mapping tables is counted and the record skipped, never stored as is.
 - **Memory:** streamed with `zlib` and `readline`; the decompressed file is tens of GB.

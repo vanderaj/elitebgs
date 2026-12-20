@@ -25,7 +25,7 @@ EDDN → `eddn_listener/schemas/journalv5.js` (`trackSystem`; filters on the `co
 
 Each collection has a current-state record (`ebgs_systems_v5`, `ebgs_factions_v5`, `ebgs_stations_v5`) plus append-only history (`ebgs_history_*_v5`). Updates must keep both in sync. Recent fixes in git log cover cases where history was written but the master record wasn't.
 
-The natural keys are unique (faction `name_lower`, system `system_address`, station `market_id`): the listener handles messages concurrently, and `journal.inTransaction` retries a transaction that loses an insert race (E11000). Faction presences are only updated when the system message itself was accepted (not older than the system record).
+The natural keys are unique (faction `name_lower`, system `system_address`, station `market_id`): the listener handles messages concurrently, and `journal.inTransaction` retries a transaction that loses an insert race (E11000). Faction presences are only updated when the system message itself was accepted (not older than the system record), and are written per entry (`setFactionPresence`/`removeFactionPresence`), never by rewriting the faction: big factions are present in 1,500+ systems. Systems with no BGS factions or with government Prison (prison megaships) are rejected as `no-bgs-factions`.
 
 `eddn_listener/bin/spansh-import.js` (`npm run import:spansh`) seeds a database from Spansh's `galaxy_populated` dump: `spansh/convert.js` turns each record into FSDJump/Docked-shaped messages and feeds them through the same `trackSystem` (`journal.source = 'Spansh'` sets `updated_by`; newer data in the DB wins; shard with `--shard k/N`). New Spansh display names go in the convert.js tables; unknown values are counted, never stored. Steps: `docs/ops/seeding.md`.
 
