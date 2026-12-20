@@ -109,7 +109,7 @@
         </li>
       </ul>
       <div class="prose text-body-small mt-6">
-        <p>Elite BGS © 2021-2026 Elite BGS Contributors and Cmdr Garud</p>
+        <p>Elite BGS © 2017-2026 Elite BGS Contributors and Cmdr Garud</p>
         <p>
           All product names, logos, and brands are property of their respective owners. All company, product and service
           names used in this website are for identification purposes only. Use of these names, logos, and brands does
