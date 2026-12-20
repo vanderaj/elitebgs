@@ -1,0 +1,15 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A conflict between two factions in a system.
+additionalProperties: false
+required: [type, status, faction1, faction2]
+properties:
+  type:
+    type: string
+    description: '`war`, `civilwar` or `election`.'
+  status:
+    type: string
+    description: '`pending`, `active`, or an empty string once the conflict has ended.'
+  faction1: { $ref: ./SystemConflictFaction.yaml }
+  faction2: { $ref: ./SystemConflictFaction.yaml }

@@ -1,0 +1,9 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+allOf:
+  - $ref: ./FactionPresenceCore.yaml
+properties:
+  system_details:
+    $ref: ./System.yaml
+    description: Present when `systemDetails=true`. The system's own record.
+unevaluatedProperties: false

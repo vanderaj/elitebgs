@@ -1,0 +1,151 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listSystems
+  summary: Find systems
+  description: >-
+    Returns star systems that match every filter given, 10 per page. At least
+    one filter is required. Name filters ignore case. Economy, government and
+    security filters take the FDev symbol (see `/ingameids/all`). With
+    `referenceSystem` or `referenceSystemId`, results are sorted by distance
+    from it. Add `timeMin`, `timeMax` or `count` to get each system's history.
+  tags: [Systems]
+  parameters:
+    - $ref: ../components/parameters/id.yaml
+    - $ref: ../components/parameters/name.yaml
+    - $ref: ../components/parameters/beginsWith.yaml
+    - name: allegiance
+      in: query
+      description: Superpower key in lower case, such as `empire`. Repeat to match any of several.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }
+    - name: government
+      in: query
+      description: FDev government symbol, such as `$government_democracy;`. Repeat to match any of several.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }
+    - name: state
+      in: query
+      description: The controlling faction's legacy single state, such as `boom`.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 40, items: { type: string, maxLength: 50 } }
+    - name: primaryEconomy
+      in: query
+      description: FDev economy symbol, such as `$economy_industrial;`.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }
+    - name: secondaryEconomy
+      in: query
+      description: FDev economy symbol.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }
+    - name: security
+      in: query
+      description: FDev security symbol, such as `$system_security_high;`.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }
+    - name: faction
+      in: query
+      description: Systems where this faction (name, ignoring case) is present.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 100, items: { type: string, minLength: 1, maxLength: 200 } }
+    - name: factionId
+      in: query
+      description: Systems where the faction with this ID is present.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 100, items: { $ref: ../components/schemas/ObjectId.yaml } }
+    - name: factionControl
+      in: query
+      description: With `faction` or `factionId`, only systems that faction controls.
+      schema: { type: boolean, default: false }
+    - name: activeState
+      in: query
+      description: Systems where at least one faction has this active state.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 40, items: { type: string, maxLength: 50 } }
+    - name: pendingState
+      in: query
+      description: Systems where at least one faction has this pending state.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 40, items: { type: string, maxLength: 50 } }
+    - name: recoveringState
+      in: query
+      description: Systems where at least one faction has this recovering state.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 40, items: { type: string, maxLength: 50 } }
+    - name: influenceGT
+      in: query
+      description: Systems where at least one faction's influence is above this fraction. Combined with `influenceLT`, the same faction must satisfy both.
+      schema: { type: number, minimum: 0, maximum: 1 }
+    - name: influenceLT
+      in: query
+      description: Systems where at least one faction's influence is below this fraction.
+      schema: { type: number, minimum: 0, maximum: 1 }
+    - name: factionAllegiance
+      in: query
+      description: Systems with at least one faction of this allegiance.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }
+    - name: factionGovernment
+      in: query
+      description: Systems with at least one faction of this government (plain word, such as `anarchy`).
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }
+    - name: referenceSystem
+      in: query
+      description: Systems near this system (name, ignoring case).
+      schema: { type: string, minLength: 1, maxLength: 200 }
+    - name: referenceSystemId
+      in: query
+      description: Systems near the system with this ID.
+      schema: { $ref: ../components/schemas/ObjectId.yaml }
+    - name: referenceDistance
+      in: query
+      description: >-
+        Search radius in light years. Without `sphere` the search covers a cube
+        with this half-width. At most 30, or, when `referenceDistanceMin` is
+        given, at most 10 more than that (a shell).
+      schema: { type: number, exclusiveMinimum: 0, default: 20 }
+    - name: referenceDistanceMin
+      in: query
+      description: Inner radius in light years, to search a shell. Systems closer than this are left out.
+      schema: { type: number, minimum: 0, default: 0 }
+    - name: sphere
+      in: query
+      description: Measure `referenceDistance` as a true distance (a sphere) instead of a cube.
+      schema: { type: boolean, default: false }
+    - $ref: ../components/parameters/minimal.yaml
+    - name: factionDetails
+      in: query
+      description: Add each faction's record to `factions[].faction_details`.
+      schema: { type: boolean, default: false }
+    - name: factionHistory
+      in: query
+      description: With a time window or `count`, also return the factions' history in this system as `faction_history`.
+      schema: { type: boolean, default: false }
+    - $ref: ../components/parameters/timeMin.yaml
+    - $ref: ../components/parameters/timeMax.yaml
+    - $ref: ../components/parameters/count.yaml
+    - $ref: ../components/parameters/page.yaml
+  responses:
+    "200":
+      description: A page of systems.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/SystemPage.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

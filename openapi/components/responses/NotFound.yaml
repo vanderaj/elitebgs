@@ -1,0 +1,7 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: No such resource.
+content:
+  application/json:
+    schema: { $ref: ../schemas/Error.yaml }
+    example: { message: Not Found, error: {} }

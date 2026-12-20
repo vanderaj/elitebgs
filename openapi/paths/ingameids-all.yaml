@@ -1,0 +1,17 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: getInGameIds
+  summary: Display names for game keys
+  description: >-
+    Maps every key and FDev symbol used in API data (states, superpowers,
+    economies, governments, security levels, station types and happiness) to
+    its display name. The data changes only when Elite BGS is updated.
+  tags: [Reference]
+  responses:
+    "200":
+      description: All maps.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/InGameIds.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }

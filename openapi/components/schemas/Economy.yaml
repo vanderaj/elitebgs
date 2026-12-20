@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [name, proportion]
+properties:
+  name: { type: string, description: 'FDev economy symbol in lower case.' }
+  proportion: { type: number, minimum: 0 }

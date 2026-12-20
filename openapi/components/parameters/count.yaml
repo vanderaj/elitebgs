@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: count
+in: query
+description: >-
+  Return the latest `count` history entries instead of a time window (for
+  factions, per system). Takes precedence over `timeMin` and `timeMax`.
+schema: { type: integer, minimum: 1, maximum: 100 }

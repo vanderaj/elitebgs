@@ -1,0 +1,13 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A faction present in a system.
+additionalProperties: false
+required: [faction_id, name, name_lower]
+properties:
+  faction_id: { $ref: ./ObjectId.yaml }
+  name: { type: string }
+  name_lower: { type: string }
+  faction_details:
+    $ref: ./FactionInSystem.yaml
+    description: Present when `factionDetails=true`. The faction's own record, with `faction_presence` narrowed to this system.

@@ -1,0 +1,16 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: Pagination envelope. Every list endpoint returns 10 results per page.
+required: [docs, total, limit, page, pages, pagingCounter, hasPrevPage, hasNextPage, prevPage, nextPage]
+properties:
+  docs: { type: array }
+  total: { type: integer, minimum: 0, description: Total number of matching records. }
+  limit: { type: integer, const: 10, description: Results per page. }
+  page: { type: integer, minimum: 1 }
+  pages: { type: integer, minimum: 0, description: Total number of pages. }
+  pagingCounter: { type: integer, minimum: 1, description: 'Position of the first result on this page among all results, counting from 1.' }
+  hasPrevPage: { type: boolean }
+  hasNextPage: { type: boolean }
+  prevPage: { type: [integer, 'null'] }
+  nextPage: { type: [integer, 'null'] }

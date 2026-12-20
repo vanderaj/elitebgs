@@ -1,0 +1,14 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [message]
+properties:
+  message:
+    type: string
+    description: What went wrong. Server errors return a generic message.
+    examples: ['Add at least 1 query parameter to limit traffic']
+  error:
+    type: object
+    description: Always empty. Kept for older clients.
+    maxProperties: 0

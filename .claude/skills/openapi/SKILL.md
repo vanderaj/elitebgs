@@ -11,7 +11,18 @@ description: Create and maintain the Elite BGS OpenAPI 3.1 specification for eve
 - **Spec-first:** a route change and its spec change land in the same commit. The legacy `swaggerDefinitions/*`, JSDoc `@swagger` blocks, `swagger.js`, `swagger-jsdoc` and `@types/swagger-schema-official` are deleted once the spec covers the route.
 - Validate requests at runtime from the spec (e.g. `express-openapi-validator`) or from zod schemas generated in step with it. Either way, the spec and the validation must not drift.
 
-## Building the first spec (from Swagger 2)
+## Current state (2026-12-20)
+
+The first spec is written and the Swagger 2 code is gone. Workflow for a change:
+
+1. Edit the YAML under `openapi/` (one file per schema, parameter, response, path).
+2. `npm run bundle --prefix openapi` and commit `openapi/dist/openapi.json` with the route change. CI's `npm run check` fails on a stale bundle.
+3. The backend validates query strings from the bundle (`backend/modules/openapi`), so a new parameter must be in the spec or it is ignored unchecked. Path params are matched by Express routes, not the validator.
+4. `backend/test/api-v5.test.js` validates every response against the spec with strict schemas (`additionalProperties`/`unevaluatedProperties: false`). Add a case for each new parameter or field.
+5. `/auth/*` and `/frontend/*` are session routes used only by the site; they are left out of the public spec on purpose.
+6. Redocly runs with telemetry off (`REDOCLY_TELEMETRY=off` in the scripts). Keep it off.
+
+## Building the first spec (from Swagger 2, done)
 
 1. Inventory every mounted route from `backend/server.js` and the routers, not just the documented ones. Include `/api/chartgenerator`, `/api/ingameids`, `/frontend/*` (internal: tag it `internal` and decide with the user whether it's public), `/auth/*`.
 2. Convert the existing definitions as a starting point, then **correct every detail against real responses** from the local stack with fixtures. Real field names, types, nullability, enums (states, economies, governments, allegiances), date formats, pagination envelope (`docs`, `total`, `limit`, `page`, `pages`, `pagingCounter`, `hasPrevPage`, `hasNextPage`, `prevPage`, `nextPage`), and the error shape.

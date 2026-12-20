@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: minimal
+in: query
+description: Leave out the nested lists (faction presence, or a system's factions and conflicts). Cannot be combined with history (`timeMin`, `timeMax`, `count`).
+schema: { type: boolean, default: false }

@@ -190,7 +190,7 @@ describe('admin user', () => {
 })
 
 describe('rate limiting', () => {
-  it('limits account routes per client IP but not the public API', async () => {
+  it('limits account routes per client IP, separately from the public API', async () => {
     const first = await request(ctx.app).get('/auth/check').set('X-Forwarded-For', '203.0.113.7')
     const second = await request(ctx.app).get('/auth/check').set('X-Forwarded-For', '203.0.113.7')
     const other = await request(ctx.app).get('/auth/check').set('X-Forwarded-For', '203.0.113.8')
@@ -198,7 +198,9 @@ describe('rate limiting', () => {
     expect(remaining(second)).toBe(remaining(first) - 1)
     expect(remaining(other)).toBe(remaining(first))
 
-    const api = await request(ctx.app).get('/api/ebgs/v5/ticks')
-    expect(api.headers.ratelimit).toBeUndefined()
+    // The public API has its own quota, so account traffic does not use it up
+    const api = await request(ctx.app).get('/api/ebgs/v5/ticks').set('X-Forwarded-For', '203.0.113.7')
+    expect(api.headers['ratelimit-policy']).toMatch(/^"api"; q=\d+; w=60/)
+    expect(remaining(api)).toBe(Number(/q=(\d+)/.exec(api.headers['ratelimit-policy'])[1]) - 1)
   })
 })

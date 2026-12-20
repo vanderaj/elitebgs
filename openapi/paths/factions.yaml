@@ -1,0 +1,87 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listFactions
+  summary: Find factions
+  description: >-
+    Returns minor factions that match every filter given, 10 per page, sorted by
+    nothing in particular. At least one filter is required. Name filters ignore
+    case. The state and influence filters must all hold in the same system. Add
+    `timeMin`, `timeMax` or `count` to get each faction's history.
+  tags: [Factions]
+  parameters:
+    - $ref: ../components/parameters/id.yaml
+    - $ref: ../components/parameters/name.yaml
+    - $ref: ../components/parameters/beginsWith.yaml
+    - name: allegiance
+      in: query
+      description: Superpower key in lower case, such as `federation`. Repeat to match any of several.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }
+    - name: government
+      in: query
+      description: Government as a plain word, such as `cooperative` (not the FDev symbol). Repeat to match any of several.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }
+    - name: system
+      in: query
+      description: Factions present in this system (name, ignoring case). Repeat to match any of several.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 100, items: { type: string, minLength: 1, maxLength: 200 } }
+    - name: systemId
+      in: query
+      description: Factions present in the system with this ID. Repeat to match any of several.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 100, items: { $ref: ../components/schemas/ObjectId.yaml } }
+    - name: filterSystemInHistory
+      in: query
+      description: With `system` or `systemId` and a time window, only return history entries for that system.
+      schema: { type: boolean, default: false }
+    - name: activeState
+      in: query
+      description: Factions with this active state in at least one system. Repeat to match any of several.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 40, items: { type: string, maxLength: 50 } }
+    - name: pendingState
+      in: query
+      description: Factions with this pending state in at least one system.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 40, items: { type: string, maxLength: 50 } }
+    - name: recoveringState
+      in: query
+      description: Factions with this recovering state in at least one system.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 40, items: { type: string, maxLength: 50 } }
+    - name: influenceGT
+      in: query
+      description: Factions with influence above this fraction in at least one system.
+      schema: { type: number, minimum: 0, maximum: 1 }
+    - name: influenceLT
+      in: query
+      description: Factions with influence below this fraction in at least one system.
+      schema: { type: number, minimum: 0, maximum: 1 }
+    - $ref: ../components/parameters/minimal.yaml
+    - name: systemDetails
+      in: query
+      description: Add each system's full record to `faction_presence[].system_details`.
+      schema: { type: boolean, default: false }
+    - $ref: ../components/parameters/timeMin.yaml
+    - $ref: ../components/parameters/timeMax.yaml
+    - $ref: ../components/parameters/count.yaml
+    - $ref: ../components/parameters/page.yaml
+  responses:
+    "200":
+      description: A page of factions.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/FactionPage.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

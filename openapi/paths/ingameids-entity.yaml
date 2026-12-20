@@ -1,0 +1,21 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: getInGameIdsFor
+  summary: Display names for one kind of game key
+  tags: [Reference]
+  parameters:
+    - name: entity
+      in: path
+      required: true
+      schema:
+        type: string
+        enum: [state, superpower, economy, government, security, station, happiness]
+  responses:
+    "200":
+      description: One map.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/InGameIdMap.yaml }
+    "404": { $ref: ../components/responses/NotFound.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }

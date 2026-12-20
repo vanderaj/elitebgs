@@ -1,0 +1,10 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: The client IP has used up its quota. Wait for the time in `Retry-After`.
+headers:
+  RateLimit: { $ref: ../headers/RateLimit.yaml }
+  RateLimit-Policy: { $ref: ../headers/RateLimit-Policy.yaml }
+  Retry-After: { $ref: ../headers/Retry-After.yaml }
+content:
+  text/plain:
+    schema: { type: string }

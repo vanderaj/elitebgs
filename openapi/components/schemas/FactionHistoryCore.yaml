@@ -1,0 +1,23 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: One snapshot of a faction in a system, recorded when the data changed.
+required: [_id, __v, updated_at, updated_by, state, influence, happiness, active_states, pending_states, recovering_states, conflicts, systems]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  __v: { $ref: ./Version.yaml }
+  updated_at: { $ref: ./DateTime.yaml }
+  updated_by:
+    type: string
+    description: Source of the data. `EDDN` for everything recorded since 2020.
+  state: { type: string, description: Legacy single state. Use `active_states`. }
+  influence: { type: number, minimum: 0, maximum: 1 }
+  happiness: { type: string }
+  active_states: { type: array, items: { $ref: ./ActiveState.yaml } }
+  pending_states: { type: array, items: { $ref: ./TrendingState.yaml } }
+  recovering_states: { type: array, items: { $ref: ./TrendingState.yaml } }
+  conflicts: { type: array, items: { $ref: ./FactionConflict.yaml } }
+  systems:
+    type: array
+    description: Every system the faction was in at the time.
+    items: { $ref: ./HistorySystemRef.yaml }

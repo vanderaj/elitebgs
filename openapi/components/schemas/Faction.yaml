@@ -1,0 +1,14 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+allOf:
+  - $ref: ./FactionCore.yaml
+properties:
+  faction_presence:
+    type: array
+    description: Every system the faction is in. Left out when `minimal=true`.
+    items: { $ref: ./FactionPresence.yaml }
+  history:
+    type: array
+    description: Present when `timeMin`, `timeMax` or `count` is given. Entries are not sorted.
+    items: { $ref: ./FactionHistory.yaml }
+unevaluatedProperties: false

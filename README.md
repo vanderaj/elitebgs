@@ -8,6 +8,8 @@ Elite BGS records the state of factions, systems, stations and conflicts in the 
 
 For ultimate immersion and BGS control, we require not only the latest data but also historical ones. The Elite BGS API stores information which changes regularly in a historical format. Thus, one can always look up the events that led to the current Civil War, for instance.
 
+The API is read-only, free to use and needs no key. It is described by an [OpenAPI 3.1 specification](openapi/openapi.yaml), served at `/api/ebgs/v5/openapi.json` with a browsable reference at `/api/ebgs/v5/docs`.
+
 ## Contributing
 
 If you find a bug, please create an issue in the issue tracker in Github, properly detailing the bug and reproduction steps.

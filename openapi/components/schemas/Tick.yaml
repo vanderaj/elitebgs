@@ -1,0 +1,11 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [_id, time, updated_at]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  time:
+    $ref: ./DateTime.yaml
+    description: When the background simulation tick happened, as detected by tick.edcd.io.
+  updated_at: { $ref: ./DateTime.yaml }

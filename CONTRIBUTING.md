@@ -119,7 +119,20 @@ npx vitest run test/auth.test.js           # one file
 npx vitest run -t "by name"                # tests whose name matches
 ```
 
-API responses are pinned by snapshot tests built from real EDDN data in `test/fixtures`. If you change an API response on purpose, update the snapshots with `npx vitest run -u` and explain the change in your pull request.
+API responses are pinned by snapshot tests built from real EDDN data in `test/fixtures`, and every response is checked against the OpenAPI spec. If you change an API response on purpose, update the snapshots with `npx vitest run -u` and explain the change in your pull request.
+
+### The API specification
+
+The public API is defined by the OpenAPI 3.1 spec in `openapi/`. The backend validates query parameters against it and the tests validate responses against it, so a change to a route, parameter or response field starts there:
+
+```console
+cd openapi && npm ci
+# edit openapi.yaml, paths/*.yaml or components/**/*.yaml, then:
+npm run lint
+npm run bundle      # rewrites dist/openapi.json, which the backend loads; commit it
+```
+
+CI fails if `dist/openapi.json` does not match the YAML.
 
 To rebuild the fixtures from a fresh sample of EDDN:
 

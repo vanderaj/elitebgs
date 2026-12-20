@@ -1,0 +1,9 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [system_id, name, name_lower]
+properties:
+  system_id: { $ref: ./ObjectId.yaml }
+  name: { type: string }
+  name_lower: { type: string }

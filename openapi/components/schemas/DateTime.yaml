@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: string
+format: date-time
+description: An ISO 8601 timestamp in UTC.
+examples: ['2026-12-19T21:01:03.000Z']

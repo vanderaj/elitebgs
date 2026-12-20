@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+extends:
+  - recommended-strict
+rules:
+  # Read-only public API: no auth on any operation
+  security-defined: off
+  no-server-example.com: off

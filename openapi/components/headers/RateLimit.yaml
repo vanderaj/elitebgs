@@ -1,0 +1,4 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: 'Remaining quota and seconds until it resets, for example `"api"; r=297; t=42` (IETF draft-ietf-httpapi-ratelimit-headers-08).'
+schema: { type: string }

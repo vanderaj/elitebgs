@@ -1,0 +1,29 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: renderTickChart
+  summary: Render the tick-time chart as an image
+  description: Plots the time of day of each tick in the window, as a PNG. The format will change to SVG with Apache ECharts.
+  tags: [Charts]
+  parameters:
+    - name: timeMin
+      in: query
+      description: Start of the window, in milliseconds since the Unix epoch.
+      schema: { type: integer, minimum: 0 }
+    - name: timeMax
+      in: query
+      description: End of the window, in milliseconds since the Unix epoch.
+      schema: { type: integer, minimum: 0 }
+    - name: theme
+      in: query
+      schema: { type: string, enum: [light, dark], default: light }
+  responses:
+    "200":
+      description: The chart.
+      content:
+        image/png:
+          schema: { type: string, contentMediaType: image/png }
+    "404": { $ref: ../components/responses/NotFound.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }
