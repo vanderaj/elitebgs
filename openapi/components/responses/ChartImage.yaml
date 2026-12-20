@@ -1,0 +1,12 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: >-
+  The chart, titled with the name, the chart and the time window. Sent inline
+  with a `Content-Disposition` filename.
+headers:
+  API-Version: { $ref: ../headers/API-Version.yaml }
+content:
+  image/png:
+    schema: { type: string, contentMediaType: image/png }
+  image/svg+xml:
+    schema: { type: string, contentMediaType: image/svg+xml }

@@ -5,9 +5,8 @@ get:
   summary: Render a system chart as an image
   description: >-
     Renders one chart of a system's history, the same chart the website
-    shows, as a PNG. Returns 404 when no system has that name or there is no
-    history in the window. The image format will change to SVG when charts move
-    to Apache ECharts.
+    shows, as a PNG (or SVG with `format=svg`). Returns 404 when no system has
+    that name or there is no history in the window.
   tags: [Charts]
   parameters:
     - name: chart
@@ -23,17 +22,10 @@ get:
       schema: { type: string, minLength: 1, maxLength: 200 }
     - $ref: ../components/parameters/timeMin.yaml
     - $ref: ../components/parameters/timeMax.yaml
-    - name: theme
-      in: query
-      schema: { type: string, enum: [light, dark], default: light }
+    - $ref: ../components/parameters/chartTheme.yaml
+    - $ref: ../components/parameters/chartFormat.yaml
   responses:
-    "200":
-      headers:
-        API-Version: { $ref: ../components/headers/API-Version.yaml }
-      description: The chart.
-      content:
-        image/png:
-          schema: { type: string, contentMediaType: image/png }
+    "200": { $ref: ../components/responses/ChartImage.yaml }
     "404": { $ref: ../components/responses/NotFound.yaml }
     "400": { $ref: ../components/responses/BadRequest.yaml }
     "429": { $ref: ../components/responses/TooManyRequests.yaml }

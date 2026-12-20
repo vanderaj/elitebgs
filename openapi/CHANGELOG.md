@@ -8,6 +8,13 @@ The API follows [Semantic Versioning](https://semver.org):
 
 The full version is `info.version` in the [OpenAPI document](dist/openapi.json), and every response carries it in an `API-Version` header.
 
+## 6.1.0 (in development)
+
+### Additions
+
+- Chart images (`/api/chartgenerator/...`) take `format=svg` for an SVG instead of the default PNG. Charts are now drawn on the server with Apache ECharts, the same charts as the website, instead of by a Highcharts export server. PNGs are 2400 pixels wide and every chart carries a title with the name, the chart and the time window, so the images look different, but they plot the same data.
+- The served OpenAPI document (`/api/ebgs/v6/openapi.json` and `/docs`) names the installation's own address as its server, so "Try it out" calls the site you are on.
+
 ## 6.0.0 (in development)
 
 The first version of this fork. It changes the original Elite BGS API (v5) incompatibly, and v5 is not served.

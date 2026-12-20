@@ -32,7 +32,42 @@ export interface ChartOptions {
   theme: ChartTheme
   // Off when the user prefers reduced motion, and for server rendering
   animation?: boolean
+  // For a chart that stands alone (the backend's images): what it shows, and when
+  title?: { text: string; subtext?: string }
+  // For an image, its width in pixels. An image can't page through a legend, so the legend
+  // wraps onto as many lines as it needs instead, and the plot moves down to make room.
+  width?: number
 }
+
+// Room above the plot: the legend, and the title (with the time window under it) when there is one
+export const TITLE_HEIGHT = 68
+const LEGEND_GAP = 24
+const LEGEND_LINE = 34
+
+// How many lines a wrapped legend of these names takes. Text is measured as the server does,
+// generously (0.6 em a character at 12 px), plus the symbol and the gaps.
+const legendLines = (names: string[], width: number): number => {
+  const available = width - 10
+  let lines = 1
+  let used = 0
+  for (const name of names) {
+    const item = 25 + 5 + name.length * 12 * 0.6
+    if (used > 0 && used + LEGEND_GAP + item > available) {
+      lines += 1
+      used = item
+    } else {
+      used += (used > 0 ? LEGEND_GAP : 0) + item
+    }
+  }
+  return lines
+}
+
+// Extra height an image's wrapped legend needs beyond its first line
+export const legendExtra = (names: string[], options: ChartOptions): number =>
+  options.width ? (legendLines(names, options.width) - 1) * LEGEND_LINE : 0
+
+const top = (options: ChartOptions, plot: number, names: string[] = []) =>
+  plot + (options.title ? TITLE_HEIGHT : 0) + legendExtra(names, options)
 
 // Names in tooltips come from players' data: tooltips are HTML, so escape them
 export const escapeHtml = (text: string): string =>
@@ -52,14 +87,28 @@ export const formatTimeOfDay = (ms: number): string => {
   return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`
 }
 
-const base = ({ theme, animation = false }: ChartOptions) => ({
+const base = ({ theme, animation = false, title, width }: ChartOptions) => ({
+  ...(title && {
+    title: {
+      ...title,
+      left: 'center',
+      textStyle: { color: theme.text, fontSize: 18, fontWeight: 500 as const },
+      subtextStyle: { color: theme.muted }
+    }
+  }),
   animation,
   useUTC: true,
   backgroundColor: theme.background,
   color: theme.palette,
   textStyle: { color: theme.text, fontFamily: 'Roboto, sans-serif' },
   aria: { enabled: true },
-  legend: { type: 'scroll' as const, top: 0, textStyle: { color: theme.text }, pageTextStyle: { color: theme.text } },
+  legend: {
+    type: width ? ('plain' as const) : ('scroll' as const),
+    top: title ? TITLE_HEIGHT : 0,
+    itemGap: LEGEND_GAP,
+    textStyle: { color: theme.text },
+    pageTextStyle: { color: theme.text }
+  },
   tooltip: { confine: true }
 })
 
@@ -93,7 +142,17 @@ export const influenceOption = (lines: Line[], options: ChartOptions) => {
         return [time === undefined ? '' : formatUtc(time), ...rows].join('<br>')
       }
     },
-    grid: { left: 8, right: 16, top: 48, bottom: 8, containLabel: true },
+    grid: {
+      left: 8,
+      right: 16,
+      top: top(
+        options,
+        64,
+        lines.map((line) => line.name)
+      ),
+      bottom: 8,
+      containLabel: true
+    },
     xAxis: timeAxis(theme),
     yAxis: {
       type: 'value' as const,
@@ -124,6 +183,10 @@ interface RenderApi {
   style: () => Record<string, unknown>
 }
 
+// The legend of a timeline: the display names of its values, in order
+export const timelineLegend = (timeline: Timeline, label: (value: string) => string): string[] =>
+  [...new Set(timeline.periods.map((p) => p.value))].map(label).sort((a, b) => a.localeCompare(b))
+
 // Periods (states or happiness) as bars along time, one series per value so the legend shows
 // each value's colour. label names a value (game names come from the caller).
 export const timelineOption = (
@@ -151,7 +214,7 @@ export const timelineOption = (
         return `${escapeHtml(row)}<br>${marker}<b>${escapeHtml(seriesName)}</b><br>${formatUtc(value[1])} – ${formatUtc(value[2])}`
       }
     },
-    grid: { left: 8, right: 16, top: 48, bottom: 8, containLabel: true },
+    grid: { left: 8, right: 16, top: top(options, 48, timelineLegend(timeline, label)), bottom: 8, containLabel: true },
     xAxis: timeAxis(theme),
     yAxis: {
       type: 'category' as const,
@@ -200,7 +263,7 @@ export const tickOption = (points: [number, number][], options: ChartOptions) =>
       trigger: 'item' as const,
       formatter: (params: unknown) => `Tick: <b>${formatUtc((params as { value: [number, number] }).value[0])}</b>`
     },
-    grid: { left: 8, right: 16, top: 24, bottom: 8, containLabel: true },
+    grid: { left: 8, right: 16, top: top(options, 24), bottom: 8, containLabel: true },
     xAxis: timeAxis(theme),
     yAxis: {
       type: 'value' as const,

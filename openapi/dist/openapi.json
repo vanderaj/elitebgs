@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Elite BGS API",
-    "version": "6.0.0",
+    "version": "6.1.0",
     "summary": "History of the Elite Dangerous background simulation.",
     "description": "Elite BGS records the state of minor factions, star systems and stations in\nElite Dangerous, as reported by players' game clients through EDDN, and\nkeeps every change. This API is read-only and needs no key.\n\n## Conventions\n\n- **Paging:** list endpoints return 10 results per page in a pagination\n  envelope. Ask for more with `page`.\n- **Filters** are combined with AND. A filter you can repeat\n  (`name=a&name=b`) matches any of its values. Name filters ignore case.\n  List endpoints need at least one filter.\n- **Game values:** economies, governments (of systems and stations),\n  security and happiness use Frontier's symbols, such as\n  `$economy_industrial;`. States, allegiances, station types and faction\n  governments are plain lower-case words. `/ingameids/all` maps all of\n  them to display names.\n- **Times** in parameters are milliseconds since the Unix epoch. Times in\n  responses are ISO 8601 in UTC. `influence` is a fraction from 0 to 1.\n- **History:** add `timeMin`, `timeMax` or `count` to get a `history`\n  list. A history entry is written each time the data changes, not once per\n  tick. See `/ebgs/v6/ticks` for tick times.\n- **Caching:** responses may be served from a cache for a short time, so\n  very recent changes can take a few minutes to appear.\n- **Unknown parameters** are ignored. Known parameters with invalid values\n  get a 400 response.\n\n## Limits\n\nEach client IP may make a limited number of requests per minute. Every\nresponse carries `RateLimit` and `RateLimit-Policy` headers; when the limit\nis reached you get a 429 response with `Retry-After`.\n\n## Versions\n\nThe API follows [Semantic Versioning](https://semver.org). The full\nversion is `info.version` in this document, and every response carries\nit in an `API-Version` header. Changes are listed in the\n[changelog](https://github.com/vanderaj/elitebgs/blob/master/openapi/CHANGELOG.md).\n\n- **Patch** (6.0.x): documentation and bug fixes.\n- **Minor** (6.x.0): additions that existing clients can ignore, such as\n  new endpoints, parameters or response fields. Ignore fields you don't\n  know.\n- **Major**: a breaking change, which gets a new path (`/ebgs/v7`).\n  Only the major version is in the path, so a client keeps working across\n  minor and patch versions.\n\nVersion 6 is the first version of this fork, and changes the\noriginal Elite BGS API (v5) incompatibly. The `/ebgs/v5` paths are not\nserved: they answer `410 Gone`.\n\nBrowsers may call the API from any origin (CORS).\n",
     "contact": {
@@ -48,7 +48,7 @@
     },
     {
       "name": "Charts",
-      "description": "Pre-rendered charts."
+      "description": "The website's charts as images (PNG or SVG), drawn on the server with Apache ECharts."
     }
   ],
   "paths": {
@@ -916,7 +916,7 @@
       "get": {
         "operationId": "renderFactionChart",
         "summary": "Render a faction chart as an image",
-        "description": "Renders one chart of a faction's history, the same chart the website shows, as a PNG. Returns 404 when no faction has that name or there is no history in the window. The image format will change to SVG when charts move to Apache ECharts.",
+        "description": "Renders one chart of a faction's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no faction has that name or there is no history in the window.",
         "tags": [
           "Charts"
         ],
@@ -955,34 +955,15 @@
             "$ref": "#/components/parameters/timeMax"
           },
           {
-            "name": "theme",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "light",
-                "dark"
-              ],
-              "default": "light"
-            }
+            "$ref": "#/components/parameters/chartTheme"
+          },
+          {
+            "$ref": "#/components/parameters/chartFormat"
           }
         ],
         "responses": {
           "200": {
-            "headers": {
-              "API-Version": {
-                "$ref": "#/components/headers/API-Version"
-              }
-            },
-            "description": "The chart.",
-            "content": {
-              "image/png": {
-                "schema": {
-                  "type": "string",
-                  "contentMediaType": "image/png"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ChartImage"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -1003,7 +984,7 @@
       "get": {
         "operationId": "renderSystemChart",
         "summary": "Render a system chart as an image",
-        "description": "Renders one chart of a system's history, the same chart the website shows, as a PNG. Returns 404 when no system has that name or there is no history in the window. The image format will change to SVG when charts move to Apache ECharts.",
+        "description": "Renders one chart of a system's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no system has that name or there is no history in the window.",
         "tags": [
           "Charts"
         ],
@@ -1042,34 +1023,15 @@
             "$ref": "#/components/parameters/timeMax"
           },
           {
-            "name": "theme",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "light",
-                "dark"
-              ],
-              "default": "light"
-            }
+            "$ref": "#/components/parameters/chartTheme"
+          },
+          {
+            "$ref": "#/components/parameters/chartFormat"
           }
         ],
         "responses": {
           "200": {
-            "headers": {
-              "API-Version": {
-                "$ref": "#/components/headers/API-Version"
-              }
-            },
-            "description": "The chart.",
-            "content": {
-              "image/png": {
-                "schema": {
-                  "type": "string",
-                  "contentMediaType": "image/png"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ChartImage"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -1090,7 +1052,7 @@
       "get": {
         "operationId": "renderTickChart",
         "summary": "Render the tick-time chart as an image",
-        "description": "Plots the time of day of each tick in the window, as a PNG. The format will change to SVG with Apache ECharts.",
+        "description": "Plots the time of day of each tick in the window, as a PNG (or SVG with `format=svg`). Returns 404 when there are no ticks in the window.",
         "tags": [
           "Charts"
         ],
@@ -1114,34 +1076,15 @@
             }
           },
           {
-            "name": "theme",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "light",
-                "dark"
-              ],
-              "default": "light"
-            }
+            "$ref": "#/components/parameters/chartTheme"
+          },
+          {
+            "$ref": "#/components/parameters/chartFormat"
           }
         ],
         "responses": {
           "200": {
-            "headers": {
-              "API-Version": {
-                "$ref": "#/components/headers/API-Version"
-              }
-            },
-            "description": "The chart.",
-            "content": {
-              "image/png": {
-                "schema": {
-                  "type": "string",
-                  "contentMediaType": "image/png"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ChartImage"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -2480,6 +2423,32 @@
           "minimum": 1,
           "default": 1
         }
+      },
+      "chartTheme": {
+        "name": "theme",
+        "in": "query",
+        "description": "Colours for a light or a dark background, as on the website.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark"
+          ],
+          "default": "light"
+        }
+      },
+      "chartFormat": {
+        "name": "format",
+        "in": "query",
+        "description": "Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "png",
+            "svg"
+          ],
+          "default": "png"
+        }
       }
     },
     "headers": {
@@ -2570,6 +2539,28 @@
             "example": {
               "message": "Not Found",
               "error": {}
+            }
+          }
+        }
+      },
+      "ChartImage": {
+        "description": "The chart, titled with the name, the chart and the time window. Sent inline with a `Content-Disposition` filename.",
+        "headers": {
+          "API-Version": {
+            "$ref": "#/components/headers/API-Version"
+          }
+        },
+        "content": {
+          "image/png": {
+            "schema": {
+              "type": "string",
+              "contentMediaType": "image/png"
+            }
+          },
+          "image/svg+xml": {
+            "schema": {
+              "type": "string",
+              "contentMediaType": "image/svg+xml"
             }
           }
         }

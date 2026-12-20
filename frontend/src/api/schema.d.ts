@@ -130,7 +130,7 @@ export interface paths {
         };
         /**
          * Render a faction chart as an image
-         * @description Renders one chart of a faction's history, the same chart the website shows, as a PNG. Returns 404 when no faction has that name or there is no history in the window. The image format will change to SVG when charts move to Apache ECharts.
+         * @description Renders one chart of a faction's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no faction has that name or there is no history in the window.
          */
         get: operations["renderFactionChart"];
         put?: never;
@@ -150,7 +150,7 @@ export interface paths {
         };
         /**
          * Render a system chart as an image
-         * @description Renders one chart of a system's history, the same chart the website shows, as a PNG. Returns 404 when no system has that name or there is no history in the window. The image format will change to SVG when charts move to Apache ECharts.
+         * @description Renders one chart of a system's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no system has that name or there is no history in the window.
          */
         get: operations["renderSystemChart"];
         put?: never;
@@ -170,7 +170,7 @@ export interface paths {
         };
         /**
          * Render the tick-time chart as an image
-         * @description Plots the time of day of each tick in the window, as a PNG. The format will change to SVG with Apache ECharts.
+         * @description Plots the time of day of each tick in the window, as a PNG (or SVG with `format=svg`). Returns 404 when there are no ticks in the window.
          */
         get: operations["renderTickChart"];
         put?: never;
@@ -608,6 +608,17 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description The chart, titled with the name, the chart and the time window. Sent inline with a `Content-Disposition` filename. */
+        ChartImage: {
+            headers: {
+                "API-Version": components["headers"]["API-Version"];
+                [name: string]: unknown;
+            };
+            content: {
+                "image/png": string;
+                "image/svg+xml": string;
+            };
+        };
     };
     parameters: {
         /** @description Record ID. Repeat the parameter to match any of several. */
@@ -626,6 +637,10 @@ export interface components {
         count: number;
         /** @description Page number, from 1. Each page holds 10 results. */
         page: number;
+        /** @description Colours for a light or a dark background, as on the website. */
+        chartTheme: "light" | "dark";
+        /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
+        chartFormat: "png" | "svg";
     };
     requestBodies: never;
     headers: {
@@ -930,7 +945,10 @@ export interface operations {
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
-                theme?: "light" | "dark";
+                /** @description Colours for a light or a dark background, as on the website. */
+                theme?: components["parameters"]["chartTheme"];
+                /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
+                format?: components["parameters"]["chartFormat"];
             };
             header?: never;
             path: {
@@ -940,16 +958,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The chart. */
-            200: {
-                headers: {
-                    "API-Version": components["headers"]["API-Version"];
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                };
-            };
+            200: components["responses"]["ChartImage"];
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
@@ -965,7 +974,10 @@ export interface operations {
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
-                theme?: "light" | "dark";
+                /** @description Colours for a light or a dark background, as on the website. */
+                theme?: components["parameters"]["chartTheme"];
+                /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
+                format?: components["parameters"]["chartFormat"];
             };
             header?: never;
             path: {
@@ -975,16 +987,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The chart. */
-            200: {
-                headers: {
-                    "API-Version": components["headers"]["API-Version"];
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                };
-            };
+            200: components["responses"]["ChartImage"];
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
@@ -998,7 +1001,10 @@ export interface operations {
                 timeMin?: number;
                 /** @description End of the window, in milliseconds since the Unix epoch. */
                 timeMax?: number;
-                theme?: "light" | "dark";
+                /** @description Colours for a light or a dark background, as on the website. */
+                theme?: components["parameters"]["chartTheme"];
+                /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
+                format?: components["parameters"]["chartFormat"];
             };
             header?: never;
             path?: never;
@@ -1006,16 +1012,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The chart. */
-            200: {
-                headers: {
-                    "API-Version": components["headers"]["API-Version"];
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                };
-            };
+            200: components["responses"]["ChartImage"];
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];

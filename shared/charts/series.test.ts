@@ -15,7 +15,16 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { escapeHtml, formatUtc, influenceOption, tickOption, timelineHeight, timelineOption } from './options.ts'
+import {
+  escapeHtml,
+  formatUtc,
+  influenceOption,
+  legendExtra,
+  tickOption,
+  timelineHeight,
+  timelineOption,
+  TITLE_HEIGHT
+} from './options.ts'
 import { factionInfluence, factionTimeline, systemInfluence, systemTimeline, tickPoints, toTimeline } from './series.ts'
 
 const t = (day: number, hour = 0) =>
@@ -193,5 +202,22 @@ describe('options', () => {
     ).toEqual(['X', 'Y'])
     expect(tickOption([], { theme }).yAxis.axisLabel.formatter(13.5 * 3600 * 1000)).toBe('13:30')
     expect(tickOption([], { theme }).yAxis.axisLabel.formatter(24 * 3600 * 1000)).toBe('24:00')
+  })
+
+  it('wraps an image legend instead of paging it, and makes room for it', () => {
+    const names = Array.from({ length: 12 }, (_, i) => `Faction number ${i} of many`)
+    const line = (name: string) => ({ name, points: [] })
+    // The website pages through a long legend
+    const page = influenceOption(names.map(line), { theme })
+    expect(page.legend.type).toBe('scroll')
+    expect(legendExtra(names, { theme })).toBe(0)
+    // An image can't: its legend wraps, and the plot moves down by the extra lines
+    const image = influenceOption(names.map(line), { theme, width: 1200, title: { text: 'T' } })
+    expect(image.legend.type).toBe('plain')
+    const extra = legendExtra(names, { theme, width: 1200 })
+    expect(extra).toBeGreaterThan(0)
+    expect(image.grid.top).toBe(64 + TITLE_HEIGHT + extra)
+    // A short legend fits on one line
+    expect(legendExtra(['A', 'B'], { theme, width: 1200 })).toBe(0)
   })
 })

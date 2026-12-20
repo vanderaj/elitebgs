@@ -1,0 +1,463 @@
+{
+ "_comment": "Chart data the Highcharts chart generator produced for the test fixtures (taken from its last snapshots, normalised). The ECharts renderer must produce the same data: see chart-data.test.js.",
+ "factions/active": {
+  "rows": [
+   "Col 285 Sector LB-W c2-18"
+  ],
+  "periods": [
+   [
+    "Col 285 Sector LB-W c2-18",
+    "None",
+    1797712428000,
+    1797717768000
+   ]
+  ]
+ },
+ "factions/happiness": {
+  "rows": [
+   "Col 285 Sector LB-W c2-18"
+  ],
+  "periods": [
+   [
+    "Col 285 Sector LB-W c2-18",
+    "Happy",
+    1797712428000,
+    1797717768000
+   ]
+  ]
+ },
+ "factions/influence": {
+  "lines": [
+   {
+    "name": "Col 285 Sector LB-W c2-18",
+    "points": [
+     [
+      1797712428000,
+      12.61
+     ],
+     [
+      1797714124000,
+      12.61
+     ]
+    ]
+   }
+  ]
+ },
+ "factions/pending": {
+  "rows": [
+   "Col 285 Sector LB-W c2-18"
+  ],
+  "periods": [
+   [
+    "Col 285 Sector LB-W c2-18",
+    "None",
+    1797712428000,
+    1797717768000
+   ]
+  ]
+ },
+ "factions/recovering": {
+  "rows": [
+   "Col 285 Sector LB-W c2-18"
+  ],
+  "periods": [
+   [
+    "Col 285 Sector LB-W c2-18",
+    "None",
+    1797712428000,
+    1797717768000
+   ]
+  ]
+ },
+ "factions/state": {
+  "rows": [
+   "Col 285 Sector LB-W c2-18"
+  ],
+  "periods": [
+   [
+    "Col 285 Sector LB-W c2-18",
+    "None",
+    1797712428000,
+    1797717768000
+   ]
+  ]
+ },
+ "systems/active": {
+  "rows": [
+   "Alioth Council",
+   "Alioth Independents",
+   "Alioth Pro-Alliance Group",
+   "Independent Constitution Party",
+   "Natural Growth Party",
+   "Sirius Corporation",
+   "Turner Research Group"
+  ],
+  "periods": [
+   [
+    "Alioth Council",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Independents",
+    "Expansion",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Pro-Alliance Group",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Independent Constitution Party",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Natural Growth Party",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Sirius Corporation",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Turner Research Group",
+    "None",
+    1797712416000,
+    1797717768000
+   ]
+  ]
+ },
+ "systems/happiness": {
+  "rows": [
+   "Alioth Council",
+   "Alioth Independents",
+   "Alioth Pro-Alliance Group",
+   "Independent Constitution Party",
+   "Natural Growth Party",
+   "Sirius Corporation",
+   "Turner Research Group"
+  ],
+  "periods": [
+   [
+    "Alioth Council",
+    "Happy",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Independents",
+    "Happy",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Pro-Alliance Group",
+    "Happy",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Independent Constitution Party",
+    "Happy",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Natural Growth Party",
+    "Happy",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Sirius Corporation",
+    "Happy",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Turner Research Group",
+    "Happy",
+    1797712416000,
+    1797717768000
+   ]
+  ]
+ },
+ "systems/influence": {
+  "lines": [
+   {
+    "name": "Alioth Council",
+    "points": [
+     [
+      1797712416000,
+      11.01
+     ],
+     [
+      1797713845000,
+      11.01
+     ]
+    ]
+   },
+   {
+    "name": "Alioth Independents",
+    "points": [
+     [
+      1797712416000,
+      31.52
+     ],
+     [
+      1797713845000,
+      31.52
+     ]
+    ]
+   },
+   {
+    "name": "Alioth Pro-Alliance Group",
+    "points": [
+     [
+      1797712416000,
+      11.92
+     ],
+     [
+      1797713845000,
+      11.92
+     ]
+    ]
+   },
+   {
+    "name": "Independent Constitution Party",
+    "points": [
+     [
+      1797712416000,
+      12.83
+     ],
+     [
+      1797713845000,
+      12.83
+     ]
+    ]
+   },
+   {
+    "name": "Natural Growth Party",
+    "points": [
+     [
+      1797712416000,
+      11.52
+     ],
+     [
+      1797713845000,
+      11.52
+     ]
+    ]
+   },
+   {
+    "name": "Sirius Corporation",
+    "points": [
+     [
+      1797712416000,
+      9.7
+     ],
+     [
+      1797713845000,
+      9.7
+     ]
+    ]
+   },
+   {
+    "name": "Turner Research Group",
+    "points": [
+     [
+      1797712416000,
+      11.52
+     ],
+     [
+      1797713845000,
+      11.52
+     ]
+    ]
+   }
+  ]
+ },
+ "systems/pending": {
+  "rows": [
+   "Alioth Council",
+   "Alioth Independents",
+   "Alioth Pro-Alliance Group",
+   "Independent Constitution Party",
+   "Natural Growth Party",
+   "Sirius Corporation",
+   "Turner Research Group"
+  ],
+  "periods": [
+   [
+    "Alioth Council",
+    "Expansion",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Independents",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Pro-Alliance Group",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Independent Constitution Party",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Natural Growth Party",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Sirius Corporation",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Turner Research Group",
+    "None",
+    1797712416000,
+    1797717768000
+   ]
+  ]
+ },
+ "systems/recovering": {
+  "rows": [
+   "Alioth Council",
+   "Alioth Independents",
+   "Alioth Pro-Alliance Group",
+   "Independent Constitution Party",
+   "Natural Growth Party",
+   "Sirius Corporation",
+   "Turner Research Group"
+  ],
+  "periods": [
+   [
+    "Alioth Council",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Independents",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Pro-Alliance Group",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Independent Constitution Party",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Natural Growth Party",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Sirius Corporation",
+    "Expansion",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Turner Research Group",
+    "None",
+    1797712416000,
+    1797717768000
+   ]
+  ]
+ },
+ "systems/state": {
+  "rows": [
+   "Alioth Council",
+   "Alioth Independents",
+   "Alioth Pro-Alliance Group",
+   "Independent Constitution Party",
+   "Natural Growth Party",
+   "Sirius Corporation",
+   "Turner Research Group"
+  ],
+  "periods": [
+   [
+    "Alioth Council",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Independents",
+    "Expansion",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Alioth Pro-Alliance Group",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Independent Constitution Party",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Natural Growth Party",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Sirius Corporation",
+    "None",
+    1797712416000,
+    1797717768000
+   ],
+   [
+    "Turner Research Group",
+    "None",
+    1797712416000,
+    1797717768000
+   ]
+  ]
+ },
+ "tick": {
+  "points": [
+   [
+    1797702847000,
+    64447000
+   ]
+  ]
+ }
+}

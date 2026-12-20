@@ -23,7 +23,7 @@ CodeQL and Dependabot run in GitHub Actions (set them up if they're missing).
 ## Project-specific checks
 
 - **Secrets:** nothing committed (see `secrets-config`). Check history for past `secrets.js` or `.env` commits. If any are found, the credentials must be rotated: tell the user.
-- **Code execution:** `un-eval` in `backend/routes/chart_generator.js` serializes chart options as JavaScript. Trace where the output goes and whether any API or user data reaches it. The fix is to return plain JSON. Also look for `eval`, `new Function`, `vm`, and template rendering of untrusted input.
+- **Code execution and SVG:** look for `eval`, `new Function`, `vm`, and template rendering of untrusted input. `backend/routes/chart_generator.js` renders SVG that contains player-supplied names: check they stay escaped (`chart-generator.test.js` has a hostile name), that `format=svg` responses keep their sandboxing `Content-Security-Policy` and `nosniff`, and that its self-calls are built from the local socket, never the Host header.
 - **NoSQL injection:** every route passing `req.query`/`req.body` into Mongoose filters. Make sure values are strings or numbers (not objects with `$` operators), set `sanitizeFilter` or strict validation, and escape regexes built from user input (name searches use regexes, which also risks ReDoS) with length limits.
 - **Auth and session:**
   - passport upgraded (session fixation), `req.session.regenerate` on login.
