@@ -30,6 +30,9 @@ if (useBugsnag) {
     apiKey: config.bugsnag.apiKey,
     enabledReleaseStages: ['development', 'production'],
     plugins: [bugsnagExpress],
+    // The Express plugin sends request headers with each report: keep session cookies and
+    // bearer secrets out of them (Bugsnag redacts only "password" by default)
+    redactedKeys: ['password', /^cookie$/i, /^set-cookie$/i, /^authorization$/i, /secret/i, /token/i],
     appVersion: processVars.version
   })
 }
