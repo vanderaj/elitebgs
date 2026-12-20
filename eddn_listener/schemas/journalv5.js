@@ -47,14 +47,23 @@ class MessageRejected extends Error {
 
 // Rejections since startup, by reason (shown by the listener's /health endpoint)
 const rejections = {}
+// Messages that failed with an unexpected error (not a rejection); the importer reports it
+const failures = { count: 0 }
 
 module.exports = Journal
 module.exports.MessageRejected = MessageRejected
 module.exports.rejections = rejections
+module.exports.failures = failures
 
 function Journal() {
   // The current time in ms. Tests replace it to replay old messages as if they were live.
   this.now = () => Date.now()
+
+  // Recorded as updated_by in history. The Spansh importer sets 'Spansh'.
+  this.source = 'EDDN'
+  // A trusted source (the Spansh importer) skips the EDDN software checks; the timestamp
+  // check still applies.
+  this.trustedSource = false
 
   this.schemaId = [
     // "http://schemas.elite-markets.net/eddn/journal/1",
@@ -199,16 +208,19 @@ function Journal() {
             }
           })
           let returnedSystem = await this.formAndSetSystemRecord(message, system, factionArray, conflictsArray)
-          // The above function returns undefined when an update operation hasn't happened.
+          // The above function returns undefined when the system already has newer data.
+          // Then the message's factions are stale too: updating them from it would remove
+          // factions that have arrived since, or add back ones that have left.
           if (returnedSystem) {
             system = returnedSystem
+            await this.formAndSetFactionRecord(message, factions, stations, system)
           }
-          await this.formAndSetFactionRecord(message, factions, stations, system)
         })
       } catch (err) {
         if (err instanceof MessageRejected) {
           rejections[err.reason] = (rejections[err.reason] ?? 0) + 1
         } else {
+          failures.count++
           bugsnagCaller(err, {
             metaData: {
               message: message
@@ -283,6 +295,7 @@ function Journal() {
         if (err instanceof MessageRejected) {
           rejections[err.reason] = (rejections[err.reason] ?? 0) + 1
         } else {
+          failures.count++
           bugsnagCaller(err, {
             metaData: {
               message: message
@@ -393,7 +406,7 @@ function Journal() {
 
             historyObject = {
               updated_at: message.timestamp,
-              updated_by: 'EDDN',
+              updated_by: this.source,
               government: message.SystemGovernment,
               allegiance: message.SystemAllegiance,
               state: message.SystemFaction.FactionState,
@@ -485,10 +498,9 @@ function Journal() {
           return faction.Name.toLowerCase() === factionObject.name_lower
         })
 
-        // If the faction presence doesn't have the updated_at record, get from the factionObject itself
-        if (!factionPresenceUpdatedAt) {
-          factionPresenceUpdatedAt = factionObject.updated_at
-        }
+        // No presence in this system yet: the message is new information for it. (The faction's
+        // own updated_at comes from other systems and says nothing about this one; the system
+        // record's time has already ruled out stale messages.)
         if (!factionPresenceUpdatedAt || factionPresenceUpdatedAt < new Date(message.timestamp)) {
           // Ignore old records but accept if the updated at is null since it might be so for a basic record
           // Decide whether to update the faction record or not
@@ -612,7 +624,7 @@ function Journal() {
 
             let historyObject = {
               updated_at: message.timestamp,
-              updated_by: 'EDDN',
+              updated_by: this.source,
               system: message.StarSystem,
               system_lower: message.StarSystem.toLowerCase(),
               system_id: system._id,
@@ -740,7 +752,7 @@ function Journal() {
 
             historyObject = {
               updated_at: message.timestamp,
-              updated_by: 'EDDN',
+              updated_by: this.source,
               type: message.StationType,
               government: message.StationGovernment,
               allegiance: message.StationAllegiance,
@@ -817,6 +829,9 @@ function Journal() {
    */
   this.checkSoftwareAndTimestamp = async (message, header) => {
     let configRecord = await configModel.findOne({}).lean()
+    if (this.trustedSource) {
+      return this.checkTimestamp(message, configRecord)
+    }
     const matches = (patterns) => patterns.some((pattern) => new RegExp(pattern, 'i').test(header.softwareName))
     if (matches(configRecord.blacklisted_software)) {
       throw new MessageRejected('blacklisted-software', 'Message from blacklisted software ' + header.softwareName)
@@ -847,6 +862,10 @@ function Journal() {
         'Message not from whitelisted software ' + header.softwareName
       )
     }
+    this.checkTimestamp(message, configRecord)
+  }
+
+  this.checkTimestamp = (message, configRecord) => {
     let messageTimestamp = new Date(message.timestamp)
     let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
     let currentTimestamp = new Date(this.now() + configRecord.time_offset)

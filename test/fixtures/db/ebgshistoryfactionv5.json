@@ -4096,6 +4096,13 @@
     "system_id": {
      "$oid": "6b26f235864ee4e985ee26cb"
     },
+    "name": "Shinrarta Dezhra",
+    "name_lower": "shinrarta dezhra"
+   },
+   {
+    "system_id": {
+     "$oid": "6b26f235864ee4e985ee26cb"
+    },
     "name": "Wolf 629",
     "name_lower": "wolf 629"
    }
@@ -4916,7 +4923,7 @@
    "$oid": "6b26f2356a7c9c7dea7bd138"
   },
   "updated_at": {
-   "$date": "2026-12-19T20:37:25.000Z"
+   "$date": "2026-12-19T20:34:43.000Z"
   },
   "updated_by": "EDDN",
   "system": "Shinrarta Dezhra",
@@ -4943,13 +4950,6 @@
     },
     "name": "Arque",
     "name_lower": "arque"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
    },
    {
     "system_id": {
@@ -5006,7 +5006,7 @@
    "$oid": "6b26f2356a7c9c7dea7bd1ac"
   },
   "updated_at": {
-   "$date": "2026-12-19T20:38:35.000Z"
+   "$date": "2026-12-19T20:22:53.000Z"
   },
   "updated_by": "EDDN",
   "system": "Muang",
@@ -8916,15 +8916,15 @@
     "system_id": {
      "$oid": "6b26f234864ee4e985ee26bc"
     },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
+    "name": "Shinrarta Dezhra",
+    "name_lower": "shinrarta dezhra"
    },
    {
     "system_id": {
      "$oid": "6b26f234864ee4e985ee26bc"
     },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
+    "name": "Wolf 629",
+    "name_lower": "wolf 629"
    }
   ],
   "__v": 0
@@ -11112,6 +11112,58 @@
     },
     "name": "Eurybia",
     "name_lower": "eurybia"
+   }
+  ],
+  "__v": 0
+ },
+ {
+  "_id": {
+   "$oid": "6b271d392ac7c4e2a25dcc18"
+  },
+  "updated_at": {
+   "$date": "2026-12-19T17:21:06.000Z"
+  },
+  "updated_by": "EDDN",
+  "system": "Wyrd",
+  "system_lower": "wyrd",
+  "system_id": {
+   "$oid": "6b26f238864ee4e985ee2731"
+  },
+  "faction_id": {
+   "$oid": "6b26f236864ee4e985ee26f0"
+  },
+  "faction_name": "New Pilots Initiative",
+  "faction_name_lower": "new pilots initiative",
+  "state": "boom",
+  "influence": 0.327345,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "systems": [
+   {
+    "system_id": {
+     "$oid": "6b26f238864ee4e985ee2731"
+    },
+    "name": "Omega Carinae",
+    "name_lower": "omega carinae"
+   },
+   {
+    "system_id": {
+     "$oid": "6b26f238864ee4e985ee2731"
+    },
+    "name": "Wyrd",
+    "name_lower": "wyrd"
    }
   ],
   "__v": 0

@@ -2503,23 +2503,6 @@
     }
    },
    {
-    "system_name": "Wolf 629",
-    "system_name_lower": "wolf 629",
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "state": "none",
-    "influence": 0.353299,
-    "happiness": "$faction_happinessband2;",
-    "active_states": [],
-    "pending_states": [],
-    "recovering_states": [],
-    "conflicts": [],
-    "updated_at": {
-     "$date": "2026-12-19T20:55:17.000Z"
-    }
-   },
-   {
     "system_name": "Shinrarta Dezhra",
     "system_name_lower": "shinrarta dezhra",
     "system_id": {
@@ -2534,6 +2517,23 @@
     "conflicts": [],
     "updated_at": {
      "$date": "2026-12-19T20:51:43.000Z"
+    }
+   },
+   {
+    "system_name": "Wolf 629",
+    "system_name_lower": "wolf 629",
+    "system_id": {
+     "$oid": "6b26f235864ee4e985ee26cb"
+    },
+    "state": "none",
+    "influence": 0.353299,
+    "happiness": "$faction_happinessband2;",
+    "active_states": [],
+    "pending_states": [],
+    "recovering_states": [],
+    "conflicts": [],
+    "updated_at": {
+     "$date": "2026-12-19T20:55:17.000Z"
     }
    }
   ],
