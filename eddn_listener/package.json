@@ -4,6 +4,7 @@
     "scripts": {
         "start": "cross-env PORT=4013 pm2 start process.json --env production",
         "startdev": "cross-env NODE_ENV=development nodemon --inspect=localhost:9329 ./bin/start.js",
+        "import:spansh": "node bin/spansh-import.js",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
         "test": "vitest run",
