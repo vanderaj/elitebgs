@@ -35,8 +35,8 @@ const mountBar = async (state: Record<string, unknown>) => {
     { render: () => h(VApp, () => h(AppBar)) },
     {
       attachTo: document.body,
-      global: { plugins: [pinia, router, createVuetify({ components, directives })] }
-    }
+      global: { plugins: [pinia, router, createVuetify({ components, directives })] },
+    },
   )
 }
 
@@ -47,7 +47,7 @@ describe('AppBar', () => {
 
   it('shows the last tick in game time', async () => {
     const wrapper = await mountBar({
-      ticks: { current: { _id: 't', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' } }
+      ticks: { current: { _id: 't', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' } },
     })
     expect(wrapper.get('[aria-label="Last tick at 14:05 UTC"]').text()).toContain('14:05')
   })

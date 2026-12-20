@@ -31,14 +31,14 @@ const settle = () => vi.advanceTimersByTimeAsync(0)
 
 const setup = async (
   path: string,
-  search: (page: number, beginsWith: string) => Promise<{ docs: Item[]; total: number } | null>
+  search: (page: number, beginsWith: string) => Promise<{ docs: Item[]; total: number } | null>,
 ) => {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
       { path: '/systems', name: 'systems', component: { template: '<div />' } },
-      { path: '/systems/:systemId', name: 'system-detail', component: { template: '<div />' } }
-    ]
+      { path: '/systems/:systemId', name: 'system-detail', component: { template: '<div />' } },
+    ],
   })
   await router.push(path)
   const wrapper = mount(SearchList, {
@@ -50,9 +50,9 @@ const setup = async (
       headers: [{ title: 'System', key: 'name', sortable: false }],
       search,
       toRow: ((item: Item): SearchRow => ({ id: item._id, name: item.name })) as (item: unknown) => SearchRow,
-      itemRoute: (id: string) => ({ name: 'system-detail', params: { systemId: id } })
+      itemRoute: (id: string) => ({ name: 'system-detail', params: { systemId: id } }),
     },
-    global: { plugins: [router, createVuetify({ components, directives })] }
+    global: { plugins: [router, createVuetify({ components, directives })] },
   })
   await settle()
   return { router, wrapper }

@@ -32,6 +32,6 @@ const theme = useTheme()
 watch(
   () => themeStore.name,
   (name) => theme.change(name),
-  { immediate: true }
+  { immediate: true },
 )
 </script>

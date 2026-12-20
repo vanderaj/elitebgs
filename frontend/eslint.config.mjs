@@ -25,5 +25,5 @@ export default defineConfigWithVueTs(
   // Alt text, labels, roles and interactive elements in templates (see the accessibility skill)
   pluginVueA11y.configs['flat/recommended'],
   vueTsConfigs.recommendedTypeChecked,
-  prettier
+  prettier,
 )

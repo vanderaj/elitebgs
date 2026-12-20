@@ -103,7 +103,7 @@ describe('parseTick', () => {
       'not a date',
       '2026-12-19T17:54:07+00:00'.padEnd(100, ' '),
       '2010-01-01T00:00:00Z', // before Elite Dangerous existed
-      '2026-12-20T02:00:00Z' // two hours in the future
+      '2026-12-20T02:00:00Z', // two hours in the future
     ]) {
       expect(listener.parseTick(value, now)).toBeNull()
     }
@@ -120,7 +120,7 @@ describe('backfill', () => {
       { TIME: '2026-12-19T09:44:28+00:00' }, // duplicate
       { TIME: 'garbage' },
       { NOT_TIME: 'x' },
-      null
+      null,
     ]
     expect(await listener.backfill()).toBe(2)
     expect(await listener.backfill()).toBe(0)
@@ -161,7 +161,7 @@ describe('live connection', () => {
       '2026-12-18T20:00:00.000Z',
       '2026-12-19T09:44:28.000Z',
       '2026-12-19T17:54:07.000Z',
-      '2026-12-19T23:10:00.000Z'
+      '2026-12-19T23:10:00.000Z',
     ])
   })
 })

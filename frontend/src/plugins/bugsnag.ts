@@ -24,7 +24,7 @@ export const installBugsnag = async (app: App) => {
   if (!enabled || !apiKey) return
   const [{ default: Bugsnag }, { default: BugsnagPluginVue }] = await Promise.all([
     import('@bugsnag/js'),
-    import('@bugsnag/plugin-vue')
+    import('@bugsnag/plugin-vue'),
   ])
   Bugsnag.start({ apiKey, plugins: [new BugsnagPluginVue()] })
   Bugsnag.getPlugin('vue')?.installVueErrorHandler(app)

@@ -24,7 +24,7 @@ export const expectNoAxeViolations = async (element: Element) => {
     throw new Error('Mount with attachTo: document.body: axe only checks elements in the document')
   const results = await axe.run(element, {
     rules: { 'color-contrast': { enabled: false } },
-    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] },
   })
   const summary = results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.html).join(', ')})`)
   expect(summary).toEqual([])

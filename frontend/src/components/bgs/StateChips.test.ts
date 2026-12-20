@@ -31,11 +31,11 @@ const mountChips = (states: Array<{ state: string; trend?: number }>) =>
           initialState: { gameNames: { ids: { state: { civilwar: { name: 'Civil War' }, boom: { name: 'Boom' } } } } },
           createSpy: vi.fn,
           // name() is a lookup, not something to stub
-          stubActions: false
+          stubActions: false,
         }),
-        createVuetify({ components, directives })
-      ]
-    }
+        createVuetify({ components, directives }),
+      ],
+    },
   })
 
 describe('StateChips', () => {
@@ -43,7 +43,7 @@ describe('StateChips', () => {
     const wrapper = mountChips([
       { state: 'civilwar', trend: 1 },
       { state: 'boom', trend: -1 },
-      { state: 'expansion', trend: 0 }
+      { state: 'expansion', trend: 0 },
     ])
     const items = wrapper.findAll('li').map((li) => li.text())
     expect(items).toEqual(['Civil War, trending up', 'Boom, trending down', 'Expansion, no trend'])
@@ -53,7 +53,7 @@ describe('StateChips', () => {
     expect(
       mountChips([{ state: 'boom' }])
         .find('li')
-        .text()
+        .text(),
     ).toBe('Boom')
   })
 

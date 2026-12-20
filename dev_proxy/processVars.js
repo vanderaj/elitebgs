@@ -19,5 +19,5 @@ let frontend = 'http://127.0.0.1:3012'
 
 module.exports = {
   backend,
-  frontend
+  frontend,
 }

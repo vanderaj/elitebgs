@@ -26,13 +26,13 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     // WCAG 1.4.10 reflow: 320 CSS pixels wide
-    { name: 'narrow', use: { ...devices['Desktop Chrome'], viewport: { width: 320, height: 640 } } }
+    { name: 'narrow', use: { ...devices['Desktop Chrome'], viewport: { width: 320, height: 640 } } },
   ],
   webServer: {
     // CI has already built dist/ in the step before
     command: `${process.env.CI ? '' : 'npm run build:only && '}npm run preview -- --port 4173 --strictPort`,
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000
-  }
+    timeout: 120_000,
+  },
 })

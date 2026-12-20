@@ -41,8 +41,8 @@ const { values: args } = parseArgs({
     'dry-run': { type: 'boolean', default: false },
     concurrency: { type: 'string', default: '4' },
     shard: { type: 'string', default: '0/1' },
-    'report-every': { type: 'string', default: '30' }
-  }
+    'report-every': { type: 'string', default: '30' },
+  },
 })
 if (!args.file) {
   console.error('Usage: node bin/spansh-import.js --file <galaxy_populated.json.gz> [--limit N] [--dry-run]')
@@ -65,7 +65,7 @@ const counts = {
   systemsNewerInDb: 0,
   stationsImported: 0,
   stationsNewerInDb: 0,
-  badLines: 0
+  badLines: 0,
 }
 const skippedSystems = {}
 const skippedStations = {}
@@ -77,7 +77,7 @@ function report(journalModule, started, final = false) {
   const rate = (counts.systems / seconds).toFixed(1)
   console.log(
     `${shards > 1 ? `[shard ${shard}/${shards}] ` : ''}${final ? 'Done' : 'Progress'} after ${Math.round(seconds)} s (${rate} systems/s):`,
-    JSON.stringify(counts)
+    JSON.stringify(counts),
   )
   if (final || Object.keys(skippedSystems).length) console.log('  systems skipped:', JSON.stringify(skippedSystems))
   if (final) console.log('  stations skipped:', JSON.stringify(skippedStations))
@@ -114,7 +114,7 @@ async function main() {
   const timer = setInterval(() => report(journalModule, started), Number(args['report-every']) * 1000)
   const lines = readline.createInterface({
     input: fs.createReadStream(args.file).pipe(zlib.createGunzip()),
-    crlfDelay: Infinity
+    crlfDelay: Infinity,
   })
 
   /** Import one system record: the system first, then its stations. */

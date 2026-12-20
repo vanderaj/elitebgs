@@ -23,7 +23,7 @@ const legal = (path: string, name: string, doc: LegalDocument): RouteRecordRaw =
   path,
   name,
   component: () => import('@/pages/LegalPage.vue'),
-  props: { doc }
+  props: { doc },
 })
 
 export const routes: RouteRecordRaw[] = [
@@ -37,21 +37,21 @@ export const routes: RouteRecordRaw[] = [
         path: 'systems/:systemId',
         name: 'system-detail',
         component: () => import('@/pages/SystemDetailPage.vue'),
-        props: true
+        props: true,
       },
       { path: 'factions', name: 'factions', component: () => import('@/pages/FactionListPage.vue') },
       {
         path: 'factions/:factionId',
         name: 'faction-detail',
         component: () => import('@/pages/FactionDetailPage.vue'),
-        props: true
+        props: true,
       },
       { path: 'stations', name: 'stations', component: () => import('@/pages/StationListPage.vue') },
       {
         path: 'stations/:stationId',
         name: 'station-detail',
         component: () => import('@/pages/StationDetailPage.vue'),
-        props: true
+        props: true,
       },
       { path: 'ebgs', name: 'ebgs-api-overview', component: () => import('@/pages/ApiOverviewPage.vue') },
       { path: 'tick', name: 'tick', component: () => import('@/pages/TickPage.vue') },
@@ -64,14 +64,14 @@ export const routes: RouteRecordRaw[] = [
       legal('about/disclaimer', 'disclaimer', 'disclaimer'),
       legal('about/privacypolicy', 'privacy-policy', 'privacy'),
       { path: 'guide', name: 'guide', component: () => import('@/pages/GuidePage.vue') },
-      { path: ':pathMatch(.*)*', name: 'not-found', component: () => import('@/pages/NotFoundPage.vue') }
-    ]
-  }
+      { path: ':pathMatch(.*)*', name: 'not-found', component: () => import('@/pages/NotFoundPage.vue') },
+    ],
+  },
 ]
 
 export const createAppRouter = () =>
   createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes,
-    scrollBehavior: (to, from, saved) => saved ?? { top: 0 }
+    scrollBehavior: (to, from, saved) => saved ?? { top: 0 },
   })

@@ -38,7 +38,7 @@ const schema = z
     DISCORD_BOT_TOKEN: z.string().min(1),
 
     BUGSNAG_ENABLED: bool.prefault('false'),
-    BUGSNAG_API_KEY: z.string().optional()
+    BUGSNAG_API_KEY: z.string().optional(),
   })
   .superRefine((env, ctx) => {
     if (env.BUGSNAG_ENABLED && !env.BUGSNAG_API_KEY) {
@@ -57,5 +57,5 @@ module.exports = Object.freeze({
   http: { host: env.HOST, port: env.PORT, secret: env.GUILD_BOT_SECRET },
   mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
   discord: { botToken: env.DISCORD_BOT_TOKEN },
-  bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY }
+  bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
 })

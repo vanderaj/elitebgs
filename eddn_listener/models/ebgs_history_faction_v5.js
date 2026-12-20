@@ -35,22 +35,22 @@ let ebgsHistoryFaction = new mongoose.Schema(
     active_states: [
       {
         _id: false,
-        state: { type: String, lowercase: true }
-      }
+        state: { type: String, lowercase: true },
+      },
     ],
     pending_states: [
       {
         _id: false,
         state: { type: String, lowercase: true },
-        trend: Number
-      }
+        trend: Number,
+      },
     ],
     recovering_states: [
       {
         _id: false,
         state: { type: String, lowercase: true },
-        trend: Number
-      }
+        trend: Number,
+      },
     ],
     conflicts: [
       {
@@ -63,15 +63,15 @@ let ebgsHistoryFaction = new mongoose.Schema(
         station_id: { type: ObjectId, index: true },
         stake: String,
         stake_lower: { type: String, lowercase: true },
-        days_won: Number
-      }
+        days_won: Number,
+      },
     ],
     // A faction that leaves a system gets one last entry there: influence 0, state none, no
     // states, and left: true. (Entries used to carry every system the faction was in, which
     // made up 99% of this collection; the left entries replace that.)
-    left: Boolean
+    left: Boolean,
   },
-  { runSettersOnQuery: true }
+  { runSettersOnQuery: true },
 )
 
 // A faction's history in a time window: what the API's history lookups ask for

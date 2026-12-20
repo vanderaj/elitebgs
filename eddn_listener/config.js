@@ -34,7 +34,7 @@ const schema = z
     MONGO_PASSWORD: z.string().optional(),
 
     BUGSNAG_ENABLED: bool.prefault('false'),
-    BUGSNAG_API_KEY: z.string().optional()
+    BUGSNAG_API_KEY: z.string().optional(),
   })
   .superRefine((env, ctx) => {
     if (env.BUGSNAG_ENABLED && !env.BUGSNAG_API_KEY) {
@@ -52,5 +52,5 @@ const env = parsed.data
 module.exports = Object.freeze({
   http: { host: env.HOST, port: env.PORT },
   mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
-  bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY }
+  bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
 })

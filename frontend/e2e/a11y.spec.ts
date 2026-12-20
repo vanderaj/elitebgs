@@ -45,14 +45,14 @@ const ROUTES = [
   '/guide',
   '/ebgs',
   '/tick',
-  '/no/such/page'
+  '/no/such/page',
 ]
 
 const tick = [{ _id: 't1', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' }]
 const monitored = (doc: { _id: string; name: string }) => ({
   id: doc._id,
   name: doc.name,
-  name_lower: doc.name.toLowerCase()
+  name_lower: doc.name.toLowerCase(),
 })
 const user = {
   _id: 'u1',
@@ -61,17 +61,17 @@ const user = {
   discriminator: '0',
   access: 'ADMIN',
   factions: [monitored(faction.docs[0])],
-  systems: [monitored(system.docs[0])]
+  systems: [monitored(system.docs[0])],
 }
 const users = {
   docs: [
     user,
-    { _id: 'u2', id: '2', username: 'Another Cmdr', discriminator: '0', access: 'NORMAL', factions: [], systems: [] }
+    { _id: 'u2', id: '2', username: 'Another Cmdr', discriminator: '0', access: 'NORMAL', factions: [], systems: [] },
   ],
   total: 2,
   limit: 10,
   page: 1,
-  pages: 1
+  pages: 1,
 }
 
 const mockApi = async (page: Page, loggedIn = false) => {
@@ -85,7 +85,7 @@ const mockApi = async (page: Page, loggedIn = false) => {
   const entities = {
     systems: [system, systems, systemHistory],
     factions: [faction, factions, factionHistory],
-    stations: [station, stations, station]
+    stations: [station, stations, station],
   }
   for (const [path, [one, list, history]] of Object.entries(entities)) {
     await page.route(`**/api/ebgs/v6/${path}?**`, (route) => {
@@ -102,7 +102,7 @@ const expectNoViolations = async (page: Page) => {
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze()
   const found = results.violations.map(
-    (v) => `${v.id}: ${v.help} [${v.nodes.map((n) => n.target.join(' ')).join(', ')}]`
+    (v) => `${v.id}: ${v.help} [${v.nodes.map((n) => n.target.join(' ')).join(', ')}]`,
   )
   expect(found).toEqual([])
 }
@@ -179,7 +179,7 @@ for (const theme of ['light', 'dark'] as const) {
 
     for (const [kind, doc] of [
       ['systems', system.docs[0]],
-      ['factions', faction.docs[0]]
+      ['factions', faction.docs[0]],
     ] as const) {
       test(`the ${kind} history charts and their tables have no accessibility violations`, async ({ page }) => {
         await mockApi(page)

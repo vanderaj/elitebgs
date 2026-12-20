@@ -79,7 +79,7 @@ const to = ref(today)
 const HEADERS = [
   { title: 'Tick (UTC)', key: 'time', sortable: false },
   { title: 'Tick (your time)', key: 'local', sortable: false },
-  { title: 'Recorded (UTC)', key: 'recorded', sortable: false }
+  { title: 'Recorded (UTC)', key: 'recorded', sortable: false },
 ]
 
 const rows = computed(() =>
@@ -87,8 +87,8 @@ const rows = computed(() =>
     id: tick._id,
     time: formatUtcDateTime(tick.time),
     local: formatLocalDateTime(tick.time),
-    recorded: formatUtcDateTime(tick.updated_at)
-  }))
+    recorded: formatUtcDateTime(tick.updated_at),
+  })),
 )
 
 // Announced to screen readers when the table changes (role="status")

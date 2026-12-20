@@ -159,7 +159,7 @@ describe('chart limits', () => {
   it('answers 503 when too many images are already waiting to be drawn', async () => {
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>'
     const results = await Promise.allSettled(
-      Array.from({ length: MAX_RUNNING + MAX_WAITING + 1 }, () => svgToPng(svg, 20))
+      Array.from({ length: MAX_RUNNING + MAX_WAITING + 1 }, () => svgToPng(svg, 20)),
     )
     const rejected = results.filter((r) => r.status === 'rejected')
     expect(rejected).toHaveLength(1)

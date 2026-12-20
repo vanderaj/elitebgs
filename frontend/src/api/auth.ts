@@ -53,15 +53,15 @@ export const monitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = fe
     await fetchFn(sitePath(`/auth/user/monitor/${kind}`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ [kind]: [id] })
-    })
+      body: JSON.stringify({ [kind]: [id] }),
+    }),
   )
 
 export const unmonitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> =>
   succeeded(
     await fetchFn(sitePath(`/auth/user/monitor/${kind}?${new URLSearchParams({ [MONITOR_PARAM[kind]]: id })}`), {
-      method: 'DELETE'
-    })
+      method: 'DELETE',
+    }),
   )
 
 type Fetch = typeof fetch
@@ -70,7 +70,7 @@ type Fetch = typeof fetch
 // session of that account; when it is the caller's own, the caller is logged out.
 export const deleteAccount = async (userId: string, fetchFn: Fetch = fetch): Promise<boolean> =>
   succeeded(
-    await fetchFn(sitePath(`/auth/user/delete?${new URLSearchParams({ userid: userId })}`), { method: 'DELETE' })
+    await fetchFn(sitePath(`/auth/user/delete?${new URLSearchParams({ userid: userId })}`), { method: 'DELETE' }),
   )
 
 export const fetchAuthenticated = async (fetchFn: Fetch = fetch): Promise<boolean> => {

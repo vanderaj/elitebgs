@@ -103,21 +103,21 @@ watch(
       if (mine === latest) loading.value = false
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 const factionSummary = (f: Faction) =>
   [
     names.name('government', f.government),
     names.name('superpower', f.allegiance),
-    `present in ${countOf(f.faction_presence?.length ?? 0, 'system')}`
+    `present in ${countOf(f.faction_presence?.length ?? 0, 'system')}`,
   ].join(' · ')
 
 const systemSummary = (s: System) =>
   [
     s.controlling_minor_faction_cased ? `Controlled by ${s.controlling_minor_faction_cased}` : 'No controlling faction',
     names.name('state', s.state),
-    `population ${formatCount(s.population ?? 0)}`
+    `population ${formatCount(s.population ?? 0)}`,
   ].join(' · ')
 
 const items = computed((): Item[] =>
@@ -140,9 +140,9 @@ const items = computed((): Item[] =>
         to:
           props.kind === 'factions'
             ? { name: 'faction-detail', params: { factionId: e.id } }
-            : { name: 'system-detail', params: { systemId: e.id } }
+            : { name: 'system-detail', params: { systemId: e.id } },
       }
-    })
+    }),
 )
 
 const remove = async (item: Item) => {

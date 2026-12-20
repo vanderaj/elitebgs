@@ -25,7 +25,7 @@ export const createApiClient = (options: ClientOptions = {}) =>
     baseUrl: `${globalThis.location?.origin ?? ''}${basePath}/api`,
     // Look fetch up on each call rather than capturing it now (tests replace it)
     fetch: (request) => globalThis.fetch(request),
-    ...options
+    ...options,
   })
 
 export const api = createApiClient()

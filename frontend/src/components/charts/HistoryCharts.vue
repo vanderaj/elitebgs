@@ -61,7 +61,7 @@ import {
   type Timeline,
   type TimelineKind,
   timelineHeight,
-  timelineOption
+  timelineOption,
 } from '@charts'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useTheme } from 'vuetify'
@@ -82,7 +82,7 @@ const props = withDefaults(
     only?: 'influence'
     initialDays?: number
   }>(),
-  { heading: 'History', headingTag: 'h2', only: undefined, initialDays: 10 }
+  { heading: 'History', headingTag: 'h2', only: undefined, initialDays: 10 },
 )
 
 const DAY_OPTIONS = [7, 10, 30]
@@ -121,7 +121,7 @@ watch(
       if (mine === latest) loading.value = false
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 const status = computed(() => {
@@ -134,7 +134,7 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 const narrow = () => window.matchMedia('(max-width: 599px)').matches
 const options = computed(() => ({
   theme: chartTheme(vuetifyTheme.current.value.dark, 'transparent'),
-  animation: !reducedMotion()
+  animation: !reducedMotion(),
 }))
 
 const rowNoun = computed(() => (props.kind === 'systems' ? 'Faction' : 'System'))
@@ -150,8 +150,8 @@ const influenceView = (lines: Line[]): ChartView => {
         name: line.name,
         first: formatInfluence(first[1] / 100),
         latest: formatInfluence(last[1] / 100),
-        change: `${last[1] - first[1] >= 0 ? '+' : ''}${(last[1] - first[1]).toFixed(2)} points`
-      }
+        change: `${last[1] - first[1] >= 0 ? '+' : ''}${(last[1] - first[1]).toFixed(2)} points`,
+      },
     ]
   })
   return {
@@ -165,9 +165,9 @@ const influenceView = (lines: Line[]): ChartView => {
       { title: rowNoun.value, key: 'name' },
       { title: 'At the start', key: 'first', align: 'end' as const },
       { title: 'Latest', key: 'latest', align: 'end' as const },
-      { title: 'Change', key: 'change', align: 'end' as const }
+      { title: 'Change', key: 'change', align: 'end' as const },
     ],
-    rows
+    rows,
   }
 }
 
@@ -176,7 +176,7 @@ const TIMELINES: { key: TimelineKind; title: string; names: 'state' | 'happiness
   { key: 'active', title: 'Active states', names: 'state' },
   { key: 'pending', title: 'Pending states', names: 'state' },
   { key: 'recovering', title: 'Recovering states', names: 'state' },
-  { key: 'happiness', title: 'Happiness', names: 'happiness' }
+  { key: 'happiness', title: 'Happiness', names: 'happiness' },
 ]
 
 const timelineView = (timeline: Timeline, spec: (typeof TIMELINES)[number]): ChartView => {
@@ -192,14 +192,14 @@ const timelineView = (timeline: Timeline, spec: (typeof TIMELINES)[number]): Cha
       { title: rowNoun.value, key: 'row' },
       { title: spec.title === 'Happiness' ? 'Happiness' : 'State', key: 'value' },
       { title: 'From', key: 'from' },
-      { title: 'To', key: 'to' }
+      { title: 'To', key: 'to' },
     ],
     rows: timeline.periods.map((p) => ({
       row: p.row,
       value: label(p.value),
       from: formatUtc(p.start),
-      to: p.end === now.value ? 'Now' : formatUtc(p.end)
-    }))
+      to: p.end === now.value ? 'Now' : formatUtc(p.end),
+    })),
   }
 }
 

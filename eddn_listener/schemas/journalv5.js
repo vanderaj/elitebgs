@@ -67,7 +67,7 @@ function Journal() {
 
   this.schemaId = [
     // "http://schemas.elite-markets.net/eddn/journal/1",
-    'https://eddn.edcd.io/schemas/journal/1'
+    'https://eddn.edcd.io/schemas/journal/1',
     // "https://eddn.edcd.io/schemas/journal/1/test"
   ]
 
@@ -110,7 +110,7 @@ function Journal() {
           // First get the system from the db which matches the system address
           let system = await ebgsSystemsV5Model
             .findOne({
-              system_address: message.SystemAddress
+              system_address: message.SystemAddress,
             })
             .lean()
           if (!system) {
@@ -123,7 +123,7 @@ function Journal() {
               y: this.correctCoordinates(message.StarPos[1]),
               z: this.correctCoordinates(message.StarPos[2]),
               primary_economy: message.SystemEconomy,
-              secondary_economy: message.SystemSecondEconomy
+              secondary_economy: message.SystemSecondEconomy,
             })
           }
 
@@ -141,7 +141,7 @@ function Journal() {
                 name: messageFaction.Name,
                 name_lower: factionNameLower,
                 government: messageFaction.Government,
-                allegiance: messageFaction.Allegiance
+                allegiance: messageFaction.Allegiance,
               })
             }
             factions.push(faction)
@@ -154,7 +154,7 @@ function Journal() {
               name_lower: faction.Name.toLowerCase(),
               faction_id: factions.find((dbfaction) => {
                 return dbfaction.name_lower === faction.Name.toLowerCase()
-              })._id
+              })._id,
             }
           })
 
@@ -162,17 +162,17 @@ function Journal() {
           let stationsAtStake = _.flatten(
             message.Conflicts.map((conflict) => {
               return [conflict.Faction1.Stake.toLowerCase(), conflict.Faction2.Stake.toLowerCase()]
-            })
+            }),
           )
           // Get the station records of the stations that are at stake
           let stations = await ebgsStationsV5Model
             .find({
               name_lower: {
-                $in: stationsAtStake
+                $in: stationsAtStake,
               },
               system_id: {
-                $in: [system._id]
-              }
+                $in: [system._id],
+              },
             })
             .lean()
 
@@ -195,11 +195,11 @@ function Journal() {
                     )
                   }),
                   '_id',
-                  null
+                  null,
                 ), // Get the station id of the station if it exists in db else null
                 stake: conflict.Faction1.Stake,
                 stake_lower: conflict.Faction1.Stake.toLowerCase(),
-                days_won: conflict.Faction1.WonDays
+                days_won: conflict.Faction1.WonDays,
               },
               faction2: {
                 faction_id: factions.find((dbFaction) => {
@@ -215,12 +215,12 @@ function Journal() {
                     )
                   }),
                   '_id',
-                  null
+                  null,
                 ),
                 stake: conflict.Faction2.Stake,
                 stake_lower: conflict.Faction2.Stake.toLowerCase(),
-                days_won: conflict.Faction2.WonDays
-              }
+                days_won: conflict.Faction2.WonDays,
+              },
             }
           })
           let returnedSystem = await this.formAndSetSystemRecord(message, system, factionArray, conflictsArray)
@@ -239,8 +239,8 @@ function Journal() {
           failures.count++
           bugsnagCaller(err, {
             metaData: {
-              message: message
-            }
+              message: message,
+            },
           })
         }
       }
@@ -254,20 +254,20 @@ function Journal() {
         let serviceArray = message.StationServices.map((service) => {
           return {
             name: service,
-            name_lower: service.toLowerCase()
+            name_lower: service.toLowerCase(),
           }
         })
         await this.inTransaction(async () => {
           // First, try to get the system record for this station which matches the system address
           let system = await ebgsSystemsV5Model
             .findOne({
-              system_address: message.SystemAddress
+              system_address: message.SystemAddress,
             })
             .lean()
           // Try to get the faction record for the station owner
           let faction = await ebgsFactionsV5Model
             .findOne({
-              name_lower: message.StationFaction.Name.toLowerCase()
+              name_lower: message.StationFaction.Name.toLowerCase(),
             })
             .lean()
 
@@ -275,14 +275,14 @@ function Journal() {
           if (!system || !faction) {
             throw new MessageRejected(
               'station-system-or-faction-unknown',
-              'System or faction for station not present: ' + message.StarSystem
+              'System or faction for station not present: ' + message.StarSystem,
             )
           }
 
           // Get the station from the db which matches the market id
           let station = await ebgsStationsV5Model
             .findOne({
-              market_id: message.MarketID
+              market_id: message.MarketID,
             })
             .lean()
 
@@ -299,10 +299,10 @@ function Journal() {
               all_economies: message.StationEconomies.map((economy) => {
                 return {
                   name: economy.Name,
-                  proportion: economy.Proportion
+                  proportion: economy.Proportion,
                 }
               }),
-              distance_from_star: message.DistFromStarLS
+              distance_from_star: message.DistFromStarLS,
             })
           }
           await this.formAndSetStationRecord(message, station, faction, serviceArray)
@@ -314,8 +314,8 @@ function Journal() {
           failures.count++
           bugsnagCaller(err, {
             metaData: {
-              message: message
-            }
+              message: message,
+            },
           })
         }
       }
@@ -331,7 +331,7 @@ function Journal() {
           return currentFaction.name_lower === message.SystemFaction.Name.toLowerCase()
         }),
         'faction_id',
-        null
+        null,
       )
 
       // Sets the system_address and secondary economy for systems that don't have them yet
@@ -368,7 +368,7 @@ function Journal() {
             // Essentially it keeps the array unique
             system.name_aliases.push({
               name: system.name,
-              name_lower: system.name_lower
+              name_lower: system.name_lower,
             })
           }
           system.name = message.StarSystem
@@ -389,7 +389,7 @@ function Journal() {
           nameIsDifferent ||
           !_.isEqual(
             _.sortBy(system.conflicts, ['faction1.name_lower']),
-            _.sortBy(conflictsArray, ['faction1.name_lower'])
+            _.sortBy(conflictsArray, ['faction1.name_lower']),
           ) ||
           !_.isEqual(_.sortBy(system.factions, ['name_lower']), _.sortBy(factionArray, ['name_lower']))
         ) {
@@ -400,8 +400,8 @@ function Journal() {
               system_id: system._id,
               updated_at: {
                 $lte: new Date(timeNow),
-                $gte: new Date(timeNow - 172800000)
-              }
+                $gte: new Date(timeNow - 172800000),
+              },
             })
             .sort({ updated_at: -1 })
             .lean()
@@ -435,7 +435,7 @@ function Journal() {
               conflicts: conflictsArray,
               system_id: system._id,
               system_name: system.name,
-              system_name_lower: system.name_lower
+              system_name_lower: system.name_lower,
             }
           }
         } else {
@@ -457,8 +457,8 @@ function Journal() {
             message,
             system,
             factionArray,
-            conflictsArray
-          })
+            conflictsArray,
+          }),
       )
     }
   }
@@ -471,8 +471,8 @@ function Journal() {
       let allFactionsPresentInSystemDB = await ebgsFactionsV5Model
         .find({
           faction_presence: {
-            $elemMatch: { system_id: system._id }
-          }
+            $elemMatch: { system_id: system._id },
+          },
         })
         .select({ _id: 1, name: 1, name_lower: 1 })
         .lean()
@@ -506,7 +506,7 @@ function Journal() {
           pending_states: [],
           recovering_states: [],
           conflicts: [],
-          left: true
+          left: true,
         })
       }
 
@@ -522,7 +522,7 @@ function Journal() {
             return presence.system_id.equals(system._id)
           }),
           'updated_at',
-          null
+          null,
         )
 
         let messageFaction = message.Factions.find((faction) => {
@@ -542,7 +542,7 @@ function Journal() {
             message,
             factions,
             stations,
-            system
+            system,
           )
           let activeStates = getDoFactionUpdate.activeStates
           let pendingStates = getDoFactionUpdate.pendingStates
@@ -578,7 +578,7 @@ function Journal() {
                   pending_states: pendingStates,
                   recovering_states: recoveringStates,
                   conflicts: conflicts,
-                  updated_at: message.timestamp
+                  updated_at: message.timestamp,
                 }
                 factionPresenceArray[index] = factionPresentSystemObject
               }
@@ -599,7 +599,7 @@ function Journal() {
                 pending_states: pendingStates,
                 recovering_states: recoveringStates,
                 conflicts: conflicts,
-                updated_at: message.timestamp
+                updated_at: message.timestamp,
               })
             }
 
@@ -612,7 +612,7 @@ function Journal() {
               factionObject.name_lower,
               factionPresence.find((presence) => presence.system_id.equals(system._id)),
               !_.isEmpty(factionPresentSystemObject),
-              message.timestamp
+              message.timestamp,
             )
           } else {
             if (lastHistoryRecord.updated_at > factionPresenceUpdatedAt) {
@@ -639,7 +639,7 @@ function Journal() {
                     pending_states: lastHistoryRecord.pending_states,
                     recovering_states: lastHistoryRecord.recovering_states,
                     conflicts: lastHistoryRecord.conflicts,
-                    updated_at: lastHistoryRecord.updated_at
+                    updated_at: lastHistoryRecord.updated_at,
                   }
                   factionPresenceArray[index] = factionPresentSystemObject
                 }
@@ -667,7 +667,7 @@ function Journal() {
               active_states: activeStates,
               pending_states: pendingStates,
               recovering_states: recoveringStates,
-              conflicts: conflicts
+              conflicts: conflicts,
             }
 
             // Do the db operation for history
@@ -682,8 +682,8 @@ function Journal() {
             message,
             factions,
             stations,
-            system
-          })
+            system,
+          }),
       )
     }
   }
@@ -697,7 +697,7 @@ function Journal() {
         station.all_economies = message.StationEconomies.map((economy) => {
           return {
             name: economy.Name,
-            proportion: economy.Proportion
+            proportion: economy.Proportion,
           }
         })
       } // Todo: Remove this once issue #177 is resolved
@@ -721,7 +721,7 @@ function Journal() {
           // push the current name into the aliases list
           if (
             !station.name_aliases.find(
-              (alias) => alias.name === station.name && alias.name_lower === station.name_lower
+              (alias) => alias.name === station.name && alias.name_lower === station.name_lower,
             )
           ) {
             // Check if the alias already exists
@@ -730,7 +730,7 @@ function Journal() {
             // Essentially it keeps the array unique
             station.name_aliases.push({
               name: station.name,
-              name_lower: station.name_lower
+              name_lower: station.name_lower,
             })
           }
           station.name = message.StationName
@@ -761,8 +761,8 @@ function Journal() {
               station_id: station._id,
               updated_at: {
                 $lte: new Date(timeNow),
-                $gte: new Date(timeNow - 172800000)
-              }
+                $gte: new Date(timeNow - 172800000),
+              },
             })
             .sort({ updated_at: -1 })
             .lean()
@@ -792,7 +792,7 @@ function Journal() {
               services: serviceArray,
               station_id: station._id,
               station_name: station.name,
-              station_name_lower: station.name_lower
+              station_name_lower: station.name_lower,
             }
           }
         } else {
@@ -813,8 +813,8 @@ function Journal() {
             message,
             station,
             faction,
-            serviceArray
-          })
+            serviceArray,
+          }),
       )
     }
   }
@@ -868,27 +868,27 @@ function Journal() {
     // Minimum versions name the software exactly (case-insensitive); names such as
     // "E:D Market Connector [Windows]" are not regular expressions.
     const minimum = configRecord.version_software.find(
-      (software) => software.name.toLowerCase() === header.softwareName.toLowerCase()
+      (software) => software.name.toLowerCase() === header.softwareName.toLowerCase(),
     )
     if (minimum) {
       const version = semver.coerce(header.softwareVersion)
       if (version === null) {
         throw new MessageRejected(
           'unparseable-software-version',
-          'Message from unparseable version ' + header.softwareVersion + ' software ' + header.softwareName
+          'Message from unparseable version ' + header.softwareVersion + ' software ' + header.softwareName,
         )
       }
       if (semver.lt(version, semver.coerce(minimum.version))) {
         throw new MessageRejected(
           'old-software-version',
-          'Message from old version ' + header.softwareVersion + ' software ' + header.softwareName
+          'Message from old version ' + header.softwareVersion + ' software ' + header.softwareName,
         )
       }
     }
     if (!matches(configRecord.whitelisted_software)) {
       throw new MessageRejected(
         'not-whitelisted-software',
-        'Message not from whitelisted software ' + header.softwareName
+        'Message not from whitelisted software ' + header.softwareName,
       )
     }
     this.checkTimestamp(message, configRecord)
@@ -960,7 +960,7 @@ function Journal() {
         item.conflicts &&
         _.isEqual(
           _.sortBy(item.conflicts, ['faction1.name_lower']),
-          _.sortBy(conflictsArray, ['faction1.name_lower'])
+          _.sortBy(conflictsArray, ['faction1.name_lower']),
         ) &&
         _.isEqual(_.sortBy(item.factions, ['name_lower']), _.sortBy(factionArray, ['name_lower']))
       ) {
@@ -978,7 +978,7 @@ function Journal() {
     activeStates,
     pendingStates,
     recoveringStates,
-    conflicts
+    conflicts,
   ) => {
     for (let item of history) {
       if (
@@ -1029,7 +1029,7 @@ function Journal() {
     if (messageFaction.ActiveStates) {
       activeStates = messageFaction.ActiveStates.map((activeState) => {
         return {
-          state: activeState.State.toLowerCase()
+          state: activeState.State.toLowerCase(),
         }
       })
     }
@@ -1038,7 +1038,7 @@ function Journal() {
       pendingStates = messageFaction.PendingStates.map((pendingState) => {
         return {
           state: pendingState.State.toLowerCase(),
-          trend: pendingState.Trend
+          trend: pendingState.Trend,
         }
       })
     }
@@ -1047,7 +1047,7 @@ function Journal() {
       recoveringStates = messageFaction.RecoveringStates.map((recoveringState) => {
         return {
           state: recoveringState.State.toLowerCase(),
-          trend: recoveringState.Trend
+          trend: recoveringState.Trend,
         }
       })
     }
@@ -1091,7 +1091,7 @@ function Journal() {
           station_id: stationId,
           stake: stake,
           stake_lower: stake.toLowerCase(),
-          days_won: daysWon
+          days_won: daysWon,
         }
       })
     }
@@ -1119,7 +1119,7 @@ function Journal() {
       factionPresenceElement.conflicts &&
       _.isEqual(
         _.sortBy(factionPresenceElement.conflicts, ['opponent_name_lower']),
-        _.sortBy(conflicts, ['opponent_name_lower'])
+        _.sortBy(conflicts, ['opponent_name_lower']),
       ) &&
       _.isEqual(_.sortBy(factionPresenceElement.active_states, ['state']), _.sortBy(activeStates, ['state'])) &&
       _.isEqual(_.sortBy(factionPresenceElement.pending_states, ['state']), _.sortBy(pendingStates, ['state'])) &&
@@ -1135,8 +1135,8 @@ function Journal() {
           system_id: system._id,
           updated_at: {
             $lte: new Date(timeNow),
-            $gte: new Date(timeNow - 172800000) // Get the faction history for the last 48 hours
-          }
+            $gte: new Date(timeNow - 172800000), // Get the faction history for the last 48 hours
+          },
         })
         .sort({ updated_at: -1 })
         .lean()
@@ -1151,7 +1151,7 @@ function Journal() {
           activeStates,
           pendingStates,
           recoveringStates,
-          conflicts
+          conflicts,
         )
       ) {
         doUpdate = false
@@ -1169,7 +1169,7 @@ function Journal() {
       happiness,
       doUpdate,
       doUpdateTime,
-      lastHistoryRecord
+      lastHistoryRecord,
     }
   }
 
@@ -1185,14 +1185,14 @@ function Journal() {
     return await ebgsSystemsV5Model
       .findOneAndUpdate(
         {
-          system_address: systemAddress
+          system_address: systemAddress,
         },
         systemObject,
         {
           upsert: true,
           runValidators: true,
-          returnDocument: 'after'
-        }
+          returnDocument: 'after',
+        },
       )
       .lean()
   }
@@ -1202,14 +1202,14 @@ function Journal() {
     return await ebgsFactionsV5Model
       .findOneAndUpdate(
         {
-          name_lower: nameLower
+          name_lower: nameLower,
         },
         factionObject,
         {
           upsert: true,
           runValidators: true,
-          returnDocument: 'after'
-        }
+          returnDocument: 'after',
+        },
       )
       .lean()
   }
@@ -1233,14 +1233,14 @@ function Journal() {
                   {
                     system_id: '$$p.system_id',
                     system_name: '$$p.system_name',
-                    system_name_lower: '$$p.system_name_lower'
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
+                    system_name_lower: '$$p.system_name_lower',
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
     ])
     return faction ?? null
   }
@@ -1254,7 +1254,7 @@ function Journal() {
     }
     return await ebgsFactionsV5Model.updateOne({ name_lower: nameLower }, update, {
       runValidators: true,
-      arrayFilters: exists ? [{ 'p.system_id': presence.system_id }] : undefined
+      arrayFilters: exists ? [{ 'p.system_id': presence.system_id }] : undefined,
     })
   }
 
@@ -1263,7 +1263,7 @@ function Journal() {
     return await ebgsFactionsV5Model.updateOne(
       { name_lower: nameLower },
       { $pull: { faction_presence: { system_name_lower: systemNameLower } }, $set: { updated_at: updatedAt } },
-      { runValidators: true }
+      { runValidators: true },
     )
   }
 
@@ -1272,14 +1272,14 @@ function Journal() {
     return await ebgsStationsV5Model
       .findOneAndUpdate(
         {
-          market_id: marketId
+          market_id: marketId,
         },
         stationObject,
         {
           upsert: true,
           runValidators: true,
-          returnDocument: 'after'
-        }
+          returnDocument: 'after',
+        },
       )
       .lean()
   }

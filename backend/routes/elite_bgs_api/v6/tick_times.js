@@ -47,8 +47,8 @@ router.get('/', cors(), async (req, res, next) => {
       query = {
         time: {
           $gte: new Date(timeMin ?? timeMax - WEEK),
-          $lte: new Date(timeMax ?? timeMin + WEEK)
-        }
+          $lte: new Date(timeMax ?? timeMin + WEEK),
+        },
       }
     }
     let result = await getTicks(query)

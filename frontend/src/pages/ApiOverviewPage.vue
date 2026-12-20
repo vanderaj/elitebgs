@@ -95,6 +95,9 @@ const ENDPOINTS = [
   { title: 'Stations', path: '/api/ebgs/v6/stations?<params>' },
   { title: 'Ticks', path: '/api/ebgs/v6/ticks?<params>' },
   { title: 'Display names for game values', path: '/api/ingameids/all' },
-  { title: 'Chart images (PNG, or SVG with format=svg)', path: '/api/chartgenerator/factions/influence?name=<faction>' }
+  {
+    title: 'Chart images (PNG, or SVG with format=svg)',
+    path: '/api/chartgenerator/factions/influence?name=<faction>',
+  },
 ]
 </script>

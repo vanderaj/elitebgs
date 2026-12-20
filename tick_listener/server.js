@@ -42,7 +42,7 @@ app.get('/health', (req, res) => {
     connectedAt: status.connectedAt && new Date(status.connectedAt).toISOString(),
     lastTickAt: status.lastTickAt && status.lastTickAt.toISOString(),
     ticksSaved: status.ticksSaved,
-    reconnects: status.reconnects
+    reconnects: status.reconnects,
   })
 })
 

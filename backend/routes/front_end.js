@@ -63,14 +63,14 @@ router.get('/users', requireAdmin, async (req, res, next) => {
       query['$or'] = [
         {
           username: {
-            $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`, 'i')
-          }
+            $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`, 'i'),
+          },
         },
         {
           id: {
-            $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`, 'i')
-          }
-        }
+            $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`, 'i'),
+          },
+        },
       ]
     }
     if (req.query.page) {
@@ -89,8 +89,8 @@ router.get('/users', requireAdmin, async (req, res, next) => {
         hasPrevPage: false,
         hasNextPage: false,
         prevPage: false,
-        nextPage: false
-      }
+        nextPage: false,
+      },
     }
     let result = await users.paginate(query, paginateOptions)
     res.status(200).json(result)
@@ -123,7 +123,7 @@ router.put('/users', requireAdmin, async (req, res, next) => {
     }
     await ebgsUsers.findOneAndUpdate({ _id: body._id }, update, {
       upsert: false,
-      runValidators: true
+      runValidators: true,
     })
     res.send(true)
   } catch (error) {
@@ -140,7 +140,7 @@ let validateUser = (user) => {
     if (user[list] === undefined || user[list] === null) continue
     if (!Array.isArray(user[list])) return false
     const valid = user[list].every(
-      (item) => item && isString(item.name) && isString(item.name_lower) && item.name.toLowerCase() === item.name_lower
+      (item) => item && isString(item.name) && isString(item.name_lower) && item.name.toLowerCase() === item.name_lower,
     )
     if (!valid) return false
   }

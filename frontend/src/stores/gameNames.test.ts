@@ -25,7 +25,7 @@ const ids = {
   government: { '$government_democracy;': { name: 'Democracy' } },
   security: { '$galaxy_map_security_medium_criminal;': { name: 'Medium Criminal' } },
   station: { dodec: { name: 'Dodec Starport' } },
-  happiness: { '$faction_happinessband2;': { name: 'Happy' } }
+  happiness: { '$faction_happinessband2;': { name: 'Happy' } },
 }
 const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
 
@@ -36,7 +36,7 @@ describe('game names', () => {
   it('names symbols, and factions’ bare government words', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => Promise.resolve(json(ids)))
+      vi.fn(() => Promise.resolve(json(ids))),
     )
     const names = useGameNamesStore()
     await names.load()
@@ -51,7 +51,7 @@ describe('game names', () => {
   it('tidies a symbol it has no name for', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => Promise.resolve(json(ids)))
+      vi.fn(() => Promise.resolve(json(ids))),
     )
     const names = useGameNamesStore()
     await names.load()

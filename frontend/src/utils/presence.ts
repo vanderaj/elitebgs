@@ -34,7 +34,7 @@ export const factionRows = (faction: Faction, name: NameOf): PresenceRow[] =>
     pending: p.pending_states,
     recovering: p.recovering_states,
     population: p.system_details?.population,
-    updated: p.updated_at
+    updated: p.updated_at,
   }))
 
 // The rows of a system's factions table; needs the system fetched with factionDetails
@@ -53,7 +53,7 @@ export const systemRows = (system: System, name: NameOf): PresenceRow[] =>
         active: p.active_states,
         pending: p.pending_states,
         recovering: p.recovering_states,
-        updated: p.updated_at
-      }
+        updated: p.updated_at,
+      },
     ]
   })

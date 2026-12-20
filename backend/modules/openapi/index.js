@@ -135,7 +135,7 @@ function checkResponse(operationId, status, body, contentType = 'application/jso
     if (!op.responses[statusKey]) throw new Error(`${operationId} documents no ${status} response`)
     const { node: response, pointer: responsePointer } = deref(
       op.responses[statusKey],
-      `${pointer}/responses/${statusKey}`
+      `${pointer}/responses/${statusKey}`,
     )
     if (!response.content?.[contentType]) throw new Error(`${operationId} ${status} has no ${contentType} body`)
     const schemaPointer = `${responsePointer}/content/${escapePointer(contentType)}/schema`

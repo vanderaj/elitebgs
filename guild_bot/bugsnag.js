@@ -33,7 +33,7 @@ if (useBugsnag) {
     // The Express plugin sends request headers with each report: keep session cookies and
     // bearer secrets out of them (Bugsnag redacts only "password" by default)
     redactedKeys: ['password', /^cookie$/i, /^set-cookie$/i, /^authorization$/i, /secret/i, /token/i],
-    appVersion: processVars.version
+    appVersion: processVars.version,
   })
 }
 
@@ -50,7 +50,7 @@ function bugsnagCaller(err, metaData, logToConsole = true) {
 
 let bugsnagWrapper = {
   bugsnagCaller,
-  bugsnagClient
+  bugsnagClient,
 }
 
 module.exports = bugsnagWrapper

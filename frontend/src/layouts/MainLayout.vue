@@ -48,6 +48,6 @@ const focusMain = () => main.value?.$el.focus()
 const route = useRoute()
 watch(
   () => route.path,
-  () => void nextTick(focusMain)
+  () => void nextTick(focusMain),
 )
 </script>

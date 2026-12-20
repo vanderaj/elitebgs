@@ -43,7 +43,7 @@ onMounted(() => void names.load())
 const HEADERS = [
   { title: FIELDS.faction.label, key: 'name', sortable: false },
   { title: FIELDS.government.label, key: 'government', sortable: false },
-  { title: FIELDS.allegiance.label, key: 'allegiance', sortable: false }
+  { title: FIELDS.allegiance.label, key: 'allegiance', sortable: false },
 ]
 
 const search = async (page: number, beginsWith: string) => {
@@ -55,6 +55,6 @@ const toRow = (f: Faction): SearchRow => ({
   id: f._id,
   name: f.name,
   government: names.name('government', f.government),
-  allegiance: names.name('superpower', f.allegiance)
+  allegiance: names.name('superpower', f.allegiance),
 })
 </script>

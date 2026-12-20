@@ -62,7 +62,7 @@ const entry = (time, extra = {}) => ({
   recovering_states: [],
   conflicts: [],
   __v: 0,
-  ...extra
+  ...extra,
 })
 
 const day = 24 * 60 * 60 * 1000
@@ -71,7 +71,7 @@ describe('faction history', () => {
   it('never returns the systems lists of an unmigrated database', async () => {
     const time = ctx.now.getTime() - day
     const { insertedId } = await history.insertOne(
-      entry(time, { systems: [{ name: 'Somewhere', name_lower: 'somewhere' }] })
+      entry(time, { systems: [{ name: 'Somewhere', name_lower: 'somewhere' }] }),
     )
     try {
       const window = { timeMin: time - day, timeMax: ctx.now.getTime() }
@@ -85,7 +85,7 @@ describe('faction history', () => {
           .query({ name: presence.system_name, factionHistory: true, ...window }),
         await request(ctx.app)
           .get('/api/ebgs/v6/systems')
-          .query({ name: presence.system_name, factionHistory: true, count: 5 })
+          .query({ name: presence.system_name, factionHistory: true, count: 5 }),
       ]
       for (const res of responses) {
         expect(res.status).toBe(200)
@@ -108,7 +108,7 @@ describe('faction history', () => {
         .query({ name: faction.name, timeMin: start, timeMax: ctx.now.getTime() })
       expect(res.status).toBe(400)
       expect(res.body.message).toBe(
-        `More than ${MAX_HISTORY} history entries for ${faction.name}: use a shorter time window (timeMin, timeMax)`
+        `More than ${MAX_HISTORY} history entries for ${faction.name}: use a shorter time window (timeMin, timeMax)`,
       )
       // The same window from the system's side
       const bySystem = await request(ctx.app)

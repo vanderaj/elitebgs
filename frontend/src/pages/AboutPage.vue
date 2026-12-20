@@ -148,24 +148,24 @@ const FEATURES = [
   {
     icon: mdiChartLine,
     title: 'Charts',
-    text: 'Influence and states of every faction, drawn from the recorded history.'
+    text: 'Influence and states of every faction, drawn from the recorded history.',
   },
   {
     icon: mdiHistory,
     title: 'History',
-    text: 'Every change to factions, systems and stations is kept, back to when it was first seen.'
+    text: 'Every change to factions, systems and stations is kept, back to when it was first seen.',
   },
   {
     icon: mdiCompareHorizontal,
     title: 'Pending and recovering states',
-    text: 'See which states are coming and going, with their current trend.'
+    text: 'See which states are coming and going, with their current trend.',
   },
-  { icon: mdiAlarm, title: 'Tick', text: 'When the background simulation last updated, and every tick before it.' }
+  { icon: mdiAlarm, title: 'Tick', text: 'When the background simulation last updated, and every tick before it.' },
 ]
 
 const LINKS = [
   { title: 'EDCD Discord server', url: 'https://discord.gg/0uwCh6R62aQ0eeAX', logo: edcdLogo },
-  { title: 'Source code and issues on GitHub', url: SOURCE, logo: githubLogo }
+  { title: 'Source code and issues on GitHub', url: SOURCE, logo: githubLogo },
 ]
 
 const POWERED_BY = [
@@ -180,7 +180,7 @@ const POWERED_BY = [
   { name: 'Vue.js', url: 'https://vuejs.org/', logo: vuejsLogo },
   { name: 'Vuetify', url: 'https://vuetifyjs.com/', logo: vuetifyLogo },
   { name: 'HTML5 and CSS3', url: 'https://www.w3.org/html/', logo: html5Logo },
-  { name: 'Bugsnag', url: 'https://www.bugsnag.com/open-source/', logo: bugsnagLogo }
+  { name: 'Bugsnag', url: 'https://www.bugsnag.com/open-source/', logo: bugsnagLogo },
 ]
 </script>
 

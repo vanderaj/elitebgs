@@ -25,11 +25,11 @@ let config = new mongoose.Schema({
   version_software: [
     {
       name: String,
-      version: String
-    }
+      version: String,
+    },
   ],
   whitelisted_software: [String],
-  time_offset: Number
+  time_offset: Number,
 })
 
 module.exports = mongoose.model('configs', config)

@@ -36,10 +36,10 @@ const mountApp = async () => {
         createTestingPinia({ createSpy: vi.fn, initialState: { auth: { user: null } } }),
         router,
         createVuetify({ components, directives }),
-        createHead()
+        createHead(),
       ],
-      stubs: { CookieNotice: true }
-    }
+      stubs: { CookieNotice: true },
+    },
   })
   await flushPromises()
   return { wrapper, router }

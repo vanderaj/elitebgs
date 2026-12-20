@@ -49,7 +49,7 @@ describe('utcDayRange', () => {
   it('covers both days whole', () => {
     expect(utcDayRange('2026-12-01', '2026-12-02', now)).toEqual({
       timeMin: Date.parse('2026-12-01T00:00:00Z'),
-      timeMax: Date.parse('2026-12-02T23:59:59.999Z')
+      timeMax: Date.parse('2026-12-02T23:59:59.999Z'),
     })
   })
 

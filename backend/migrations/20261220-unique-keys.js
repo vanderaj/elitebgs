@@ -33,7 +33,7 @@
 const TARGETS = [
   { collection: 'ebgsfactionv5', field: 'name_lower' },
   { collection: 'ebgssystemv5', field: 'system_address' },
-  { collection: 'ebgsstationv5', field: 'market_id' }
+  { collection: 'ebgsstationv5', field: 'market_id' },
 ]
 
 /**
@@ -52,9 +52,9 @@ async function up(db, { targets = TARGETS, dryRun = false, log = console.log } =
           { $group: { _id: `$${field}`, count: { $sum: 1 } } },
           { $match: { count: { $gt: 1 } } },
           { $sort: { count: -1 } },
-          { $limit: 100 }
+          { $limit: 100 },
         ],
-        { allowDiskUse: true }
+        { allowDiskUse: true },
       )
       .map((d) => ({ value: d._id, count: d.count }))
       .toArray()
@@ -87,7 +87,7 @@ if (require.main === module) {
   const config = require('../config')
   const dryRun = process.argv.includes('--dry-run')
   const client = new MongoClient(config.mongo.url, {
-    auth: config.mongo.user ? { username: config.mongo.user, password: config.mongo.password } : undefined
+    auth: config.mongo.user ? { username: config.mongo.user, password: config.mongo.password } : undefined,
   })
   client
     .connect()

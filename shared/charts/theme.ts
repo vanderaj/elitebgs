@@ -31,7 +31,7 @@ export const LIGHT_PALETTE = [
   '#9E5D00',
   '#455A64',
   '#558B2F',
-  '#C62828'
+  '#C62828',
 ]
 
 export const DARK_PALETTE = [
@@ -46,7 +46,7 @@ export const DARK_PALETTE = [
   '#90A4AE',
   '#AED581',
   '#9FA8DA',
-  '#FF8A65'
+  '#FF8A65',
 ]
 
 export const chartTheme = (dark: boolean, background: string): ChartTheme =>

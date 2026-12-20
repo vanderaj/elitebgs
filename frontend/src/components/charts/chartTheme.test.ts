@@ -24,7 +24,7 @@ const GRAPHICS = 3
 
 describe.each([
   ['light', lightTheme, LIGHT_PALETTE],
-  ['dark', darkTheme, DARK_PALETTE]
+  ['dark', darkTheme, DARK_PALETTE],
 ])('the %s chart palette', (_name, theme, palette) => {
   it.each(palette)('%s stands out from the background and the surface', (color) => {
     expect(contrastRatio(color, theme.colors.background)).toBeGreaterThanOrEqual(GRAPHICS)

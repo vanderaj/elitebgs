@@ -41,7 +41,7 @@ describe('Redis cache when Redis is unavailable', () => {
     cache.connect()
     const result = await Promise.race([
       cache.getKey('some-url-hash'),
-      new Promise((resolve) => setTimeout(() => resolve('timed out'), 2000))
+      new Promise((resolve) => setTimeout(() => resolve('timed out'), 2000)),
     ])
     expect(result).toBeNull()
     expect(() => cache.setKey('some-url-hash', '{}')).not.toThrow()

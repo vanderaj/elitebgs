@@ -47,7 +47,7 @@ const HEADERS = [
   { title: FIELDS.government.label, key: 'government', sortable: false },
   { title: FIELDS.allegiance.label, key: 'allegiance', sortable: false },
   { title: FIELDS.economy.label, key: 'economy', sortable: false },
-  { title: FIELDS.state.label, key: 'state', sortable: false }
+  { title: FIELDS.state.label, key: 'state', sortable: false },
 ]
 
 const search = async (page: number, beginsWith: string) => {
@@ -63,6 +63,6 @@ const toRow = (s: Station): SearchRow => ({
   government: names.name('government', s.government),
   allegiance: names.name('superpower', s.allegiance),
   economy: names.name('economy', s.economy),
-  state: names.name('state', s.state)
+  state: names.name('state', s.state),
 })
 </script>

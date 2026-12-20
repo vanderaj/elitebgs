@@ -46,7 +46,7 @@ function checkHistoryLimit(page, fields) {
       if (Array.isArray(doc[field]) && doc[field].length > MAX_HISTORY) {
         throw new HttpError(
           400,
-          `More than ${MAX_HISTORY} history entries for ${doc.name}: use a shorter time window (timeMin, timeMax)`
+          `More than ${MAX_HISTORY} history entries for ${doc.name}: use a shorter time window (timeMin, timeMax)`,
         )
       }
     }

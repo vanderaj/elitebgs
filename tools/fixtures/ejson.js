@@ -20,7 +20,9 @@
 // Self-contained so it works with any driver version in any package.
 
 function isObjectId(value) {
-  return Boolean(value) && typeof value === 'object' && (value._bsontype === 'ObjectID' || value._bsontype === 'ObjectId')
+  return (
+    Boolean(value) && typeof value === 'object' && (value._bsontype === 'ObjectID' || value._bsontype === 'ObjectId')
+  )
 }
 
 /** Convert a document read from MongoDB into JSON-safe Extended JSON. */

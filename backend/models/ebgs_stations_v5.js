@@ -28,8 +28,8 @@ let ebgsStation = new mongoose.Schema(
       {
         _id: false,
         name: String,
-        name_lower: String
-      }
+        name_lower: String,
+      },
     ],
     // One record per station: concurrent writers must not create two
     market_id: { type: String, index: true, unique: true },
@@ -44,8 +44,8 @@ let ebgsStation = new mongoose.Schema(
       {
         _id: false,
         name: { type: String, lowercase: true },
-        proportion: Number
-      }
+        proportion: Number,
+      },
     ],
     allegiance: { type: String, lowercase: true, index: true },
     state: { type: String, lowercase: true, index: true },
@@ -57,11 +57,11 @@ let ebgsStation = new mongoose.Schema(
       {
         _id: false,
         name: String,
-        name_lower: { type: String, lowercase: true }
-      }
-    ]
+        name_lower: { type: String, lowercase: true },
+      },
+    ],
   },
-  { runSettersOnQuery: true }
+  { runSettersOnQuery: true },
 )
 
 ebgsStation.plugin(mongooseAggregatePaginate)

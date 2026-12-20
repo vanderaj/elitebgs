@@ -121,7 +121,7 @@ async function loginAs(mongoose, user = {}) {
     access: user.access || 'NORMAL',
     factions: [],
     systems: [],
-    stations: []
+    stations: [],
   }
   // reuse: a second session (another device) for a user already inserted with that id
   if (!user.reuse) await db.collection('ebgsusers').insertOne(doc)
@@ -132,8 +132,8 @@ async function loginAs(mongoose, user = {}) {
     expires,
     session: JSON.stringify({
       cookie: { originalMaxAge: 86400000, expires: expires.toISOString(), httpOnly: true, path: '/' },
-      passport: { user: doc.id }
-    })
+      passport: { user: doc.id },
+    }),
   })
   return { cookie: `EliteBGS=${encodeURIComponent('s:' + signature.sign(sid, process.env.SESSION_SECRET))}`, user: doc }
 }

@@ -27,7 +27,7 @@ describe('admin users API', () => {
     await fetchUsers(1, 'cmdr', fetchFn)
     expect(fetchFn.mock.calls.map(([url]) => url)).toEqual([
       '/frontend/users?page=2',
-      '/frontend/users?page=1&beginsWith=cmdr'
+      '/frontend/users?page=1&beginsWith=cmdr',
     ])
   })
 
@@ -46,7 +46,7 @@ describe('admin users API', () => {
       _id: 'rec1',
       username: 'cmdr',
       discriminator: '',
-      access: 'BANNED'
+      access: 'BANNED',
     })
   })
 })

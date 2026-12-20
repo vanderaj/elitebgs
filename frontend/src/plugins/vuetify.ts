@@ -58,8 +58,8 @@ export const lightTheme = {
     'on-info': WHITE,
     'on-success': WHITE,
     'on-warning': WHITE,
-    'on-toolbar': WHITE
-  }
+    'on-toolbar': WHITE,
+  },
 } satisfies ThemeDefinition
 
 export const darkTheme = {
@@ -88,15 +88,15 @@ export const darkTheme = {
     'on-info': BLACK,
     'on-success': BLACK,
     'on-warning': BLACK,
-    'on-toolbar': WHITE
-  }
+    'on-toolbar': WHITE,
+  },
 } satisfies ThemeDefinition
 
 export const vuetify = createVuetify({
   theme: {
     defaultTheme: initialTheme(),
-    themes: { light: lightTheme, dark: darkTheme }
+    themes: { light: lightTheme, dark: darkTheme },
   },
   // SVG icons from @mdi/js: only the icons in use end up in the bundle
-  icons: { defaultSet: 'mdi', aliases, sets: { mdi } }
+  icons: { defaultSet: 'mdi', aliases, sets: { mdi } },
 })

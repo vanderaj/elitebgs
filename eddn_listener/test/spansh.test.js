@@ -27,7 +27,7 @@ const require = createRequire(import.meta.url)
 const { toJumpMessage, toDockMessages, parseLine } = require('../spansh/convert')
 
 const record = JSON.parse(
-  fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'spansh-ngc-6357-sector-bq-y-d146.json'), 'utf8')
+  fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'spansh-ngc-6357-sector-bq-y-d146.json'), 'utf8'),
 )
 
 describe('Spansh system records', () => {
@@ -48,7 +48,7 @@ describe('Spansh system records', () => {
       SystemAllegiance: 'Federation',
       Population: record.population,
       SystemFaction: { Name: 'Explorers of Nabudis', FactionState: 'None' },
-      Conflicts: []
+      Conflicts: [],
     })
     expect(message.Factions).toHaveLength(3)
     expect(message.Factions.find((f) => f.Name === 'Ice Storm Squadron')).toEqual({
@@ -60,7 +60,7 @@ describe('Spansh system records', () => {
       Happiness: '',
       ActiveStates: [],
       PendingStates: [{ State: 'Expansion', Trend: 0 }],
-      RecoveringStates: []
+      RecoveringStates: [],
     })
   })
 
@@ -93,7 +93,7 @@ describe('Spansh system records', () => {
       allegiance: 'Pilots Federation',
       government: 'Democracy',
       influence: 0,
-      state: 'None'
+      state: 'None',
     })
     expect(toJumpMessage(variant).message.Factions.map((f) => f.Name)).not.toContain('Pilots Federation Local Branch')
     expect(toJumpMessage({ ...record, factions: [] })).toEqual({ skip: 'no-factions' })
@@ -106,7 +106,7 @@ describe('Spansh system records', () => {
       ...record,
       government: 'Prison',
       controllingFaction: { name: 'Independent Detention Foundation' },
-      factions: [record.factions[0]]
+      factions: [record.factions[0]],
     }
     const unknown = {}
     expect(toJumpMessage(prison, unknown)).toEqual({ skip: 'prison megaship' })
@@ -124,7 +124,7 @@ describe('Spansh station records', () => {
       'type Space Construction Depot': 3,
       'type Planetary Construction Depot': 2,
       'under construction': 1,
-      'no-type': 4
+      'no-type': 4,
     })
     expect(messages).toHaveLength(18)
     expect(messages.every((m) => m.message.event === 'Docked')).toBe(true)
@@ -141,7 +141,7 @@ describe('Spansh station records', () => {
       { Name: '$economy_Military;', Proportion: 0.2 },
       { Name: '$economy_Refinery;', Proportion: 7.8 },
       { Name: '$economy_Terraforming;', Proportion: 1.8 },
-      { Name: '$economy_Tourism;', Proportion: 0.05 }
+      { Name: '$economy_Tourism;', Proportion: 0.05 },
     ])
   })
 

@@ -33,8 +33,8 @@ const { values: args } = parseArgs({
     minutes: { type: 'string', default: '30' },
     out: { type: 'string', default: 'capture.ndjson.gz' },
     relay: { type: 'string', default: 'tcp://eddn.edcd.io:9500' },
-    all: { type: 'boolean', default: false }
-  }
+    all: { type: 'boolean', default: false },
+  },
 })
 
 const JOURNAL_SCHEMA = 'https://eddn.edcd.io/schemas/journal/1'

@@ -22,12 +22,12 @@ module.exports = {
   arrayOrNot(expressQueryParam, operation, equals = false) {
     if (_.isArray(expressQueryParam)) {
       return {
-        $in: _.map(expressQueryParam, _.curry(this.paramOperation)(operation))
+        $in: _.map(expressQueryParam, _.curry(this.paramOperation)(operation)),
       }
     } else {
       if (equals) {
         return {
-          $eq: operation(expressQueryParam)
+          $eq: operation(expressQueryParam),
         }
       }
       return operation(expressQueryParam)
@@ -36,5 +36,5 @@ module.exports = {
 
   paramOperation(operation, value) {
     return operation(value)
-  }
+  },
 }

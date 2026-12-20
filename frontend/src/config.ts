@@ -19,6 +19,6 @@
 export const browserConfig = Object.freeze({
   bugsnag: {
     enabled: import.meta.env.VUE_APP_BUGSNAG_ENABLED === 'true',
-    apiKey: import.meta.env.VUE_APP_BUGSNAG_API_KEY ?? ''
-  }
+    apiKey: import.meta.env.VUE_APP_BUGSNAG_API_KEY ?? '',
+  },
 })

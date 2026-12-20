@@ -77,7 +77,7 @@ describe('chart data matches the Highcharts generator', () => {
         const label = labelFor(chart)
         expect({
           rows: [...timeline.rows].sort(),
-          periods: timeline.periods.map((p) => [p.row, label(p.value), p.start, p.end]).sort(comparePeriods)
+          periods: timeline.periods.map((p) => [p.row, label(p.value), p.start, p.end]).sort(comparePeriods),
         }).toEqual(legacy[`${kind}/${chart}`])
       })
     }

@@ -33,14 +33,14 @@ const loadPublicUrl = (publicUrl, nodeEnv = 'production') => {
     SESSION_SECRET: 'x'.repeat(32),
     DISCORD_CLIENT_ID: 'id',
     DISCORD_CLIENT_SECRET: 'secret',
-    PUBLIC_URL: publicUrl
+    PUBLIC_URL: publicUrl,
   }
   try {
     return execFileSync(process.execPath, ['-p', "require('./config').publicUrl"], {
       cwd: backendDir,
       env,
       encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe']
+      stdio: ['ignore', 'pipe', 'pipe'],
     }).trim()
   } catch (error) {
     return { error: error.stderr }
@@ -61,7 +61,7 @@ describe('PUBLIC_URL', () => {
       'https://example.org/?a=1',
       'https://example.org/#x',
       'https://user:pw@example.org',
-      'https://example.org/a%20b'
+      'https://example.org/a%20b',
     ]) {
       const result = loadPublicUrl(bad)
       expect(result.error).toMatch(/PUBLIC_URL/)

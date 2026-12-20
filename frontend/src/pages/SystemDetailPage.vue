@@ -130,8 +130,8 @@ const details = computed((): DetailItem[] => {
       value: s.controlling_minor_faction_cased,
       to: s.controlling_minor_faction_id
         ? { name: 'faction-detail', params: { factionId: s.controlling_minor_faction_id } }
-        : undefined
-    }
+        : undefined,
+    },
   ]
 })
 

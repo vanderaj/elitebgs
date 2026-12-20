@@ -33,7 +33,7 @@ const status = {
   connectedAt: null,
   lastTickAt: null,
   ticksSaved: 0,
-  reconnects: 0
+  reconnects: 0,
 }
 
 /**
@@ -65,10 +65,10 @@ async function saveTicks(times) {
       updateOne: {
         filter: { time },
         update: { $setOnInsert: { time, updated_at: now } },
-        upsert: true
-      }
+        upsert: true,
+      },
     })),
-    { ordered: false }
+    { ordered: false },
   )
   status.ticksSaved += result.upsertedCount
   return result.upsertedCount
