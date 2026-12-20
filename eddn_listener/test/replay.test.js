@@ -66,13 +66,15 @@ beforeAll(async () => {
   })
   db = mongoose.connection.db
   if (db.databaseName !== TEST_DB) throw new Error(`Refusing to run against ${db.databaseName}`)
-  // Load every model up front.
+  // Drop collections (not just documents) so the indexes are the current models' ones
+  for (const { name } of await db.listCollections().toArray()) {
+    if (!name.startsWith('system.')) await db.collection(name).drop()
+  }
+  // Load every model, and wait for its indexes (unique keys guard concurrent writes)
   for (const file of fs.readdirSync(path.join(listenerDir, 'models'))) {
     if (file.endsWith('.js')) require(path.join(listenerDir, 'models', file))
   }
-  for (const { name } of await db.listCollections().toArray()) {
-    if (!name.startsWith('system.')) await db.collection(name).deleteMany({})
-  }
+  for (const model of Object.values(mongoose.models)) await model.init()
   const configs = JSON.parse(fs.readFileSync(path.join(fixtureDir, 'configs.json'), 'utf8'))
   const { _id, ...config } = configs[0] // eslint-disable-line no-unused-vars
   await db.collection('configs').insertOne(config)
@@ -206,6 +208,25 @@ describe('message filter', () => {
     const before = rejections['old-software-version'] ?? 0
     await journal.trackSystem(structuredClone(jump.message), { ...jump.header, ...edmc('5.0.0') })
     expect(rejections['old-software-version']).toBe(before + 1)
+  })
+
+  it('creates one record when concurrent messages bring the same new faction', async () => {
+    await db.collection('configs').replaceOne({}, baseConfig)
+    const messages = [3, 4, 5].map((address) => {
+      const message = structuredClone(jump.message)
+      message.StarSystem = `Race Test System ${address}`
+      message.SystemAddress = address
+      message.Factions = message.Factions.map((f, i) => (i === 0 ? { ...f, Name: 'Race Test Faction' } : f))
+      if (message.SystemFaction.Name === jump.message.Factions[0].Name) message.SystemFaction.Name = 'Race Test Faction'
+      return message
+    })
+    const { failures } = require(path.join(listenerDir, 'schemas', 'journalv5'))
+    const failuresBefore = failures.count
+    await Promise.all(messages.map((m) => journal.trackSystem(m, jump.header)))
+    expect(failures.count).toBe(failuresBefore)
+    expect(await db.collection('ebgsfactionv5').countDocuments({ name_lower: 'race test faction' })).toBe(1)
+    const faction = await db.collection('ebgsfactionv5').findOne({ name_lower: 'race test faction' })
+    expect(faction.faction_presence.map((p) => p.system_name).sort()).toEqual(messages.map((m) => m.StarSystem).sort())
   })
 
   it('rolls back the master record when the history write fails', async () => {

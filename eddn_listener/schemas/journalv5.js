@@ -71,6 +71,19 @@ function Journal() {
     // "https://eddn.edcd.io/schemas/journal/1/test"
   ]
 
+  // Run fn in a transaction. Messages are processed concurrently, so two of them can try
+  // to create the same new system, faction or station; the unique indexes make the second
+  // fail with a duplicate key error, and a retry then finds the record the first created.
+  this.inTransaction = async (fn, attempts = 3) => {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await mongoose.connection.transaction(fn)
+      } catch (err) {
+        if (err?.code !== 11000 || attempt >= attempts) throw err
+      }
+    }
+  }
+
   this.trackSystem = async (message, header) => {
     // Game versions below 4 (or none) come from the separate Legacy galaxy or from
     // clients too old to say: their BGS data doesn't belong with the live galaxy's.
@@ -87,7 +100,7 @@ function Journal() {
         message.Factions = message.Factions.filter((faction) => {
           return nonBGSFactions.indexOf(faction.Name) === -1
         })
-        await mongoose.connection.transaction(async () => {
+        await this.inTransaction(async () => {
           // First get the system from the db which matches the system address
           let system = await ebgsSystemsV5Model
             .findOne({
@@ -241,7 +254,7 @@ function Journal() {
             name_lower: service.toLowerCase()
           }
         })
-        await mongoose.connection.transaction(async () => {
+        await this.inTransaction(async () => {
           // First, try to get the system record for this station which matches the system address
           let system = await ebgsSystemsV5Model
             .findOne({
