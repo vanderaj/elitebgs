@@ -18,7 +18,7 @@ The first spec is written and the Swagger 2 code is gone. Workflow for a change:
 1. Edit the YAML under `openapi/` (one file per schema, parameter, response, path).
 2. `npm run bundle --prefix openapi` and commit `openapi/dist/openapi.json` with the route change. CI's `npm run check` fails on a stale bundle.
 3. The backend validates query strings from the bundle (`backend/modules/openapi`), so a new parameter must be in the spec or it is ignored unchecked. Path params are matched by Express routes, not the validator.
-4. `backend/test/api-v5.test.js` validates every response against the spec with strict schemas (`additionalProperties`/`unevaluatedProperties: false`). Add a case for each new parameter or field.
+4. `backend/test/api-v6.test.js` validates every response against the spec with strict schemas (`additionalProperties`/`unevaluatedProperties: false`). Add a case for each new parameter or field.
 5. `/auth/*` and `/frontend/*` are session routes used only by the site; they are left out of the public spec on purpose.
 6. Redocly runs with telemetry off (`REDOCLY_TELEMETRY=off` in the scripts). Keep it off.
 
@@ -37,7 +37,7 @@ The API is being made publicly usable, so the spec must describe:
 - the rate limits and the `RateLimit-*` / `Retry-After` headers
 - auth (none for read endpoints; the session cookie only for user/admin routes, which are excluded from the public spec or marked)
 - CORS policy
-- versioning (`/v5`, and the policy for v6)
+- versioning: Semantic Versioning, major in the path (`/v6`), full version in `info.version` and the `API-Version` header; patch = docs/fixes, minor = additions, major = breaking. Every change gets an entry in `openapi/CHANGELOG.md`
 - deprecations (`deprecated: true` plus a `Sunset` header)
 - the `info.contact`, license, and terms of service link to the site's T&C page
 
@@ -52,4 +52,4 @@ Contract tests (see `api-tests`) check every response against the spec. Lint mus
 
 ## Docs UI
 
-Serve the bundled spec at `/api/ebgs/v5/openapi.json` (keep a redirect from the old `api-docs.json`). Render it with a maintained viewer (Scalar, Redoc or a current swagger-ui) in the frontend's API docs page. Replace the old `frontend/src/components/swagger/*`. Then update the user-facing API overview text (see `user-docs`).
+Serve the bundled spec at `/api/ebgs/v6/openapi.json`. Render it with a maintained viewer (Scalar, Redoc or a current swagger-ui) in the frontend's API docs page. Replace the old `frontend/src/components/swagger/*`. Then update the user-facing API overview text (see `user-docs`).

@@ -26,6 +26,7 @@ const un_eval = require('un-eval')
 const moment = require('moment')
 
 const processVars = require('../processVars')
+const { major: apiMajor } = require('../modules/openapi')
 const FDevIDs = require('../fdevids')
 const highchartsTheme = require('../modules/highcharts/highChartsTheme')
 const { HttpError } = require('../modules/utilities/http_error')
@@ -73,7 +74,7 @@ async function postForm({ url, formData }) {
 router.get('/factions/influence', async (req, res, next) => {
   try {
     let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v5/factions`,
+      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/factions`,
       qs: {
         name: req.query.name,
         timeMin: req.query.timeMin,
@@ -181,7 +182,7 @@ router.get('/factions/influence', async (req, res, next) => {
 router.get('/factions/state', async (req, res, next) => {
   try {
     let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v5/factions`,
+      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/factions`,
       qs: {
         name: req.query.name,
         timeMin: req.query.timeMin,
@@ -341,7 +342,7 @@ router.get('/factions/recovering', (req, res, next) => {
 let factionActivePendingRecovering = async (req, res, next, type) => {
   try {
     let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v5/factions`,
+      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/factions`,
       qs: {
         name: req.query.name,
         timeMin: req.query.timeMin,
@@ -632,7 +633,7 @@ let factionActivePendingRecovering = async (req, res, next, type) => {
 router.get('/factions/happiness', async (req, res, next) => {
   try {
     let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v5/factions`,
+      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/factions`,
       qs: {
         name: req.query.name,
         timeMin: req.query.timeMin,
@@ -776,7 +777,7 @@ router.get('/factions/happiness', async (req, res, next) => {
 router.get('/systems/influence', async (req, res, next) => {
   try {
     let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v5/systems`,
+      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/systems`,
       qs: {
         name: req.query.name,
         timeMin: req.query.timeMin,
@@ -893,7 +894,7 @@ router.get('/systems/influence', async (req, res, next) => {
 router.get('/systems/state', async (req, res, next) => {
   try {
     let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v5/systems`,
+      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/systems`,
       qs: {
         name: req.query.name,
         timeMin: req.query.timeMin,
@@ -1054,7 +1055,7 @@ router.get('/systems/recovering', (req, res, next) => {
 let systemActivePendingRecovering = async (req, res, next, type) => {
   try {
     let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v5/systems`,
+      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/systems`,
       qs: {
         name: req.query.name,
         timeMin: req.query.timeMin,
@@ -1346,7 +1347,7 @@ let systemActivePendingRecovering = async (req, res, next, type) => {
 router.get('/systems/happiness', async (req, res, next) => {
   try {
     let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v5/systems`,
+      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/systems`,
       qs: {
         name: req.query.name,
         timeMin: req.query.timeMin,
@@ -1491,7 +1492,7 @@ router.get('/systems/happiness', async (req, res, next) => {
 router.get('/tick', async (req, res, next) => {
   try {
     let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v5/ticks`,
+      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/ticks`,
       qs: {
         timeMin: req.query.timeMin,
         timeMax: req.query.timeMax

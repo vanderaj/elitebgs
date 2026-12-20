@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/ebgs/v5/factions": {
+    "/ebgs/v6/factions": {
         parameters: {
             query?: never;
             header?: never;
@@ -24,7 +24,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/ebgs/v5/systems": {
+    "/ebgs/v6/systems": {
         parameters: {
             query?: never;
             header?: never;
@@ -44,7 +44,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/ebgs/v5/stations": {
+    "/ebgs/v6/stations": {
         parameters: {
             query?: never;
             header?: never;
@@ -64,7 +64,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/ebgs/v5/ticks": {
+    "/ebgs/v6/ticks": {
         parameters: {
             query?: never;
             header?: never;
@@ -629,6 +629,8 @@ export interface components {
     };
     requestBodies: never;
     headers: {
+        /** @description The full version of the API that served the response, such as `6.0.0` (Semantic Versioning; the same as `info.version` in this document). */
+        "API-Version": string;
         /** @description Remaining quota and seconds until it resets, for example `"api"; r=297; t=42` (IETF draft-ietf-httpapi-ratelimit-headers-08). */
         RateLimit: string;
         /** @description The limit that applies, for example `"api"; q=300; w=60` (300 requests per 60 seconds per client IP). */
@@ -691,6 +693,7 @@ export interface operations {
             /** @description A page of factions. */
             200: {
                 headers: {
+                    "API-Version": components["headers"]["API-Version"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -777,6 +780,7 @@ export interface operations {
             /** @description A page of systems. */
             200: {
                 headers: {
+                    "API-Version": components["headers"]["API-Version"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -829,6 +833,7 @@ export interface operations {
             /** @description A page of stations. */
             200: {
                 headers: {
+                    "API-Version": components["headers"]["API-Version"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -857,6 +862,7 @@ export interface operations {
             /** @description Ticks, newest first. */
             200: {
                 headers: {
+                    "API-Version": components["headers"]["API-Version"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -880,6 +886,7 @@ export interface operations {
             /** @description All maps. */
             200: {
                 headers: {
+                    "API-Version": components["headers"]["API-Version"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -903,6 +910,7 @@ export interface operations {
             /** @description One map. */
             200: {
                 headers: {
+                    "API-Version": components["headers"]["API-Version"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -935,6 +943,7 @@ export interface operations {
             /** @description The chart. */
             200: {
                 headers: {
+                    "API-Version": components["headers"]["API-Version"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -969,6 +978,7 @@ export interface operations {
             /** @description The chart. */
             200: {
                 headers: {
+                    "API-Version": components["headers"]["API-Version"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -999,6 +1009,7 @@ export interface operations {
             /** @description The chart. */
             200: {
                 headers: {
+                    "API-Version": components["headers"]["API-Version"];
                     [name: string]: unknown;
                 };
                 content: {

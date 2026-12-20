@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+description: >-
+  The full version of the API that served the response, such as `6.0.0`
+  (Semantic Versioning; the same as `info.version` in this document).
+schema: { type: string, pattern: '^\d+\.\d+\.\d+$' }

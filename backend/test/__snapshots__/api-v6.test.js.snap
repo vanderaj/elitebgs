@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`GET /api/ebgs/v5/factions > beginsWith 1`] = `
+exports[`GET /api/ebgs/v6/factions > beginsWith 1`] = `
 {
   "body": {
     "docs": [
@@ -43,7 +43,7 @@ exports[`GET /api/ebgs/v5/factions > beginsWith 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by activeState 1`] = `
+exports[`GET /api/ebgs/v6/factions > by activeState 1`] = `
 {
   "body": {
     "docs": [
@@ -253,7 +253,7 @@ exports[`GET /api/ebgs/v5/factions > by activeState 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
+exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
 {
   "body": {
     "docs": [
@@ -587,7 +587,7 @@ exports[`GET /api/ebgs/v5/factions > by allegiance 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by government 1`] = `
+exports[`GET /api/ebgs/v6/factions > by government 1`] = `
 {
   "body": {
     "docs": [
@@ -892,7 +892,7 @@ exports[`GET /api/ebgs/v5/factions > by government 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by id 1`] = `
+exports[`GET /api/ebgs/v6/factions > by id 1`] = `
 {
   "body": {
     "docs": [
@@ -935,7 +935,7 @@ exports[`GET /api/ebgs/v5/factions > by id 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by name 1`] = `
+exports[`GET /api/ebgs/v6/factions > by name 1`] = `
 {
   "body": {
     "docs": [
@@ -978,7 +978,7 @@ exports[`GET /api/ebgs/v5/factions > by name 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by name, different case 1`] = `
+exports[`GET /api/ebgs/v6/factions > by name, different case 1`] = `
 {
   "body": {
     "docs": [
@@ -1021,7 +1021,7 @@ exports[`GET /api/ebgs/v5/factions > by name, different case 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
+exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
 {
   "body": {
     "docs": [
@@ -1160,19 +1160,6 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
             "active_states": [],
             "conflicts": [],
             "happiness": "$faction_happinessband2;",
-            "influence": 0.353299,
-            "pending_states": [],
-            "recovering_states": [],
-            "state": "none",
-            "system_id": "6b26f235864ee4e985ee26cb",
-            "system_name": "Wolf 629",
-            "system_name_lower": "wolf 629",
-            "updated_at": "2026-12-19T20:55:17.000Z",
-          },
-          {
-            "active_states": [],
-            "conflicts": [],
-            "happiness": "$faction_happinessband2;",
             "influence": 0.155311,
             "pending_states": [],
             "recovering_states": [],
@@ -1181,6 +1168,19 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
             "system_name": "Shinrarta Dezhra",
             "system_name_lower": "shinrarta dezhra",
             "updated_at": "2026-12-19T20:51:43.000Z",
+          },
+          {
+            "active_states": [],
+            "conflicts": [],
+            "happiness": "$faction_happinessband2;",
+            "influence": 0.353299,
+            "pending_states": [],
+            "recovering_states": [],
+            "state": "none",
+            "system_id": "6b26f235864ee4e985ee26cb",
+            "system_name": "Wolf 629",
+            "system_name_lower": "wolf 629",
+            "updated_at": "2026-12-19T20:55:17.000Z",
           },
         ],
         "government": "democracy",
@@ -1393,7 +1393,7 @@ exports[`GET /api/ebgs/v5/factions > by pendingState 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by recoveringState 1`] = `
+exports[`GET /api/ebgs/v6/factions > by recoveringState 1`] = `
 {
   "body": {
     "docs": [
@@ -1614,7 +1614,7 @@ exports[`GET /api/ebgs/v5/factions > by recoveringState 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by system 1`] = `
+exports[`GET /api/ebgs/v6/factions > by system 1`] = `
 {
   "body": {
     "docs": [
@@ -1757,19 +1757,6 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
             "active_states": [],
             "conflicts": [],
             "happiness": "$faction_happinessband2;",
-            "influence": 0.353299,
-            "pending_states": [],
-            "recovering_states": [],
-            "state": "none",
-            "system_id": "6b26f235864ee4e985ee26cb",
-            "system_name": "Wolf 629",
-            "system_name_lower": "wolf 629",
-            "updated_at": "2026-12-19T20:55:17.000Z",
-          },
-          {
-            "active_states": [],
-            "conflicts": [],
-            "happiness": "$faction_happinessband2;",
             "influence": 0.155311,
             "pending_states": [],
             "recovering_states": [],
@@ -1778,6 +1765,19 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
             "system_name": "Shinrarta Dezhra",
             "system_name_lower": "shinrarta dezhra",
             "updated_at": "2026-12-19T20:51:43.000Z",
+          },
+          {
+            "active_states": [],
+            "conflicts": [],
+            "happiness": "$faction_happinessband2;",
+            "influence": 0.353299,
+            "pending_states": [],
+            "recovering_states": [],
+            "state": "none",
+            "system_id": "6b26f235864ee4e985ee26cb",
+            "system_name": "Wolf 629",
+            "system_name_lower": "wolf 629",
+            "updated_at": "2026-12-19T20:55:17.000Z",
           },
         ],
         "government": "democracy",
@@ -1984,7 +1984,7 @@ exports[`GET /api/ebgs/v5/factions > by system 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > by systemId 1`] = `
+exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
 {
   "body": {
     "docs": [
@@ -2127,19 +2127,6 @@ exports[`GET /api/ebgs/v5/factions > by systemId 1`] = `
             "active_states": [],
             "conflicts": [],
             "happiness": "$faction_happinessband2;",
-            "influence": 0.353299,
-            "pending_states": [],
-            "recovering_states": [],
-            "state": "none",
-            "system_id": "6b26f235864ee4e985ee26cb",
-            "system_name": "Wolf 629",
-            "system_name_lower": "wolf 629",
-            "updated_at": "2026-12-19T20:55:17.000Z",
-          },
-          {
-            "active_states": [],
-            "conflicts": [],
-            "happiness": "$faction_happinessband2;",
             "influence": 0.155311,
             "pending_states": [],
             "recovering_states": [],
@@ -2148,6 +2135,19 @@ exports[`GET /api/ebgs/v5/factions > by systemId 1`] = `
             "system_name": "Shinrarta Dezhra",
             "system_name_lower": "shinrarta dezhra",
             "updated_at": "2026-12-19T20:51:43.000Z",
+          },
+          {
+            "active_states": [],
+            "conflicts": [],
+            "happiness": "$faction_happinessband2;",
+            "influence": 0.353299,
+            "pending_states": [],
+            "recovering_states": [],
+            "state": "none",
+            "system_id": "6b26f235864ee4e985ee26cb",
+            "system_name": "Wolf 629",
+            "system_name_lower": "wolf 629",
+            "updated_at": "2026-12-19T20:55:17.000Z",
           },
         ],
         "government": "democracy",
@@ -2354,7 +2354,7 @@ exports[`GET /api/ebgs/v5/factions > by systemId 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > count 1`] = `
+exports[`GET /api/ebgs/v6/factions > count 1`] = `
 {
   "body": {
     "docs": [
@@ -2406,19 +2406,6 @@ exports[`GET /api/ebgs/v5/factions > count 1`] = `
             "active_states": [],
             "conflicts": [],
             "happiness": "$faction_happinessband2;",
-            "influence": 0.353299,
-            "pending_states": [],
-            "recovering_states": [],
-            "state": "none",
-            "system_id": "6b26f235864ee4e985ee26cb",
-            "system_name": "Wolf 629",
-            "system_name_lower": "wolf 629",
-            "updated_at": "2026-12-19T20:55:17.000Z",
-          },
-          {
-            "active_states": [],
-            "conflicts": [],
-            "happiness": "$faction_happinessband2;",
             "influence": 0.155311,
             "pending_states": [],
             "recovering_states": [],
@@ -2427,6 +2414,19 @@ exports[`GET /api/ebgs/v5/factions > count 1`] = `
             "system_name": "Shinrarta Dezhra",
             "system_name_lower": "shinrarta dezhra",
             "updated_at": "2026-12-19T20:51:43.000Z",
+          },
+          {
+            "active_states": [],
+            "conflicts": [],
+            "happiness": "$faction_happinessband2;",
+            "influence": 0.353299,
+            "pending_states": [],
+            "recovering_states": [],
+            "state": "none",
+            "system_id": "6b26f235864ee4e985ee26cb",
+            "system_name": "Wolf 629",
+            "system_name_lower": "wolf 629",
+            "updated_at": "2026-12-19T20:55:17.000Z",
           },
         ],
         "government": "democracy",
@@ -2500,13 +2500,13 @@ exports[`GET /api/ebgs/v5/factions > count 1`] = `
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
               {
-                "name": "Wolf 629",
-                "name_lower": "wolf 629",
+                "name": "Shinrarta Dezhra",
+                "name_lower": "shinrarta dezhra",
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
               {
-                "name": "Shinrarta Dezhra",
-                "name_lower": "shinrarta dezhra",
+                "name": "Wolf 629",
+                "name_lower": "wolf 629",
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
             ],
@@ -2533,17 +2533,12 @@ exports[`GET /api/ebgs/v5/factions > count 1`] = `
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
               {
-                "name": "Wolf 629",
-                "name_lower": "wolf 629",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-              {
                 "name": "Shinrarta Dezhra",
                 "name_lower": "shinrarta dezhra",
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
             ],
-            "updated_at": "2026-12-19T20:37:25.000Z",
+            "updated_at": "2026-12-19T20:34:43.000Z",
             "updated_by": "EDDN",
           },
           {
@@ -2563,6 +2558,11 @@ exports[`GET /api/ebgs/v5/factions > count 1`] = `
               {
                 "name": "Arque",
                 "name_lower": "arque",
+                "system_id": "6b26f235864ee4e985ee26cb",
+              },
+              {
+                "name": "Shinrarta Dezhra",
+                "name_lower": "shinrarta dezhra",
                 "system_id": "6b26f235864ee4e985ee26cb",
               },
               {
@@ -2594,7 +2594,7 @@ exports[`GET /api/ebgs/v5/factions > count 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > count over the limit 1`] = `
+exports[`GET /api/ebgs/v6/factions > count over the limit 1`] = `
 {
   "body": {
     "error": {},
@@ -2604,7 +2604,7 @@ exports[`GET /api/ebgs/v5/factions > count over the limit 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > history for one system only 1`] = `
+exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
 {
   "body": {
     "docs": [
@@ -2840,19 +2840,6 @@ exports[`GET /api/ebgs/v5/factions > history for one system only 1`] = `
             "active_states": [],
             "conflicts": [],
             "happiness": "$faction_happinessband2;",
-            "influence": 0.353299,
-            "pending_states": [],
-            "recovering_states": [],
-            "state": "none",
-            "system_id": "6b26f235864ee4e985ee26cb",
-            "system_name": "Wolf 629",
-            "system_name_lower": "wolf 629",
-            "updated_at": "2026-12-19T20:55:17.000Z",
-          },
-          {
-            "active_states": [],
-            "conflicts": [],
-            "happiness": "$faction_happinessband2;",
             "influence": 0.155311,
             "pending_states": [],
             "recovering_states": [],
@@ -2861,6 +2848,19 @@ exports[`GET /api/ebgs/v5/factions > history for one system only 1`] = `
             "system_name": "Shinrarta Dezhra",
             "system_name_lower": "shinrarta dezhra",
             "updated_at": "2026-12-19T20:51:43.000Z",
+          },
+          {
+            "active_states": [],
+            "conflicts": [],
+            "happiness": "$faction_happinessband2;",
+            "influence": 0.353299,
+            "pending_states": [],
+            "recovering_states": [],
+            "state": "none",
+            "system_id": "6b26f235864ee4e985ee26cb",
+            "system_name": "Wolf 629",
+            "system_name_lower": "wolf 629",
+            "updated_at": "2026-12-19T20:55:17.000Z",
           },
         ],
         "government": "democracy",
@@ -3359,7 +3359,7 @@ exports[`GET /api/ebgs/v5/factions > history for one system only 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > history window 1`] = `
+exports[`GET /api/ebgs/v6/factions > history window 1`] = `
 {
   "body": {
     "docs": [
@@ -3411,19 +3411,6 @@ exports[`GET /api/ebgs/v5/factions > history window 1`] = `
             "active_states": [],
             "conflicts": [],
             "happiness": "$faction_happinessband2;",
-            "influence": 0.353299,
-            "pending_states": [],
-            "recovering_states": [],
-            "state": "none",
-            "system_id": "6b26f235864ee4e985ee26cb",
-            "system_name": "Wolf 629",
-            "system_name_lower": "wolf 629",
-            "updated_at": "2026-12-19T20:55:17.000Z",
-          },
-          {
-            "active_states": [],
-            "conflicts": [],
-            "happiness": "$faction_happinessband2;",
             "influence": 0.155311,
             "pending_states": [],
             "recovering_states": [],
@@ -3432,6 +3419,19 @@ exports[`GET /api/ebgs/v5/factions > history window 1`] = `
             "system_name": "Shinrarta Dezhra",
             "system_name_lower": "shinrarta dezhra",
             "updated_at": "2026-12-19T20:51:43.000Z",
+          },
+          {
+            "active_states": [],
+            "conflicts": [],
+            "happiness": "$faction_happinessband2;",
+            "influence": 0.353299,
+            "pending_states": [],
+            "recovering_states": [],
+            "state": "none",
+            "system_id": "6b26f235864ee4e985ee26cb",
+            "system_name": "Wolf 629",
+            "system_name_lower": "wolf 629",
+            "updated_at": "2026-12-19T20:55:17.000Z",
           },
         ],
         "government": "democracy",
@@ -3505,6 +3505,11 @@ exports[`GET /api/ebgs/v5/factions > history window 1`] = `
                 "system_id": "6b26f235864ee4e985ee26cb",
               },
               {
+                "name": "Shinrarta Dezhra",
+                "name_lower": "shinrarta dezhra",
+                "system_id": "6b26f235864ee4e985ee26cb",
+              },
+              {
                 "name": "Wolf 629",
                 "name_lower": "wolf 629",
                 "system_id": "6b26f235864ee4e985ee26cb",
@@ -3533,17 +3538,12 @@ exports[`GET /api/ebgs/v5/factions > history window 1`] = `
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
               {
-                "name": "Wolf 629",
-                "name_lower": "wolf 629",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-              {
                 "name": "Shinrarta Dezhra",
                 "name_lower": "shinrarta dezhra",
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
             ],
-            "updated_at": "2026-12-19T20:37:25.000Z",
+            "updated_at": "2026-12-19T20:34:43.000Z",
             "updated_by": "EDDN",
           },
           {
@@ -3566,13 +3566,13 @@ exports[`GET /api/ebgs/v5/factions > history window 1`] = `
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
               {
-                "name": "Wolf 629",
-                "name_lower": "wolf 629",
+                "name": "Shinrarta Dezhra",
+                "name_lower": "shinrarta dezhra",
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
               {
-                "name": "Shinrarta Dezhra",
-                "name_lower": "shinrarta dezhra",
+                "name": "Wolf 629",
+                "name_lower": "wolf 629",
                 "system_id": "6b26f234864ee4e985ee26bc",
               },
             ],
@@ -3599,7 +3599,7 @@ exports[`GET /api/ebgs/v5/factions > history window 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > influence out of range 1`] = `
+exports[`GET /api/ebgs/v6/factions > influence out of range 1`] = `
 {
   "body": {
     "error": {},
@@ -3609,7 +3609,7 @@ exports[`GET /api/ebgs/v5/factions > influence out of range 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
+exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
 {
   "body": {
     "docs": [
@@ -3914,7 +3914,7 @@ exports[`GET /api/ebgs/v5/factions > influence range 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > influenceLT alone 1`] = `
+exports[`GET /api/ebgs/v6/factions > influenceLT alone 1`] = `
 {
   "body": {
     "docs": [
@@ -4061,7 +4061,7 @@ exports[`GET /api/ebgs/v5/factions > influenceLT alone 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > invalid id 1`] = `
+exports[`GET /api/ebgs/v6/factions > invalid id 1`] = `
 {
   "body": {
     "error": {},
@@ -4071,7 +4071,7 @@ exports[`GET /api/ebgs/v5/factions > invalid id 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > minimal 1`] = `
+exports[`GET /api/ebgs/v6/factions > minimal 1`] = `
 {
   "body": {
     "docs": [
@@ -4099,7 +4099,7 @@ exports[`GET /api/ebgs/v5/factions > minimal 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > minimal with history 1`] = `
+exports[`GET /api/ebgs/v6/factions > minimal with history 1`] = `
 {
   "body": {
     "error": {},
@@ -4109,7 +4109,7 @@ exports[`GET /api/ebgs/v5/factions > minimal with history 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > no match 1`] = `
+exports[`GET /api/ebgs/v6/factions > no match 1`] = `
 {
   "body": {
     "docs": [],
@@ -4127,7 +4127,7 @@ exports[`GET /api/ebgs/v5/factions > no match 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > no parameters 1`] = `
+exports[`GET /api/ebgs/v6/factions > no parameters 1`] = `
 {
   "body": {
     "error": {},
@@ -4137,7 +4137,7 @@ exports[`GET /api/ebgs/v5/factions > no parameters 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > operator injection in name 1`] = `
+exports[`GET /api/ebgs/v6/factions > operator injection in name 1`] = `
 {
   "body": {
     "error": {},
@@ -4147,7 +4147,7 @@ exports[`GET /api/ebgs/v5/factions > operator injection in name 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > page 2 1`] = `
+exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
 {
   "body": {
     "docs": [
@@ -4450,7 +4450,7 @@ exports[`GET /api/ebgs/v5/factions > page 2 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > page is not a number 1`] = `
+exports[`GET /api/ebgs/v6/factions > page is not a number 1`] = `
 {
   "body": {
     "error": {},
@@ -4460,7 +4460,7 @@ exports[`GET /api/ebgs/v5/factions > page is not a number 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > state and influence in the same system 1`] = `
+exports[`GET /api/ebgs/v6/factions > state and influence in the same system 1`] = `
 {
   "body": {
     "docs": [
@@ -4670,7 +4670,7 @@ exports[`GET /api/ebgs/v5/factions > state and influence in the same system 1`] 
 }
 `;
 
-exports[`GET /api/ebgs/v5/factions > systemDetails 1`] = `
+exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
 {
   "body": {
     "docs": [
@@ -4849,6 +4849,79 @@ exports[`GET /api/ebgs/v5/factions > systemDetails 1`] = `
             "active_states": [],
             "conflicts": [],
             "happiness": "$faction_happinessband2;",
+            "influence": 0.155311,
+            "pending_states": [],
+            "recovering_states": [],
+            "state": "boom",
+            "system_details": {
+              "__v": 0,
+              "_id": "6b26f234864ee4e985ee26bc",
+              "allegiance": "pilotsfederation",
+              "conflicts": [],
+              "controlling_minor_faction": "pilots' federation local branch",
+              "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
+              "controlling_minor_faction_id": null,
+              "factions": [
+                {
+                  "faction_id": "6b26f234864ee4e985ee26bd",
+                  "name": "Fire Lotus Coalition",
+                  "name_lower": "fire lotus coalition",
+                },
+                {
+                  "faction_id": "6b26f234864ee4e985ee26be",
+                  "name": "Sorbago Mastopolos Mining Inc",
+                  "name_lower": "sorbago mastopolos mining inc",
+                },
+                {
+                  "faction_id": "6b26f234864ee4e985ee26c0",
+                  "name": "LTT 4487 Industry",
+                  "name_lower": "ltt 4487 industry",
+                },
+                {
+                  "faction_id": "6b26f234864ee4e985ee26bf",
+                  "name": "Future of Arro Naga",
+                  "name_lower": "future of arro naga",
+                },
+                {
+                  "faction_id": "6b26f234864ee4e985ee26a7",
+                  "name": "The Dark Wheel",
+                  "name_lower": "the dark wheel",
+                },
+                {
+                  "faction_id": "6b26f234864ee4e985ee26c1",
+                  "name": "Gallant Investment Brokers",
+                  "name_lower": "gallant investment brokers",
+                },
+                {
+                  "faction_id": "6b26f234864ee4e985ee26c2",
+                  "name": "Los Chupacabras",
+                  "name_lower": "los chupacabras",
+                },
+              ],
+              "government": "$government_democracy;",
+              "name": "Shinrarta Dezhra",
+              "name_aliases": [],
+              "name_lower": "shinrarta dezhra",
+              "population": 85287324,
+              "primary_economy": "$economy_hightech;",
+              "secondary_economy": "$economy_industrial;",
+              "security": "$system_security_high;",
+              "state": "none",
+              "system_address": "3932277478106",
+              "updated_at": "2026-12-19T21:01:46.000Z",
+              "x": 55.71875,
+              "y": 17.59375,
+              "z": 27.15625,
+            },
+            "system_id": "6b26f234864ee4e985ee26bc",
+            "system_name": "Shinrarta Dezhra",
+            "system_name_lower": "shinrarta dezhra",
+            "updated_at": "2026-12-19T20:51:43.000Z",
+          },
+          {
+            "active_states": [],
+            "conflicts": [],
+            "happiness": "$faction_happinessband2;",
             "influence": 0.353299,
             "pending_states": [],
             "recovering_states": [],
@@ -4941,79 +5014,6 @@ exports[`GET /api/ebgs/v5/factions > systemDetails 1`] = `
             "system_name_lower": "wolf 629",
             "updated_at": "2026-12-19T20:55:17.000Z",
           },
-          {
-            "active_states": [],
-            "conflicts": [],
-            "happiness": "$faction_happinessband2;",
-            "influence": 0.155311,
-            "pending_states": [],
-            "recovering_states": [],
-            "state": "boom",
-            "system_details": {
-              "__v": 0,
-              "_id": "6b26f234864ee4e985ee26bc",
-              "allegiance": "pilotsfederation",
-              "conflicts": [],
-              "controlling_minor_faction": "pilots' federation local branch",
-              "controlling_minor_faction_cased": "Pilots' Federation Local Branch",
-              "controlling_minor_faction_id": null,
-              "factions": [
-                {
-                  "faction_id": "6b26f234864ee4e985ee26bd",
-                  "name": "Fire Lotus Coalition",
-                  "name_lower": "fire lotus coalition",
-                },
-                {
-                  "faction_id": "6b26f234864ee4e985ee26be",
-                  "name": "Sorbago Mastopolos Mining Inc",
-                  "name_lower": "sorbago mastopolos mining inc",
-                },
-                {
-                  "faction_id": "6b26f234864ee4e985ee26c0",
-                  "name": "LTT 4487 Industry",
-                  "name_lower": "ltt 4487 industry",
-                },
-                {
-                  "faction_id": "6b26f234864ee4e985ee26bf",
-                  "name": "Future of Arro Naga",
-                  "name_lower": "future of arro naga",
-                },
-                {
-                  "faction_id": "6b26f234864ee4e985ee26a7",
-                  "name": "The Dark Wheel",
-                  "name_lower": "the dark wheel",
-                },
-                {
-                  "faction_id": "6b26f234864ee4e985ee26c1",
-                  "name": "Gallant Investment Brokers",
-                  "name_lower": "gallant investment brokers",
-                },
-                {
-                  "faction_id": "6b26f234864ee4e985ee26c2",
-                  "name": "Los Chupacabras",
-                  "name_lower": "los chupacabras",
-                },
-              ],
-              "government": "$government_democracy;",
-              "name": "Shinrarta Dezhra",
-              "name_aliases": [],
-              "name_lower": "shinrarta dezhra",
-              "population": 85287324,
-              "primary_economy": "$economy_hightech;",
-              "secondary_economy": "$economy_industrial;",
-              "security": "$system_security_high;",
-              "state": "none",
-              "system_address": "3932277478106",
-              "updated_at": "2026-12-19T21:01:46.000Z",
-              "x": 55.71875,
-              "y": 17.59375,
-              "z": 27.15625,
-            },
-            "system_id": "6b26f234864ee4e985ee26bc",
-            "system_name": "Shinrarta Dezhra",
-            "system_name_lower": "shinrarta dezhra",
-            "updated_at": "2026-12-19T20:51:43.000Z",
-          },
         ],
         "government": "democracy",
         "name": "The Dark Wheel",
@@ -5035,7 +5035,7 @@ exports[`GET /api/ebgs/v5/factions > systemDetails 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > beginsWith 1`] = `
+exports[`GET /api/ebgs/v6/stations > beginsWith 1`] = `
 {
   "body": {
     "docs": [
@@ -5103,7 +5103,7 @@ exports[`GET /api/ebgs/v5/stations > beginsWith 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
+exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
 {
   "body": {
     "docs": [
@@ -6492,7 +6492,7 @@ exports[`GET /api/ebgs/v5/stations > by allegiance 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > by economy 1`] = `
+exports[`GET /api/ebgs/v6/stations > by economy 1`] = `
 {
   "body": {
     "docs": [
@@ -6605,7 +6605,7 @@ exports[`GET /api/ebgs/v5/stations > by economy 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > by government 1`] = `
+exports[`GET /api/ebgs/v6/stations > by government 1`] = `
 {
   "body": {
     "docs": [
@@ -7982,7 +7982,7 @@ exports[`GET /api/ebgs/v5/stations > by government 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > by id 1`] = `
+exports[`GET /api/ebgs/v6/stations > by id 1`] = `
 {
   "body": {
     "docs": [
@@ -8050,7 +8050,7 @@ exports[`GET /api/ebgs/v5/stations > by id 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > by name 1`] = `
+exports[`GET /api/ebgs/v6/stations > by name 1`] = `
 {
   "body": {
     "docs": [
@@ -8118,7 +8118,7 @@ exports[`GET /api/ebgs/v5/stations > by name 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > by state 1`] = `
+exports[`GET /api/ebgs/v6/stations > by state 1`] = `
 {
   "body": {
     "docs": [
@@ -9471,7 +9471,7 @@ exports[`GET /api/ebgs/v5/stations > by state 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > by system 1`] = `
+exports[`GET /api/ebgs/v6/stations > by system 1`] = `
 {
   "body": {
     "docs": [
@@ -9688,7 +9688,7 @@ exports[`GET /api/ebgs/v5/stations > by system 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > by systemId 1`] = `
+exports[`GET /api/ebgs/v6/stations > by systemId 1`] = `
 {
   "body": {
     "docs": [
@@ -9905,7 +9905,7 @@ exports[`GET /api/ebgs/v5/stations > by systemId 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > by type 1`] = `
+exports[`GET /api/ebgs/v6/stations > by type 1`] = `
 {
   "body": {
     "docs": [
@@ -10018,7 +10018,7 @@ exports[`GET /api/ebgs/v5/stations > by type 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > count 1`] = `
+exports[`GET /api/ebgs/v6/stations > count 1`] = `
 {
   "body": {
     "docs": [
@@ -10123,7 +10123,7 @@ exports[`GET /api/ebgs/v5/stations > count 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > history window 1`] = `
+exports[`GET /api/ebgs/v6/stations > history window 1`] = `
 {
   "body": {
     "docs": [
@@ -10228,7 +10228,7 @@ exports[`GET /api/ebgs/v5/stations > history window 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > invalid id 1`] = `
+exports[`GET /api/ebgs/v6/stations > invalid id 1`] = `
 {
   "body": {
     "error": {},
@@ -10238,7 +10238,7 @@ exports[`GET /api/ebgs/v5/stations > invalid id 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > no match 1`] = `
+exports[`GET /api/ebgs/v6/stations > no match 1`] = `
 {
   "body": {
     "docs": [],
@@ -10256,7 +10256,7 @@ exports[`GET /api/ebgs/v5/stations > no match 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/stations > no parameters 1`] = `
+exports[`GET /api/ebgs/v6/stations > no parameters 1`] = `
 {
   "body": {
     "error": {},
@@ -10266,7 +10266,7 @@ exports[`GET /api/ebgs/v5/stations > no parameters 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > beginsWith 1`] = `
+exports[`GET /api/ebgs/v6/systems > beginsWith 1`] = `
 {
   "body": {
     "docs": [
@@ -10345,7 +10345,7 @@ exports[`GET /api/ebgs/v5/systems > beginsWith 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by activeState 1`] = `
+exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
 {
   "body": {
     "docs": [
@@ -10649,7 +10649,7 @@ exports[`GET /api/ebgs/v5/systems > by activeState 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by allegiance 1`] = `
+exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
 {
   "body": {
     "docs": [
@@ -11075,7 +11075,7 @@ exports[`GET /api/ebgs/v5/systems > by allegiance 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by faction 1`] = `
+exports[`GET /api/ebgs/v6/systems > by faction 1`] = `
 {
   "body": {
     "docs": [
@@ -11154,7 +11154,7 @@ exports[`GET /api/ebgs/v5/systems > by faction 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by faction id, controlling only 1`] = `
+exports[`GET /api/ebgs/v6/systems > by faction id, controlling only 1`] = `
 {
   "body": {
     "docs": [
@@ -11233,7 +11233,7 @@ exports[`GET /api/ebgs/v5/systems > by faction id, controlling only 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by faction, controlling only 1`] = `
+exports[`GET /api/ebgs/v6/systems > by faction, controlling only 1`] = `
 {
   "body": {
     "docs": [
@@ -11312,7 +11312,7 @@ exports[`GET /api/ebgs/v5/systems > by faction, controlling only 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by factionAllegiance 1`] = `
+exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
 {
   "body": {
     "docs": [
@@ -11944,7 +11944,7 @@ exports[`GET /api/ebgs/v5/systems > by factionAllegiance 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by factionGovernment 1`] = `
+exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
 {
   "body": {
     "docs": [
@@ -12648,7 +12648,7 @@ exports[`GET /api/ebgs/v5/systems > by factionGovernment 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by government 1`] = `
+exports[`GET /api/ebgs/v6/systems > by government 1`] = `
 {
   "body": {
     "docs": [
@@ -13213,7 +13213,7 @@ exports[`GET /api/ebgs/v5/systems > by government 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by id 1`] = `
+exports[`GET /api/ebgs/v6/systems > by id 1`] = `
 {
   "body": {
     "docs": [
@@ -13292,7 +13292,7 @@ exports[`GET /api/ebgs/v5/systems > by id 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by name 1`] = `
+exports[`GET /api/ebgs/v6/systems > by name 1`] = `
 {
   "body": {
     "docs": [
@@ -13371,7 +13371,7 @@ exports[`GET /api/ebgs/v5/systems > by name 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by name, different case 1`] = `
+exports[`GET /api/ebgs/v6/systems > by name, different case 1`] = `
 {
   "body": {
     "docs": [
@@ -13450,7 +13450,7 @@ exports[`GET /api/ebgs/v5/systems > by name, different case 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by pendingState 1`] = `
+exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
 {
   "body": {
     "docs": [
@@ -14213,7 +14213,7 @@ exports[`GET /api/ebgs/v5/systems > by pendingState 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
+exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
 {
   "body": {
     "docs": [
@@ -14764,7 +14764,7 @@ exports[`GET /api/ebgs/v5/systems > by primaryEconomy 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by recoveringState 1`] = `
+exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
 {
   "body": {
     "docs": [
@@ -15271,7 +15271,7 @@ exports[`GET /api/ebgs/v5/systems > by recoveringState 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by secondaryEconomy 1`] = `
+exports[`GET /api/ebgs/v6/systems > by secondaryEconomy 1`] = `
 {
   "body": {
     "docs": [
@@ -15405,7 +15405,7 @@ exports[`GET /api/ebgs/v5/systems > by secondaryEconomy 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by security 1`] = `
+exports[`GET /api/ebgs/v6/systems > by security 1`] = `
 {
   "body": {
     "docs": [
@@ -16037,7 +16037,7 @@ exports[`GET /api/ebgs/v5/systems > by security 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > by state 1`] = `
+exports[`GET /api/ebgs/v6/systems > by state 1`] = `
 {
   "body": {
     "docs": [
@@ -16729,7 +16729,7 @@ exports[`GET /api/ebgs/v5/systems > by state 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > count 1`] = `
+exports[`GET /api/ebgs/v6/systems > count 1`] = `
 {
   "body": {
     "docs": [
@@ -16862,7 +16862,7 @@ exports[`GET /api/ebgs/v5/systems > count 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > factionDetails 1`] = `
+exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
 {
   "body": {
     "docs": [
@@ -17319,7 +17319,7 @@ exports[`GET /api/ebgs/v5/systems > factionDetails 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > factionHistory with count 1`] = `
+exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
 {
   "body": {
     "docs": [
@@ -17629,7 +17629,7 @@ exports[`GET /api/ebgs/v5/systems > factionHistory with count 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > history window 1`] = `
+exports[`GET /api/ebgs/v6/systems > history window 1`] = `
 {
   "body": {
     "docs": [
@@ -17762,7 +17762,7 @@ exports[`GET /api/ebgs/v5/systems > history window 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > influence range 1`] = `
+exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
 {
   "body": {
     "docs": [
@@ -18527,7 +18527,7 @@ exports[`GET /api/ebgs/v5/systems > influence range 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > invalid id 1`] = `
+exports[`GET /api/ebgs/v6/systems > invalid id 1`] = `
 {
   "body": {
     "error": {},
@@ -18537,7 +18537,7 @@ exports[`GET /api/ebgs/v5/systems > invalid id 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > minimal 1`] = `
+exports[`GET /api/ebgs/v6/systems > minimal 1`] = `
 {
   "body": {
     "docs": [
@@ -18578,7 +18578,7 @@ exports[`GET /api/ebgs/v5/systems > minimal 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > minimal with history 1`] = `
+exports[`GET /api/ebgs/v6/systems > minimal with history 1`] = `
 {
   "body": {
     "error": {},
@@ -18588,7 +18588,7 @@ exports[`GET /api/ebgs/v5/systems > minimal with history 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > near a reference system 1`] = `
+exports[`GET /api/ebgs/v6/systems > near a reference system 1`] = `
 {
   "body": {
     "docs": [
@@ -18729,7 +18729,7 @@ exports[`GET /api/ebgs/v5/systems > near a reference system 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > near a reference system id 1`] = `
+exports[`GET /api/ebgs/v6/systems > near a reference system id 1`] = `
 {
   "body": {
     "docs": [
@@ -18870,7 +18870,7 @@ exports[`GET /api/ebgs/v5/systems > near a reference system id 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > no match 1`] = `
+exports[`GET /api/ebgs/v6/systems > no match 1`] = `
 {
   "body": {
     "docs": [],
@@ -18888,7 +18888,7 @@ exports[`GET /api/ebgs/v5/systems > no match 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > no parameters 1`] = `
+exports[`GET /api/ebgs/v6/systems > no parameters 1`] = `
 {
   "body": {
     "error": {},
@@ -18898,7 +18898,7 @@ exports[`GET /api/ebgs/v5/systems > no parameters 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > operator injection in name 1`] = `
+exports[`GET /api/ebgs/v6/systems > operator injection in name 1`] = `
 {
   "body": {
     "error": {},
@@ -18908,7 +18908,7 @@ exports[`GET /api/ebgs/v5/systems > operator injection in name 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > reference distance 1`] = `
+exports[`GET /api/ebgs/v6/systems > reference distance 1`] = `
 {
   "body": {
     "error": {},
@@ -18918,7 +18918,7 @@ exports[`GET /api/ebgs/v5/systems > reference distance 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > reference distance over 30 1`] = `
+exports[`GET /api/ebgs/v6/systems > reference distance over 30 1`] = `
 {
   "body": {
     "error": {},
@@ -18928,7 +18928,7 @@ exports[`GET /api/ebgs/v5/systems > reference distance over 30 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > shell 1`] = `
+exports[`GET /api/ebgs/v6/systems > shell 1`] = `
 {
   "body": {
     "docs": [
@@ -19008,7 +19008,7 @@ exports[`GET /api/ebgs/v5/systems > shell 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > shell wider than 10 1`] = `
+exports[`GET /api/ebgs/v6/systems > shell wider than 10 1`] = `
 {
   "body": {
     "error": {},
@@ -19018,7 +19018,7 @@ exports[`GET /api/ebgs/v5/systems > shell wider than 10 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > sphere 1`] = `
+exports[`GET /api/ebgs/v6/systems > sphere 1`] = `
 {
   "body": {
     "docs": [
@@ -19159,7 +19159,7 @@ exports[`GET /api/ebgs/v5/systems > sphere 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/systems > with conflict 1`] = `
+exports[`GET /api/ebgs/v6/systems > with conflict 1`] = `
 {
   "body": {
     "docs": [
@@ -19305,7 +19305,7 @@ exports[`GET /api/ebgs/v5/systems > with conflict 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/ticks > latest tick 1`] = `
+exports[`GET /api/ebgs/v6/ticks > latest tick 1`] = `
 {
   "body": [
     {
@@ -19318,7 +19318,7 @@ exports[`GET /api/ebgs/v5/ticks > latest tick 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/ticks > timeMin only 1`] = `
+exports[`GET /api/ebgs/v6/ticks > timeMin only 1`] = `
 {
   "body": [
     {
@@ -19361,7 +19361,7 @@ exports[`GET /api/ebgs/v5/ticks > timeMin only 1`] = `
 }
 `;
 
-exports[`GET /api/ebgs/v5/ticks > window 1`] = `
+exports[`GET /api/ebgs/v6/ticks > window 1`] = `
 {
   "body": [
     {

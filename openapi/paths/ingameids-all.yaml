@@ -10,6 +10,8 @@ get:
   tags: [Reference]
   responses:
     "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
       description: All maps.
       content:
         application/json:

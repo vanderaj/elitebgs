@@ -31,12 +31,12 @@ const mutations = {
 }
 const actions = {
   async fetchCurrentTick({ commit }) {
-    let response = await axios.get('/api/ebgs/v5/ticks')
+    let response = await axios.get('/api/ebgs/v6/ticks')
     commit('setCurrentTick', formatTime(response.data[0]))
     return response.data
   },
   async fetchTicks({ commit }, { timeMin, timeMax }) {
-    let response = await axios.get('/api/ebgs/v5/ticks', { params: { timeMin, timeMax } })
+    let response = await axios.get('/api/ebgs/v6/ticks', { params: { timeMin, timeMax } })
     commit('setTicks', response.data.map(formatTime))
     return response.data
   }

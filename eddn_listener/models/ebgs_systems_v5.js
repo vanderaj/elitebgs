@@ -33,7 +33,8 @@ let ebgsSystem = new mongoose.Schema(
     x: Number,
     y: Number,
     z: Number,
-    system_address: { type: String, index: true },
+    // One record per system: concurrent writers must not create two
+    system_address: { type: String, index: true, unique: true },
     population: Number,
     government: { type: String, lowercase: true, index: true },
     allegiance: { type: String, lowercase: true, index: true },

@@ -22,7 +22,8 @@ let ObjectId = mongoose.Schema.Types.ObjectId
 let ebgsFaction = new mongoose.Schema(
   {
     name: String,
-    name_lower: { type: String, lowercase: true, index: true },
+    // One record per faction name: concurrent writers must not create two
+    name_lower: { type: String, lowercase: true, index: true, unique: true },
     updated_at: { type: Date, index: true },
     government: { type: String, lowercase: true, index: true },
     allegiance: { type: String, lowercase: true, index: true },

@@ -49,7 +49,7 @@ npm start --prefix dev_proxy      # browse http://localhost:3010
 
 After bringing things up, check:
 
-- `curl -s localhost:3011/api/ebgs/v5/ticks | head` returns JSON
+- `curl -s localhost:3011/api/ebgs/v6/ticks | head` returns JSON
 - `curl -sI localhost:3010/` returns 200 from the frontend
 - backend logs show Redis connected (if enabled) and no Mongo auth errors
 

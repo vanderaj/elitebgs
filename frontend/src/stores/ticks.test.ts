@@ -26,7 +26,7 @@ describe('ticks store', () => {
 
   it('loads the latest tick from the public API', async () => {
     const fetchMock = vi.fn((request: Request) => {
-      expect(new URL(request.url).pathname).toBe('/api/ebgs/v5/ticks')
+      expect(new URL(request.url).pathname).toBe('/api/ebgs/v6/ticks')
       return Promise.resolve(new Response(JSON.stringify([tick]), { headers: { 'Content-Type': 'application/json' } }))
     })
     vi.stubGlobal('fetch', fetchMock)

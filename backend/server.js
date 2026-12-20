@@ -40,10 +40,10 @@ const frontEnd = require('./routes/front_end')
 
 const redisCache = require('./modules/utilities/rediscache')
 
-const ebgsFactionsV5 = require('./routes/elite_bgs_api/v5/factions')
-const ebgsSystemsV5 = require('./routes/elite_bgs_api/v5/systems')
-const ebgsStationsV5 = require('./routes/elite_bgs_api/v5/stations')
-const tickTimesV5 = require('./routes/elite_bgs_api/v5/tick_times')
+const ebgsFactions = require('./routes/elite_bgs_api/v6/factions')
+const ebgsSystems = require('./routes/elite_bgs_api/v6/systems')
+const ebgsStations = require('./routes/elite_bgs_api/v6/stations')
+const tickTimes = require('./routes/elite_bgs_api/v6/tick_times')
 
 const chartGenerator = require('./routes/chart_generator')
 const ingameIds = require('./routes/ingame_ids')
@@ -110,23 +110,33 @@ const apiLimiter = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false
 })
-app.use('/api', cors(), apiLimiter)
+// Browsers may read these response headers (CORS hides all but a few by default)
+const apiCors = cors({ exposedHeaders: ['API-Version', 'RateLimit', 'RateLimit-Policy', 'Retry-After'] })
+// The full Semantic Version (info.version in the spec); only its major is in the path
+const apiVersion = (req, res, next) => {
+  res.set('API-Version', openapi.version)
+  next()
+}
+app.use('/api', apiCors, apiLimiter, apiVersion)
 
-app.get('/api/ebgs/v5/openapi.json', (req, res) => {
+// The original API (v5) is not served: this fork's API is v6 (see openapi/CHANGELOG.md)
+app.use('/api/ebgs/v5', (req, res) => {
+  res.status(410).json({
+    message: `Version 5 of the Elite BGS API is not served. Use /api/ebgs/v${openapi.major}: see /api/ebgs/v${openapi.major}/docs`
+  })
+})
+
+const v = `/api/ebgs/v${openapi.major}`
+app.get(`${v}/openapi.json`, (req, res) => {
   res.json(openapi.spec)
 })
-// The Swagger 2 document's old address
-app.get('/api/ebgs/v5/api-docs.json', (req, res) => {
-  res.redirect(301, '/api/ebgs/v5/openapi.json')
-})
-
-app.use('/api/ebgs/v5/docs', swaggerUi.serve, swaggerUi.setup(openapi.spec))
+app.use(`${v}/docs`, swaggerUi.serve, swaggerUi.setup(openapi.spec))
 
 const { validateQuery } = openapi
-app.use('/api/ebgs/v5/factions', validateQuery('listFactions'), ebgsFactionsV5)
-app.use('/api/ebgs/v5/systems', validateQuery('listSystems'), ebgsSystemsV5)
-app.use('/api/ebgs/v5/stations', validateQuery('listStations'), ebgsStationsV5)
-app.use('/api/ebgs/v5/ticks', validateQuery('listTicks'), tickTimesV5)
+app.use(`${v}/factions`, validateQuery('listFactions'), ebgsFactions)
+app.use(`${v}/systems`, validateQuery('listSystems'), ebgsSystems)
+app.use(`${v}/stations`, validateQuery('listStations'), ebgsStations)
+app.use(`${v}/ticks`, validateQuery('listTicks'), tickTimes)
 
 app.use('/api/chartgenerator', chartGenerator)
 app.use('/api/ingameids', ingameIds)

@@ -25,7 +25,7 @@ const tick = [{ _id: 't1', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-1
 const user = { _id: 'u1', id: '1', username: 'Cmdr Test', access: 'ADMIN' }
 
 const mockApi = async (page: Page, loggedIn = false) => {
-  await page.route('**/api/ebgs/v5/ticks**', (route) => route.fulfill({ json: tick }))
+  await page.route('**/api/ebgs/v6/ticks**', (route) => route.fulfill({ json: tick }))
   await page.route('**/auth/user', (route) => route.fulfill({ json: loggedIn ? user : {} }))
   await page.route('**/auth/check', (route) => route.fulfill({ json: loggedIn }))
 }

@@ -24,7 +24,7 @@ export const useTicksStore = defineStore('ticks', () => {
 
   // The latest tick (the API answers newest first)
   const loadCurrent = async () => {
-    const { data, response } = await api.GET('/ebgs/v5/ticks').catch(() => ({ data: undefined, response: undefined }))
+    const { data, response } = await api.GET('/ebgs/v6/ticks').catch(() => ({ data: undefined, response: undefined }))
     failed.value = !response?.ok || !data
     current.value = data?.[0] ?? null
   }

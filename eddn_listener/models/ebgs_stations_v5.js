@@ -30,7 +30,8 @@ let ebgsStation = new mongoose.Schema(
         name_lower: String
       }
     ],
-    market_id: { type: String, index: true },
+    // One record per station: concurrent writers must not create two
+    market_id: { type: String, index: true, unique: true },
     type: { type: String, lowercase: true, index: true },
     system: String,
     system_lower: { type: String, lowercase: true, index: true },

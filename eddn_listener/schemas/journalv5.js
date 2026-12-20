@@ -47,20 +47,42 @@ class MessageRejected extends Error {
 
 // Rejections since startup, by reason (shown by the listener's /health endpoint)
 const rejections = {}
+// Messages that failed with an unexpected error (not a rejection); the importer reports it
+const failures = { count: 0 }
 
 module.exports = Journal
 module.exports.MessageRejected = MessageRejected
 module.exports.rejections = rejections
+module.exports.failures = failures
 
 function Journal() {
   // The current time in ms. Tests replace it to replay old messages as if they were live.
   this.now = () => Date.now()
+
+  // Recorded as updated_by in history. The Spansh importer sets 'Spansh'.
+  this.source = 'EDDN'
+  // A trusted source (the Spansh importer) skips the EDDN software checks; the timestamp
+  // check still applies.
+  this.trustedSource = false
 
   this.schemaId = [
     // "http://schemas.elite-markets.net/eddn/journal/1",
     'https://eddn.edcd.io/schemas/journal/1'
     // "https://eddn.edcd.io/schemas/journal/1/test"
   ]
+
+  // Run fn in a transaction. Messages are processed concurrently, so two of them can try
+  // to create the same new system, faction or station; the unique indexes make the second
+  // fail with a duplicate key error, and a retry then finds the record the first created.
+  this.inTransaction = async (fn, attempts = 3) => {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await mongoose.connection.transaction(fn)
+      } catch (err) {
+        if (err?.code !== 11000 || attempt >= attempts) throw err
+      }
+    }
+  }
 
   this.trackSystem = async (message, header) => {
     // Game versions below 4 (or none) come from the separate Legacy galaxy or from
@@ -78,7 +100,13 @@ function Journal() {
         message.Factions = message.Factions.filter((faction) => {
           return nonBGSFactions.indexOf(faction.Name) === -1
         })
-        await mongoose.connection.transaction(async () => {
+        // No BGS without minor factions, nor in systems run from a prison megaship (government
+        // Prison, controlled by e.g. the Independent Detention Foundation). A non-BGS faction in
+        // control is not enough on its own: the Pilots' Federation runs Shinrarta Dezhra.
+        if (message.Factions.length === 0 || message.SystemGovernment.toLowerCase() === '$government_prison;') {
+          throw new MessageRejected('no-bgs-factions', 'System has no BGS factions')
+        }
+        await this.inTransaction(async () => {
           // First get the system from the db which matches the system address
           let system = await ebgsSystemsV5Model
             .findOne({
@@ -100,27 +128,24 @@ function Journal() {
           }
 
           // Get the faction records next
-          let factions = await Promise.all(
-            message.Factions.map(async (messageFaction) => {
-              // First try to get the faction data
-              let factionNameLower = messageFaction.Name.toLowerCase()
-              let faction = await ebgsFactionsV5Model
-                .findOne({
-                  name_lower: factionNameLower
-                })
-                .lean()
-              if (!faction) {
-                // If no faction with the name is found, create a basic faction
-                faction = await this.setFactionRecord(factionNameLower, {
-                  name: messageFaction.Name,
-                  name_lower: factionNameLower,
-                  government: messageFaction.Government,
-                  allegiance: messageFaction.Allegiance
-                })
-              }
-              return faction
-            })
-          )
+          // One at a time: MongoDB doesn't support parallel operations in a transaction, and a
+          // retry started while a sibling is still running fails with ConflictingOperationInProgress
+          let factions = []
+          for (const messageFaction of message.Factions) {
+            // First try to get the faction data
+            let factionNameLower = messageFaction.Name.toLowerCase()
+            let faction = await this.getFactionForSystem(factionNameLower, system._id)
+            if (!faction) {
+              // If no faction with the name is found, create a basic faction
+              faction = await this.setFactionRecord(factionNameLower, {
+                name: messageFaction.Name,
+                name_lower: factionNameLower,
+                government: messageFaction.Government,
+                allegiance: messageFaction.Allegiance
+              })
+            }
+            factions.push(faction)
+          }
 
           // Generate the faction array that needs to be inserted
           let factionArray = message.Factions.map((faction) => {
@@ -199,16 +224,19 @@ function Journal() {
             }
           })
           let returnedSystem = await this.formAndSetSystemRecord(message, system, factionArray, conflictsArray)
-          // The above function returns undefined when an update operation hasn't happened.
+          // The above function returns undefined when the system already has newer data.
+          // Then the message's factions are stale too: updating them from it would remove
+          // factions that have arrived since, or add back ones that have left.
           if (returnedSystem) {
             system = returnedSystem
+            await this.formAndSetFactionRecord(message, factions, stations, system)
           }
-          await this.formAndSetFactionRecord(message, factions, stations, system)
         })
       } catch (err) {
         if (err instanceof MessageRejected) {
           rejections[err.reason] = (rejections[err.reason] ?? 0) + 1
         } else {
+          failures.count++
           bugsnagCaller(err, {
             metaData: {
               message: message
@@ -229,7 +257,7 @@ function Journal() {
             name_lower: service.toLowerCase()
           }
         })
-        await mongoose.connection.transaction(async () => {
+        await this.inTransaction(async () => {
           // First, try to get the system record for this station which matches the system address
           let system = await ebgsSystemsV5Model
             .findOne({
@@ -283,6 +311,7 @@ function Journal() {
         if (err instanceof MessageRejected) {
           rejections[err.reason] = (rejections[err.reason] ?? 0) + 1
         } else {
+          failures.count++
           bugsnagCaller(err, {
             metaData: {
               message: message
@@ -393,7 +422,7 @@ function Journal() {
 
             historyObject = {
               updated_at: message.timestamp,
-              updated_by: 'EDDN',
+              updated_by: this.source,
               government: message.SystemGovernment,
               allegiance: message.SystemAllegiance,
               state: message.SystemFaction.FactionState,
@@ -438,12 +467,14 @@ function Journal() {
     // Check if all the parameters are valid
     if (message && system && factions.length > 0 && stations) {
       // Get all factions from the db which has the current system as a presence system
+      // Names only: a faction that has left is removed with $pull, without reading its presences
       let allFactionsPresentInSystemDB = await ebgsFactionsV5Model
         .find({
           faction_presence: {
             $elemMatch: { system_id: system._id }
           }
         })
+        .select({ _id: 1, name: 1, name_lower: 1 })
         .lean()
 
       // Get the difference between the factions present initially vs in the message
@@ -456,14 +487,8 @@ function Journal() {
       // Such factions need to be updated too
       // Todo: This doesnt take into consideration old and cached records
       for (let factionObject of toRemove) {
-        // Filtering out the current system from the faction presence list of this faction
-        factionObject.faction_presence = factionObject.faction_presence.filter(
-          (system) => system.system_name_lower !== message.StarSystem.toLowerCase()
-        )
-        factionObject.updated_at = message.timestamp
-
-        // Do the actual db operations
-        await this.setFactionRecord(factionObject.name_lower, factionObject)
+        // Remove the current system from the faction presence list of this faction
+        await this.removeFactionPresence(factionObject.name_lower, message.StarSystem.toLowerCase(), message.timestamp)
       }
 
       // All factions are already created, either earlier or in their basic form above so we need to update them
@@ -485,10 +510,9 @@ function Journal() {
           return faction.Name.toLowerCase() === factionObject.name_lower
         })
 
-        // If the faction presence doesn't have the updated_at record, get from the factionObject itself
-        if (!factionPresenceUpdatedAt) {
-          factionPresenceUpdatedAt = factionObject.updated_at
-        }
+        // No presence in this system yet: the message is new information for it. (The faction's
+        // own updated_at comes from other systems and says nothing about this one; the system
+        // record's time has already ruled out stale messages.)
         if (!factionPresenceUpdatedAt || factionPresenceUpdatedAt < new Date(message.timestamp)) {
           // Ignore old records but accept if the updated at is null since it might be so for a basic record
           // Decide whether to update the faction record or not
@@ -563,8 +587,14 @@ function Journal() {
             // Update the faction presence and time
             factionObject.updated_at = message.timestamp
             factionObject.faction_presence = factionPresence
-            // Do the actual db operation
-            await this.setFactionRecord(factionObject.name_lower, factionObject)
+            // Write only this system's presence: large factions are present in over a
+            // thousand systems, and rewriting the whole list made every update cost that much
+            await this.setFactionPresence(
+              factionObject.name_lower,
+              factionPresence.find((presence) => presence.system_id.equals(system._id)),
+              !_.isEmpty(factionPresentSystemObject),
+              message.timestamp
+            )
           } else {
             if (lastHistoryRecord.updated_at > factionPresenceUpdatedAt) {
               let factionPresentSystemObject = {}
@@ -597,7 +627,9 @@ function Journal() {
               })
 
               factionObject.faction_presence = factionPresence
-              await this.setFactionRecord(factionObject.name_lower, factionObject)
+              if (!_.isEmpty(factionPresentSystemObject)) {
+                await this.setFactionPresence(factionObject.name_lower, factionPresentSystemObject, true)
+              }
             }
           }
           if (doUpdate) {
@@ -612,7 +644,7 @@ function Journal() {
 
             let historyObject = {
               updated_at: message.timestamp,
-              updated_by: 'EDDN',
+              updated_by: this.source,
               system: message.StarSystem,
               system_lower: message.StarSystem.toLowerCase(),
               system_id: system._id,
@@ -740,7 +772,7 @@ function Journal() {
 
             historyObject = {
               updated_at: message.timestamp,
-              updated_by: 'EDDN',
+              updated_by: this.source,
               type: message.StationType,
               government: message.StationGovernment,
               allegiance: message.StationAllegiance,
@@ -817,6 +849,9 @@ function Journal() {
    */
   this.checkSoftwareAndTimestamp = async (message, header) => {
     let configRecord = await configModel.findOne({}).lean()
+    if (this.trustedSource) {
+      return this.checkTimestamp(message, configRecord)
+    }
     const matches = (patterns) => patterns.some((pattern) => new RegExp(pattern, 'i').test(header.softwareName))
     if (matches(configRecord.blacklisted_software)) {
       throw new MessageRejected('blacklisted-software', 'Message from blacklisted software ' + header.softwareName)
@@ -847,6 +882,10 @@ function Journal() {
         'Message not from whitelisted software ' + header.softwareName
       )
     }
+    this.checkTimestamp(message, configRecord)
+  }
+
+  this.checkTimestamp = (message, configRecord) => {
     let messageTimestamp = new Date(message.timestamp)
     let oldestTimestamp = new Date('2017-10-07T00:00:00Z')
     let currentTimestamp = new Date(this.now() + configRecord.time_offset)
@@ -1164,6 +1203,59 @@ function Journal() {
         }
       )
       .lean()
+  }
+
+  // Used in V5. A faction with its presence in this system in full, and only the names of its
+  // other presence systems (for the history's systems list). Large factions are present in
+  // thousands of systems, so reading every presence in full made each message cost megabytes.
+  this.getFactionForSystem = async (nameLower, systemId) => {
+    const [faction] = await ebgsFactionsV5Model.aggregate([
+      { $match: { name_lower: nameLower } },
+      {
+        $set: {
+          faction_presence: {
+            $map: {
+              input: { $ifNull: ['$faction_presence', []] },
+              as: 'p',
+              in: {
+                $cond: [
+                  { $eq: ['$$p.system_id', systemId] },
+                  '$$p',
+                  {
+                    system_id: '$$p.system_id',
+                    system_name: '$$p.system_name',
+                    system_name_lower: '$$p.system_name_lower'
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ])
+    return faction ?? null
+  }
+
+  // Used in V5. Replace this system's entry in a faction's presence list, or add it, and
+  // set the faction's updated_at when given.
+  this.setFactionPresence = async (nameLower, presence, exists, updatedAt) => {
+    const update = exists ? { $set: { 'faction_presence.$[p]': presence } } : { $push: { faction_presence: presence } }
+    if (updatedAt) {
+      update.$set = { ...update.$set, updated_at: updatedAt }
+    }
+    return await ebgsFactionsV5Model.updateOne({ name_lower: nameLower }, update, {
+      runValidators: true,
+      arrayFilters: exists ? [{ 'p.system_id': presence.system_id }] : undefined
+    })
+  }
+
+  // Used in V5. The faction has left this system.
+  this.removeFactionPresence = async (nameLower, systemNameLower, updatedAt) => {
+    return await ebgsFactionsV5Model.updateOne(
+      { name_lower: nameLower },
+      { $pull: { faction_presence: { system_name_lower: systemNameLower } }, $set: { updated_at: updatedAt } },
+      { runValidators: true }
+    )
   }
 
   // Used in V5

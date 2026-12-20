@@ -1,6 +1,6 @@
 # Spansh dump import: field mapping
 
-Status: analysis only. The import tool is built **after** the Phase 1 EDDN and schema changes, so it targets the final models once. This document records what the Spansh dumps contain and how each field maps to Elite BGS, so those schema changes can account for it.
+Status: implemented in `eddn_listener/bin/spansh-import.js` (conversion in `eddn_listener/spansh/convert.js`). How to run it on a new installation is in [docs/ops/seeding.md](../ops/seeding.md). This document records what the Spansh dumps contain and how each field maps to Elite BGS.
 
 ## Sources and sample
 
@@ -94,13 +94,13 @@ Spansh `stations[].state` (`Construction`, `DamagedHuman`, `UnderRepairs`) is th
 | Planetary Port | `CraterPort` | no |
 | **Planetary Outpost** | **`CraterOutpost` or `SurfaceStation`**: Spansh merges the two | yes, both seen |
 | Settlement, Surface Settlement | `OnFootSettlement` | no |
-| Mega ship | `MegaShip` | no |
-| Space Construction Depot | `SpaceConstructionDepot` | yes |
-| Planetary Construction Depot | `PlanetaryConstructionDepot` | no |
+| Mega ship | `MegaShip`: skipped | no |
+| Space Construction Depot | `SpaceConstructionDepot`: skipped until colonisation is tracked | yes |
+| Planetary Construction Depot | `PlanetaryConstructionDepot`: skipped | no |
 | Drake-Class Carrier | `FleetCarrier`: skipped | yes |
-| (missing, 906 stations) | unknown: leave unset | — |
+| (missing, 906 stations) | unknown: skipped | — |
 
-`Planetary Outpost` loses information. Store `crateroutpost` and let the next EDDN `Docked` message correct it, or add a `type_source` marker. Decide this in the Phase 1 schema work.
+`Planetary Outpost` loses information. The importer stores `crateroutpost`, and the next EDDN `Docked` message corrects it. Stations whose government is `Megaconstruction` (colonisation builds) are skipped too.
 
 ### Station services
 
@@ -123,14 +123,16 @@ Verified on stations present in both sources, unless marked.
 | Restock | `rearm` | | Black Market | `blackmarket` |
 | Apex Interstellar | `apexinterstellar` | | Frontline Solutions | `frontlinesolutions` |
 | Pioneer Supplies | `pioneersupplies` | | Construction Services | `colonisationcontribution` |
-| Record Cleaner | `UnderworldContact` | | Fleet Carrier Fuel | `carrierfuel` |
-| Fleet Carrier Management | `carriermanagement` | | Fleet Carrier Administration | unverified (carrier only; skipped) |
+| Record Cleaner | `UnderworldContact` | | Fleet Carrier Fuel | `carrierfuel` (carrier only; skipped) |
+| Fleet Carrier Management | `carriermanagement` (carrier only; skipped) | | Fleet Carrier Administration | unverified (carrier only; skipped) |
 | Material Trader | `materialtrader` (unverified) | | Technology Broker | `techBroker` (unverified) |
-| Interstellar Factors Contact | `facilitator` (unverified) | | Refinery Contact | `refinery` (unverified) |
+| Interstellar Factors Contact | `UnderworldContact`: replaced by the Record Cleaner in Law & Disorder (4.5) | | Refinery Contact | `refinery` (unverified) |
 | Redemption Office | `voucherredemption` (unverified) | | Squadron Bank | `squadronBank` (unverified) |
-| System Colonisation | `registeringcolonisation` (unverified) | | Missions | `missions` |
+| System Colonisation | `registeringcolonisation` | | Missions | `missions` |
 
-Rebuild this table from a larger overlap before the import tool ships: join a full EDDN day against the whole dump by `MarketID`.
+`System Colonisation` (offered by finished starports and outposts) was checked against EDDN on Kojima Enterprise; `Construction Services` is offered by construction depots. Law & Disorder (4.5) changed no BGS journal events (FSDJump, Location, Docked); its new events are player crimes and bounties, which Elite BGS ignores for now. It renamed Anarchy to "Criminal" and unoccupied security to "Un-policed" in the game's display only: the journal symbols and Spansh's values (`Anarchy`) are unchanged.
+
+A Spansh service missing from the table is counted as unmapped in the import report rather than guessed.
 
 ## Enum translation
 
@@ -151,12 +153,14 @@ State names that differ from the journal: `Terrorist Attack` → `Terrorism`. FD
 
 ## What the import cannot provide
 
-Conflicts, faction happiness, and any history before the dump date. The importer writes **one initial history entry** per system, faction presence and station, dated from the Spansh timestamps, so charts have a starting point. EDDN supplies everything after that.
+Conflicts, faction happiness, and any history before the dump date. The importer writes **one history entry** per imported system, faction presence and station, marked `updated_by: "Spansh"` and dated from the Spansh timestamps, so charts have a starting point. EDDN supplies everything after that.
 
-## Import rules
+## How the importer works
 
-- **Order:** stream `galaxy_populated` once. For each system, upsert its factions, then the system, then its stations, linking IDs.
-- **Last write wins by timestamp:** never overwrite a record whose `updated_at` is newer than the Spansh timestamp. EDDN data that arrived after the dump must survive a re-import.
-- **Safe to re-run and resumable:** batched `bulkWrite`, with progress logged by `id64`.
-- **Untrusted input:** validate each record (types, lengths) before writing. Names reach the UI and the MCP server.
-- **Memory:** stream-parse; the decompressed file is tens of GB.
+- **Through the listener:** each system record becomes an `FSDJump`-shaped message and each station a `Docked`-shaped one, and both go through the listener's own `trackSystem`. Stored shapes, history and the master/history transaction are therefore exactly what EDDN data produces. `journal.source = 'Spansh'` sets `updated_by`, and `journal.trustedSource` skips the software lists but keeps the timestamp checks.
+- **Newer data wins:** a system or station is skipped when the database already has a copy updated at or after the Spansh timestamp, so EDDN data that arrived after the dump survives a re-import. A faction's presence is updated only when its system's message was accepted.
+- **Safe to re-run:** a second run imports only what is still missing or older. Stations whose owner faction is first seen in a system processed later are rejected on the first pass (`station-system-or-faction-unknown`) and picked up by a second pass.
+- **Concurrency:** the work is CPU-bound, so the import shards across processes (`--shard k/N` takes every Nth system), with `--concurrency` records in flight per process. Unique indexes on faction `name_lower`, system `system_address` and station `market_id` (migration `backend/migrations/20261220-unique-keys.js`) stop concurrent writers from creating duplicates; the listener retries a transaction that hits one.
+- **No BGS, not imported:** systems with no minor factions besides the non-BGS ones, and prison megaship systems (government `Prison`, run by e.g. the Independent Detention Foundation; two in the 2026-12-19 dump). The listener rejects the same systems from EDDN (`no-bgs-factions`). A non-BGS faction in control is not enough: the Pilots' Federation controls Shinrarta Dezhra, which has a normal BGS.
+- **Untrusted input:** each line is parsed on its own; a value missing from the mapping tables is counted and the record skipped, never stored as is.
+- **Memory:** streamed with `zlib` and `readline`; the decompressed file is tens of GB.
