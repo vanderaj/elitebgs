@@ -28,7 +28,7 @@
       <li>
         <strong>Server logs.</strong> Like most websites, the server records each request: your IP address, the time,
         the page or API address requested, the response, and your browser's description of itself (its user agent). The
-        logs are used to keep the website running and secure, and are deleted after a limited time.
+        logs are used to keep the website running and secure, and are permanently deleted after 4 weeks.
       </li>
       <li>
         <strong>Rate limits.</strong> To share the website fairly, the server counts requests from each IP address. The

@@ -15,7 +15,6 @@
  */
 
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
-import { browserConfig } from '@/config'
 import MainLayout from '@/layouts/MainLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
 import type { LegalDocument } from '@/pages/LegalPage.vue'
@@ -55,7 +54,6 @@ export const routes: RouteRecordRaw[] = [
       legal('about/disclaimer', 'disclaimer', 'disclaimer'),
       legal('about/privacypolicy', 'privacy-policy', 'privacy'),
       { path: 'guide', name: 'guide', component: () => import('@/pages/GuidePage.vue') },
-      ...(browserConfig.donateEnabled ? [page('donate', 'donate')] : []),
       { path: ':pathMatch(.*)*', name: 'not-found', component: () => import('@/pages/NotFoundPage.vue') }
     ]
   }

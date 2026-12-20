@@ -17,7 +17,6 @@
 // Build-time settings for the browser. VUE_APP_* values are compiled into the public bundle,
 // so they are never secret.
 export const browserConfig = Object.freeze({
-  donateEnabled: import.meta.env.VUE_APP_DONATE_ENABLED === 'true',
   bugsnag: {
     enabled: import.meta.env.VUE_APP_BUGSNAG_ENABLED === 'true',
     apiKey: import.meta.env.VUE_APP_BUGSNAG_API_KEY ?? ''
