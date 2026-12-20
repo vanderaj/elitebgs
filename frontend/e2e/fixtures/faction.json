@@ -1,0 +1,365 @@
+{
+  "docs": [
+    {
+      "_id": "6b2701f1864ee4e985ee358c",
+      "name_lower": "ukraine colonist alliance",
+      "__v": 0,
+      "allegiance": "independent",
+      "government": "corporate",
+      "name": "Ukraine Colonist Alliance",
+      "faction_presence": [
+        {
+          "system_name": "Aries Dark Region YA-N b7-1",
+          "system_name_lower": "aries dark region ya-n b7-1",
+          "system_id": "6b27342d9118d6590e56030d",
+          "state": "boom",
+          "influence": 0.984848,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-10-20T12:43:27.000Z",
+          "system_details": {
+            "_id": "6b27342d9118d6590e56030d",
+            "system_address": "2868366615897",
+            "__v": 0,
+            "conflicts": [],
+            "factions": [
+              {
+                "faction_id": "6b270a91864ee4e985ee67ab",
+                "name": "Harites Blue Family",
+                "name_lower": "harites blue family"
+              },
+              {
+                "faction_id": "6b2701f1864ee4e985ee358c",
+                "name": "Ukraine Colonist Alliance",
+                "name_lower": "ukraine colonist alliance"
+              }
+            ],
+            "name": "Aries Dark Region YA-N b7-1",
+            "name_aliases": [],
+            "name_lower": "aries dark region ya-n b7-1",
+            "primary_economy": "$economy_industrial;",
+            "secondary_economy": "$economy_none;",
+            "x": -124.4375,
+            "y": -165,
+            "z": -195.90625,
+            "allegiance": "independent",
+            "controlling_minor_faction": "ukraine colonist alliance",
+            "controlling_minor_faction_cased": "Ukraine Colonist Alliance",
+            "controlling_minor_faction_id": "6b2701f1864ee4e985ee358c",
+            "government": "$government_corporate;",
+            "population": 195701,
+            "security": "$system_security_low;",
+            "state": "boom",
+            "updated_at": "2026-10-20T12:43:27.000Z"
+          }
+        },
+        {
+          "system_name": "Aries Dark Region FW-W d1-64",
+          "system_name_lower": "aries dark region fw-w d1-64",
+          "system_id": "6b272e939118d6590e53c13a",
+          "state": "expansion",
+          "influence": 0.89505,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "expansion"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-03T14:10:33.000Z",
+          "system_details": {
+            "_id": "6b272e939118d6590e53c13a",
+            "system_address": "2209483819347",
+            "__v": 0,
+            "conflicts": [],
+            "factions": [
+              {
+                "faction_id": "6b270a91864ee4e985ee67ab",
+                "name": "Harites Blue Family",
+                "name_lower": "harites blue family"
+              },
+              {
+                "faction_id": "6b270214864ee4e985ee3656",
+                "name": "SIRA Incorporated",
+                "name_lower": "sira incorporated"
+              },
+              {
+                "faction_id": "6b2701f1864ee4e985ee358c",
+                "name": "Ukraine Colonist Alliance",
+                "name_lower": "ukraine colonist alliance"
+              }
+            ],
+            "name": "Aries Dark Region FW-W d1-64",
+            "name_aliases": [],
+            "name_lower": "aries dark region fw-w d1-64",
+            "primary_economy": "$economy_refinery;",
+            "secondary_economy": "$economy_industrial;",
+            "x": -139.59375,
+            "y": -153.3125,
+            "z": -195.09375,
+            "allegiance": "independent",
+            "controlling_minor_faction": "ukraine colonist alliance",
+            "controlling_minor_faction_cased": "Ukraine Colonist Alliance",
+            "controlling_minor_faction_id": "6b2701f1864ee4e985ee358c",
+            "government": "$government_corporate;",
+            "population": 380383441,
+            "security": "$system_security_low;",
+            "state": "expansion",
+            "updated_at": "2026-12-03T14:10:33.000Z"
+          }
+        },
+        {
+          "system_name": "Aries Dark Region FC-L b8-2",
+          "system_name_lower": "aries dark region fc-l b8-2",
+          "system_id": "6b273b679118d6590e58da60",
+          "state": "boom",
+          "influence": 0.881579,
+          "happiness": "none",
+          "active_states": [
+            {
+              "state": "boom"
+            }
+          ],
+          "pending_states": [
+            {
+              "state": "expansion",
+              "trend": 0
+            }
+          ],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-11T20:48:38.000Z",
+          "system_details": {
+            "_id": "6b273b679118d6590e58da60",
+            "system_address": "5067658241377",
+            "__v": 0,
+            "conflicts": [],
+            "factions": [
+              {
+                "faction_id": "6b2706e9864ee4e985ee5015",
+                "name": "Blue Transport Co",
+                "name_lower": "blue transport co"
+              },
+              {
+                "faction_id": "6b2706e9864ee4e985ee5014",
+                "name": "HIP 14997 Interstellar",
+                "name_lower": "hip 14997 interstellar"
+              },
+              {
+                "faction_id": "6b2701f1864ee4e985ee358c",
+                "name": "Ukraine Colonist Alliance",
+                "name_lower": "ukraine colonist alliance"
+              }
+            ],
+            "name": "Aries Dark Region FC-L b8-2",
+            "name_aliases": [],
+            "name_lower": "aries dark region fc-l b8-2",
+            "primary_economy": "$economy_industrial;",
+            "secondary_economy": "$economy_hightech;",
+            "x": -102.40625,
+            "y": -178.625,
+            "z": -179.09375,
+            "allegiance": "independent",
+            "controlling_minor_faction": "ukraine colonist alliance",
+            "controlling_minor_faction_cased": "Ukraine Colonist Alliance",
+            "controlling_minor_faction_id": "6b2701f1864ee4e985ee358c",
+            "government": "$government_corporate;",
+            "population": 32634909,
+            "security": "$system_security_high;",
+            "state": "boom",
+            "updated_at": "2026-12-11T20:48:38.000Z"
+          }
+        },
+        {
+          "system_name": "Metztli",
+          "system_name_lower": "metztli",
+          "system_id": "6b2708c9864ee4e985ee54ce",
+          "state": "expansion",
+          "influence": 0.83502,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "boom"
+            },
+            {
+              "state": "expansion"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [],
+          "conflicts": [],
+          "updated_at": "2026-12-20T01:09:20.000Z",
+          "system_details": {
+            "_id": "6b2708c9864ee4e985ee54ce",
+            "system_address": "15229844787499",
+            "__v": 0,
+            "conflicts": [],
+            "factions": [
+              {
+                "faction_id": "6b2701f1864ee4e985ee358c",
+                "name": "Ukraine Colonist Alliance",
+                "name_lower": "ukraine colonist alliance"
+              },
+              {
+                "faction_id": "6b2708c9864ee4e985ee54cf",
+                "name": "Colonia Research Division",
+                "name_lower": "colonia research division"
+              },
+              {
+                "faction_id": "6b2708c9864ee4e985ee54d0",
+                "name": "The Tang Clan",
+                "name_lower": "the tang clan"
+              }
+            ],
+            "name": "Metztli",
+            "name_aliases": [],
+            "name_lower": "metztli",
+            "primary_economy": "$economy_agri;",
+            "secondary_economy": "$economy_extraction;",
+            "x": -9518.40625,
+            "y": -911.96875,
+            "z": 19823.625,
+            "allegiance": "independent",
+            "controlling_minor_faction": "ukraine colonist alliance",
+            "controlling_minor_faction_cased": "Ukraine Colonist Alliance",
+            "controlling_minor_faction_id": "6b2701f1864ee4e985ee358c",
+            "government": "$government_corporate;",
+            "population": 324790,
+            "security": "$system_security_medium;",
+            "state": "expansion",
+            "updated_at": "2026-12-20T01:09:20.000Z"
+          }
+        },
+        {
+          "system_name": "Carcosa",
+          "system_name_lower": "carcosa",
+          "system_id": "6b270317864ee4e985ee3ba6",
+          "state": "war",
+          "influence": 0.163163,
+          "happiness": "$faction_happinessband2;",
+          "active_states": [
+            {
+              "state": "expansion"
+            },
+            {
+              "state": "war"
+            }
+          ],
+          "pending_states": [],
+          "recovering_states": [
+            {
+              "state": "pirateattack",
+              "trend": 0
+            }
+          ],
+          "conflicts": [
+            {
+              "type": "war",
+              "status": "active",
+              "opponent_name": "Likedeeler of Colonia",
+              "opponent_name_lower": "likedeeler of colonia",
+              "opponent_faction_id": "6b2701f3864ee4e985ee3593",
+              "station_id": "6b275dbe9118d6590e60040d",
+              "stake": "Chamapiwa Chemical Exchange",
+              "stake_lower": "chamapiwa chemical exchange",
+              "days_won": 3
+            }
+          ],
+          "updated_at": "2026-12-20T07:00:36.000Z",
+          "system_details": {
+            "_id": "6b270317864ee4e985ee3ba6",
+            "system_address": "44598100828754",
+            "__v": 0,
+            "name": "Carcosa",
+            "name_lower": "carcosa",
+            "primary_economy": "$economy_service;",
+            "secondary_economy": "$economy_hightech;",
+            "x": -9544.25,
+            "y": -879.59375,
+            "z": 19822.03125,
+            "allegiance": "independent",
+            "conflicts": [
+              {
+                "type": "war",
+                "status": "active",
+                "faction1": {
+                  "faction_id": "6b2701f1864ee4e985ee358c",
+                  "name": "Ukraine Colonist Alliance",
+                  "name_lower": "ukraine colonist alliance",
+                  "station_id": "6b275dbe9118d6590e60040d",
+                  "stake": "Chamapiwa Chemical Exchange",
+                  "stake_lower": "chamapiwa chemical exchange",
+                  "days_won": 3
+                },
+                "faction2": {
+                  "faction_id": "6b2701f3864ee4e985ee3593",
+                  "name": "Likedeeler of Colonia",
+                  "name_lower": "likedeeler of colonia",
+                  "station_id": "6b275dbe9118d6590e60040c",
+                  "stake": "Cartier's Laboratory",
+                  "stake_lower": "cartier's laboratory",
+                  "days_won": 0
+                }
+              }
+            ],
+            "controlling_minor_faction": "the nameless",
+            "controlling_minor_faction_cased": "The Nameless",
+            "controlling_minor_faction_id": "6b270317864ee4e985ee3ba8",
+            "factions": [
+              {
+                "faction_id": "6b2701f1864ee4e985ee358c",
+                "name": "Ukraine Colonist Alliance",
+                "name_lower": "ukraine colonist alliance"
+              },
+              {
+                "faction_id": "6b270317864ee4e985ee3ba7",
+                "name": "Explorers' Nation",
+                "name_lower": "explorers' nation"
+              },
+              {
+                "faction_id": "6b270317864ee4e985ee3ba8",
+                "name": "The Nameless",
+                "name_lower": "the nameless"
+              },
+              {
+                "faction_id": "6b2701f3864ee4e985ee3593",
+                "name": "Likedeeler of Colonia",
+                "name_lower": "likedeeler of colonia"
+              }
+            ],
+            "government": "$government_anarchy;",
+            "name_aliases": [],
+            "population": 6048556,
+            "security": "$galaxy_map_security_medium_criminal;",
+            "state": "boom",
+            "updated_at": "2026-12-20T07:00:36.000Z"
+          }
+        }
+      ],
+      "updated_at": "2026-12-20T09:02:11.000Z"
+    }
+  ],
+  "total": 1,
+  "limit": 10,
+  "page": 1,
+  "pages": 1,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": false,
+  "prevPage": null,
+  "nextPage": null
+}

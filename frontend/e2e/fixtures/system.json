@@ -1,0 +1,223 @@
+{
+  "docs": [
+    {
+      "_id": "6b270317864ee4e985ee3ba6",
+      "system_address": "44598100828754",
+      "__v": 0,
+      "name": "Carcosa",
+      "name_lower": "carcosa",
+      "primary_economy": "$economy_service;",
+      "secondary_economy": "$economy_hightech;",
+      "x": -9544.25,
+      "y": -879.59375,
+      "z": 19822.03125,
+      "allegiance": "independent",
+      "conflicts": [
+        {
+          "type": "war",
+          "status": "active",
+          "faction1": {
+            "faction_id": "6b2701f1864ee4e985ee358c",
+            "name": "Ukraine Colonist Alliance",
+            "name_lower": "ukraine colonist alliance",
+            "station_id": "6b275dbe9118d6590e60040d",
+            "stake": "Chamapiwa Chemical Exchange",
+            "stake_lower": "chamapiwa chemical exchange",
+            "days_won": 3
+          },
+          "faction2": {
+            "faction_id": "6b2701f3864ee4e985ee3593",
+            "name": "Likedeeler of Colonia",
+            "name_lower": "likedeeler of colonia",
+            "station_id": "6b275dbe9118d6590e60040c",
+            "stake": "Cartier's Laboratory",
+            "stake_lower": "cartier's laboratory",
+            "days_won": 0
+          }
+        }
+      ],
+      "controlling_minor_faction": "the nameless",
+      "controlling_minor_faction_cased": "The Nameless",
+      "controlling_minor_faction_id": "6b270317864ee4e985ee3ba8",
+      "factions": [
+        {
+          "faction_id": "6b2701f1864ee4e985ee358c",
+          "name": "Ukraine Colonist Alliance",
+          "name_lower": "ukraine colonist alliance",
+          "faction_details": {
+            "_id": "6b2701f1864ee4e985ee358c",
+            "name_lower": "ukraine colonist alliance",
+            "__v": 0,
+            "allegiance": "independent",
+            "government": "corporate",
+            "name": "Ukraine Colonist Alliance",
+            "faction_presence": {
+              "system_name": "Carcosa",
+              "system_name_lower": "carcosa",
+              "system_id": "6b270317864ee4e985ee3ba6",
+              "state": "war",
+              "influence": 0.163163,
+              "happiness": "$faction_happinessband2;",
+              "active_states": [
+                {
+                  "state": "expansion"
+                },
+                {
+                  "state": "war"
+                }
+              ],
+              "pending_states": [],
+              "recovering_states": [
+                {
+                  "state": "pirateattack",
+                  "trend": 0
+                }
+              ],
+              "conflicts": [
+                {
+                  "type": "war",
+                  "status": "active",
+                  "opponent_name": "Likedeeler of Colonia",
+                  "opponent_name_lower": "likedeeler of colonia",
+                  "opponent_faction_id": "6b2701f3864ee4e985ee3593",
+                  "station_id": "6b275dbe9118d6590e60040d",
+                  "stake": "Chamapiwa Chemical Exchange",
+                  "stake_lower": "chamapiwa chemical exchange",
+                  "days_won": 3
+                }
+              ],
+              "updated_at": "2026-12-20T07:00:36.000Z"
+            },
+            "updated_at": "2026-12-20T09:02:11.000Z"
+          }
+        },
+        {
+          "faction_id": "6b270317864ee4e985ee3ba7",
+          "name": "Explorers' Nation",
+          "name_lower": "explorers' nation",
+          "faction_details": {
+            "_id": "6b270317864ee4e985ee3ba7",
+            "name_lower": "explorers' nation",
+            "__v": 0,
+            "allegiance": "independent",
+            "government": "cooperative",
+            "name": "Explorers' Nation",
+            "faction_presence": {
+              "system_name": "Carcosa",
+              "system_name_lower": "carcosa",
+              "system_id": "6b270317864ee4e985ee3ba6",
+              "state": "none",
+              "influence": 0.246246,
+              "happiness": "$faction_happinessband2;",
+              "active_states": [],
+              "pending_states": [
+                {
+                  "state": "expansion",
+                  "trend": 0
+                }
+              ],
+              "recovering_states": [],
+              "conflicts": [],
+              "updated_at": "2026-12-20T07:00:36.000Z"
+            },
+            "updated_at": "2026-12-20T09:02:11.000Z"
+          }
+        },
+        {
+          "faction_id": "6b270317864ee4e985ee3ba8",
+          "name": "The Nameless",
+          "name_lower": "the nameless",
+          "faction_details": {
+            "_id": "6b270317864ee4e985ee3ba8",
+            "name_lower": "the nameless",
+            "__v": 0,
+            "allegiance": "independent",
+            "government": "anarchy",
+            "name": "The Nameless",
+            "faction_presence": {
+              "system_name": "Carcosa",
+              "system_name_lower": "carcosa",
+              "system_id": "6b270317864ee4e985ee3ba6",
+              "state": "boom",
+              "influence": 0.427427,
+              "happiness": "$faction_happinessband2;",
+              "active_states": [
+                {
+                  "state": "boom"
+                }
+              ],
+              "pending_states": [],
+              "recovering_states": [],
+              "conflicts": [],
+              "updated_at": "2026-12-20T07:00:36.000Z"
+            },
+            "updated_at": "2026-12-20T07:48:10.000Z"
+          }
+        },
+        {
+          "faction_id": "6b2701f3864ee4e985ee3593",
+          "name": "Likedeeler of Colonia",
+          "name_lower": "likedeeler of colonia",
+          "faction_details": {
+            "_id": "6b2701f3864ee4e985ee3593",
+            "name_lower": "likedeeler of colonia",
+            "__v": 0,
+            "allegiance": "independent",
+            "government": "democracy",
+            "name": "Likedeeler of Colonia",
+            "faction_presence": {
+              "system_name": "Carcosa",
+              "system_name_lower": "carcosa",
+              "system_id": "6b270317864ee4e985ee3ba6",
+              "state": "war",
+              "influence": 0.163163,
+              "happiness": "$faction_happinessband2;",
+              "active_states": [
+                {
+                  "state": "war"
+                }
+              ],
+              "pending_states": [],
+              "recovering_states": [
+                {
+                  "state": "pirateattack",
+                  "trend": 0
+                }
+              ],
+              "conflicts": [
+                {
+                  "type": "war",
+                  "status": "active",
+                  "opponent_name": "Ukraine Colonist Alliance",
+                  "opponent_name_lower": "ukraine colonist alliance",
+                  "opponent_faction_id": "6b2701f1864ee4e985ee358c",
+                  "station_id": "6b275dbe9118d6590e60040c",
+                  "stake": "Cartier's Laboratory",
+                  "stake_lower": "cartier's laboratory",
+                  "days_won": 0
+                }
+              ],
+              "updated_at": "2026-12-20T07:00:36.000Z"
+            },
+            "updated_at": "2026-12-20T09:02:11.000Z"
+          }
+        }
+      ],
+      "government": "$government_anarchy;",
+      "name_aliases": [],
+      "population": 6048556,
+      "security": "$galaxy_map_security_medium_criminal;",
+      "state": "boom",
+      "updated_at": "2026-12-20T07:00:36.000Z"
+    }
+  ],
+  "total": 1,
+  "limit": 10,
+  "page": 1,
+  "pages": 1,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": false,
+  "prevPage": null,
+  "nextPage": null
+}

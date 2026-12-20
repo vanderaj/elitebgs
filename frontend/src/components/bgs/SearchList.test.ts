@@ -1,0 +1,104 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { mount } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createVuetify } from 'vuetify'
+import * as components from 'vuetify/components'
+import * as directives from 'vuetify/directives'
+import { createMemoryHistory, createRouter } from 'vue-router'
+import SearchList, { type SearchRow } from './SearchList.vue'
+
+interface Item {
+  _id: string
+  name: string
+}
+
+const settle = () => vi.advanceTimersByTimeAsync(0)
+
+const setup = async (
+  path: string,
+  search: (page: number, beginsWith: string) => Promise<{ docs: Item[]; total: number } | null>
+) => {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      { path: '/systems', name: 'systems', component: { template: '<div />' } },
+      { path: '/systems/:systemId', name: 'system-detail', component: { template: '<div />' } }
+    ]
+  })
+  await router.push(path)
+  const wrapper = mount(SearchList, {
+    props: {
+      title: 'Systems',
+      searchLabel: 'System name',
+      example: 'Sol',
+      noun: 'systems',
+      headers: [{ title: 'System', key: 'name', sortable: false }],
+      search,
+      toRow: ((item: Item): SearchRow => ({ id: item._id, name: item.name })) as (item: unknown) => SearchRow,
+      itemRoute: (id: string) => ({ name: 'system-detail', params: { systemId: id } })
+    },
+    global: { plugins: [router, createVuetify({ components, directives })] }
+  })
+  await settle()
+  return { router, wrapper }
+}
+
+describe('SearchList', () => {
+  beforeEach(() => vi.useFakeTimers())
+  afterEach(() => vi.useRealTimers())
+
+  it('searches with the query and page in the URL, and links each result', async () => {
+    const search = vi.fn(() => Promise.resolve({ docs: [{ _id: 'abc', name: 'Sol' }], total: 11 }))
+    const { wrapper } = await setup('/systems?q=so&page=2', search)
+    expect(search).toHaveBeenCalledWith(2, 'so')
+    expect(wrapper.get('[role="status"]').text()).toBe('Systems starting with “so”: 11 to 11 of 11.')
+    expect(wrapper.get('a[href="/systems/abc"]').text()).toBe('Sol')
+  })
+
+  it('puts a new search in the URL after a pause, back on page 1', async () => {
+    const search = vi.fn(() => Promise.resolve({ docs: [], total: 0 }))
+    const { router, wrapper } = await setup('/systems?page=3', search)
+    await wrapper.get('input').setValue('  Qa  ')
+    await vi.advanceTimersByTimeAsync(299)
+    expect(router.currentRoute.value.query).toEqual({ page: '3' })
+    await vi.advanceTimersByTimeAsync(1)
+    await settle()
+    expect(router.currentRoute.value.query).toEqual({ q: 'Qa' })
+    expect(search).toHaveBeenLastCalledWith(1, 'Qa')
+    expect(wrapper.get('[role="status"]').text()).toBe('No systems start with “Qa”.')
+  })
+
+  it('shows the latest search when an older answer arrives last', async () => {
+    const answers: Array<(value: { docs: Item[]; total: number }) => void> = []
+    const search = vi.fn(() => new Promise<{ docs: Item[]; total: number }>((resolve) => answers.push(resolve)))
+    const { router, wrapper } = await setup('/systems?q=a', search)
+    await router.replace({ query: { q: 'b' } })
+    await settle()
+    answers[1]!({ docs: [{ _id: 'b1', name: 'Beta' }], total: 1 })
+    await settle()
+    answers[0]!({ docs: [{ _id: 'a1', name: 'Alpha' }], total: 1 })
+    await settle()
+    expect(wrapper.text()).toContain('Beta')
+    expect(wrapper.text()).not.toContain('Alpha')
+  })
+
+  it('says when the search failed', async () => {
+    const { wrapper } = await setup('/systems', () => Promise.resolve(null))
+    expect(wrapper.get('[role="status"]').text()).toBe('The search failed. Try again later.')
+  })
+})

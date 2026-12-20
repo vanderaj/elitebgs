@@ -19,13 +19,47 @@
 
 export type Access = 'NORMAL' | 'BANNED' | 'ADMIN'
 
+// A faction, system or station the user monitors
+export interface MonitoredEntity {
+  id: string
+  name: string
+  name_lower: string
+}
+
 export interface AuthUser {
   _id: string
   id: string
   username: string
   avatar?: string
   access: Access
+  factions?: MonitoredEntity[]
+  systems?: MonitoredEntity[]
+  stations?: MonitoredEntity[]
 }
+
+export type MonitorKind = 'factions' | 'systems'
+
+const MONITOR_PARAM: Record<MonitorKind, string> = { factions: 'faction', systems: 'system' }
+
+// The account routes answer true on success and false (still 200) on failure
+const succeeded = async (response: Response) => response.ok && (await response.json()) === true
+
+// JSON only: the server ignores form bodies, so cross-site forms can't change the account
+export const monitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> =>
+  succeeded(
+    await fetchFn(`/auth/user/monitor/${kind}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ [kind]: [id] })
+    })
+  )
+
+export const unmonitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> =>
+  succeeded(
+    await fetchFn(`/auth/user/monitor/${kind}?${new URLSearchParams({ [MONITOR_PARAM[kind]]: id })}`, {
+      method: 'DELETE'
+    })
+  )
 
 type Fetch = typeof fetch
 

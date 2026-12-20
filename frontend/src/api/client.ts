@@ -31,3 +31,17 @@ export const api = createApiClient()
 
 export type Schemas = components['schemas']
 export type Tick = Schemas['Tick']
+export type System = Schemas['System']
+export type SystemFaction = Schemas['SystemFactionRef']
+export type SystemConflict = Schemas['SystemConflict']
+export type Faction = Schemas['Faction']
+export type FactionPresence = Schemas['FactionPresence']
+export type FactionConflict = Schemas['FactionConflict']
+export type Station = Schemas['Station']
+export type ActiveState = Schemas['ActiveState']
+export type TrendingState = Schemas['TrendingState']
+export type InGameIds = Schemas['InGameIds']
+
+// The generated page types intersect each list's docs with the generic Page's unknown[]: name
+// the element type here, once
+export const docsOf = <T>(page: { docs?: unknown } | undefined): T[] => (page?.docs as T[] | undefined) ?? []

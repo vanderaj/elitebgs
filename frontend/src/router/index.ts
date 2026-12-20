@@ -38,12 +38,27 @@ export const routes: RouteRecordRaw[] = [
     component: MainLayout,
     children: [
       { path: '', name: 'home', component: HomePage },
-      page('systems', 'systems'),
-      page('systems/:systemId', 'system-detail'),
-      page('factions', 'factions'),
-      page('factions/:factionId', 'faction-detail'),
-      page('stations', 'stations'),
-      page('stations/:stationId', 'station-detail'),
+      { path: 'systems', name: 'systems', component: () => import('@/pages/SystemListPage.vue') },
+      {
+        path: 'systems/:systemId',
+        name: 'system-detail',
+        component: () => import('@/pages/SystemDetailPage.vue'),
+        props: true
+      },
+      { path: 'factions', name: 'factions', component: () => import('@/pages/FactionListPage.vue') },
+      {
+        path: 'factions/:factionId',
+        name: 'faction-detail',
+        component: () => import('@/pages/FactionDetailPage.vue'),
+        props: true
+      },
+      { path: 'stations', name: 'stations', component: () => import('@/pages/StationListPage.vue') },
+      {
+        path: 'stations/:stationId',
+        name: 'station-detail',
+        component: () => import('@/pages/StationDetailPage.vue'),
+        props: true
+      },
       { path: 'ebgs', name: 'ebgs-api-overview', component: () => import('@/pages/ApiOverviewPage.vue') },
       { path: 'tick', name: 'tick', component: () => import('@/pages/TickPage.vue') },
       page('profile', 'profile-data'),

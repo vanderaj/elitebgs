@@ -1,0 +1,40 @@
+{
+  "docs": [
+    {
+      "_id": "6b272e8c9118d6590e53bdc4",
+      "name_lower": "\"fearless\" bounty hunters corp.",
+      "__v": 0,
+      "allegiance": "independent",
+      "government": "corporate",
+      "name": "\"Fearless\" Bounty Hunters Corp.",
+      "updated_at": "2026-12-15T15:57:38.000Z"
+    },
+    {
+      "_id": "6b2723d89118d6590e4f1f85",
+      "name_lower": "1 g. caeli empire league",
+      "__v": 0,
+      "allegiance": "empire",
+      "government": "patronage",
+      "name": "1 G. Caeli Empire League",
+      "updated_at": "2026-12-20T08:26:16.000Z"
+    },
+    {
+      "_id": "6b2723d89118d6590e4f1f86",
+      "name_lower": "1 g. caeli jet raiders",
+      "__v": 0,
+      "allegiance": "independent",
+      "government": "anarchy",
+      "name": "1 G. Caeli Jet Raiders",
+      "updated_at": "2026-12-16T22:02:23.000Z"
+    }
+  ],
+  "total": 77672,
+  "limit": 10,
+  "page": 1,
+  "pages": 7768,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": true,
+  "prevPage": null,
+  "nextPage": 2
+}

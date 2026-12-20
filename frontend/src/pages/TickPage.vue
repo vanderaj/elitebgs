@@ -40,6 +40,7 @@
 
     <p class="text-body-medium mb-2" role="status">{{ status }}</p>
     <v-data-table
+      mobile-breakpoint="sm"
       :headers="HEADERS"
       :items="rows"
       :loading="ticks.historyLoading"

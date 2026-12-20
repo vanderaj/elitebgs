@@ -16,12 +16,24 @@
 
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import faction from './fixtures/faction.json' with { type: 'json' }
+import factions from './fixtures/factions-list.json' with { type: 'json' }
+import ingameids from './fixtures/ingameids.json' with { type: 'json' }
+import station from './fixtures/station.json' with { type: 'json' }
+import stations from './fixtures/stations-list.json' with { type: 'json' }
+import system from './fixtures/system.json' with { type: 'json' }
+import systems from './fixtures/systems-list.json' with { type: 'json' }
 
 // WCAG 2.2 AA in both themes (see the accessibility skill). Add each page's route here when it
 // is ported, and open its dialogs and menus in a test of their own.
 const ROUTES = [
   '/',
   '/systems',
+  `/systems/${system.docs[0]._id}`,
+  '/factions',
+  `/factions/${faction.docs[0]._id}`,
+  '/stations',
+  `/stations/${station.docs[0]._id}`,
   '/about',
   '/about/termsandconditions',
   '/about/disclaimer',
@@ -39,6 +51,15 @@ const mockApi = async (page: Page, loggedIn = false) => {
   await page.route('**/api/ebgs/v6/ticks**', (route) => route.fulfill({ json: tick }))
   await page.route('**/auth/user', (route) => route.fulfill({ json: loggedIn ? user : {} }))
   await page.route('**/auth/check', (route) => route.fulfill({ json: loggedIn }))
+  await page.route('**/api/ingameids/all', (route) => route.fulfill({ json: ingameids }))
+  // Real responses from a seeded database, trimmed (e2e/fixtures): a request with an id gets the
+  // detail record, any other gets a page of the list
+  const entities = { systems: [system, systems], factions: [faction, factions], stations: [station, stations] }
+  for (const [path, [one, list]] of Object.entries(entities)) {
+    await page.route(`**/api/ebgs/v6/${path}?**`, (route) =>
+      route.fulfill({ json: new URL(route.request().url()).searchParams.has('id') ? one : list })
+    )
+  }
 }
 
 const expectNoViolations = async (page: Page) => {
@@ -81,6 +102,13 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto('/')
       await page.getByRole('button', { name: 'Account' }).click()
       await expect(page.getByRole('menuitem', { name: 'Log out' })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    test('a detail page with the monitor button has no accessibility violations', async ({ page }) => {
+      await mockApi(page, true)
+      await page.goto(`/factions/${faction.docs[0]._id}`)
+      await expect(page.getByRole('button', { name: /monitor/i })).toBeVisible()
       await expectNoViolations(page)
     })
 

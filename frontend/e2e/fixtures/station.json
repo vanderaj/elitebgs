@@ -1,0 +1,166 @@
+{
+  "docs": [
+    {
+      "_id": "6b273a8d9118d6590e58962d",
+      "market_id": "4342190595",
+      "__v": 0,
+      "all_economies": [
+        {
+          "name": "$economy_agri;",
+          "proportion": 3.05
+        },
+        {
+          "name": "$economy_hightech;",
+          "proportion": 2.85
+        },
+        {
+          "name": "$economy_industrial;",
+          "proportion": 0.25
+        },
+        {
+          "name": "$economy_military;",
+          "proportion": 1.2
+        },
+        {
+          "name": "$economy_refinery;",
+          "proportion": 0.25
+        },
+        {
+          "name": "$economy_terraforming;",
+          "proportion": 0.05
+        },
+        {
+          "name": "$economy_tourism;",
+          "proportion": 1.45
+        }
+      ],
+      "distance_from_star": 1086.634897,
+      "economy": "$economy_agri;",
+      "name": "Bhujerba City",
+      "name_aliases": [],
+      "name_lower": "bhujerba city",
+      "services": [
+        {
+          "name": "dock",
+          "name_lower": "dock"
+        },
+        {
+          "name": "autodock",
+          "name_lower": "autodock"
+        },
+        {
+          "name": "commodities",
+          "name_lower": "commodities"
+        },
+        {
+          "name": "contacts",
+          "name_lower": "contacts"
+        },
+        {
+          "name": "exploration",
+          "name_lower": "exploration"
+        },
+        {
+          "name": "missions",
+          "name_lower": "missions"
+        },
+        {
+          "name": "outfitting",
+          "name_lower": "outfitting"
+        },
+        {
+          "name": "crewlounge",
+          "name_lower": "crewlounge"
+        },
+        {
+          "name": "rearm",
+          "name_lower": "rearm"
+        },
+        {
+          "name": "refuel",
+          "name_lower": "refuel"
+        },
+        {
+          "name": "repair",
+          "name_lower": "repair"
+        },
+        {
+          "name": "shipyard",
+          "name_lower": "shipyard"
+        },
+        {
+          "name": "engineer",
+          "name_lower": "engineer"
+        },
+        {
+          "name": "missionsgenerated",
+          "name_lower": "missionsgenerated"
+        },
+        {
+          "name": "flightcontroller",
+          "name_lower": "flightcontroller"
+        },
+        {
+          "name": "stationoperations",
+          "name_lower": "stationoperations"
+        },
+        {
+          "name": "powerplay",
+          "name_lower": "powerplay"
+        },
+        {
+          "name": "searchrescue",
+          "name_lower": "searchrescue"
+        },
+        {
+          "name": "techBroker",
+          "name_lower": "techbroker"
+        },
+        {
+          "name": "stationMenu",
+          "name_lower": "stationmenu"
+        },
+        {
+          "name": "shop",
+          "name_lower": "shop"
+        },
+        {
+          "name": "livery",
+          "name_lower": "livery"
+        },
+        {
+          "name": "socialspace",
+          "name_lower": "socialspace"
+        },
+        {
+          "name": "vistagenomics",
+          "name_lower": "vistagenomics"
+        },
+        {
+          "name": "registeringcolonisation",
+          "name_lower": "registeringcolonisation"
+        }
+      ],
+      "system": "NGC 6357 Sector BQ-Y d146",
+      "system_id": "6b273a8c9118d6590e5895c5",
+      "system_lower": "ngc 6357 sector bq-y d146",
+      "allegiance": "federation",
+      "controlling_minor_faction": "explorers of nabudis",
+      "controlling_minor_faction_cased": "Explorers of Nabudis",
+      "controlling_minor_faction_id": "6b2705ed864ee4e985ee4cfe",
+      "government": "$government_democracy;",
+      "state": "expansion",
+      "type": "dodec",
+      "updated_at": "2026-12-15T03:20:05.000Z"
+    }
+  ],
+  "total": 1,
+  "limit": 10,
+  "page": 1,
+  "pages": 1,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": false,
+  "prevPage": null,
+  "nextPage": null
+}
