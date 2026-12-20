@@ -104,3 +104,10 @@
     -webkit-animation: back 2s linear infinite;
     -moz-animation: back 2s linear infinite;
 }
+
+/* No spinning for visitors who ask for reduced motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+    .loading * {
+        animation: none !important;
+    }
+}

@@ -3,3 +3,5 @@ legacy
 src/api/schema.d.ts
 public
 package-lock.json
+test-results
+playwright-report

@@ -24,22 +24,73 @@ import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 import colors from 'vuetify/util/colors'
 import { initialTheme } from '@/stores/theme'
 
-// The old site's palette: Elite orange on both themes, the toolbar dark in the dark theme.
-// White text needs 4.5:1 contrast (WCAG AA): the light toolbar uses the darkest deep orange
-// (5.6:1; the old #FF5722 was 3.2:1), and light blue takes black text.
-const palette = {
-  primary: colors.deepOrange.base,
-  secondary: colors.lightBlue.base,
-  accent: colors.orange.base,
-  error: colors.red.base,
-  warning: colors.yellow.base,
-  info: colors.indigo.base,
-  success: colors.green.base,
-  'on-secondary': '#000000'
-}
+// WCAG 2.2 AA in both themes (see the accessibility skill). Vuetify uses each colour both as
+// a fill with its on- colour as text, and as a text colour on surface and background (text
+// and outlined variants, links), so each must reach 4.5:1 both ways. vuetify.test.ts checks
+// every pair. The light theme uses darker shades of the old site's colours, with white text;
+// the dark theme keeps the bright ones, with black text. Background and surface are Vuetify's.
+const WHITE = '#FFFFFF'
+const BLACK = '#000000'
 
-export const lightTheme: ThemeDefinition = { dark: false, colors: { ...palette, toolbar: colors.deepOrange.darken4 } }
-export const darkTheme: ThemeDefinition = { dark: true, colors: { ...palette, toolbar: colors.grey.darken4 } }
+export const lightTheme = {
+  dark: false,
+  colors: {
+    background: WHITE,
+    surface: WHITE,
+    'on-background': BLACK,
+    'on-surface': BLACK,
+    primary: colors.deepOrange.darken4, // #BF360C, was #FF5722 (3.2:1 with white)
+    'primary-darken-1': '#8C2A0A',
+    secondary: colors.lightBlue.darken4, // #01579B, was #03A9F4 (2.6:1 as text on white)
+    'secondary-darken-1': '#0D3C61',
+    accent: '#B84A00', // dark orange: orange.darken4 is only 3.8:1 on white
+    error: colors.red.darken3,
+    info: colors.indigo.darken1,
+    success: colors.green.darken3,
+    warning: '#8A5300', // dark amber: yellow can't be text on white
+    toolbar: colors.deepOrange.darken4,
+    'on-primary': WHITE,
+    'on-primary-darken-1': WHITE,
+    'on-secondary': WHITE,
+    'on-secondary-darken-1': WHITE,
+    'on-accent': WHITE,
+    'on-error': WHITE,
+    'on-info': WHITE,
+    'on-success': WHITE,
+    'on-warning': WHITE,
+    'on-toolbar': WHITE
+  }
+} satisfies ThemeDefinition
+
+export const darkTheme = {
+  dark: true,
+  colors: {
+    background: '#121212',
+    surface: '#212121',
+    'on-background': WHITE,
+    'on-surface': WHITE,
+    primary: colors.deepOrange.base,
+    'primary-darken-1': colors.deepOrange.darken1,
+    secondary: colors.lightBlue.base,
+    'secondary-darken-1': colors.lightBlue.darken1,
+    accent: colors.orange.base,
+    error: colors.red.lighten1,
+    info: colors.indigo.accent1,
+    success: colors.green.lighten1,
+    warning: colors.yellow.base,
+    toolbar: colors.grey.darken4,
+    'on-primary': BLACK,
+    'on-primary-darken-1': BLACK,
+    'on-secondary': BLACK,
+    'on-secondary-darken-1': BLACK,
+    'on-accent': BLACK,
+    'on-error': BLACK,
+    'on-info': BLACK,
+    'on-success': BLACK,
+    'on-warning': BLACK,
+    'on-toolbar': WHITE
+  }
+} satisfies ThemeDefinition
 
 export const vuetify = createVuetify({
   theme: {

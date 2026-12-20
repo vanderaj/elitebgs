@@ -16,8 +16,9 @@
 
 <template>
   <v-app>
+    <a class="skip-link" href="#main" @click.prevent="focusMain">Skip to main content</a>
     <app-bar />
-    <v-main>
+    <v-main id="main" ref="main" tabindex="-1">
       <router-view />
     </v-main>
     <cookie-notice />
@@ -25,7 +26,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { nextTick, onMounted, useTemplateRef, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import AppBar from '@/components/AppBar.vue'
 import CookieNotice from '@/components/CookieNotice.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -38,4 +40,14 @@ onMounted(() => {
   void auth.load()
   void ticks.loadCurrent()
 })
+
+// After an in-app navigation, move focus to the new page so screen readers announce it and
+// keyboard users start from the top of the content (not on the first page load)
+const main = useTemplateRef<{ $el: HTMLElement }>('main')
+const focusMain = () => main.value?.$el.focus()
+const route = useRoute()
+watch(
+  () => route.path,
+  () => void nextTick(focusMain)
+)
 </script>

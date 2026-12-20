@@ -16,7 +16,7 @@
 
 import { createTestingPinia } from '@pinia/testing'
 import { mount } from '@vue/test-utils'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
@@ -24,6 +24,7 @@ import { VApp } from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { routes } from '@/router'
+import { expectNoAxeViolations } from '@/test/axe'
 import AppBar from './AppBar.vue'
 
 const mountBar = async (state: Record<string, unknown>) => {
@@ -33,17 +34,31 @@ const mountBar = async (state: Record<string, unknown>) => {
   return mount(
     { render: () => h(VApp, () => h(AppBar)) },
     {
+      attachTo: document.body,
       global: { plugins: [pinia, router, createVuetify({ components, directives })] }
     }
   )
 }
 
 describe('AppBar', () => {
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
   it('shows the last tick in game time', async () => {
     const wrapper = await mountBar({
       ticks: { current: { _id: 't', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' } }
     })
     expect(wrapper.get('[aria-label="Last tick at 14:05 UTC"]').text()).toContain('14:05')
+  })
+
+  it('has no axe violations, logged out or logged in', async () => {
+    for (const user of [null, { _id: 'a', id: '1', username: 'Cmdr', access: 'ADMIN' }]) {
+      const wrapper = await mountBar({ auth: { user } })
+      await expectNoAxeViolations(wrapper.element)
+      wrapper.unmount()
+      document.body.innerHTML = ''
+    }
   })
 
   it('offers login when logged out and the account menu when logged in', async () => {

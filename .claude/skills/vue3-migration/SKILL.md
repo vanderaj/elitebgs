@@ -54,11 +54,11 @@ Order:
 - Vuetify 2→3: check the official upgrade guide for every component used. Common ones: `v-list-item-content` removed, `v-data-table` API changes (`headers` `title`/`key`, `items-per-page`, server-side `v-data-table-server`), slot names (`item.<key>`), `v-model` → `modelValue`, `dense` → `density="compact"`, grid/`v-row` props, `v-app-bar` + `v-navigation-drawer` layout, icons (`mdi-` via `@mdi/js` or the font).
 - Vue 3 breaking changes: `v-model` on components, `$listeners` removed, `$set` gone, filters removed (use functions), `v-if`/`v-for` precedence, `emits` declaration, `key` on `<template v-for>`, global API (`app.use`).
 - XSS: there should be no `v-html` with API or user data. If it's unavoidable, sanitize with DOMPurify and leave a comment explaining why.
-- Accessibility: real buttons and links, labels on inputs, colour contrast in both themes.
+- Accessibility: follow the `accessibility` skill (WCAG 2.2 AA in both themes, text alternatives, names, keyboard, valid HTML).
 
 ## Done criteria per page
 
-Typechecks (`vue-tsc --noEmit`), lint clean, a unit test for non-trivial logic, a Playwright spec for the page, visually checked against the old page (same data, same charts), and the docs updated if the page's behaviour or text changed (see `user-docs`).
+Typechecks (`vue-tsc --noEmit`), lint clean (`lint` and `lint:html`), the `accessibility` skill's done criteria met in both themes (route added to `e2e/a11y.spec.ts`), a unit test for non-trivial logic, a Playwright spec for the page, visually checked against the old page (same data, same charts), and the docs updated if the page's behaviour or text changed (see `user-docs`).
 
 ## Commands (after scaffolding)
 

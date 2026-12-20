@@ -18,7 +18,7 @@
   <v-app-bar color="toolbar" density="comfortable">
     <template #prepend>
       <v-btn :to="{ name: 'home' }" exact icon aria-label="Elite BGS home">
-        <v-avatar :image="logo" />
+        <v-avatar><v-img :src="logo" alt="" /></v-avatar>
       </v-btn>
     </template>
     <v-app-bar-title class="text-uppercase">Elite <span class="font-weight-light">BGS</span></v-app-bar-title>
@@ -56,9 +56,9 @@
             <v-icon :icon="mdiAccount" />
           </v-btn>
         </template>
-        <v-list density="compact">
-          <v-list-item :to="{ name: 'profile-data' }" :prepend-icon="mdiAccount" title="Profile" />
-          <v-list-item :href="logoutUrl" :prepend-icon="mdiLogout" title="Log out" />
+        <v-list density="compact" role="menu">
+          <v-list-item :to="{ name: 'profile-data' }" :prepend-icon="mdiAccount" title="Profile" role="menuitem" />
+          <v-list-item :href="logoutUrl" :prepend-icon="mdiLogout" title="Log out" role="menuitem" />
         </v-list>
       </v-menu>
       <v-btn v-else icon aria-label="Log in" title="Log in" @click="loginOpen = true">
@@ -71,11 +71,11 @@
             <v-icon :icon="mdiDotsVertical" />
           </v-btn>
         </template>
-        <v-list density="compact">
-          <v-list-item :to="{ name: 'ebgs-api-overview' }" title="Elite BGS API" />
-          <v-list-item v-if="auth.isAdmin" :to="{ name: 'admin-data' }" title="Administration" />
-          <v-list-item :to="{ name: 'about' }" title="About" />
-          <v-list-item v-if="donateEnabled" :to="{ name: 'donate' }" title="Support Elite BGS" />
+        <v-list density="compact" role="menu">
+          <v-list-item :to="{ name: 'ebgs-api-overview' }" title="Elite BGS API" role="menuitem" />
+          <v-list-item v-if="auth.isAdmin" :to="{ name: 'admin-data' }" title="Administration" role="menuitem" />
+          <v-list-item :to="{ name: 'about' }" title="About" role="menuitem" />
+          <v-list-item v-if="donateEnabled" :to="{ name: 'donate' }" title="Support Elite BGS" role="menuitem" />
         </v-list>
       </v-menu>
     </template>

@@ -1,0 +1,66 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/* Site-wide accessibility styles (see the accessibility skill). In a layer after Vuetify's, so
+   no !important is needed. */
+@layer overrides {
+  /* A visible focus indicator for keyboard users, in both themes (WCAG 2.4.7, 1.4.11). The
+     body text colour (black or white) is at least 3:1 against the page, the surface and the
+     toolbar in both themes; currentColor would vanish around filled buttons. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--v-theme-on-surface));
+    outline-offset: 2px;
+  }
+
+  /* Anchored and focused targets are not hidden under the app bar (2.4.11) */
+  :target,
+  main:focus {
+    scroll-margin-top: 80px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 8px;
+    top: -100px;
+    z-index: 10000;
+    padding: 8px 16px;
+    background: rgb(var(--v-theme-surface));
+    color: rgb(var(--v-theme-on-surface));
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    text-decoration: underline;
+  }
+
+  .skip-link:focus {
+    top: 8px;
+  }
+
+  /* The one place !important is right: it must beat every component's own animation */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

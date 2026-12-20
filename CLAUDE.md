@@ -76,13 +76,15 @@ cd guild_bot && npm test
 # frontend (in frontend/): Vite dev server on :3012 (proxies /api, /auth, /frontend to :3011; or use dev_proxy :3010)
 npm run dev | npm test | npm run build | npm run lint | npm run format:check
 npm run api:generate   # after an OpenAPI change: regenerate src/api/schema.d.ts (CI runs api:check)
+npm run lint:html      # html-validate on index.html and the .vue templates
+npm run test:a11y      # Playwright + axe (WCAG 2.2 AA): build, preview, every route in both themes; npx playwright install chromium first
 
 # Rebuild fixtures from a fresh EDDN sample
 node tools/eddn-capture/capture.js --minutes 30 --out /tmp/c.ndjson.gz   # after npm ci in tools/eddn-capture
 node tools/fixtures/build.js --capture /tmp/c.ndjson.gz
 ```
 
-Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v5.test.js` checks every response against the OpenAPI spec (`checkResponse`, strict: unknown fields fail) as well as snapshotting it; it and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, the OpenAPI check, backend, eddn_listener, tick_listener and guild_bot tests against `dev/compose.yaml`, frontend unit tests (Vitest, happy-dom), API-type freshness, typecheck and build with a bundle secret check, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
+Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v5.test.js` checks every response against the OpenAPI spec (`checkResponse`, strict: unknown fields fail) as well as snapshotting it; it and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, the OpenAPI check, backend, eddn_listener, tick_listener and guild_bot tests against `dev/compose.yaml`, frontend unit tests (Vitest, happy-dom), API-type freshness, typecheck and build with a bundle secret check, HTML validation and the Playwright accessibility run, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
 
 Code style: Prettier + ESLint per package. JS services are CommonJS with `'use strict'`. Every source file carries the header "Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay" with the Apache-2.0 notice.
 
@@ -97,4 +99,4 @@ A planned overhaul is under way. Respect these decisions when changing code:
 - The API is to be made publicly usable, with an **OpenAPI 3.1** spec covering every endpoint (replacing Swagger 2) and an **MCP server** built on top of it.
 - Every change should look for and fix security issues, and keep the end-user docs (`frontend/legacy/src/components/{about,docs}` until those pages are ported to `frontend/src/pages`) and the README matching what the site does.
 
-Project skills for these workflows live in `.claude/skills/`: dev-stack, secrets-config, deploy-vps, dep-upgrade, db-migrations, api-tests, openapi, vue3-migration, ts-convert, mcp-server, bgs-eddn, security-sweep, user-docs.
+Project skills for these workflows live in `.claude/skills/`: dev-stack, secrets-config, deploy-vps, dep-upgrade, db-migrations, api-tests, openapi, vue3-migration, accessibility, ts-convert, mcp-server, bgs-eddn, security-sweep, user-docs.
