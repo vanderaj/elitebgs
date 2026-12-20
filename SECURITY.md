@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-As this is a fork of the original version, which due to the API v5 is considered v5.x.x, this version is the only currently supported version.
+Due to the many changes in the codebase including a complete re-write of the front end, and significant modifications to the back end such as moving to modern node.js and TypeScript, and breaking changes from API v5 to API v6, this version has bumped version numbers for the app and the API. This is the only currently supported version. 
 
 | Version | Supported          |
 | ------- | ------------------ |
