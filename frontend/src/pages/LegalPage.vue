@@ -36,7 +36,7 @@ const props = defineProps<{ doc: LegalDocument }>()
 const PAGES = {
   terms: { title: 'Terms and Conditions', text: TermsText },
   disclaimer: { title: 'Disclaimer', text: DisclaimerText },
-  privacy: { title: 'Privacy Policy', text: PrivacyPolicyText }
+  privacy: { title: 'Privacy Policy', text: PrivacyPolicyText },
 }
 
 const page = computed(() => PAGES[props.doc])

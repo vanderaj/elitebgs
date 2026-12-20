@@ -31,7 +31,7 @@ const status = {
   connectedAt: null,
   lastMessageAt: null,
   messages: 0,
-  reconnects: 0
+  reconnects: 0,
 }
 
 let sock

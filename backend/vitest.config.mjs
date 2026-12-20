@@ -22,6 +22,6 @@ export default defineConfig({
     // Every test file shares one MongoDB test database, so run files one at a time.
     fileParallelism: false,
     testTimeout: 20000,
-    hookTimeout: 60000
-  }
+    hookTimeout: 60000,
+  },
 })

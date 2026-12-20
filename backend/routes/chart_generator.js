@@ -37,7 +37,7 @@ echarts.setPlatformAPI({
   measureText(text, font) {
     const size = Number(/(\d+(?:\.\d+)?)px/.exec(font ?? '')?.[1] ?? 12)
     return { width: String(text).length * size * 0.6 }
-  }
+  },
 })
 
 const router = express.Router()
@@ -91,7 +91,7 @@ const TITLES = {
   active: 'Active states',
   pending: 'Pending states',
   recovering: 'Recovering states',
-  happiness: 'Happiness'
+  happiness: 'Happiness',
 }
 
 const windowText = (timeMin, timeMax) =>
@@ -118,7 +118,7 @@ function limitSeries(records, keyOf) {
     [...latest]
       .sort((a, b) => b[1] - a[1])
       .slice(0, MAX_SERIES)
-      .map(([key]) => key)
+      .map(([key]) => key),
   )
   return { records: records.filter((r) => keep.has(keyOf(r))), total, shown: MAX_SERIES }
 }
@@ -183,14 +183,14 @@ const entityChart = (kind) => async (req, res, next) => {
       windowText(req.query.timeMin, req.query.timeMax),
       limited.shown < limited.total
         ? `The ${limited.shown} of ${limited.total} ${noun} with the highest influence`
-        : undefined
+        : undefined,
     ]
       .filter(Boolean)
       .join(' · ')
     const options = {
       theme: themeFor(req.query),
       width: WIDTH,
-      title: { text: `${doc.name}: ${TITLES[chart]}`, subtext: subtext || undefined }
+      title: { text: `${doc.name}: ${TITLES[chart]}`, subtext: subtext || undefined },
     }
     const filename = `${doc.name}-${req.query.timeMin}-${req.query.timeMax}-${chart}`
     if (chart === 'influence') {
@@ -199,7 +199,7 @@ const entityChart = (kind) => async (req, res, next) => {
         600 +
         charts.legendExtra(
           lines.map((line) => line.name),
-          options
+          options,
         )
       return await send(res, req.query, charts.influenceOption(lines, options), height, filename)
     }
@@ -228,14 +228,14 @@ router.get('/tick', async (req, res, next) => {
     const options = {
       theme: themeFor(req.query),
       width: WIDTH,
-      title: { text: 'Tick times', subtext: windowText(req.query.timeMin, req.query.timeMax) }
+      title: { text: 'Tick times', subtext: windowText(req.query.timeMin, req.query.timeMax) },
     }
     await send(
       res,
       req.query,
       charts.tickOption(charts.tickPoints(ticks), options),
       500,
-      `tick-${req.query.timeMin}-${req.query.timeMax}`
+      `tick-${req.query.timeMin}-${req.query.timeMax}`,
     )
   } catch (err) {
     next(err)

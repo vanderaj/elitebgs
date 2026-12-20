@@ -42,22 +42,22 @@ let ebgsFaction = new mongoose.Schema(
         active_states: [
           {
             _id: false,
-            state: { type: String, lowercase: true }
-          }
+            state: { type: String, lowercase: true },
+          },
         ],
         pending_states: [
           {
             _id: false,
             state: { type: String, lowercase: true },
-            trend: Number
-          }
+            trend: Number,
+          },
         ],
         recovering_states: [
           {
             _id: false,
             state: { type: String, lowercase: true },
-            trend: Number
-          }
+            trend: Number,
+          },
         ],
         conflicts: [
           {
@@ -70,14 +70,14 @@ let ebgsFaction = new mongoose.Schema(
             station_id: { type: ObjectId, index: true },
             stake: String,
             stake_lower: { type: String, lowercase: true },
-            days_won: Number
-          }
+            days_won: Number,
+          },
         ],
-        updated_at: { type: Date, index: true }
-      }
-    ]
+        updated_at: { type: Date, index: true },
+      },
+    ],
   },
-  { runSettersOnQuery: true }
+  { runSettersOnQuery: true },
 )
 
 ebgsFaction.plugin(mongooseAggregatePaginate)

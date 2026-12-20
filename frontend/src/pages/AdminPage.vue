@@ -118,11 +118,11 @@ const HEADERS = [
   { title: FIELDS.discordId.label, key: 'id', sortable: false },
   { title: FIELDS.access.label, key: 'access', sortable: false },
   { title: 'Monitoring', key: 'monitoring', sortable: false },
-  { title: 'Delete', key: 'actions', sortable: false, align: 'end' as const }
+  { title: 'Delete', key: 'actions', sortable: false, align: 'end' as const },
 ]
 const ACCESS_OPTIONS = (Object.keys(ACCESS_NAMES) as Access[]).map((value) => ({
   value,
-  title: ACCESS_NAMES[value]
+  title: ACCESS_NAMES[value],
 }))
 
 const isSelf = (user: AdminUser) => user._id === auth.user?._id

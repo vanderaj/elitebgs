@@ -33,8 +33,8 @@ const vuetifyTheme = useTheme()
 const option = computed(() =>
   tickOption(tickPoints(props.ticks), {
     theme: chartTheme(vuetifyTheme.current.value.dark, 'transparent'),
-    animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  })
+    animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  }),
 )
 
 const label = 'The time of day (UTC) of each tick, by date, as a line chart. The table below lists the same ticks.'

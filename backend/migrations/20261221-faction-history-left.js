@@ -45,7 +45,7 @@
 const COLLECTIONS = {
   systemHistory: 'ebgshistorysystemv5',
   factionHistory: 'ebgshistoryfactionv5',
-  factions: 'ebgsfactionv5'
+  factions: 'ebgsfactionv5',
 }
 const BATCH = 2000
 
@@ -67,7 +67,7 @@ const leftEntry = (record, faction) => ({
   recovering_states: [],
   conflicts: [],
   left: true,
-  __v: 0
+  __v: 0,
 })
 
 /**
@@ -103,13 +103,13 @@ async function writeLeftEntries(db, { names, dryRun, log }) {
               faction_id: entry.faction_id,
               system_id: entry.system_id,
               updated_at: entry.updated_at,
-              left: true
+              left: true,
             },
             update: { $setOnInsert: entry },
-            upsert: true
-          }
+            upsert: true,
+          },
         })),
-        { ordered: false }
+        { ordered: false },
       )
       result.written += res.upsertedCount
     }
@@ -132,9 +132,9 @@ async function writeLeftEntries(db, { names, dryRun, log }) {
           updated_by: 1,
           'factions.faction_id': 1,
           'factions.name': 1,
-          'factions.name_lower': 1
-        }
-      }
+          'factions.name_lower': 1,
+        },
+      },
     )
     .sort({ system_id: 1, updated_at: 1 })
   let previous = null
@@ -205,7 +205,7 @@ async function up(db, { names: overrides = {}, dryRun = false, log = console.log
   }
   return {
     left: await writeLeftEntries(db, { names, dryRun, log }),
-    systems: await dropSystemLists(db, { names, dryRun, log })
+    systems: await dropSystemLists(db, { names, dryRun, log }),
   }
 }
 
@@ -216,7 +216,7 @@ if (require.main === module) {
   const config = require('../config')
   const dryRun = process.argv.includes('--dry-run')
   const client = new MongoClient(config.mongo.url, {
-    auth: config.mongo.user ? { username: config.mongo.user, password: config.mongo.password } : undefined
+    auth: config.mongo.user ? { username: config.mongo.user, password: config.mongo.password } : undefined,
   })
   client
     .connect()

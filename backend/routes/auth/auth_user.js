@@ -74,35 +74,35 @@ router.post('/monitor/factions', async (req, res) => {
             let model = require('../../models/ebgs_factions_v5')
             let factionGot = await model
               .findOne({
-                _id: faction
+                _id: faction,
               })
               .lean()
             if (factionGot) {
               newFactions.push({
                 id: factionGot._id,
                 name: factionGot.name,
-                name_lower: factionGot.name_lower
+                name_lower: factionGot.name_lower,
               })
             } else {
               throw new Error('Faction not present')
             }
-          })
+          }),
       )
       await users.findOneAndUpdate(
         {
-          _id: req.user._id
+          _id: req.user._id,
         },
         {
           $addToSet: {
             factions: {
-              $each: newFactions
-            }
-          }
+              $each: newFactions,
+            },
+          },
         },
         {
           upsert: false,
-          runValidators: true
-        }
+          runValidators: true,
+        },
       )
       res.send(true)
     } catch (err) {
@@ -130,35 +130,35 @@ router.post('/monitor/systems', async (req, res) => {
             let model = require('../../models/ebgs_systems_v5')
             let systemGot = await model
               .findOne({
-                _id: system
+                _id: system,
               })
               .lean()
             if (systemGot) {
               newSystems.push({
                 id: systemGot._id,
                 name: systemGot.name,
-                name_lower: systemGot.name_lower
+                name_lower: systemGot.name_lower,
               })
             } else {
               throw new Error('System not present')
             }
-          })
+          }),
       )
       await users.findOneAndUpdate(
         {
-          _id: req.user._id
+          _id: req.user._id,
         },
         {
           $addToSet: {
             systems: {
-              $each: newSystems
-            }
-          }
+              $each: newSystems,
+            },
+          },
         },
         {
           upsert: false,
-          runValidators: true
-        }
+          runValidators: true,
+        },
       )
       res.send(true)
     } catch (err) {
@@ -174,19 +174,19 @@ router.delete('/monitor/factions', async (req, res) => {
       if (req.query.faction) {
         await users.findOneAndUpdate(
           {
-            _id: req.user._id
+            _id: req.user._id,
           },
           {
             $pull: {
               factions: {
-                id: req.query.faction
-              }
-            }
+                id: req.query.faction,
+              },
+            },
           },
           {
             upsert: false,
-            runValidators: true
-          }
+            runValidators: true,
+          },
         )
       }
       res.send(true)
@@ -203,19 +203,19 @@ router.delete('/monitor/systems', async (req, res) => {
       if (req.query.system) {
         await users.findOneAndUpdate(
           {
-            _id: req.user._id
+            _id: req.user._id,
           },
           {
             $pull: {
               systems: {
-                id: req.query.system
-              }
-            }
+                id: req.query.system,
+              },
+            },
           },
           {
             upsert: false,
-            runValidators: true
-          }
+            runValidators: true,
+          },
         )
       }
       res.send(true)

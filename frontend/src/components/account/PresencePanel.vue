@@ -55,7 +55,7 @@ const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/His
 
 const noun = computed(() => (props.kind === 'factions' ? 'faction' : 'system'))
 const { entity, state } = useEntity<Faction | System>(toRef(props, 'id'), (id) =>
-  props.kind === 'factions' ? fetchFaction(id, true) : fetchSystem(id, true)
+  props.kind === 'factions' ? fetchFaction(id, true) : fetchSystem(id, true),
 )
 
 const rows = computed(() => {

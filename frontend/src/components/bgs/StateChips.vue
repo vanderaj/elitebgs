@@ -49,9 +49,9 @@ const items = computed(() =>
       name: names.name('state', s.state),
       trend: trend && TREND_LABEL[trend],
       icon: trend && ICON[trend],
-      color: trend ? COLOR[trend] : undefined
+      color: trend ? COLOR[trend] : undefined,
     }
-  })
+  }),
 )
 </script>
 

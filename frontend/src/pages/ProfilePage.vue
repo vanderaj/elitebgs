@@ -96,7 +96,7 @@ const user = computed(() => auth.user)
 const details = computed((): DetailItem[] => [
   { field: FIELDS.username, value: user.value?.username },
   { field: FIELDS.discordId, value: user.value?.id },
-  { field: FIELDS.access, value: user.value ? ACCESS_NAMES[user.value.access] : undefined }
+  { field: FIELDS.access, value: user.value ? ACCESS_NAMES[user.value.access] : undefined },
 ])
 
 const byName = (entities: MonitoredEntity[] = []) => [...entities].sort((a, b) => a.name.localeCompare(b.name))
@@ -107,15 +107,15 @@ const lists = computed(() => [
     noun: 'faction',
     field: FIELDS.monitoredFactions,
     entities: byName(user.value?.factions),
-    route: (id: string) => ({ name: 'faction-detail', params: { factionId: id } })
+    route: (id: string) => ({ name: 'faction-detail', params: { factionId: id } }),
   },
   {
     kind: 'systems' as const,
     noun: 'system',
     field: FIELDS.monitoredSystems,
     entities: byName(user.value?.systems),
-    route: (id: string) => ({ name: 'system-detail', params: { systemId: id } })
-  }
+    route: (id: string) => ({ name: 'system-detail', params: { systemId: id } }),
+  },
 ])
 
 const message = ref('')

@@ -44,7 +44,7 @@ const listenerCollections = [
   'ebgsstationv5',
   'ebgshistorysystemv5',
   'ebgshistoryfactionv5',
-  'ebgshistorystationv5'
+  'ebgshistorystationv5',
 ]
 
 const JUMP_EVENTS = new Set(['FSDJump', 'Location', 'CarrierJump'])
@@ -99,7 +99,7 @@ function normalize(collections) {
       return Object.fromEntries(
         Object.entries(value)
           .filter(([key]) => key !== '_id' || !('$oid' in value._id) || labels.has(value._id.$oid))
-          .map(([key, v]) => [key, relabel(v)])
+          .map(([key, v]) => [key, relabel(v)]),
       )
     }
     return value
@@ -111,7 +111,7 @@ function normalize(collections) {
       return Object.fromEntries(
         Object.keys(value)
           .sort()
-          .map((key) => [key, canonical(value[key])])
+          .map((key) => [key, canonical(value[key])]),
       )
     }
     return value
@@ -166,7 +166,7 @@ describe('a faction leaving a system', () => {
     const message = {
       ...jump.message,
       timestamp: new Date(newest + 30 * 60 * 1000).toISOString(),
-      Factions: jump.message.Factions.filter((f) => f !== leaving)
+      Factions: jump.message.Factions.filter((f) => f !== leaving),
     }
     const Journal = require(path.join(listenerDir, 'schemas', 'journalv5'))
     const journal = new Journal()
@@ -182,7 +182,7 @@ describe('a faction leaving a system', () => {
       updated_at: new Date(message.timestamp),
       influence: 0,
       state: 'none',
-      active_states: []
+      active_states: [],
     })
     const faction = await db.collection('ebgsfactionv5').findOne({ name_lower: leaving.Name.toLowerCase() })
     expect(faction.faction_presence.some((p) => p.system_name === jump.message.StarSystem)).toBe(false)
@@ -206,14 +206,14 @@ describe('message filter', () => {
   // A Docked message for a station the listener stored (others are fleet carriers, megaships
   // or stations owned by non-BGS factions, which it rejects for those reasons)
   const storedMarkets = new Set(
-    JSON.parse(fs.readFileSync(path.join(fixtureDir, 'ebgsstationv5.json'), 'utf8')).map((s) => s.market_id)
+    JSON.parse(fs.readFileSync(path.join(fixtureDir, 'ebgsstationv5.json'), 'utf8')).map((s) => s.market_id),
   )
   const docked = sample.find((m) => m.message.event === 'Docked' && storedMarkets.has(String(m.message.MarketID)))
   const baseConfig = {
     time_offset: 60000,
     blacklisted_software: [],
     version_software: [{ name: 'E:D Market Connector [Windows]', version: '6.1.2' }],
-    whitelisted_software: ['.*']
+    whitelisted_software: ['.*'],
   }
   let journal
 
@@ -339,12 +339,12 @@ describe('message filter', () => {
       expect(await check(kind, edmc('6.1.2'), { blacklisted_software: ['market connector'] })).toMatch(/blacklisted/)
       expect(await check(kind, edmc('6.1.2'), { whitelisted_software: [] })).toMatch(/not from whitelisted/)
       expect(await check(kind, edmc('6.1.2'), { whitelisted_software: ['^EDDiscovery$'] })).toMatch(
-        /not from whitelisted/
+        /not from whitelisted/,
       )
       // A listed tool with a version semver can't read is rejected with a clear reason
       const limpet = { softwareName: 'Journal Limpet', softwareVersion: '2026.04.08.1907' }
       expect(
-        await check(kind, limpet, { version_software: [{ name: 'Journal Limpet', version: '2026.1.1' }] })
+        await check(kind, limpet, { version_software: [{ name: 'Journal Limpet', version: '2026.1.1' }] }),
       ).toMatch(/unparseable version/)
     })
 

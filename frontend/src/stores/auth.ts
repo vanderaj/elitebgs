@@ -22,7 +22,7 @@ import {
   fetchAuthUser,
   monitor,
   type MonitorKind,
-  unmonitor
+  unmonitor,
 } from '@/api/auth'
 
 export const useAuthStore = defineStore('auth', () => {

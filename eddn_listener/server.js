@@ -45,7 +45,7 @@ app.get('/health', (req, res) => {
     messages: status.messages,
     reconnects: status.reconnects,
     // Messages ignored on purpose since startup, by reason (old software, fleet carriers...)
-    rejections
+    rejections,
   })
 })
 

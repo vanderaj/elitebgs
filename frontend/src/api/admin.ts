@@ -44,7 +44,7 @@ export const setAccess = async (user: AdminUser, access: Access, fetchFn: Fetch 
   const response = await fetchFn(sitePath('/frontend/users'), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ _id: user._id, username: user.username, discriminator: user.discriminator ?? '', access })
+    body: JSON.stringify({ _id: user._id, username: user.username, discriminator: user.discriminator ?? '', access }),
   })
   return response.ok && (await response.json()) === true
 }

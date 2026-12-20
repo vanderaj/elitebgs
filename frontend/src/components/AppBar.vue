@@ -90,7 +90,7 @@ import {
   mdiLogout,
   mdiShieldAccount,
   mdiWeatherNight,
-  mdiWhiteBalanceSunny
+  mdiWhiteBalanceSunny,
 } from '@mdi/js'
 import { computed, ref } from 'vue'
 import { useDisplay } from 'vuetify'
@@ -114,9 +114,9 @@ const tickLabel = computed(() =>
     ? `Last tick at ${tickTime.value} UTC`
     : ticks.failed
       ? 'Last tick unavailable'
-      : 'Loading the last tick'
+      : 'Loading the last tick',
 )
 const themeLabel = computed(() =>
-  themeStore.name === 'light' ? 'Switch to the dark theme' : 'Switch to the light theme'
+  themeStore.name === 'light' ? 'Switch to the dark theme' : 'Switch to the light theme',
 )
 </script>

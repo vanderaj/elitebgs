@@ -28,13 +28,13 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'commonjs',
-      globals: { ...globals.node }
-    }
+      globals: { ...globals.node },
+    },
   },
   {
     // Vitest test files and config are ES modules
     files: ['test/**/*.test.js', '**/*.mjs'],
-    languageOptions: { sourceType: 'module' }
+    languageOptions: { sourceType: 'module' },
   },
-  prettier
+  prettier,
 ]

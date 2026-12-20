@@ -32,7 +32,7 @@ async function notifyGuildBot(id) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.guildBot.secret}` },
       body: JSON.stringify({ id }),
-      signal: AbortSignal.timeout(5000)
+      signal: AbortSignal.timeout(5000),
     })
     if (!res.ok) {
       throw new Error(`guild_bot /new-member answered ${res.status}`)

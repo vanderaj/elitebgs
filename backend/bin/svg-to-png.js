@@ -28,7 +28,7 @@ process.stdin.on('data', (chunk) => chunks.push(chunk))
 process.stdin.on('end', () => {
   const png = new Resvg(Buffer.concat(chunks).toString('utf8'), {
     fitTo: { mode: 'width', value: width },
-    font: { loadSystemFonts: true, defaultFontFamily: 'Roboto' }
+    font: { loadSystemFonts: true, defaultFontFamily: 'Roboto' },
   })
     .render()
     .asPng()

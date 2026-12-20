@@ -31,7 +31,7 @@ export const FIELDS = {
   station: field('Station', 'A starport, outpost, planetary port or settlement.'),
   government: field(
     'Government',
-    'How the controlling faction governs. Criminal is the game’s name for Anarchy since Law & Disorder.'
+    'How the controlling faction governs. Criminal is the game’s name for Anarchy since Law & Disorder.',
   ),
   allegiance: field('Allegiance', 'The superpower the faction or system is aligned with, or Independent.'),
   primaryEconomy: field('Primary economy', 'The main economy of the system.'),
@@ -39,7 +39,7 @@ export const FIELDS = {
   economy: field('Economy', 'The main economy of the station.'),
   security: field(
     'Security',
-    'The level of security in the system. Criminal means it is run by a Criminal (formerly Anarchy) faction.'
+    'The level of security in the system. Criminal means it is run by a Criminal (formerly Anarchy) faction.',
   ),
   population: field('Population', 'How many people live in the system.'),
   state: field('State', "The controlling faction's main state in the system."),
@@ -47,7 +47,7 @@ export const FIELDS = {
   controlling: field('Controlling', 'Whether this faction controls the system.'),
   influence: field(
     'Influence',
-    "The faction's share of influence in the system. All factions in a system add up to 100%."
+    "The faction's share of influence in the system. All factions in a system add up to 100%.",
   ),
   factionState: field('State', "The faction's main state in the system."),
   happiness: field('Happiness', 'How happy the population is with the faction.'),
@@ -69,7 +69,7 @@ export const FIELDS = {
   discordId: field('Discord ID', "The user's Discord account number, which never changes."),
   access: field('Access', 'Normal, administrator, or banned (can no longer change what it monitors).'),
   monitoredFactions: field('Monitored factions', 'Factions shown on the home page.'),
-  monitoredSystems: field('Monitored systems', 'Systems shown on the home page.')
+  monitoredSystems: field('Monitored systems', 'Systems shown on the home page.'),
 } as const satisfies Record<string, Field>
 
 export const ACCESS_NAMES = { NORMAL: 'Normal', ADMIN: 'Administrator', BANNED: 'Banned' } as const
@@ -114,7 +114,7 @@ const SERVICE_NAMES: Record<string, string> = {
   techbroker: 'Technology Broker',
   tuning: 'Workshop',
   underworldcontact: 'Record Cleaner',
-  vistagenomics: 'Vista Genomics'
+  vistagenomics: 'Vista Genomics',
 }
 
 // "techBroker" -> "Tech Broker" for a service not in the table

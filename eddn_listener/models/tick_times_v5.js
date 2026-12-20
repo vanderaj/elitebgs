@@ -20,7 +20,7 @@ const mongoose = require('mongoose')
 let tickTimes = new mongoose.Schema({
   // One document per tick: tick_listener upserts on time
   time: { type: Date, index: { unique: true } },
-  updated_at: Date
+  updated_at: Date,
 })
 
 module.exports = mongoose.model('tickTimesV4', tickTimes)

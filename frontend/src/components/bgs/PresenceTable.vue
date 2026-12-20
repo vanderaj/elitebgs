@@ -92,7 +92,7 @@ const headers = computed(() => [
   { title: FIELDS.pendingStates.label, key: 'pending', sortable: false },
   { title: FIELDS.recoveringStates.label, key: 'recovering', sortable: false },
   ...(props.linkTo === 'system' ? [{ title: FIELDS.population.label, key: 'population', align: 'end' as const }] : []),
-  { title: FIELDS.updated.label, key: 'updated' }
+  { title: FIELDS.updated.label, key: 'updated' },
 ])
 
 // Name, state and happiness: what the filter box says it searches

@@ -33,7 +33,7 @@ let ObjectId = mongoose.Types.ObjectId
 const toObjectId = (id) => new ObjectId(id)
 let recordsPerPage = 10
 let aggregateOptions = {
-  maxTimeMS: 60000
+  maxTimeMS: 60000,
 }
 
 router.get('/', cors(), async (req, res, next) => {
@@ -84,7 +84,7 @@ router.get('/', cors(), async (req, res, next) => {
     }
     if (req.query.beginsWith || (req.query.beginsWith === '' && req.query.page)) {
       query.name_lower = {
-        $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`)
+        $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`),
       }
     }
     if (req.query.page) {
@@ -115,9 +115,9 @@ router.get('/', cors(), async (req, res, next) => {
         {
           greater: greaterThanTime,
           lesser: lesserThanTime,
-          count: count
+          count: count,
         },
-        page
+        page,
       )
 
       // Store the result in redis
@@ -148,8 +148,8 @@ async function getStations(query, history, page) {
   if (!_.isEmpty(history)) {
     let lookupMatchAndArray = [
       {
-        $eq: ['$station_id', '$$id']
-      }
+        $eq: ['$station_id', '$$id'],
+      },
     ]
     if (history.count) {
       aggregate.lookup({
@@ -160,34 +160,34 @@ async function getStations(query, history, page) {
           {
             $match: {
               $expr: {
-                $and: lookupMatchAndArray
-              }
-            }
+                $and: lookupMatchAndArray,
+              },
+            },
           },
           {
             $project: {
               station_id: 0,
               station_name: 0,
-              station_name_lower: 0
-            }
+              station_name_lower: 0,
+            },
           },
           {
             // newest first, so count returns the latest entries
-            $sort: { updated_at: -1 }
+            $sort: { updated_at: -1 },
           },
           {
-            $limit: history.count
-          }
-        ]
+            $limit: history.count,
+          },
+        ],
       })
     } else {
       lookupMatchAndArray.push(
         {
-          $gte: ['$updated_at', new Date(history.greater)]
+          $gte: ['$updated_at', new Date(history.greater)],
         },
         {
-          $lte: ['$updated_at', new Date(history.lesser)]
-        }
+          $lte: ['$updated_at', new Date(history.lesser)],
+        },
       )
 
       aggregate.lookup({
@@ -198,18 +198,18 @@ async function getStations(query, history, page) {
           {
             $match: {
               $expr: {
-                $and: lookupMatchAndArray
-              }
-            }
+                $and: lookupMatchAndArray,
+              },
+            },
           },
           {
             $project: {
               station_id: 0,
               station_name: 0,
-              station_name_lower: 0
-            }
-          }
-        ]
+              station_name_lower: 0,
+            },
+          },
+        ],
       })
     }
   }
@@ -226,8 +226,8 @@ async function getStations(query, history, page) {
     limit: recordsPerPage,
     customLabels: {
       totalDocs: 'total',
-      totalPages: 'pages'
-    }
+      totalPages: 'pages',
+    },
   })
 }
 

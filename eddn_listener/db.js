@@ -34,7 +34,7 @@ let elite_bgs_db_pwd = config.mongo.password
 
 let options = {
   user: elite_bgs_db_user,
-  pass: elite_bgs_db_pwd
+  pass: elite_bgs_db_pwd,
 }
 
 mongoose.connect(elite_bgs_url, options).catch((err) => {

@@ -166,14 +166,14 @@ const valuesFor =
 export const systemTimeline = (system: SystemHistory, kind: TimelineKind, now: number): Timeline =>
   toTimeline(
     samplesOf(system.faction_history ?? [], (r) => r.faction_name, valuesFor(kind)),
-    now
+    now,
   )
 
 // Rows are systems
 export const factionTimeline = (faction: FactionHistory, kind: TimelineKind, now: number): Timeline =>
   toTimeline(
     samplesOf(faction.history ?? [], (r) => r.system, valuesFor(kind)),
-    now
+    now,
   )
 
 const DAY = 24 * 60 * 60 * 1000

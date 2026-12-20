@@ -34,7 +34,7 @@ const ALLEGIANCE = {
   'Pilots Federation': 'PilotsFederation',
   Thargoid: 'Thargoid',
   Guardian: 'Guardian',
-  None: 'None'
+  None: 'None',
 }
 
 // Plain government words, as factions carry them; systems and stations use $government_x;
@@ -51,7 +51,7 @@ const GOVERNMENT = {
   'Prison Colony': 'PrisonColony',
   Theocracy: 'Theocracy',
   Engineer: 'Engineer',
-  None: 'None'
+  None: 'None',
 }
 
 const ECONOMY = {
@@ -69,7 +69,7 @@ const ECONOMY = {
   Repair: 'Repair',
   Rescue: 'Rescue',
   Damaged: 'Damaged',
-  Prison: 'Prison'
+  Prison: 'Prison',
 }
 
 const SECURITY = {
@@ -80,7 +80,7 @@ const SECURITY = {
   Lawless: '$galaxy_map_info_state_lawless;',
   'High Criminal': '$galaxy_map_security_high_criminal;',
   'Medium Criminal': '$galaxy_map_security_medium_criminal;',
-  'Low Criminal': '$galaxy_map_security_low_criminal;'
+  'Low Criminal': '$galaxy_map_security_low_criminal;',
 }
 
 const STATE = {
@@ -104,7 +104,7 @@ const STATE = {
   'Public Holiday': 'PublicHoliday',
   Retreat: 'Retreat',
   'Terrorist Attack': 'Terrorism',
-  War: 'War'
+  War: 'War',
 }
 
 // Station types the BGS tracks; null means skip (carriers, megaships, colonisation depots)
@@ -123,7 +123,7 @@ const STATION_TYPE = {
   'Drake-Class Carrier': null,
   'Mega ship': null,
   'Space Construction Depot': null,
-  'Planetary Construction Depot': null
+  'Planetary Construction Depot': null,
 }
 
 const SERVICE = {
@@ -173,7 +173,7 @@ const SERVICE = {
   'Fleet Carrier Administration': null,
   'Fleet Carrier Fuel': null,
   'Fleet Carrier Management': null,
-  'Fleet Carrier Vendor': null
+  'Fleet Carrier Vendor': null,
 }
 
 /**
@@ -234,7 +234,7 @@ function toJumpMessage(record, unknown = {}) {
       Happiness: '', // not in Spansh dumps: stored as "none"
       ActiveStates: states(source.activeStates, 'active state', unknown, false),
       PendingStates: states(source.pendingStates, 'pending state', unknown, true),
-      RecoveringStates: states(source.recoveringStates, 'recovering state', unknown, true)
+      RecoveringStates: states(source.recoveringStates, 'recovering state', unknown, true),
     })
   }
   if (!messageFactions.some((f) => f.Name === controlling.name)) return { skip: 'controlling-faction-missing' }
@@ -255,11 +255,11 @@ function toJumpMessage(record, unknown = {}) {
       Population: record.population ?? 0,
       SystemFaction: {
         Name: controlling.name,
-        FactionState: messageFactions.find((f) => f.Name === controlling.name).FactionState
+        FactionState: messageFactions.find((f) => f.Name === controlling.name).FactionState,
       },
       Factions: messageFactions,
-      Conflicts: [] // not in Spansh dumps
-    }
+      Conflicts: [], // not in Spansh dumps
+    },
   }
 }
 
@@ -319,7 +319,7 @@ function toDockMessages(record, unknown = {}) {
       ALLEGIANCE,
       'allegiance',
       s.allegiance ?? factionAllegiance.get(s.controllingFaction) ?? 'Independent',
-      unknown
+      unknown,
     )
     if (!government || !economy || !state || !allegiance) {
       skip('unknown-value')
@@ -333,7 +333,7 @@ function toDockMessages(record, unknown = {}) {
       })
       .filter(Boolean)
     const services = [
-      ...new Set((s.services ?? []).map((name) => lookup(SERVICE, 'service', name, unknown)).filter(Boolean))
+      ...new Set((s.services ?? []).map((name) => lookup(SERVICE, 'service', name, unknown)).filter(Boolean)),
     ]
 
     messages.push({
@@ -353,8 +353,8 @@ function toDockMessages(record, unknown = {}) {
         StationAllegiance: allegiance,
         StationEconomy: `$economy_${economy};`,
         StationEconomies: economies,
-        StationServices: services
-      }
+        StationServices: services,
+      },
     })
   }
   return { messages, skipped }

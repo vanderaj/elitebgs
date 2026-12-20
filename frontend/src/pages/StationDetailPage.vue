@@ -71,13 +71,13 @@ const details = computed((): DetailItem[] => {
       value: s.controlling_minor_faction_cased,
       to: s.controlling_minor_faction_id
         ? { name: 'faction-detail', params: { factionId: s.controlling_minor_faction_id } }
-        : undefined
+        : undefined,
     },
     { field: FIELDS.government, value: names.name('government', s.government) },
     { field: FIELDS.allegiance, value: names.name('superpower', s.allegiance) },
     { field: FIELDS.state, value: names.name('state', s.state) },
     { field: FIELDS.economy, value: names.name('economy', s.economy) },
-    { field: FIELDS.distance, value: formatDistance(s.distance_from_star) }
+    { field: FIELDS.distance, value: formatDistance(s.distance_from_star) },
   ]
 })
 
@@ -89,7 +89,7 @@ const economies = computed(() => {
     .sort((a, b) => b.proportion - a.proportion)
     .map((e) => ({
       name: names.name('economy', e.name),
-      share: sum ? `${Math.round((e.proportion / sum) * 100)}%` : '—'
+      share: sum ? `${Math.round((e.proportion / sum) * 100)}%` : '—',
     }))
 })
 

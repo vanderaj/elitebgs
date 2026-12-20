@@ -14,8 +14,13 @@
  * limitations under the License.
  */
 
-let version = require('./version')
+import { defineConfig } from 'vitest/config'
 
-module.exports = {
-  version
-}
+export default defineConfig({
+  test: {
+    include: ['test/**/*.test.ts'],
+    fileParallelism: false,
+    testTimeout: 60000,
+    hookTimeout: 60000,
+  },
+})

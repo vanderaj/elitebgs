@@ -93,8 +93,8 @@ const base = ({ theme, animation = false, title, width }: ChartOptions) => ({
       ...title,
       left: 'center',
       textStyle: { color: theme.text, fontSize: 18, fontWeight: 500 as const },
-      subtextStyle: { color: theme.muted }
-    }
+      subtextStyle: { color: theme.muted },
+    },
   }),
   animation,
   useUTC: true,
@@ -107,16 +107,16 @@ const base = ({ theme, animation = false, title, width }: ChartOptions) => ({
     top: title ? TITLE_HEIGHT : 0,
     itemGap: LEGEND_GAP,
     textStyle: { color: theme.text },
-    pageTextStyle: { color: theme.text }
+    pageTextStyle: { color: theme.text },
   },
-  tooltip: { confine: true }
+  tooltip: { confine: true },
 })
 
 const timeAxis = (theme: ChartTheme) => ({
   type: 'time' as const,
   axisLabel: { color: theme.muted, hideOverlap: true },
   axisLine: { lineStyle: { color: theme.grid } },
-  splitLine: { show: true, lineStyle: { color: theme.grid, opacity: 0.5 } }
+  splitLine: { show: true, lineStyle: { color: theme.grid, opacity: 0.5 } },
 })
 
 // Influence over time: one line per faction or system, gaps where it was absent
@@ -140,7 +140,7 @@ export const influenceOption = (lines: Line[], options: ChartOptions) => {
           .sort((a, b) => (b.value[1] ?? 0) - (a.value[1] ?? 0))
           .map((i) => `${i.marker}${escapeHtml(i.seriesName)}: <b>${(i.value[1] ?? 0).toFixed(2)}%</b>`)
         return [time === undefined ? '' : formatUtc(time), ...rows].join('<br>')
-      }
+      },
     },
     grid: {
       left: 8,
@@ -148,10 +148,10 @@ export const influenceOption = (lines: Line[], options: ChartOptions) => {
       top: top(
         options,
         64,
-        lines.map((line) => line.name)
+        lines.map((line) => line.name),
       ),
       bottom: 8,
-      containLabel: true
+      containLabel: true,
     },
     xAxis: timeAxis(theme),
     yAxis: {
@@ -159,7 +159,7 @@ export const influenceOption = (lines: Line[], options: ChartOptions) => {
       name: 'Influence',
       nameTextStyle: { color: theme.muted },
       axisLabel: { color: theme.muted, formatter: '{value}%' },
-      splitLine: { lineStyle: { color: theme.grid, opacity: 0.5 } }
+      splitLine: { lineStyle: { color: theme.grid, opacity: 0.5 } },
     },
     series: lines.map((line) => ({
       type: 'line' as const,
@@ -167,8 +167,8 @@ export const influenceOption = (lines: Line[], options: ChartOptions) => {
       data: line.points,
       connectNulls: false,
       symbolSize: 5,
-      emphasis: { focus: 'series' as const }
-    }))
+      emphasis: { focus: 'series' as const },
+    })),
   }
 }
 
@@ -193,7 +193,7 @@ export const timelineOption = (
   timeline: Timeline,
   label: (value: string) => string,
   // labelWidth: room for the row names, in pixels (less on a narrow screen)
-  options: ChartOptions & { labelWidth?: number }
+  options: ChartOptions & { labelWidth?: number },
 ) => {
   const { theme } = options
   const common = base(options)
@@ -212,7 +212,7 @@ export const timelineOption = (
         }
         const row = timeline.rows[value[0]] ?? ''
         return `${escapeHtml(row)}<br>${marker}<b>${escapeHtml(seriesName)}</b><br>${formatUtc(value[1])} – ${formatUtc(value[2])}`
-      }
+      },
     },
     grid: { left: 8, right: 16, top: top(options, 48, timelineLegend(timeline, label)), bottom: 8, containLabel: true },
     xAxis: timeAxis(theme),
@@ -222,7 +222,7 @@ export const timelineOption = (
       inverse: true,
       axisLabel: { color: theme.text, width: options.labelWidth ?? 180, overflow: 'truncate' as const },
       axisLine: { lineStyle: { color: theme.grid } },
-      splitLine: { show: true, lineStyle: { color: theme.grid, opacity: 0.5 } }
+      splitLine: { show: true, lineStyle: { color: theme.grid, opacity: 0.5 } },
     },
     series: values.map((value) => ({
       type: 'custom' as const,
@@ -242,10 +242,10 @@ export const timelineOption = (
         return {
           type: 'rect',
           shape: { x: x0, y: y - band / 2 + api.value(3) * height, width: Math.max(x1 - x0, 2), height: height - 1 },
-          style: api.style()
+          style: api.style(),
         }
-      }
-    }))
+      },
+    })),
   }
 }
 
@@ -261,7 +261,7 @@ export const tickOption = (points: [number, number][], options: ChartOptions) =>
     tooltip: {
       ...common.tooltip,
       trigger: 'item' as const,
-      formatter: (params: unknown) => `Tick: <b>${formatUtc((params as { value: [number, number] }).value[0])}</b>`
+      formatter: (params: unknown) => `Tick: <b>${formatUtc((params as { value: [number, number] }).value[0])}</b>`,
     },
     grid: { left: 8, right: 16, top: top(options, 24), bottom: 8, containLabel: true },
     xAxis: timeAxis(theme),
@@ -274,8 +274,8 @@ export const tickOption = (points: [number, number][], options: ChartOptions) =>
       interval: DAY / 6,
       // The top of the axis is the end of the day
       axisLabel: { color: theme.muted, formatter: (ms: number) => (ms >= DAY ? '24:00' : formatTimeOfDay(ms)) },
-      splitLine: { lineStyle: { color: theme.grid, opacity: 0.5 } }
+      splitLine: { lineStyle: { color: theme.grid, opacity: 0.5 } },
     },
-    series: [{ type: 'line' as const, name: 'Tick', data: points, symbolSize: 6 }]
+    series: [{ type: 'line' as const, name: 'Tick', data: points, symbolSize: 6 }],
   }
 }

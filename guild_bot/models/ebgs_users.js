@@ -30,25 +30,25 @@ let user = new mongoose.Schema({
       _id: false,
       id: { type: ObjectId, index: true },
       name: String,
-      name_lower: String
-    }
+      name_lower: String,
+    },
   ],
   systems: [
     {
       _id: false,
       id: { type: ObjectId, index: true },
       name: String,
-      name_lower: String
-    }
+      name_lower: String,
+    },
   ],
   stations: [
     {
       _id: false,
       id: { type: ObjectId, index: true },
       name: String,
-      name_lower: String
-    }
-  ]
+      name_lower: String,
+    },
+  ],
 })
 
 module.exports = mongoose.model('ebgsUsers', user)

@@ -28,8 +28,8 @@ let ebgsSystem = new mongoose.Schema(
       {
         _id: false,
         name: String,
-        name_lower: String
-      }
+        name_lower: String,
+      },
     ],
     x: Number,
     y: Number,
@@ -53,8 +53,8 @@ let ebgsSystem = new mongoose.Schema(
         _id: false,
         faction_id: { type: ObjectId, index: true },
         name: String,
-        name_lower: { type: String, lowercase: true }
-      }
+        name_lower: { type: String, lowercase: true },
+      },
     ],
     conflicts: [
       {
@@ -68,7 +68,7 @@ let ebgsSystem = new mongoose.Schema(
           station_id: { type: ObjectId, index: true },
           stake: String,
           stake_lower: { type: String, lowercase: true },
-          days_won: Number
+          days_won: Number,
         },
         faction2: {
           faction_id: { type: ObjectId, index: true },
@@ -77,13 +77,13 @@ let ebgsSystem = new mongoose.Schema(
           station_id: { type: ObjectId, index: true },
           stake: String,
           stake_lower: { type: String, lowercase: true },
-          days_won: Number
-        }
-      }
+          days_won: Number,
+        },
+      },
     ],
-    updated_at: { type: Date, index: true }
+    updated_at: { type: Date, index: true },
   },
-  { runSettersOnQuery: true }
+  { runSettersOnQuery: true },
 )
 
 ebgsSystem.plugin(mongooseAggregatePaginate)

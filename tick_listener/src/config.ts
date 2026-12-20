@@ -14,12 +14,13 @@
  * limitations under the License.
  */
 
-'use strict'
+import path from 'node:path'
 
-const { z } = require('zod')
-const { loadEnv, formatConfigError } = require('../shared/load-env')
+import { z } from 'zod'
 
-loadEnv(__dirname)
+import { formatConfigError, loadEnv } from '../../shared/load-env.js'
+
+loadEnv(path.join(import.meta.dirname, '..'))
 
 const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
 
@@ -37,7 +38,7 @@ const schema = z
     MONGO_PASSWORD: z.string().optional(),
 
     BUGSNAG_ENABLED: bool.prefault('false'),
-    BUGSNAG_API_KEY: z.string().optional()
+    BUGSNAG_API_KEY: z.string().optional(),
   })
   .superRefine((env, ctx) => {
     if (env.BUGSNAG_ENABLED && !env.BUGSNAG_API_KEY) {
@@ -52,9 +53,9 @@ if (!parsed.success) {
 }
 const env = parsed.data
 
-module.exports = Object.freeze({
+export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },
   tick: { url: env.TICK_URL.replace(/\/+$/, '') },
   mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
-  bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY }
+  bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
 })

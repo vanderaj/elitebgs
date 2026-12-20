@@ -81,7 +81,7 @@ if (require.main === module) {
   const config = require('../config')
   const dryRun = process.argv.includes('--dry-run')
   const client = new MongoClient(config.mongo.url, {
-    auth: config.mongo.user ? { username: config.mongo.user, password: config.mongo.password } : undefined
+    auth: config.mongo.user ? { username: config.mongo.user, password: config.mongo.password } : undefined,
   })
   client
     .connect()

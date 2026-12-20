@@ -34,7 +34,7 @@ let ObjectId = mongoose.Types.ObjectId
 const toObjectId = (id) => new ObjectId(id)
 let recordsPerPage = 10
 let aggregateOptions = {
-  maxTimeMS: 60000
+  maxTimeMS: 60000,
 }
 
 router.get('/', cors(), async (req, res, next) => {
@@ -71,7 +71,7 @@ router.get('/', cors(), async (req, res, next) => {
     }
     if (req.query.beginsWith || (req.query.beginsWith === '' && req.query.page)) {
       query.name_lower = {
-        $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`)
+        $regex: new RegExp(`^${_.escapeRegExp(req.query.beginsWith.toLowerCase())}`),
       }
     }
     if (req.query.system) {
@@ -85,7 +85,7 @@ router.get('/', cors(), async (req, res, next) => {
     for (const [param, field] of [
       ['activeState', 'active_states'],
       ['pendingState', 'pending_states'],
-      ['recoveringState', 'recovering_states']
+      ['recoveringState', 'recovering_states'],
     ]) {
       if (req.query[param]) {
         presence[field] = { $elemMatch: { state: utilities.arrayOrNot(req.query[param], _.toLower) } }
@@ -130,11 +130,11 @@ router.get('/', cors(), async (req, res, next) => {
         {
           greater: greaterThanTime,
           lesser: lesserThanTime,
-          count: count
+          count: count,
         },
         minimal,
         page,
-        req
+        req,
       )
 
       // Store the result in redis
@@ -175,9 +175,9 @@ async function getFactions(query, history, minimal, page, request) {
       $map: {
         input: '$faction_presence',
         as: 'system_info',
-        in: '$$system_info.system_id'
-      }
-    }
+        in: '$$system_info.system_id',
+      },
+    },
   })
 
   let countAggregate = factionModel.aggregate().option(aggregateOptions)
@@ -189,8 +189,8 @@ async function getFactions(query, history, minimal, page, request) {
     }
     let lookupMatchAndArray = [
       {
-        $eq: ['$faction_id', '$$id']
-      }
+        $eq: ['$faction_id', '$$id'],
+      },
     ]
     if (history.count) {
       const systemFilter = historySystemFilter(request)
@@ -198,7 +198,7 @@ async function getFactions(query, history, minimal, page, request) {
         lookupMatchAndArray.push(systemFilter)
       } else {
         lookupMatchAndArray.push({
-          $in: ['$system_id', '$$system_id']
+          $in: ['$system_id', '$$system_id'],
         })
       }
       aggregate.lookup({
@@ -209,66 +209,66 @@ async function getFactions(query, history, minimal, page, request) {
           {
             $match: {
               $expr: {
-                $and: lookupMatchAndArray
-              }
-            }
+                $and: lookupMatchAndArray,
+              },
+            },
           },
           dropSystemLists,
           {
             $sort: {
               system_id: 1.0,
-              updated_at: -1.0
-            }
+              updated_at: -1.0,
+            },
           },
           {
             $group: {
               _id: {
-                system_id: '$system_id'
+                system_id: '$system_id',
               },
               docs: {
-                $push: '$$ROOT'
-              }
-            }
+                $push: '$$ROOT',
+              },
+            },
           },
           {
             $project: {
               top: {
-                $slice: ['$docs', history.count]
-              }
-            }
+                $slice: ['$docs', history.count],
+              },
+            },
           },
           {
             $unwind: {
-              path: '$top'
-            }
+              path: '$top',
+            },
           },
           {
             $replaceRoot: {
-              newRoot: '$top'
-            }
+              newRoot: '$top',
+            },
           },
           {
             // $group does not keep order
-            $sort: { system_id: 1, updated_at: -1 }
+            $sort: { system_id: 1, updated_at: -1 },
           },
           {
             $project: {
               faction_id: 0,
               faction_name: 0,
-              faction_name_lower: 0
-            }
+              faction_name_lower: 0,
+            },
           },
-          capHistory
-        ]
+          capHistory,
+        ],
       })
     } else {
       lookupMatchAndArray.push(
         {
-          $gte: ['$updated_at', new Date(history.greater)]
+          $gte: ['$updated_at', new Date(history.greater)],
         },
         {
-          $lte: ['$updated_at', new Date(history.lesser)]
-        }
+          $lte: ['$updated_at', new Date(history.lesser)],
+        },
       )
       const systemFilter = historySystemFilter(request)
       if (systemFilter) {
@@ -282,20 +282,20 @@ async function getFactions(query, history, minimal, page, request) {
           {
             $match: {
               $expr: {
-                $and: lookupMatchAndArray
-              }
-            }
+                $and: lookupMatchAndArray,
+              },
+            },
           },
           dropSystemLists,
           {
             $project: {
               faction_id: 0,
               faction_name: 0,
-              faction_name_lower: 0
-            }
+              faction_name_lower: 0,
+            },
           },
-          capHistory
-        ]
+          capHistory,
+        ],
       })
     }
   }
@@ -311,11 +311,11 @@ async function getFactions(query, history, minimal, page, request) {
         {
           $match: {
             $expr: {
-              $in: ['$_id', '$$system_ids']
-            }
-          }
-        }
-      ]
+              $in: ['$_id', '$$system_ids'],
+            },
+          },
+        },
+      ],
     })
     objectToMerge['system_details'] = {
       $arrayElemAt: [
@@ -324,12 +324,12 @@ async function getFactions(query, history, minimal, page, request) {
             input: '$system_details',
             as: 'system',
             cond: {
-              $eq: ['$$system._id', '$$system_info.system_id']
-            }
-          }
+              $eq: ['$$system._id', '$$system_info.system_id'],
+            },
+          },
         },
-        0
-      ]
+        0,
+      ],
     }
   }
 
@@ -339,21 +339,21 @@ async function getFactions(query, history, minimal, page, request) {
         input: '$faction_presence',
         as: 'system_info',
         in: {
-          $mergeObjects: ['$$system_info', objectToMerge]
-        }
-      }
-    }
+          $mergeObjects: ['$$system_info', objectToMerge],
+        },
+      },
+    },
   })
 
   if (minimal) {
     aggregate.project({
-      faction_presence: 0
+      faction_presence: 0,
     })
   }
 
   aggregate.project({
     system_ids: 0,
-    system_details: 0
+    system_details: 0,
   })
 
   if (_.isEmpty(query)) {
@@ -369,10 +369,10 @@ async function getFactions(query, history, minimal, page, request) {
       limit: recordsPerPage,
       customLabels: {
         totalDocs: 'total',
-        totalPages: 'pages'
-      }
+        totalPages: 'pages',
+      },
     }),
-    ['history']
+    ['history'],
   )
 }
 

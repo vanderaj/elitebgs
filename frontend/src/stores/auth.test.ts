@@ -20,7 +20,7 @@ import { useAuthStore } from './auth'
 
 const respond = (body: unknown, status = 200) =>
   vi.fn(() =>
-    Promise.resolve(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } }))
+    Promise.resolve(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })),
   )
 
 describe('auth store', () => {
@@ -61,7 +61,7 @@ describe('monitoring', () => {
     id: '123',
     username: 'Cmdr Test',
     access: 'NORMAL',
-    systems: systems.map((id) => ({ id, name: id, name_lower: id }))
+    systems: systems.map((id) => ({ id, name: id, name_lower: id })),
   })
   const json = (body: unknown) =>
     new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
@@ -73,7 +73,7 @@ describe('monitoring', () => {
       vi.fn((url: string, init?: RequestInit) => {
         calls.push([url, init])
         return Promise.resolve(json(url === '/auth/user' ? user(['s1']) : true))
-      })
+      }),
     )
     const auth = useAuthStore()
     expect(await auth.setMonitored('systems', 's1', true)).toBe(true)
@@ -90,7 +90,7 @@ describe('monitoring', () => {
       vi.fn((url: string) => {
         urls.push(url)
         return Promise.resolve(json(url === '/auth/user' ? user([]) : true))
-      })
+      }),
     )
     const auth = useAuthStore()
     expect(await auth.setMonitored('factions', 'f 1', false)).toBe(true)
@@ -100,7 +100,7 @@ describe('monitoring', () => {
   it('treats the server’s false as a failure', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn((url: string) => Promise.resolve(json(url === '/auth/user' ? user([]) : false)))
+      vi.fn((url: string) => Promise.resolve(json(url === '/auth/user' ? user([]) : false))),
     )
     const auth = useAuthStore()
     expect(await auth.setMonitored('systems', 's1', true)).toBe(false)
@@ -122,9 +122,9 @@ describe('deleting the account', () => {
       vi.fn((url: string, init?: RequestInit) => {
         calls.push([url, init])
         return Promise.resolve(
-          json(url === '/auth/user' ? { _id: 'rec1', id: '123', username: 'x', access: 'NORMAL' } : true)
+          json(url === '/auth/user' ? { _id: 'rec1', id: '123', username: 'x', access: 'NORMAL' } : true),
         )
-      })
+      }),
     )
     const auth = useAuthStore()
     await auth.load()
@@ -138,9 +138,9 @@ describe('deleting the account', () => {
       'fetch',
       vi.fn((url: string) =>
         Promise.resolve(
-          json(url === '/auth/user' ? { _id: 'rec1', id: '123', username: 'x', access: 'BANNED' } : false)
-        )
-      )
+          json(url === '/auth/user' ? { _id: 'rec1', id: '123', username: 'x', access: 'BANNED' } : false),
+        ),
+      ),
     )
     const auth = useAuthStore()
     await auth.load()

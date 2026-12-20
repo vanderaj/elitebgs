@@ -57,7 +57,7 @@ describe('notifyGuildBot', () => {
       method: 'POST',
       url: '/new-member',
       auth: `Bearer ${SECRET}`,
-      body: { id: '444444444444444444' }
+      body: { id: '444444444444444444' },
     })
   })
 

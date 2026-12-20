@@ -198,7 +198,7 @@ describe('admin user', () => {
       discriminator: user.discriminator,
       access: 'BANNED',
       id: 'spoofed-discord-id',
-      $where: 'sleep(1000)'
+      $where: 'sleep(1000)',
     })
     expect(res.body).toBe(true)
     const stored = await ctx.mongoose.connection.db.collection('ebgsusers').findOne({ _id: user._id })
@@ -214,9 +214,9 @@ describe('admin user', () => {
         username: 'x',
         discriminator: 'x',
         access: 'NORMAL',
-        factions: [{ name: 'A', name_lower: 'b' }]
+        factions: [{ name: 'A', name_lower: 'b' }],
       },
-      { _id: '0123456789abcdef01234567', username: { $gt: '' }, discriminator: 'x', access: 'NORMAL' }
+      { _id: '0123456789abcdef01234567', username: { $gt: '' }, discriminator: 'x', access: 'NORMAL' },
     ]
     for (const body of bad) {
       const res = await request(ctx.app).put('/frontend/users').set('Cookie', cookie).send(body)

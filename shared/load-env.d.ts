@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-'use strict'
-const mongoose = require('mongoose')
+// Types for load-env.js (CommonJS, shared with the services not yet in TypeScript)
 
-let tickTimes = new mongoose.Schema({
-  // One document per tick: the listener upserts on time
-  time: { type: Date, index: { unique: true } },
-  updated_at: Date
-})
+/** Fill process.env from secrets.env, <serviceDir>/.env and the root .env, never overriding. */
+export function loadEnv(serviceDir: string): void
 
-module.exports = mongoose.model('tickTimesV4', tickTimes)
+/** Format zod issues without echoing any values (they may be secrets). */
+export function formatConfigError(
+  service: string,
+  error: { issues: { path: PropertyKey[]; message: string }[] },
+): string

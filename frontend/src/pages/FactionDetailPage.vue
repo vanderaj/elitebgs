@@ -109,7 +109,7 @@ const details = computed((): DetailItem[] => {
     { field: FIELDS.government, value: names.name('government', f.government) },
     { field: FIELDS.allegiance, value: names.name('superpower', f.allegiance) },
     { field: FIELDS.systemsPresent, value: formatCount(presence.value.length) },
-    { field: FIELDS.systemsControlled, value: formatCount(presence.value.filter(controls).length) }
+    { field: FIELDS.systemsControlled, value: formatCount(presence.value.filter(controls).length) },
   ]
 })
 
@@ -121,7 +121,7 @@ const CONFLICT_HEADERS = [
   { title: FIELDS.conflictStatus.label, key: 'status' },
   { title: FIELDS.opponent.label, key: 'opponent' },
   { title: FIELDS.stake.label, key: 'stake' },
-  { title: FIELDS.daysWon.label, key: 'daysWon', align: 'end' as const }
+  { title: FIELDS.daysWon.label, key: 'daysWon', align: 'end' as const },
 ]
 
 const conflicts = computed(() =>
@@ -134,9 +134,9 @@ const conflicts = computed(() =>
       opponent: c.opponent_name,
       opponentId: c.opponent_faction_id,
       stake: c.stake || 'Nothing',
-      daysWon: c.days_won ?? 0
-    }))
-  )
+      daysWon: c.days_won ?? 0,
+    })),
+  ),
 )
 </script>
 

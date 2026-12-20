@@ -37,7 +37,7 @@ describe('migration 20261220-drop-eddb-id', () => {
     const url = new URL(process.env.MONGO_URL)
     url.pathname = '/elite_bgs_test'
     client = new MongoClient(url.toString(), {
-      auth: { username: process.env.MONGO_USER, password: process.env.MONGO_PASSWORD }
+      auth: { username: process.env.MONGO_USER, password: process.env.MONGO_PASSWORD },
     })
     await client.connect()
     coll = client.db().collection(COLLECTION)
@@ -92,7 +92,7 @@ describe('migration 20261220-unique-keys', () => {
     const url = new URL(process.env.MONGO_URL)
     url.pathname = '/elite_bgs_test'
     client = new MongoClient(url.toString(), {
-      auth: { username: process.env.MONGO_USER, password: process.env.MONGO_PASSWORD }
+      auth: { username: process.env.MONGO_USER, password: process.env.MONGO_PASSWORD },
     })
     await client.connect()
     db = client.db()
@@ -114,7 +114,7 @@ describe('migration 20261220-unique-keys', () => {
 
   const targets = [
     { collection: CLEAN, field: 'name_lower' },
-    { collection: DIRTY, field: 'name_lower' }
+    { collection: DIRTY, field: 'name_lower' },
   ]
   const run = (opts) => uniqueKeys.up(db, { targets, log: () => {}, ...opts })
   const unique = async (name) => (await db.collection(name).indexes()).find((i) => i.name === 'name_lower_1')?.unique
@@ -141,7 +141,7 @@ describe('migration 20261221-faction-history-left', () => {
   const names = {
     systemHistory: 'migration_test_system_history',
     factionHistory: 'migration_test_faction_history',
-    factions: 'migration_test_factions'
+    factions: 'migration_test_factions',
   }
   let client
   let db
@@ -159,7 +159,7 @@ describe('migration 20261221-faction-history-left', () => {
     const url = new URL(process.env.MONGO_URL)
     url.pathname = '/elite_bgs_test'
     client = new MongoClient(url.toString(), {
-      auth: { username: process.env.MONGO_USER, password: process.env.MONGO_PASSWORD }
+      auth: { username: process.env.MONGO_USER, password: process.env.MONGO_PASSWORD },
     })
     await client.connect()
     db = client.db()
@@ -174,7 +174,7 @@ describe('migration 20261221-faction-history-left', () => {
       system_name_lower: 'home',
       updated_at: at(day),
       updated_by: 'EDDN',
-      factions
+      factions,
     })
     await db
       .collection(names.systemHistory)
@@ -182,7 +182,7 @@ describe('migration 20261221-faction-history-left', () => {
         record(3, [stays]),
         record(1, [stays, leaves, oldLeaver]),
         record(2, [stays, leaves]),
-        record(4, [stays, leaves])
+        record(4, [stays, leaves]),
       ])
     await db.collection(names.factions).insertOne({ _id: oldLeaverId, name: 'Old Leaver', name_lower: 'old leaver' })
     const entries = []
@@ -228,8 +228,8 @@ describe('migration 20261221-faction-history-left', () => {
         faction_id: leaves.faction_id,
         faction_name: 'Leaves',
         updated_at: at(3),
-        system: 'Home'
-      })
+        system: 'Home',
+      }),
     ])
     expect(await db.collection(names.factionHistory).countDocuments({ systems: { $exists: true } })).toBe(0)
     const indexes = (await db.collection(names.factionHistory).indexes()).map((i) => i.name)

@@ -23,7 +23,7 @@ const TEXT = 4.5
 
 describe.each([
   ['light', lightTheme],
-  ['dark', darkTheme]
+  ['dark', darkTheme],
 ])('the %s theme', (_name, theme) => {
   const colors: Record<string, string> = theme.colors
   const roles = Object.keys(colors).filter((key) => !key.startsWith('on-') && key !== 'background' && key !== 'surface')

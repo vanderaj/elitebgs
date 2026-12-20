@@ -32,10 +32,10 @@ const publicUrl = z
   .url()
   .transform((v) => new URL(v))
   .refine((u) => !u.search && !u.hash && !u.username && !u.password, {
-    message: 'must be a scheme and host, and optionally a path, such as https://bgs.example.org'
+    message: 'must be a scheme and host, and optionally a path, such as https://bgs.example.org',
   })
   .refine((u) => /^(\/[A-Za-z0-9._~-]+)*\/?$/.test(u.pathname), {
-    message: 'has a path with characters other than letters, digits and . _ ~ -'
+    message: 'has a path with characters other than letters, digits and . _ ~ -',
   })
   .refine((u) => !production || u.protocol === 'https:', { message: 'must use https in production' })
   .transform((u) => `${u.origin}${u.pathname.replace(/\/$/, '')}`)
@@ -73,7 +73,7 @@ const schema = z
     // An empty value (as in .env.example) means unset
     GUILD_BOT_SECRET: z.preprocess(
       (v) => (v === '' ? undefined : v),
-      z.string().min(32, 'must be at least 32 characters (openssl rand -hex 32)').optional()
+      z.string().min(32, 'must be at least 32 characters (openssl rand -hex 32)').optional(),
     ),
 
     REDIS_ENABLED: bool.prefault('false'),
@@ -81,7 +81,7 @@ const schema = z
     REDIS_CACHE_TTL: z.coerce.number().int().positive().default(300),
 
     BUGSNAG_ENABLED: bool.prefault('false'),
-    BUGSNAG_API_KEY: z.string().optional()
+    BUGSNAG_API_KEY: z.string().optional(),
   })
   .superRefine((env, ctx) => {
     const requireWhen = (flag, key) => {
@@ -111,5 +111,5 @@ module.exports = Object.freeze({
   discord: { clientId: env.DISCORD_CLIENT_ID, clientSecret: env.DISCORD_CLIENT_SECRET },
   guildBot: { enabled: env.GUILD_BOT_ENABLED, url: env.GUILD_BOT_URL, secret: env.GUILD_BOT_SECRET },
   redis: { enabled: env.REDIS_ENABLED, url: env.REDIS_URL, ttl: env.REDIS_CACHE_TTL },
-  bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY }
+  bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
 })

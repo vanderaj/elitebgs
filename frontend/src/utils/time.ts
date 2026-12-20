@@ -18,7 +18,7 @@ const utcTime = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
   minute: '2-digit',
   hourCycle: 'h23',
-  timeZone: 'UTC'
+  timeZone: 'UTC',
 })
 
 // Game time is UTC: "14:05"
@@ -31,7 +31,7 @@ const utcDateTime = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
   minute: '2-digit',
   hourCycle: 'h23',
-  timeZone: 'UTC'
+  timeZone: 'UTC',
 })
 
 // "19 Dec 2026, 14:05", in game time (UTC)
@@ -51,7 +51,7 @@ export const toDateInput = (time: number): string => new Date(time).toISOString(
 export const utcDayRange = (from: string, to: string, now = Date.now()): { timeMin: number; timeMax: number } => {
   const [start, end] = [Date.parse(`${from}T00:00:00Z`), Date.parse(`${to}T00:00:00Z`)].sort((a, b) => a - b) as [
     number,
-    number
+    number,
   ]
   return { timeMin: start, timeMax: Math.min(end + DAY - 1, now) }
 }

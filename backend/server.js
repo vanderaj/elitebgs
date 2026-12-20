@@ -77,8 +77,8 @@ app.use(
     // Share Mongoose's client (one connection pool) instead of opening another
     store: MongoStore.create({ client: mongoose.connection.getClient() }),
     resave: true,
-    saveUninitialized: false
-  })
+    saveUninitialized: false,
+  }),
 )
 app.use(passport.initialize())
 app.use(passport.session())
@@ -89,7 +89,7 @@ const accountLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: config.accountRateLimit,
   standardHeaders: 'draft-8',
-  legacyHeaders: false
+  legacyHeaders: false,
 })
 
 // For systemd and monitoring, from the host only: the reverse proxy doesn't pass /health on.
@@ -100,7 +100,7 @@ app.get('/health', async (req, res) => {
     try {
       await Promise.race([
         mongoose.connection.db.admin().ping(),
-        new Promise((resolve, reject) => setTimeout(() => reject(new Error('timeout')), 2000).unref())
+        new Promise((resolve, reject) => setTimeout(() => reject(new Error('timeout')), 2000).unref()),
       ])
       mongo = 'up'
     } catch {
@@ -128,7 +128,7 @@ const apiLimiter = rateLimit({
   limit: config.apiRateLimit,
   identifier: 'api',
   standardHeaders: 'draft-8',
-  legacyHeaders: false
+  legacyHeaders: false,
 })
 // Browsers may read these response headers (CORS hides all but a few by default)
 const apiCors = cors({ exposedHeaders: ['API-Version', 'RateLimit', 'RateLimit-Policy', 'Retry-After'] })
@@ -142,7 +142,7 @@ app.use('/api', apiCors, apiLimiter, apiVersion)
 // The original API (v5) is not served: this fork's API is v6 (see openapi/CHANGELOG.md)
 app.use('/api/ebgs/v5', (req, res) => {
   res.status(410).json({
-    message: `Version 5 of the Elite BGS API is not served. Use /api/ebgs/v${openapi.major}: see /api/ebgs/v${openapi.major}/docs`
+    message: `Version 5 of the Elite BGS API is not served. Use /api/ebgs/v${openapi.major}: see /api/ebgs/v${openapi.major}/docs`,
   })
 })
 
@@ -151,7 +151,7 @@ const v = `/api/ebgs/v${openapi.major}`
 const servedSpec = {
   ...openapi.spec,
   info: { ...openapi.spec.info, termsOfService: `${config.publicUrl}/about/termsandconditions` },
-  servers: [{ url: `${config.publicUrl}/api`, description: 'This installation' }]
+  servers: [{ url: `${config.publicUrl}/api`, description: 'This installation' }],
 }
 app.get(`${v}/openapi.json`, (req, res) => {
   res.json(servedSpec)
@@ -181,7 +181,7 @@ if (app.get('env') === 'development') {
     res.status(err.status || 500)
     res.send({
       message: err.message,
-      error: err
+      error: err,
     })
     console.log(err)
   })
@@ -199,7 +199,7 @@ if (app.get('env') === 'production') {
     if (status >= 500) console.error(err)
     res.send({
       message: status < 500 && err.expose !== false ? err.message : 'Internal Server Error',
-      error: {}
+      error: {},
     })
   })
 }
@@ -226,7 +226,7 @@ let onAuthentication = async (accessToken, refreshToken, profile, done) => {
       let updatedUser = {
         id: profile.id,
         username: profile.username,
-        discriminator: profile.discriminator
+        discriminator: profile.discriminator,
       }
       if (user.avatar || user.avatar === null) {
         updatedUser.avatar = profile.avatar
@@ -234,7 +234,7 @@ let onAuthentication = async (accessToken, refreshToken, profile, done) => {
       try {
         await model.findOneAndUpdate({ id: profile.id }, updatedUser, {
           upsert: false,
-          runValidators: true
+          runValidators: true,
         })
         done(null, user)
       } catch (err) {
@@ -247,11 +247,11 @@ let onAuthentication = async (accessToken, refreshToken, profile, done) => {
         username: profile.username,
         avatar: profile.avatar,
         discriminator: profile.discriminator,
-        access: 'NORMAL'
+        access: 'NORMAL',
       }
       await model.findOneAndUpdate({ id: profile.id }, user, {
         upsert: true,
-        runValidators: true
+        runValidators: true,
       })
       if (config.guildBot.enabled) {
         await notifyGuildBot(profile.id)
@@ -275,10 +275,10 @@ passport.use(
       clientID: config.discord.clientId,
       clientSecret: config.discord.clientSecret,
       callbackURL: `${config.publicUrl}/auth/discord/callback`,
-      scope: ['identify']
+      scope: ['identify'],
     },
-    onAuthenticationIdentify
-  )
+    onAuthenticationIdentify,
+  ),
 )
 
 module.exports = app

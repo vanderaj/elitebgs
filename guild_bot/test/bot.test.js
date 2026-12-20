@@ -85,7 +85,7 @@ describe('POST /new-member', () => {
     expect(res.status).toBe(200)
     expect(channel.send).toHaveBeenCalledWith({
       content: `User ${USER} has joined Elite BGS`,
-      allowedMentions: { parse: [] }
+      allowedMentions: { parse: [] },
     })
   })
 

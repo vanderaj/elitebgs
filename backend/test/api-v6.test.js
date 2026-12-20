@@ -52,7 +52,7 @@ beforeAll(async () => {
     pendingState: withPending?.p.pending_states[0].state ?? 'none',
     recoveringState: withRecovering?.p.recovering_states[0].state ?? 'none',
     timeMin: Date.parse(ticks[0]),
-    timeMax: ctx.now.getTime()
+    timeMax: ctx.now.getTime(),
   }
 })
 
@@ -107,14 +107,14 @@ describe('GET /api/ebgs/v6/factions', () => {
       system: pick.multiSystemFaction.faction_presence[0].system_name,
       filterSystemInHistory: true,
       timeMin: pick.timeMin,
-      timeMax: pick.timeMax
+      timeMax: pick.timeMax,
     }),
     'state and influence in the same system': () => ({ activeState: pick.activeState, influenceGT: 0.05 }),
     'influenceLT alone': () => ({ influenceLT: 0.02 }),
     'minimal with history': () => ({ name: pick.faction.name, minimal: true, count: 1 }),
     'page is not a number': () => ({ name: pick.faction.name, page: 'two' }),
     'count over the limit': () => ({ name: pick.faction.name, count: 101 }),
-    'influence out of range': () => ({ influenceGT: 40 })
+    'influence out of range': () => ({ influenceGT: 40 }),
   }
   for (const [label, query] of Object.entries(cases)) {
     it(label, async () => {
@@ -166,7 +166,7 @@ describe('GET /api/ebgs/v6/systems', () => {
     'by factionGovernment': () => ({ factionGovernment: pick.faction.government }),
     'by faction id, controlling only': () => ({
       factionId: pick.system.controlling_minor_faction_id.$oid,
-      factionControl: true
+      factionControl: true,
     }),
     sphere: () => ({ referenceSystem: pick.system.name, referenceDistance: 30, sphere: true }),
     shell: () => ({ referenceSystem: pick.system.name, referenceDistanceMin: 10, referenceDistance: 20 }),
@@ -174,9 +174,9 @@ describe('GET /api/ebgs/v6/systems', () => {
     'shell wider than 10': () => ({
       referenceSystem: pick.system.name,
       referenceDistanceMin: 5,
-      referenceDistance: 16
+      referenceDistance: 16,
     }),
-    'minimal with history': () => ({ name: pick.system.name, minimal: true, count: 1 })
+    'minimal with history': () => ({ name: pick.system.name, minimal: true, count: 1 }),
   }
   for (const [label, query] of Object.entries(cases)) {
     it(label, async () => {
@@ -202,7 +202,7 @@ describe('GET /api/ebgs/v6/stations', () => {
     'no match': () => ({ name: 'No Such Station' }),
     'invalid id': () => ({ id: 'nope' }),
     count: () => ({ name: pick.station.name, count: 2 }),
-    'by systemId': () => ({ systemId: pick.station.system_id.$oid })
+    'by systemId': () => ({ systemId: pick.station.system_id.$oid }),
   }
   for (const [label, query] of Object.entries(cases)) {
     it(label, async () => {
@@ -250,11 +250,11 @@ describe('GET /api/ebgs/v6/ticks with backfilled ticks', () => {
   it('finds it in a window around when it happened, without __v', async () => {
     const res = await get('/api/ebgs/v6/ticks', {
       timeMin: Date.parse('2018-11-04T00:00:00Z'),
-      timeMax: Date.parse('2018-11-05T00:00:00Z')
+      timeMax: Date.parse('2018-11-05T00:00:00Z'),
     })
     expect(res.status).toBe(200)
     expect(res.body).toEqual([
-      { _id: String(old._id), time: '2018-11-04T20:00:25.000Z', updated_at: old.updated_at.toISOString() }
+      { _id: String(old._id), time: '2018-11-04T20:00:25.000Z', updated_at: old.updated_at.toISOString() },
     ])
   })
 
@@ -277,7 +277,7 @@ describe('GET /api/ingameids', () => {
     'station',
     'happiness',
     'unknown',
-    'constructor'
+    'constructor',
   ]) {
     it(entity, async () => {
       expect(await get(`/api/ingameids/${entity}`, {})).toMatchSnapshot()
@@ -329,7 +329,7 @@ describe('API docs', () => {
       'listTicks',
       'renderFactionChart',
       'renderSystemChart',
-      'renderTickChart'
+      'renderTickChart',
     ])
   })
 })
@@ -361,8 +361,8 @@ describe('contract check', () => {
         _id: '6b26f2406a7c9c7dea7be56d',
         time: '2026-11-23T17:02:47.000Z',
         updated_at: '2026-11-23T17:02:47.000Z',
-        x: 1
-      }
+        x: 1,
+      },
     ])
     expect(errors?.[0].keyword).toBe('additionalProperties')
   })

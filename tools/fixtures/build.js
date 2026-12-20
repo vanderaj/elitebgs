@@ -51,8 +51,8 @@ const { values: args } = parseArgs({
   options: {
     capture: { type: 'string' },
     systems: { type: 'string', default: '40' },
-    ticks: { type: 'string', default: '30' }
-  }
+    ticks: { type: 'string', default: '30' },
+  },
 })
 if (!args.capture) {
   console.error('Usage: node tools/fixtures/build.js --capture <file.ndjson.gz>')
@@ -128,7 +128,7 @@ async function main() {
     blacklisted_software: [],
     version_software: [],
     // The listener rejects everything when this list is empty; '.*' allows every tool.
-    whitelisted_software: ['.*']
+    whitelisted_software: ['.*'],
   })
 
   const Journal = require(path.join(listenerDir, 'schemas', 'journalv5'))
@@ -143,7 +143,9 @@ async function main() {
 
   const response = await fetch('https://tick.edcd.io/api/ticks')
   const allTicks = await response.json()
-  const ticks = allTicks.slice(-Number(args.ticks)).map((t) => ({ time: new Date(t.TIME), updated_at: new Date(t.TIME) }))
+  const ticks = allTicks
+    .slice(-Number(args.ticks))
+    .map((t) => ({ time: new Date(t.TIME), updated_at: new Date(t.TIME) }))
   // The tickTimesV4 model (models/tick_times_v5.js) maps to the ticktimesv4 collection.
   await db.collection('ticktimesv4').insertMany(ticks)
 

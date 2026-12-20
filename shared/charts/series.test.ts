@@ -23,7 +23,7 @@ import {
   tickOption,
   timelineHeight,
   timelineOption,
-  TITLE_HEIGHT
+  TITLE_HEIGHT,
 } from './options.ts'
 import { factionInfluence, factionTimeline, systemInfluence, systemTimeline, tickPoints, toTimeline } from './series.ts'
 
@@ -37,7 +37,7 @@ const record = (faction_name: string, day: number, influence: number, extra = {}
   updated_at: t(day),
   influence,
   state: 'none',
-  ...extra
+  ...extra,
 })
 
 describe('systemInfluence', () => {
@@ -45,10 +45,10 @@ describe('systemInfluence', () => {
     factions: [{ name: 'Alpha', faction_details: { faction_presence: { updated_at: t(5) } } }],
     history: [
       { updated_at: t(1), factions: [{ name_lower: 'alpha' }, { name_lower: 'beta' }] },
-      { updated_at: t(2), factions: [{ name_lower: 'alpha' }] }
+      { updated_at: t(2), factions: [{ name_lower: 'alpha' }] },
     ],
     // Out of order on purpose: the builder sorts by time
-    faction_history: [record('Alpha', 2, 0.6), record('Alpha', 1, 0.5), record('Beta', 1, 0.5)]
+    faction_history: [record('Alpha', 2, 0.6), record('Alpha', 1, 0.5), record('Beta', 1, 0.5)],
   }
 
   it('draws a line per faction in percent, running on to its latest update while present', () => {
@@ -58,8 +58,8 @@ describe('systemInfluence', () => {
       points: [
         [ms(1), 50],
         [ms(2), 60],
-        [ms(5), 60]
-      ]
+        [ms(5), 60],
+      ],
     })
   })
 
@@ -67,7 +67,7 @@ describe('systemInfluence', () => {
     const beta = systemInfluence(system)[1]!
     expect(beta.points).toEqual([
       [ms(1), 50],
-      [ms(2), null]
+      [ms(2), null],
     ])
   })
 })
@@ -79,7 +79,7 @@ describe('factionInfluence', () => {
     influence: 0,
     state: 'none',
     active_states: [],
-    left: true
+    left: true,
   })
   const faction = {
     faction_presence: [{ system_name: 'Home', updated_at: t(3) }],
@@ -89,8 +89,8 @@ describe('factionInfluence', () => {
       leftAway(t(2)),
       { system: 'Home', updated_at: t(2), influence: 0.45, state: 'boom', active_states: [{ state: 'boom' }] },
       // It comes back later
-      { system: 'Away', updated_at: t(4), influence: 0.05, state: 'none', active_states: [] }
-    ]
+      { system: 'Away', updated_at: t(4), influence: 0.05, state: 'none', active_states: [] },
+    ],
   }
 
   it('leaves a gap from where the faction left a system until it returns', () => {
@@ -98,12 +98,12 @@ describe('factionInfluence', () => {
     expect(home!.points).toEqual([
       [ms(1), 40],
       [ms(2), 45],
-      [ms(3), 45]
+      [ms(3), 45],
     ])
     expect(away!.points).toEqual([
       [ms(1, 1), 10],
       [ms(2), null],
-      [ms(4), 5]
+      [ms(4), 5],
     ])
   })
 
@@ -111,7 +111,7 @@ describe('factionInfluence', () => {
     const away = factionTimeline(faction, 'active', ms(10)).periods.filter((p) => p.row === 'Away')
     expect(away.map(({ value, start, end }) => ({ value, start, end }))).toEqual([
       { value: 'war', start: ms(1, 1), end: ms(2) },
-      { value: 'none', start: ms(4), end: ms(10) }
+      { value: 'none', start: ms(4), end: ms(10) },
     ])
   })
 })
@@ -125,14 +125,14 @@ describe('timelines', () => {
         { row: 'A', time: ms(1), values: ['boom'] },
         { row: 'A', time: ms(2), values: ['boom'] },
         { row: 'A', time: ms(3), values: ['war'] },
-        { row: 'A', time: ms(4), values: ['boom'] }
+        { row: 'A', time: ms(4), values: ['boom'] },
       ],
-      now
+      now,
     )
     expect(timeline.periods.map((p) => [p.value, p.start, p.end])).toEqual([
       ['boom', ms(1), ms(3)],
       ['war', ms(3), ms(4)],
-      ['boom', ms(4), now]
+      ['boom', ms(4), now],
     ])
     expect(timeline.lanes).toEqual({ A: 1 })
   })
@@ -142,15 +142,15 @@ describe('timelines', () => {
       [
         { row: 'A', time: ms(1), values: ['boom', 'expansion'] },
         { row: 'A', time: ms(2), values: ['expansion'] },
-        { row: 'A', time: ms(3), values: ['expansion', 'war'] }
+        { row: 'A', time: ms(3), values: ['expansion', 'war'] },
       ],
-      now
+      now,
     )
     expect(timeline.lanes.A).toBe(2)
     expect(timeline.periods.map((p) => [p.value, p.lane])).toEqual([
       ['boom', 0],
       ['expansion', 1],
-      ['war', 0]
+      ['war', 0],
     ])
   })
 
@@ -161,9 +161,9 @@ describe('timelines', () => {
         record('Alpha', 2, 0.5, {
           state: 'boom',
           happiness: '$faction_happinessband2;',
-          active_states: [{ state: 'boom' }]
-        })
-      ]
+          active_states: [{ state: 'boom' }],
+        }),
+      ],
     }
     expect(systemTimeline(system, 'active', now).periods.map((p) => p.value)).toEqual(['none', 'boom'])
     expect(systemTimeline(system, 'state', now).periods).toHaveLength(1)
@@ -176,7 +176,7 @@ describe('tickPoints', () => {
   it('gives each tick its time of day, oldest first', () => {
     expect(tickPoints([{ time: t(2, 14) }, { time: t(1, 13) }])).toEqual([
       [ms(1, 13), 13 * 3600 * 1000],
-      [ms(2, 14), 14 * 3600 * 1000]
+      [ms(2, 14), 14 * 3600 * 1000],
     ])
   })
 })
@@ -184,7 +184,7 @@ describe('tickPoints', () => {
 describe('options', () => {
   it('escapes player-supplied names in tooltips', () => {
     expect(escapeHtml(`<img src=x onerror="alert('x')">&`)).toBe(
-      '&lt;img src=x onerror=&quot;alert(&#39;x&#39;)&quot;&gt;&amp;'
+      '&lt;img src=x onerror=&quot;alert(&#39;x&#39;)&quot;&gt;&amp;',
     )
     const option = influenceOption([{ name: '<b>Evil</b>', points: [[ms(1), 50]] }], { theme })
     const html = option.tooltip.formatter([{ seriesName: '<b>Evil</b>', marker: '', value: [ms(1), 50] }])
@@ -192,7 +192,7 @@ describe('options', () => {
     const timeline = toTimeline([{ row: '<i>Row</i>', time: ms(1), values: ['boom'] }], ms(2))
     const states = timelineOption(timeline, (v) => v, { theme })
     expect(states.tooltip.formatter({ seriesName: 'boom', marker: '', value: [0, ms(1), ms(2), 0, 1] })).toContain(
-      '&lt;i&gt;Row&lt;/i&gt;'
+      '&lt;i&gt;Row&lt;/i&gt;',
     )
   })
 
@@ -201,13 +201,13 @@ describe('options', () => {
     const timeline = toTimeline(
       [
         { row: 'A', time: ms(1), values: ['x', 'y'] },
-        { row: 'B', time: ms(1), values: ['x'] }
+        { row: 'B', time: ms(1), values: ['x'] },
       ],
-      ms(2)
+      ms(2),
     )
     expect(timelineHeight(timeline)).toBe(90 + (14 + 32) + (14 + 16))
     expect(
-      timelineOption(timeline, (v) => v.toUpperCase(), { theme, labelWidth: 100 }).series.map((s) => s.name)
+      timelineOption(timeline, (v) => v.toUpperCase(), { theme, labelWidth: 100 }).series.map((s) => s.name),
     ).toEqual(['X', 'Y'])
     expect(tickOption([], { theme }).yAxis.axisLabel.formatter(13.5 * 3600 * 1000)).toBe('13:30')
     expect(tickOption([], { theme }).yAxis.axisLabel.formatter(24 * 3600 * 1000)).toBe('24:00')

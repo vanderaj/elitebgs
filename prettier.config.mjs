@@ -14,13 +14,15 @@
  * limitations under the License.
  */
 
-import { defineConfig } from 'vitest/config'
+// The one Prettier config for the whole repository: every package's Prettier finds it by
+// walking up from the file it formats. Indentation and line endings also come from
+// .editorconfig, which Prettier reads.
 
-export default defineConfig({
-  test: {
-    include: ['test/**/*.test.js'],
-    fileParallelism: false,
-    testTimeout: 60000,
-    hookTimeout: 60000
-  }
-})
+/** @type {import('prettier').Config} */
+export default {
+  semi: false,
+  singleQuote: true,
+  trailingComma: 'all',
+  printWidth: 120,
+  endOfLine: 'lf',
+}

@@ -39,8 +39,8 @@ let ebgsHistorySystem = new mongoose.Schema(
         _id: false,
         faction_id: { type: ObjectId, index: true },
         name: String,
-        name_lower: { type: String, lowercase: true }
-      }
+        name_lower: { type: String, lowercase: true },
+      },
     ],
     conflicts: [
       {
@@ -54,7 +54,7 @@ let ebgsHistorySystem = new mongoose.Schema(
           station_id: { type: ObjectId, index: true },
           stake: String,
           stake_lower: { type: String, lowercase: true },
-          days_won: Number
+          days_won: Number,
         },
         faction2: {
           faction_id: { type: ObjectId, index: true },
@@ -63,12 +63,12 @@ let ebgsHistorySystem = new mongoose.Schema(
           station_id: { type: ObjectId, index: true },
           stake: String,
           stake_lower: { type: String, lowercase: true },
-          days_won: Number
-        }
-      }
-    ]
+          days_won: Number,
+        },
+      },
+    ],
   },
-  { runSettersOnQuery: true }
+  { runSettersOnQuery: true },
 )
 
 // A system's history in a time window (the listener's duplicate check, the API's lookups)

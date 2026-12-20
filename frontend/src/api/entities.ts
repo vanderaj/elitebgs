@@ -53,7 +53,7 @@ export const fetchSystems = async (ids: string[]): Promise<System[]> => {
       const { data, response } = await api.GET('/ebgs/v6/systems', { params: { query: { id: part } } })
       if (!data) throw new Error(`systems: ${response.status}`)
       return docsOf<System>(data)
-    })
+    }),
   )
   return pages.flat()
 }
@@ -64,7 +64,7 @@ export const fetchFactions = async (ids: string[]): Promise<Faction[]> => {
       const { data, response } = await api.GET('/ebgs/v6/factions', { params: { query: { id: part } } })
       if (!data) throw new Error(`factions: ${response.status}`)
       return docsOf<Faction>(data)
-    })
+    }),
   )
   return pages.flat()
 }
@@ -74,10 +74,10 @@ export const fetchFactions = async (ids: string[]): Promise<Faction[]> => {
 export const fetchSystemHistory = async (
   id: string,
   timeMin: number,
-  timeMax: number
+  timeMax: number,
 ): Promise<SystemHistory | null> => {
   const { data, response } = await api.GET('/ebgs/v6/systems', {
-    params: { query: { id: [id], factionDetails: true, factionHistory: true, timeMin, timeMax } }
+    params: { query: { id: [id], factionDetails: true, factionHistory: true, timeMin, timeMax } },
   })
   if (!data) throw new Error(`systems: ${response.status}`)
   return docsOf<SystemHistory>(data)[0] ?? null
@@ -86,7 +86,7 @@ export const fetchSystemHistory = async (
 export const fetchFactionHistory = async (
   id: string,
   timeMin: number,
-  timeMax: number
+  timeMax: number,
 ): Promise<FactionHistory | null> => {
   const { data, response } = await api.GET('/ebgs/v6/factions', { params: { query: { id: [id], timeMin, timeMax } } })
   if (!data) throw new Error(`factions: ${response.status}`)

@@ -19,329 +19,329 @@
 module.exports = {
   state: {
     null: {
-      name: 'None'
+      name: 'None',
     },
     none: {
-      name: 'None'
+      name: 'None',
     },
     boom: {
-      name: 'Boom'
+      name: 'Boom',
     },
     bust: {
-      name: 'Bust'
+      name: 'Bust',
     },
     civilunrest: {
-      name: 'Civil Unrest'
+      name: 'Civil Unrest',
     },
     civilwar: {
-      name: 'Civil War'
+      name: 'Civil War',
     },
     civilliberty: {
-      name: 'Civil Liberty'
+      name: 'Civil Liberty',
     },
     election: {
-      name: 'Election'
+      name: 'Election',
     },
     expansion: {
-      name: 'Expansion'
+      name: 'Expansion',
     },
     famine: {
-      name: 'Famine'
+      name: 'Famine',
     },
     investment: {
-      name: 'Investment'
+      name: 'Investment',
     },
     lockdown: {
-      name: 'Lockdown'
+      name: 'Lockdown',
     },
     outbreak: {
-      name: 'Outbreak'
+      name: 'Outbreak',
     },
     pirateattack: {
-      name: 'Pirate Attack'
+      name: 'Pirate Attack',
     },
     retreat: {
-      name: 'Retreat'
+      name: 'Retreat',
     },
     war: {
-      name: 'War'
+      name: 'War',
     },
     blight: {
-      name: 'Blight'
+      name: 'Blight',
     },
     drought: {
-      name: 'Drought'
+      name: 'Drought',
     },
     infrastructurefailure: {
-      name: 'Infrastructure Failure'
+      name: 'Infrastructure Failure',
     },
     naturaldisaster: {
-      name: 'Natural Disaster'
+      name: 'Natural Disaster',
     },
     publicholiday: {
-      name: 'Public Holiday'
+      name: 'Public Holiday',
     },
     terrorism: {
-      name: 'Terrorist Attack'
+      name: 'Terrorist Attack',
     },
     // Added to EDCD FDevIDs factionstate.csv after this list was made. The listener stores
     // whatever state the journal reports, so every state needs a display name.
     coldwar: {
-      name: 'Cold War'
+      name: 'Cold War',
     },
     colonisation: {
-      name: 'Colonisation'
+      name: 'Colonisation',
     },
     historicevent: {
-      name: 'Historic Event'
+      name: 'Historic Event',
     },
     revolution: {
-      name: 'Revolution'
+      name: 'Revolution',
     },
     technologicalleap: {
-      name: 'Technological Leap'
+      name: 'Technological Leap',
     },
     tradewar: {
-      name: 'Trade War'
-    }
+      name: 'Trade War',
+    },
   },
   superpower: {
     alliance: {
-      name: 'Alliance'
+      name: 'Alliance',
     },
     empire: {
-      name: 'Empire'
+      name: 'Empire',
     },
     federation: {
-      name: 'Federation'
+      name: 'Federation',
     },
     independent: {
-      name: 'Independent'
+      name: 'Independent',
     },
     none: {
-      name: 'None'
+      name: 'None',
     },
     $pirate: {
-      name: 'Pirate'
+      name: 'Pirate',
     },
     pilotsfederation: {
-      name: 'Pilots Federation'
+      name: 'Pilots Federation',
     },
     thargoid: {
-      name: 'Thargoid'
+      name: 'Thargoid',
     },
     guardian: {
-      name: 'Guardian'
-    }
+      name: 'Guardian',
+    },
   },
   economy: {
     '$economy_agri;': {
-      name: 'Agriculture'
+      name: 'Agriculture',
     },
     '$economy_colony;': {
-      name: 'Colony'
+      name: 'Colony',
     },
     '$economy_extraction;': {
-      name: 'Extraction'
+      name: 'Extraction',
     },
     '$economy_hightech;': {
-      name: 'High Tech'
+      name: 'High Tech',
     },
     '$economy_industrial;': {
-      name: 'Industrial'
+      name: 'Industrial',
     },
     '$economy_military;': {
-      name: 'Military'
+      name: 'Military',
     },
     '$economy_none;': {
-      name: 'None'
+      name: 'None',
     },
     '$economy_refinery;': {
-      name: 'Refinery'
+      name: 'Refinery',
     },
     '$economy_service;': {
-      name: 'Service'
+      name: 'Service',
     },
     '$economy_terraforming;': {
-      name: 'Terraforming'
+      name: 'Terraforming',
     },
     '$economy_tourism;': {
-      name: 'Tourism'
+      name: 'Tourism',
     },
     '$economy_repair;': {
-      name: 'Repair'
+      name: 'Repair',
     },
     '$economy_rescue;': {
-      name: 'Rescue'
+      name: 'Rescue',
     },
     '$economy_damaged;': {
-      name: 'Damaged'
+      name: 'Damaged',
     },
     '$economy_carrier;': {
-      name: 'Private Enterprise'
-    }
+      name: 'Private Enterprise',
+    },
   },
   government: {
     // Law & Disorder (4.5): the game now calls anarchy factions Criminal
     '$government_anarchy;': {
-      name: 'Criminal'
+      name: 'Criminal',
     },
     '$government_communism;': {
-      name: 'Communism'
+      name: 'Communism',
     },
     '$government_confederacy;': {
-      name: 'Confederacy'
+      name: 'Confederacy',
     },
     '$government_cooperative;': {
-      name: 'Cooperative'
+      name: 'Cooperative',
     },
     '$government_corporate;': {
-      name: 'Corporate'
+      name: 'Corporate',
     },
     '$government_democracy;': {
-      name: 'Democracy'
+      name: 'Democracy',
     },
     '$government_dictatorship;': {
-      name: 'Dictatorship'
+      name: 'Dictatorship',
     },
     '$government_feudal;': {
-      name: 'Feudal'
+      name: 'Feudal',
     },
     '$government_imperial;': {
-      name: 'Imperial'
+      name: 'Imperial',
     },
     '$government_none;': {
-      name: 'None'
+      name: 'None',
     },
     '$government_patronage;': {
-      name: 'Patronage'
+      name: 'Patronage',
     },
     '$government_prisoncolony;': {
-      name: 'Prison Colony'
+      name: 'Prison Colony',
     },
     '$government_theocracy;': {
-      name: 'Theocracy'
+      name: 'Theocracy',
     },
     '$government_engineer;': {
-      name: 'Workshop'
-    }
+      name: 'Workshop',
+    },
   },
   security: {
     '$galaxy_map_info_state_anarchy;': {
-      name: 'Anarchy'
+      name: 'Anarchy',
     },
     '$galaxy_map_info_state_lawless;': {
-      name: 'Lawless'
+      name: 'Lawless',
     },
     '$system_security_high;': {
-      name: 'High'
+      name: 'High',
     },
     '$system_security_low;': {
-      name: 'Low'
+      name: 'Low',
     },
     '$system_security_medium;': {
-      name: 'Medium'
+      name: 'Medium',
     },
     // Law & Disorder (4.5): systems run by criminal (anarchy) factions
     '$galaxy_map_security_high_criminal;': {
-      name: 'High Criminal'
+      name: 'High Criminal',
     },
     '$galaxy_map_security_medium_criminal;': {
-      name: 'Medium Criminal'
+      name: 'Medium Criminal',
     },
     '$galaxy_map_security_low_criminal;': {
-      name: 'Low Criminal'
-    }
+      name: 'Low Criminal',
+    },
   },
   station: {
     coriolis: {
-      name: 'Coriolis Starport'
+      name: 'Coriolis Starport',
     },
     'coriolis starport': {
-      name: 'Coriolis Starport'
+      name: 'Coriolis Starport',
     },
     bernal: {
-      name: 'Ocellus Starport'
+      name: 'Ocellus Starport',
     },
     'ocellus starport': {
-      name: 'Ocellus Starport'
+      name: 'Ocellus Starport',
     },
     ocellus: {
-      name: 'Ocellus Starport'
+      name: 'Ocellus Starport',
     },
     dodec: {
-      name: 'Dodec Starport'
+      name: 'Dodec Starport',
     },
     orbis: {
-      name: 'Orbis Starport'
+      name: 'Orbis Starport',
     },
     'orbis starport': {
-      name: 'Orbis Starport'
+      name: 'Orbis Starport',
     },
     outpost: {
-      name: 'Outpost'
+      name: 'Outpost',
     },
     'civilian outpost': {
-      name: 'Outpost'
+      name: 'Outpost',
     },
     'commercial outpost': {
-      name: 'Outpost'
+      name: 'Outpost',
     },
     'industrial outpost': {
-      name: 'Outpost'
+      name: 'Outpost',
     },
     'military outpost': {
-      name: 'Outpost'
+      name: 'Outpost',
     },
     'mining outpost': {
-      name: 'Outpost'
+      name: 'Outpost',
     },
     'scientific outpost': {
-      name: 'Outpost'
+      name: 'Outpost',
     },
     surfacestation: {
-      name: 'Planetary Outpost'
+      name: 'Planetary Outpost',
     },
     crateroutpost: {
-      name: 'Planetary Outpost'
+      name: 'Planetary Outpost',
     },
     'planetary outpost': {
-      name: 'Planetary Outpost'
+      name: 'Planetary Outpost',
     },
     'planetary port': {
-      name: 'Planetary Port'
+      name: 'Planetary Port',
     },
     craterport: {
-      name: 'Planetary Port'
+      name: 'Planetary Port',
     },
     asteroidbase: {
-      name: 'Asteroid Base'
+      name: 'Asteroid Base',
     },
     megaship: {
-      name: 'Mega Ship'
+      name: 'Mega Ship',
     },
     onfootsettlement: {
-      name: 'Settlement'
-    }
+      name: 'Settlement',
+    },
   },
   happiness: {
     '$faction_happinessband1;': {
-      name: 'Elated'
+      name: 'Elated',
     },
     '$faction_happinessband2;': {
-      name: 'Happy'
+      name: 'Happy',
     },
     '$faction_happinessband3;': {
-      name: 'Discontented'
+      name: 'Discontented',
     },
     '$faction_happinessband4;': {
-      name: 'Unhappy'
+      name: 'Unhappy',
     },
     '$faction_happinessband5;': {
-      name: 'Despondent'
+      name: 'Despondent',
     },
     none: {
-      name: 'None'
-    }
-  }
+      name: 'None',
+    },
+  },
 }

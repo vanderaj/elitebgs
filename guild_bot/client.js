@@ -26,7 +26,7 @@ const usersModel = require('./models/ebgs_users')
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers],
   // Never ping anyone from text the bot posts, whatever it contains
-  allowedMentions: { parse: [] }
+  allowedMentions: { parse: [] },
 })
 
 /** The Discord settings from the configs document, or null when they aren't set. */

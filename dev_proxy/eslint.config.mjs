@@ -28,8 +28,8 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'commonjs',
-      globals: { ...globals.node }
-    }
+      globals: { ...globals.node },
+    },
   },
-  prettier
+  prettier,
 ]

@@ -37,11 +37,11 @@ let ebgsHistoryStation = new mongoose.Schema(
       {
         _id: false,
         name: String,
-        name_lower: { type: String, lowercase: true }
-      }
-    ]
+        name_lower: { type: String, lowercase: true },
+      },
+    ],
   },
-  { runSettersOnQuery: true }
+  { runSettersOnQuery: true },
 )
 
 module.exports = mongoose.model('ebgsHistoryStationV5', ebgsHistoryStation)

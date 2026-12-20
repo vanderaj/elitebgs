@@ -10,8 +10,12 @@ This is phase 2. Services are **already upgraded** (see `dep-upgrade`) and cover
 ## Conventions
 
 - **ESM** (`"type": "module"`), `module`/`moduleResolution: "NodeNext"`, target the Node LTS's ES level, `strict: true`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`.
-- Build with `tsc` to `dist/` (or `tsup` if the user prefers bundling). Run in dev with `node --watch --env-file=.env --import tsx src/index.ts` or the `tsx watch` equivalent. `ts-node` and `nodemon` are not needed.
-- One shared `tsconfig.base.json` at the repo root, extended by each package. Same for the ESLint flat config (`typescript-eslint` strict-type-checked) and Prettier.
+- **No build step** (decided with tick_listener, 2026-12-21): Node 26 runs the `.ts` sources directly by stripping types (`node src/index.ts`, `node --watch src/index.ts` in dev; systemd `ExecStart=/usr/bin/node src/index.ts`). `tsc` only type-checks (`noEmit`, `npm run typecheck`, run in CI's lint job). No `dist/`, `tsx`, `ts-node` or `nodemon`. TypeScript and `@types/*` are devDependencies.
+- Relative imports carry the **`.ts`** extension (`allowImportingTsExtensions`), as `shared/charts` does. JSON is imported with `with { type: 'json' }` (the service version comes from `package.json` this way, so `versionFile.js` skips converted services).
+- One shared `tsconfig.base.json` at the repo root, extended by each package's `tsconfig.json` (add `../shared/load-env.d.ts` to `include`). The ESLint config is the root `eslint.config.base.mjs`: packages aren't workspaces, so it exports `typescriptService({ js, prettier, globals, tseslint, tsconfigRootDir })` and each package passes its own plugin instances. One root `prettier.config.mjs`.
+- CommonJS packages that set `module.exports.default` (Bugsnag) are imported as `import BugsnagModule from '@bugsnag/js'; const Bugsnag = BugsnagModule.default`.
+- Modules that read config when imported are loaded in tests with `await import()` after the test sets the environment; `import type * as X from '../src/x.ts'` gives their types.
+- `tick_listener` is converted: copy its layout (`src/index.ts`, `config.ts`, `db.ts`, `bugsnag.ts`, `server.ts`, `data/*.ts`).
 - No `any`. `unknown` + narrowing at boundaries. `// @ts-expect-error` only with a reason.
 - Boundaries are typed from schemas, never hand-written twice:
   - HTTP: request/response types generated from the OpenAPI spec (`openapi-typescript`), or zod schemas the spec is generated from. Pick one direction per the `openapi` skill.
@@ -37,7 +41,7 @@ Every file is reformatted to one known-good standard during the TypeScript phase
 - **Closures:** arrow functions that capture `const` bindings. Use `for...of` over index loops that capture a mutable `let`. No IIFEs; modules already give you scope.
 - **Enums:** no TypeScript `enum`. Use an `as const` object and derive the union type from it (`type State = (typeof State)[keyof typeof State]`), or a plain string-literal union when no runtime object is needed. Enum-like sets such as faction states and economies come from the FDevIDs data this way.
 - **Namespaces:** none (`@typescript-eslint/no-namespace`). Use ES modules only.
-- **Modules:** ESM with named exports only, no default exports (`import/no-default-export`; a framework that requires them, such as a Vue SFC, is the exception). Use `import type` for type-only imports (`verbatimModuleSyntax`), the `node:` prefix for built-ins, and explicit `.js` extensions in relative imports (NodeNext).
+- **Modules:** ESM with named exports only, no default exports (`import/no-default-export`; a framework that requires them, such as a Vue SFC, is the exception). Use `import type` for type-only imports (`verbatimModuleSyntax`), the `node:` prefix for built-ins, and explicit `.ts` extensions in relative imports.
 - **Erasable syntax only:** `erasableSyntaxOnly: true` in tsconfig. This rules out enums, namespaces, parameter properties and `import =`. The code can then run with Node's built-in type stripping as well as `tsc`.
 - **Generics:** use `T` for a single obvious type parameter and descriptive `TName` names otherwise. Constrain with `extends` and let inference supply type arguments where it can. Use `T[]` over `Array<T>` (`@typescript-eslint/array-type`). No `<T>(x as any)` tricks.
 - **Optional parameters:** use a default value (`limit = 10`) or a trailing `?`. A function with more than two parameters, or any boolean flag, takes a single options object instead. With `exactOptionalPropertyTypes`, don't write `prop?: T | undefined` unless `undefined` is a meaningful value. Use `??` and `?.`, never `||` for defaults.
@@ -53,7 +57,7 @@ The frontend rewrite (Vue 3 + TS) follows the same rules. See the `vue3-migratio
 2. Convert leaf modules first (utilities, models), then routes, then the server/bootstrap. Commit in small steps with tests passing at each one.
 3. Replace `require` with `import`, and `module.exports` with named exports. Remove `'use strict'`. Keep the Apache-2.0 license headers.
 4. `npx tsc --noEmit`, lint, tests, and a `dev-stack` smoke test.
-5. Update `deploy/systemd` `ExecStart` to the `dist/` entry point and the CI build step.
+5. Update `deploy/systemd` `ExecStart` to `/usr/bin/node src/index.ts`, drop the service from `versionFile.js`, and update CLAUDE.md and `docs/ops/deploy.md`.
 
 ## Shared code
 

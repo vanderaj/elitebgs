@@ -70,7 +70,7 @@ class CacheRedis {
         url: config.redis.url,
         socket: { connectTimeout: 5000, reconnectStrategy },
         // Fail commands at once while disconnected instead of queueing them
-        disableOfflineQueue: true
+        disableOfflineQueue: true,
       })
       redisClient.on('ready', () => {
         this.down = false
@@ -140,5 +140,5 @@ module.exports = {
   CacheFactory,
   // The cache the routes use, set once at startup by setObjCache()
   objCache: null,
-  setObjCache
+  setObjCache,
 }

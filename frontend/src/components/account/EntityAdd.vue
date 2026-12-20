@@ -63,7 +63,7 @@ const busy = ref(false)
 const message = ref('')
 
 const noDataText = computed(() =>
-  searching.value ? 'Searching…' : text.value.trim() ? `No ${noun.value} starts with that` : 'Type to search'
+  searching.value ? 'Searching…' : text.value.trim() ? `No ${noun.value} starts with that` : 'Type to search',
 )
 
 const search = async (beginsWith: string): Promise<Option[]> => {

@@ -40,7 +40,7 @@ describe('ticks store', () => {
   it('records a failure instead of throwing', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => Promise.reject(new TypeError('network down')))
+      vi.fn(() => Promise.reject(new TypeError('network down'))),
     )
     const ticks = useTicksStore()
     await ticks.loadCurrent()
@@ -73,7 +73,7 @@ describe('ticks store', () => {
       vi.fn((request: Request) => {
         const body = new URL(request.url).searchParams.get('timeMin') === '1' ? [] : [tick]
         return new Promise<Response>((resolve) => answers.push(() => resolve(json(body))))
-      })
+      }),
     )
     const ticks = useTicksStore()
     const older = ticks.loadHistory(1, 2)
@@ -90,7 +90,7 @@ describe('ticks store', () => {
   it('records a failed window', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => Promise.resolve(new Response('', { status: 500 })))
+      vi.fn(() => Promise.resolve(new Response('', { status: 500 }))),
     )
     const ticks = useTicksStore()
     await ticks.loadHistory(1, 2)

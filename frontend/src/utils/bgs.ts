@@ -41,14 +41,14 @@ export const trendOf = (trend: number): Trend => (trend > 0 ? 'up' : trend < 0 ?
 export const TREND_LABEL: Record<Trend, string> = {
   up: 'trending up',
   down: 'trending down',
-  steady: 'no trend'
+  steady: 'no trend',
 }
 
 const relative = new Intl.RelativeTimeFormat('en-GB', { numeric: 'auto' })
 const UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
   ['day', 86_400_000],
   ['hour', 3_600_000],
-  ['minute', 60_000]
+  ['minute', 60_000],
 ]
 
 // "3 hours ago", "yesterday", "just now"

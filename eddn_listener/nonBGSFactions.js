@@ -56,5 +56,5 @@ module.exports = [
   'Zacariah Nemo',
   'Jude Navarro',
   'Domino Green',
-  'Hero Ferrari'
+  'Hero Ferrari',
 ]

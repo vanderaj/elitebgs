@@ -14,30 +14,38 @@
  * limitations under the License.
  */
 
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
-import { createRequire } from 'module'
+import { createServer, type Server as HttpServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import path from 'node:path'
 
-const require = createRequire(import.meta.url)
-const path = require('path')
-const http = require('http')
-const { Server } = require('socket.io')
+import { Server } from 'socket.io'
+import type { Socket } from 'socket.io-client'
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
-const root = path.join(__dirname, '..', '..')
-const listenerDir = path.join(__dirname, '..')
-const { loadEnv } = require(path.join(root, 'shared', 'load-env'))
+import { loadEnv } from '../../shared/load-env.js'
+import type * as TicksModule from '../src/data/ticks.ts'
+import type * as DbModule from '../src/db.ts'
+import type * as ListenerModule from '../src/listener.ts'
 
 const TEST_DB = 'elite_bgs_test_tick'
 
-// A stand-in for tick.edcd.io: socket.io for live ticks, /api/ticks for the history.
-let history = []
-let httpServer
-let ioServer
-let mongoose
-let ticks
-let listener
-let socket
+// The modules read their configuration when imported, so they are loaded once the test
+// environment is set up (in beforeAll)
+// (type-only imports above are erased: they load nothing)
+type Listener = typeof ListenerModule
+type Ticks = typeof TicksModule
+type Db = typeof DbModule
 
-const waitFor = async (check, timeoutMs = 10000) => {
+// A stand-in for tick.edcd.io: socket.io for live ticks, /api/ticks for the history.
+let history: unknown = []
+let httpServer: HttpServer
+let ioServer: Server
+let listener: Listener
+let ticks: Ticks
+let db: Db
+let socket: Socket | undefined
+
+async function waitFor(check: () => boolean | Promise<boolean>, timeoutMs = 10000): Promise<void> {
   const deadline = Date.now() + timeoutMs
   while (!(await check())) {
     if (Date.now() > deadline) throw new Error('Timed out waiting')
@@ -45,10 +53,12 @@ const waitFor = async (check, timeoutMs = 10000) => {
   }
 }
 
-const storedTimes = async () => (await ticks.find({}).sort({ time: 1 }).lean()).map((t) => t.time.toISOString())
+async function storedTimes(): Promise<string[]> {
+  return (await ticks.listTickTimes()).map((time) => time.toISOString())
+}
 
 beforeAll(async () => {
-  httpServer = http.createServer((req, res) => {
+  httpServer = createServer((req, res) => {
     if (req.url === '/api/ticks') {
       res.writeHead(200, { 'content-type': 'application/json' })
       res.end(JSON.stringify(history))
@@ -57,33 +67,27 @@ beforeAll(async () => {
     }
   })
   ioServer = new Server(httpServer)
-  await new Promise((resolve) => httpServer.listen(0, '127.0.0.1', resolve))
+  await new Promise<void>((resolve) => httpServer.listen(0, '127.0.0.1', resolve))
 
-  loadEnv(listenerDir)
-  const url = new URL(process.env.MONGO_URL)
+  loadEnv(path.join(import.meta.dirname, '..'))
+  const url = new URL(process.env.MONGO_URL ?? '')
   url.pathname = `/${TEST_DB}`
   process.env.MONGO_URL = url.toString()
   process.env.BUGSNAG_ENABLED = 'false'
-  process.env.TICK_URL = `http://127.0.0.1:${httpServer.address().port}/`
+  process.env.TICK_URL = `http://127.0.0.1:${String((httpServer.address() as AddressInfo).port)}/`
 
-  mongoose = require(path.join(listenerDir, 'node_modules', 'mongoose'))
-  require(path.join(listenerDir, 'db'))
-  await new Promise((resolve, reject) => {
-    if (mongoose.connection.readyState === 1) return resolve()
-    mongoose.connection.once('connected', resolve)
-    mongoose.connection.once('error', reject)
-  })
-  if (mongoose.connection.db.databaseName !== TEST_DB) throw new Error('Refusing to run outside the test database')
-  ticks = require(path.join(listenerDir, 'models', 'tick_times_v5'))
-  await ticks.deleteMany({})
-  await ticks.init()
-  listener = require(path.join(listenerDir, 'listener'))
+  db = await import('../src/db.ts')
+  await db.connectDb()
+  if (db.connectedDbName() !== TEST_DB) throw new Error('Refusing to run outside the test database')
+  ticks = await import('../src/data/ticks.ts')
+  await ticks.resetTicks()
+  listener = await import('../src/listener.ts')
 })
 
 afterAll(async () => {
   socket?.close()
-  ioServer?.close()
-  await mongoose?.connection.close()
+  await ioServer.close()
+  await db.closeDb()
 })
 
 describe('parseTick', () => {
@@ -103,7 +107,7 @@ describe('parseTick', () => {
       'not a date',
       '2026-12-19T17:54:07+00:00'.padEnd(100, ' '),
       '2010-01-01T00:00:00Z', // before Elite Dangerous existed
-      '2026-12-20T02:00:00Z' // two hours in the future
+      '2026-12-20T02:00:00Z', // two hours in the future
     ]) {
       expect(listener.parseTick(value, now)).toBeNull()
     }
@@ -111,7 +115,7 @@ describe('parseTick', () => {
 })
 
 describe('backfill', () => {
-  beforeEach(() => ticks.deleteMany({}))
+  beforeEach(() => ticks.resetTicks())
 
   it('stores the valid ticks from the history once', async () => {
     history = [
@@ -120,7 +124,7 @@ describe('backfill', () => {
       { TIME: '2026-12-19T09:44:28+00:00' }, // duplicate
       { TIME: 'garbage' },
       { NOT_TIME: 'x' },
-      null
+      null,
     ]
     expect(await listener.backfill()).toBe(2)
     expect(await listener.backfill()).toBe(0)
@@ -135,7 +139,7 @@ describe('backfill', () => {
 
 describe('live connection', () => {
   it('stores live ticks, ignores bad ones, and backfills after reconnecting', async () => {
-    await ticks.deleteMany({})
+    await ticks.resetTicks()
     history = [{ TIME: '2026-12-18T20:00:00+00:00' }]
     // Like tick.edcd.io: send the latest tick to every client that connects
     ioServer.on('connection', (s) => s.send('2026-12-19T09:44:28+00:00'))
@@ -149,19 +153,23 @@ describe('live connection', () => {
     ioServer.send('2026-12-19T17:54:07+00:00')
     ioServer.send('{"$gt": ""}')
     await waitFor(async () => (await storedTimes()).length === 3)
-    expect(listener.status.lastTickAt.toISOString()).toBe('2026-12-19T17:54:07.000Z')
+    expect(listener.status.lastTickAt?.toISOString()).toBe('2026-12-19T17:54:07.000Z')
 
     // Drop the connection; a tick happens while we're away; socket.io reconnects and the
     // listener backfills it from the history.
-    history = [...history, { TIME: '2026-12-19T17:54:07+00:00' }, { TIME: '2026-12-19T23:10:00+00:00' }]
-    for (const s of await ioServer.fetchSockets()) s.conn.close()
+    history = [
+      { TIME: '2026-12-18T20:00:00+00:00' },
+      { TIME: '2026-12-19T17:54:07+00:00' },
+      { TIME: '2026-12-19T23:10:00+00:00' },
+    ]
+    for (const s of ioServer.sockets.sockets.values()) s.conn.close()
     await waitFor(() => listener.status.reconnects === 1)
     await waitFor(async () => (await storedTimes()).length === 4)
     expect(await storedTimes()).toEqual([
       '2026-12-18T20:00:00.000Z',
       '2026-12-19T09:44:28.000Z',
       '2026-12-19T17:54:07.000Z',
-      '2026-12-19T23:10:00.000Z'
+      '2026-12-19T23:10:00.000Z',
     ])
   })
 })
