@@ -29,6 +29,7 @@ The first version of this fork. It changes the original Elite BGS API (v5) incom
 - History with `count` returns the latest entries, in a stable order.
 - A faction's `faction_details` presence is `null`, not the whole list, when the records disagree.
 - Requests no longer hang when the cache (Redis) is unavailable.
+- Ticks: `timeMin` and `timeMax` select by when the tick happened, not when it was recorded (ticks loaded after an outage all matched recent windows), and responses no longer include the internal `__v` field.
 
 ### Data
 

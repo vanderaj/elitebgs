@@ -228,6 +228,42 @@ describe('GET /api/ebgs/v6/ticks', () => {
   })
 })
 
+describe('GET /api/ebgs/v6/ticks with backfilled ticks', () => {
+  // tick_listener backfills old ticks: their updated_at is when they were stored, and Mongoose
+  // adds __v. The window must follow when the tick happened, and __v must not leak out.
+  const old = { time: new Date('2018-11-04T20:00:25Z'), __v: 0 }
+  let ticks
+  beforeAll(async () => {
+    // Stored inside the recent window used by the other tick tests
+    old.updated_at = new Date(pick.timeMax - 60_000)
+    ticks = ctx.mongoose.connection.db.collection('ticktimesv4')
+    old._id = (await ticks.insertOne({ ...old })).insertedId
+  })
+  afterAll(() => ticks.deleteOne({ _id: old._id }))
+
+  it('leaves an old tick out of a recent window', async () => {
+    const res = await get('/api/ebgs/v6/ticks', { timeMin: pick.timeMin, timeMax: pick.timeMax })
+    expect(res.status).toBe(200)
+    expect(res.body.map((t) => t._id)).not.toContain(String(old._id))
+  })
+
+  it('finds it in a window around when it happened, without __v', async () => {
+    const res = await get('/api/ebgs/v6/ticks', {
+      timeMin: Date.parse('2018-11-04T00:00:00Z'),
+      timeMax: Date.parse('2018-11-05T00:00:00Z')
+    })
+    expect(res.status).toBe(200)
+    expect(res.body).toEqual([
+      { _id: String(old._id), time: '2018-11-04T20:00:25.000Z', updated_at: old.updated_at.toISOString() }
+    ])
+  })
+
+  it('finds it from timeMax alone (the week before)', async () => {
+    const res = await get('/api/ebgs/v6/ticks', { timeMax: Date.parse('2018-11-08T00:00:00Z') })
+    expect(res.body.map((t) => t._id)).toEqual([String(old._id)])
+  })
+})
+
 describe('GET /api/ingameids', () => {
   it('all', async () => {
     expect(await get('/api/ingameids/all', {})).toMatchSnapshot()

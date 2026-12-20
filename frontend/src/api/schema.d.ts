@@ -73,7 +73,7 @@ export interface paths {
         };
         /**
          * Background simulation ticks
-         * @description With no parameters, returns the latest tick. With `timeMin` and/or `timeMax`, returns every tick recorded in that window (7 days from or up to the one given), newest first. Ticks come from tick.edcd.io.
+         * @description With no parameters, returns the latest tick. With `timeMin` and/or `timeMax`, returns every tick that happened in that window (7 days from or up to the one given), newest first. Ticks come from tick.edcd.io.
          */
         get: operations["listTicks"];
         put?: never;
