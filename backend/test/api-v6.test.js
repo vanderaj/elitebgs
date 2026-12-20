@@ -285,6 +285,15 @@ describe('GET /api/ingameids', () => {
   }
 })
 
+describe('GET /health', () => {
+  it('reports MongoDB up (Redis is off in tests) and is never cached', async () => {
+    const res = await request(ctx.app).get('/health')
+    expect(res.status).toBe(200)
+    expect(res.headers['cache-control']).toBe('no-store')
+    expect(res.body).toEqual({ mongo: 'up', redis: 'disabled' })
+  })
+})
+
 describe('API docs', () => {
   it('serves the OpenAPI document', async () => {
     const res = await request(ctx.app).get('/api/ebgs/v6/openapi.json')

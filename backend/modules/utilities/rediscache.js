@@ -45,6 +45,11 @@ class CacheNone {
   setKey() {
     return false
   }
+
+  /** For /health */
+  status() {
+    return 'disabled'
+  }
 }
 
 /**
@@ -100,6 +105,11 @@ class CacheRedis {
     if (redis_use && redisClient !== null && redisClient.isReady) {
       redisClient.set(urlHash, data, { EX: redis_timeout }).catch(() => {})
     }
+  }
+
+  /** For /health: the cache being down slows the API, it doesn't break it */
+  status() {
+    return redisClient !== null && redisClient.isReady ? 'up' : 'down'
   }
 
   /** Close the connection (tests and shutdown). */

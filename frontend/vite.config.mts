@@ -26,7 +26,7 @@ import { searchForWorkspaceRoot } from 'vite'
 const require = createRequire(import.meta.url)
 require('../shared/load-env').loadEnv(fileURLToPath(new URL('.', import.meta.url)))
 
-const backend = 'http://localhost:3011'
+const backend = 'http://127.0.0.1:3011'
 
 export default defineConfig({
   plugins: [vue({ template: { transformAssetUrls } }), vuetify({ autoImport: true })],

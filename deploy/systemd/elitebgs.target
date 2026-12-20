@@ -1,0 +1,12 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+#
+# Groups the Elite BGS services: systemctl start|stop|restart elitebgs.target.
+# Enable the services you run (the guild bot is optional) with systemctl enable.
+
+[Unit]
+Description=Elite BGS services
+Documentation=https://github.com/vanderaj/elitebgs/blob/master/docs/ops/deploy.md
+
+[Install]
+WantedBy=multi-user.target

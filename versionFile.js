@@ -19,7 +19,6 @@ const fs = require('fs');
 
 const appVersion = require('./package.json').version;
 
-const frontendVersionFilePath = path.join(__dirname + '/frontend/version.js');
 const backendVersionFilePath = path.join(__dirname + '/backend/version.js');
 const eddnListenerVersionFilePath = path.join(__dirname + '/eddn_listener/version.js');
 const guildBotVersionFilePath = path.join(__dirname + '/guild_bot/version.js');
@@ -27,7 +26,6 @@ const tickListenerVersionFilePath = path.join(__dirname + '/tick_listener/versio
 
 // Replace only the version line, keeping each file's licence header
 for (const file of [
-  frontendVersionFilePath,
   backendVersionFilePath,
   eddnListenerVersionFilePath,
   guildBotVersionFilePath,

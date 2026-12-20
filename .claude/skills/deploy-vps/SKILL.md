@@ -5,7 +5,7 @@ description: Build and maintain Elite BGS deployment, with systemd units, deploy
 
 # Deploying to the Debian 13 VPS
 
-pm2 is being removed. **systemd** runs every service. Production is a Debian 13 VPS that the user hosts. Dev is Fedora 44 on WSL2.
+pm2 is gone. **systemd** runs every service; nginx serves the built frontend (there is no frontend Node server). What exists is described in `docs/ops/deploy.md`; run `deploy/check.sh` after any change in `deploy/`. Production is a Debian 13 VPS that the user hosts. Dev is Fedora 44 on WSL2.
 
 ## Never without explicit confirmation
 
@@ -13,7 +13,7 @@ Running a deploy, SSHing to the VPS, restarting production services, changing Gi
 
 ## Layout (create under `deploy/`)
 
-- `deploy/systemd/elitebgs-<service>.service`: one unit per long-running service (backend, frontend server or static files, eddn-listener, tick-listener, guild-bot, mcp). Template units are fine if they're simpler.
+- `deploy/systemd/elitebgs-<service>.service`: one unit per long-running service (backend, eddn-listener, tick-listener, guild-bot, later mcp). Template units are fine if they're simpler.
 - `deploy/scripts/`: `install.sh` (first-time host setup, idempotent), `deploy.sh` (release), `rollback.sh`, `healthcheck.sh`. Use POSIX shell with `set -euo pipefail` and shellcheck-clean code.
 - `deploy/nginx/` (or Caddy): TLS termination and the reverse proxy for `/api`, `/auth`, `/mcp`, static frontend. Security headers and rate limits at the edge.
 
@@ -61,7 +61,7 @@ The app reads secrets from `$CREDENTIALS_DIRECTORY/secrets.env` (support this in
   6. runs `healthcheck.sh`
   7. rolls back automatically on failure
 - It keeps the last N releases.
-- Health endpoints: `eddn_listener`, `tick_listener` and `guild_bot` serve `GET /health` (200 or 503; the listeners report their last message or tick, the bot whether it is logged in to Discord). The backend has none yet: add one that checks Mongo and Redis.
+- Health endpoints: `eddn_listener`, `tick_listener` and `guild_bot` serve `GET /health` (200 or 503; the listeners report their last message or tick, the bot whether it is logged in to Discord). The backend's checks MongoDB (503 when it doesn't answer) and reports Redis.
 
 ## GitHub Actions
 
