@@ -25,7 +25,6 @@
 
     <template v-if="mdAndUp">
       <v-btn variant="text" :to="{ name: 'ebgs-api-overview' }">Elite BGS API</v-btn>
-      <v-btn v-if="donateEnabled" variant="text" :to="{ name: 'donate' }">Support Elite BGS</v-btn>
     </template>
 
     <template #append>
@@ -75,7 +74,6 @@
           <v-list-item :to="{ name: 'ebgs-api-overview' }" title="Elite BGS API" role="menuitem" />
           <v-list-item v-if="auth.isAdmin" :to="{ name: 'admin-data' }" title="Administration" role="menuitem" />
           <v-list-item :to="{ name: 'about' }" title="About" role="menuitem" />
-          <v-list-item v-if="donateEnabled" :to="{ name: 'donate' }" title="Support Elite BGS" role="menuitem" />
         </v-list>
       </v-menu>
     </template>
@@ -99,7 +97,6 @@ import { useDisplay } from 'vuetify'
 import { logoutUrl } from '@/api/auth'
 import logo from '@/assets/bgs-logo.svg'
 import LoginDialog from '@/components/LoginDialog.vue'
-import { browserConfig } from '@/config'
 import { useAuthStore } from '@/stores/auth'
 import { useThemeStore } from '@/stores/theme'
 import { useTicksStore } from '@/stores/ticks'
@@ -109,7 +106,6 @@ const { mdAndUp, smAndUp } = useDisplay()
 const auth = useAuthStore()
 const themeStore = useThemeStore()
 const ticks = useTicksStore()
-const donateEnabled = browserConfig.donateEnabled
 const loginOpen = ref(false)
 
 const tickTime = computed(() => (ticks.current ? formatUtcTime(ticks.current.time) : '--:--'))

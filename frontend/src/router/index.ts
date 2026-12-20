@@ -15,15 +15,22 @@
  */
 
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
-import { browserConfig } from '@/config'
 import MainLayout from '@/layouts/MainLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
+import type { LegalDocument } from '@/pages/LegalPage.vue'
 
 // Pages still to be ported from the Vue 2 site (legacy/) show a placeholder. Route names and
 // paths are the old ones, so links keep working as pages arrive.
 const notPorted = () => import('@/pages/NotPortedPage.vue')
 
 const page = (path: string, name: string): RouteRecordRaw => ({ path, name, component: notPorted })
+
+const legal = (path: string, name: string, doc: LegalDocument): RouteRecordRaw => ({
+  path,
+  name,
+  component: () => import('@/pages/LegalPage.vue'),
+  props: { doc }
+})
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -37,17 +44,16 @@ export const routes: RouteRecordRaw[] = [
       page('factions/:factionId', 'faction-detail'),
       page('stations', 'stations'),
       page('stations/:stationId', 'station-detail'),
-      page('ebgs', 'ebgs-api-overview'),
-      page('tick', 'tick'),
+      { path: 'ebgs', name: 'ebgs-api-overview', component: () => import('@/pages/ApiOverviewPage.vue') },
+      { path: 'tick', name: 'tick', component: () => import('@/pages/TickPage.vue') },
       page('profile', 'profile-data'),
       page('admin', 'admin-data'),
       page('admin/users', 'admin-users'),
-      page('about', 'about'),
-      page('about/termsandconditions', 'tandc'),
-      page('about/disclaimer', 'disclaimer'),
-      page('about/privacypolicy', 'privacy-policy'),
-      page('guide', 'guide'),
-      ...(browserConfig.donateEnabled ? [page('donate', 'donate')] : []),
+      { path: 'about', name: 'about', component: () => import('@/pages/AboutPage.vue') },
+      legal('about/termsandconditions', 'tandc', 'terms'),
+      legal('about/disclaimer', 'disclaimer', 'disclaimer'),
+      legal('about/privacypolicy', 'privacy-policy', 'privacy'),
+      { path: 'guide', name: 'guide', component: () => import('@/pages/GuidePage.vue') },
       { path: ':pathMatch(.*)*', name: 'not-found', component: () => import('@/pages/NotFoundPage.vue') }
     ]
   }

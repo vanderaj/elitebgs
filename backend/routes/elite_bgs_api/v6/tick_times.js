@@ -37,29 +37,17 @@ router.get('/', cors(), async (req, res, next) => {
   }
 
   try {
+    // The window is on when the tick happened (time), not when the record was written
+    // (updated_at): tick_listener backfills old ticks with a recent updated_at
+    const WEEK = 604800000
+    const timeMin = req.query.timeMin === undefined ? undefined : Number(req.query.timeMin)
+    const timeMax = req.query.timeMax === undefined ? undefined : Number(req.query.timeMax)
     let query = {}
-
-    if (req.query.timeMin && req.query.timeMax) {
+    if (timeMin !== undefined || timeMax !== undefined) {
       query = {
-        updated_at: {
-          $lte: new Date(Number(req.query.timeMax)),
-          $gte: new Date(Number(req.query.timeMin))
-        }
-      }
-    }
-    if (req.query.timeMin && !req.query.timeMax) {
-      query = {
-        updated_at: {
-          $lte: new Date(Number(+req.query.timeMin + 604800000)), // Adding seven days worth of miliseconds
-          $gte: new Date(Number(req.query.timeMin))
-        }
-      }
-    }
-    if (!req.query.timeMin && req.query.timeMax) {
-      query = {
-        updated_at: {
-          $lte: new Date(Number(req.query.timeMax)),
-          $gte: new Date(Number(+req.query.timeMax - 604800000)) // Subtracting seven days worth of miliseconds
+        time: {
+          $gte: new Date(timeMin ?? timeMax - WEEK),
+          $lte: new Date(timeMax ?? timeMin + WEEK)
         }
       }
     }
@@ -76,7 +64,7 @@ router.get('/', cors(), async (req, res, next) => {
 
 async function getTicks(query) {
   let tickTimesV5Model = require('../../../models/tick_times_v5')
-  let tickTimesResult = tickTimesV5Model.find(query).sort({ time: -1 }).lean()
+  let tickTimesResult = tickTimesV5Model.find(query, { __v: 0 }).sort({ time: -1 }).lean()
   if (_.isEmpty(query)) {
     return tickTimesResult.limit(1)
   } else {

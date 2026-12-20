@@ -59,8 +59,6 @@ A service that is missing a setting refuses to start and names the missing varia
 
 Never commit `.env`. Variables starting with `VUE_APP_` are built into the public website bundle, so never put a secret in one.
 
-The "Support Elite BGS" donation link and `/donate` page are hidden unless `VUE_APP_DONATE_ENABLED=true` when the website is built.
-
 ### Discord login
 
 1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and create an application (for example `elitebgs-dev`).

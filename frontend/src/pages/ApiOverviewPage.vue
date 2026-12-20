@@ -1,0 +1,97 @@
+<!--
+  Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<template>
+  <v-container class="prose">
+    <h1 class="text-headline-large mb-4">Elite BGS API</h1>
+    <p class="text-body-large">
+      For ultimate immersion and BGS control, you need not only the latest data but also its history. The Elite BGS API
+      stores information that changes regularly in a historical format, so you can always look up the events that led to
+      the current civil war, for instance.
+    </p>
+
+    <h2>Access</h2>
+    <p>
+      The API is read-only and needs no key. Send GET requests from a server or straight from a browser (any origin may
+      call it). Each IP address may make a limited number of requests per minute: the <code>RateLimit</code> and
+      <code>RateLimit-Policy</code> response headers show how many are left, and a 429 response says how long to wait.
+    </p>
+
+    <h2>Endpoints</h2>
+    <dl>
+      <template v-for="endpoint in ENDPOINTS" :key="endpoint.title">
+        <dt class="font-weight-bold">{{ endpoint.title }}</dt>
+        <dd class="mb-3">
+          <code>{{ origin }}{{ endpoint.path }}</code>
+        </dd>
+      </template>
+    </dl>
+
+    <h2>How to use it</h2>
+    <ul>
+      <li>
+        Factions, systems and stations need at least one filter, such as <code>name</code>. Results come 10 per page;
+        ask for more with <code>page</code>.
+      </li>
+      <li>Name filters ignore case. Repeat a filter (<code>name=a&amp;name=b</code>) to match any of its values.</li>
+      <li>
+        Add <code>timeMin</code> and <code>timeMax</code> (milliseconds since 1970) to get a history of changes, or
+        <code>count</code> for the latest few entries.
+      </li>
+      <li>A parameter with an invalid value gets a 400 response that names it.</li>
+    </ul>
+    <p>
+      Every endpoint, parameter and field is described in the
+      <a href="/api/ebgs/v6/docs" target="_blank" rel="noopener noreferrer">API reference</a>, generated from the
+      <a href="/api/ebgs/v6/openapi.json" target="_blank" rel="noopener noreferrer">OpenAPI 3.1 specification</a>.
+      Download the specification to generate a client in your language.
+    </p>
+
+    <h2>Versions</h2>
+    <p>
+      This is version 6 of the API. Its full version, such as <code>6.0.0</code>, is in the
+      <code>API-Version</code> header of every response. Fixes and additions (new endpoints, parameters or fields) keep
+      the <code>/v6</code>
+      path, so ignore fields you don't know. A change that would break existing clients gets a new path. Version 5, the
+      original Elite BGS API, is no longer served. The
+      <a
+        href="https://github.com/vanderaj/elitebgs/blob/master/openapi/CHANGELOG.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        >changelog</a
+      >
+      lists what changed.
+    </p>
+  </v-container>
+</template>
+
+<script setup lang="ts">
+import { useHead } from '@unhead/vue'
+
+useHead({ title: 'Elite BGS API' })
+
+// The API is served by the same site as this page
+const origin = globalThis.location?.origin ?? ''
+
+const ENDPOINTS = [
+  { title: 'Factions', path: '/api/ebgs/v6/factions?<params>' },
+  { title: 'Systems', path: '/api/ebgs/v6/systems?<params>' },
+  { title: 'Stations', path: '/api/ebgs/v6/stations?<params>' },
+  { title: 'Ticks', path: '/api/ebgs/v6/ticks?<params>' },
+  { title: 'Display names for game values', path: '/api/ingameids/all' },
+  { title: 'Chart images', path: '/api/chartgenerator/factions/influence?name=<faction>' }
+]
+</script>

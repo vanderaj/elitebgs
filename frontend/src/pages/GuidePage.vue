@@ -1,0 +1,81 @@
+<!--
+  Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<template>
+  <v-container class="prose">
+    <h1 class="text-headline-large mb-4">Guide</h1>
+    <p class="text-body-large">How to find your way around Elite BGS.</p>
+
+    <h2>Finding a system, faction or station</h2>
+    <p>
+      Open the <router-link :to="{ name: 'systems' }">systems</router-link>,
+      <router-link :to="{ name: 'factions' }">factions</router-link> or
+      <router-link :to="{ name: 'stations' }">stations</router-link> page and type in the search box. The list narrows
+      as you type. Searches match the start of the name and ignore case, so <code>qa'</code> finds Qa'wakana, but
+      <code>wakana</code> doesn't. Select a name to open its page.
+    </p>
+
+    <h2>Reading a system or faction page</h2>
+    <p>
+      A system's page shows its details, the factions present with their influence and states, and charts of the last 10
+      days. A faction's page shows every system it is present in. You can sort and filter the tables by their column
+      headers.
+    </p>
+    <p>Pending and recovering states show their trend:</p>
+    <ul>
+      <li>trending down: the state is losing ground;</li>
+      <li>no trend: the state is holding steady;</li>
+      <li>trending up: the state is gaining ground.</li>
+    </ul>
+    <p>When several states are pending, the trends suggest which is likely to become active first.</p>
+    <p>In a chart, select a faction in the legend to hide or show its line.</p>
+
+    <h2>Logging in</h2>
+    <p>
+      Everything on Elite BGS can be viewed without an account. Logging in lets you keep a list of factions and systems
+      to monitor. Use the account button in the top bar. Elite BGS uses Discord to log in, since most of the player
+      community is on Discord, and stores only your Discord ID, user name and avatar, with the factions and systems you
+      monitor.
+    </p>
+
+    <h2>Monitoring factions and systems</h2>
+    <p>
+      When you are logged in, open a faction's or system's page and choose <code>Monitor faction</code> or
+      <code>Monitor system</code>. Factions and systems are monitored separately. Everything you monitor is listed on
+      the <router-link :to="{ name: 'home' }">home</router-link> page and in your
+      <router-link :to="{ name: 'profile-data' }">profile</router-link>, where you can remove it again.
+    </p>
+
+    <h2>Where the data comes from</h2>
+    <p>
+      Elite BGS gets its data from
+      <a href="https://github.com/EDCD/EDDN" target="_blank" rel="noopener noreferrer">EDDN</a>, the network that
+      commanders' tools use to share what they see in game. A system is only updated when someone with such a tool
+      visits it, so quiet systems can be days out of date. Check the <em>last updated</em> time on each page. The
+      <router-link :to="{ name: 'tick' }">tick</router-link> page shows when the background simulation last updated.
+    </p>
+    <p>
+      The data is also available to your own tools through the
+      <router-link :to="{ name: 'ebgs-api-overview' }">Elite BGS API</router-link>.
+    </p>
+  </v-container>
+</template>
+
+<script setup lang="ts">
+import { useHead } from '@unhead/vue'
+
+useHead({ title: 'Guide' })
+</script>

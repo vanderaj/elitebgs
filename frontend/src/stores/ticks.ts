@@ -29,5 +29,24 @@ export const useTicksStore = defineStore('ticks', () => {
     current.value = data?.[0] ?? null
   }
 
-  return { current, failed, loadCurrent }
+  // Every tick in a window, newest first, for the tick page
+  const history = ref<Tick[]>([])
+  const historyLoading = ref(false)
+  const historyFailed = ref(false)
+  let latestRequest = 0
+
+  const loadHistory = async (timeMin: number, timeMax: number) => {
+    const request = ++latestRequest
+    historyLoading.value = true
+    const { data, response } = await api
+      .GET('/ebgs/v6/ticks', { params: { query: { timeMin, timeMax } } })
+      .catch(() => ({ data: undefined, response: undefined }))
+    // A newer request has been made since: its answer wins, whichever arrives first
+    if (request !== latestRequest) return
+    historyFailed.value = !response?.ok || !data
+    history.value = data ?? []
+    historyLoading.value = false
+  }
+
+  return { current, failed, loadCurrent, history, historyLoading, historyFailed, loadHistory }
 })

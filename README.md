@@ -18,8 +18,13 @@ If you are willing to contribute to the project, read the [local environment set
 
 ## Credits
 
-For the CMDRs by a CMDR. Created by [CMDR Garud](https://forums.frontier.co.uk/member.php/136073-Garud) for an awesome gaming community. 
-Special mention for the awesome group I am in, [Knights of Karma](http://knightsofkarma.com/), whose members had to put up with me making no contribution during development. And last but not least, [CMDR Blood Drunk](https://forums.frontier.co.uk/member.php/125031-Blood-Drunk), for making me MEAN and guiding me through all the troubles faced by me at all odd times!
+This is the Elite BGS EDCD Edition.
+
+Cmdr Garud created Elite BGS in 2017 and wrote most of it over the years that followed: the EDDN listener that records what commanders report, the historical API that lets anyone look back at the events behind a war or an election, the influence and state charts, the trends of pending and recovering states, and the tick tracker. He built it for the community, with the support of his squadron, [Knights of Karma](https://knightsofkarma.com), and ran it at elitebgs.app for commanders and squadrons across the galaxy.
+
+The EDCD Edition carries his work forward on a current platform, with a rewritten website, an updated back end and version 6 of the API. Everything here stands on what he designed.
+
+Thank you also to everyone who has contributed code, bug reports and ideas to Elite BGS. See the [list of contributors](https://github.com/vanderaj/elitebgs/graphs/contributors).
 
 ## License
 

@@ -47,4 +47,54 @@ describe('ticks store', () => {
     expect(ticks.current).toBeNull()
     expect(ticks.failed).toBe(true)
   })
+  const json = (body: unknown) =>
+    new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
+
+  it('loads the ticks in a window', async () => {
+    const fetchMock = vi.fn((request: Request) => {
+      const url = new URL(request.url)
+      expect(url.pathname).toBe('/api/ebgs/v6/ticks')
+      expect(url.searchParams.get('timeMin')).toBe('1000')
+      expect(url.searchParams.get('timeMax')).toBe('2000')
+      return Promise.resolve(json([tick]))
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const ticks = useTicksStore()
+    await ticks.loadHistory(1000, 2000)
+    expect(ticks.history).toHaveLength(1)
+    expect(ticks.historyLoading).toBe(false)
+    expect(ticks.historyFailed).toBe(false)
+  })
+
+  it('keeps the newest request when an older answer arrives last', async () => {
+    const answers: Array<() => void> = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((request: Request) => {
+        const body = new URL(request.url).searchParams.get('timeMin') === '1' ? [] : [tick]
+        return new Promise<Response>((resolve) => answers.push(() => resolve(json(body))))
+      })
+    )
+    const ticks = useTicksStore()
+    const older = ticks.loadHistory(1, 2)
+    const newer = ticks.loadHistory(3, 4)
+    await vi.waitFor(() => expect(answers).toHaveLength(2))
+    answers[1]!()
+    await newer
+    answers[0]!()
+    await older
+    expect(ticks.history).toHaveLength(1)
+    expect(ticks.historyLoading).toBe(false)
+  })
+
+  it('records a failed window', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response('', { status: 500 })))
+    )
+    const ticks = useTicksStore()
+    await ticks.loadHistory(1, 2)
+    expect(ticks.history).toEqual([])
+    expect(ticks.historyFailed).toBe(true)
+  })
 })

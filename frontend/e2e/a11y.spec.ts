@@ -19,7 +19,18 @@ import { expect, test, type Page } from '@playwright/test'
 
 // WCAG 2.2 AA in both themes (see the accessibility skill). Add each page's route here when it
 // is ported, and open its dialogs and menus in a test of their own.
-const ROUTES = ['/', '/systems', '/about', '/no/such/page']
+const ROUTES = [
+  '/',
+  '/systems',
+  '/about',
+  '/about/termsandconditions',
+  '/about/disclaimer',
+  '/about/privacypolicy',
+  '/guide',
+  '/ebgs',
+  '/tick',
+  '/no/such/page'
+]
 
 const tick = [{ _id: 't1', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' }]
 const user = { _id: 'u1', id: '1', username: 'Cmdr Test', access: 'ADMIN' }

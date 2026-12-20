@@ -25,7 +25,6 @@ import ProfileData from '@/components/profile/ProfileData'
 import PrivacyPolicy from '@/components/about/PrivacyPolicy'
 import Disclaimer from '@/components/about/Disclaimer'
 import TAndC from '@/components/about/TAndC'
-import Donate from '@/components/Donate'
 import Guide from '@/components/about/Guide'
 import SystemList from '@/components/main/systems/SystemList'
 import FactionList from '@/components/main/factions/FactionList'
@@ -196,16 +195,6 @@ export default new Router({
           component: PrivacyPolicy,
           name: 'privacy-policy'
         },
-        // The donation page is off unless VUE_APP_DONATE_ENABLED=true at build time
-        ...(process.env.VUE_APP_DONATE_ENABLED === 'true'
-          ? [
-              {
-                path: '/donate',
-                component: Donate,
-                name: 'donate'
-              }
-            ]
-          : []),
         {
           path: '/guide',
           component: Guide,
