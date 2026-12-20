@@ -14,10 +14,18 @@
  * limitations under the License.
  */
 
-let backend = 'http://127.0.0.1:3011'
-let frontend = 'http://127.0.0.1:3012'
+import express from 'express'
+import { createProxyMiddleware } from 'http-proxy-middleware'
+import logger from 'morgan'
 
-module.exports = {
-  backend,
-  frontend,
-}
+import { config } from './config.ts'
+
+export const app = express()
+
+app.disable('x-powered-by')
+// Before the proxies, or it never sees a request
+app.use(logger(app.get('env') === 'production' ? 'combined' : 'dev'))
+
+// Bodies pass through untouched: parsing them here would consume them before they're proxied
+app.use(createProxyMiddleware({ target: config.targets.backend, pathFilter: ['/api', '/auth', '/frontend'] }))
+app.use(createProxyMiddleware({ target: config.targets.frontend }))
