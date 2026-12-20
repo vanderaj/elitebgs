@@ -19,12 +19,17 @@
 const express = require('express')
 const path = require('path')
 const logger = require('morgan')
-const bodyParser = require('body-parser')
+const { rateLimit } = require('express-rate-limit')
 const config = require('./config')
 
 const bugsnagClient = require('./server/bugsnag').bugsnagClient
 
 const app = express()
+const production = app.get('env') === 'production'
+
+app.disable('x-powered-by')
+app.set('trust proxy', config.trustProxy)
+app.use(logger(production ? 'combined' : 'dev'))
 
 let bugsnagClientMiddleware = {}
 
@@ -33,46 +38,37 @@ if (config.bugsnag.enabled) {
   app.use(bugsnagClientMiddleware.requestHandler)
 }
 
-app.use(bodyParser.json())
-app.use(bodyParser.urlencoded({ extended: false }))
 app.use(express.static(path.join(__dirname, 'dist')))
 
-app.all('*', (req, res) => {
+// Single-page app: every other path is a client-side route. Each one reads index.html from disk,
+// so it is rate limited; the static assets above are not, as a page load fetches many of them.
+const pageLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: config.pageRateLimit,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false
+})
+app.use(pageLimiter, (req, res) => {
   res.status(200).sendFile(path.join(__dirname, 'dist', 'index.html'))
 })
 
-// error handlers
 if (config.bugsnag.enabled) {
   app.use(bugsnagClientMiddleware.errorHandler)
 }
 
-// development error handler
-// will print stacktrace
-if (app.get('env') === 'development') {
-  app.use(logger('dev'))
-  // eslint-disable-next-line no-unused-vars
-  app.use(function (err, req, res) {
-    res.status(err.status || 500)
-    res.send({
-      message: err.message,
-      error: err
-    })
-    console.log(err)
-  })
-}
-
-// production error handler
-// no stacktraces leaked to user
-if (app.get('env') === 'production') {
-  app.use(logger('combined'))
-  // eslint-disable-next-line no-unused-vars
-  app.use(function (err, req, res) {
-    res.status(err.status || 500)
-    res.send({
-      message: err.message,
-      error: {}
-    })
-  })
-}
+// Express recognises an error handler by its four parameters
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+app.use((err, req, res, next) => {
+  if (!production) console.log(err)
+  const status = err.status || 500
+  // Only a generic message in production: no stack traces or internals
+  res
+    .status(status)
+    .send(
+      production
+        ? { message: status === 404 ? 'Not Found' : 'Internal Server Error' }
+        : { message: err.message, error: err }
+    )
+})
 
 module.exports = app

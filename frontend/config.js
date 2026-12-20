@@ -31,18 +31,18 @@ const schema = z
   .object({
     BUGSNAG_ENABLED: bool.prefault('false'),
     BUGSNAG_API_KEY: z.string().optional(),
-    BUGSNAG_SOURCEMAP_UPLOAD: bool.prefault('false')
+    // Same meaning as the backend's (see .env.example)
+    TRUST_PROXY: z
+      .string()
+      .min(1)
+      .default('loopback')
+      .transform((v) => (v === 'true' ? true : v === 'false' ? false : /^\d+$/.test(v) ? Number(v) : v)),
+    // Page loads (not assets) per client IP per minute
+    PAGE_RATE_LIMIT: z.coerce.number().int().positive().default(120)
   })
   .superRefine((env, ctx) => {
     if (env.BUGSNAG_ENABLED && !env.BUGSNAG_API_KEY) {
       ctx.addIssue({ code: 'custom', path: ['BUGSNAG_API_KEY'], message: 'required when BUGSNAG_ENABLED=true' })
-    }
-    if (env.BUGSNAG_SOURCEMAP_UPLOAD && !process.env.VUE_APP_BUGSNAG_API_KEY) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['VUE_APP_BUGSNAG_API_KEY'],
-        message: 'required when BUGSNAG_SOURCEMAP_UPLOAD=true'
-      })
     }
   })
 
@@ -54,10 +54,10 @@ if (!parsed.success) {
 const env = parsed.data
 
 module.exports = Object.freeze({
+  trustProxy: env.TRUST_PROXY,
+  pageRateLimit: env.PAGE_RATE_LIMIT,
   bugsnag: {
     enabled: env.BUGSNAG_ENABLED,
-    apiKey: env.BUGSNAG_API_KEY,
-    sourcemapUpload: env.BUGSNAG_SOURCEMAP_UPLOAD,
-    browserApiKey: process.env.VUE_APP_BUGSNAG_API_KEY
+    apiKey: env.BUGSNAG_API_KEY
   }
 })

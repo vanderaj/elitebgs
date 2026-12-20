@@ -1,0 +1,53 @@
+<!--
+  Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<template>
+  <v-app>
+    <a class="skip-link" href="#main" @click.prevent="focusMain">Skip to main content</a>
+    <app-bar />
+    <v-main id="main" ref="main" tabindex="-1">
+      <router-view />
+    </v-main>
+    <cookie-notice />
+  </v-app>
+</template>
+
+<script setup lang="ts">
+import { nextTick, onMounted, useTemplateRef, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import AppBar from '@/components/AppBar.vue'
+import CookieNotice from '@/components/CookieNotice.vue'
+import { useAuthStore } from '@/stores/auth'
+import { useTicksStore } from '@/stores/ticks'
+
+const auth = useAuthStore()
+const ticks = useTicksStore()
+
+onMounted(() => {
+  void auth.load()
+  void ticks.loadCurrent()
+})
+
+// After an in-app navigation, move focus to the new page so screen readers announce it and
+// keyboard users start from the top of the content (not on the first page load)
+const main = useTemplateRef<{ $el: HTMLElement }>('main')
+const focusMain = () => main.value?.$el.focus()
+const route = useRoute()
+watch(
+  () => route.path,
+  () => void nextTick(focusMain)
+)
+</script>

@@ -8,12 +8,12 @@ Thank you for contributing to this project. All contributions are welcome. Pleas
 | -- | -- | -- | -- |
 | `dev_proxy` | Development only: one address (`http://localhost:3010`) for the whole site. Sends `/api`, `/auth` and `/frontend` to the backend, everything else to the frontend | 3010 | — |
 | `backend` | The Elite BGS REST API, Discord login and sessions. Read-only over the BGS data | 3011 | 4011 |
-| `frontend` | The website (Vue) and a small server that serves it | 3012 | 4012 |
+| `frontend` | The website (Vue 3, Vuetify, TypeScript, built with Vite) and a small server that serves the build | 3012 | 4012 |
 | `eddn_listener` | Listens to the [EDDN](https://github.com/EDCD/EDDN) feed and stores systems, factions and stations, with history | 3013 | 4013 |
 | `tick_listener` | Records the daily BGS tick from [tick.edcd.io](https://tick.edcd.io/) | 3014 | 4014 |
 | `guild_bot` | Optional: posts admin notifications to a Discord server you run. This is not BGS Bot | 3015 | 4015 |
 
-Debug ports (Node inspector, dev mode only): backend 9129, frontend 9229, eddn_listener 9329, tick_listener 9429, guild_bot 9529.
+Debug ports (Node inspector, dev mode only): backend 9129, eddn_listener 9329, tick_listener 9429, guild_bot 9529.
 
 ## Requirements
 
@@ -160,7 +160,7 @@ The bot announces new website users and new Discord members in the admin channel
 
 ### Crash reporting with Bugsnag
 
-Set `BUGSNAG_ENABLED=true` and `BUGSNAG_API_KEY`. Use a `<service>/.env` file to give each service its own Bugsnag project. For the website itself, set `VUE_APP_BUGSNAG_ENABLED=true` and `VUE_APP_BUGSNAG_API_KEY` (this key is public). Set `BUGSNAG_SOURCEMAP_UPLOAD=true` to upload source maps when building.
+Set `BUGSNAG_ENABLED=true` and `BUGSNAG_API_KEY`. Use a `<service>/.env` file to give each service its own Bugsnag project. For the website itself, set `VUE_APP_BUGSNAG_ENABLED=true` and `VUE_APP_BUGSNAG_API_KEY` (this key is public).
 
 ## Production
 

@@ -14,7 +14,14 @@
  * limitations under the License.
  */
 
-module.exports = {
-  root: true,
-  extends: ['.eslintrc.vue.js', '.eslintrc.node.js']
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VUE_APP_BUGSNAG_ENABLED?: string
+  readonly VUE_APP_BUGSNAG_API_KEY?: string
+  readonly VUE_APP_DONATE_ENABLED?: string
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
 }

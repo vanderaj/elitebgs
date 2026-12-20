@@ -14,30 +14,12 @@
  * limitations under the License.
  */
 
-const BugsnagSourceMapUploaderPlugin = require('webpack-bugsnag-plugins').BugsnagSourceMapUploaderPlugin
-const config = require('./config')
-const processVars = require('./processVars')
-
-let plugins
-
-if (config.bugsnag.sourcemapUpload) {
-  plugins = [
-    new BugsnagSourceMapUploaderPlugin({
-      apiKey: config.bugsnag.browserApiKey,
-      appVersion: processVars.version,
-      overwrite: true,
-      publicPath: 'https://elitebgs.app/',
-      deleteSourceMaps: true
-    })
-  ]
-}
-
-module.exports = {
-  configureWebpack: {
-    plugins: plugins
-  },
-
-  transpileDependencies: ['vuetify'],
-
-  productionSourceMap: false
-}
+// Build-time settings for the browser. VUE_APP_* values are compiled into the public bundle,
+// so they are never secret.
+export const browserConfig = Object.freeze({
+  donateEnabled: import.meta.env.VUE_APP_DONATE_ENABLED === 'true',
+  bugsnag: {
+    enabled: import.meta.env.VUE_APP_BUGSNAG_ENABLED === 'true',
+    apiKey: import.meta.env.VUE_APP_BUGSNAG_API_KEY ?? ''
+  }
+})

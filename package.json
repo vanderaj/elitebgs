@@ -12,7 +12,7 @@
         "start": "run-p start:frontend start:backend start:eddn_listener start:guild_bot start:tick_listener",
         "start:backend": "npm run start --prefix backend",
         "start:eddn_listener": "npm run start --prefix eddn_listener",
-        "start:frontend": "npm run build --prefix frontend",
+        "start:frontend": "npm run start --prefix frontend",
         "start:guild_bot": "npm run start --prefix guild_bot",
         "start:tick_listener": "npm run start --prefix tick_listener",
         "versionfile": "node ./versionFile.js",

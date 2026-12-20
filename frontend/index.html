@@ -2,57 +2,27 @@
 <html lang="en">
 <head>
     <title>Elite BGS</title>
-    <base href="/">
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
 
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ff7100">
-    <meta name="apple-mobile-web-app-title" content="Elite BGS">
-    <meta name="application-name" content="Elite BGS">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#000000">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ff7100" />
+    <meta name="apple-mobile-web-app-title" content="Elite BGS" />
+    <meta name="application-name" content="Elite BGS" />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Elite BGS tracks the Elite Dangerous background simulation: factions, systems, stations and their history." />
 
     <link href="/css/index.css" rel="stylesheet"/>
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css">
-    <link href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" rel="stylesheet">
-
-    <link rel="stylesheet" type="text/css"
-          href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css"/>
-    <script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js" data-cfasync="false"></script>
-    <script>
-    window.addEventListener('load', function () {
-      window.cookieconsent.initialise({
-        'palette': {
-          'popup': {
-            'background': '#eb6c44',
-            'text': '#ffffff'
-          },
-          'button': {
-            'background': '#f5d948'
-          }
-        },
-        'theme': 'edgeless',
-        'content': {
-          'message': 'This website uses cookies to maintain a logged in session.',
-          'link': 'Privacy Policy',
-          'href': 'about/privacypolicy'
-        }
-      })
-    })
-    </script>
 </head>
 <body>
 <div id="app">
-    <div class="loading">
-        <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512"
+    <div class="loading" role="status" aria-label="Loading Elite BGS">
+        <svg class="svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512"
              height="512" viewBox="0 0 512.00001 512.00001">
             <g fill-rule="evenodd" transform="translate(0 -540.36216)">
                 <circle cx="256" cy="-796.36133" r="256" fill="#fff" transform="scale(1 -1)"/>
@@ -75,6 +45,6 @@
         </svg>
     </div>
 </div>
-<!-- built files will be auto injected -->
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>
