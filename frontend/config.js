@@ -30,19 +30,11 @@ const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
 const schema = z
   .object({
     BUGSNAG_ENABLED: bool.prefault('false'),
-    BUGSNAG_API_KEY: z.string().optional(),
-    BUGSNAG_SOURCEMAP_UPLOAD: bool.prefault('false')
+    BUGSNAG_API_KEY: z.string().optional()
   })
   .superRefine((env, ctx) => {
     if (env.BUGSNAG_ENABLED && !env.BUGSNAG_API_KEY) {
       ctx.addIssue({ code: 'custom', path: ['BUGSNAG_API_KEY'], message: 'required when BUGSNAG_ENABLED=true' })
-    }
-    if (env.BUGSNAG_SOURCEMAP_UPLOAD && !process.env.VUE_APP_BUGSNAG_API_KEY) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['VUE_APP_BUGSNAG_API_KEY'],
-        message: 'required when BUGSNAG_SOURCEMAP_UPLOAD=true'
-      })
     }
   })
 
@@ -56,8 +48,6 @@ const env = parsed.data
 module.exports = Object.freeze({
   bugsnag: {
     enabled: env.BUGSNAG_ENABLED,
-    apiKey: env.BUGSNAG_API_KEY,
-    sourcemapUpload: env.BUGSNAG_SOURCEMAP_UPLOAD,
-    browserApiKey: process.env.VUE_APP_BUGSNAG_API_KEY
+    apiKey: env.BUGSNAG_API_KEY
   }
 })

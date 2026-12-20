@@ -14,14 +14,14 @@ Six separate npm packages, each with its own `package.json` and lockfile (no wor
 |---|---|---|---|
 | `dev_proxy` | Dev only. Single entry point at `localhost:3010`: `/api`, `/auth`, `/frontend` → backend, everything else → frontend | 3010 | — |
 | `backend` | Express REST API, Discord OAuth login, sessions, Redis cache | 3011 | 4011 |
-| `frontend` | Vue 2 + Vuetify 2 + Vuex SPA (Vue CLI/webpack), plus a tiny Express server that serves `dist/` with an SPA fallback | 3012 | 4012 |
+| `frontend` | Vue 3 + Vuetify 4 + Pinia SPA in strict TypeScript, built with Vite, plus a tiny Express 5 server that serves `dist/` with an SPA fallback. Being rewritten page by page: the Vue 2 app is kept in `frontend/legacy/` (not built or linted) until every page is ported | 3012 | 4012 |
 | `eddn_listener` | ZeroMQ subscriber to EDDN (`tcp://eddn.edcd.io:9500`). The **only writer** of system/faction/station data | 3013 | 4013 |
 | `tick_listener` | socket.io 4 client to `https://tick.edcd.io/` (the only tick source), stores ticks in the `ticktimesv4` collection (model file `tick_times_v5.js`, unique on `time`); backfills from `/api/ticks` after every (re)connect | 3014 | 4014 |
 | `guild_bot` | discord.js 14 bot. Backend POSTs `/new-member` to it (bearer `GUILD_BOT_SECRET`, body `{ id }`) when a new user signs up and `GUILD_BOT_ENABLED` is set; it also gives joining members the user role | 3015 | 4015 |
 
 ### Data flow
 
-EDDN → `eddn_listener/schemas/journalv5.js` (`trackSystem`; filters on the `configs` document's `time_offset` and the black/white/version software lists) → MongoDB `elite_bgs` → read-only `backend` API → `frontend` (Vuex modules in `frontend/src/store/modules/*` call the API).
+EDDN → `eddn_listener/schemas/journalv5.js` (`trackSystem`; filters on the `configs` document's `time_offset` and the black/white/version software lists) → MongoDB `elite_bgs` → read-only `backend` API → `frontend` (Pinia stores in `frontend/src/stores/*` call it through the typed client in `src/api/client.ts`, generated from the OpenAPI bundle; `/auth/*` calls are in `src/api/auth.ts`).
 
 Each collection has a current-state record (`ebgs_systems_v5`, `ebgs_factions_v5`, `ebgs_stations_v5`) plus append-only history (`ebgs_history_*_v5`). Updates must keep both in sync. Recent fixes in git log cover cases where history was written but the master record wasn't.
 
@@ -73,15 +73,16 @@ cd tick_listener && npm test
 # guild_bot tests: Discord is stubbed; elite_bgs_test_guild
 cd guild_bot && npm test
 
-# frontend (Vue CLI 4 / webpack 4: scripts set --openssl-legacy-provider for current Node)
-npm run dev | npm run buildprod | npm run lint      # in frontend/
+# frontend (in frontend/): Vite dev server on :3012 (proxies /api, /auth, /frontend to :3011; or use dev_proxy :3010)
+npm run dev | npm test | npm run build | npm run lint | npm run format:check
+npm run api:generate   # after an OpenAPI change: regenerate src/api/schema.d.ts (CI runs api:check)
 
 # Rebuild fixtures from a fresh EDDN sample
 node tools/eddn-capture/capture.js --minutes 30 --out /tmp/c.ndjson.gz   # after npm ci in tools/eddn-capture
 node tools/fixtures/build.js --capture /tmp/c.ndjson.gz
 ```
 
-Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v5.test.js` checks every response against the OpenAPI spec (`checkResponse`, strict: unknown fields fail) as well as snapshotting it; it and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, the OpenAPI check, backend, eddn_listener, tick_listener and guild_bot tests against `dev/compose.yaml`, frontend build with a bundle secret check, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
+Tests: `backend/test/helpers/app.js` boots the real app with `NODE_ENV=production`, resets `elite_bgs_test` from `test/fixtures/db/*.json` (Extended JSON produced by replaying `test/fixtures/eddn/bgs-sample.ndjson` through the real listener), fakes only `Date` at the fixture capture time, and `loginAs()` creates a user plus signed session cookie. The listener's `test/replay.test.js` must reproduce the fixtures exactly; it sets `journal.now` rather than faking `Date`, because a frozen global clock breaks Mongoose 8+'s replica-set monitoring. `api-v5.test.js` checks every response against the OpenAPI spec (`checkResponse`, strict: unknown fields fail) as well as snapshotting it; it and `chart-generator.test.js` are characterization snapshots (charts are captured at a stub export server on :7801). CI (`.github/workflows/ci.yml`) runs lint, the OpenAPI check, backend, eddn_listener, tick_listener and guild_bot tests against `dev/compose.yaml`, frontend unit tests (Vitest, happy-dom), API-type freshness, typecheck and build with a bundle secret check, npm audit (blocking for upgraded packages, report-only for the rest), gitleaks and CodeQL.
 
 Code style: Prettier + ESLint per package. JS services are CommonJS with `'use strict'`. Every source file carries the header "Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay" with the Apache-2.0 notice.
 
@@ -89,11 +90,11 @@ Code style: Prettier + ESLint per package. JS services are CommonJS with `'use s
 
 A planned overhaul is under way. Respect these decisions when changing code:
 
-- Target the latest Node LTS, MongoDB, Redis, Vue 3 + Vite + Vuetify 3 + Pinia, and **Apache ECharts** instead of Highcharts (browser and server-side rendering). The frontend is rewritten in TypeScript as part of the Vue 3 move. Backend services are upgraded in JS first, then converted to TS in a later phase. After that comes architecture work (shared models/config package, reliability).
+- Target the latest Node LTS, MongoDB, Redis, Vue 3 + Vite + Vuetify 4 + Pinia, and **Apache ECharts** instead of Highcharts (browser and server-side rendering). The frontend is rewritten in TypeScript as part of the Vue 3 move. Backend services are upgraded in JS first, then converted to TS in a later phase. After that comes architecture work (shared models/config package, reliability).
 - **systemd replaces pm2** on both dev (Fedora 44) and production (Debian 13 VPS).
 - Secrets move from `secrets.js` to validated environment config. A gitignored `.env` is acceptable for local dev for now. The target is **SOPS** (age keys) for dev, CI and the VPS.
 - **EDDB is dead.** Delete EDDB API code, docs and references rather than preserving them.
 - The API is to be made publicly usable, with an **OpenAPI 3.1** spec covering every endpoint (replacing Swagger 2) and an **MCP server** built on top of it.
-- Every change should look for and fix security issues, and keep the end-user docs in `frontend/src/components/{about,docs}` and the README matching what the site does.
+- Every change should look for and fix security issues, and keep the end-user docs (`frontend/legacy/src/components/{about,docs}` until those pages are ported to `frontend/src/pages`) and the README matching what the site does.
 
 Project skills for these workflows live in `.claude/skills/`: dev-stack, secrets-config, deploy-vps, dep-upgrade, db-migrations, api-tests, openapi, vue3-migration, ts-convert, mcp-server, bgs-eddn, security-sweep, user-docs.

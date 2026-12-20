@@ -34,8 +34,6 @@ jobs:
         working-directory: ${{ matrix.package }}
       - run: npm run lint
         working-directory: ${{ matrix.package }}
-        env:
-          NODE_OPTIONS: ${{ matrix.package == 'frontend' && '--openssl-legacy-provider' || '' }}
       - run: npm run format:check --if-present
         working-directory: ${{ matrix.package }}
 
@@ -93,7 +91,7 @@ jobs:
         run: docker compose -f dev/compose.yaml --env-file .env logs
 
   frontend-build:
-    name: Frontend build
+    name: Frontend tests and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -106,7 +104,13 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: frontend
-      - run: npm run buildprod
+      # The API types must match the committed OpenAPI bundle (npm run api:generate after a spec change)
+      - run: npm run api:check
+        working-directory: frontend
+      - run: npm test
+        working-directory: frontend
+      # Typecheck (vue-tsc), then the Vite build
+      - run: npm run build
         working-directory: frontend
       - name: The bundle must not contain server secrets
         run: |
@@ -118,7 +122,7 @@ jobs:
     name: npm audit (${{ matrix.package }})
     runs-on: ubuntu-latest
     # Blocking for packages already upgraded in Phase 1; report-only for the rest until theirs.
-    continue-on-error: ${{ !contains(fromJSON('["backend", "eddn_listener", "tick_listener", "guild_bot", "tools/eddn-capture"]'), matrix.package) }}
+    continue-on-error: ${{ !contains(fromJSON('["backend", "eddn_listener", "tick_listener", "guild_bot", "frontend", "tools/eddn-capture"]'), matrix.package) }}
     strategy:
       fail-fast: false
       matrix:

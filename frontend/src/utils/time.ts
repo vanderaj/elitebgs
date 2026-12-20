@@ -14,6 +14,12 @@
  * limitations under the License.
  */
 
-module.exports = {
-  preset: '@vue/cli-plugin-unit-jest'
-}
+const utcTime = new Intl.DateTimeFormat('en-GB', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+  timeZone: 'UTC'
+})
+
+// Game time is UTC: "14:05"
+export const formatUtcTime = (iso: string): string => utcTime.format(new Date(iso))

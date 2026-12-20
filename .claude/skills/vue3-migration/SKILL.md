@@ -9,13 +9,28 @@ The frontend is **rewritten in TypeScript as part of this migration**. Every com
 
 ## Target stack
 
-Vue 3, Vite, TypeScript (strict), Vuetify 3 (`vite-plugin-vuetify`), Pinia, Vue Router 4, `@unhead/vue` (replaces `vue-meta`), **Apache ECharts** with `vue-echarts` (replaces Highcharts; decided 2026-12-20), current `highlight.js` with `@highlightjs/vue-plugin` for Vue 3, `@bugsnag/plugin-vue` for Vue 3 (or whatever crash reporter the user settles on), Vitest + `@vue/test-utils` 2, Playwright for e2e.
+Vue 3, Vite, TypeScript (strict; 5.9 until `typescript-eslint` and `openapi-typescript` support 7), Vuetify 4 (`vite-plugin-vuetify`; read its upgrade guide in the vuetifyjs/vuetify repo, `packages/docs/src/pages/en/getting-started/upgrade-guide.md`: MD3 typography classes such as `text-headline-large`, CSS layers, smaller breakpoints, default theme `system`), Pinia, Vue Router 4, `@unhead/vue` (replaces `vue-meta`), **Apache ECharts** with `vue-echarts` (replaces Highcharts; decided 2026-12-20), current `highlight.js` with `@highlightjs/vue-plugin` for Vue 3, `@bugsnag/plugin-vue` for Vue 3 (or whatever crash reporter the user settles on), Vitest + `@vue/test-utils` 2, Playwright for e2e.
 
 These are dropped and replaced: `highcharts`, `highcharts-vue`, `vue-rx`/`rxjs` (use composables with `async`/`await`), `vue-numeric` (`Intl.NumberFormat`), `moment` (`Intl`/`date-fns`), `vue-template-compiler`, `vuetify-loader`, `@vue/cli-*`, `babel-*`, `core-js`, `consolidate`, `webpack-bugsnag-plugins` (use the Bugsnag source map CLI in CI, or drop it). The frontend must not depend on `mongoose`.
 
 ## Strategy
 
 Build a **new Vite app in place** (`frontend/`), branch by branch, not a compat-build crawl. `@vue/compat` is only worth it if the user wants the site live in between. Ask before choosing that.
+
+**Done so far (scaffold PR):** the Vue 2 app moved to `frontend/legacy/` as a read-only reference (port from it, then delete it in the last PR). The new shell lives in `src/`:
+- `layouts/MainLayout.vue` with `components/AppBar.vue` (tick, theme, login/account, admin, about)
+- `CookieNotice.vue`, replacing the cookieconsent CDN script
+- stores `theme`, `auth` and `ticks`
+- `api/client.ts` (openapi-fetch) and `api/auth.ts`
+- `plugins/vuetify.ts`, using the old palette with darker toolbar orange for contrast
+- `router/index.ts`, where every old route name exists and unported routes show `NotPortedPage.vue`
+
+To port a page:
+1. Replace its `page(...)` entry with the real component.
+2. Add the Pinia store it needs.
+3. Add its tests.
+
+No CDN assets: fonts (`@fontsource/roboto`) and icons (`@mdi/js` via the `mdi-svg` iconset) are bundled.
 
 Order:
 

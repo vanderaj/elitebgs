@@ -14,6 +14,20 @@
  * limitations under the License.
  */
 
-module.exports = {
-  presets: ['@vue/cli-plugin-babel/preset']
-}
+import { defineStore } from 'pinia'
+import { ref } from 'vue'
+import { api, type Tick } from '@/api/client'
+
+export const useTicksStore = defineStore('ticks', () => {
+  const current = ref<Tick | null>(null)
+  const failed = ref(false)
+
+  // The latest tick (the API answers newest first)
+  const loadCurrent = async () => {
+    const { data, response } = await api.GET('/ebgs/v5/ticks').catch(() => ({ data: undefined, response: undefined }))
+    failed.value = !response?.ok || !data
+    current.value = data?.[0] ?? null
+  }
+
+  return { current, failed, loadCurrent }
+})

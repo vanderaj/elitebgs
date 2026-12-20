@@ -14,25 +14,12 @@
  * limitations under the License.
  */
 
-module.exports = {
-  root: true,
-  env: {
-    node: true
-  },
-  extends: ['plugin:vue/essential', 'eslint:recommended', '@vue/prettier'],
-  parserOptions: {
-    parser: 'babel-eslint'
-  },
-  rules: {
-    'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
-    'no-debugger': process.env.NODE_ENV === 'production' ? 'warn' : 'off'
-  },
-  overrides: [
-    {
-      files: ['**/__tests__/*.{j,t}s?(x)', '**/tests/unit/**/*.spec.{j,t}s?(x)'],
-      env: {
-        jest: true
-      }
-    }
-  ]
-}
+import { describe, expect, it } from 'vitest'
+import { formatUtcTime } from './time'
+
+describe('formatUtcTime', () => {
+  it('shows game (UTC) time in 24-hour form', () => {
+    expect(formatUtcTime('2026-12-19T14:05:31.000Z')).toBe('14:05')
+    expect(formatUtcTime('2026-12-19T00:00:00.000Z')).toBe('00:00')
+  })
+})

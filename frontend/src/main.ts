@@ -14,30 +14,15 @@
  * limitations under the License.
  */
 
-const BugsnagSourceMapUploaderPlugin = require('webpack-bugsnag-plugins').BugsnagSourceMapUploaderPlugin
-const config = require('./config')
-const processVars = require('./processVars')
+import { createHead } from '@unhead/vue/client'
+import { createPinia } from 'pinia'
+import { createApp } from 'vue'
+import App from './App.vue'
+import { installBugsnag } from './plugins/bugsnag'
+import { vuetify } from './plugins/vuetify'
+import { createAppRouter } from './router'
 
-let plugins
-
-if (config.bugsnag.sourcemapUpload) {
-  plugins = [
-    new BugsnagSourceMapUploaderPlugin({
-      apiKey: config.bugsnag.browserApiKey,
-      appVersion: processVars.version,
-      overwrite: true,
-      publicPath: 'https://elitebgs.app/',
-      deleteSourceMaps: true
-    })
-  ]
-}
-
-module.exports = {
-  configureWebpack: {
-    plugins: plugins
-  },
-
-  transpileDependencies: ['vuetify'],
-
-  productionSourceMap: false
-}
+const app = createApp(App)
+void installBugsnag(app)
+app.use(createPinia()).use(createAppRouter()).use(vuetify).use(createHead())
+app.mount('#app')

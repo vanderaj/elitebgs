@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
     <title>Elite BGS</title>
-    <base href="/">
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -16,38 +15,9 @@
     <meta name="application-name" content="Elite BGS">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#000000">
+    <meta name="description" content="Elite BGS tracks the Elite Dangerous background simulation: factions, systems, stations and their history.">
 
     <link href="/css/index.css" rel="stylesheet"/>
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css">
-    <link href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" rel="stylesheet">
-
-    <link rel="stylesheet" type="text/css"
-          href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css"/>
-    <script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js" data-cfasync="false"></script>
-    <script>
-    window.addEventListener('load', function () {
-      window.cookieconsent.initialise({
-        'palette': {
-          'popup': {
-            'background': '#eb6c44',
-            'text': '#ffffff'
-          },
-          'button': {
-            'background': '#f5d948'
-          }
-        },
-        'theme': 'edgeless',
-        'content': {
-          'message': 'This website uses cookies to maintain a logged in session.',
-          'link': 'Privacy Policy',
-          'href': 'about/privacypolicy'
-        }
-      })
-    })
-    </script>
 </head>
 <body>
 <div id="app">
@@ -75,6 +45,6 @@
         </svg>
     </div>
 </div>
-<!-- built files will be auto injected -->
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>

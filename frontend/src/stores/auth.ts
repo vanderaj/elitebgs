@@ -14,8 +14,26 @@
  * limitations under the License.
  */
 
-module.exports = {
-  plugins: {
-    autoprefixer: {}
+import { defineStore } from 'pinia'
+import { computed, ref } from 'vue'
+import { type AuthUser, fetchAuthUser } from '@/api/auth'
+
+export const useAuthStore = defineStore('auth', () => {
+  const user = ref<AuthUser | null>(null)
+  const loaded = ref(false)
+
+  const authenticated = computed(() => user.value !== null)
+  const isAdmin = computed(() => user.value?.access === 'ADMIN')
+
+  const load = async () => {
+    try {
+      user.value = await fetchAuthUser()
+    } catch {
+      user.value = null
+    } finally {
+      loaded.value = true
+    }
   }
-}
+
+  return { user, loaded, authenticated, isAdmin, load }
+})
