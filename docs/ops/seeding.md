@@ -42,7 +42,17 @@ Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fi
 
    Each process prints its progress every 30 seconds (`--report-every`) and a summary at the end, and exits non-zero if the listener failed on any record. The EDDN listener can keep running during the import: newer data always wins.
 
-5. **Run it a second time** the same way. Systems and stations already imported are skipped quickly. The second pass imports the stations whose owning faction was first met in a system that another shard hadn't reached yet (counted as `station-system-or-faction-unknown` in the first pass's rejections).
+5. **Run it a second time** the same way. Systems and stations already imported are skipped quickly. The second pass imports the stations whose owning faction was first met in a system that another shard hadn't reached yet (counted as `station-system-or-faction-unknown` in the first pass's rejections), and retries the records counted as `listener errors`: shards updating the same big faction at once can keep hitting write conflicts for longer than MongoDB's two-minute retry window. If the second pass still reports a few `listener errors`, run just those shards again.
+
+   About 4,000 `station-system-or-faction-unknown` rejections remain after the second pass, and that is expected. Those stations are owned by something that isn't a BGS faction in any system, mostly Brewer Corporation's colonisation facilities and stations run by Powerplay leaders or the Pilots' Federation.
+
+## Time and disk space
+
+Measured with the December 2026 dump on a 16-thread desktop under WSL, with 8 shards of `--concurrency 2` and the EDDN listener running:
+
+- The first pass took about 3 hours. About 270 of 160,000 systems failed with write conflicts and were picked up by the second pass.
+- The database ends up with about 38 GB of data, which WiredTiger compresses to about 10 GB on disk, plus about 0.4 GB of indexes. Almost all of it is faction history (`ebgshistoryfactionv5`, about 690,000 documents), because each faction history entry lists every system the faction is in (`systems`), and big factions are in over 1,500. Allow at least 20 GB free for the database, plus room for growth: EDDN adds faction history at every tick.
+- The dump itself is 4.8 GB and stays compressed.
 
 ## Re-running later
 
