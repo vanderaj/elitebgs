@@ -28,7 +28,15 @@ require('../shared/load-env').loadEnv(fileURLToPath(new URL('.', import.meta.url
 
 const backend = 'http://127.0.0.1:3011'
 
+// The path the site is served under, such as /elitebgs/ (default /, the root of a domain).
+// nginx serves the build there and proxies <base>api, <base>auth and <base>frontend.
+const base = process.env.VUE_APP_BASE_PATH || '/'
+if (!/^\/([A-Za-z0-9._~-]+\/)*$/.test(base)) {
+  throw new Error(`VUE_APP_BASE_PATH must start and end with /, such as /elitebgs/ (got ${JSON.stringify(base)})`)
+}
+
 export default defineConfig({
+  base,
   plugins: [vue({ template: { transformAssetUrls } }), vuetify({ autoImport: true })],
   envPrefix: 'VUE_APP_',
   resolve: {

@@ -1,0 +1,22 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// The path the site is served under: '' at the root of a domain, or e.g. '/elitebgs' under a
+// subpath. It comes from Vite's base, set at build time with VUE_APP_BASE_PATH.
+export const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
+
+// A path on this site's backend or pages (starting with '/'), under the base path
+export const sitePath = (path: string): string => `${basePath}${path}`

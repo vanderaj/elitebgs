@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+import { sitePath } from '@/api/base'
+
 // The site's own login endpoints (/auth/*). They are not part of the public API, so they are
 // not in the OpenAPI spec.
 
@@ -48,7 +50,7 @@ const succeeded = async (response: Response) => response.ok && (await response.j
 // JSON only: the server ignores form bodies, so cross-site forms can't change the account
 export const monitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> =>
   succeeded(
-    await fetchFn(`/auth/user/monitor/${kind}`, {
+    await fetchFn(sitePath(`/auth/user/monitor/${kind}`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ [kind]: [id] })
@@ -57,7 +59,7 @@ export const monitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = fe
 
 export const unmonitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> =>
   succeeded(
-    await fetchFn(`/auth/user/monitor/${kind}?${new URLSearchParams({ [MONITOR_PARAM[kind]]: id })}`, {
+    await fetchFn(sitePath(`/auth/user/monitor/${kind}?${new URLSearchParams({ [MONITOR_PARAM[kind]]: id })}`), {
       method: 'DELETE'
     })
   )
@@ -67,10 +69,12 @@ type Fetch = typeof fetch
 // Deletes an account: users may delete their own, administrators anyone's. The server ends every
 // session of that account; when it is the caller's own, the caller is logged out.
 export const deleteAccount = async (userId: string, fetchFn: Fetch = fetch): Promise<boolean> =>
-  succeeded(await fetchFn(`/auth/user/delete?${new URLSearchParams({ userid: userId })}`, { method: 'DELETE' }))
+  succeeded(
+    await fetchFn(sitePath(`/auth/user/delete?${new URLSearchParams({ userid: userId })}`), { method: 'DELETE' })
+  )
 
 export const fetchAuthenticated = async (fetchFn: Fetch = fetch): Promise<boolean> => {
-  const response = await fetchFn('/auth/check')
+  const response = await fetchFn(sitePath('/auth/check'))
   return response.ok && (await response.json()) === true
 }
 
@@ -82,11 +86,11 @@ const isAuthUser = (value: unknown): value is AuthUser =>
 
 // The logged-in user, or null (the endpoint answers {} when nobody is logged in)
 export const fetchAuthUser = async (fetchFn: Fetch = fetch): Promise<AuthUser | null> => {
-  const response = await fetchFn('/auth/user')
+  const response = await fetchFn(sitePath('/auth/user'))
   if (!response.ok) return null
   const body: unknown = await response.json()
   return isAuthUser(body) ? body : null
 }
 
-export const loginUrl = '/auth/discord'
-export const logoutUrl = '/auth/logout'
+export const loginUrl = sitePath('/auth/discord')
+export const logoutUrl = sitePath('/auth/logout')

@@ -16,12 +16,13 @@
 
 import createClient, { type ClientOptions } from 'openapi-fetch'
 import type { components, paths } from './schema'
+import { basePath } from './base'
 
 // The public API, typed from the OpenAPI spec (src/api/schema.d.ts is generated from
-// openapi/dist/openapi.json with `npm run api:generate`). Paths are relative to /api.
+// openapi/dist/openapi.json with `npm run api:generate`). Paths are relative to <base>/api.
 export const createApiClient = (options: ClientOptions = {}) =>
   createClient<paths>({
-    baseUrl: `${globalThis.location?.origin ?? ''}/api`,
+    baseUrl: `${globalThis.location?.origin ?? ''}${basePath}/api`,
     // Look fetch up on each call rather than capturing it now (tests replace it)
     fetch: (request) => globalThis.fetch(request),
     ...options

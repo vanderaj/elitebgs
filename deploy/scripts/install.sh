@@ -6,30 +6,44 @@
 # a checkout or an unpacked release. Install Node, MongoDB and Redis first
 # (docs/ops/deploy.md).
 #
-#   install.sh --domain example.org [--email you@example.org] [--firewall] [--ssh-port 22]
+#   install.sh --domain example.org [--path /elitebgs] [--existing-server]
+#              [--email you@example.org] [--harden] [--firewall] [--ssh-port 22]
 #
-#   --domain     the site's host name (nginx server_name, certificate)
-#   --email      get a Let's Encrypt certificate with certbot if there is none yet
-#   --firewall   enable ufw allowing only SSH, 80 and 443 (check --ssh-port first)
+#   --domain           the site's host name
+#   --path             serve the site under this path (default: the root of the domain);
+#                      the frontend must be built with the same VUE_APP_BASE_PATH
+#   --existing-server  the domain already has an nginx server block (and certificate):
+#                      install only the snippets, and include them in that server by hand
+#   --email            for a server of its own: get a Let's Encrypt certificate with
+#                      certbot if there is none yet
+#   --harden           a fresh host: fail2ban for SSH and unattended upgrades
+#   --firewall         enable ufw allowing only SSH, 80 and 443 (check --ssh-port first)
 #
 # It installs: the elitebgs system user, /opt/elitebgs (releases, bin), /etc/elitebgs
-# (settings, credentials), the systemd units, the nginx site, fail2ban for SSH and
-# unattended upgrades. It never starts the services or touches the database.
+# (settings, credentials), the systemd units, and the nginx (and ModSecurity, if the host
+# has it) configuration. It never edits a file it didn't install, never starts the services
+# and never touches the database.
 
 set -eu
 
 domain=
+prefix=
+existing=no
 email=
+harden=no
 firewall=no
 ssh_port=22
 
 while [ $# -gt 0 ]; do
     case "$1" in
         --domain) domain=$2; shift 2 ;;
+        --path) prefix=$2; shift 2 ;;
+        --existing-server) existing=yes; shift ;;
         --email) email=$2; shift 2 ;;
+        --harden) harden=yes; shift ;;
         --firewall) firewall=yes; shift ;;
         --ssh-port) ssh_port=$2; shift 2 ;;
-        -h | --help) sed -n '5,17p' "$0"; exit 0 ;;
+        -h | --help) sed -n '5,25p' "$0"; exit 0 ;;
         *) echo "install: unknown argument $1" >&2; exit 2 ;;
     esac
 done
@@ -39,12 +53,20 @@ case "$domain" in
     '') echo "install: --domain is required" >&2; exit 2 ;;
     *[!A-Za-z0-9.-]* | .* | *..*) echo "install: bad domain $domain" >&2; exit 2 ;;
 esac
+# A path is /name or /name/name..., no trailing slash; these characters need no escaping in
+# nginx, ModSecurity or sed
+prefix=${prefix%/}
+case "$prefix" in
+    '') ;;
+    /*/ | *//* | *[!A-Za-z0-9._~/-]* | [!/]*) echo "install: bad path $prefix (use e.g. /elitebgs)" >&2; exit 2 ;;
+esac
 case "$ssh_port" in
     '' | *[!0-9]*) echo "install: bad SSH port $ssh_port" >&2; exit 2 ;;
 esac
 
 src=$(dirname "$(readlink -f "$0")")/..
 services='backend eddn-listener tick-listener guild-bot'
+dist=/opt/elitebgs/current/frontend/dist
 
 node_major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo none)
 if [ "$node_major" != "26" ]; then
@@ -52,10 +74,22 @@ if [ "$node_major" != "26" ]; then
     exit 1
 fi
 
+# Fill in a template: @PREFIX@, @DIST@, @DOMAIN@; drop subpath-only lines at a domain's root
+fill() {
+    if [ -n "$prefix" ]; then
+        sed -e "s|@PREFIX@|$prefix|g" -e "s|@DIST@|$dist|g" -e "s|@DOMAIN@|$domain|g" -e 's|  *# @SUBPATH-ONLY@$||' "$1"
+    else
+        sed -e '/# @SUBPATH-ONLY@$/d' -e "s|@PREFIX@||g" -e "s|@DIST@|$dist|g" -e "s|@DOMAIN@|$domain|g" "$1"
+    fi
+}
+
 echo "== packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -y -q nginx certbot curl ufw fail2ban unattended-upgrades
+apt-get install -y -q nginx certbot curl
+if [ "$harden" = yes ] || [ "$firewall" = yes ]; then
+    apt-get install -y -q ufw fail2ban unattended-upgrades
+fi
 
 echo "== user and directories"
 if ! id elitebgs >/dev/null 2>&1; then
@@ -63,7 +97,7 @@ if ! id elitebgs >/dev/null 2>&1; then
         --shell /usr/sbin/nologin elitebgs
 fi
 install -d -m 0755 -o root -g root /opt/elitebgs /opt/elitebgs/releases /opt/elitebgs/bin
-install -d -m 0755 -o root -g root /etc/elitebgs /var/www/letsencrypt
+install -d -m 0755 -o root -g root /etc/elitebgs
 install -d -m 0700 -o root -g root /etc/elitebgs/credentials
 for s in $services; do
     # Secrets for each service, read by systemd (LoadCredential); fill these in
@@ -90,40 +124,69 @@ echo "== nginx"
 for f in "$src"/nginx/snippets/*.conf; do
     install -m 0644 "$f" /etc/nginx/snippets/
 done
-sed "s/@DOMAIN@/$domain/g" "$src/nginx/elitebgs-http.conf" > /etc/nginx/sites-available/elitebgs-http.conf
-ln -sfn ../sites-available/elitebgs-http.conf /etc/nginx/sites-enabled/elitebgs-http.conf
-rm -f /etc/nginx/sites-enabled/default
-nginx -t
-systemctl reload nginx
+fill "$src/nginx/elitebgs-locations.conf" > /etc/nginx/snippets/elitebgs-locations.conf
+install -m 0644 "$src/nginx/elitebgs-http-context.conf" /etc/nginx/conf.d/elitebgs.conf
 
-cert="/etc/letsencrypt/live/$domain/fullchain.pem"
-if [ ! -e "$cert" ] && [ -n "$email" ]; then
-    certbot certonly --non-interactive --agree-tos --email "$email" \
-        --webroot -w /var/www/letsencrypt -d "$domain" \
-        --deploy-hook 'systemctl reload nginx'
-fi
-if [ -e "$cert" ]; then
-    sed "s/@DOMAIN@/$domain/g" "$src/nginx/elitebgs-https.conf" > /etc/nginx/sites-available/elitebgs-https.conf
-    ln -sfn ../sites-available/elitebgs-https.conf /etc/nginx/sites-enabled/elitebgs-https.conf
+if [ "$existing" = yes ]; then
     nginx -t
     systemctl reload nginx
-    echo "nginx serves https://$domain"
+    cat <<EOF
+nginx: snippets installed. In the server block for $domain (port 443), add:
+
+    include snippets/elitebgs-locations.conf;
+
+then run: nginx -t && systemctl reload nginx
+The site will be at https://$domain$prefix/
+EOF
 else
-    echo "no certificate for $domain yet: rerun with --email to get one" >&2
+    install -d -m 0755 /var/www/letsencrypt
+    fill "$src/nginx/elitebgs-http.conf" > /etc/nginx/sites-available/elitebgs-http.conf
+    ln -sfn ../sites-available/elitebgs-http.conf /etc/nginx/sites-enabled/elitebgs-http.conf
+    rm -f /etc/nginx/sites-enabled/default
+    nginx -t
+    systemctl reload nginx
+
+    cert="/etc/letsencrypt/live/$domain/fullchain.pem"
+    if [ ! -e "$cert" ] && [ -n "$email" ]; then
+        certbot certonly --non-interactive --agree-tos --email "$email" \
+            --webroot -w /var/www/letsencrypt -d "$domain" \
+            --deploy-hook 'systemctl reload nginx'
+    fi
+    if [ -e "$cert" ]; then
+        fill "$src/nginx/elitebgs-https.conf" > /etc/nginx/sites-available/elitebgs-https.conf
+        ln -sfn ../sites-available/elitebgs-https.conf /etc/nginx/sites-enabled/elitebgs-https.conf
+        nginx -t
+        systemctl reload nginx
+        echo "nginx serves https://$domain$prefix/"
+    else
+        echo "no certificate for $domain yet: rerun with --email to get one" >&2
+    fi
 fi
 
-echo "== fail2ban and unattended upgrades"
-cat > /etc/fail2ban/jail.d/elitebgs.local <<EOF
+if [ -f /etc/nginx/modsecurity.conf ] || [ -d /etc/modsecurity ]; then
+    echo "== ModSecurity"
+    fill "$src/modsecurity/elitebgs-before-crs.conf" > /etc/nginx/elitebgs-before-crs.conf
+    chmod 0644 /etc/nginx/elitebgs-before-crs.conf
+    if ! grep -rqs 'elitebgs-before-crs.conf' /etc/nginx/modsecurity.conf /etc/modsecurity; then
+        echo "add this line above the Core Rule Set includes in your ModSecurity configuration:"
+        echo "    Include /etc/nginx/elitebgs-before-crs.conf"
+    fi
+fi
+
+if [ "$harden" = yes ]; then
+    echo "== fail2ban and unattended upgrades"
+    cat > /etc/fail2ban/jail.d/elitebgs.local <<EOF
 # Installed by Elite BGS install.sh
 [sshd]
 enabled = true
 backend = systemd
 port = $ssh_port
 EOF
-systemctl enable --now fail2ban
-systemctl reload fail2ban || systemctl restart fail2ban
-echo 'unattended-upgrades unattended-upgrades/enable_auto_updates boolean true' | debconf-set-selections
-dpkg-reconfigure -f noninteractive unattended-upgrades
+    systemctl enable --now fail2ban
+    systemctl reload fail2ban || systemctl restart fail2ban
+    echo 'unattended-upgrades unattended-upgrades/enable_auto_updates boolean true' | debconf-set-selections
+    dpkg-reconfigure -f noninteractive unattended-upgrades
+fi
 
 if [ "$firewall" = yes ]; then
     echo "== firewall"
