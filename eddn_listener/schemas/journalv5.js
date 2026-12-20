@@ -100,6 +100,12 @@ function Journal() {
         message.Factions = message.Factions.filter((faction) => {
           return nonBGSFactions.indexOf(faction.Name) === -1
         })
+        // No BGS without minor factions, nor in systems run from a prison megaship (government
+        // Prison, controlled by e.g. the Independent Detention Foundation). A non-BGS faction in
+        // control is not enough on its own: the Pilots' Federation runs Shinrarta Dezhra.
+        if (message.Factions.length === 0 || message.SystemGovernment.toLowerCase() === '$government_prison;') {
+          throw new MessageRejected('no-bgs-factions', 'System has no BGS factions')
+        }
         await this.inTransaction(async () => {
           // First get the system from the db which matches the system address
           let system = await ebgsSystemsV5Model
@@ -489,7 +495,7 @@ function Journal() {
         factionObject.updated_at = message.timestamp
 
         // Do the actual db operations
-        await this.setFactionRecord(factionObject.name_lower, factionObject)
+        await this.removeFactionPresence(factionObject.name_lower, message.StarSystem.toLowerCase(), message.timestamp)
       }
 
       // All factions are already created, either earlier or in their basic form above so we need to update them
@@ -588,8 +594,14 @@ function Journal() {
             // Update the faction presence and time
             factionObject.updated_at = message.timestamp
             factionObject.faction_presence = factionPresence
-            // Do the actual db operation
-            await this.setFactionRecord(factionObject.name_lower, factionObject)
+            // Write only this system's presence: large factions are present in over a
+            // thousand systems, and rewriting the whole list made every update cost that much
+            await this.setFactionPresence(
+              factionObject.name_lower,
+              factionPresence.find((presence) => presence.system_id.equals(system._id)),
+              !_.isEmpty(factionPresentSystemObject),
+              message.timestamp
+            )
           } else {
             if (lastHistoryRecord.updated_at > factionPresenceUpdatedAt) {
               let factionPresentSystemObject = {}
@@ -622,7 +634,9 @@ function Journal() {
               })
 
               factionObject.faction_presence = factionPresence
-              await this.setFactionRecord(factionObject.name_lower, factionObject)
+              if (!_.isEmpty(factionPresentSystemObject)) {
+                await this.setFactionPresence(factionObject.name_lower, factionPresentSystemObject, true)
+              }
             }
           }
           if (doUpdate) {
@@ -1196,6 +1210,28 @@ function Journal() {
         }
       )
       .lean()
+  }
+
+  // Used in V5. Replace this system's entry in a faction's presence list, or add it, and
+  // set the faction's updated_at when given.
+  this.setFactionPresence = async (nameLower, presence, exists, updatedAt) => {
+    const update = exists ? { $set: { 'faction_presence.$[p]': presence } } : { $push: { faction_presence: presence } }
+    if (updatedAt) {
+      update.$set = { ...update.$set, updated_at: updatedAt }
+    }
+    return await ebgsFactionsV5Model.updateOne({ name_lower: nameLower }, update, {
+      runValidators: true,
+      arrayFilters: exists ? [{ 'p.system_id': presence.system_id }] : undefined
+    })
+  }
+
+  // Used in V5. The faction has left this system.
+  this.removeFactionPresence = async (nameLower, systemNameLower, updatedAt) => {
+    return await ebgsFactionsV5Model.updateOne(
+      { name_lower: nameLower },
+      { $pull: { faction_presence: { system_name_lower: systemNameLower } }, $set: { updated_at: updatedAt } },
+      { runValidators: true }
+    )
   }
 
   // Used in V5

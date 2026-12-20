@@ -210,6 +210,32 @@ describe('message filter', () => {
     expect(rejections['old-software-version']).toBe(before + 1)
   })
 
+  it('ignores systems with no BGS factions, such as prison ship systems', async () => {
+    const { rejections } = require(path.join(listenerDir, 'schemas', 'journalv5'))
+    await db.collection('configs').replaceOne({}, baseConfig)
+    const before = rejections['no-bgs-factions'] ?? 0
+    const message = structuredClone(jump.message)
+    message.StarSystem = 'Prison Ship Test System'
+    message.SystemAddress = 2
+    message.Population = 0
+    message.SystemFaction = { Name: "Pilots' Federation Local Branch" }
+    message.Factions = [{ ...jump.message.Factions[0], Name: "Pilots' Federation Local Branch" }]
+    message.Conflicts = []
+    await journal.trackSystem(message, jump.header)
+    expect(rejections['no-bgs-factions']).toBe(before + 1)
+    expect(await db.collection('ebgssystemv5').findOne({ name_lower: 'prison ship test system' })).toBeNull()
+
+    // A prison megaship's operator in control, even with a minor faction listed
+    const megaship = structuredClone(jump.message)
+    megaship.StarSystem = 'Prison Megaship Test System'
+    megaship.SystemAddress = 6
+    megaship.SystemFaction = { Name: 'Independent Detention Foundation' }
+    megaship.SystemGovernment = '$government_Prison;'
+    await journal.trackSystem(megaship, jump.header)
+    expect(rejections['no-bgs-factions']).toBe(before + 2)
+    expect(await db.collection('ebgssystemv5').findOne({ name_lower: 'prison megaship test system' })).toBeNull()
+  })
+
   it('creates one record when concurrent messages bring the same new faction', async () => {
     await db.collection('configs').replaceOne({}, baseConfig)
     const messages = [3, 4, 5].map((address) => {
