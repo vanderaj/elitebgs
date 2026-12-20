@@ -24,16 +24,21 @@ loadEnv(__dirname)
 const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
 const production = process.env.NODE_ENV === 'production'
 
-// The site's address as browsers see it: scheme and host (and port) only, no path
+// The site's address as browsers see it: scheme, host (and port), and the path the site is
+// served under when it shares a domain (https://example.org/elitebgs). Kept without a
+// trailing slash, so paths are appended as `${publicUrl}/auth/...`.
 const publicUrl = z
   .string()
   .url()
   .transform((v) => new URL(v))
-  .refine((u) => u.pathname === '/' && !u.search && !u.hash && !u.username && !u.password, {
-    message: 'must be a scheme and host only, such as https://bgs.example.org'
+  .refine((u) => !u.search && !u.hash && !u.username && !u.password, {
+    message: 'must be a scheme and host, and optionally a path, such as https://bgs.example.org'
+  })
+  .refine((u) => /^(\/[A-Za-z0-9._~-]+)*\/?$/.test(u.pathname), {
+    message: 'has a path with characters other than letters, digits and . _ ~ -'
   })
   .refine((u) => !production || u.protocol === 'https:', { message: 'must use https in production' })
-  .transform((u) => u.origin)
+  .transform((u) => `${u.origin}${u.pathname.replace(/\/$/, '')}`)
 
 const schema = z
   .object({

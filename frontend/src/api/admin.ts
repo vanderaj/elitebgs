@@ -18,6 +18,7 @@
 // not part of the public API.
 
 import type { Access, AuthUser } from '@/api/auth'
+import { sitePath } from '@/api/base'
 
 export type AdminUser = AuthUser
 
@@ -32,7 +33,7 @@ type Fetch = typeof fetch
 export const fetchUsers = async (page: number, beginsWith: string, fetchFn: Fetch = fetch): Promise<UserPage> => {
   const query = new URLSearchParams({ page: String(page) })
   if (beginsWith) query.set('beginsWith', beginsWith)
-  const response = await fetchFn(`/frontend/users?${query}`)
+  const response = await fetchFn(sitePath(`/frontend/users?${query}`))
   if (!response.ok) throw new Error(`users: ${response.status}`)
   const body = (await response.json()) as Partial<UserPage>
   return { docs: body.docs ?? [], total: body.total ?? 0 }
@@ -40,7 +41,7 @@ export const fetchUsers = async (page: number, beginsWith: string, fetchFn: Fetc
 
 // The server checks the user name and discriminator are strings, and writes them back unchanged
 export const setAccess = async (user: AdminUser, access: Access, fetchFn: Fetch = fetch): Promise<boolean> => {
-  const response = await fetchFn('/frontend/users', {
+  const response = await fetchFn(sitePath('/frontend/users'), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ _id: user._id, username: user.username, discriminator: user.discriminator ?? '', access })

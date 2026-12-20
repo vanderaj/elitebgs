@@ -51,7 +51,7 @@ Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fi
 Measured with the December 2026 dump on a 16-thread desktop under WSL, with 8 shards of `--concurrency 2` and the EDDN listener running:
 
 - The first pass took about 3 hours. About 270 of 160,000 systems failed with write conflicts and were picked up by the second pass.
-- The database ends up with about 38 GB of data, which WiredTiger compresses to about 10 GB on disk, plus about 0.4 GB of indexes. Almost all of it is faction history (`ebgshistoryfactionv5`, about 690,000 documents), because each faction history entry lists every system the faction is in (`systems`), and big factions are in over 1,500. Allow at least 20 GB free for the database, plus room for growth: EDDN adds faction history at every tick.
+- The database ends up with about 2.6 GB of data (most of it stations and station history), which takes about 0.9 GB on disk with MongoDB's default compression, or 0.6 GB with `zstd`, indexes included. EDDN then adds about 30 MB a day. Figures for a production host are in [deploy.md](deploy.md#disk-space).
 - The dump itself is 4.8 GB and stays compressed.
 
 ## Re-running later

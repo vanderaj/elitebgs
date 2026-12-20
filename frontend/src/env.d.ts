@@ -19,6 +19,7 @@
 interface ImportMetaEnv {
   readonly VUE_APP_BUGSNAG_ENABLED?: string
   readonly VUE_APP_BUGSNAG_API_KEY?: string
+  readonly VUE_APP_BASE_PATH?: string
 }
 
 interface ImportMeta {

@@ -11,6 +11,7 @@
 # same Node major: zeromq and @resvg/resvg-js ship native binaries. VUE_APP_* variables
 # in the environment are compiled into the public frontend bundle; never put a secret
 # in one.
+# For a site served under a path, set VUE_APP_BASE_PATH (e.g. /elitebgs/).
 
 set -eu
 

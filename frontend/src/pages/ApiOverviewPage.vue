@@ -35,7 +35,7 @@
       <template v-for="endpoint in ENDPOINTS" :key="endpoint.title">
         <dt class="font-weight-bold">{{ endpoint.title }}</dt>
         <dd class="mb-3">
-          <code>{{ origin }}{{ endpoint.path }}</code>
+          <code>{{ siteUrl }}{{ endpoint.path }}</code>
         </dd>
       </template>
     </dl>
@@ -55,9 +55,11 @@
     </ul>
     <p>
       Every endpoint, parameter and field is described in the
-      <a href="/api/ebgs/v6/docs" target="_blank" rel="noopener noreferrer">API reference</a>, generated from the
-      <a href="/api/ebgs/v6/openapi.json" target="_blank" rel="noopener noreferrer">OpenAPI 3.1 specification</a>.
-      Download the specification to generate a client in your language.
+      <a :href="sitePath('/api/ebgs/v6/docs/')" target="_blank" rel="noopener noreferrer">API reference</a>, generated
+      from the
+      <a :href="sitePath('/api/ebgs/v6/openapi.json')" target="_blank" rel="noopener noreferrer"
+        >OpenAPI 3.1 specification</a
+      >. Download the specification to generate a client in your language.
     </p>
 
     <h2>Versions</h2>
@@ -80,11 +82,12 @@
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
+import { sitePath } from '@/api/base'
 
 useHead({ title: 'Elite BGS API' })
 
-// The API is served by the same site as this page
-const origin = globalThis.location?.origin ?? ''
+// The API is served by the same site as this page, under the same base path
+const siteUrl = `${globalThis.location?.origin ?? ''}${sitePath('')}`
 
 const ENDPOINTS = [
   { title: 'Factions', path: '/api/ebgs/v6/factions?<params>' },

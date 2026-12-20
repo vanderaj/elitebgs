@@ -43,14 +43,20 @@ If Discord shows "Invalid OAuth2 redirect_uri", the redirect in the portal doesn
 
 ## Production
 
-1. Create a **separate** Discord application for production (for example `elitebgs`). Fill in its name, icon, and terms-of-service and privacy-policy URLs (`https://<domain>/about/termsandconditions`, `https://<domain>/about/privacypolicy`): users see them on the Discord consent screen.
+1. Create a **separate** Discord application for production (for example `elitebgs`). Fill in its name, icon, and terms-of-service and privacy-policy URLs (`https://<domain>/about/termsandconditions`, `https://<domain>/about/privacypolicy`, with the site's path after the domain if it has one): users see them on the Discord consent screen.
 2. Add the redirect:
 
    ```text
    https://<domain>/auth/discord/callback
    ```
 
-3. Set `PUBLIC_URL` for the backend to the site's address, scheme and host only, for example `https://bgs.example.org`. The backend refuses to start in production without it, or with a URL that isn't `https://` or that has a path. It builds the callback above from it, so the two must match exactly. The API docs page (`/api/ebgs/v6/docs`) also uses it as the server for "Try it out".
+   or, when the site is served under a path of a shared domain ([deploy.md](deploy.md#sharing-a-domain)):
+
+   ```text
+   https://<domain>/elitebgs/auth/discord/callback
+   ```
+
+3. Set `PUBLIC_URL` for the backend to the site's address: scheme and host, for example `https://bgs.example.org`, plus the path if the site has one (`https://example.org/elitebgs`). The backend refuses to start in production without it, or with a URL that isn't `https://` or that has a query string. It builds the callback above from it, so the two must match exactly. The API docs page (`/api/ebgs/v6/docs`) also uses it as the server for "Try it out".
 4. Put `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` and `SESSION_SECRET` in the backend's credentials file, `/etc/elitebgs/credentials/backend.env` (see [deploy.md](deploy.md)), not in a `.env` in the checkout. Generate `SESSION_SECRET` fresh for production; never reuse the development one.
 5. Serve the site over HTTPS through a reverse proxy on the same host, and leave `TRUST_PROXY=loopback` (or set it to the proxy's address). The proxy must send `X-Forwarded-Proto`, so the backend knows the request was HTTPS and marks the cookie `Secure`. Never set `TRUST_PROXY=true` while the backend port is reachable directly.
 
