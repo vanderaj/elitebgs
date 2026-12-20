@@ -5,5 +5,6 @@ in: query
 description: >-
   Start of the history window, in milliseconds since the Unix epoch. Giving
   `timeMin` or `timeMax` adds a `history` list to each result. With only one of
-  the two, the window is 7 days from (or up to) that time.
+  the two, the window is 7 days from (or up to) that time. History in a window
+  is in time order, oldest first.
 schema: { type: integer, minimum: 0, examples: [1765843200000] }

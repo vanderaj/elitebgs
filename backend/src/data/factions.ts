@@ -25,6 +25,7 @@ import {
   type ApiPage,
   type HistoryWindow,
   aggregateOptions,
+  byTime,
   capHistory,
   dropSystemLists,
   oneOrMany,
@@ -143,7 +144,7 @@ export async function findFactionsPage(
         from: 'ebgshistoryfactionv5',
         as: 'history',
         let: { id: '$_id' },
-        pipeline: [{ $match: { $expr: { $and: matchConditions } } }, dropSystemLists, dropIds, capHistory],
+        pipeline: [{ $match: { $expr: { $and: matchConditions } } }, dropSystemLists, dropIds, byTime, capHistory],
       })
     }
   }

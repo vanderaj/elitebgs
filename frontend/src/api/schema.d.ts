@@ -627,7 +627,7 @@ export interface components {
         beginsWith: string;
         /** @description Leave out the nested lists (faction presence, or a system's factions and conflicts). Cannot be combined with history (`timeMin`, `timeMax`, `count`). */
         minimal: boolean;
-        /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. */
+        /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. History in a window is in time order, oldest first. */
         timeMin: number;
         /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
         timeMax: number;
@@ -688,7 +688,7 @@ export interface operations {
                 minimal?: components["parameters"]["minimal"];
                 /** @description Add each system's full record to `faction_presence[].system_details`. */
                 systemDetails?: boolean;
-                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. */
+                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. History in a window is in time order, oldest first. */
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
@@ -775,7 +775,7 @@ export interface operations {
                 factionDetails?: boolean;
                 /** @description With a time window or `count`, also return the factions' history in this system as `faction_history`. */
                 factionHistory?: boolean;
-                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. */
+                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. History in a window is in time order, oldest first. */
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
@@ -828,7 +828,7 @@ export interface operations {
                 government?: string[];
                 /** @description The controlling faction's legacy single state. */
                 state?: string[];
-                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. */
+                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. History in a window is in time order, oldest first. */
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
@@ -939,7 +939,7 @@ export interface operations {
             query: {
                 /** @description Faction name, ignoring case. */
                 name: string;
-                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. */
+                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. History in a window is in time order, oldest first. */
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
@@ -977,7 +977,7 @@ export interface operations {
             query: {
                 /** @description System name, ignoring case. */
                 name: string;
-                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. */
+                /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. History in a window is in time order, oldest first. */
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];

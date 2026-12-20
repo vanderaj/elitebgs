@@ -25,6 +25,7 @@ import {
   type ApiPage,
   type HistoryWindow,
   aggregateOptions,
+  byTime,
   capHistory,
   dropSystemLists,
   oneOrMany,
@@ -242,7 +243,7 @@ export async function findSystemsPage(
         from: 'ebgshistorysystemv5',
         as: 'history',
         let: { id: '$_id' },
-        pipeline: [{ $match: { $expr: { $and: matchConditions } } }, dropSystemIds, capHistory],
+        pipeline: [{ $match: { $expr: { $and: matchConditions } } }, dropSystemIds, byTime, capHistory],
       })
       if (factionHistory) {
         aggregate.lookup({
@@ -253,6 +254,7 @@ export async function findSystemsPage(
             { $match: { $expr: { $and: matchConditions } } },
             dropSystemLists,
             dropFactionHistoryIds,
+            byTime,
             capHistory,
           ],
         })

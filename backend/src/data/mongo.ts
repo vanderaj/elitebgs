@@ -75,5 +75,9 @@ export async function paginate(
 // it as early as possible in the lookup, before any $group copies it.
 export const dropSystemLists = { $project: { systems: 0 } }
 
+// History in a time window comes oldest first (_id breaks ties). Without a sort the order was
+// whatever MongoDB's plan produced, which differed between machines.
+export const byTime = { $sort: { updated_at: 1, _id: 1 } } as const
+
 // Stop a history lookup one entry past the API's limit: enough to know it was exceeded
 export const capHistory = { $limit: MAX_HISTORY + 1 }

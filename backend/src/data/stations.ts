@@ -24,6 +24,7 @@ import {
   type ApiPage,
   type HistoryWindow,
   aggregateOptions,
+  byTime,
   oneOrMany,
   paginate,
   toObjectId,
@@ -94,7 +95,7 @@ export async function findStationsPage(
         from: 'ebgshistorystationv5',
         as: 'history',
         let: { id: '$_id' },
-        pipeline: [{ $match: { $expr: { $and: matchConditions } } }, dropIds],
+        pipeline: [{ $match: { $expr: { $and: matchConditions } } }, dropIds, byTime],
       })
     }
   }
