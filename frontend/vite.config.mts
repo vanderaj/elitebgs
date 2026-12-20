@@ -19,6 +19,7 @@ import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vitest/config'
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
+import { searchForWorkspaceRoot } from 'vite'
 
 // Fill process.env the way every service does (secrets.env, frontend/.env, the root .env).
 // Vite passes only the VUE_APP_* variables to the browser bundle: they are public.
@@ -31,14 +32,19 @@ export default defineConfig({
   plugins: [vue({ template: { transformAssetUrls } }), vuetify({ autoImport: true })],
   envPrefix: 'VUE_APP_',
   resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) }
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // Chart data and options, shared with the backend's chart renderer
+      '@charts': fileURLToPath(new URL('../shared/charts/index.ts', import.meta.url))
+    }
   },
   server: {
     port: 3012,
     strictPort: true,
     // Works on its own at :3012, or behind dev_proxy at :3010; HMR connects to :3012 directly
     proxy: { '/api': backend, '/auth': backend, '/frontend': backend },
-    hmr: { clientPort: 3012 }
+    hmr: { clientPort: 3012 },
+    fs: { allow: [searchForWorkspaceRoot(process.cwd()), fileURLToPath(new URL('../shared/charts', import.meta.url))] }
   },
   // Pre-bundle Vuetify's overlays together so dialogs and their menus share one z-index stack
   // in dev mode (Vuetify 4 upgrade guide, "Vite: overlay z-index in dev mode")
@@ -56,7 +62,7 @@ export default defineConfig({
   },
   test: {
     environment: 'happy-dom',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', '../shared/charts/**/*.test.ts'],
     server: { deps: { inline: ['vuetify'] } }
   }
 })

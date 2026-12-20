@@ -39,6 +39,7 @@
     </v-row>
 
     <p class="text-body-medium mb-2" role="status">{{ status }}</p>
+    <tick-chart v-if="ticks.history.length" :ticks="ticks.history" class="mb-4" />
     <v-data-table
       mobile-breakpoint="sm"
       :headers="HEADERS"
@@ -60,11 +61,14 @@
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import { computed, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { useTicksStore } from '@/stores/ticks'
 import { formatLocalDateTime, formatUtcDateTime, toDateInput, utcDayRange } from '@/utils/time'
 
 useHead({ title: 'Tick' })
+
+// The chart loads ECharts, so it comes in its own chunk
+const TickChart = defineAsyncComponent(() => import('@/components/charts/TickChart.vue'))
 
 const ticks = useTicksStore()
 const DAY = 86_400_000

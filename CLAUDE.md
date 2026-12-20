@@ -8,7 +8,7 @@ Elite BGS tracks the Elite Dangerous background simulation (factions, systems, s
 
 ## Repository layout
 
-Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet), plus `openapi/` (the API spec and its Redocly tooling; the backend reads its bundle at runtime). Run `npm i` inside each package. Each package pins its Node major in `.node-version` (CI reads it with `node-version-file`). Packages move to Node 26 (current LTS) as they are upgraded.
+Six separate npm packages, each with its own `package.json` and lockfile (no workspaces yet), plus `openapi/` (the API spec and its Redocly tooling; the backend reads its bundle at runtime) and `shared/` (`load-env.js`, and `shared/charts/`: chart data and ECharts options in dependency-free TypeScript with `.ts` import extensions, imported by the frontend as `@charts` and meant to be `require()`d as-is by the backend on Node 26; the frontend's lint, format, typecheck and Vitest runs cover it). Run `npm i` inside each package. Each package pins its Node major in `.node-version` (CI reads it with `node-version-file`). Packages move to Node 26 (current LTS) as they are upgraded.
 
 | Package | Role | Dev port | Prod port |
 |---|---|---|---|
@@ -35,7 +35,7 @@ The natural keys are unique (faction `name_lower`, system `system_address`, stat
 - `routes/elite_bgs_api/v6/*.js` hold the public API. Its contract is the OpenAPI 3.1 spec in `openapi/` (split YAML, bundled to the committed `openapi/dist/openapi.json`). `modules/openapi` loads the bundle, serves it at `/api/ebgs/v6/openapi.json` (swagger-ui at `/api/ebgs/v6/docs`), and validates every public route's query string against it (`validateQuery(operationId)`: 400 for a bad known parameter, unknown parameters ignored). Cross-parameter rules stay in the routes and throw `HttpError(400, ...)` (`modules/utilities/http_error.js`). Production 5xx responses carry only `Internal Server Error`.
 - API versioning is Semantic Versioning with only the major in the path. `info.version` in `openapi/openapi.yaml` is the single source: `modules/openapi` exports `version`/`major`, refuses to start if a path's major differs, and every `/api` response carries `API-Version`. Patch = docs and fixes, minor = additions, major = breaking (new `/vN` path). Record each change in `openapi/CHANGELOG.md`. The API version stays 6.0.0 until the user says to bump it. The application has its own Semantic Version (9.0.0: every `package.json` and, via `npm run versionfile`, each service's `version.js`); the two are independent. Database collection names keep their `v5` suffix: they are storage, not the API.
 - `/api` has CORS for any origin and its own per-IP rate limit (`API_RATE_LIMIT` per minute, draft-8 `RateLimit` headers); `/auth` and `/frontend` have `ACCOUNT_RATE_LIMIT`.
-- `routes/chart_generator.js` builds Highcharts options, serializes them with `un-eval` and POSTs them to a Highcharts export server on `localhost:7801` for PNG rendering (to be replaced by in-process ECharts SVG rendering).
+- `routes/chart_generator.js` builds Highcharts options, serializes them with `un-eval` and POSTs them to a Highcharts export server on `localhost:7801` for PNG rendering (to be replaced by in-process ECharts SVG rendering from `shared/charts`; the website already draws its charts from it).
 - `modules/utilities/rediscache.js` is an optional Redis cache (`redis_use`).
 
 ### Duplicated code across services

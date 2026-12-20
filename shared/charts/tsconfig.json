@@ -1,0 +1,18 @@
+{
+  // For editors and typed linting. The frontend's tsconfig.app.json type-checks these files in its build.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    // Its tests run under the frontend's Vitest
+    "paths": { "vitest": ["../../frontend/node_modules/vitest"] }
+  },
+  "include": ["**/*.ts"]
+}

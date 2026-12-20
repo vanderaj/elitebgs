@@ -25,10 +25,20 @@
     :link-to="kind === 'factions' ? 'system' : 'faction'"
     :aria-label="`${name}: ${kind === 'factions' ? 'systems' : 'factions'}`"
   />
+  <history-charts
+    v-if="entity"
+    :id="id"
+    :kind="kind"
+    :name="name"
+    :heading="`${name}: influence`"
+    heading-tag="h3"
+    only="influence"
+    class="mt-6"
+  />
 </template>
 
 <script setup lang="ts">
-import { computed, toRef } from 'vue'
+import { computed, defineAsyncComponent, toRef } from 'vue'
 import type { MonitorKind } from '@/api/auth'
 import type { Faction, System } from '@/api/client'
 import { fetchFaction, fetchSystem } from '@/api/entities'
@@ -39,6 +49,9 @@ import { factionRows, systemRows } from '@/utils/presence'
 
 const props = defineProps<{ kind: MonitorKind; id: string; name: string }>()
 const names = useGameNamesStore()
+
+// The chart loads ECharts, so it comes in its own chunk
+const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
 
 const noun = computed(() => (props.kind === 'factions' ? 'faction' : 'system'))
 const { entity, state } = useEntity<Faction | System>(toRef(props, 'id'), (id) =>

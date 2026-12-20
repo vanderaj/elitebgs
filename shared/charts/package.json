@@ -1,0 +1,6 @@
+{
+  "name": "elitebgs-charts",
+  "private": true,
+  "description": "Chart data and ECharts options shared by the website and the backend's chart renderer",
+  "type": "module"
+}

@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import type { FactionHistory, SystemHistory } from '@charts'
 import { api, docsOf, type Faction, type Station, type System } from '@/api/client'
 
 // The public API's systems, factions and stations by id. A single lookup answers null when there
@@ -66,4 +67,28 @@ export const fetchFactions = async (ids: string[]): Promise<Faction[]> => {
     })
   )
   return pages.flat()
+}
+
+// History for the charts: a system with its factions' history, or a faction with its history, over
+// [timeMin, timeMax] (ms since the epoch)
+export const fetchSystemHistory = async (
+  id: string,
+  timeMin: number,
+  timeMax: number
+): Promise<SystemHistory | null> => {
+  const { data, response } = await api.GET('/ebgs/v6/systems', {
+    params: { query: { id: [id], factionDetails: true, factionHistory: true, timeMin, timeMax } }
+  })
+  if (!data) throw new Error(`systems: ${response.status}`)
+  return docsOf<SystemHistory>(data)[0] ?? null
+}
+
+export const fetchFactionHistory = async (
+  id: string,
+  timeMin: number,
+  timeMax: number
+): Promise<FactionHistory | null> => {
+  const { data, response } = await api.GET('/ebgs/v6/factions', { params: { query: { id: [id], timeMin, timeMax } } })
+  if (!data) throw new Error(`factions: ${response.status}`)
+  return docsOf<FactionHistory>(data)[0] ?? null
 }
