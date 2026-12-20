@@ -130,7 +130,7 @@ export interface paths {
         };
         /**
          * Render a faction chart as an image
-         * @description Renders one chart of a faction's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no faction has that name or there is no history in the window.
+         * @description Renders one chart of a faction's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no faction has that name or there is no history in the window. Shows at most 50 systems, those with the highest latest influence, and says so in the subtitle when there were more.
          */
         get: operations["renderFactionChart"];
         put?: never;
@@ -150,7 +150,7 @@ export interface paths {
         };
         /**
          * Render a system chart as an image
-         * @description Renders one chart of a system's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no system has that name or there is no history in the window.
+         * @description Renders one chart of a system's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no system has that name or there is no history in the window. Shows at most 50 factions, those with the highest latest influence, and says so in the subtitle when there were more.
          */
         get: operations["renderSystemChart"];
         put?: never;
@@ -266,8 +266,11 @@ export interface components {
             pending_states: components["schemas"]["TrendingState"][];
             recovering_states: components["schemas"]["TrendingState"][];
             conflicts: components["schemas"]["FactionConflict"][];
-            /** @description Every system the faction was in at the time. */
-            systems: components["schemas"]["HistorySystemRef"][];
+            /**
+             * @description Present on the entry recorded when the faction left the system (retreated or was removed from it), with influence 0, state `none` and no states. The faction's history in that system ends there, until it returns.
+             * @constant
+             */
+            left?: true;
         };
         /** @description A faction history entry, as returned with a faction. Names the system it applies to. */
         FactionHistory: {
@@ -310,11 +313,6 @@ export interface components {
             /** @description Present when `timeMin`, `timeMax` or `count` is given. Entries are not sorted. */
             history?: components["schemas"]["FactionHistory"][];
         } & components["schemas"]["FactionCore"];
-        HistorySystemRef: {
-            system_id: components["schemas"]["ObjectId"];
-            name: string;
-            name_lower: string;
-        };
         /**
          * @description Maps each key or FDev symbol used in API data to its display name.
          * @example {
@@ -963,6 +961,15 @@ export interface operations {
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
+            /** @description Too many chart images are being drawn at once. Try again shortly. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
     renderSystemChart: {
@@ -992,6 +999,15 @@ export interface operations {
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
+            /** @description Too many chart images are being drawn at once. Try again shortly. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
     renderTickChart: {
@@ -1017,6 +1033,15 @@ export interface operations {
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
+            /** @description Too many chart images are being drawn at once. Try again shortly. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
 }

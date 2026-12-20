@@ -40,6 +40,8 @@ export interface SystemHistory {
     influence: number
     state: string
     happiness?: string
+    // The faction left the system at this update
+    left?: boolean
   })[]
 }
 
@@ -52,8 +54,8 @@ export interface FactionHistory {
     influence: number
     state: string
     happiness?: string
-    // The systems the faction was present in at that update
-    systems?: { name: string }[]
+    // The faction left this system at this update
+    left?: boolean
   })[]
 }
 

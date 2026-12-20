@@ -66,16 +66,15 @@ let ebgsHistoryFaction = new mongoose.Schema(
         days_won: Number
       }
     ],
-    systems: [
-      {
-        _id: false,
-        system_id: { type: ObjectId, index: true },
-        name: String,
-        name_lower: { type: String, lowercase: true }
-      }
-    ]
+    // A faction that leaves a system gets one last entry there: influence 0, state none, no
+    // states, and left: true. (Entries used to carry every system the faction was in, which
+    // made up 99% of this collection; the left entries replace that.)
+    left: Boolean
   },
   { runSettersOnQuery: true }
 )
+
+// A faction's history in a time window: what the API's history lookups ask for
+ebgsHistoryFaction.index({ faction_id: 1, updated_at: 1 })
 
 module.exports = mongoose.model('ebgsHistoryFactionV5', ebgsHistoryFaction)

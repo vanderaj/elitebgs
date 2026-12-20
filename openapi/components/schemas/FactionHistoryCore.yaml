@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 type: object
 description: One snapshot of a faction in a system, recorded when the data changed.
-required: [_id, __v, updated_at, updated_by, state, influence, happiness, active_states, pending_states, recovering_states, conflicts, systems]
+required: [_id, __v, updated_at, updated_by, state, influence, happiness, active_states, pending_states, recovering_states, conflicts]
 properties:
   _id: { $ref: ./ObjectId.yaml }
   __v: { $ref: ./Version.yaml }
@@ -17,7 +17,10 @@ properties:
   pending_states: { type: array, items: { $ref: ./TrendingState.yaml } }
   recovering_states: { type: array, items: { $ref: ./TrendingState.yaml } }
   conflicts: { type: array, items: { $ref: ./FactionConflict.yaml } }
-  systems:
-    type: array
-    description: Every system the faction was in at the time.
-    items: { $ref: ./HistorySystemRef.yaml }
+  left:
+    type: boolean
+    const: true
+    description: >-
+      Present on the entry recorded when the faction left the system (retreated
+      or was removed from it), with influence 0, state `none` and no states.
+      The faction's history in that system ends there, until it returns.

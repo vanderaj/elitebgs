@@ -22,11 +22,11 @@
 
 const express = require('express')
 const echarts = require('echarts')
-const { Resvg } = require('@resvg/resvg-js')
 
 const { major: apiMajor, validateQuery } = require('../modules/openapi')
 const FDevIDs = require('../fdevids')
 const { HttpError } = require('../modules/utilities/http_error')
+const { svgToPng } = require('../modules/charts/png')
 // TypeScript with only erasable syntax: Node 26 loads it as it is
 const charts = require('../../shared/charts/index.ts')
 
@@ -54,6 +54,11 @@ router.use('/tick', validateQuery('renderTickChart'))
 const API_TIMEOUT_MS = 15000
 const WIDTH = 1200
 const PNG_SCALE = 2
+// A faction in 1,000+ systems would get a line or row for each: unreadable, and big enough to
+// break the renderer. Images show the systems (or factions) with the highest latest influence.
+const MAX_SERIES = 50
+// Nothing within MAX_SERIES should come near this; it is a last guard for the renderer
+const MAX_HEIGHT = 6000
 
 /** The base URL of this server as seen from itself: the request's local socket address. */
 function selfUrl(req) {
@@ -94,8 +99,35 @@ const windowText = (timeMin, timeMax) =>
     ? `${charts.formatUtc(Number(timeMin))} – ${charts.formatUtc(Number(timeMax))}`
     : undefined
 
+/**
+ * Keep the records of the MAX_SERIES keys (systems or factions) with the highest latest influence.
+ *
+ * @template {{ updated_at: string, influence: number, left?: boolean }} T
+ * @param {T[]} records
+ * @param {(record: T) => string} keyOf
+ * @returns {{ records: T[], total: number, shown: number }}
+ */
+function limitSeries(records, keyOf) {
+  const latest = new Map()
+  for (const record of [...records].sort((a, b) => Date.parse(a.updated_at) - Date.parse(b.updated_at))) {
+    latest.set(keyOf(record), record.left ? 0 : record.influence)
+  }
+  const total = latest.size
+  if (total <= MAX_SERIES) return { records, total, shown: total }
+  const keep = new Set(
+    [...latest]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, MAX_SERIES)
+      .map(([key]) => key)
+  )
+  return { records: records.filter((r) => keep.has(keyOf(r))), total, shown: MAX_SERIES }
+}
+
 /** Draw `option` and send it as SVG or PNG; `filename` is made safe for the header. */
-function send(res, query, option, height, filename) {
+async function send(res, query, option, height, filename) {
+  if (height > MAX_HEIGHT) {
+    throw new HttpError(400, 'This chart would be too tall to draw: use a shorter time window')
+  }
   const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width: WIDTH, height })
   let svg
   try {
@@ -115,12 +147,7 @@ function send(res, query, option, height, filename) {
     res.set('Content-Disposition', `inline; filename="${safeName}.svg"`)
     return res.send(svg)
   }
-  const png = new Resvg(svg, {
-    fitTo: { mode: 'width', value: WIDTH * PNG_SCALE },
-    font: { loadSystemFonts: true, defaultFontFamily: 'Roboto' }
-  })
-    .render()
-    .asPng()
+  const png = await svgToPng(svg, WIDTH * PNG_SCALE)
   res.set('Content-Type', 'image/png')
   res.set('Content-Disposition', `inline; filename="${safeName}.png"`)
   res.send(png)
@@ -145,30 +172,45 @@ const entityChart = (kind) => async (req, res, next) => {
     const chart = req.params.chart
     // The spec lists the chart names; anything else is not a route
     if (!Object.hasOwn(TITLES, chart)) return next()
-    const doc = await history(req, kind, req.query)
     const isSystem = kind === 'systems'
+    const fetched = await history(req, kind, req.query)
+    // Rows and lines are factions in a system's charts, systems in a faction's
+    const field = isSystem ? 'faction_history' : 'history'
+    const limited = limitSeries(fetched[field] ?? [], (r) => (isSystem ? r.faction_name : r.system))
+    const doc = { ...fetched, [field]: limited.records }
+    const noun = isSystem ? 'factions' : 'systems'
+    const subtext = [
+      windowText(req.query.timeMin, req.query.timeMax),
+      limited.shown < limited.total
+        ? `The ${limited.shown} of ${limited.total} ${noun} with the highest influence`
+        : undefined
+    ]
+      .filter(Boolean)
+      .join(' · ')
     const options = {
       theme: themeFor(req.query),
       width: WIDTH,
-      title: { text: `${doc.name}: ${TITLES[chart]}`, subtext: windowText(req.query.timeMin, req.query.timeMax) }
+      title: { text: `${doc.name}: ${TITLES[chart]}`, subtext: subtext || undefined }
     }
     const filename = `${doc.name}-${req.query.timeMin}-${req.query.timeMax}-${chart}`
     if (chart === 'influence') {
       const lines = isSystem ? charts.systemInfluence(doc) : charts.factionInfluence(doc)
-      return send(res, req.query, charts.influenceOption(lines, options), 600, filename)
+      const height =
+        600 +
+        charts.legendExtra(
+          lines.map((line) => line.name),
+          options
+        )
+      return await send(res, req.query, charts.influenceOption(lines, options), height, filename)
     }
     const now = Date.now()
     const timeline = isSystem ? charts.systemTimeline(doc, chart, now) : charts.factionTimeline(doc, chart, now)
     const label = module.exports.labelFor(chart)
-    send(
-      res,
-      req.query,
-      charts.timelineOption(timeline, label, options),
+    const height =
       charts.timelineHeight(timeline) +
-        charts.TITLE_HEIGHT +
-        charts.legendExtra(charts.timelineLegend(timeline, label), options),
-      filename
-    )
+      charts.TITLE_HEIGHT +
+      charts.legendExtra(charts.timelineLegend(timeline, label), options)
+    await send(res, req.query, charts.timelineOption(timeline, label, options), height, filename)
   } catch (err) {
     next(err)
   }
@@ -188,7 +230,7 @@ router.get('/tick', async (req, res, next) => {
       width: WIDTH,
       title: { text: 'Tick times', subtext: windowText(req.query.timeMin, req.query.timeMax) }
     }
-    send(
+    await send(
       res,
       req.query,
       charts.tickOption(charts.tickPoints(ticks), options),
@@ -201,5 +243,7 @@ router.get('/tick', async (req, res, next) => {
 })
 
 module.exports = router
+module.exports.limitSeries = limitSeries
+module.exports.MAX_SERIES = MAX_SERIES
 // Display names for timeline values, shared with the chart data tests
 module.exports.labelFor = (chart) => nameOf(chart === 'happiness' ? 'happiness' : 'state')

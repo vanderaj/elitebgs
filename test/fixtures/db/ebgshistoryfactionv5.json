@@ -39,15 +39,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f232864ee4e985ee265a"
-    },
-    "name": "Colonia",
-    "name_lower": "colonia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -87,15 +78,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f232864ee4e985ee265a"
-    },
-    "name": "Colonia",
-    "name_lower": "colonia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -128,15 +110,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f232864ee4e985ee265a"
-    },
-    "name": "Colonia",
-    "name_lower": "colonia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -169,15 +142,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f232864ee4e985ee265a"
-    },
-    "name": "Colonia",
-    "name_lower": "colonia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -205,15 +169,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2660"
-    },
-    "name": "Alioth",
-    "name_lower": "alioth"
-   }
-  ],
   "__v": 0
  },
  {
@@ -246,15 +201,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2660"
-    },
-    "name": "Alioth",
-    "name_lower": "alioth"
-   }
-  ],
   "__v": 0
  },
  {
@@ -286,15 +232,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2660"
-    },
-    "name": "Alioth",
-    "name_lower": "alioth"
-   }
-  ],
   "__v": 0
  },
  {
@@ -322,15 +259,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2660"
-    },
-    "name": "Alioth",
-    "name_lower": "alioth"
-   }
-  ],
   "__v": 0
  },
  {
@@ -358,15 +286,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2660"
-    },
-    "name": "Alioth",
-    "name_lower": "alioth"
-   }
-  ],
   "__v": 0
  },
  {
@@ -394,15 +313,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2660"
-    },
-    "name": "Alioth",
-    "name_lower": "alioth"
-   }
-  ],
   "__v": 0
  },
  {
@@ -435,15 +345,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2660"
-    },
-    "name": "Alioth",
-    "name_lower": "alioth"
-   }
-  ],
   "__v": 0
  },
  {
@@ -471,15 +372,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2668"
-    },
-    "name": "Lambda-1 Tucanae",
-    "name_lower": "lambda-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -507,15 +399,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2668"
-    },
-    "name": "Lambda-1 Tucanae",
-    "name_lower": "lambda-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -543,15 +426,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2668"
-    },
-    "name": "Lambda-1 Tucanae",
-    "name_lower": "lambda-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -579,15 +453,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2668"
-    },
-    "name": "Lambda-1 Tucanae",
-    "name_lower": "lambda-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -624,15 +489,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2668"
-    },
-    "name": "Lambda-1 Tucanae",
-    "name_lower": "lambda-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -667,15 +523,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2668"
-    },
-    "name": "Lambda-1 Tucanae",
-    "name_lower": "lambda-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -703,15 +550,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2668"
-    },
-    "name": "Lambda-1 Tucanae",
-    "name_lower": "lambda-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -739,15 +577,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2670"
-    },
-    "name": "Sol",
-    "name_lower": "sol"
-   }
-  ],
   "__v": 0
  },
  {
@@ -775,15 +604,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2670"
-    },
-    "name": "Sol",
-    "name_lower": "sol"
-   }
-  ],
   "__v": 0
  },
  {
@@ -811,15 +631,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2670"
-    },
-    "name": "Sol",
-    "name_lower": "sol"
-   }
-  ],
   "__v": 0
  },
  {
@@ -851,15 +662,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2670"
-    },
-    "name": "Sol",
-    "name_lower": "sol"
-   }
-  ],
   "__v": 0
  },
  {
@@ -887,15 +689,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2670"
-    },
-    "name": "Sol",
-    "name_lower": "sol"
-   }
-  ],
   "__v": 0
  },
  {
@@ -923,15 +716,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2670"
-    },
-    "name": "Sol",
-    "name_lower": "sol"
-   }
-  ],
   "__v": 0
  },
  {
@@ -959,15 +743,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2677"
-    },
-    "name": "Col 285 Sector LB-W c2-18",
-    "name_lower": "col 285 sector lb-w c2-18"
-   }
-  ],
   "__v": 0
  },
  {
@@ -995,15 +770,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2677"
-    },
-    "name": "Col 285 Sector LB-W c2-18",
-    "name_lower": "col 285 sector lb-w c2-18"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1031,15 +797,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2677"
-    },
-    "name": "Col 285 Sector LB-W c2-18",
-    "name_lower": "col 285 sector lb-w c2-18"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1067,15 +824,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2677"
-    },
-    "name": "Col 285 Sector LB-W c2-18",
-    "name_lower": "col 285 sector lb-w c2-18"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1110,15 +858,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee267c"
-    },
-    "name": "Luchtaine",
-    "name_lower": "luchtaine"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1169,15 +908,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee267c"
-    },
-    "name": "Luchtaine",
-    "name_lower": "luchtaine"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1205,15 +935,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee267c"
-    },
-    "name": "Luchtaine",
-    "name_lower": "luchtaine"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1259,15 +980,6 @@
     "days_won": 2
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee267c"
-    },
-    "name": "Luchtaine",
-    "name_lower": "luchtaine"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1295,15 +1007,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2681"
-    },
-    "name": "Manite",
-    "name_lower": "manite"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1331,15 +1034,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2681"
-    },
-    "name": "Manite",
-    "name_lower": "manite"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1372,15 +1066,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2681"
-    },
-    "name": "Manite",
-    "name_lower": "manite"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1408,15 +1093,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2681"
-    },
-    "name": "Manite",
-    "name_lower": "manite"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1444,15 +1120,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2681"
-    },
-    "name": "Manite",
-    "name_lower": "manite"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1489,15 +1156,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2681"
-    },
-    "name": "Manite",
-    "name_lower": "manite"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1551,15 +1209,6 @@
     "days_won": 3
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2688"
-    },
-    "name": "Wolf 397",
-    "name_lower": "wolf 397"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1599,15 +1248,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2688"
-    },
-    "name": "Wolf 397",
-    "name_lower": "wolf 397"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1654,15 +1294,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2688"
-    },
-    "name": "Wolf 397",
-    "name_lower": "wolf 397"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1702,15 +1333,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2688"
-    },
-    "name": "Wolf 397",
-    "name_lower": "wolf 397"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1738,15 +1360,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2688"
-    },
-    "name": "Wolf 397",
-    "name_lower": "wolf 397"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1790,15 +1403,6 @@
     "stake": "",
     "stake_lower": "",
     "days_won": 3
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2688"
-    },
-    "name": "Wolf 397",
-    "name_lower": "wolf 397"
    }
   ],
   "__v": 0
@@ -1847,15 +1451,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2688"
-    },
-    "name": "Wolf 397",
-    "name_lower": "wolf 397"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1883,15 +1478,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2690"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1919,15 +1505,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2690"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1955,15 +1532,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2690"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -1991,15 +1559,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2690"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2027,15 +1586,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2690"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2070,15 +1620,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2690"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2106,15 +1647,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2690"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2142,15 +1674,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2698"
-    },
-    "name": "Kuk",
-    "name_lower": "kuk"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2178,15 +1701,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2698"
-    },
-    "name": "Kuk",
-    "name_lower": "kuk"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2214,15 +1728,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2698"
-    },
-    "name": "Kuk",
-    "name_lower": "kuk"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2250,15 +1755,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2698"
-    },
-    "name": "Kuk",
-    "name_lower": "kuk"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2290,15 +1786,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2698"
-    },
-    "name": "Kuk",
-    "name_lower": "kuk"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2331,15 +1818,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2698"
-    },
-    "name": "Kuk",
-    "name_lower": "kuk"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2367,15 +1845,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2698"
-    },
-    "name": "Kuk",
-    "name_lower": "kuk"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2403,15 +1872,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a0"
-    },
-    "name": "Veren's Stop",
-    "name_lower": "veren's stop"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2443,15 +1903,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a0"
-    },
-    "name": "Veren's Stop",
-    "name_lower": "veren's stop"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2483,15 +1934,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a0"
-    },
-    "name": "Veren's Stop",
-    "name_lower": "veren's stop"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2519,15 +1961,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee267c"
-    },
-    "name": "Luchtaine",
-    "name_lower": "luchtaine"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2584,15 +2017,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a4"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2636,15 +2060,6 @@
     "stake": "Fujimoto Extraction Hub",
     "stake_lower": "fujimoto extraction hub",
     "days_won": 0
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a4"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
    }
   ],
   "__v": 0
@@ -2702,15 +2117,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a4"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2757,15 +2163,6 @@
     "stake": "Rosewell Hydroponics Holding",
     "stake_lower": "rosewell hydroponics holding",
     "days_won": 3
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a4"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
    }
   ],
   "__v": 0
@@ -2820,15 +2217,6 @@
     "stake": "Zoungrana Prospecting",
     "stake_lower": "zoungrana prospecting",
     "days_won": 4
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a4"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
    }
   ],
   "__v": 0
@@ -2890,15 +2278,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a4"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2940,15 +2319,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a4"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
-   }
-  ],
   "__v": 0
  },
  {
@@ -2976,15 +2346,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26ac"
-    },
-    "name": "Nut",
-    "name_lower": "nut"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3016,15 +2377,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26ac"
-    },
-    "name": "Nut",
-    "name_lower": "nut"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3068,15 +2420,6 @@
     "stake": "Serre Platform",
     "stake_lower": "serre platform",
     "days_won": 1
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26ac"
-    },
-    "name": "Nut",
-    "name_lower": "nut"
    }
   ],
   "__v": 0
@@ -3124,15 +2467,6 @@
     "days_won": 2
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26ac"
-    },
-    "name": "Nut",
-    "name_lower": "nut"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3160,15 +2494,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26ac"
-    },
-    "name": "Nut",
-    "name_lower": "nut"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3196,15 +2521,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26ac"
-    },
-    "name": "Nut",
-    "name_lower": "nut"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3232,15 +2548,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26b4"
-    },
-    "name": "Laksak",
-    "name_lower": "laksak"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3272,15 +2579,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26b4"
-    },
-    "name": "Laksak",
-    "name_lower": "laksak"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3313,15 +2611,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26b4"
-    },
-    "name": "Laksak",
-    "name_lower": "laksak"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3349,15 +2638,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26b4"
-    },
-    "name": "Laksak",
-    "name_lower": "laksak"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3385,15 +2665,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26b4"
-    },
-    "name": "Laksak",
-    "name_lower": "laksak"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3421,15 +2692,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26b4"
-    },
-    "name": "Laksak",
-    "name_lower": "laksak"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3457,15 +2719,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26b4"
-    },
-    "name": "Laksak",
-    "name_lower": "laksak"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3498,15 +2751,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3534,15 +2778,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3570,15 +2805,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3610,15 +2836,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3646,15 +2863,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3682,15 +2890,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3736,15 +2935,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3776,15 +2966,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3812,15 +2993,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3869,15 +3041,6 @@
     "days_won": 3
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3905,15 +3068,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3946,15 +3100,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -3994,15 +3139,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4048,15 +3184,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4084,29 +3211,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4138,15 +3242,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4174,15 +3269,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4228,15 +3314,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4264,15 +3341,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4305,15 +3373,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4341,15 +3400,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d2"
-    },
-    "name": "Kali",
-    "name_lower": "kali"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4395,15 +3445,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d2"
-    },
-    "name": "Kali",
-    "name_lower": "kali"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4435,15 +3476,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d2"
-    },
-    "name": "Kali",
-    "name_lower": "kali"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4489,15 +3521,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d2"
-    },
-    "name": "Kali",
-    "name_lower": "kali"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4541,15 +3564,6 @@
     "stake": "",
     "stake_lower": "",
     "days_won": 0
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d2"
-    },
-    "name": "Kali",
-    "name_lower": "kali"
    }
   ],
   "__v": 0
@@ -4598,15 +3612,6 @@
     "stake": "Kolmogorov City",
     "stake_lower": "kolmogorov city",
     "days_won": 3
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d2"
-    },
-    "name": "Kali",
-    "name_lower": "kali"
    }
   ],
   "__v": 0
@@ -4659,15 +3664,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Muang",
-    "name_lower": "muang"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4716,15 +3712,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Muang",
-    "name_lower": "muang"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4771,15 +3758,6 @@
     "stake": "",
     "stake_lower": "",
     "days_won": 2
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Muang",
-    "name_lower": "muang"
    }
   ],
   "__v": 0
@@ -4835,15 +3813,6 @@
     "days_won": 2
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Muang",
-    "name_lower": "muang"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4871,15 +3840,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Muang",
-    "name_lower": "muang"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4907,15 +3867,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Muang",
-    "name_lower": "muang"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4943,22 +3894,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
-   }
-  ],
   "__v": 0
  },
  {
@@ -4990,15 +3925,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e3"
-    },
-    "name": "HIP 58832",
-    "name_lower": "hip 58832"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5036,22 +3962,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Muang",
-    "name_lower": "muang"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5079,15 +3989,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e7"
-    },
-    "name": "Core Sys Sector QT-R b4-6",
-    "name_lower": "core sys sector qt-r b4-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5115,15 +4016,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e7"
-    },
-    "name": "Core Sys Sector QT-R b4-6",
-    "name_lower": "core sys sector qt-r b4-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5151,15 +4043,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e7"
-    },
-    "name": "Core Sys Sector QT-R b4-6",
-    "name_lower": "core sys sector qt-r b4-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5191,22 +4074,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e7"
-    },
-    "name": "Veren's Stop",
-    "name_lower": "veren's stop"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e7"
-    },
-    "name": "Core Sys Sector QT-R b4-6",
-    "name_lower": "core sys sector qt-r b4-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5234,22 +4101,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e7"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e7"
-    },
-    "name": "Core Sys Sector QT-R b4-6",
-    "name_lower": "core sys sector qt-r b4-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5277,15 +4128,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e7"
-    },
-    "name": "Core Sys Sector QT-R b4-6",
-    "name_lower": "core sys sector qt-r b4-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5313,15 +4155,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26e7"
-    },
-    "name": "Core Sys Sector QT-R b4-6",
-    "name_lower": "core sys sector qt-r b4-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5349,15 +4182,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ee"
-    },
-    "name": "Omega Carinae",
-    "name_lower": "omega carinae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5385,15 +4209,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ee"
-    },
-    "name": "Omega Carinae",
-    "name_lower": "omega carinae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5430,15 +4245,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ee"
-    },
-    "name": "Omega Carinae",
-    "name_lower": "omega carinae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5466,15 +4272,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f2"
-    },
-    "name": "Core Sys Sector SO-R b4-5",
-    "name_lower": "core sys sector so-r b4-5"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5509,15 +4306,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f2"
-    },
-    "name": "Core Sys Sector SO-R b4-5",
-    "name_lower": "core sys sector so-r b4-5"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5545,15 +4333,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f2"
-    },
-    "name": "Core Sys Sector SO-R b4-5",
-    "name_lower": "core sys sector so-r b4-5"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5591,22 +4370,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d9"
-    },
-    "name": "Muang",
-    "name_lower": "muang"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5634,15 +4397,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f6"
-    },
-    "name": "Iota-2 Fornacis",
-    "name_lower": "iota-2 fornacis"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5670,15 +4424,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f6"
-    },
-    "name": "Iota-2 Fornacis",
-    "name_lower": "iota-2 fornacis"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5706,15 +4451,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f6"
-    },
-    "name": "Iota-2 Fornacis",
-    "name_lower": "iota-2 fornacis"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5742,15 +4478,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f6"
-    },
-    "name": "Iota-2 Fornacis",
-    "name_lower": "iota-2 fornacis"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5778,15 +4505,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f6"
-    },
-    "name": "Iota-2 Fornacis",
-    "name_lower": "iota-2 fornacis"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5814,15 +4532,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f6"
-    },
-    "name": "Iota-2 Fornacis",
-    "name_lower": "iota-2 fornacis"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5850,15 +4559,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f6"
-    },
-    "name": "Iota-2 Fornacis",
-    "name_lower": "iota-2 fornacis"
-   }
-  ],
   "__v": 0
  },
  {
@@ -5902,15 +4602,6 @@
     "stake": "Carson Hub",
     "stake_lower": "carson hub",
     "days_won": 3
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ff"
-    },
-    "name": "Deciat",
-    "name_lower": "deciat"
    }
   ],
   "__v": 0
@@ -5958,15 +4649,6 @@
     "days_won": 3
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ff"
-    },
-    "name": "Deciat",
-    "name_lower": "deciat"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6010,15 +4692,6 @@
     "stake": "",
     "stake_lower": "",
     "days_won": 0
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ff"
-    },
-    "name": "Deciat",
-    "name_lower": "deciat"
    }
   ],
   "__v": 0
@@ -6066,15 +4739,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ff"
-    },
-    "name": "Deciat",
-    "name_lower": "deciat"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6102,15 +4766,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ff"
-    },
-    "name": "Deciat",
-    "name_lower": "deciat"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6145,15 +4800,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ff"
-    },
-    "name": "Deciat",
-    "name_lower": "deciat"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6181,15 +4827,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ff"
-    },
-    "name": "Deciat",
-    "name_lower": "deciat"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6249,15 +4886,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26a4"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6285,15 +4913,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6326,15 +4945,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26cb"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6388,15 +4998,6 @@
     "days_won": 3
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2688"
-    },
-    "name": "Wolf 397",
-    "name_lower": "wolf 397"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6447,15 +5048,6 @@
     "days_won": 3
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f235864ee4e985ee26d2"
-    },
-    "name": "Kali",
-    "name_lower": "kali"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6501,15 +5093,6 @@
     "days_won": 2
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee2708"
-    },
-    "name": "Eurybia",
-    "name_lower": "eurybia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6537,15 +5120,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee2708"
-    },
-    "name": "Eurybia",
-    "name_lower": "eurybia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6578,15 +5152,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee2708"
-    },
-    "name": "Eurybia",
-    "name_lower": "eurybia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6632,15 +5197,6 @@
     "days_won": 2
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee2708"
-    },
-    "name": "Eurybia",
-    "name_lower": "eurybia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6677,15 +5233,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee2708"
-    },
-    "name": "Eurybia",
-    "name_lower": "eurybia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6713,15 +5260,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee2708"
-    },
-    "name": "Eurybia",
-    "name_lower": "eurybia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6749,15 +5287,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee2708"
-    },
-    "name": "Eurybia",
-    "name_lower": "eurybia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6785,15 +5314,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee2710"
-    },
-    "name": "Cubeo",
-    "name_lower": "cubeo"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6821,15 +5341,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee2710"
-    },
-    "name": "Cubeo",
-    "name_lower": "cubeo"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6857,15 +5368,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee2710"
-    },
-    "name": "Cubeo",
-    "name_lower": "cubeo"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6893,15 +5395,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee2710"
-    },
-    "name": "Cubeo",
-    "name_lower": "cubeo"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6929,15 +5422,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee2710"
-    },
-    "name": "Cubeo",
-    "name_lower": "cubeo"
-   }
-  ],
   "__v": 0
  },
  {
@@ -6970,15 +5454,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee2710"
-    },
-    "name": "Cubeo",
-    "name_lower": "cubeo"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7010,15 +5485,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee2710"
-    },
-    "name": "Cubeo",
-    "name_lower": "cubeo"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7046,15 +5512,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ff"
-    },
-    "name": "Deciat",
-    "name_lower": "deciat"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7082,15 +5539,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2677"
-    },
-    "name": "Col 285 Sector LB-W c2-18",
-    "name_lower": "col 285 sector lb-w c2-18"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7125,15 +5573,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26f2"
-    },
-    "name": "Core Sys Sector SO-R b4-5",
-    "name_lower": "core sys sector so-r b4-5"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7184,15 +5623,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee271e"
-    },
-    "name": "HIP 22006",
-    "name_lower": "hip 22006"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7220,15 +5650,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee271e"
-    },
-    "name": "HIP 22006",
-    "name_lower": "hip 22006"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7274,15 +5695,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee271e"
-    },
-    "name": "HIP 22006",
-    "name_lower": "hip 22006"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7310,15 +5722,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee271e"
-    },
-    "name": "HIP 22006",
-    "name_lower": "hip 22006"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7363,15 +5766,6 @@
     "stake": "",
     "stake_lower": "",
     "days_won": 0
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee271e"
-    },
-    "name": "HIP 22006",
-    "name_lower": "hip 22006"
    }
   ],
   "__v": 0
@@ -7419,15 +5813,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee271e"
-    },
-    "name": "HIP 22006",
-    "name_lower": "hip 22006"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7464,15 +5849,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee271e"
-    },
-    "name": "HIP 22006",
-    "name_lower": "hip 22006"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7504,15 +5880,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2726"
-    },
-    "name": "HIP 60573",
-    "name_lower": "hip 60573"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7544,15 +5911,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2726"
-    },
-    "name": "HIP 60573",
-    "name_lower": "hip 60573"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7584,15 +5942,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2726"
-    },
-    "name": "HIP 60573",
-    "name_lower": "hip 60573"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7620,15 +5969,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2726"
-    },
-    "name": "HIP 60573",
-    "name_lower": "hip 60573"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7661,15 +6001,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7709,15 +6040,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7745,15 +6067,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee272d"
-    },
-    "name": "Kae Uh",
-    "name_lower": "kae uh"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7781,15 +6094,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee272d"
-    },
-    "name": "Kae Uh",
-    "name_lower": "kae uh"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7821,29 +6125,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee272d"
-    },
-    "name": "Kamitra",
-    "name_lower": "kamitra"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee272d"
-    },
-    "name": "Muang",
-    "name_lower": "muang"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee272d"
-    },
-    "name": "Kae Uh",
-    "name_lower": "kae uh"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7875,15 +6156,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee272d"
-    },
-    "name": "Kae Uh",
-    "name_lower": "kae uh"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7934,15 +6206,6 @@
     "days_won": 3
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
-   }
-  ],
   "__v": 0
  },
  {
@@ -7977,15 +6240,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8034,15 +6288,6 @@
     "stake": "Flewitt Industrial Workshop",
     "stake_lower": "flewitt industrial workshop",
     "days_won": 0
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
    }
   ],
   "__v": 0
@@ -8098,15 +6343,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8134,15 +6370,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8193,15 +6420,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8238,15 +6456,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8300,15 +6509,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8343,22 +6543,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Omega Carinae",
-    "name_lower": "omega carinae"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8386,15 +6570,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2681"
-    },
-    "name": "Manite",
-    "name_lower": "manite"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8422,15 +6597,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2670"
-    },
-    "name": "Sol",
-    "name_lower": "sol"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8458,15 +6624,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f233864ee4e985ee2670"
-    },
-    "name": "Sol",
-    "name_lower": "sol"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8494,15 +6651,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee2708"
-    },
-    "name": "Eurybia",
-    "name_lower": "eurybia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8530,15 +6678,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee26ff"
-    },
-    "name": "Deciat",
-    "name_lower": "deciat"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8571,15 +6710,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26c3"
-    },
-    "name": "Diaguandri",
-    "name_lower": "diaguandri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8625,15 +6755,6 @@
     "days_won": 2
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee273c"
-    },
-    "name": "Shou Xing",
-    "name_lower": "shou xing"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8670,15 +6791,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee273c"
-    },
-    "name": "Shou Xing",
-    "name_lower": "shou xing"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8722,15 +6834,6 @@
     "stake": "Card Holdings",
     "stake_lower": "card holdings",
     "days_won": 1
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee273c"
-    },
-    "name": "Shou Xing",
-    "name_lower": "shou xing"
    }
   ],
   "__v": 0
@@ -8778,15 +6881,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee273c"
-    },
-    "name": "Shou Xing",
-    "name_lower": "shou xing"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8832,15 +6926,6 @@
     "days_won": 2
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee273c"
-    },
-    "name": "Shou Xing",
-    "name_lower": "shou xing"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8868,15 +6953,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee273c"
-    },
-    "name": "Shou Xing",
-    "name_lower": "shou xing"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8904,29 +6980,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Arque",
-    "name_lower": "arque"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Shinrarta Dezhra",
-    "name_lower": "shinrarta dezhra"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee26bc"
-    },
-    "name": "Wolf 629",
-    "name_lower": "wolf 629"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8954,15 +7007,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee2745"
-    },
-    "name": "Haroingori",
-    "name_lower": "haroingori"
-   }
-  ],
   "__v": 0
  },
  {
@@ -8990,15 +7034,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee2745"
-    },
-    "name": "Haroingori",
-    "name_lower": "haroingori"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9026,15 +7061,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee2745"
-    },
-    "name": "Haroingori",
-    "name_lower": "haroingori"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9062,15 +7088,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee2745"
-    },
-    "name": "Haroingori",
-    "name_lower": "haroingori"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9102,15 +7119,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee2745"
-    },
-    "name": "Haroingori",
-    "name_lower": "haroingori"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9138,15 +7146,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee2745"
-    },
-    "name": "Haroingori",
-    "name_lower": "haroingori"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9190,15 +7189,6 @@
     "stake": "Uniyal's Venture",
     "stake_lower": "uniyal's venture",
     "days_won": 2
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee274c"
-    },
-    "name": "Wolf 1060",
-    "name_lower": "wolf 1060"
    }
   ],
   "__v": 0
@@ -9247,15 +7237,6 @@
     "stake": "Hitchen Engineering Silo",
     "stake_lower": "hitchen engineering silo",
     "days_won": 0
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee274c"
-    },
-    "name": "Wolf 1060",
-    "name_lower": "wolf 1060"
    }
   ],
   "__v": 0
@@ -9308,15 +7289,6 @@
     "days_won": 2
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee274c"
-    },
-    "name": "Wolf 1060",
-    "name_lower": "wolf 1060"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9344,15 +7316,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee274c"
-    },
-    "name": "Wolf 1060",
-    "name_lower": "wolf 1060"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9398,15 +7361,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee274c"
-    },
-    "name": "Wolf 1060",
-    "name_lower": "wolf 1060"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9438,15 +7392,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23a864ee4e985ee274c"
-    },
-    "name": "Wolf 1060",
-    "name_lower": "wolf 1060"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9493,15 +7438,6 @@
     "days_won": 4
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23b864ee4e985ee2755"
-    },
-    "name": "Meene",
-    "name_lower": "meene"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9529,15 +7465,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23b864ee4e985ee2755"
-    },
-    "name": "Meene",
-    "name_lower": "meene"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9584,15 +7511,6 @@
     "days_won": 3
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23b864ee4e985ee2755"
-    },
-    "name": "Meene",
-    "name_lower": "meene"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9620,15 +7538,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23b864ee4e985ee2755"
-    },
-    "name": "Meene",
-    "name_lower": "meene"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9656,15 +7565,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23b864ee4e985ee2755"
-    },
-    "name": "Meene",
-    "name_lower": "meene"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9701,15 +7601,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23b864ee4e985ee2755"
-    },
-    "name": "Meene",
-    "name_lower": "meene"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9737,15 +7628,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23b864ee4e985ee2755"
-    },
-    "name": "Meene",
-    "name_lower": "meene"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9778,15 +7660,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f237864ee4e985ee2710"
-    },
-    "name": "Cubeo",
-    "name_lower": "cubeo"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9814,15 +7687,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23c864ee4e985ee2761"
-    },
-    "name": "Col 285 Sector OQ-N b7-6",
-    "name_lower": "col 285 sector oq-n b7-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9850,15 +7714,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23c864ee4e985ee2761"
-    },
-    "name": "Col 285 Sector OQ-N b7-6",
-    "name_lower": "col 285 sector oq-n b7-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9890,15 +7745,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23c864ee4e985ee2761"
-    },
-    "name": "Col 285 Sector OQ-N b7-6",
-    "name_lower": "col 285 sector oq-n b7-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -9949,15 +7795,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23c864ee4e985ee2761"
-    },
-    "name": "Col 285 Sector OQ-N b7-6",
-    "name_lower": "col 285 sector oq-n b7-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10003,15 +7840,6 @@
     "days_won": 3
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23c864ee4e985ee2761"
-    },
-    "name": "Col 285 Sector OQ-N b7-6",
-    "name_lower": "col 285 sector oq-n b7-6"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10039,15 +7867,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23c864ee4e985ee2767"
-    },
-    "name": "D Carinae",
-    "name_lower": "d carinae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10075,15 +7894,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23c864ee4e985ee2767"
-    },
-    "name": "D Carinae",
-    "name_lower": "d carinae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10115,15 +7925,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23c864ee4e985ee2767"
-    },
-    "name": "D Carinae",
-    "name_lower": "d carinae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10156,15 +7957,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee276b"
-    },
-    "name": "Epsilon Hydri",
-    "name_lower": "epsilon hydri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10211,15 +8003,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee276b"
-    },
-    "name": "Epsilon Hydri",
-    "name_lower": "epsilon hydri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10263,15 +8046,6 @@
     "stake": "Kryyst Analysis Lab",
     "stake_lower": "kryyst analysis lab",
     "days_won": 3
-   }
-  ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee276b"
-    },
-    "name": "Epsilon Hydri",
-    "name_lower": "epsilon hydri"
    }
   ],
   "__v": 0
@@ -10320,15 +8094,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee276b"
-    },
-    "name": "Epsilon Hydri",
-    "name_lower": "epsilon hydri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10356,15 +8121,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee276b"
-    },
-    "name": "Epsilon Hydri",
-    "name_lower": "epsilon hydri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10396,15 +8152,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee276b"
-    },
-    "name": "Epsilon Hydri",
-    "name_lower": "epsilon hydri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10453,15 +8200,6 @@
     "days_won": 1
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee276b"
-    },
-    "name": "Epsilon Hydri",
-    "name_lower": "epsilon hydri"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10489,15 +8227,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2698"
-    },
-    "name": "Kuk",
-    "name_lower": "kuk"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10530,15 +8259,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f234864ee4e985ee2698"
-    },
-    "name": "Kuk",
-    "name_lower": "kuk"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10566,15 +8286,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee2774"
-    },
-    "name": "R Coronae Austrini",
-    "name_lower": "r coronae austrini"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10602,15 +8313,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee2774"
-    },
-    "name": "R Coronae Austrini",
-    "name_lower": "r coronae austrini"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10638,15 +8340,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee2774"
-    },
-    "name": "R Coronae Austrini",
-    "name_lower": "r coronae austrini"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10674,15 +8367,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee2774"
-    },
-    "name": "R Coronae Austrini",
-    "name_lower": "r coronae austrini"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10710,22 +8394,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee2774"
-    },
-    "name": "Shou Xing",
-    "name_lower": "shou xing"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee2774"
-    },
-    "name": "R Coronae Austrini",
-    "name_lower": "r coronae austrini"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10757,15 +8425,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee2774"
-    },
-    "name": "R Coronae Austrini",
-    "name_lower": "r coronae austrini"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10814,15 +8473,6 @@
     "days_won": 2
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee277a"
-    },
-    "name": "Beta-1 Tucanae",
-    "name_lower": "beta-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10868,15 +8518,6 @@
     "days_won": 0
    }
   ],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee277a"
-    },
-    "name": "Beta-1 Tucanae",
-    "name_lower": "beta-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10904,15 +8545,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee277a"
-    },
-    "name": "Beta-1 Tucanae",
-    "name_lower": "beta-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10940,15 +8572,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee277a"
-    },
-    "name": "Beta-1 Tucanae",
-    "name_lower": "beta-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -10981,15 +8604,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee277a"
-    },
-    "name": "Beta-1 Tucanae",
-    "name_lower": "beta-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -11022,15 +8636,6 @@
    }
   ],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee277a"
-    },
-    "name": "Beta-1 Tucanae",
-    "name_lower": "beta-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -11062,22 +8667,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee277a"
-    },
-    "name": "Lambda-1 Tucanae",
-    "name_lower": "lambda-1 tucanae"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f23d864ee4e985ee277a"
-    },
-    "name": "Beta-1 Tucanae",
-    "name_lower": "beta-1 tucanae"
-   }
-  ],
   "__v": 0
  },
  {
@@ -11105,15 +8694,6 @@
   "pending_states": [],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f236864ee4e985ee2708"
-    },
-    "name": "Eurybia",
-    "name_lower": "eurybia"
-   }
-  ],
   "__v": 0
  },
  {
@@ -11150,22 +8730,6 @@
   ],
   "recovering_states": [],
   "conflicts": [],
-  "systems": [
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Omega Carinae",
-    "name_lower": "omega carinae"
-   },
-   {
-    "system_id": {
-     "$oid": "6b26f238864ee4e985ee2731"
-    },
-    "name": "Wyrd",
-    "name_lower": "wyrd"
-   }
-  ],
   "__v": 0
  }
 ]

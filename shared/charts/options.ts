@@ -42,7 +42,7 @@ export interface ChartOptions {
 // Room above the plot: the legend, and the title (with the time window under it) when there is one
 export const TITLE_HEIGHT = 68
 const LEGEND_GAP = 24
-const LEGEND_LINE = 34
+const LEGEND_LINE = 38
 
 // How many lines a wrapped legend of these names takes. Text is measured as the server does,
 // generously (0.6 em a character at 12 px), plus the symbol and the gaps.

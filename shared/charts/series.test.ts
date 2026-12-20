@@ -73,27 +73,27 @@ describe('systemInfluence', () => {
 })
 
 describe('factionInfluence', () => {
-  it('leaves a gap where the faction was no longer in the system', () => {
-    const faction = {
-      faction_presence: [{ system_name: 'Home', updated_at: t(3) }],
-      history: [
-        {
-          system: 'Home',
-          updated_at: t(1),
-          influence: 0.4,
-          state: 'none',
-          systems: [{ name: 'Home' }, { name: 'Away' }]
-        },
-        {
-          system: 'Away',
-          updated_at: t(1, 1),
-          influence: 0.1,
-          state: 'none',
-          systems: [{ name: 'Home' }, { name: 'Away' }]
-        },
-        { system: 'Home', updated_at: t(2), influence: 0.45, state: 'none', systems: [{ name: 'Home' }] }
-      ]
-    }
+  const leftAway = (time: string) => ({
+    system: 'Away',
+    updated_at: time,
+    influence: 0,
+    state: 'none',
+    active_states: [],
+    left: true
+  })
+  const faction = {
+    faction_presence: [{ system_name: 'Home', updated_at: t(3) }],
+    history: [
+      { system: 'Home', updated_at: t(1), influence: 0.4, state: 'boom', active_states: [{ state: 'boom' }] },
+      { system: 'Away', updated_at: t(1, 1), influence: 0.1, state: 'war', active_states: [{ state: 'war' }] },
+      leftAway(t(2)),
+      { system: 'Home', updated_at: t(2), influence: 0.45, state: 'boom', active_states: [{ state: 'boom' }] },
+      // It comes back later
+      { system: 'Away', updated_at: t(4), influence: 0.05, state: 'none', active_states: [] }
+    ]
+  }
+
+  it('leaves a gap from where the faction left a system until it returns', () => {
     const [home, away] = factionInfluence(faction)
     expect(home!.points).toEqual([
       [ms(1), 40],
@@ -102,7 +102,16 @@ describe('factionInfluence', () => {
     ])
     expect(away!.points).toEqual([
       [ms(1, 1), 10],
-      [ms(2), null]
+      [ms(2), null],
+      [ms(4), 5]
+    ])
+  })
+
+  it('ends every period in a system the faction left, and starts none', () => {
+    const away = factionTimeline(faction, 'active', ms(10)).periods.filter((p) => p.row === 'Away')
+    expect(away.map(({ value, start, end }) => ({ value, start, end }))).toEqual([
+      { value: 'war', start: ms(1, 1), end: ms(2) },
+      { value: 'none', start: ms(4), end: ms(10) }
     ])
   })
 })

@@ -23,6 +23,7 @@ const { MongoClient } = require('mongodb')
 const { loadEnv } = require(path.join(__dirname, '..', '..', 'shared', 'load-env'))
 const dropEddbId = require('../migrations/20261220-drop-eddb-id')
 const uniqueKeys = require('../migrations/20261220-unique-keys')
+const factionHistoryLeft = require('../migrations/20261221-faction-history-left')
 
 // Own collections in the test database, so the API fixtures are untouched.
 const COLLECTION = 'migration_test_drop_eddb_id'
@@ -133,5 +134,110 @@ describe('migration 20261220-unique-keys', () => {
     expect(await unique(DIRTY)).toBeUndefined()
     await expect(db.collection(CLEAN).insertOne({ name_lower: 'a' })).rejects.toMatchObject({ code: 11000 })
     expect((await run())[CLEAN].action).toBe('already unique')
+  })
+})
+
+describe('migration 20261221-faction-history-left', () => {
+  const names = {
+    systemHistory: 'migration_test_system_history',
+    factionHistory: 'migration_test_faction_history',
+    factions: 'migration_test_factions'
+  }
+  let client
+  let db
+  const { ObjectId } = require('mongodb')
+  const system = new ObjectId()
+  const stays = { faction_id: new ObjectId(), name: 'Stays', name_lower: 'stays' }
+  const leaves = { faction_id: new ObjectId(), name: 'Leaves', name_lower: 'leaves' }
+  // Old system history without faction ids: found by name in the factions collection
+  const oldLeaver = { name: 'Old Leaver', name_lower: 'old leaver' }
+  const oldLeaverId = new ObjectId()
+  const at = (day) => new Date(Date.UTC(2026, 11, day))
+
+  beforeAll(async () => {
+    loadEnv(path.join(__dirname, '..', '..'))
+    const url = new URL(process.env.MONGO_URL)
+    url.pathname = '/elite_bgs_test'
+    client = new MongoClient(url.toString(), {
+      auth: { username: process.env.MONGO_USER, password: process.env.MONGO_PASSWORD }
+    })
+    await client.connect()
+    db = client.db()
+    for (const name of Object.values(names))
+      await db
+        .collection(name)
+        .drop()
+        .catch(() => {})
+    const record = (day, factions) => ({
+      system_id: system,
+      system_name: 'Home',
+      system_name_lower: 'home',
+      updated_at: at(day),
+      updated_by: 'EDDN',
+      factions
+    })
+    await db
+      .collection(names.systemHistory)
+      .insertMany([
+        record(3, [stays]),
+        record(1, [stays, leaves, oldLeaver]),
+        record(2, [stays, leaves]),
+        record(4, [stays, leaves])
+      ])
+    await db.collection(names.factions).insertOne({ _id: oldLeaverId, name: 'Old Leaver', name_lower: 'old leaver' })
+    const entries = []
+    for (let i = 0; i < 2500; i++) {
+      entries.push({ faction_id: stays.faction_id, system_id: system, updated_at: at(1), systems: [{ name: 'Home' }] })
+    }
+    entries.push({ faction_id: stays.faction_id, system_id: system, updated_at: at(2) })
+    await db.collection(names.factionHistory).insertMany(entries)
+    await db.collection(names.factionHistory).createIndex({ 'systems.system_id': 1 })
+  })
+
+  afterAll(async () => {
+    for (const name of Object.values(names))
+      await db
+        ?.collection(name)
+        .drop()
+        .catch(() => {})
+    await client?.close()
+  })
+
+  const run = (opts) => factionHistoryLeft.up(db, { names, log: () => {}, ...opts })
+
+  it('dry run changes nothing', async () => {
+    const report = await run({ dryRun: true })
+    expect(report.left).toEqual({ found: 2, written: 0, skippedUnknownFaction: 0 })
+    expect(report.systems).toEqual({ matched: 2500, modified: 0, droppedIndexes: [] })
+    expect(await db.collection(names.factionHistory).countDocuments({ left: true })).toBe(0)
+  })
+
+  it('writes a left entry each time a faction drops out, removes the lists, and is idempotent', async () => {
+    const report = await run()
+    expect(report.left).toEqual({ found: 2, written: 2, skippedUnknownFaction: 0 })
+    expect(report.systems).toEqual({ matched: 2500, modified: 2500, droppedIndexes: ['systems.system_id_1'] })
+    const left = await db
+      .collection(names.factionHistory)
+      .find({ left: true }, { projection: { _id: 0 } })
+      .sort({ updated_at: 1 })
+      .toArray()
+    // Old Leaver dropped out at the day-2 update, Leaves at day 3 (and came back on day 4)
+    expect(left).toEqual([
+      expect.objectContaining({ faction_id: oldLeaverId, faction_name: 'Old Leaver', updated_at: at(2), influence: 0 }),
+      expect.objectContaining({
+        faction_id: leaves.faction_id,
+        faction_name: 'Leaves',
+        updated_at: at(3),
+        system: 'Home'
+      })
+    ])
+    expect(await db.collection(names.factionHistory).countDocuments({ systems: { $exists: true } })).toBe(0)
+    const indexes = (await db.collection(names.factionHistory).indexes()).map((i) => i.name)
+    expect(indexes).toContain('faction_id_1_updated_at_1')
+
+    const again = await run()
+    expect(again.left).toEqual({ found: 2, written: 0, skippedUnknownFaction: 0 })
+    expect(again.systems.matched).toBe(0)
+    expect(await db.collection(names.factionHistory).countDocuments({ left: true })).toBe(2)
   })
 })

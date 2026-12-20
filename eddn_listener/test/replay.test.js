@@ -47,6 +47,8 @@ const listenerCollections = [
   'ebgshistorystationv5'
 ]
 
+const JUMP_EVENTS = new Set(['FSDJump', 'Location', 'CarrierJump'])
+
 let mongoose
 let db
 
@@ -149,6 +151,53 @@ describe('replaying the EDDN sample', () => {
       expect(a[name].length, name).toBe(e[name].length)
       expect(a[name], name).toEqual(e[name])
     }
+  })
+})
+
+describe('a faction leaving a system', () => {
+  it('ends its history there with a left entry, the same one the migration derives', async () => {
+    const newest = Math.max(...sample.map((m) => Date.parse(m.message.timestamp)))
+    // The latest jump into a system with several factions, replayed half an hour later without
+    // one of its non-controlling factions
+    const jump = sample
+      .filter((m) => JUMP_EVENTS.has(m.message.event) && (m.message.Factions?.length ?? 0) >= 3)
+      .sort((a, b) => Date.parse(b.message.timestamp) - Date.parse(a.message.timestamp))[0]
+    const leaving = jump.message.Factions.find((f) => f.Name !== jump.message.SystemFaction.Name)
+    const message = {
+      ...jump.message,
+      timestamp: new Date(newest + 30 * 60 * 1000).toISOString(),
+      Factions: jump.message.Factions.filter((f) => f !== leaving)
+    }
+    const Journal = require(path.join(listenerDir, 'schemas', 'journalv5'))
+    const journal = new Journal()
+    journal.now = () => newest + 60 * 60 * 1000
+    await journal.trackSystem(message, jump.header)
+
+    const history = db.collection('ebgshistoryfactionv5')
+    const left = await history.find({ left: true }).toArray()
+    expect(left).toHaveLength(1)
+    expect(left[0]).toMatchObject({
+      faction_name: leaving.Name,
+      system: jump.message.StarSystem,
+      updated_at: new Date(message.timestamp),
+      influence: 0,
+      state: 'none',
+      active_states: []
+    })
+    const faction = await db.collection('ebgsfactionv5').findOne({ name_lower: leaving.Name.toLowerCase() })
+    expect(faction.faction_presence.some((p) => p.system_name === jump.message.StarSystem)).toBe(false)
+    expect(await history.countDocuments({ systems: { $exists: true } })).toBe(0)
+
+    // The migration writes the same entry for data recorded before the listener did
+    const { up } = require(path.join(root, 'backend', 'migrations', '20261221-faction-history-left.js'))
+    await history.deleteMany({ left: true })
+    const report = await up(db, { log: () => {} })
+    expect(report.left).toEqual({ found: 1, written: 1, skippedUnknownFaction: 0 })
+    const derived = await history.find({ left: true }).toArray()
+    const strip = (doc) => Object.fromEntries(Object.entries(doc).filter(([key]) => key !== '_id'))
+    expect(derived.map(strip)).toEqual(left.map(strip))
+    // and running it again changes nothing
+    expect((await up(db, { log: () => {} })).left.written).toBe(0)
   })
 })
 

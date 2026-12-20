@@ -2470,13 +2470,6 @@ exports[`GET /api/ebgs/v6/factions > count 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:35:26.000Z",
             "updated_by": "EDDN",
           },
@@ -2493,23 +2486,6 @@ exports[`GET /api/ebgs/v6/factions > count 1`] = `
             "system": "Shinrarta Dezhra",
             "system_id": "6b26f234864ee4e985ee26bc",
             "system_lower": "shinrarta dezhra",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-              {
-                "name": "Shinrarta Dezhra",
-                "name_lower": "shinrarta dezhra",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-              {
-                "name": "Wolf 629",
-                "name_lower": "wolf 629",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-            ],
             "updated_at": "2026-12-19T20:51:43.000Z",
             "updated_by": "EDDN",
           },
@@ -2526,18 +2502,6 @@ exports[`GET /api/ebgs/v6/factions > count 1`] = `
             "system": "Shinrarta Dezhra",
             "system_id": "6b26f234864ee4e985ee26bc",
             "system_lower": "shinrarta dezhra",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-              {
-                "name": "Shinrarta Dezhra",
-                "name_lower": "shinrarta dezhra",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-            ],
             "updated_at": "2026-12-19T20:34:43.000Z",
             "updated_by": "EDDN",
           },
@@ -2554,23 +2518,6 @@ exports[`GET /api/ebgs/v6/factions > count 1`] = `
             "system": "Wolf 629",
             "system_id": "6b26f235864ee4e985ee26cb",
             "system_lower": "wolf 629",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f235864ee4e985ee26cb",
-              },
-              {
-                "name": "Shinrarta Dezhra",
-                "name_lower": "shinrarta dezhra",
-                "system_id": "6b26f235864ee4e985ee26cb",
-              },
-              {
-                "name": "Wolf 629",
-                "name_lower": "wolf 629",
-                "system_id": "6b26f235864ee4e985ee26cb",
-              },
-            ],
             "updated_at": "2026-12-19T20:36:22.000Z",
             "updated_by": "EDDN",
           },
@@ -2696,13 +2643,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:35:26.000Z",
             "updated_by": "EDDN",
           },
@@ -2777,13 +2717,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:35:26.000Z",
             "updated_by": "EDDN",
           },
@@ -2904,13 +2837,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:35:26.000Z",
             "updated_by": "EDDN",
           },
@@ -3003,13 +2929,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:35:26.000Z",
             "updated_by": "EDDN",
           },
@@ -3090,13 +3009,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:35:26.000Z",
             "updated_by": "EDDN",
           },
@@ -3199,13 +3111,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:35:26.000Z",
             "updated_by": "EDDN",
           },
@@ -3252,13 +3157,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:40:28.000Z",
             "updated_by": "EDDN",
           },
@@ -3329,13 +3227,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:35:26.000Z",
             "updated_by": "EDDN",
           },
@@ -3438,6 +3329,22 @@ exports[`GET /api/ebgs/v6/factions > history window 1`] = `
         "history": [
           {
             "__v": 0,
+            "_id": "6b26f2356a7c9c7dea7bd138",
+            "active_states": [],
+            "conflicts": [],
+            "happiness": "$faction_happinessband2;",
+            "influence": 0.155311,
+            "pending_states": [],
+            "recovering_states": [],
+            "state": "none",
+            "system": "Shinrarta Dezhra",
+            "system_id": "6b26f234864ee4e985ee26bc",
+            "system_lower": "shinrarta dezhra",
+            "updated_at": "2026-12-19T20:34:43.000Z",
+            "updated_by": "EDDN",
+          },
+          {
+            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf1e",
             "active_states": [
               {
@@ -3475,13 +3382,6 @@ exports[`GET /api/ebgs/v6/factions > history window 1`] = `
             "system": "Arque",
             "system_id": "6b26f234864ee4e985ee26a4",
             "system_lower": "arque",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26a4",
-              },
-            ],
             "updated_at": "2026-12-19T20:35:26.000Z",
             "updated_by": "EDDN",
           },
@@ -3498,52 +3398,7 @@ exports[`GET /api/ebgs/v6/factions > history window 1`] = `
             "system": "Wolf 629",
             "system_id": "6b26f235864ee4e985ee26cb",
             "system_lower": "wolf 629",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f235864ee4e985ee26cb",
-              },
-              {
-                "name": "Shinrarta Dezhra",
-                "name_lower": "shinrarta dezhra",
-                "system_id": "6b26f235864ee4e985ee26cb",
-              },
-              {
-                "name": "Wolf 629",
-                "name_lower": "wolf 629",
-                "system_id": "6b26f235864ee4e985ee26cb",
-              },
-            ],
             "updated_at": "2026-12-19T20:36:22.000Z",
-            "updated_by": "EDDN",
-          },
-          {
-            "__v": 0,
-            "_id": "6b26f2356a7c9c7dea7bd138",
-            "active_states": [],
-            "conflicts": [],
-            "happiness": "$faction_happinessband2;",
-            "influence": 0.155311,
-            "pending_states": [],
-            "recovering_states": [],
-            "state": "none",
-            "system": "Shinrarta Dezhra",
-            "system_id": "6b26f234864ee4e985ee26bc",
-            "system_lower": "shinrarta dezhra",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-              {
-                "name": "Shinrarta Dezhra",
-                "name_lower": "shinrarta dezhra",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-            ],
-            "updated_at": "2026-12-19T20:34:43.000Z",
             "updated_by": "EDDN",
           },
           {
@@ -3559,23 +3414,6 @@ exports[`GET /api/ebgs/v6/factions > history window 1`] = `
             "system": "Shinrarta Dezhra",
             "system_id": "6b26f234864ee4e985ee26bc",
             "system_lower": "shinrarta dezhra",
-            "systems": [
-              {
-                "name": "Arque",
-                "name_lower": "arque",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-              {
-                "name": "Shinrarta Dezhra",
-                "name_lower": "shinrarta dezhra",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-              {
-                "name": "Wolf 629",
-                "name_lower": "wolf 629",
-                "system_id": "6b26f234864ee4e985ee26bc",
-              },
-            ],
             "updated_at": "2026-12-19T20:51:43.000Z",
             "updated_by": "EDDN",
           },
@@ -17345,13 +17183,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "pending_states": [],
             "recovering_states": [],
             "state": "none",
-            "systems": [
-              {
-                "name": "Alioth",
-                "name_lower": "alioth",
-                "system_id": "6b26f233864ee4e985ee2660",
-              },
-            ],
             "updated_at": "2026-12-19T20:33:36.000Z",
             "updated_by": "EDDN",
           },
@@ -17373,13 +17204,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
               },
             ],
             "state": "none",
-            "systems": [
-              {
-                "name": "Alioth",
-                "name_lower": "alioth",
-                "system_id": "6b26f233864ee4e985ee2660",
-              },
-            ],
             "updated_at": "2026-12-19T20:33:36.000Z",
             "updated_by": "EDDN",
           },
@@ -17400,13 +17224,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "pending_states": [],
             "recovering_states": [],
             "state": "expansion",
-            "systems": [
-              {
-                "name": "Alioth",
-                "name_lower": "alioth",
-                "system_id": "6b26f233864ee4e985ee2660",
-              },
-            ],
             "updated_at": "2026-12-19T20:33:36.000Z",
             "updated_by": "EDDN",
           },
@@ -17423,13 +17240,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "pending_states": [],
             "recovering_states": [],
             "state": "none",
-            "systems": [
-              {
-                "name": "Alioth",
-                "name_lower": "alioth",
-                "system_id": "6b26f233864ee4e985ee2660",
-              },
-            ],
             "updated_at": "2026-12-19T20:33:36.000Z",
             "updated_by": "EDDN",
           },
@@ -17446,13 +17256,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "pending_states": [],
             "recovering_states": [],
             "state": "none",
-            "systems": [
-              {
-                "name": "Alioth",
-                "name_lower": "alioth",
-                "system_id": "6b26f233864ee4e985ee2660",
-              },
-            ],
             "updated_at": "2026-12-19T20:33:36.000Z",
             "updated_by": "EDDN",
           },
@@ -17469,13 +17272,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "pending_states": [],
             "recovering_states": [],
             "state": "none",
-            "systems": [
-              {
-                "name": "Alioth",
-                "name_lower": "alioth",
-                "system_id": "6b26f233864ee4e985ee2660",
-              },
-            ],
             "updated_at": "2026-12-19T20:33:36.000Z",
             "updated_by": "EDDN",
           },
@@ -17497,13 +17293,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             ],
             "recovering_states": [],
             "state": "none",
-            "systems": [
-              {
-                "name": "Alioth",
-                "name_lower": "alioth",
-                "system_id": "6b26f233864ee4e985ee2660",
-              },
-            ],
             "updated_at": "2026-12-19T20:33:36.000Z",
             "updated_by": "EDDN",
           },

@@ -23,6 +23,8 @@ import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
 const { startApp, stopApp } = require('./helpers/app')
+const { limitSeries, MAX_SERIES } = require('../routes/chart_generator')
+const { svgToPng, MAX_RUNNING, MAX_WAITING } = require('../modules/charts/png')
 
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')
 
@@ -124,5 +126,43 @@ describe('GET /api/chartgenerator', () => {
   it('400 for an unknown format', async () => {
     const res = await request(ctx.app).get('/api/chartgenerator/tick').query({ format: 'gif' })
     expect(res.status).toBe(400)
+  })
+})
+
+describe('chart limits', () => {
+  it(`keeps the ${MAX_SERIES} systems with the highest latest influence`, () => {
+    const records = []
+    for (let i = 0; i < MAX_SERIES + 20; i++) {
+      // Older entries say otherwise: the latest one counts
+      records.push({ system: `S${i}`, updated_at: '2026-12-01T00:00:00Z', influence: 1 - i / 100 })
+      records.push({ system: `S${i}`, updated_at: '2026-12-02T00:00:00Z', influence: i / 100 })
+    }
+    // The strongest system has just been left: it counts as 0
+    records.push({ system: `S${MAX_SERIES + 19}`, updated_at: '2026-12-03T00:00:00Z', influence: 0, left: true })
+    const { records: kept, total, shown } = limitSeries(records, (r) => r.system)
+    expect({ total, shown }).toEqual({ total: MAX_SERIES + 20, shown: MAX_SERIES })
+    const systems = new Set(kept.map((r) => r.system))
+    expect(systems.size).toBe(MAX_SERIES)
+    expect(systems.has(`S${MAX_SERIES + 19}`)).toBe(false)
+    expect(systems.has(`S${MAX_SERIES + 18}`)).toBe(true)
+    expect(systems.has('S0')).toBe(false)
+    // Under the limit, nothing changes
+    expect(limitSeries(records.slice(0, 10), (r) => r.system).records).toHaveLength(10)
+  })
+
+  it('converts PNGs in a child process: a failed render fails only that image', async () => {
+    await expect(svgToPng('this is not an SVG', 100)).rejects.toThrow(/PNG rendering failed/)
+    const png = await svgToPng('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>', 20)
+    expect(png.subarray(0, 8)).toEqual(PNG_SIGNATURE)
+  })
+
+  it('answers 503 when too many images are already waiting to be drawn', async () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>'
+    const results = await Promise.allSettled(
+      Array.from({ length: MAX_RUNNING + MAX_WAITING + 1 }, () => svgToPng(svg, 20))
+    )
+    const rejected = results.filter((r) => r.status === 'rejected')
+    expect(rejected).toHaveLength(1)
+    expect(rejected[0].reason.status).toBe(503)
   })
 })

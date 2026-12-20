@@ -60,7 +60,10 @@ export const systemInfluence = (system: SystemHistory): Line[] => {
     const points: Line['points'] = []
     let last: (typeof records)[number] | undefined
     for (const record of records) {
-      if (record.faction_name === faction) {
+      if (record.faction_name === faction && record.left) {
+        points.push([Date.parse(record.updated_at), null])
+        last = undefined
+      } else if (record.faction_name === faction) {
         points.push([Date.parse(record.updated_at), percent(record.influence)])
         last = record
       } else {
@@ -76,18 +79,19 @@ export const systemInfluence = (system: SystemHistory): Line[] => {
   })
 }
 
-// One line per system the faction has been in, with gaps where it had left the system
+// One line per system the faction has been in, with a gap from each entry that says it left
 export const factionInfluence = (faction: FactionHistory): Line[] => {
   const records = byTime(faction.history ?? [])
   return uniqueInOrder(records.map((r) => r.system)).map((system) => {
     const points: Line['points'] = []
     let last: (typeof records)[number] | undefined
-    for (const record of records) {
-      if (record.system === system) {
+    for (const record of records.filter((r) => r.system === system)) {
+      if (record.left) {
+        points.push([Date.parse(record.updated_at), null])
+        last = undefined
+      } else {
         points.push([Date.parse(record.updated_at), percent(record.influence)])
         last = record
-      } else if (record.systems && !record.systems.some((s) => s.name === system)) {
-        points.push([Date.parse(record.updated_at), null])
       }
     }
     const presence = faction.faction_presence?.find((p) => p.system_name === system)
@@ -141,7 +145,7 @@ const statesOf = (record: StateSets, kind: StateKind) => {
   return states.length ? states : ['none']
 }
 
-type Record_ = StateSets & { updated_at: string; state: string; happiness?: string }
+type Record_ = StateSets & { updated_at: string; state: string; happiness?: string; left?: boolean }
 
 const samplesOf = <T extends Record_>(records: T[], rowOf: (r: T) => string, valuesOf: (r: T) => string[]) =>
   byTime(records).map((r) => ({ row: rowOf(r), time: Date.parse(r.updated_at), values: valuesOf(r) }))
@@ -151,6 +155,8 @@ export type TimelineKind = 'state' | 'happiness' | StateKind
 const valuesFor =
   (kind: TimelineKind) =>
   (record: Record_): string[] => {
+    // Leaving ends every period in the row and starts none
+    if (record.left) return []
     if (kind === 'state') return [record.state]
     if (kind === 'happiness') return record.happiness ? [record.happiness] : []
     return statesOf(record, kind)

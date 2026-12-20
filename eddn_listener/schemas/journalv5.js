@@ -489,6 +489,25 @@ function Journal() {
       for (let factionObject of toRemove) {
         // Remove the current system from the faction presence list of this faction
         await this.removeFactionPresence(factionObject.name_lower, message.StarSystem.toLowerCase(), message.timestamp)
+        // and record that it left, so its history in this system ends here
+        await this.setFactionHistory({
+          updated_at: message.timestamp,
+          updated_by: this.source,
+          system: message.StarSystem,
+          system_lower: message.StarSystem.toLowerCase(),
+          system_id: system._id,
+          faction_id: factionObject._id,
+          faction_name: factionObject.name,
+          faction_name_lower: factionObject.name_lower,
+          state: 'none',
+          influence: 0,
+          happiness: '',
+          active_states: [],
+          pending_states: [],
+          recovering_states: [],
+          conflicts: [],
+          left: true
+        })
       }
 
       // All factions are already created, either earlier or in their basic form above so we need to update them
@@ -533,7 +552,7 @@ function Journal() {
           let doUpdate = getDoFactionUpdate.doUpdate
           let doUpdateTime = getDoFactionUpdate.doUpdateTime
           let lastHistoryRecord = getDoFactionUpdate.lastHistoryRecord
-          let factionPresence = []
+          let factionPresence
           if (doUpdate || doUpdateTime) {
             // If doUpdateTime is set to false set the updated at time
             let factionPresentSystemObject = {}
@@ -633,15 +652,6 @@ function Journal() {
             }
           }
           if (doUpdate) {
-            // Create the faction history element for storing current systems
-            let systemHistory = factionPresence.map((faction) => {
-              return {
-                system_id: system._id,
-                name: faction.system_name,
-                name_lower: faction.system_name_lower
-              }
-            })
-
             let historyObject = {
               updated_at: message.timestamp,
               updated_by: this.source,
@@ -657,8 +667,7 @@ function Journal() {
               active_states: activeStates,
               pending_states: pendingStates,
               recovering_states: recoveringStates,
-              conflicts: conflicts,
-              systems: systemHistory
+              conflicts: conflicts
             }
 
             // Do the db operation for history

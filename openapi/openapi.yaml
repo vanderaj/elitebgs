@@ -132,8 +132,6 @@ components:
       $ref: components/schemas/FactionPresence.yaml
     Faction:
       $ref: components/schemas/Faction.yaml
-    HistorySystemRef:
-      $ref: components/schemas/HistorySystemRef.yaml
     InGameIdMap:
       $ref: components/schemas/InGameIdMap.yaml
     InGameIds:

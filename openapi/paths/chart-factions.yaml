@@ -6,7 +6,9 @@ get:
   description: >-
     Renders one chart of a faction's history, the same chart the website
     shows, as a PNG (or SVG with `format=svg`). Returns 404 when no faction has
-    that name or there is no history in the window.
+    that name or there is no history in the window. Shows at most 50
+    systems, those with the highest latest influence, and says so in the
+    subtitle when there were more.
   tags: [Charts]
   parameters:
     - name: chart
@@ -29,4 +31,9 @@ get:
     "404": { $ref: ../components/responses/NotFound.yaml }
     "400": { $ref: ../components/responses/BadRequest.yaml }
     "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "503":
+      description: Too many chart images are being drawn at once. Try again shortly.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/Error.yaml }
     "500": { $ref: ../components/responses/ServerError.yaml }

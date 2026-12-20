@@ -916,7 +916,7 @@
       "get": {
         "operationId": "renderFactionChart",
         "summary": "Render a faction chart as an image",
-        "description": "Renders one chart of a faction's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no faction has that name or there is no history in the window.",
+        "description": "Renders one chart of a faction's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no faction has that name or there is no history in the window. Shows at most 50 systems, those with the highest latest influence, and says so in the subtitle when there were more.",
         "tags": [
           "Charts"
         ],
@@ -976,6 +976,16 @@
           },
           "500": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "503": {
+            "description": "Too many chart images are being drawn at once. Try again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -984,7 +994,7 @@
       "get": {
         "operationId": "renderSystemChart",
         "summary": "Render a system chart as an image",
-        "description": "Renders one chart of a system's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no system has that name or there is no history in the window.",
+        "description": "Renders one chart of a system's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no system has that name or there is no history in the window. Shows at most 50 factions, those with the highest latest influence, and says so in the subtitle when there were more.",
         "tags": [
           "Charts"
         ],
@@ -1044,6 +1054,16 @@
           },
           "500": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "503": {
+            "description": "Too many chart images are being drawn at once. Try again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -1097,6 +1117,16 @@
           },
           "500": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "503": {
+            "description": "Too many chart images are being drawn at once. Try again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -1288,8 +1318,7 @@
           "active_states",
           "pending_states",
           "recovering_states",
-          "conflicts",
-          "systems"
+          "conflicts"
         ],
         "properties": {
           "_id": {
@@ -1341,12 +1370,10 @@
               "$ref": "#/components/schemas/FactionConflict"
             }
           },
-          "systems": {
-            "type": "array",
-            "description": "Every system the faction was in at the time.",
-            "items": {
-              "$ref": "#/components/schemas/HistorySystemRef"
-            }
+          "left": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present on the entry recorded when the faction left the system (retreated or was removed from it), with influence 0, state `none` and no states. The faction's history in that system ends there, until it returns."
           }
         }
       },
@@ -1520,26 +1547,6 @@
           }
         },
         "unevaluatedProperties": false
-      },
-      "HistorySystemRef": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "system_id",
-          "name",
-          "name_lower"
-        ],
-        "properties": {
-          "system_id": {
-            "$ref": "#/components/schemas/ObjectId"
-          },
-          "name": {
-            "type": "string"
-          },
-          "name_lower": {
-            "type": "string"
-          }
-        }
       },
       "InGameIdMap": {
         "type": "object",

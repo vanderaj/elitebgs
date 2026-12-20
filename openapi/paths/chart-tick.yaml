@@ -23,4 +23,9 @@ get:
     "404": { $ref: ../components/responses/NotFound.yaml }
     "400": { $ref: ../components/responses/BadRequest.yaml }
     "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "503":
+      description: Too many chart images are being drawn at once. Try again shortly.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/Error.yaml }
     "500": { $ref: ../components/responses/ServerError.yaml }
