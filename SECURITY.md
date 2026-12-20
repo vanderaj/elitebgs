@@ -7,9 +7,7 @@ As this is a fork of the original version, which due to the API v5 is considered
 | Version | Supported          |
 | ------- | ------------------ |
 | 9.0.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :x:                |
-| < 4.0   | :x:                |
+| < 9.0   | :x:                |
 
 ## Reporting a Vulnerability
 
