@@ -16,38 +16,60 @@
 
 'use strict'
 
-// systemsRegex, factionsRegex, tickPositionsRegex and maxStatesConcurrentRegex are text placeholders inside
-// chart formatter functions. They are replaced in the serialized options before sending them to the export server.
-/* global systemsRegex, factionsRegex, tickPositionsRegex, maxStatesConcurrentRegex */
+// Chart images: the same charts as the website, drawn with Apache ECharts on the server from the
+// shared builders in shared/charts. SVG is drawn in-process; PNG (the default) is converted from
+// it with resvg. No export server.
 
 const express = require('express')
-const _ = require('lodash')
-const un_eval = require('un-eval')
-const moment = require('moment')
+const echarts = require('echarts')
 
-const processVars = require('../processVars')
-const { major: apiMajor } = require('../modules/openapi')
+const { major: apiMajor, validateQuery } = require('../modules/openapi')
 const FDevIDs = require('../fdevids')
-const highchartsTheme = require('../modules/highcharts/highChartsTheme')
 const { HttpError } = require('../modules/utilities/http_error')
-const { validateQuery } = require('../modules/openapi')
+const { svgToPng } = require('../modules/charts/png')
+// TypeScript with only erasable syntax: Node 26 loads it as it is
+const charts = require('../../shared/charts/index.ts')
 
-let router = express.Router()
+// With no canvas, ECharts estimates text widths, and the font resvg draws with is wider than
+// its guess: long faction names spilled past the edge. Measure generously instead (0.6 em per
+// character is wider than Roboto's average), so label room and truncation err on the safe side.
+echarts.setPlatformAPI({
+  measureText(text, font) {
+    const size = Number(/(\d+(?:\.\d+)?)px/.exec(font ?? '')?.[1] ?? 12)
+    return { width: String(text).length * size * 0.6 }
+  }
+})
+
+const router = express.Router()
 
 // Check the query string against the OpenAPI spec before doing any work
 router.use('/factions', validateQuery('renderFactionChart'))
 router.use('/systems', validateQuery('renderSystemChart'))
 router.use('/tick', validateQuery('renderTickChart'))
 
-// The chart routes fetch their data from this site's own public API, then send the
-// chart options to the Highcharts export server. Both calls time out instead of
-// hanging the request. (Querying the database directly comes with the ECharts rewrite.)
+// The data comes from this site's own public API, so the images show exactly what the API
+// serves. The call goes back to this very server, on the local address and port the request
+// arrived on (never the Host header, which the client controls), and times out instead of
+// hanging the request.
 const API_TIMEOUT_MS = 15000
-const EXPORT_TIMEOUT_MS = 30000
+const WIDTH = 1200
+const PNG_SCALE = 2
+// A faction in 1,000+ systems would get a line or row for each: unreadable, and big enough to
+// break the renderer. Images show the systems (or factions) with the highest latest influence.
+const MAX_SERIES = 50
+// Nothing within MAX_SERIES should come near this; it is a last guard for the renderer
+const MAX_HEIGHT = 6000
 
-/** GET JSON from `url` with query `qs` (undefined values skipped); throws on a non-2xx status. */
-async function getJson({ url, qs = {} }) {
-  const target = new URL(url)
+/** The base URL of this server as seen from itself: the request's local socket address. */
+function selfUrl(req) {
+  const { localAddress, localPort } = req.socket
+  const host = localAddress.includes(':') ? `[${localAddress}]` : localAddress
+  return `http://${host}:${localPort}`
+}
+
+/** GET JSON from this site's API at `path` with query `qs` (undefined values skipped); throws on a non-2xx status. */
+async function getApi(req, path, qs = {}) {
+  const target = new URL(`${selfUrl(req)}/api/ebgs/v${apiMajor}${path}`)
   for (const [key, value] of Object.entries(qs)) {
     if (value !== undefined) target.searchParams.append(key, value)
   }
@@ -55,1536 +77,173 @@ async function getJson({ url, qs = {} }) {
   if (!res.ok) {
     throw new Error(`${res.status} - ${await res.text()}`)
   }
-  return { statusCode: res.status, body: await res.json() }
+  return res.json()
 }
 
-/** POST `formData` fields as multipart to `url`; returns the headers and body as a Buffer. */
-async function postForm({ url, formData }) {
-  const form = new FormData()
-  for (const [key, value] of Object.entries(formData)) {
-    form.append(key, String(value))
-  }
-  const res = await fetch(url, { method: 'POST', body: form, signal: AbortSignal.timeout(EXPORT_TIMEOUT_MS) })
-  if (!res.ok) {
-    throw new Error(`${res.status} - ${await res.text()}`)
-  }
-  return { headers: Object.fromEntries(res.headers), body: Buffer.from(await res.arrayBuffer()) }
+const themeFor = (query) =>
+  query.theme === 'dark' ? charts.chartTheme(true, '#121212') : charts.chartTheme(false, '#FFFFFF')
+
+const nameOf = (kind) => (value) => FDevIDs[kind]?.[value]?.name ?? value
+
+const TITLES = {
+  influence: 'Influence',
+  state: 'State',
+  active: 'Active states',
+  pending: 'Pending states',
+  recovering: 'Recovering states',
+  happiness: 'Happiness'
 }
 
-router.get('/factions/influence', async (req, res, next) => {
-  try {
-    let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/factions`,
-      qs: {
-        name: req.query.name,
-        timeMin: req.query.timeMin,
-        timeMax: req.query.timeMax,
-        systemDetails: 'true'
-      }
-    }
-    let response = await getJson(requestOptions)
-    let responseObject = {}
-    if (response.statusCode === 200) {
-      responseObject = response.body
-      if (responseObject.total <= 0 || responseObject.length === 0) {
-        throw new HttpError(404, 'No data for this name and time window')
-      }
-    }
-    // Copied over from src\app\charts\faction-influence-chart.component.ts
-    const history = responseObject.docs[0].history
-    const allSystems = []
-    history.forEach((element) => {
-      if (allSystems.indexOf(element.system) === -1) {
-        allSystems.push(element.system)
-      }
-    })
-    const series = []
-    history.sort((a, b) => {
-      if (a.updated_at < b.updated_at) {
-        return -1
-      } else if (a.updated_at > b.updated_at) {
-        return 1
-      } else {
-        return 0
-      }
-    })
-    allSystems.forEach((system) => {
-      const data = []
-      let lastElement
-      history.forEach((element) => {
-        if (element.system === system) {
-          data.push([Date.parse(element.updated_at), Number.parseFloat((element.influence * 100).toFixed(2))])
-          lastElement = element
-        } else {
-          if (
-            element.systems.findIndex((systemElement) => {
-              return systemElement.name === system
-            }) === -1
-          ) {
-            data.push([Date.parse(element.updated_at), null])
-          }
-        }
-      })
-      const latestUpdate = responseObject.docs[0].faction_presence.find((findSystem) => {
-        return findSystem.system_name === system
-      })
-      if (latestUpdate) {
-        data.push([Date.parse(latestUpdate.updated_at), Number.parseFloat((lastElement.influence * 100).toFixed(2))])
-      }
-      series.push({
-        name: system,
-        data: data
-      })
-    })
-    let options = {
-      xAxis: {
-        type: 'datetime'
-      },
-      yAxis: {
-        title: {
-          text: 'Influence'
-        }
-      },
-      title: {
-        text: 'Influence Trend'
-      },
-      series: series,
-      exporting: {
-        enabled: true,
-        sourceWidth: 1200
-      }
-    }
-    let highchartsCurrentTheme = highchartsTheme.HighchartsLightTheme
-    if (req.query.theme === 'dark') {
-      highchartsCurrentTheme = highchartsTheme.HighchartsDarkTheme
-    }
-    let highchartsRequestOptions = {
-      url: `http://localhost:7801/`,
-      formData: {
-        options: JSON.stringify(options),
-        type: 'image/png',
-        filename: `${req.query.name}-${req.query.timeMin}-${req.query.timeMax}-infleunce`,
-        resources: JSON.stringify({
-          js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
-        }),
-        scale: 2
-      }
-    }
-    let imageResponse = await postForm(highchartsRequestOptions)
-    res.set('Content-Type', imageResponse.headers['content-type'])
-    res.set('Content-Disposition', imageResponse.headers['content-disposition'])
-    res.send(imageResponse.body)
-  } catch (err) {
-    next(err)
+const windowText = (timeMin, timeMax) =>
+  timeMin !== undefined && timeMax !== undefined
+    ? `${charts.formatUtc(Number(timeMin))} – ${charts.formatUtc(Number(timeMax))}`
+    : undefined
+
+/**
+ * Keep the records of the MAX_SERIES keys (systems or factions) with the highest latest influence.
+ *
+ * @template {{ updated_at: string, influence: number, left?: boolean }} T
+ * @param {T[]} records
+ * @param {(record: T) => string} keyOf
+ * @returns {{ records: T[], total: number, shown: number }}
+ */
+function limitSeries(records, keyOf) {
+  const latest = new Map()
+  for (const record of [...records].sort((a, b) => Date.parse(a.updated_at) - Date.parse(b.updated_at))) {
+    latest.set(keyOf(record), record.left ? 0 : record.influence)
   }
-})
+  const total = latest.size
+  if (total <= MAX_SERIES) return { records, total, shown: total }
+  const keep = new Set(
+    [...latest]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, MAX_SERIES)
+      .map(([key]) => key)
+  )
+  return { records: records.filter((r) => keep.has(keyOf(r))), total, shown: MAX_SERIES }
+}
 
-router.get('/factions/state', async (req, res, next) => {
-  try {
-    let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/factions`,
-      qs: {
-        name: req.query.name,
-        timeMin: req.query.timeMin,
-        timeMax: req.query.timeMax,
-        systemDetails: 'true'
-      }
-    }
-    let response = await getJson(requestOptions)
-    let responseObject = {}
-    if (response.statusCode === 200) {
-      responseObject = response.body
-      if (responseObject.total <= 0 || responseObject.length === 0) {
-        throw new HttpError(404, 'No data for this name and time window')
-      }
-    }
-    // Copied over from src\app\charts\faction-state-chart.component.ts
-    const history = responseObject.docs[0].history
-    const allSystems = []
-    history.forEach((record) => {
-      if (allSystems.indexOf(record.system) === -1) {
-        allSystems.push(record.system)
-      }
-    })
-    history.sort((a, b) => {
-      if (a.updated_at < b.updated_at) {
-        return -1
-      } else if (a.updated_at > b.updated_at) {
-        return 1
-      } else {
-        return 0
-      }
-    })
-    const series = []
-    const states = Object.keys(FDevIDs.state)
-      .filter((state) => {
-        return state !== 'null'
-      })
-      .map((state) => {
-        return [state, FDevIDs.state[state].name]
-      })
-    states.forEach((state) => {
-      const data = []
-      allSystems.forEach((system, index) => {
-        let previousState = ''
-        let timeBegin = 0
-        let timeEnd = 0
-        history.forEach((record) => {
-          if (record.system === system) {
-            if (previousState !== record.state) {
-              if (record.state === state[0]) {
-                timeBegin = Date.parse(record.updated_at)
-              }
-              if (previousState === state[0] && record.state !== state[0]) {
-                timeEnd = Date.parse(record.updated_at)
-                data.push({
-                  x: timeBegin,
-                  x2: timeEnd,
-                  y: index
-                })
-              }
-              previousState = record.state
-            }
-          }
-        })
-        if (previousState === state[0]) {
-          data.push({
-            x: timeBegin,
-            x2: Date.now(),
-            y: index
-          })
-        }
-      })
-      series.push({
-        name: state[1],
-        pointWidth: 20,
-        data: data
-      })
-    })
-    let options = {
-      chart: {
-        height: 130 + allSystems.length * 40,
-        type: 'xrange'
-      },
-      title: {
-        text: 'State Periods'
-      },
-      xAxis: {
-        type: 'datetime'
-      },
-      yAxis: {
-        title: {
-          text: 'Systems'
-        },
-        categories: allSystems,
-        reversed: true
-      },
-      plotOptions: {
-        xrange: {
-          borderRadius: 0,
-          borderWidth: 0,
-          grouping: false,
-          dataLabels: {
-            align: 'center',
-            enabled: true,
-            format: '{point.name}'
-          },
-          colorByPoint: false
-        }
-      },
-      tooltip: {
-        headerFormat: '<span style="font-size: 0.85em">{point.x} - {point.x2}</span><br/>',
-        pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.yCategory}</b><br/>'
-      },
-      series: series,
-      exporting: {
-        enabled: true,
-        sourceWidth: 1200
-      }
-    }
-    let highchartsCurrentTheme = highchartsTheme.HighchartsLightTheme
-    if (req.query.theme === 'dark') {
-      highchartsCurrentTheme = highchartsTheme.HighchartsDarkTheme
-    }
-    let highchartsRequestOptions = {
-      url: `http://localhost:7801/`,
-      formData: {
-        options: JSON.stringify(options),
-        type: 'image/png',
-        filename: `${req.query.name}-${req.query.timeMin}-${req.query.timeMax}-state`,
-        resources: JSON.stringify({
-          js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
-        }),
-        scale: 2
-      }
-    }
-    let imageResponse = await postForm(highchartsRequestOptions)
-    res.set('Content-Type', imageResponse.headers['content-type'])
-    res.set('Content-Disposition', imageResponse.headers['content-disposition'])
-    res.send(imageResponse.body)
-  } catch (err) {
-    next(err)
+/** Draw `option` and send it as SVG or PNG; `filename` is made safe for the header. */
+async function send(res, query, option, height, filename) {
+  if (height > MAX_HEIGHT) {
+    throw new HttpError(400, 'This chart would be too tall to draw: use a shorter time window')
   }
-})
-
-router.get('/factions/active', (req, res, next) => {
-  factionActivePendingRecovering(req, res, next, 'active')
-})
-
-router.get('/factions/pending', (req, res, next) => {
-  factionActivePendingRecovering(req, res, next, 'pending')
-})
-
-router.get('/factions/recovering', (req, res, next) => {
-  factionActivePendingRecovering(req, res, next, 'recovering')
-})
-
-let factionActivePendingRecovering = async (req, res, next, type) => {
+  const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width: WIDTH, height })
+  let svg
   try {
-    let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/factions`,
-      qs: {
-        name: req.query.name,
-        timeMin: req.query.timeMin,
-        timeMax: req.query.timeMax,
-        systemDetails: 'true'
-      }
-    }
-    let response = await getJson(requestOptions)
-    let responseObject = {}
-    if (response.statusCode === 200) {
-      responseObject = response.body
-      if (responseObject.total <= 0 || responseObject.length === 0) {
-        throw new HttpError(404, 'No data for this name and time window')
-      }
-    }
-    // Copied over from src\app\charts\faction-a-p-r-state-chart.component.ts
-    let stateType
-    let stateTitle
-    switch (type) {
-      case 'active':
-        stateType = 'active_states'
-        stateTitle = 'Active State'
-        break
-      case 'pending':
-        stateType = 'pending_states'
-        stateTitle = 'Pending State'
-        break
-      case 'recovering':
-        stateType = 'recovering_states'
-        stateTitle = 'Recovering State'
-        break
-      default:
-        stateType = 'pending_states'
-        stateTitle = 'Pending State'
-    }
-    const allTimeSystems = []
-    const allTimeStates = []
-    const maxStatesConcurrent = []
-    const systems = []
-    const history = responseObject.docs[0].history
-    history.forEach((record) => {
-      if (allTimeSystems.indexOf(record.system) === -1) {
-        allTimeSystems.push(record.system)
-      }
-    })
-    // eslint-disable-next-line no-unused-vars -- referenced inside serialized chart code; revisit with the un-eval removal
-    allTimeSystems.forEach((system, index) => {
-      const allStates = []
-      let maxStates = 0
-      history.forEach((record, recordIndex, records) => {
-        if (record.system === system && record[stateType]) {
-          if (record[stateType].length === 0) {
-            records[recordIndex][stateType].push({
-              state: 'none',
-              trend: 0
-            })
-          }
-          record[stateType].forEach((recordState) => {
-            if (allStates.indexOf(recordState.state) === -1) {
-              allStates.push(recordState.state)
-            }
-          })
-          maxStates = record[stateType].length > maxStates ? record[stateType].length : maxStates
-        }
-      })
-      allTimeStates.push(allStates)
-      if (maxStates === 0) {
-        maxStates = 1
-      }
-      maxStatesConcurrent.push(maxStates)
-    })
-    history.sort((a, b) => {
-      if (a.updated_at < b.updated_at) {
-        return -1
-      } else if (a.updated_at > b.updated_at) {
-        return 1
-      } else {
-        return 0
-      }
-    })
-    // const series: XRangeChartSeriesOptions[] = [];
-    const series = []
-    const states = Object.keys(FDevIDs.state)
-      .filter((state) => {
-        return state !== 'null'
-      })
-      .map((state) => {
-        return [state, FDevIDs.state[state].name]
-      })
-    const data = {}
-    states.forEach((state) => {
-      data[state[0]] = []
-    })
-    allTimeSystems.forEach((system, index) => {
-      systems.push(system)
-      const previousStates = new Array(maxStatesConcurrent[index])
-      const tempBegin = new Array(maxStatesConcurrent[index])
-      history
-        .filter((record) => {
-          return record.system === system
-        })
-        .forEach((record) => {
-          if (
-            record[stateType] &&
-            !_.isEqual(
-              record[stateType].map((recordState) => {
-                return recordState.state
-              }),
-              previousStates
-            )
-          ) {
-            const statesStarting = _.pull(
-              _.difference(
-                record[stateType].map((recordState) => {
-                  return recordState.state
-                }),
-                previousStates
-              ),
-              undefined,
-              null
-            )
-            const statesEnding = _.pull(
-              _.difference(
-                previousStates,
-                record[stateType].map((recordState) => {
-                  return recordState.state
-                })
-              ),
-              undefined,
-              null
-            )
-            statesEnding.forEach((state) => {
-              const previousStateIndex = previousStates.indexOf(state)
-              data[state].push({
-                x: tempBegin[previousStateIndex],
-                x2: Date.parse(record.updated_at),
-                y: _.sum(maxStatesConcurrent.slice(0, index)) + previousStateIndex,
-                faction: system
-              })
-              previousStates[previousStateIndex] = null
-            })
-            statesStarting.forEach((state) => {
-              for (let i = 0; i < previousStates.length; i++) {
-                if (!previousStates[i]) {
-                  previousStates[i] = state
-                  tempBegin[i] = Date.parse(record.updated_at)
-                  break
-                }
-              }
-            })
-          }
-        })
-      previousStates.forEach((state, previousStateIndex) => {
-        if (state) {
-          data[state].push({
-            x: tempBegin[previousStateIndex],
-            x2: Date.now(),
-            y: _.sum(maxStatesConcurrent.slice(0, index)) + previousStateIndex,
-            faction: system
-          })
-          previousStates[previousStateIndex] = null
-        }
-      })
-    })
-    states.forEach((state) => {
-      series.push({
-        name: state[1],
-        pointWidth: 20,
-        data: data[state[0]]
-      })
-    })
-    const tickPositions = [-1]
-    for (let i = 0; i < maxStatesConcurrent.length; i++) {
-      tickPositions.push(tickPositions[i] + maxStatesConcurrent[i])
-    }
-    let options = {
-      chart: {
-        height: 130 + _.sum(maxStatesConcurrent) * 40,
-        type: 'xrange',
-        events: {
-          render: function () {
-            var tickAbsolutePositions = this.yAxis[0].tickPositions.map(function (tickPosition) {
-              return +this.yAxis[0].ticks[tickPosition.toString()].gridLine.d.split(' ')[2]
-            }, this)
-            tickAbsolutePositions = [+this.yAxis[0].ticks['-1'].gridLine.d.split(' ')[2]].concat(tickAbsolutePositions)
-            var labelPositions = []
-            for (var i = 1; i < tickAbsolutePositions.length; i++) {
-              labelPositions.push((tickAbsolutePositions[i] + tickAbsolutePositions[i - 1]) / 2)
-            }
+    chart.setOption(option)
+    svg = chart.renderToSVGString()
+  } finally {
+    chart.dispose()
+  }
+  const safeName = String(filename)
+    .replace(/[^\w.-]+/g, '_')
+    .slice(0, 150)
+  if (query.format === 'svg') {
+    res.set('Content-Type', 'image/svg+xml; charset=utf-8')
+    // Opened directly, an SVG is a document on this origin: let it run nothing and load nothing
+    res.set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox")
+    res.set('X-Content-Type-Options', 'nosniff')
+    res.set('Content-Disposition', `inline; filename="${safeName}.svg"`)
+    return res.send(svg)
+  }
+  const png = await svgToPng(svg, WIDTH * PNG_SCALE)
+  res.set('Content-Type', 'image/png')
+  res.set('Content-Disposition', `inline; filename="${safeName}.png"`)
+  res.send(png)
+}
 
-            systemsRegex.forEach(function (system, index) {
-              this.yAxis[0].labelGroup.element.childNodes[index].attributes.y.nodeValue =
-                labelPositions[index] +
-                parseFloat(this.yAxis[0].labelGroup.element.childNodes[index].style['font-size']) / 2
-            }, this)
-          }
-        }
-      },
-      title: {
-        text: `${stateTitle} Periods`
-      },
-      xAxis: {
-        type: 'datetime'
-      },
-      yAxis: {
-        title: {
-          text: 'Systems'
-        },
-        categories: systems,
-        tickPositioner: function () {
-          return tickPositionsRegex
-        },
-        startOnTick: false,
-        reversed: true,
-        labels: {
-          formatter: function () {
-            var chart = this.chart
-            var axis = this.axis
-            var label
+/** A faction's or system's history from the API, or 404 when there is none. */
+async function history(req, kind, query) {
+  const qs = { name: query.name, timeMin: query.timeMin, timeMax: query.timeMax }
+  const page =
+    kind === 'factions'
+      ? await getApi(req, '/factions', qs)
+      : await getApi(req, '/systems', { ...qs, factionDetails: 'true', factionHistory: 'true' })
+  const doc = page.docs?.[0]
+  if (!doc) {
+    throw new HttpError(404, 'No data for this name and time window')
+  }
+  return doc
+}
 
-            if (!chart.yaxisLabelIndex) {
-              chart.yaxisLabelIndex = 0
-            }
-            if (this.value !== -1) {
-              label = axis.categories[chart.yaxisLabelIndex]
-              chart.yaxisLabelIndex++
-
-              if (chart.yaxisLabelIndex === maxStatesConcurrentRegex.length) {
-                chart.yaxisLabelIndex = 0
-              }
-
-              return label
-            }
-          }
-        }
-      },
-      plotOptions: {
-        xrange: {
-          borderRadius: 0,
-          borderWidth: 0,
-          grouping: false,
-          dataLabels: {
-            align: 'center',
-            enabled: true,
-            format: '{point.name}'
-          },
-          colorByPoint: false
-        }
-      },
-      tooltip: {
-        headerFormat: '<span style="font-size: 0.85em">{point.x} - {point.x2}</span><br/>',
-        pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.faction}</b><br/>'
-      },
-      series: series,
-      exporting: {
-        enabled: true,
-        sourceWidth: 1200
-      }
+const entityChart = (kind) => async (req, res, next) => {
+  try {
+    const chart = req.params.chart
+    // The spec lists the chart names; anything else is not a route
+    if (!Object.hasOwn(TITLES, chart)) return next()
+    const isSystem = kind === 'systems'
+    const fetched = await history(req, kind, req.query)
+    // Rows and lines are factions in a system's charts, systems in a faction's
+    const field = isSystem ? 'faction_history' : 'history'
+    const limited = limitSeries(fetched[field] ?? [], (r) => (isSystem ? r.faction_name : r.system))
+    const doc = { ...fetched, [field]: limited.records }
+    const noun = isSystem ? 'factions' : 'systems'
+    const subtext = [
+      windowText(req.query.timeMin, req.query.timeMax),
+      limited.shown < limited.total
+        ? `The ${limited.shown} of ${limited.total} ${noun} with the highest influence`
+        : undefined
+    ]
+      .filter(Boolean)
+      .join(' · ')
+    const options = {
+      theme: themeFor(req.query),
+      width: WIDTH,
+      title: { text: `${doc.name}: ${TITLES[chart]}`, subtext: subtext || undefined }
     }
-    let highchartsCurrentTheme = highchartsTheme.HighchartsLightTheme
-    if (req.query.theme === 'dark') {
-      highchartsCurrentTheme = highchartsTheme.HighchartsDarkTheme
+    const filename = `${doc.name}-${req.query.timeMin}-${req.query.timeMax}-${chart}`
+    if (chart === 'influence') {
+      const lines = isSystem ? charts.systemInfluence(doc) : charts.factionInfluence(doc)
+      const height =
+        600 +
+        charts.legendExtra(
+          lines.map((line) => line.name),
+          options
+        )
+      return await send(res, req.query, charts.influenceOption(lines, options), height, filename)
     }
-    let highchartsRequestOptions = {
-      url: `http://localhost:7801/`,
-      formData: {
-        options: un_eval(options)
-          .replace('systemsRegex', JSON.stringify(systems))
-          .replace('tickPositionsRegex', JSON.stringify(tickPositions))
-          .replace('maxStatesConcurrentRegex', JSON.stringify(maxStatesConcurrent)),
-        type: 'image/png',
-        filename: `${req.query.name}-${req.query.timeMin}-${req.query.timeMax}-${stateType}`,
-        resources: JSON.stringify({
-          js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
-        }),
-        scale: 2
-      }
-    }
-    let imageResponse = await postForm(highchartsRequestOptions)
-    res.set('Content-Type', imageResponse.headers['content-type'])
-    res.set('Content-Disposition', imageResponse.headers['content-disposition'])
-    res.send(imageResponse.body)
+    const now = Date.now()
+    const timeline = isSystem ? charts.systemTimeline(doc, chart, now) : charts.factionTimeline(doc, chart, now)
+    const label = module.exports.labelFor(chart)
+    const height =
+      charts.timelineHeight(timeline) +
+      charts.TITLE_HEIGHT +
+      charts.legendExtra(charts.timelineLegend(timeline, label), options)
+    await send(res, req.query, charts.timelineOption(timeline, label, options), height, filename)
   } catch (err) {
     next(err)
   }
 }
 
-router.get('/factions/happiness', async (req, res, next) => {
-  try {
-    let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/factions`,
-      qs: {
-        name: req.query.name,
-        timeMin: req.query.timeMin,
-        timeMax: req.query.timeMax,
-        systemDetails: 'true'
-      }
-    }
-    let response = await getJson(requestOptions)
-    let responseObject = {}
-    if (response.statusCode === 200) {
-      responseObject = response.body
-      if (responseObject.total <= 0 || responseObject.length === 0) {
-        throw new HttpError(404, 'No data for this name and time window')
-      }
-    }
-    // Copied over from src\app\charts\faction-happiness-chart.component.ts
-    const history = responseObject.docs[0].history
-    const allSystems = []
-    history.forEach((record) => {
-      if (allSystems.indexOf(record.system) === -1) {
-        allSystems.push(record.system)
-      }
-    })
-    history.sort((a, b) => {
-      if (a.updated_at < b.updated_at) {
-        return -1
-      } else if (a.updated_at > b.updated_at) {
-        return 1
-      } else {
-        return 0
-      }
-    })
-    const series = []
-    const happiness = Object.keys(FDevIDs.happiness).map((happiness) => {
-      return [happiness, FDevIDs.happiness[happiness].name]
-    })
-    happiness.forEach((happiness) => {
-      const data = []
-      allSystems.forEach((system, index) => {
-        let previousHappiness = ''
-        let timeBegin = 0
-        let timeEnd = 0
-        history.forEach((record) => {
-          if (record.system === system) {
-            if (previousHappiness !== record.happiness) {
-              if (record.happiness === happiness[0]) {
-                timeBegin = Date.parse(record.updated_at)
-              }
-              if (previousHappiness === happiness[0] && record.happiness !== happiness[0]) {
-                timeEnd = Date.parse(record.updated_at)
-                data.push({
-                  x: timeBegin,
-                  x2: timeEnd,
-                  y: index
-                })
-              }
-              previousHappiness = record.happiness
-            }
-          }
-        })
-        if (previousHappiness === happiness[0]) {
-          data.push({
-            x: timeBegin,
-            x2: Date.now(),
-            y: index
-          })
-        }
-      })
-      series.push({
-        name: happiness[1],
-        pointWidth: 20,
-        data: data
-      })
-    })
-    let options = {
-      chart: {
-        height: 130 + allSystems.length * 40,
-        type: 'xrange'
-      },
-      title: {
-        text: 'Happiness Periods'
-      },
-      xAxis: {
-        type: 'datetime'
-      },
-      yAxis: {
-        title: {
-          text: 'Systems'
-        },
-        categories: allSystems,
-        reversed: true
-      },
-      plotOptions: {
-        xrange: {
-          borderRadius: 0,
-          borderWidth: 0,
-          grouping: false,
-          dataLabels: {
-            align: 'center',
-            enabled: true,
-            format: '{point.name}'
-          },
-          colorByPoint: false
-        }
-      },
-      tooltip: {
-        headerFormat: '<span style="font-size: 0.85em">{point.x} - {point.x2}</span><br/>',
-        pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.yCategory}</b><br/>'
-      },
-      series: series,
-      exporting: {
-        enabled: true,
-        sourceWidth: 1200
-      }
-    }
-    let highchartsCurrentTheme = highchartsTheme.HighchartsLightTheme
-    if (req.query.theme === 'dark') {
-      highchartsCurrentTheme = highchartsTheme.HighchartsDarkTheme
-    }
-    let highchartsRequestOptions = {
-      url: `http://localhost:7801/`,
-      formData: {
-        options: JSON.stringify(options),
-        type: 'image/png',
-        filename: `${req.query.name}-${req.query.timeMin}-${req.query.timeMax}-happiness`,
-        resources: JSON.stringify({
-          js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
-        }),
-        scale: 2
-      }
-    }
-    let imageResponse = await postForm(highchartsRequestOptions)
-    res.set('Content-Type', imageResponse.headers['content-type'])
-    res.set('Content-Disposition', imageResponse.headers['content-disposition'])
-    res.send(imageResponse.body)
-  } catch (err) {
-    next(err)
-  }
-})
-
-router.get('/systems/influence', async (req, res, next) => {
-  try {
-    let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/systems`,
-      qs: {
-        name: req.query.name,
-        timeMin: req.query.timeMin,
-        timeMax: req.query.timeMax,
-        factionDetails: 'true',
-        factionHistory: 'true'
-      }
-    }
-    let response = await getJson(requestOptions)
-    let responseObject = {}
-    if (response.statusCode === 200) {
-      responseObject = response.body
-      if (responseObject.total <= 0 || responseObject.length === 0) {
-        throw new HttpError(404, 'No data for this name and time window')
-      }
-    }
-    // Copied over from src\app\charts\system-influence-chart.component.ts
-    const factionHistory = responseObject.docs[0].faction_history
-    const history = responseObject.docs[0].history
-    const allTimeFactions = []
-    factionHistory.forEach((record) => {
-      if (allTimeFactions.indexOf(record.faction_name) === -1) {
-        allTimeFactions.push(record.faction_name)
-      }
-    })
-    factionHistory.sort((a, b) => {
-      if (a.updated_at < b.updated_at) {
-        return -1
-      } else if (a.updated_at > b.updated_at) {
-        return 1
-      } else {
-        return 0
-      }
-    })
-    const series = []
-    allTimeFactions.forEach((faction) => {
-      const data = []
-      let lastRecord
-      factionHistory.forEach((record) => {
-        if (record.faction_name === faction) {
-          data.push([Date.parse(record.updated_at), Number.parseFloat((record.influence * 100).toFixed(2))])
-          lastRecord = record
-        } else {
-          const indexInSystem = history.findIndex((element) => {
-            return element.updated_at === record.updated_at
-          })
-          if (
-            indexInSystem !== -1 &&
-            history[indexInSystem].factions.findIndex((element) => {
-              return element.name_lower === faction.toLowerCase()
-            }) === -1
-          ) {
-            data.push([Date.parse(record.updated_at), null])
-          }
-        }
-      })
-      const latestUpdate = responseObject.docs[0].factions.find((findFaction) => {
-        return findFaction.name === faction
-      })
-      if (latestUpdate) {
-        data.push([
-          Date.parse(latestUpdate.faction_details.faction_presence.updated_at),
-          Number.parseFloat((lastRecord.influence * 100).toFixed(2))
-        ])
-      }
-      series.push({
-        name: faction,
-        data: data
-      })
-    })
-    let options = {
-      xAxis: {
-        type: 'datetime'
-      },
-      yAxis: {
-        title: {
-          text: 'Influence'
-        }
-      },
-      title: {
-        text: 'Influence Trend'
-      },
-      series: series,
-      exporting: {
-        enabled: true,
-        sourceWidth: 1200
-      }
-    }
-    let highchartsCurrentTheme = highchartsTheme.HighchartsLightTheme
-    if (req.query.theme === 'dark') {
-      highchartsCurrentTheme = highchartsTheme.HighchartsDarkTheme
-    }
-    let highchartsRequestOptions = {
-      url: `http://localhost:7801/`,
-      formData: {
-        options: JSON.stringify(options),
-        type: 'image/png',
-        filename: `${req.query.name}-${req.query.timeMin}-${req.query.timeMax}-infleunce`,
-        resources: JSON.stringify({
-          js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
-        }),
-        scale: 2
-      }
-    }
-    let imageResponse = await postForm(highchartsRequestOptions)
-    res.set('Content-Type', imageResponse.headers['content-type'])
-    res.set('Content-Disposition', imageResponse.headers['content-disposition'])
-    res.send(imageResponse.body)
-  } catch (err) {
-    next(err)
-  }
-})
-
-router.get('/systems/state', async (req, res, next) => {
-  try {
-    let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/systems`,
-      qs: {
-        name: req.query.name,
-        timeMin: req.query.timeMin,
-        timeMax: req.query.timeMax,
-        factionDetails: 'true',
-        factionHistory: 'true'
-      }
-    }
-    let response = await getJson(requestOptions)
-    let responseObject = {}
-    if (response.statusCode === 200) {
-      responseObject = response.body
-      if (responseObject.total <= 0 || responseObject.length === 0) {
-        throw new HttpError(404, 'No data for this name and time window')
-      }
-    }
-    // Copied over from src\app\charts\system-state-chart.component.ts
-    const factionHistory = responseObject.docs[0].faction_history
-    const allTimeFactions = []
-    factionHistory.forEach((record) => {
-      if (allTimeFactions.indexOf(record.faction_name) === -1) {
-        allTimeFactions.push(record.faction_name)
-      }
-    })
-    factionHistory.sort((a, b) => {
-      if (a.updated_at < b.updated_at) {
-        return -1
-      } else if (a.updated_at > b.updated_at) {
-        return 1
-      } else {
-        return 0
-      }
-    })
-    const series = []
-    const states = Object.keys(FDevIDs.state)
-      .filter((state) => {
-        return state !== 'null'
-      })
-      .map((state) => {
-        return [state, FDevIDs.state[state].name]
-      })
-    states.forEach((state) => {
-      const data = []
-      allTimeFactions.forEach((faction, index) => {
-        let previousState = ''
-        let timeBegin = 0
-        let timeEnd = 0
-        factionHistory.forEach((record) => {
-          if (record.faction_name === faction) {
-            if (previousState !== record.state) {
-              if (record.state === state[0]) {
-                timeBegin = Date.parse(record.updated_at)
-              }
-              if (previousState === state[0] && record.state !== state[0]) {
-                timeEnd = Date.parse(record.updated_at)
-                data.push({
-                  x: timeBegin,
-                  x2: timeEnd,
-                  y: index
-                })
-              }
-              previousState = record.state
-            }
-          }
-        })
-        if (previousState === state[0]) {
-          data.push({
-            x: timeBegin,
-            x2: Date.now(),
-            y: index
-          })
-        }
-      })
-      series.push({
-        name: state[1],
-        pointWidth: 20,
-        data: data
-      })
-    })
-    let options = {
-      chart: {
-        height: 130 + allTimeFactions.length * 40,
-        type: 'xrange'
-      },
-      title: {
-        text: 'State Periods'
-      },
-      xAxis: {
-        type: 'datetime'
-      },
-      yAxis: {
-        title: {
-          text: 'Factions'
-        },
-        categories: allTimeFactions,
-        reversed: true
-      },
-      plotOptions: {
-        xrange: {
-          borderRadius: 0,
-          borderWidth: 0,
-          grouping: false,
-          dataLabels: {
-            align: 'center',
-            enabled: true,
-            format: '{point.name}'
-          },
-          colorByPoint: false
-        }
-      },
-      tooltip: {
-        headerFormat: '<span style="font-size: 0.85em">{point.x} - {point.x2}</span><br/>',
-        pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.yCategory}</b><br/>'
-      },
-      series: series,
-      exporting: {
-        enabled: true,
-        sourceWidth: 1200
-      }
-    }
-    let highchartsCurrentTheme = highchartsTheme.HighchartsLightTheme
-    if (req.query.theme === 'dark') {
-      highchartsCurrentTheme = highchartsTheme.HighchartsDarkTheme
-    }
-    let highchartsRequestOptions = {
-      url: `http://localhost:7801/`,
-      formData: {
-        options: JSON.stringify(options),
-        type: 'image/png',
-        filename: `${req.query.name}-${req.query.timeMin}-${req.query.timeMax}-state`,
-        resources: JSON.stringify({
-          js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
-        }),
-        scale: 2
-      }
-    }
-    let imageResponse = await postForm(highchartsRequestOptions)
-    res.set('Content-Type', imageResponse.headers['content-type'])
-    res.set('Content-Disposition', imageResponse.headers['content-disposition'])
-    res.send(imageResponse.body)
-  } catch (err) {
-    next(err)
-  }
-})
-
-router.get('/systems/active', (req, res, next) => {
-  systemActivePendingRecovering(req, res, next, 'active')
-})
-
-router.get('/systems/pending', (req, res, next) => {
-  systemActivePendingRecovering(req, res, next, 'pending')
-})
-
-router.get('/systems/recovering', (req, res, next) => {
-  systemActivePendingRecovering(req, res, next, 'recovering')
-})
-
-let systemActivePendingRecovering = async (req, res, next, type) => {
-  try {
-    let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/systems`,
-      qs: {
-        name: req.query.name,
-        timeMin: req.query.timeMin,
-        timeMax: req.query.timeMax,
-        factionDetails: 'true',
-        factionHistory: 'true'
-      }
-    }
-    let response = await getJson(requestOptions)
-    let responseObject = {}
-    if (response.statusCode === 200) {
-      responseObject = response.body
-      if (responseObject.total <= 0 || responseObject.length === 0) {
-        throw new HttpError(404, 'No data for this name and time window')
-      }
-    }
-    // Copied over from src\app\charts\system-a-p-r-state-chart.component.ts
-    let stateType
-    let stateTitle
-    switch (type) {
-      case 'active':
-        stateType = 'active_states'
-        stateTitle = 'Active State'
-        break
-      case 'pending':
-        stateType = 'pending_states'
-        stateTitle = 'Pending State'
-        break
-      case 'recovering':
-        stateType = 'recovering_states'
-        stateTitle = 'Recovering State'
-        break
-      default:
-        stateType = 'pending_states'
-        stateTitle = 'Pending State'
-    }
-    const allTimeFactions = []
-    const allTimeStates = []
-    const maxStatesConcurrent = []
-    const factions = []
-    const factionHistory = responseObject.docs[0].faction_history
-    factionHistory.forEach((record) => {
-      if (allTimeFactions.indexOf(record.faction_name) === -1) {
-        allTimeFactions.push(record.faction_name)
-      }
-    })
-    // eslint-disable-next-line no-unused-vars -- referenced inside serialized chart code; revisit with the un-eval removal
-    allTimeFactions.forEach((faction, index) => {
-      const allStates = []
-      let maxStates = 0
-      factionHistory.forEach((record, recordIndex, records) => {
-        if (record.faction_name === faction) {
-          if (record[stateType].length === 0) {
-            records[recordIndex][stateType].push({
-              state: 'none',
-              trend: 0
-            })
-          }
-          record[stateType].forEach((recordState) => {
-            if (allStates.indexOf(recordState.state) === -1) {
-              allStates.push(recordState.state)
-            }
-          })
-          maxStates = record[stateType].length > maxStates ? record[stateType].length : maxStates
-        }
-      })
-      allTimeStates.push(allStates)
-      if (maxStates === 0) {
-        maxStates = 1
-      }
-      maxStatesConcurrent.push(maxStates)
-    })
-    factionHistory.sort((a, b) => {
-      if (a.updated_at < b.updated_at) {
-        return -1
-      } else if (a.updated_at > b.updated_at) {
-        return 1
-      } else {
-        return 0
-      }
-    })
-    // const series: XRangeChartSeriesOptions[] = [];
-    const series = []
-    const states = Object.keys(FDevIDs.state)
-      .filter((state) => {
-        return state !== 'null'
-      })
-      .map((state) => {
-        return [state, FDevIDs.state[state].name]
-      })
-    const data = {}
-    states.forEach((state) => {
-      data[state[0]] = []
-    })
-    allTimeFactions.forEach((faction, index) => {
-      factions.push(faction)
-      const previousStates = new Array(maxStatesConcurrent[index])
-      const tempBegin = new Array(maxStatesConcurrent[index])
-      factionHistory
-        .filter((record) => {
-          return record.faction_name === faction
-        })
-        .forEach((record) => {
-          if (
-            record[stateType] &&
-            !_.isEqual(
-              record[stateType].map((recordState) => {
-                return recordState.state
-              }),
-              previousStates
-            )
-          ) {
-            const statesStarting = _.pull(
-              _.difference(
-                record[stateType].map((recordState) => {
-                  return recordState.state
-                }),
-                previousStates
-              ),
-              undefined,
-              null
-            )
-            const statesEnding = _.pull(
-              _.difference(
-                previousStates,
-                record[stateType].map((recordState) => {
-                  return recordState.state
-                })
-              ),
-              undefined,
-              null
-            )
-            statesEnding.forEach((state) => {
-              const previousStateIndex = previousStates.indexOf(state)
-              data[state].push({
-                x: tempBegin[previousStateIndex],
-                x2: Date.parse(record.updated_at),
-                y: _.sum(maxStatesConcurrent.slice(0, index)) + previousStateIndex,
-                faction: faction
-              })
-              previousStates[previousStateIndex] = null
-            })
-            statesStarting.forEach((state) => {
-              for (let i = 0; i < previousStates.length; i++) {
-                if (!previousStates[i]) {
-                  previousStates[i] = state
-                  tempBegin[i] = Date.parse(record.updated_at)
-                  break
-                }
-              }
-            })
-          }
-        })
-      previousStates.forEach((state, previousStateIndex) => {
-        if (state) {
-          data[state].push({
-            x: tempBegin[previousStateIndex],
-            x2: Date.now(),
-            y: _.sum(maxStatesConcurrent.slice(0, index)) + previousStateIndex,
-            faction: faction
-          })
-          previousStates[previousStateIndex] = null
-        }
-      })
-    })
-    states.forEach((state) => {
-      series.push({
-        name: state[1],
-        pointWidth: 20,
-        data: data[state[0]]
-      })
-    })
-    const tickPositions = [-1]
-    for (let i = 0; i < maxStatesConcurrent.length; i++) {
-      tickPositions.push(tickPositions[i] + maxStatesConcurrent[i])
-    }
-    let options = {
-      chart: {
-        height: 130 + _.sum(maxStatesConcurrent) * 40,
-        type: 'xrange',
-        events: {
-          render: function () {
-            var tickAbsolutePositions = this.yAxis[0].tickPositions.map(function (tickPosition) {
-              return +this.yAxis[0].ticks[tickPosition.toString()].gridLine.d.split(' ')[2]
-            }, this)
-            tickAbsolutePositions = [+this.yAxis[0].ticks['-1'].gridLine.d.split(' ')[2]].concat(tickAbsolutePositions)
-            var labelPositions = []
-            for (var i = 1; i < tickAbsolutePositions.length; i++) {
-              labelPositions.push((tickAbsolutePositions[i] + tickAbsolutePositions[i - 1]) / 2)
-            }
-
-            factionsRegex.forEach(function (faction, index) {
-              this.yAxis[0].labelGroup.element.childNodes[index].attributes.y.nodeValue =
-                labelPositions[index] +
-                parseFloat(this.yAxis[0].labelGroup.element.childNodes[index].style['font-size']) / 2
-            }, this)
-          }
-        }
-      },
-      title: {
-        text: `${stateTitle} Periods`
-      },
-      xAxis: {
-        type: 'datetime'
-      },
-      yAxis: {
-        title: {
-          text: 'Factions'
-        },
-        categories: factions,
-        tickPositioner: function () {
-          return tickPositionsRegex
-        },
-        startOnTick: false,
-        reversed: true,
-        labels: {
-          formatter: function () {
-            var chart = this.chart
-            var axis = this.axis
-            var label
-
-            if (!chart.yaxisLabelIndex) {
-              chart.yaxisLabelIndex = 0
-            }
-            if (this.value !== -1) {
-              label = axis.categories[chart.yaxisLabelIndex]
-              chart.yaxisLabelIndex++
-
-              if (chart.yaxisLabelIndex === maxStatesConcurrentRegex.length) {
-                chart.yaxisLabelIndex = 0
-              }
-
-              return label
-            }
-          }
-        }
-      },
-      plotOptions: {
-        xrange: {
-          borderRadius: 0,
-          borderWidth: 0,
-          grouping: false,
-          dataLabels: {
-            align: 'center',
-            enabled: true,
-            format: '{point.name}'
-          },
-          colorByPoint: false
-        }
-      },
-      tooltip: {
-        headerFormat: '<span style="font-size: 0.85em">{point.x} - {point.x2}</span><br/>',
-        pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.faction}</b><br/>'
-      },
-      series: series,
-      exporting: {
-        enabled: true,
-        sourceWidth: 1200
-      }
-    }
-    let highchartsCurrentTheme = highchartsTheme.HighchartsLightTheme
-    if (req.query.theme === 'dark') {
-      highchartsCurrentTheme = highchartsTheme.HighchartsDarkTheme
-    }
-    let highchartsRequestOptions = {
-      url: `http://localhost:7801/`,
-      formData: {
-        options: un_eval(options)
-          .replace('factionsRegex', JSON.stringify(factions))
-          .replace('tickPositionsRegex', JSON.stringify(tickPositions))
-          .replace('maxStatesConcurrentRegex', JSON.stringify(maxStatesConcurrent)),
-        type: 'image/png',
-        filename: `${req.query.name}-${req.query.timeMin}-${req.query.timeMax}-${stateType}`,
-        resources: JSON.stringify({
-          js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
-        }),
-        scale: 2
-      }
-    }
-    let imageResponse = await postForm(highchartsRequestOptions)
-    res.set('Content-Type', imageResponse.headers['content-type'])
-    res.set('Content-Disposition', imageResponse.headers['content-disposition'])
-    res.send(imageResponse.body)
-  } catch (err) {
-    next(err)
-  }
-}
-
-router.get('/systems/happiness', async (req, res, next) => {
-  try {
-    let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/systems`,
-      qs: {
-        name: req.query.name,
-        timeMin: req.query.timeMin,
-        timeMax: req.query.timeMax,
-        factionDetails: 'true',
-        factionHistory: 'true'
-      }
-    }
-    let response = await getJson(requestOptions)
-    let responseObject = {}
-    if (response.statusCode === 200) {
-      responseObject = response.body
-      if (responseObject.total <= 0 || responseObject.length === 0) {
-        throw new HttpError(404, 'No data for this name and time window')
-      }
-    }
-    // Copied over from src\app\charts\system-happiness-chart.component.ts
-    const factionHistory = responseObject.docs[0].faction_history
-    const allTimeFactions = []
-    factionHistory.forEach((record) => {
-      if (allTimeFactions.indexOf(record.faction_name) === -1) {
-        allTimeFactions.push(record.faction_name)
-      }
-    })
-    factionHistory.sort((a, b) => {
-      if (a.updated_at < b.updated_at) {
-        return -1
-      } else if (a.updated_at > b.updated_at) {
-        return 1
-      } else {
-        return 0
-      }
-    })
-    const series = []
-    const happiness = Object.keys(FDevIDs.happiness).map((happiness) => {
-      return [happiness, FDevIDs.happiness[happiness].name]
-    })
-    happiness.forEach((happiness) => {
-      const data = []
-      allTimeFactions.forEach((faction, index) => {
-        let previousHappiness = ''
-        let timeBegin = 0
-        let timeEnd = 0
-        factionHistory.forEach((record) => {
-          if (record.faction_name === faction) {
-            if (previousHappiness !== record.happiness) {
-              if (record.happiness === happiness[0]) {
-                timeBegin = Date.parse(record.updated_at)
-              }
-              if (previousHappiness === happiness[0] && record.happiness !== happiness[0]) {
-                timeEnd = Date.parse(record.updated_at)
-                data.push({
-                  x: timeBegin,
-                  x2: timeEnd,
-                  y: index
-                })
-              }
-              previousHappiness = record.happiness
-            }
-          }
-        })
-        if (previousHappiness === happiness[0]) {
-          data.push({
-            x: timeBegin,
-            x2: Date.now(),
-            y: index
-          })
-        }
-      })
-      series.push({
-        name: happiness[1],
-        pointWidth: 20,
-        data: data
-      })
-    })
-    let options = {
-      chart: {
-        height: 130 + allTimeFactions.length * 40,
-        type: 'xrange'
-      },
-      title: {
-        text: 'Happiness Periods'
-      },
-      xAxis: {
-        type: 'datetime'
-      },
-      yAxis: {
-        title: {
-          text: 'Factions'
-        },
-        categories: allTimeFactions,
-        reversed: true
-      },
-      plotOptions: {
-        xrange: {
-          borderRadius: 0,
-          borderWidth: 0,
-          grouping: false,
-          dataLabels: {
-            align: 'center',
-            enabled: true,
-            format: '{point.name}'
-          },
-          colorByPoint: false
-        }
-      },
-      tooltip: {
-        headerFormat: '<span style="font-size: 0.85em">{point.x} - {point.x2}</span><br/>',
-        pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.yCategory}</b><br/>'
-      },
-      series: series,
-      exporting: {
-        enabled: true,
-        sourceWidth: 1200
-      }
-    }
-    let highchartsCurrentTheme = highchartsTheme.HighchartsLightTheme
-    if (req.query.theme === 'dark') {
-      highchartsCurrentTheme = highchartsTheme.HighchartsDarkTheme
-    }
-    let highchartsRequestOptions = {
-      url: `http://localhost:7801/`,
-      formData: {
-        options: JSON.stringify(options),
-        type: 'image/png',
-        filename: `${req.query.name}-${req.query.timeMin}-${req.query.timeMax}-happiness`,
-        resources: JSON.stringify({
-          js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
-        }),
-        scale: 2
-      }
-    }
-    let imageResponse = await postForm(highchartsRequestOptions)
-    res.set('Content-Type', imageResponse.headers['content-type'])
-    res.set('Content-Disposition', imageResponse.headers['content-disposition'])
-    res.send(imageResponse.body)
-  } catch (err) {
-    next(err)
-  }
-})
+router.get('/factions/:chart', entityChart('factions'))
+router.get('/systems/:chart', entityChart('systems'))
 
 router.get('/tick', async (req, res, next) => {
   try {
-    let requestOptions = {
-      url: `${processVars.protocol}://${processVars.host}/api/ebgs/v${apiMajor}/ticks`,
-      qs: {
-        timeMin: req.query.timeMin,
-        timeMax: req.query.timeMax
-      }
+    const ticks = await getApi(req, '/ticks', { timeMin: req.query.timeMin, timeMax: req.query.timeMax })
+    if (!Array.isArray(ticks) || ticks.length === 0) {
+      throw new HttpError(404, 'No ticks in this time window')
     }
-    let response = await getJson(requestOptions)
-    let responseObject = {}
-    if (response.statusCode === 200) {
-      responseObject = response.body
-      if (responseObject.total <= 0 || responseObject.length === 0) {
-        throw new HttpError(404, 'No data for this name and time window')
-      }
+    const options = {
+      theme: themeFor(req.query),
+      width: WIDTH,
+      title: { text: 'Tick times', subtext: windowText(req.query.timeMin, req.query.timeMax) }
     }
-    // Copied over from src\app\charts\tick-chart.component.ts
-    const tickData = responseObject
-    const data = []
-    const series = []
-    const firstTick = tickData[tickData.length - 1]
-    tickData.forEach((tick) => {
-      const tickMoment = moment(tick.time)
-      const firstTickMoment = moment(firstTick.time)
-      const normalisedTime = moment(
-        `${firstTickMoment.format('YYYY-MM-DD')} ${tickMoment.format('HH:mm:ss:SSSZZ')}`,
-        'YYYY-MM-DD HH:mm:ss:SSSZZ'
-      )
-      data.push([Date.parse(tick.updated_at), Date.parse(normalisedTime.toISOString())])
-    })
-    series.push({
-      name: 'Tick',
-      data: data
-    })
-    let options = {
-      xAxis: {
-        type: 'datetime'
-      },
-      yAxis: {
-        title: {
-          text: 'Time (UTC)'
-        },
-        type: 'datetime',
-        dateTimeLabelFormats: {
-          millisecond: '%H:%M',
-          second: '%H:%M',
-          minute: '%H:%M',
-          hour: '%H:%M',
-          day: '%H:%M',
-          week: '%H:%M',
-          month: '%H:%M',
-          year: '%H:%M'
-        }
-      },
-      tooltip: {
-        headerFormat: '<span style="font-size: 10px">{point.key}</span><br/>',
-        pointFormatter: function () {
-          console.log(this)
-          return `<span style="color:${this.color}">●</span> ${this.series.name}: <b>${moment(this.y)
-            .utc()
-            .format('HH:mm')} UTC</b><br/>`
-        }
-      },
-      title: {
-        text: 'Tick Trend'
-      },
-      series: series,
-      exporting: {
-        enabled: true,
-        sourceWidth: 1200
-      }
-    }
-    let highchartsCurrentTheme = highchartsTheme.HighchartsLightTheme
-    if (req.query.theme === 'dark') {
-      highchartsCurrentTheme = highchartsTheme.HighchartsDarkTheme
-    }
-    let highchartsRequestOptions = {
-      url: `http://localhost:7801/`,
-      formData: {
-        options: JSON.stringify(options),
-        type: 'image/png',
-        filename: `${req.query.name}-${req.query.timeMin}-${req.query.timeMax}-state`,
-        resources: JSON.stringify({
-          js: `theme = ${JSON.stringify(highchartsCurrentTheme)};Highcharts.setOptions(theme);`
-        }),
-        scale: 2
-      }
-    }
-    let imageResponse = await postForm(highchartsRequestOptions)
-    res.set('Content-Type', imageResponse.headers['content-type'])
-    res.set('Content-Disposition', imageResponse.headers['content-disposition'])
-    res.send(imageResponse.body)
+    await send(
+      res,
+      req.query,
+      charts.tickOption(charts.tickPoints(ticks), options),
+      500,
+      `tick-${req.query.timeMin}-${req.query.timeMax}`
+    )
   } catch (err) {
     next(err)
   }
 })
 
 module.exports = router
+module.exports.limitSeries = limitSeries
+module.exports.MAX_SERIES = MAX_SERIES
+// Display names for timeline values, shared with the chart data tests
+module.exports.labelFor = (chart) => nameOf(chart === 'happiness' ? 'happiness' : 'state')

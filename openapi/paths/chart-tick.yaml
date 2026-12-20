@@ -3,7 +3,9 @@
 get:
   operationId: renderTickChart
   summary: Render the tick-time chart as an image
-  description: Plots the time of day of each tick in the window, as a PNG. The format will change to SVG with Apache ECharts.
+  description: >-
+    Plots the time of day of each tick in the window, as a PNG (or SVG with
+    `format=svg`). Returns 404 when there are no ticks in the window.
   tags: [Charts]
   parameters:
     - name: timeMin
@@ -14,18 +16,16 @@ get:
       in: query
       description: End of the window, in milliseconds since the Unix epoch.
       schema: { type: integer, minimum: 0 }
-    - name: theme
-      in: query
-      schema: { type: string, enum: [light, dark], default: light }
+    - $ref: ../components/parameters/chartTheme.yaml
+    - $ref: ../components/parameters/chartFormat.yaml
   responses:
-    "200":
-      headers:
-        API-Version: { $ref: ../components/headers/API-Version.yaml }
-      description: The chart.
-      content:
-        image/png:
-          schema: { type: string, contentMediaType: image/png }
+    "200": { $ref: ../components/responses/ChartImage.yaml }
     "404": { $ref: ../components/responses/NotFound.yaml }
     "400": { $ref: ../components/responses/BadRequest.yaml }
     "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "503":
+      description: Too many chart images are being drawn at once. Try again shortly.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/Error.yaml }
     "500": { $ref: ../components/responses/ServerError.yaml }

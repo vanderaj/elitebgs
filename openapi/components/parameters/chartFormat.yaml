@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: format
+in: query
+description: >-
+  Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp
+  text). `svg` is the vector drawing itself: smaller, and scales to any size.
+schema: { type: string, enum: [png, svg], default: png }

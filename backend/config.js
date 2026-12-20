@@ -22,6 +22,18 @@ const { loadEnv, formatConfigError } = require('../shared/load-env')
 loadEnv(__dirname)
 
 const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
+const production = process.env.NODE_ENV === 'production'
+
+// The site's address as browsers see it: scheme and host (and port) only, no path
+const publicUrl = z
+  .string()
+  .url()
+  .transform((v) => new URL(v))
+  .refine((u) => u.pathname === '/' && !u.search && !u.hash && !u.username && !u.password, {
+    message: 'must be a scheme and host only, such as https://bgs.example.org'
+  })
+  .refine((u) => !production || u.protocol === 'https:', { message: 'must use https in production' })
+  .transform((u) => u.origin)
 
 const schema = z
   .object({
@@ -29,6 +41,9 @@ const schema = z
     MONGO_USER: z.string().optional(),
     MONGO_PASSWORD: z.string().optional(),
 
+    // Where the site is served, e.g. https://bgs.example.org. Builds the Discord OAuth callback
+    // (<PUBLIC_URL>/auth/discord/callback) and the API server URL in the served OpenAPI spec.
+    PUBLIC_URL: production ? publicUrl : publicUrl.default('http://localhost:3010'),
     SESSION_SECRET: z.string().min(32, 'must be at least 32 characters'),
     // Express 'trust proxy': which peers may set X-Forwarded-For (client IP for rate limits).
     // Accepts true/false, a hop count, or address/subnet names such as 'loopback' or '10.0.0.0/8'.
@@ -79,6 +94,7 @@ const env = parsed.data
 
 module.exports = Object.freeze({
   mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
+  publicUrl: env.PUBLIC_URL,
   sessionSecret: env.SESSION_SECRET,
   trustProxy: env.TRUST_PROXY,
   accountRateLimit: env.ACCOUNT_RATE_LIMIT,

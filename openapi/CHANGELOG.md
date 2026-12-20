@@ -8,6 +8,22 @@ The API follows [Semantic Versioning](https://semver.org):
 
 The full version is `info.version` in the [OpenAPI document](dist/openapi.json), and every response carries it in an `API-Version` header.
 
+## 6.1.0 (in development)
+
+### Changes
+
+6.x has not been released, so this removal doesn't take a new major version.
+
+- Faction history entries (`history` on factions, `faction_history` on systems) no longer carry `systems`, the list of every system the faction was in at the time. It made up 99% of the stored history, and made history for large factions too big to return: a 10-day window for The Dukes of Mikunn came to 1.5 GB and failed with a 500.
+- A history list longer than 10,000 entries gets `400` asking for a shorter time window, instead of failing.
+
+### Additions
+
+- When a faction leaves a system, its history there ends with an entry marked `left: true`, with influence 0, state `none` and no states. Existing databases get these entries for the past from the migration `backend/migrations/20261221-faction-history-left.js`.
+
+- Chart images (`/api/chartgenerator/...`) take `format=svg` for an SVG instead of the default PNG. Charts are now drawn on the server with Apache ECharts, the same charts as the website, instead of by a Highcharts export server. PNGs are 2400 pixels wide and every chart carries a title with the name, the chart and the time window, so the images look different, but they plot the same data. A chart shows at most 50 systems (or factions), those with the highest latest influence. When too many images are being drawn at once, the answer is `503`.
+- The served OpenAPI document (`/api/ebgs/v6/openapi.json` and `/docs`) names the installation's own address as its server, so "Try it out" calls the site you are on.
+
 ## 6.0.0 (in development)
 
 The first version of this fork. It changes the original Elite BGS API (v5) incompatibly, and v5 is not served.

@@ -62,8 +62,10 @@ Never commit `.env`. Variables starting with `VUE_APP_` are built into the publi
 ### Discord login
 
 1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and create an application (for example `elitebgs-dev`).
-2. Under OAuth2, add the redirect `http://localhost:3010/auth/discord/callback` for development, or `https://<your-domain>/auth/discord/callback` for production.
+2. Under OAuth2, add the redirect `http://localhost:3010/auth/discord/callback` for development, or `<PUBLIC_URL>/auth/discord/callback` for production (`PUBLIC_URL` is the site's address, such as `https://bgs.example.org`).
 3. Copy the client ID and client secret into `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`.
+
+Production setup, making the first administrator, and the optional `guild_bot` are in [docs/ops/discord-auth.md](docs/ops/discord-auth.md).
 
 ## Start MongoDB and Redis
 

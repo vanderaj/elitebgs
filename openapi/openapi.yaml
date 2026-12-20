@@ -3,7 +3,7 @@
 openapi: 3.1.1
 info:
   title: Elite BGS API
-  version: 6.0.0
+  version: 6.1.0
   summary: History of the Elite Dangerous background simulation.
   description: |
     Elite BGS records the state of minor factions, star systems and stations in
@@ -82,7 +82,9 @@ tags:
   - name: Reference
     description: Display names for game keys.
   - name: Charts
-    description: Pre-rendered charts.
+    description: >-
+      The website's charts as images (PNG or SVG), drawn on the server with
+      Apache ECharts.
 paths:
   /ebgs/v6/factions:
     $ref: paths/factions.yaml
@@ -130,8 +132,6 @@ components:
       $ref: components/schemas/FactionPresence.yaml
     Faction:
       $ref: components/schemas/Faction.yaml
-    HistorySystemRef:
-      $ref: components/schemas/HistorySystemRef.yaml
     InGameIdMap:
       $ref: components/schemas/InGameIdMap.yaml
     InGameIds:

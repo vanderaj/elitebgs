@@ -15,7 +15,16 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { escapeHtml, formatUtc, influenceOption, tickOption, timelineHeight, timelineOption } from './options.ts'
+import {
+  escapeHtml,
+  formatUtc,
+  influenceOption,
+  legendExtra,
+  tickOption,
+  timelineHeight,
+  timelineOption,
+  TITLE_HEIGHT
+} from './options.ts'
 import { factionInfluence, factionTimeline, systemInfluence, systemTimeline, tickPoints, toTimeline } from './series.ts'
 
 const t = (day: number, hour = 0) =>
@@ -64,27 +73,27 @@ describe('systemInfluence', () => {
 })
 
 describe('factionInfluence', () => {
-  it('leaves a gap where the faction was no longer in the system', () => {
-    const faction = {
-      faction_presence: [{ system_name: 'Home', updated_at: t(3) }],
-      history: [
-        {
-          system: 'Home',
-          updated_at: t(1),
-          influence: 0.4,
-          state: 'none',
-          systems: [{ name: 'Home' }, { name: 'Away' }]
-        },
-        {
-          system: 'Away',
-          updated_at: t(1, 1),
-          influence: 0.1,
-          state: 'none',
-          systems: [{ name: 'Home' }, { name: 'Away' }]
-        },
-        { system: 'Home', updated_at: t(2), influence: 0.45, state: 'none', systems: [{ name: 'Home' }] }
-      ]
-    }
+  const leftAway = (time: string) => ({
+    system: 'Away',
+    updated_at: time,
+    influence: 0,
+    state: 'none',
+    active_states: [],
+    left: true
+  })
+  const faction = {
+    faction_presence: [{ system_name: 'Home', updated_at: t(3) }],
+    history: [
+      { system: 'Home', updated_at: t(1), influence: 0.4, state: 'boom', active_states: [{ state: 'boom' }] },
+      { system: 'Away', updated_at: t(1, 1), influence: 0.1, state: 'war', active_states: [{ state: 'war' }] },
+      leftAway(t(2)),
+      { system: 'Home', updated_at: t(2), influence: 0.45, state: 'boom', active_states: [{ state: 'boom' }] },
+      // It comes back later
+      { system: 'Away', updated_at: t(4), influence: 0.05, state: 'none', active_states: [] }
+    ]
+  }
+
+  it('leaves a gap from where the faction left a system until it returns', () => {
     const [home, away] = factionInfluence(faction)
     expect(home!.points).toEqual([
       [ms(1), 40],
@@ -93,7 +102,16 @@ describe('factionInfluence', () => {
     ])
     expect(away!.points).toEqual([
       [ms(1, 1), 10],
-      [ms(2), null]
+      [ms(2), null],
+      [ms(4), 5]
+    ])
+  })
+
+  it('ends every period in a system the faction left, and starts none', () => {
+    const away = factionTimeline(faction, 'active', ms(10)).periods.filter((p) => p.row === 'Away')
+    expect(away.map(({ value, start, end }) => ({ value, start, end }))).toEqual([
+      { value: 'war', start: ms(1, 1), end: ms(2) },
+      { value: 'none', start: ms(4), end: ms(10) }
     ])
   })
 })
@@ -193,5 +211,22 @@ describe('options', () => {
     ).toEqual(['X', 'Y'])
     expect(tickOption([], { theme }).yAxis.axisLabel.formatter(13.5 * 3600 * 1000)).toBe('13:30')
     expect(tickOption([], { theme }).yAxis.axisLabel.formatter(24 * 3600 * 1000)).toBe('24:00')
+  })
+
+  it('wraps an image legend instead of paging it, and makes room for it', () => {
+    const names = Array.from({ length: 12 }, (_, i) => `Faction number ${i} of many`)
+    const line = (name: string) => ({ name, points: [] })
+    // The website pages through a long legend
+    const page = influenceOption(names.map(line), { theme })
+    expect(page.legend.type).toBe('scroll')
+    expect(legendExtra(names, { theme })).toBe(0)
+    // An image can't: its legend wraps, and the plot moves down by the extra lines
+    const image = influenceOption(names.map(line), { theme, width: 1200, title: { text: 'T' } })
+    expect(image.legend.type).toBe('plain')
+    const extra = legendExtra(names, { theme, width: 1200 })
+    expect(extra).toBeGreaterThan(0)
+    expect(image.grid.top).toBe(64 + TITLE_HEIGHT + extra)
+    // A short legend fits on one line
+    expect(legendExtra(['A', 'B'], { theme, width: 1200 })).toBe(0)
   })
 })

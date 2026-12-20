@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: theme
+in: query
+description: Colours for a light or a dark background, as on the website.
+schema: { type: string, enum: [light, dark], default: light }

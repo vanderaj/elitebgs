@@ -130,7 +130,7 @@ export interface paths {
         };
         /**
          * Render a faction chart as an image
-         * @description Renders one chart of a faction's history, the same chart the website shows, as a PNG. Returns 404 when no faction has that name or there is no history in the window. The image format will change to SVG when charts move to Apache ECharts.
+         * @description Renders one chart of a faction's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no faction has that name or there is no history in the window. Shows at most 50 systems, those with the highest latest influence, and says so in the subtitle when there were more.
          */
         get: operations["renderFactionChart"];
         put?: never;
@@ -150,7 +150,7 @@ export interface paths {
         };
         /**
          * Render a system chart as an image
-         * @description Renders one chart of a system's history, the same chart the website shows, as a PNG. Returns 404 when no system has that name or there is no history in the window. The image format will change to SVG when charts move to Apache ECharts.
+         * @description Renders one chart of a system's history, the same chart the website shows, as a PNG (or SVG with `format=svg`). Returns 404 when no system has that name or there is no history in the window. Shows at most 50 factions, those with the highest latest influence, and says so in the subtitle when there were more.
          */
         get: operations["renderSystemChart"];
         put?: never;
@@ -170,7 +170,7 @@ export interface paths {
         };
         /**
          * Render the tick-time chart as an image
-         * @description Plots the time of day of each tick in the window, as a PNG. The format will change to SVG with Apache ECharts.
+         * @description Plots the time of day of each tick in the window, as a PNG (or SVG with `format=svg`). Returns 404 when there are no ticks in the window.
          */
         get: operations["renderTickChart"];
         put?: never;
@@ -266,8 +266,11 @@ export interface components {
             pending_states: components["schemas"]["TrendingState"][];
             recovering_states: components["schemas"]["TrendingState"][];
             conflicts: components["schemas"]["FactionConflict"][];
-            /** @description Every system the faction was in at the time. */
-            systems: components["schemas"]["HistorySystemRef"][];
+            /**
+             * @description Present on the entry recorded when the faction left the system (retreated or was removed from it), with influence 0, state `none` and no states. The faction's history in that system ends there, until it returns.
+             * @constant
+             */
+            left?: true;
         };
         /** @description A faction history entry, as returned with a faction. Names the system it applies to. */
         FactionHistory: {
@@ -310,11 +313,6 @@ export interface components {
             /** @description Present when `timeMin`, `timeMax` or `count` is given. Entries are not sorted. */
             history?: components["schemas"]["FactionHistory"][];
         } & components["schemas"]["FactionCore"];
-        HistorySystemRef: {
-            system_id: components["schemas"]["ObjectId"];
-            name: string;
-            name_lower: string;
-        };
         /**
          * @description Maps each key or FDev symbol used in API data to its display name.
          * @example {
@@ -608,6 +606,17 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description The chart, titled with the name, the chart and the time window. Sent inline with a `Content-Disposition` filename. */
+        ChartImage: {
+            headers: {
+                "API-Version": components["headers"]["API-Version"];
+                [name: string]: unknown;
+            };
+            content: {
+                "image/png": string;
+                "image/svg+xml": string;
+            };
+        };
     };
     parameters: {
         /** @description Record ID. Repeat the parameter to match any of several. */
@@ -626,6 +635,10 @@ export interface components {
         count: number;
         /** @description Page number, from 1. Each page holds 10 results. */
         page: number;
+        /** @description Colours for a light or a dark background, as on the website. */
+        chartTheme: "light" | "dark";
+        /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
+        chartFormat: "png" | "svg";
     };
     requestBodies: never;
     headers: {
@@ -930,7 +943,10 @@ export interface operations {
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
-                theme?: "light" | "dark";
+                /** @description Colours for a light or a dark background, as on the website. */
+                theme?: components["parameters"]["chartTheme"];
+                /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
+                format?: components["parameters"]["chartFormat"];
             };
             header?: never;
             path: {
@@ -940,20 +956,20 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The chart. */
-            200: {
-                headers: {
-                    "API-Version": components["headers"]["API-Version"];
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                };
-            };
+            200: components["responses"]["ChartImage"];
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
+            /** @description Too many chart images are being drawn at once. Try again shortly. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
     renderSystemChart: {
@@ -965,7 +981,10 @@ export interface operations {
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
-                theme?: "light" | "dark";
+                /** @description Colours for a light or a dark background, as on the website. */
+                theme?: components["parameters"]["chartTheme"];
+                /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
+                format?: components["parameters"]["chartFormat"];
             };
             header?: never;
             path: {
@@ -975,20 +994,20 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The chart. */
-            200: {
-                headers: {
-                    "API-Version": components["headers"]["API-Version"];
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                };
-            };
+            200: components["responses"]["ChartImage"];
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
+            /** @description Too many chart images are being drawn at once. Try again shortly. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
     renderTickChart: {
@@ -998,7 +1017,10 @@ export interface operations {
                 timeMin?: number;
                 /** @description End of the window, in milliseconds since the Unix epoch. */
                 timeMax?: number;
-                theme?: "light" | "dark";
+                /** @description Colours for a light or a dark background, as on the website. */
+                theme?: components["parameters"]["chartTheme"];
+                /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
+                format?: components["parameters"]["chartFormat"];
             };
             header?: never;
             path?: never;
@@ -1006,20 +1028,20 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The chart. */
-            200: {
-                headers: {
-                    "API-Version": components["headers"]["API-Version"];
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                };
-            };
+            200: components["responses"]["ChartImage"];
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
+            /** @description Too many chart images are being drawn at once. Try again shortly. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
 }

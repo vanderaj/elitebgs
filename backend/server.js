@@ -28,7 +28,6 @@ const passport = require('passport')
 const DiscordStrategy = require('passport-discord').Strategy
 const config = require('./config')
 const openapi = require('./modules/openapi')
-const processVars = require('./processVars')
 const bugsnagCaller = require('./bugsnag').bugsnagCaller
 const { notifyGuildBot } = require('./modules/utilities/guild_bot')
 
@@ -129,10 +128,16 @@ app.use('/api/ebgs/v5', (req, res) => {
 })
 
 const v = `/api/ebgs/v${openapi.major}`
+// The spec names elitebgs.app; serve it with this installation's own address instead
+const servedSpec = {
+  ...openapi.spec,
+  info: { ...openapi.spec.info, termsOfService: `${config.publicUrl}/about/termsandconditions` },
+  servers: [{ url: `${config.publicUrl}/api`, description: 'This installation' }]
+}
 app.get(`${v}/openapi.json`, (req, res) => {
-  res.json(openapi.spec)
+  res.json(servedSpec)
 })
-app.use(`${v}/docs`, swaggerUi.serve, swaggerUi.setup(openapi.spec))
+app.use(`${v}/docs`, swaggerUi.serve, swaggerUi.setup(servedSpec))
 
 const { validateQuery } = openapi
 app.use(`${v}/factions`, validateQuery('listFactions'), ebgsFactions)
@@ -250,7 +255,7 @@ passport.use(
     {
       clientID: config.discord.clientId,
       clientSecret: config.discord.clientSecret,
-      callbackURL: `${processVars.protocol}://${processVars.host}/auth/discord/callback`,
+      callbackURL: `${config.publicUrl}/auth/discord/callback`,
       scope: ['identify']
     },
     onAuthenticationIdentify

@@ -26,6 +26,7 @@ const crypto = require('crypto')
 
 const utilities = require('../../../modules/utilities')
 const { HttpError } = require('../../../modules/utilities/http_error')
+const { dropSystemLists, capHistory, checkHistoryLimit } = require('../../../modules/utilities/history_limit')
 
 let router = express.Router()
 let ObjectId = mongoose.Types.ObjectId
@@ -453,6 +454,7 @@ async function getSystems(query, history, minimal, page, request) {
                 }
               }
             },
+            dropSystemLists,
             {
               $sort: {
                 faction_id: 1.0,
@@ -496,7 +498,8 @@ async function getSystems(query, history, minimal, page, request) {
                 system: 0,
                 system_lower: 0
               }
-            }
+            },
+            capHistory
           ]
         })
       }
@@ -528,7 +531,8 @@ async function getSystems(query, history, minimal, page, request) {
               system_name: 0,
               system_name_lower: 0
             }
-          }
+          },
+          capHistory
         ]
       })
       if (request.query.factionHistory === 'true') {
@@ -544,13 +548,15 @@ async function getSystems(query, history, minimal, page, request) {
                 }
               }
             },
+            dropSystemLists,
             {
               $project: {
                 system_id: 0,
                 system: 0,
                 system_lower: 0
               }
-            }
+            },
+            capHistory
           ]
         })
       }
@@ -832,15 +838,18 @@ async function getSystems(query, history, minimal, page, request) {
 
   aggregate.allowDiskUse(true)
 
-  return systemModel.aggregatePaginate(aggregate, {
-    page,
-    countQuery: countAggregate,
-    limit: recordsPerPage,
-    customLabels: {
-      totalDocs: 'total',
-      totalPages: 'pages'
-    }
-  })
+  return checkHistoryLimit(
+    await systemModel.aggregatePaginate(aggregate, {
+      page,
+      countQuery: countAggregate,
+      limit: recordsPerPage,
+      customLabels: {
+        totalDocs: 'total',
+        totalPages: 'pages'
+      }
+    }),
+    ['history', 'faction_history']
+  )
 }
 
 module.exports = router

@@ -40,6 +40,7 @@ function configureEnv() {
   process.env.REDIS_ENABLED = 'false'
   process.env.BUGSNAG_ENABLED = 'false'
   process.env.GUILD_BOT_ENABLED = 'false'
+  process.env.PUBLIC_URL = 'https://bgs.example.test'
   process.env.SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex')
   process.env.DISCORD_CLIENT_ID = process.env.DISCORD_CLIENT_ID || 'test-client-id'
   process.env.DISCORD_CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET || 'test-client-secret'
@@ -88,12 +89,6 @@ async function startApp() {
   for (const file of fs.readdirSync(modelsDir).filter((f) => f.endsWith('.js'))) {
     require(path.join(modelsDir, file))
   }
-  // Some routes (chart_generator) call the site's own public API over HTTP at
-  // processVars.protocol://processVars.host. Never let tests reach the real site:
-  // point it at a closed local port unless a test serves the app (see serveSelf).
-  const processVars = require('../../processVars')
-  processVars.protocol = 'http'
-  processVars.host = '127.0.0.1:9'
   await waitForConnection(mongoose)
   const db = mongoose.connection.db
   if (db.databaseName !== TEST_DB) throw new Error(`Refusing to run tests against ${db.databaseName}`)
@@ -143,21 +138,8 @@ async function loginAs(mongoose, user = {}) {
   return { cookie: `EliteBGS=${encodeURIComponent('s:' + signature.sign(sid, process.env.SESSION_SECRET))}`, user: doc }
 }
 
-/**
- * Serve the app on a random local port and point its self-calls at it.
- *
- * @returns {Promise<import('http').Server>}
- */
-async function serveSelf(app) {
-  const server = require('http').createServer(app)
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
-  const processVars = require('../../processVars')
-  processVars.host = `127.0.0.1:${server.address().port}`
-  return server
-}
-
 async function stopApp(mongoose) {
   await mongoose.connection.close()
 }
 
-module.exports = { startApp, stopApp, loginAs, serveSelf }
+module.exports = { startApp, stopApp, loginAs }

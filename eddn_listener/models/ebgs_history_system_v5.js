@@ -71,4 +71,7 @@ let ebgsHistorySystem = new mongoose.Schema(
   { runSettersOnQuery: true }
 )
 
+// A system's history in a time window (the listener's duplicate check, the API's lookups)
+ebgsHistorySystem.index({ system_id: 1, updated_at: 1 })
+
 module.exports = mongoose.model('ebgsHistorySystemV5', ebgsHistorySystem)

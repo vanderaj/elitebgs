@@ -26,6 +26,7 @@ const crypto = require('crypto')
 
 const utilities = require('../../../modules/utilities')
 const { HttpError } = require('../../../modules/utilities/http_error')
+const { dropSystemLists, capHistory, checkHistoryLimit } = require('../../../modules/utilities/history_limit')
 
 let router = express.Router()
 let ObjectId = mongoose.Types.ObjectId
@@ -212,6 +213,7 @@ async function getFactions(query, history, minimal, page, request) {
               }
             }
           },
+          dropSystemLists,
           {
             $sort: {
               system_id: 1.0,
@@ -255,7 +257,8 @@ async function getFactions(query, history, minimal, page, request) {
               faction_name: 0,
               faction_name_lower: 0
             }
-          }
+          },
+          capHistory
         ]
       })
     } else {
@@ -283,13 +286,15 @@ async function getFactions(query, history, minimal, page, request) {
               }
             }
           },
+          dropSystemLists,
           {
             $project: {
               faction_id: 0,
               faction_name: 0,
               faction_name_lower: 0
             }
-          }
+          },
+          capHistory
         ]
       })
     }
@@ -357,15 +362,18 @@ async function getFactions(query, history, minimal, page, request) {
 
   aggregate.allowDiskUse(true)
 
-  return factionModel.aggregatePaginate(aggregate, {
-    page,
-    countQuery: countAggregate,
-    limit: recordsPerPage,
-    customLabels: {
-      totalDocs: 'total',
-      totalPages: 'pages'
-    }
-  })
+  return checkHistoryLimit(
+    await factionModel.aggregatePaginate(aggregate, {
+      page,
+      countQuery: countAggregate,
+      limit: recordsPerPage,
+      customLabels: {
+        totalDocs: 'total',
+        totalPages: 'pages'
+      }
+    }),
+    ['history']
+  )
 }
 
 module.exports = router

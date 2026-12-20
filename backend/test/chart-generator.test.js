@@ -14,98 +14,155 @@
  * limitations under the License.
  */
 
-// Characterization tests for /api/chartgenerator. The backend renders charts by
-// POSTing Highcharts options (serialized JavaScript) to an export server on
-// localhost:7801; a stub stands in for it and records exactly what is sent.
+// /api/chartgenerator renders the shared ECharts charts on the server: SVG in-process, PNG
+// converted from it with resvg. chart-data.test.js checks the data; these check the images.
 
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest'
 import request from 'supertest'
-import http from 'node:http'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { startApp, stopApp, serveSelf } = require('./helpers/app')
+const { startApp, stopApp } = require('./helpers/app')
+const { limitSeries, MAX_SERIES } = require('../routes/chart_generator')
+const { svgToPng, MAX_RUNNING, MAX_WAITING } = require('../modules/charts/png')
 
-const PNG = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000', 'hex')
+const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')
 
 let ctx
-let selfServer
-let exportServer
-let lastExportRequest
+let window
 
 beforeAll(async () => {
   ctx = await startApp()
-  selfServer = await serveSelf(ctx.app)
-  exportServer = http.createServer((req, res) => {
-    let body = ''
-    req.on('data', (c) => (body += c))
-    req.on('end', () => {
-      lastExportRequest = body
-      res.writeHead(200, { 'Content-Type': 'image/png' })
-      res.end(PNG)
-    })
-  })
-  await new Promise((resolve) => exportServer.listen(7801, '127.0.0.1', resolve))
   vi.useFakeTimers({ toFake: ['Date'], now: ctx.now })
+  const ticks = ctx.fixtures.ticktimesv4.map((t) => Date.parse(t.time.$date)).sort()
+  window = { timeMin: ticks[0], timeMax: ctx.now.getTime() }
 })
 
 afterAll(async () => {
   vi.useRealTimers()
-  await new Promise((resolve) => exportServer.close(resolve))
-  await new Promise((resolve) => selfServer.close(resolve))
   await stopApp(ctx.mongoose)
 })
 
-/** Extract the multipart form fields the backend sent to the export server. */
-function formFields(body) {
-  const fields = new Map()
-  for (const part of body.split(/--[-\w]+\r\n/)) {
-    const m = part.match(/name="([^"]+)"\r\n(?:[^\r\n]+\r\n)*\r\n([\s\S]*?)\r\n(--|$)/)
-    if (m) fields.set(m[1], m[2])
-  }
-  return Object.fromEntries(fields)
+const firstName = (docs) => [...docs].sort((a, b) => a.name_lower.localeCompare(b.name_lower))[0].name
+const nameFor = (kind) => firstName(kind === 'factions' ? ctx.fixtures.ebgsfactionv5 : ctx.fixtures.ebgssystemv5)
+
+/** supertest buffers image/png but not image/svg+xml; collect either as a Buffer. */
+const binary = (res, done) => {
+  const chunks = []
+  res.on('data', (c) => chunks.push(c))
+  res.on('end', () => done(null, Buffer.concat(chunks)))
 }
 
-const endpoints = [
-  'factions/influence',
-  'factions/state',
-  'factions/active',
-  'factions/pending',
-  'factions/recovering',
-  'factions/happiness',
-  'systems/influence',
-  'systems/state',
-  'systems/active',
-  'systems/pending',
-  'systems/recovering',
-  'systems/happiness'
-]
+const get = (path, query) => request(ctx.app).get(`/api/chartgenerator/${path}`).query(query).buffer(true).parse(binary)
+
+/** Width and height from a PNG's IHDR chunk. */
+const pngSize = (buf) => ({ width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) })
 
 describe('GET /api/chartgenerator', () => {
-  for (const endpoint of endpoints) {
-    it(endpoint, async () => {
-      const kind = endpoint.split('/')[0]
-      const docs = kind === 'factions' ? ctx.fixtures.ebgsfactionv5 : ctx.fixtures.ebgssystemv5
-      const name = [...docs].sort((a, b) => a.name_lower.localeCompare(b.name_lower))[0].name
-      const ticks = ctx.fixtures.ticktimesv4.map((t) => Date.parse(t.time.$date)).sort()
-      lastExportRequest = undefined
-      const res = await request(ctx.app)
-        .get(`/api/chartgenerator/${endpoint}`)
-        .query({ name, timeMin: ticks[0], timeMax: ctx.now.getTime(), theme: 'light' })
-      const sent = lastExportRequest ? formFields(lastExportRequest) : null
-      expect({ status: res.status, contentType: res.headers['content-type'], sent }).toMatchSnapshot()
-    })
+  for (const kind of ['factions', 'systems']) {
+    for (const chart of ['influence', 'state', 'active', 'pending', 'recovering', 'happiness']) {
+      it(`${kind}/${chart} as PNG`, async () => {
+        const res = await get(`${kind}/${chart}`, { name: nameFor(kind), ...window })
+        expect(res.status).toBe(200)
+        expect(res.headers['content-type']).toBe('image/png')
+        expect(res.body.subarray(0, 8)).toEqual(PNG_SIGNATURE)
+        expect(pngSize(res.body).width).toBe(2400)
+        expect(res.headers['content-disposition']).toMatch(/^inline; filename="[\w.-]+\.png"$/)
+      })
+    }
   }
 
-  it('tick', async () => {
-    lastExportRequest = undefined
-    const res = await request(ctx.app).get('/api/chartgenerator/tick').query({ theme: 'dark' })
-    const sent = lastExportRequest ? formFields(lastExportRequest) : null
-    expect({ status: res.status, contentType: res.headers['content-type'], sent }).toMatchSnapshot()
+  it('draws SVG with format=svg, locked down', async () => {
+    const name = nameFor('systems')
+    const res = await get('systems/influence', { name, ...window, format: 'svg', theme: 'dark' })
+    expect(res.status).toBe(200)
+    expect(res.headers['content-type']).toBe('image/svg+xml; charset=utf-8')
+    expect(res.headers['content-security-policy']).toBe("default-src 'none'; style-src 'unsafe-inline'; sandbox")
+    expect(res.headers['x-content-type-options']).toBe('nosniff')
+    const svg = res.body.toString('utf8')
+    expect(svg).toMatch(/^<svg[\s>]/)
+    expect(svg).toContain(`${name}: Influence`)
+    expect(svg).not.toMatch(/<script|<foreignObject|\son\w+=/i)
   })
 
-  it('unknown name', async () => {
+  it('escapes names in SVG', async () => {
+    // Names come from players via EDDN; make one hostile
+    const name = nameFor('factions')
+    const hostile = '<script>alert(1)</script> & "x"'
+    const factions = ctx.mongoose.connection.db.collection('ebgsfactionv5')
+    await factions.updateOne({ name }, { $set: { name: hostile, name_lower: hostile.toLowerCase() } })
+    try {
+      const res = await get('factions/influence', { name: hostile, ...window, format: 'svg' })
+      expect(res.status).toBe(200)
+      const svg = res.body.toString('utf8')
+      expect(svg).not.toContain('<script')
+      expect(svg).toContain('&lt;script&gt;')
+      expect(res.headers['content-disposition']).toMatch(/^inline; filename="[\w.-]+\.svg"$/)
+    } finally {
+      await factions.updateOne({ name: hostile }, { $set: { name, name_lower: name.toLowerCase() } })
+    }
+  })
+
+  it('tick', async () => {
+    const res = await get('tick', { theme: 'dark' })
+    expect(res.status).toBe(200)
+    expect(res.headers['content-type']).toBe('image/png')
+    expect(res.body.subarray(0, 8)).toEqual(PNG_SIGNATURE)
+  })
+
+  it('404 for an unknown name', async () => {
     const res = await request(ctx.app).get('/api/chartgenerator/factions/influence').query({ name: 'Nobody' })
-    expect({ status: res.status, body: res.text.slice(0, 200) }).toMatchSnapshot()
+    expect(res.status).toBe(404)
+    expect(res.text).toContain('No data for this name and time window')
+  })
+
+  it('404 for an unknown chart', async () => {
+    const res = await request(ctx.app)
+      .get('/api/chartgenerator/factions/nonsense')
+      .query({ name: nameFor('factions') })
+    expect(res.status).toBe(404)
+  })
+
+  it('400 for an unknown format', async () => {
+    const res = await request(ctx.app).get('/api/chartgenerator/tick').query({ format: 'gif' })
+    expect(res.status).toBe(400)
+  })
+})
+
+describe('chart limits', () => {
+  it(`keeps the ${MAX_SERIES} systems with the highest latest influence`, () => {
+    const records = []
+    for (let i = 0; i < MAX_SERIES + 20; i++) {
+      // Older entries say otherwise: the latest one counts
+      records.push({ system: `S${i}`, updated_at: '2026-12-01T00:00:00Z', influence: 1 - i / 100 })
+      records.push({ system: `S${i}`, updated_at: '2026-12-02T00:00:00Z', influence: i / 100 })
+    }
+    // The strongest system has just been left: it counts as 0
+    records.push({ system: `S${MAX_SERIES + 19}`, updated_at: '2026-12-03T00:00:00Z', influence: 0, left: true })
+    const { records: kept, total, shown } = limitSeries(records, (r) => r.system)
+    expect({ total, shown }).toEqual({ total: MAX_SERIES + 20, shown: MAX_SERIES })
+    const systems = new Set(kept.map((r) => r.system))
+    expect(systems.size).toBe(MAX_SERIES)
+    expect(systems.has(`S${MAX_SERIES + 19}`)).toBe(false)
+    expect(systems.has(`S${MAX_SERIES + 18}`)).toBe(true)
+    expect(systems.has('S0')).toBe(false)
+    // Under the limit, nothing changes
+    expect(limitSeries(records.slice(0, 10), (r) => r.system).records).toHaveLength(10)
+  })
+
+  it('converts PNGs in a child process: a failed render fails only that image', async () => {
+    await expect(svgToPng('this is not an SVG', 100)).rejects.toThrow(/PNG rendering failed/)
+    const png = await svgToPng('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>', 20)
+    expect(png.subarray(0, 8)).toEqual(PNG_SIGNATURE)
+  })
+
+  it('answers 503 when too many images are already waiting to be drawn', async () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>'
+    const results = await Promise.allSettled(
+      Array.from({ length: MAX_RUNNING + MAX_WAITING + 1 }, () => svgToPng(svg, 20))
+    )
+    const rejected = results.filter((r) => r.status === 'rejected')
+    expect(rejected).toHaveLength(1)
+    expect(rejected[0].reason.status).toBe(503)
   })
 })

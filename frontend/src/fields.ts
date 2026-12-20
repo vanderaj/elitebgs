@@ -29,12 +29,18 @@ export const FIELDS = {
   system: field('System', 'A star system.'),
   faction: field('Faction', 'A minor faction, which competes for influence in the systems it is present in.'),
   station: field('Station', 'A starport, outpost, planetary port or settlement.'),
-  government: field('Government', 'How the controlling faction governs.'),
+  government: field(
+    'Government',
+    'How the controlling faction governs. Criminal is the game’s name for Anarchy since Law & Disorder.'
+  ),
   allegiance: field('Allegiance', 'The superpower the faction or system is aligned with, or Independent.'),
   primaryEconomy: field('Primary economy', 'The main economy of the system.'),
   secondaryEconomy: field('Secondary economy', 'The second economy of the system, if any.'),
   economy: field('Economy', 'The main economy of the station.'),
-  security: field('Security', 'The level of security in the system. Criminal means it is run by an anarchy faction.'),
+  security: field(
+    'Security',
+    'The level of security in the system. Criminal means it is run by a Criminal (formerly Anarchy) faction.'
+  ),
   population: field('Population', 'How many people live in the system.'),
   state: field('State', "The controlling faction's main state in the system."),
   controllingFaction: field('Controlling faction', 'The faction that controls the system or station.'),
