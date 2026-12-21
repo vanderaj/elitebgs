@@ -34,9 +34,11 @@
       A system's page shows its details, the factions present with their influence and states, and any conflicts. A
       faction's page shows every system it is present in and the conflicts it is fighting. Select a column header to
       sort a table, and type in the filter box above it to narrow it down. The controlling faction of a system is marked
-      with a crown. Each page shows when it was last updated, and whether that was since the last tick. System pages
-      link to the same place on EDSM, Inara and Spansh, station pages to Inara and Spansh (both by the game's own id),
-      and faction pages to Inara, for more detail such as bodies and markets.
+      with a crown. State chips are coloured by kind (conflict, influence, economic, security, events and other), with a
+      key above each table; an arrow shows whether a pending or recovering state is trending up or down. Each page shows
+      when it was last updated, and whether that was since the last tick. System pages link to the same place on EDSM,
+      Inara and Spansh, station pages to Inara and Spansh (both by the game's own id), and faction pages to Inara, for
+      more detail such as bodies and markets.
     </p>
     <p>
       Open <strong>Expansion targets</strong> on a system's page to see where its controlling faction could go if it

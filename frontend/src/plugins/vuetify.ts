@@ -49,6 +49,14 @@ export const lightTheme = {
     success: colors.green.darken3,
     warning: '#8A5300', // dark amber: yellow can't be text on white
     toolbar: colors.deepOrange.darken4,
+    // State chips by category (utils/stateCategories.ts), drawn as tonal chips: text in the
+    // colour on a 12% tint of it, so each needs a margin over 4.5:1 on white
+    'state-conflict': colors.red.darken4,
+    'state-influence': colors.purple.darken2,
+    'state-economic': colors.green.darken4,
+    'state-security': colors.blue.darken4,
+    'state-events': colors.brown.darken1,
+    'state-other': colors.blueGrey.darken2,
     'on-primary': WHITE,
     'on-primary-darken-1': WHITE,
     'on-secondary': WHITE,
@@ -59,6 +67,12 @@ export const lightTheme = {
     'on-success': WHITE,
     'on-warning': WHITE,
     'on-toolbar': WHITE,
+    'on-state-conflict': WHITE,
+    'on-state-influence': WHITE,
+    'on-state-economic': WHITE,
+    'on-state-security': WHITE,
+    'on-state-events': WHITE,
+    'on-state-other': WHITE,
   },
 } satisfies ThemeDefinition
 
@@ -79,6 +93,12 @@ export const darkTheme = {
     success: colors.green.lighten1,
     warning: colors.yellow.base,
     toolbar: colors.grey.darken4,
+    'state-conflict': colors.red.lighten3,
+    'state-influence': colors.purple.lighten3,
+    'state-economic': colors.green.lighten2,
+    'state-security': colors.blue.lighten2,
+    'state-events': colors.amber.base,
+    'state-other': colors.blueGrey.lighten3,
     'on-primary': BLACK,
     'on-primary-darken-1': BLACK,
     'on-secondary': BLACK,
@@ -89,6 +109,12 @@ export const darkTheme = {
     'on-success': BLACK,
     'on-warning': BLACK,
     'on-toolbar': WHITE,
+    'on-state-conflict': BLACK,
+    'on-state-influence': BLACK,
+    'on-state-economic': BLACK,
+    'on-state-security': BLACK,
+    'on-state-events': BLACK,
+    'on-state-other': BLACK,
   },
 } satisfies ThemeDefinition
 

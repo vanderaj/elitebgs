@@ -46,7 +46,12 @@ describe('StateChips', () => {
       { state: 'expansion', trend: 0 },
     ])
     const items = wrapper.findAll('li').map((li) => li.text())
-    expect(items).toEqual(['Civil War, trending up', 'Boom, trending down', 'Expansion, no trend'])
+    // Ordered by category: conflict, influence, economic
+    expect(items).toEqual([
+      'Civil War, Conflict, trending up',
+      'Expansion, Influence, no trend',
+      'Boom, Economic, trending down',
+    ])
   })
 
   it('shows active states without a trend', () => {
@@ -54,7 +59,15 @@ describe('StateChips', () => {
       mountChips([{ state: 'boom' }])
         .find('li')
         .text(),
-    ).toBe('Boom')
+    ).toBe('Boom, Economic')
+  })
+
+  it('colours each chip by its category and names it in the tooltip', () => {
+    const chips = mountChips([{ state: 'war', trend: 1 }, { state: 'lockdown' }]).findAll('.v-chip')
+    expect(chips[0]!.classes()).toContain('text-state-conflict')
+    expect(chips[0]!.attributes('title')).toBe('Conflict state, trending up')
+    expect(chips[1]!.classes()).toContain('text-state-security')
+    expect(chips[1]!.attributes('title')).toBe('Security state')
   })
 
   it('says None when there are no states', () => {
