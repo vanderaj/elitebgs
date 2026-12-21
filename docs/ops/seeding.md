@@ -12,7 +12,7 @@ Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fi
 
 ## Steps
 
-1. **Set up the database and configuration** as in [CONTRIBUTING.md](../../CONTRIBUTING.md): MongoDB as a replica set, `.env`, and the `configs` document. The models create their indexes, including the unique ones, on first use.
+1. **Set up the database and configuration** as in [CONTRIBUTING.md](../../CONTRIBUTING.md): PostgreSQL, `.env`, and `npm run db:migrate` from the repository root, which creates the tables and the default `configs` row.
 
 2. **Download the dump** into a directory of its own (about 4.8 GB compressed, tens of GB once decompressed; the importer streams it, so it stays compressed on disk):
 
@@ -42,16 +42,16 @@ Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fi
 
    Each process prints its progress every 30 seconds (`--report-every`) and a summary at the end, and exits non-zero if the listener failed on any record. The EDDN listener can keep running during the import: newer data always wins.
 
-5. **Run it a second time** the same way. Systems and stations already imported are skipped quickly. The second pass imports the stations whose owning faction was first met in a system that another shard hadn't reached yet (counted as `station-system-or-faction-unknown` in the first pass's rejections), and retries the records counted as `listener errors`: shards updating the same big faction at once can keep hitting write conflicts for longer than MongoDB's two-minute retry window. If the second pass still reports a few `listener errors`, run just those shards again.
+5. **Run it a second time** the same way. Systems and stations already imported are skipped quickly. The second pass imports the stations whose owning faction was first met in a system that another shard hadn't reached yet (counted as `station-system-or-faction-unknown` in the first pass's rejections), and retries the records counted as `listener errors`: shards updating the same big faction at once can deadlock, and a message is retried only three times. If the second pass still reports a few `listener errors`, run just those shards again.
 
    About 4,000 `station-system-or-faction-unknown` rejections remain after the second pass, and that is expected. Those stations are owned by something that isn't a BGS faction in any system, mostly Brewer Corporation's colonisation facilities and stations run by Powerplay leaders or the Pilots' Federation.
 
 ## Time and disk space
 
-Measured with the December 2026 dump on a 16-thread desktop under WSL, with 8 shards of `--concurrency 2` and the EDDN listener running:
+Measured with the December 2026 dump on a 16-thread desktop under WSL, with 8 shards of `--concurrency 2` and the EDDN listener running. The timings were taken while Elite BGS still stored its data in MongoDB; the import does the same work through the same listener on PostgreSQL.
 
 - The first pass took about 3 hours. About 270 of 160,000 systems failed with write conflicts and were picked up by the second pass.
-- The database ends up with about 2.6 GB of data (most of it stations and station history), which takes about 0.9 GB on disk with MongoDB's default compression, or 0.6 GB with `zstd`, indexes included. EDDN then adds about 30 MB a day. Figures for a production host are in [deploy.md](deploy.md#disk-space).
+- The database ends up with about 1.9 GB in PostgreSQL, indexes included, most of it stations and station history. (MongoDB held the same data in 0.9 GB with its compression.) EDDN then adds history every day. Figures for a production host are in [deploy.md](deploy.md#disk-space).
 - The dump itself is 4.8 GB and stays compressed.
 
 ## Re-running later
@@ -60,12 +60,4 @@ The import is safe to repeat with a newer dump: a system or station is only writ
 
 ## Existing databases
 
-A database created before the unique indexes (December 2026) needs `node backend/migrations/20261220-unique-keys.ts` first. It reports duplicate factions, systems or stations instead of guessing how to merge them; fix those by hand and run it again.
-
-A database whose faction history entries still carry `systems` lists (anything written before 21 December 2026) needs `node backend/migrations/20261221-faction-history-left.ts`. The lists were 99% of the collection and made history for large factions fail. The migration records each past retreat as a `left` entry, from system history, then removes the lists. Run it with `--dry-run` first to see the counts. It is safe to run while the listener is writing, and to run again. On a seeded database of about 700,000 entries it took under two minutes, and the faction history went from 40 GB of data to 0.3 GB.
-
-Removing the lists frees space inside MongoDB's files but doesn't shrink them. To give the disk space back, compact the collection afterwards, in `mongosh` as a user with the `compact` privilege. Stop the listener first. On a single-node replica set (the development setup) MongoDB refuses to compact the primary unless you add `force: true`; on that seeded database it took 7 seconds and freed 10 GB.
-
-```js
-db.getSiblingDB('elite_bgs').runCommand({ compact: 'ebgshistoryfactionv5', force: true })
-```
+A site that still runs on MongoDB moves its data across with the migration tool instead: see [migrate-from-mongodb.md](migrate-from-mongodb.md). Seed after moving, not before: the tool copies only into an empty database.

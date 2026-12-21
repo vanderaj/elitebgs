@@ -11,7 +11,7 @@ The frontend is **rewritten in TypeScript as part of this migration**. Every com
 
 Vue 3, Vite, TypeScript (strict; 5.9 until `typescript-eslint` and `openapi-typescript` support 7), Vuetify 4 (`vite-plugin-vuetify`; read its upgrade guide in the vuetifyjs/vuetify repo, `packages/docs/src/pages/en/getting-started/upgrade-guide.md`: MD3 typography classes such as `text-headline-large`, CSS layers, smaller breakpoints, default theme `system`), Pinia, Vue Router 4, `@unhead/vue` (replaces `vue-meta`), **Apache ECharts** with `vue-echarts` (replaces Highcharts; decided 2026-12-20), current `highlight.js` with `@highlightjs/vue-plugin` for Vue 3, `@bugsnag/plugin-vue` for Vue 3 (or whatever crash reporter the user settles on), Vitest + `@vue/test-utils` 2, Playwright for e2e.
 
-These are dropped and replaced: `highcharts`, `highcharts-vue`, `vue-rx`/`rxjs` (use composables with `async`/`await`), `vue-numeric` (`Intl.NumberFormat`), `moment` (`Intl`/`date-fns`), `vue-template-compiler`, `vuetify-loader`, `@vue/cli-*`, `babel-*`, `core-js`, `consolidate`, `webpack-bugsnag-plugins` (use the Bugsnag source map CLI in CI, or drop it). The frontend must not depend on `mongoose`.
+These are dropped and replaced: `highcharts`, `highcharts-vue`, `vue-rx`/`rxjs` (use composables with `async`/`await`), `vue-numeric` (`Intl.NumberFormat`), `moment` (`Intl`/`date-fns`), `vue-template-compiler`, `vuetify-loader`, `@vue/cli-*`, `babel-*`, `core-js`, `consolidate`, `webpack-bugsnag-plugins` (use the Bugsnag source map CLI in CI, or drop it). The frontend must not depend on any database package (`pg`, `kysely`, `@elitebgs/db`).
 
 ## Strategy
 

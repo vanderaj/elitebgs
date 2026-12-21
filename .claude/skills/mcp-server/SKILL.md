@@ -9,7 +9,7 @@ description: Build and maintain the Elite BGS MCP server, which exposes the publ
 
 - A separate workspace package `mcp/`, written in TypeScript with the official `@modelcontextprotocol/sdk` (check the current version and spec revision before starting or upgrading).
 - **Transport:** streamable HTTP, mounted behind nginx at `https://elitebgs.app/mcp`. Also stdio, for local use (`npx`/`node dist/stdio.js`). One codebase, two entry points.
-- **Data access:** call the public REST API through the typed OpenAPI client (`openapi-fetch` with generated types). Don't query Mongo directly. That way the MCP gets the same validation, caching, rate limits and behaviour as the API, and can't reach anything the API doesn't expose.
+- **Data access:** call the public REST API through the typed OpenAPI client (`openapi-fetch` with generated types). Don't query the database directly. That way the MCP gets the same validation, caching, rate limits and behaviour as the API, and can't reach anything the API doesn't expose.
 - Runs as its own systemd unit, `elitebgs-mcp` (see `deploy-vps`), with its own `/healthz`.
 
 ## Tools: derived from the spec
@@ -17,7 +17,7 @@ description: Build and maintain the Elite BGS MCP server, which exposes the publ
 - One tool per public read operation, named from the OpenAPI `operationId` in snake_case (`get_factions`, `get_system_history`, `get_ticks`, ...). A small, curated set beats a mechanical one-to-one dump: merge or skip operations that don't help an LLM, and add task-shaped tools where they help (e.g. `faction_overview`, which returns current presence, states and recent influence trend).
 - The input schema comes from the spec's parameters, with tight bounds (max page size, history window, string lengths, enums for states/economies/etc.). Required parameters are truly required.
 - Descriptions explain the Elite Dangerous meaning (influence, states, conflicts, ticks) and how to page or narrow results. They contain no instructions that DB content could override.
-- **Output:** concise structured JSON (`structuredContent` plus a short text summary), with large arrays trimmed and paging info included. Never pass raw Mongo documents through.
+- **Output:** concise structured JSON (`structuredContent` plus a short text summary), with large arrays trimmed and paging info included. Never pass raw database rows through.
 - Tool annotations: `readOnlyHint: true`, `openWorldHint: false`.
 - A test enumerates the spec's public operations and fails if one has no tool (or explicit exclusion) or if a tool's schema has drifted from the spec. That keeps the MCP in step whenever the API changes.
 

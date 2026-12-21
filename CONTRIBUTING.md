@@ -18,8 +18,8 @@ Debug ports (Node inspector, dev mode only): backend 9129, eddn_listener 9329, t
 ## Requirements
 
 - Git and a GitHub account
-- Node.js 26: each package pins its major in `.node-version`. With fnm and `--use-on-cd`, the right version is picked up when you `cd` into a package; `fnm install` fetches it.
-- A container runtime for MongoDB and Redis: Docker (on WSL, turn on WSL integration for your distro in Docker Desktop) or Podman with `podman-compose`
+- Node.js 26: the repository pins its major in `.node-version`. With fnm and `--use-on-cd`, the right version is picked up when you `cd` into the repository; `fnm install` fetches it.
+- A container runtime for PostgreSQL and Redis: Docker (on WSL, turn on WSL integration for your distro in Docker Desktop) or Podman with `podman-compose`
 - A Discord application for login (see [Discord login](#discord-login))
 - Optional: a Bugsnag account for crash reporting, and a Discord server for `guild_bot` notifications
 
@@ -34,11 +34,13 @@ git clone git@github.com:<your-username>/elitebgs.git
 cd elitebgs
 ```
 
-Each service is its own npm package. Install the ones you need (or all of them):
+The packages are npm workspaces with one lockfile. Install them all from the repository root:
 
 ```console
-for d in backend eddn_listener frontend guild_bot tick_listener dev_proxy; do (cd $d && npm ci); done
+npm ci
 ```
+
+Run a package's scripts from the root with `-w`, for example `npm test -w backend`, or from inside the package. Shared code lives in `packages/`: `@elitebgs/db` (`packages/db`) holds the database schema, its migrations and the connection code every service uses.
 
 ## Configure
 
@@ -51,7 +53,7 @@ chmod 600 .env
 
 Then edit `.env`. Every variable is described in [`.env.example`](.env.example). At minimum:
 
-- Replace every `change-me-*` value with a random one (`openssl rand -base64 48`). Use the same value for `MONGO_APP_PASSWORD` and `MONGO_PASSWORD`, and put the Redis password in `REDIS_URL` too.
+- Replace every `change-me-*` value with a random one (`openssl rand -hex 24`). Use the same value for `POSTGRES_APP_PASSWORD` and `POSTGRES_PASSWORD`, and put the Redis password in `REDIS_URL` too.
 - Set `SESSION_SECRET` (at least 32 characters). Changing it later logs everyone out.
 - Set `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` (see below).
 
@@ -67,33 +69,38 @@ Never commit `.env`. Variables starting with `VUE_APP_` are built into the publi
 
 Production setup, making the first administrator, and the optional `guild_bot` are in [docs/ops/discord-auth.md](docs/ops/discord-auth.md).
 
-## Start MongoDB and Redis
+## Start PostgreSQL and Redis
 
 ```console
 docker compose -f dev/compose.yaml --env-file .env up -d --wait
+npm run db:migrate
 ```
 
-This starts MongoDB 9.0 and Redis 8, listening only on `127.0.0.1`. On first start it:
-
-- creates the `elite_bgs` database and an application user with access to it (and to the test databases),
-- sets up a single-node replica set (the EDDN listener writes in transactions, which need one),
-- adds the `configs` document described below.
+This starts PostgreSQL 19 and Redis 8, listening only on `127.0.0.1`. On first start it creates the `elite_bgs` database and an application role (`POSTGRES_APP_USER`) that owns it. `npm run db:migrate` then creates the tables and the default `configs` row described below; run it again whenever you pull new migrations (`npm run db:status` lists pending ones, and the services refuse to start until they are applied). If port 5432 is already taken, for example by a PostgreSQL installed on Windows, set `POSTGRES_PORT` in `.env` and use that port in `POSTGRES_URL`.
 
 Stop them with `docker compose -f dev/compose.yaml down`. Add `-v` to delete the data as well.
 
-If you have a data volume from an older setup (MongoDB 8.0), either delete it with `down -v`, or upgrade it as described in [docs/ops/versions.md](docs/ops/versions.md). The application user's grants come from `dev/mongo-init/01-app-user.js`, which runs only on a fresh volume: on an old one, grant any test database that's missing by hand.
+To look at the data: `docker compose -f dev/compose.yaml --env-file .env exec postgres sh -c 'psql -U "$POSTGRES_USER" elite_bgs'`.
 
-### The `configs` document
+If you have data in MongoDB from before the move to PostgreSQL, copy it across with the migration tool ([docs/ops/migrate-from-mongodb.md](docs/ops/migrate-from-mongodb.md)).
 
-`eddn_listener` reads one document from the `configs` collection:
+### Schema changes
 
-| Field | Meaning |
+The schema is the SQL files in `packages/db/migrations`, applied in name order, each once. To change it, add a new file with the next number (`0003_<what>.sql`); never edit one that has been released. Update the matching types in `packages/db/src/schema.ts`, and keep a release's migrations working with the previous release's code, so a rollback stays possible.
+
+### The `configs` row
+
+`eddn_listener` reads the settings in the one row of the `configs` table:
+
+| Column | Meaning |
 | -- | -- |
 | `time_offset` | Milliseconds into the future a message timestamp may be before it's rejected |
 | `blacklisted_software` | Regular expressions for software names whose messages are rejected |
 | `version_software` | `{ name, version }` pairs: messages from older versions of that software are rejected |
-| `whitelisted_software` | Regular expressions for software allowed to send data. **The listener rejects everything if this list is empty**, so the default is `[".*"]` (allow all) |
+| `whitelisted_software` | Regular expressions for software allowed to send data. **The listener rejects everything if this list is empty**, so the default is `{.*}` (allow all) |
 | `guild_id`, `admin_channel_id`, `user_role_id` | Discord server, channel and role for `guild_bot` notifications. Leave blank if you don't use it |
+
+Change it with SQL, for example `UPDATE configs SET blacklisted_software = '{"Some Tool"}';`.
 
 ## Run
 
@@ -112,26 +119,26 @@ A new database has no systems, factions or stations until players visit them. To
 
 ## Test
 
-The tests need MongoDB from `dev/compose.yaml`. Each package uses its own test database (`elite_bgs_test`, `elite_bgs_test_listener`, `elite_bgs_test_tick`, `elite_bgs_test_guild`). Run `npm test` in `backend`, `eddn_listener`, `tick_listener` or `guild_bot`. For the backend:
+The tests need PostgreSQL from `dev/compose.yaml`. Each package creates its own schema in the `elite_bgs` database (`test_backend`, `test_eddn_listener`, `test_tick_listener`, `test_guild_bot`, `test_db`, `test_mongo_to_postgres`) and never touches the tables you develop with. Run `npm test -w <package>` from the root, or `npm test` inside `packages/db`, `backend`, `eddn_listener`, `tick_listener`, `guild_bot` or `tools/mongo-to-postgres`. The migration tool's tests also need a MongoDB to copy from: start it with `docker compose -f dev/compose.yaml --env-file .env --profile migrate up -d --wait`. For the backend:
 
 ```console
 cd backend
 npm test                                   # everything
-npx vitest run test/auth.test.js           # one file
+npx vitest run test/auth.test.ts           # one file
 npx vitest run -t "by name"                # tests whose name matches
 ```
 
-API responses are pinned by snapshot tests built from real EDDN data in `test/fixtures`, and every response is checked against the OpenAPI spec. If you change an API response on purpose, update the snapshots with `npx vitest run -u` and explain the change in your pull request.
+API responses are pinned by snapshot tests built from real EDDN data in `test/fixtures` (`test/fixtures/db` holds the table rows every package loads), and every response is checked against the OpenAPI spec. If you change an API response on purpose, update the snapshots with `npx vitest run -u` and explain the change in your pull request.
 
 ### The API specification
 
 The public API is defined by the OpenAPI 3.1 spec in `openapi/`. The backend validates query parameters against it and the tests validate responses against it, so a change to a route, parameter or response field starts there:
 
 ```console
-cd openapi && npm ci
-# edit openapi.yaml, paths/*.yaml or components/**/*.yaml, then:
-npm run lint
-npm run bundle      # rewrites dist/openapi.json, which the backend loads; commit it
+# edit openapi/openapi.yaml, paths/*.yaml or components/**/*.yaml, then:
+npm run lint -w openapi
+npm run bundle -w openapi      # rewrites dist/openapi.json, which the backend loads; commit it
+npm run api:generate -w frontend   # the website's API types
 ```
 
 CI fails if `dist/openapi.json` does not match the YAML.
@@ -139,11 +146,13 @@ CI fails if `dist/openapi.json` does not match the YAML.
 To rebuild the fixtures from a fresh sample of EDDN:
 
 ```console
-cd tools/eddn-capture && npm ci && node capture.js --minutes 30 --out /tmp/capture.ndjson.gz
-cd ../.. && node tools/fixtures/build.js --capture /tmp/capture.ndjson.gz
+node tools/eddn-capture/capture.js --minutes 30 --out /tmp/capture.ndjson.gz
+node tools/fixtures/build.js --capture /tmp/capture.ndjson.gz
 ```
 
-Lint any package with `npm run lint`.
+The rebuild replays the sample through the listener into a throwaway schema (`fixtures`) and writes `test/fixtures/db`. The records get new ids, so the backend's snapshots change with them.
+
+Lint everything with `npm run lint` from the root, or one package with `npm run lint -w <package>`; `npm run format:check` and `npm run typecheck` work the same way.
 
 ## Optional integrations
 
@@ -156,7 +165,7 @@ Set `REDIS_ENABLED=true` and `REDIS_URL` in `.env`. `REDIS_CACHE_TTL` is the cac
 1. In the Discord Developer Portal, add a bot to your application and copy its token into `DISCORD_BOT_TOKEN`. Under **Privileged Gateway Intents**, turn on **Server Members Intent**: without it the bot never hears about members joining.
 2. Invite the bot to your server with the **Manage Roles** permission (its role must be above the user role) and access to the admin channel.
 3. Set `GUILD_BOT_ENABLED=true`, `GUILD_BOT_URL` (default `http://localhost:3015`) and `GUILD_BOT_SECRET` (generate one with `openssl rand -hex 32`). The backend and the bot must share the same secret.
-4. Set `guild_id`, `admin_channel_id` and `user_role_id` in the `configs` document.
+4. Set `guild_id`, `admin_channel_id` and `user_role_id` in the `configs` row.
 
 The bot announces new website users and new Discord members in the admin channel, and gives members who join the user role. It acts only in the `guild_id` server and never pings anyone.
 
@@ -166,7 +175,7 @@ Set `BUGSNAG_ENABLED=true` and `BUGSNAG_API_KEY`. Use a `<service>/.env` file to
 
 ## Production
 
-Production runs on Debian 13 with systemd: one unit per service, under its own user, with secrets supplied as systemd credentials. nginx terminates TLS, serves the built website and proxies `/api`, `/auth` and `/frontend` to the backend. Every service listens only on localhost, on the production ports above. [docs/ops/deploy.md](docs/ops/deploy.md) covers setting up a host, building a release, deploying it and rolling back; the files are in `deploy/`.
+Production runs on Debian 13 with systemd: one unit per service, under its own user, with secrets supplied as systemd credentials. nginx terminates TLS, serves the built website and proxies `/api`, `/auth` and `/frontend` to the backend. Every service listens only on localhost, on the production ports above. [docs/ops/deploy.md](docs/ops/deploy.md) covers setting up a host (on its own, or sharing a domain or a PostgreSQL server), building a release, deploying it, backups and rolling back; the files are in `deploy/`. A site still on MongoDB moves across with [docs/ops/migrate-from-mongodb.md](docs/ops/migrate-from-mongodb.md).
 
 The login, account and admin routes are rate limited per client IP (`ACCOUNT_RATE_LIMIT` requests per 15 minutes), and the public API per minute (`API_RATE_LIMIT`). The backend takes the client IP from `X-Forwarded-For` only when the request comes from a proxy that `TRUST_PROXY` trusts. The default, `loopback`, is right for nginx on the same host.
 
