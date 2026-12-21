@@ -29,6 +29,10 @@ describe('presence rows', () => {
     expect(rows).toHaveLength(s.factions!.length)
     expect(rows.filter((r) => r.controlling).map((r) => r.id)).toEqual([s.controlling_minor_faction_id])
     expect(rows[0]!.state).toMatch(/^<.*>$/)
+    // Each faction's government and allegiance, as display names
+    const first = s.factions![0]!.faction_details!
+    expect(rows[0]!.government).toBe(`<${first.government}>`)
+    expect(rows[0]!.allegiance).toBe(`<${first.allegiance}>`)
   })
 
   it('lists a faction’s systems, with control and population from the system details', () => {

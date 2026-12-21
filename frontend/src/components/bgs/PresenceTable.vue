@@ -84,6 +84,9 @@ export interface PresenceRow {
   pending: TrendingState[]
   recovering: TrendingState[]
   population?: number
+  /** a faction's government and allegiance, in a system's factions table (linkTo="faction") */
+  government?: string
+  allegiance?: string
   updated: string
   /** what the last tick did to the influence (upstream #145); only shown with showTickChange */
   tickChange?: TickChange
@@ -107,6 +110,12 @@ const route = (id: string) =>
 const headers = computed(() => [
   { title: 'Controlling', key: 'controlling', sortable: true, width: 1 },
   { title: props.linkTo === 'faction' ? FIELDS.faction.label : FIELDS.system.label, key: 'name' },
+  ...(props.linkTo === 'faction'
+    ? [
+        { title: FIELDS.government.label, key: 'government' },
+        { title: FIELDS.allegiance.label, key: 'allegiance' },
+      ]
+    : []),
   { title: FIELDS.influence.label, key: 'influence', align: 'end' as const },
   ...(props.showTickChange
     ? [
@@ -131,8 +140,8 @@ const headers = computed(() => [
 const matches = (_value: unknown, query: string, item?: { raw: PresenceRow }) => {
   if (!item) return false
   const q = query.toLowerCase()
-  const { name, state, happiness } = item.raw
-  return [name, state, happiness].some((text) => text.toLowerCase().includes(q))
+  const { name, state, happiness, government, allegiance } = item.raw
+  return [name, state, happiness, government, allegiance].some((text) => text?.toLowerCase().includes(q))
 }
 </script>
 

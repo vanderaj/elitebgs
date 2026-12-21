@@ -31,7 +31,7 @@
             v-model="filter"
             type="search"
             label="Filter factions"
-            hint="By name, state or happiness"
+            hint="By name, government, allegiance, state or happiness"
             persistent-hint
             clearable
             autocomplete="off"
