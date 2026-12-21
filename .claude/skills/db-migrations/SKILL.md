@@ -23,6 +23,17 @@ Production data in `elite_bgs` is append-heavy (the `*_history` tables) and writ
 5. **Validation:** after a data change, run checks (counts, sample rows, invariants such as "every faction's latest history entry matches its presence row") and report the numbers. Check query plans (`EXPLAIN (ANALYZE, BUFFERS)`) for the API's hot queries before and after an index change.
 6. **Ids:** primary keys are the `object_id` domain (24 lowercase hex) with `DEFAULT new_object_id()`. Keep that for new record tables; the API and the frontend rely on the format.
 
+## Postgres rules
+
+General Postgres guidance (indexes, connections, locking, data access, monitoring) is in the vendored `supabase-postgres-best-practices` skill: read its rule files when designing a schema, an index or a hot query. Where it doesn't fit this project, these win:
+
+- **Primary keys** stay the 24-hex `object_id` (rule 6 above), not `bigint identity` or UUIDv7 (`schema-primary-keys`). They're already time-ordered, like the UUIDv7 it recommends.
+- **Paging:** the public API's page numbers are part of the 6.x contract, so it keeps offset paging (`backend/src/data/pg.ts`). Use keyset paging for internal scans: scripts, backfills, the migration tool.
+- **Prepared statements:** node-postgres sends unnamed statements unless a query has a `name`, so there's nothing to turn off. Its `{ prepare: false }` tip is for postgres.js. We don't run PgBouncer.
+- **Row Level Security** (`security-rls-*`): not used. The API is public and read-only, and accounts are checked in the backend. `security-privileges` still applies.
+- **Idempotent constraints** (`schema-constraints`): migrations run once, in order, recorded by `@elitebgs/db`, so plain `ALTER TABLE ... ADD CONSTRAINT` is right. Never edit an applied migration.
+- **Timeouts:** `openDatabase` sets `statement_timeout` to 60 s per connection. Change it there, not with `ALTER SYSTEM`.
+
 ## Testing
 
 `packages/db/test/db.test.ts` checks the migrations apply once and in order, and that a failing one rolls back. A migration that changes data gets its own test: load rows (`loadRows` from `@elitebgs/db/testing`) including old-shape and edge-case data into a fresh schema, migrate, and assert the result. Every package's tests run on a fresh schema with all migrations applied, so a broken migration fails them all. When a change alters what the listener writes, the replay test (`eddn_listener/test/replay.test.ts`) and the table fixtures (`test/fixtures/db`, rebuilt with `tools/fixtures/build.js` or `npm run fixtures -w tools/mongo-to-postgres`) must change with it.
