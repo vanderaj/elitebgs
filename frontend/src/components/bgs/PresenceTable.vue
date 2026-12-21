@@ -48,6 +48,10 @@
       </template>
       <template #[`item.influence`]="{ item }">
         {{ formatInfluence(item.influence) }}
+        <!-- The share at a glance; the number above says it, so the bar is hidden from screen readers -->
+        <span class="influence-bar" aria-hidden="true">
+          <span :style="{ width: `${Math.min(100, Math.max(0, item.influence * 100))}%` }" />
+        </span>
         <ul v-if="warnings.get(item.id)" class="influence-warnings">
           <li v-for="warning in warnings.get(item.id)" :key="warning.kind">
             <v-chip size="x-small" color="warning" variant="tonal" label :title="warning.detail">
@@ -228,6 +232,23 @@ function matches(_value: unknown, query: string, item?: { raw: PresenceRow }) {
 </script>
 
 <style scoped>
+.influence-bar {
+  display: block;
+  width: 6rem;
+  max-width: 100%;
+  height: 4px;
+  margin: 2px 0 2px auto;
+  border-radius: 2px;
+  background: rgba(var(--v-theme-on-surface), 0.12);
+  overflow: hidden;
+}
+
+.influence-bar > span {
+  display: block;
+  height: 100%;
+  background: rgb(var(--v-theme-primary));
+}
+
 .influence-warnings {
   display: flex;
   flex-wrap: wrap;

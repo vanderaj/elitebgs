@@ -18,6 +18,21 @@
 // column and field labels from here, and each label's help button shows the description, with
 // a link to the Guide's explanation of the term where there is more to say (glossary.ts).
 
+import {
+  mdiAccountGroupOutline,
+  mdiBankOutline,
+  mdiClockOutline,
+  mdiCrownOutline,
+  mdiEarth,
+  mdiFactory,
+  mdiFlagOutline,
+  mdiMapMarkerDistance,
+  mdiPulse,
+  mdiShieldOutline,
+  mdiSpaceStation,
+  mdiStarFourPointsOutline,
+  mdiStorefrontOutline,
+} from '@mdi/js'
 import type { GlossaryId } from './glossary'
 
 export interface Field {
@@ -164,4 +179,32 @@ export function serviceName(key: string): string {
   return (
     SERVICE_NAMES[key.toLowerCase()] ?? key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase())
   )
+}
+
+// The icon on a field's summary card at the top of a detail page (DetailList). Decorative: the
+// label says what the field is.
+const ICONS: Partial<Record<keyof typeof FIELDS, string>> = {
+  system: mdiStarFourPointsOutline,
+  government: mdiBankOutline,
+  allegiance: mdiFlagOutline,
+  primaryEconomy: mdiFactory,
+  secondaryEconomy: mdiFactory,
+  economy: mdiStorefrontOutline,
+  security: mdiShieldOutline,
+  population: mdiAccountGroupOutline,
+  state: mdiPulse,
+  controllingFaction: mdiCrownOutline,
+  systemsPresent: mdiEarth,
+  systemsControlled: mdiCrownOutline,
+  stationType: mdiSpaceStation,
+  distance: mdiMapMarkerDistance,
+  updated: mdiClockOutline,
+}
+
+const ICON_OF = new Map<Field, string>(
+  Object.entries(ICONS).map(([key, icon]) => [FIELDS[key as keyof typeof FIELDS], icon]),
+)
+
+export function fieldIcon(field: Field): string | undefined {
+  return ICON_OF.get(field)
 }
