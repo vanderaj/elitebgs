@@ -37,6 +37,10 @@ Details of these issues are deliberately left out.
 - A crafted request for a chart image could take the whole backend down. Image conversion now runs in a separate, limited process ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - The website loaded fonts and scripts from third-party CDNs without integrity checks. Everything is now bundled, and nginx sends a strict Content Security Policy and security headers ([#9](https://github.com/vanderaj/elitebgs/pull/9), [#15](https://github.com/vanderaj/elitebgs/pull/15)).
 - Every service and the development proxy listened on all network interfaces. They now listen on localhost unless configured otherwise ([#3](https://github.com/vanderaj/elitebgs/pull/3)–[#5](https://github.com/vanderaj/elitebgs/pull/5), [#15](https://github.com/vanderaj/elitebgs/pull/15), [#24](https://github.com/vanderaj/elitebgs/pull/24)).
+- Another site could sign a visitor in to an account of its choosing. Logins are now tied to the browser that started them ([#42](https://github.com/vanderaj/elitebgs/pull/42)).
+- One-time login codes could be written to the service logs and crash reports ([#42](https://github.com/vanderaj/elitebgs/pull/42)).
+- A session could outlive its logout when another request was in progress at the same moment ([#42](https://github.com/vanderaj/elitebgs/pull/42)).
+- A crafted message on the EDDN feed could exhaust the listener's memory ([#42](https://github.com/vanderaj/elitebgs/pull/42)).
 - Production error responses no longer include internal error messages ([#7](https://github.com/vanderaj/elitebgs/pull/7)).
 - A dependency fetched from a personal git fork is replaced by its npm release ([#1](https://github.com/vanderaj/elitebgs/pull/1)).
 - Dependencies are current, and `npm audit` reports no vulnerabilities. It blocks CI, alongside gitleaks and CodeQL ([#1](https://github.com/vanderaj/elitebgs/pull/1)–[#5](https://github.com/vanderaj/elitebgs/pull/5), [#17](https://github.com/vanderaj/elitebgs/pull/17), [#26](https://github.com/vanderaj/elitebgs/pull/26)).

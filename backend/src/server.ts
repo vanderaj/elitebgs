@@ -67,7 +67,10 @@ app.use(
     cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax', secure: 'auto' },
     // In PostgreSQL, on the backend's own connection pool
     store: createSessionStore(),
-    resave: true,
+    // Save only a changed session (the store's touch extends the expiry of the others).
+    // Resaving every request could bring back a session that logout destroyed while another
+    // request was still in flight.
+    resave: false,
     saveUninitialized: false,
   }),
 )
@@ -242,6 +245,9 @@ passport.use(
       clientSecret: config.discord.clientSecret,
       callbackURL: `${config.publicUrl}/auth/discord/callback`,
       scope: ['identify'],
+      // A random state kept in the session and checked on the callback, so another site can't
+      // finish a login of its own choosing in a visitor's browser (login CSRF)
+      state: true,
     },
     (accessToken, refreshToken, profile, done) => {
       void onAuthentication(accessToken, refreshToken, profile, done as Done)

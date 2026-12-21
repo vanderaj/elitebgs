@@ -19,7 +19,7 @@
 import BugsnagModule, { type Client } from '@bugsnag/js'
 import BugsnagPluginExpressModule from '@bugsnag/plugin-express'
 
-import type { Logger } from './log.ts'
+import { loggableUrl, type Logger } from './log.ts'
 
 // Both are CommonJS packages whose types declare an ES default export, so TypeScript (NodeNext)
 // sees the default under .default; Node provides it there too.
@@ -82,6 +82,10 @@ export function createReporter({ enabled, apiKey, version, logger }: ReporterSet
           },
         },
         appVersion: version,
+        // The request URL goes with each report: leave out secret query values (an OAuth code)
+        onError: (event) => {
+          if (event.request.url) event.request.url = loggableUrl(event.request.url)
+        },
       })
     : null
   return {

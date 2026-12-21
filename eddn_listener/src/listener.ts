@@ -16,14 +16,13 @@
 
 // Subscribes to the EDDN relay and hands each journal message to the journal.
 
-import { inflateSync } from 'node:zlib'
-
 import { Subscriber } from 'zeromq'
 
 import { WorkQueue, type WorkQueueStats } from '@elitebgs/service'
 
 import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
+import { decodeFrame } from './eddn/frame.ts'
 import { logger } from './log.ts'
 import { JOURNAL_SCHEMAS, Journal } from './journal/index.ts'
 
@@ -109,7 +108,7 @@ async function receive(sock: Subscriber): Promise<void> {
 function handle(frame: Buffer): void {
   let envelope: unknown
   try {
-    envelope = JSON.parse(inflateSync(frame).toString())
+    envelope = decodeFrame(frame)
   } catch (err) {
     reportError(err)
     return
