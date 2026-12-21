@@ -17,42 +17,21 @@
 // The tick store. The rest of the service reaches the database only through these functions,
 // which take and return plain values, so the storage behind them can change on its own.
 
-import mongoose from 'mongoose'
+import { listTickTimes as listTimes, saveTicks as save } from '@elitebgs/db'
 
-const tickTimeSchema = new mongoose.Schema({
-  // One document per tick: saveTicks upserts on time
-  time: { type: Date, index: { unique: true } },
-  updated_at: Date,
-})
-
-// The collection is ticktimesv4 (model file tick_times_v5.js in the other services)
-const TickTime = mongoose.model('tickTimesV4', tickTimeSchema)
+import { db } from '../db.ts'
 
 /** Store the ticks that aren't stored yet; a tick already present is left alone. Returns how many were new. */
 export async function saveTicks(times: readonly Date[]): Promise<number> {
-  if (times.length === 0) return 0
-  const now = new Date()
-  const result = await TickTime.bulkWrite(
-    times.map((time) => ({
-      updateOne: {
-        filter: { time },
-        update: { $setOnInsert: { time, updated_at: now } },
-        upsert: true,
-      },
-    })),
-    { ordered: false },
-  )
-  return result.upsertedCount
+  return save(db, times)
 }
 
 /** Every stored tick time, oldest first. */
 export async function listTickTimes(): Promise<Date[]> {
-  const docs = await TickTime.find({}, { time: 1 }).sort({ time: 1 }).lean()
-  return docs.flatMap((doc) => (doc.time ? [doc.time] : []))
+  return listTimes(db)
 }
 
-/** Remove every tick and make sure the indexes exist (tests only). */
+/** Remove every tick (tests only). */
 export async function resetTicks(): Promise<void> {
-  await TickTime.deleteMany({})
-  await TickTime.init()
+  await db.deleteFrom('ticks').execute()
 }

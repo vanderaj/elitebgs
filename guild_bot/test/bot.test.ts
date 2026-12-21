@@ -17,15 +17,19 @@
 import path from 'node:path'
 
 import type { Express } from 'express'
-import mongoose from 'mongoose'
+import type { Kysely } from 'kysely'
 import request from 'supertest'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { databaseSettings, postgresEnv, type Database } from '@elitebgs/db'
+import { freshSchema } from '@elitebgs/db/testing'
+import { z } from 'zod'
 
 import { loadEnv } from '../../shared/load-env.js'
 import type * as ClientModule from '../src/client.ts'
 import type * as DbModule from '../src/db.ts'
 
-const TEST_DB = 'elite_bgs_test_guild'
+const TEST_SCHEMA = 'test_guild_bot'
 const SECRET = 'test-secret-'.padEnd(40, 'x')
 const GUILD = '111111111111111111'
 const CHANNEL = '222222222222222222'
@@ -46,37 +50,36 @@ interface FakeChannel {
 }
 let channel: FakeChannel
 
-function collection(name: string) {
-  const db = mongoose.connection.db
-  if (!db) throw new Error('Not connected')
-  return db.collection(name)
-}
+let db: Kysely<Database>
+let closeSetup: () => Promise<void>
 
 beforeAll(async () => {
   loadEnv(path.join(import.meta.dirname, '..'))
-  const url = new URL(process.env.MONGO_URL ?? '')
-  url.pathname = `/${TEST_DB}`
-  process.env.MONGO_URL = url.toString()
+  process.env.POSTGRES_SCHEMA = TEST_SCHEMA
   process.env.BUGSNAG_ENABLED = 'false'
   process.env.GUILD_BOT_SECRET = SECRET
   process.env.DISCORD_BOT_TOKEN = 'not-used-the-tests-never-log-in'
 
+  const env = z.object(postgresEnv).parse(process.env)
+  const setup = await freshSchema({ ...databaseSettings(env, 'elitebgs-guild-test'), schema: TEST_SCHEMA })
+  db = setup.db
+  closeSetup = setup.close
+
   dbModule = await import('../src/db.ts')
-  await dbModule.connectDb()
-  if (dbModule.connectedDbName() !== TEST_DB) throw new Error('Refusing to run outside the test database')
+  if (!(await dbModule.connectDb())) throw new Error('Could not use the test schema')
   app = (await import('../src/server.ts')).app
   bot = await import('../src/client.ts')
 })
 
 afterAll(async () => {
   await dbModule.closeDb()
+  await closeSetup()
 })
 
 beforeEach(async () => {
   vi.restoreAllMocks()
-  await collection('configs').deleteMany({})
-  await collection('ebgsusers').deleteMany({})
-  await collection('configs').insertOne({ guild_id: GUILD, admin_channel_id: CHANNEL, user_role_id: ROLE })
+  await db.deleteFrom('users').execute()
+  await db.updateTable('configs').set({ guild_id: GUILD, admin_channel_id: CHANNEL, user_role_id: ROLE }).execute()
   channel = { guildId: GUILD, isTextBased: () => true, send: vi.fn(() => Promise.resolve({})) }
   vi.spyOn(bot.client.channels, 'fetch').mockImplementation((id) =>
     Promise.resolve((id === CHANNEL ? channel : null) as never),
@@ -115,7 +118,7 @@ describe('POST /new-member', () => {
   })
 
   it('answers 503 when the Discord settings are not configured', async () => {
-    await collection('configs').updateOne({}, { $set: { admin_channel_id: '' } })
+    await db.updateTable('configs').set({ admin_channel_id: '' }).execute()
     expect((await post({ id: USER })).status).toBe(503)
     expect(channel.send).not.toHaveBeenCalled()
   })
@@ -150,7 +153,7 @@ describe('a member joins the Discord server', () => {
       expect.objectContaining({ content: `Unregistered user ${USER} has joined` }),
     )
 
-    await collection('ebgsusers').insertOne({ id: USER, username: 'cmdr', access: 'NORMAL' })
+    await db.insertInto('users').values({ id: USER, username: 'cmdr', access: 'NORMAL' }).execute()
     await bot.onGuildMemberAdd(member())
     expect(channel.send).toHaveBeenNthCalledWith(
       2,

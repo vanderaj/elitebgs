@@ -18,6 +18,8 @@ import path from 'node:path'
 
 import { z } from 'zod'
 
+import { databaseSettings, postgresEnv } from '@elitebgs/db'
+
 import { formatConfigError, loadEnv } from '../../shared/load-env.js'
 
 loadEnv(path.join(import.meta.dirname, '..'))
@@ -32,9 +34,7 @@ const schema = z
     // Shared with the backend, which sends it as a bearer token on POST /new-member
     GUILD_BOT_SECRET: z.string().min(32, 'must be at least 32 characters (openssl rand -hex 32)'),
 
-    MONGO_URL: z.string().min(1),
-    MONGO_USER: z.string().optional(),
-    MONGO_PASSWORD: z.string().optional(),
+    ...postgresEnv,
 
     DISCORD_BOT_TOKEN: z.string().min(1),
 
@@ -56,7 +56,7 @@ const env = parsed.data
 
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT, secret: env.GUILD_BOT_SECRET },
-  mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
+  database: databaseSettings(env, 'elitebgs-guild-bot'),
   discord: { botToken: env.DISCORD_BOT_TOKEN },
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
 })
