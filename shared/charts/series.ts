@@ -107,9 +107,9 @@ interface Sample {
 }
 
 // Turns samples into periods: a value starts when a row's sample first has it and ends at the
-// first later sample without it. A value still held at the last sample lasts until now. Each
-// starting value takes the lowest lane free in its row.
-export const toTimeline = (samples: Sample[], now: number): Timeline => {
+// first later sample without it. A value still held at the last sample lasts until `end` (now,
+// or the end of the window asked for). Each starting value takes the lowest lane free in its row.
+export const toTimeline = (samples: Sample[], end: number): Timeline => {
   const rows = uniqueInOrder(samples.map((s) => s.row))
   const lanes: Record<string, number> = {}
   const periods: Period[] = []
@@ -132,7 +132,7 @@ export const toTimeline = (samples: Sample[], now: number): Timeline => {
         width = Math.max(width, lane + 1)
       }
     }
-    for (const [value, period] of open) periods.push({ row, value, start: period.start, end: now, lane: period.lane })
+    for (const [value, period] of open) periods.push({ row, value, start: period.start, end, lane: period.lane })
     lanes[row] = width
   }
   periods.sort((a, b) => a.start - b.start || a.row.localeCompare(b.row) || a.lane - b.lane)
@@ -163,17 +163,17 @@ const valuesFor =
   }
 
 // Rows are factions
-export const systemTimeline = (system: SystemHistory, kind: TimelineKind, now: number): Timeline =>
+export const systemTimeline = (system: SystemHistory, kind: TimelineKind, end: number): Timeline =>
   toTimeline(
     samplesOf(system.faction_history ?? [], (r) => r.faction_name, valuesFor(kind)),
-    now,
+    end,
   )
 
 // Rows are systems
-export const factionTimeline = (faction: FactionHistory, kind: TimelineKind, now: number): Timeline =>
+export const factionTimeline = (faction: FactionHistory, kind: TimelineKind, end: number): Timeline =>
   toTimeline(
     samplesOf(faction.history ?? [], (r) => r.system, valuesFor(kind)),
-    now,
+    end,
   )
 
 const DAY = 24 * 60 * 60 * 1000

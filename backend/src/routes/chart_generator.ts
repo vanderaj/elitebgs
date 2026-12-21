@@ -29,7 +29,7 @@ import type { ApiQuery } from '../api/query.ts'
 import { listSystems } from '../api/systems.ts'
 import { listTicks } from '../api/ticks.ts'
 import { svgToPng } from '../modules/charts/png.ts'
-import { labelFor, limitSeries } from '../modules/charts/series.ts'
+import { labelFor, limitSeries, timelineEnd } from '../modules/charts/series.ts'
 import { validateQuery } from '../modules/openapi/index.ts'
 
 // With no canvas, ECharts estimates text widths, and the font resvg draws with is wider than
@@ -196,9 +196,9 @@ const entityChart =
         await send(res, query, charts.influenceOption(lines, options), height, filename)
         return
       }
-      const now = Date.now()
+      const end = timelineEnd(query.timeMax, Date.now())
       const timeline =
-        kind === 'systems' ? charts.systemTimeline(doc, chart, now) : charts.factionTimeline(doc, chart, now)
+        kind === 'systems' ? charts.systemTimeline(doc, chart, end) : charts.factionTimeline(doc, chart, end)
       const label = labelFor(chart)
       const height =
         charts.timelineHeight(timeline) +

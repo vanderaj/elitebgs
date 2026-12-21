@@ -50,3 +50,12 @@ export function limitSeries<T extends { updated_at: string; influence: number; l
   )
   return { records: records.filter((r) => keep.has(keyOf(r))), total, shown: MAX_SERIES }
 }
+
+/**
+ * Where a state timeline ends: a state still held at the last sample lasts until the end of the
+ * window asked for (upstream issue #150), or until now when the window runs on past it.
+ */
+export function timelineEnd(timeMax: string | undefined, now: number): number {
+  const end = timeMax === undefined ? Number.NaN : Number(timeMax)
+  return Number.isFinite(end) ? Math.min(end, now) : now
+}

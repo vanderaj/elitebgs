@@ -21,7 +21,7 @@ import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { MAX_RUNNING, MAX_WAITING, svgToPng } from '../src/modules/charts/png.ts'
-import { MAX_SERIES, limitSeries } from '../src/modules/charts/series.ts'
+import { MAX_SERIES, limitSeries, timelineEnd } from '../src/modules/charts/series.ts'
 import { type FixtureRow, type TestContext, startApp, stopApp } from './helpers/app.ts'
 
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')
@@ -156,6 +156,14 @@ describe('chart limits', () => {
     expect(systems.has('S0')).toBe(false)
     // Under the limit, nothing changes
     expect(limitSeries(records.slice(0, 10), (r) => r.system).records).toHaveLength(10)
+  })
+
+  it('ends state timelines at the end of the window, or now when that is later (#150)', () => {
+    const now = Date.parse('2026-12-21T00:00:00Z')
+    const past = Date.parse('2026-12-01T00:00:00Z')
+    expect(timelineEnd(String(past), now)).toBe(past)
+    expect(timelineEnd(String(now + 86_400_000), now)).toBe(now)
+    expect(timelineEnd(undefined, now)).toBe(now)
   })
 
   it('converts PNGs in a child process: a failed render fails only that image', async () => {
