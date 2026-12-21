@@ -24,7 +24,7 @@ import path from 'node:path'
 
 import { z } from 'zod'
 
-import { formatConfigError, loadEnv } from '../../../shared/load-env.js'
+import { formatConfigError, loadEnv } from '@elitebgs/service/env'
 import { openDatabase } from './connect.ts'
 import { databaseSettings, postgresEnv } from './env.ts'
 import { migrate, pendingMigrations } from './migrate.ts'

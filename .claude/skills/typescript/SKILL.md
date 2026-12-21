@@ -9,7 +9,7 @@ Phase 2 converted every service, `packages/db` and `tools/mongo-to-postgres` to 
 
 ## Setup
 
-- **ESM**, `module`/`moduleResolution: "NodeNext"`, strict with `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noImplicitReturns`, `verbatimModuleSyntax` and `erasableSyntaxOnly`. All of it lives in the root `tsconfig.base.json`; each package's `tsconfig.json` extends it (add `../shared/load-env.d.ts` to `include` where `shared/load-env.js` is used).
+- **ESM**, `module`/`moduleResolution: "NodeNext"`, strict with `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noImplicitReturns`, `verbatimModuleSyntax` and `erasableSyntaxOnly`. All of it lives in the root `tsconfig.base.json`; each package's `tsconfig.json` extends it.
 - **No build step:** Node 26 runs the `.ts` sources by stripping types (`node src/index.ts`, `node --watch` in dev, `ExecStart=/usr/bin/node src/index.ts` in systemd). `tsc` only type-checks (`noEmit`, `npm run typecheck`). No `dist/`, `tsx`, `ts-node` or `nodemon`; TypeScript and `@types/*` are devDependencies.
 - Relative imports carry the **`.ts`** extension (`allowImportingTsExtensions`). JSON is imported with `with { type: 'json' }` (each service's version comes from its `package.json` this way).
 - **ESLint:** the services share `eslint.config.base.mjs` (`typescriptService({ js, prettier, globals, tseslint, tsconfigRootDir })`, typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` plus the house rules); each package passes its own plugin instances. The frontend's `eslint.config.mjs` uses `@vue/eslint-config-typescript` and repeats the two type rules below. **Prettier** runs separately from one root `prettier.config.mjs`.
@@ -84,7 +84,7 @@ All record ids are 24-hex strings, so a faction id passed where a system id belo
 
 ## Converting a remaining JavaScript file
 
-`tools/fixtures`, `tools/eddn-capture` and `shared/load-env.js` are still JavaScript. To convert one: rename to `.ts`, add a `tsconfig.json` extending the base and an `eslint.config.mjs` using `typescriptService`, replace `require`/`module.exports` with imports and named exports, add the `.ts` extensions, keep the licence header, and run lint, `tsc` and its tests. A CommonJS dependency that sets `module.exports.default` (Bugsnag) is imported as `import BugsnagModule from '@bugsnag/js'; const Bugsnag = BugsnagModule.default`.
+`tools/fixtures` and `tools/eddn-capture` are still JavaScript (they load the TypeScript packages with `await import()`). To convert one: rename to `.ts`, add a `tsconfig.json` extending the base and an `eslint.config.mjs` using `typescriptService`, replace `require`/`module.exports` with imports and named exports, add the `.ts` extensions, keep the licence header, and run lint, `tsc` and its tests. A CommonJS dependency that sets `module.exports.default` (Bugsnag) is imported as `import BugsnagModule from '@bugsnag/js'; const Bugsnag = BugsnagModule.default`.
 
 ## Formatting
 

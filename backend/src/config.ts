@@ -20,11 +20,12 @@ import { z } from 'zod'
 
 import { databaseSettings, postgresEnv } from '@elitebgs/db'
 
-import { formatConfigError, loadEnv } from '../../shared/load-env.js'
+import { bool, bugsnagEnv, httpEnv, loadConfig, loadEnv, requireWhen } from '@elitebgs/service'
 
-loadEnv(path.join(import.meta.dirname, '..'))
+const serviceDir = path.join(import.meta.dirname, '..')
 
-const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
+// Loaded first (loadConfig loads again, overriding nothing): NODE_ENV may come from a .env file
+loadEnv(serviceDir)
 const production = process.env.NODE_ENV === 'production'
 
 // The site's address as browsers see it: scheme, host (and port), and the path the site is
@@ -45,8 +46,7 @@ const publicUrl = z
 const schema = z
   .object({
     // Where the HTTP server listens. Keep it on localhost behind the reverse proxy.
-    HOST: z.string().min(1).default('127.0.0.1'),
-    PORT: z.string().min(1).default('3011'),
+    ...httpEnv('3011'),
     ...postgresEnv,
 
     // Where the site is served, e.g. https://bgs.example.org. Builds the Discord OAuth callback
@@ -80,25 +80,16 @@ const schema = z
     REDIS_URL: z.url().optional(),
     REDIS_CACHE_TTL: z.coerce.number().int().positive().default(300),
 
-    BUGSNAG_ENABLED: bool.prefault('false'),
-    BUGSNAG_API_KEY: z.string().optional(),
+    ...bugsnagEnv,
   })
   .superRefine((env, ctx) => {
-    const requireWhen = (flag: keyof typeof env, key: keyof typeof env) => {
-      if (env[flag] && !env[key]) ctx.addIssue({ code: 'custom', path: [key], message: `required when ${flag}=true` })
-    }
-    requireWhen('GUILD_BOT_ENABLED', 'GUILD_BOT_URL')
-    requireWhen('GUILD_BOT_ENABLED', 'GUILD_BOT_SECRET')
-    requireWhen('REDIS_ENABLED', 'REDIS_URL')
-    requireWhen('BUGSNAG_ENABLED', 'BUGSNAG_API_KEY')
+    requireWhen(env, ctx, 'GUILD_BOT_ENABLED', 'GUILD_BOT_URL')
+    requireWhen(env, ctx, 'GUILD_BOT_ENABLED', 'GUILD_BOT_SECRET')
+    requireWhen(env, ctx, 'REDIS_ENABLED', 'REDIS_URL')
+    requireWhen(env, ctx, 'BUGSNAG_ENABLED', 'BUGSNAG_API_KEY')
   })
 
-const parsed = schema.safeParse(process.env)
-if (!parsed.success) {
-  console.error(formatConfigError('backend', parsed.error))
-  process.exit(1)
-}
-const env = parsed.data
+const env = loadConfig({ service: 'backend', dir: serviceDir, schema })
 
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },

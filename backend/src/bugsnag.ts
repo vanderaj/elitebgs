@@ -14,34 +14,19 @@
  * limitations under the License.
  */
 
-import BugsnagModule, { type Client } from '@bugsnag/js'
-import BugsnagPluginExpressModule from '@bugsnag/plugin-express'
+// Error reporting for this service (see @elitebgs/service).
 
-// Both are CommonJS packages whose types declare an ES default export, so TypeScript (NodeNext)
-// sees the default under .default; Node provides it there too.
-const Bugsnag = BugsnagModule.default
-const BugsnagPluginExpress = BugsnagPluginExpressModule.default
+import { createReporter } from '@elitebgs/service'
 
 import { config } from './config.ts'
 import { version } from './version.ts'
 
+const reporter = createReporter({ ...config.bugsnag, version })
+
 /** The Bugsnag client, or null when crash reporting is off. */
-export const bugsnagClient: Client | null = config.bugsnag.enabled
-  ? Bugsnag.start({
-      apiKey: config.bugsnag.apiKey ?? '',
-      enabledReleaseStages: ['development', 'production'],
-      plugins: [BugsnagPluginExpress],
-      // The Express plugin sends request headers with each report: keep session cookies and
-      // bearer secrets out of them (Bugsnag redacts only "password" by default)
-      redactedKeys: ['password', /^cookie$/i, /^set-cookie$/i, /^authorization$/i, /secret/i, /token/i],
-      appVersion: version,
-    })
-  : null
+export const bugsnagClient = reporter.client
 
 /** Log an error, and send it to Bugsnag when that is on. */
 export function reportError(err: unknown, metadata: Record<string, unknown> = {}): void {
-  bugsnagClient?.notify(err instanceof Error ? err : new Error(String(err)), (event) => {
-    event.addMetadata('Custom', metadata)
-  })
-  console.log(err)
+  reporter.reportError(err, metadata)
 }

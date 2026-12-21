@@ -20,10 +20,12 @@ import { inflateSync } from 'node:zlib'
 
 import { Subscriber } from 'zeromq'
 
+import { InFlight } from '@elitebgs/service'
+
 import { reportError } from './bugsnag.ts'
+import { config } from './config.ts'
 import { JOURNAL_SCHEMAS, Journal } from './journal.ts'
 
-const EDDN_RELAY = 'tcp://eddn.edcd.io:9500'
 /**
  * EDDN relays around 20 messages a second, so five silent minutes means the connection is
  * dead (or the relay is restarting, e.g. its weekly Thursday restart): start a fresh socket.
@@ -46,14 +48,17 @@ export const status: ListenerStatus = {
 
 const journal = new Journal()
 let socket: Subscriber | undefined
+let watchdog: NodeJS.Timeout | undefined
+/** Messages being processed, so a shutdown can let them finish. */
+const processing = new InFlight()
 
 function connectToEDDN(): void {
   const sock = new Subscriber()
-  sock.connect(EDDN_RELAY)
+  sock.connect(config.eddn.relay)
   sock.subscribe()
   socket = sock
   status.connectedAt = Date.now()
-  console.log(`Subscribed to the EDDN relay at ${EDDN_RELAY}`)
+  console.log(`Subscribed to the EDDN relay at ${config.eddn.relay}`)
   void receive(sock)
 }
 
@@ -87,7 +92,7 @@ function handle(frame: Buffer): void {
   ) {
     const { message, header } = envelope as { message?: unknown; header?: unknown }
     // Not awaited: messages are processed concurrently, as they always have been.
-    journal.trackSystem(message, header).catch((err: unknown) => {
+    processing.run(journal.trackSystem(message, header)).catch((err: unknown) => {
       reportError(err)
     })
   }
@@ -96,7 +101,7 @@ function handle(frame: Buffer): void {
 /** Connect to EDDN, and reconnect whenever it falls silent. */
 export function start(): void {
   connectToEDDN()
-  setInterval(() => {
+  watchdog = setInterval(() => {
     const lastActivity = status.lastMessageAt ?? status.connectedAt ?? 0
     if (Date.now() - lastActivity > SILENCE_LIMIT_MS) {
       reportError(new Error('No message received from EDDN for more than 5 minutes, reconnecting'))
@@ -105,4 +110,11 @@ export function start(): void {
       connectToEDDN()
     }
   }, 10000).unref()
+}
+
+/** Unsubscribe from EDDN, then wait for the messages already received to be processed. */
+export async function stop(): Promise<void> {
+  clearInterval(watchdog)
+  socket?.close()
+  await processing.drained()
 }

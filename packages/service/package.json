@@ -1,0 +1,39 @@
+{
+  "name": "@elitebgs/service",
+  "version": "9.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "What every Elite BGS service shares: config loading, error reporting, HTTP start-up and the start/stop lifecycle",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./env": "./src/env.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "format": "prettier --write \"**/*.{ts,mjs}\"",
+    "format:check": "prettier --check \"**/*.{ts,mjs}\"",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@bugsnag/js": "^9.1.0",
+    "@bugsnag/plugin-express": "^9.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

@@ -27,7 +27,6 @@ import { bugsnagClient, reportError } from './bugsnag.ts'
 import { config } from './config.ts'
 import { createSessionStore, databaseIsUp } from './data/sessions.ts'
 import { type NewUser, type UserProfile, createUser, findUserByDiscordId, updateUserProfile } from './data/users.ts'
-import { connectDb } from './db.ts'
 import * as openapi from './modules/openapi/index.ts'
 import { notifyGuildBot } from './modules/utilities/guild_bot.ts'
 import { createCache, setObjCache } from './modules/utilities/rediscache.ts'
@@ -46,10 +45,9 @@ import { router as ingameIds } from './routes/ingame_ids.ts'
 export const app = express()
 app.set('trust proxy', config.trustProxy)
 
-void connectDb()
-const objCache = createCache()
-objCache.connect()
-setObjCache(objCache)
+/** The API response cache (Redis when enabled). The entry point connects and closes it. */
+export const cache = createCache()
+setObjCache(cache)
 
 const bugsnagMiddleware = bugsnagClient?.getPlugin('express')
 if (bugsnagMiddleware) {
@@ -89,7 +87,7 @@ const accountLimiter = rateLimit({
 app.get('/health', async (_req, res) => {
   const database = (await databaseIsUp()) ? 'up' : 'down'
   res.set('Cache-Control', 'no-store')
-  res.status(database === 'up' ? 200 : 503).json({ database, redis: objCache.status() })
+  res.status(database === 'up' ? 200 : 503).json({ database, redis: cache.status() })
 })
 
 app.use('/auth/check', accountLimiter, authCheck)

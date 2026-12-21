@@ -25,7 +25,7 @@ import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 
-import { loadEnv } from '../../../shared/load-env.js'
+import { loadEnv } from '@elitebgs/service/env'
 import {
   assertMigrated,
   databaseSettings,

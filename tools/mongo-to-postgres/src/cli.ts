@@ -30,7 +30,7 @@ import { z } from 'zod'
 
 import { assertMigrated, databaseSettings, openDatabase, postgresEnv, safeUrl } from '@elitebgs/db'
 
-import { formatConfigError, loadEnv } from '../../../shared/load-env.js'
+import { formatConfigError, loadEnv } from '@elitebgs/service/env'
 import { copyDatabase } from './copy.ts'
 
 loadEnv(path.join(import.meta.dirname, '..'))
