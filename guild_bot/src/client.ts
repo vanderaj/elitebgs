@@ -16,6 +16,8 @@
 
 import { Client, Events, GatewayIntentBits } from 'discord.js'
 
+import { InFlight } from '@elitebgs/service'
+
 import { reportError } from './bugsnag.ts'
 import { getDiscordSettings, isRegisteredUser } from './data/discord.ts'
 
@@ -67,8 +69,13 @@ client.once(Events.ClientReady, (ready) => {
   console.log(`Elite BGS Bot ready as ${ready.user.tag}`)
 })
 
+/** Join events being handled, so a shutdown can let them finish. */
+const handling = new InFlight()
+let accepting = true
+
 client.on(Events.GuildMemberAdd, (member) => {
-  onGuildMemberAdd(member).catch((err: unknown) => {
+  if (!accepting) return
+  handling.run(onGuildMemberAdd(member)).catch((err: unknown) => {
     reportError(err)
   })
 })
@@ -76,3 +83,13 @@ client.on(Events.GuildMemberAdd, (member) => {
 client.on(Events.Error, (err) => {
   reportError(err)
 })
+
+/**
+ * Stop handling new events, let those in progress finish (they may still post to Discord),
+ * then log out.
+ */
+export async function stopClient(): Promise<void> {
+  accepting = false
+  await handling.drained()
+  await client.destroy()
+}

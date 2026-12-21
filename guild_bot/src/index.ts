@@ -14,45 +14,24 @@
  * limitations under the License.
  */
 
-// Entry point: check the database, log in to Discord, and serve /new-member and /health.
+// Entry point: check the database, serve /new-member and /health, then log in to Discord.
+// On SIGTERM it stops taking calls and events, lets those in progress finish, and logs out.
 
-import { createServer } from 'node:http'
+import { closeHttp, Lifecycle, listenHttp } from '@elitebgs/service'
 
 import { reportError } from './bugsnag.ts'
-import { client } from './client.ts'
+import { client, stopClient } from './client.ts'
 import { config } from './config.ts'
-import { connectDb } from './db.ts'
+import { checkDatabase, closeDb } from './db.ts'
 import { app } from './server.ts'
 
-void connectDb()
-client.login(config.discord.botToken).catch((err: unknown) => {
-  reportError(err)
-  process.exit(1)
+const lifecycle = new Lifecycle({ service: 'guild_bot', reportError })
+
+await lifecycle.start(async () => {
+  lifecycle.onShutdown('database', closeDb)
+  await checkDatabase()
+  lifecycle.onShutdown('discord', stopClient)
+  const server = await listenHttp(app, config.http)
+  lifecycle.onShutdown('http', () => closeHttp(server))
+  await client.login(config.discord.botToken)
 })
-
-// A port number, or a named pipe
-const port = Number.isNaN(Number.parseInt(config.http.port, 10))
-  ? config.http.port
-  : Number.parseInt(config.http.port, 10)
-app.set('port', port)
-
-const server = createServer(app)
-const bind = typeof port === 'string' ? `Pipe ${port}` : `Port ${String(port)}`
-
-server.on('error', (error: NodeJS.ErrnoException) => {
-  if (error.syscall !== 'listen') throw error
-  if (error.code === 'EACCES' || error.code === 'EADDRINUSE') {
-    console.error(`${bind} ${error.code === 'EACCES' ? 'requires elevated privileges' : 'is already in use'}`)
-    process.exit(1)
-  }
-  throw error
-})
-
-server.on('listening', () => {
-  const address = server.address()
-  console.log(`Listening to ${typeof address === 'string' ? `pipe ${address}` : `port ${String(address?.port)}`}`)
-  console.log(`Environment: ${String(app.get('env'))}`)
-})
-
-if (typeof port === 'string') server.listen(port)
-else server.listen(port, config.http.host)

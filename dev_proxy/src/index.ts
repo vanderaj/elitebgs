@@ -16,35 +16,15 @@
 
 // Entry point: one address for the whole development site.
 
-import { createServer } from 'node:http'
+import { listenHttp } from '@elitebgs/service'
 
 import { config } from './config.ts'
 import { app } from './server.ts'
 
-// A port number, or a named pipe
-const port = Number.isNaN(Number.parseInt(config.http.port, 10))
-  ? config.http.port
-  : Number.parseInt(config.http.port, 10)
-app.set('port', port)
-
-const server = createServer(app)
-const bind = typeof port === 'string' ? `Pipe ${port}` : `Port ${String(port)}`
-
-server.on('error', (error: NodeJS.ErrnoException) => {
-  if (error.syscall !== 'listen') throw error
-  if (error.code === 'EACCES' || error.code === 'EADDRINUSE') {
-    console.error(`${bind} ${error.code === 'EACCES' ? 'requires elevated privileges' : 'is already in use'}`)
-    process.exit(1)
-  }
-  throw error
-})
-
-server.on('listening', () => {
-  const address = server.address()
-  const where = typeof address === 'string' ? `pipe ${address}` : `http://${config.http.host}:${String(address?.port)}`
-  console.log(`Listening on ${where}`)
+try {
+  await listenHttp(app, config.http)
   console.log(`Environment: ${String(app.get('env'))}`)
-})
-
-if (typeof port === 'string') server.listen(port)
-else server.listen(port, config.http.host)
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error)
+  process.exit(1)
+}

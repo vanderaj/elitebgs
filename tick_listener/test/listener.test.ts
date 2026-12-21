@@ -25,7 +25,7 @@ import type { Socket } from 'socket.io-client'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 
-import { loadEnv } from '../../shared/load-env.js'
+import { loadEnv } from '@elitebgs/service/env'
 import type * as TicksModule from '../src/data/ticks.ts'
 import type * as DbModule from '../src/db.ts'
 import type * as ListenerModule from '../src/listener.ts'
@@ -82,7 +82,7 @@ beforeAll(async () => {
   await setup.close()
 
   db = await import('../src/db.ts')
-  if (!(await db.connectDb())) throw new Error('Could not use the test schema')
+  await db.checkDatabase()
   ticks = await import('../src/data/ticks.ts')
   await ticks.resetTicks()
   listener = await import('../src/listener.ts')

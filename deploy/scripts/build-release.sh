@@ -50,8 +50,8 @@ find "$stage/frontend" -mindepth 1 -maxdepth 1 ! -name dist -exec rm -rf {} +
 echo "build-release: services"
 rm -rf "$stage/node_modules" "$stage"/*/node_modules "$stage"/packages/*/node_modules
 (cd "$stage" && npm ci --omit=dev --no-audit --no-fund \
-    -w packages/db -w backend -w eddn_listener -w tick_listener -w guild_bot -w tools/mongo-to-postgres)
-for service in packages/db backend eddn_listener tick_listener guild_bot tools/mongo-to-postgres; do
+    -w packages/db -w packages/service -w backend -w eddn_listener -w tick_listener -w guild_bot -w tools/mongo-to-postgres)
+for service in packages/db packages/service backend eddn_listener tick_listener guild_bot tools/mongo-to-postgres; do
     rm -rf "${stage:?}/$service/test"
 done
 # Development-only workspaces: in the archive only so npm ci sees the whole lockfile

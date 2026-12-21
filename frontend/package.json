@@ -37,6 +37,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@elitebgs/service": "^9.0.0",
     "@mdi/js": "^7.4.47",
     "@pinia/testing": "^2.0.3",
     "@playwright/test": "^1.66.1",

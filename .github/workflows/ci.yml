@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [packages/db, backend, eddn_listener, frontend, guild_bot, tick_listener, dev_proxy, tools/mongo-to-postgres]
+        package: [packages/db, packages/service, backend, eddn_listener, frontend, guild_bot, tick_listener, dev_proxy, tools/mongo-to-postgres]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -71,7 +71,7 @@ jobs:
       matrix:
         # All run against the compose PostgreSQL, each in its own schema; the migration tool
         # also gets the compose MongoDB to copy from
-        package: [packages/db, backend, eddn_listener, tick_listener, guild_bot, tools/mongo-to-postgres]
+        package: [packages/db, packages/service, backend, eddn_listener, tick_listener, guild_bot, tools/mongo-to-postgres]
     env:
       # Redis is optional; the backend's cache tests use it when it's there
       COMPOSE_PROFILES: ${{ matrix.package == 'tools/mongo-to-postgres' && 'migrate' || matrix.package == 'backend' && 'redis' || '' }}

@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@elitebgs/db": "9.0.0",
+    "@elitebgs/service": "^9.0.0",
     "bson": "^7.4.0",
     "kysely": "^0.29.10",
     "mongodb": "~7.9.0",

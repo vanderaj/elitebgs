@@ -19,7 +19,6 @@
 
 import { assertMigrated, openDatabase, safeUrl } from '@elitebgs/db'
 
-import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
 
 const opened = openDatabase(config.database)
@@ -28,18 +27,12 @@ export const db = opened.db
 export const pool = opened.pool
 
 /**
- * Check the database once at startup: reachable, and migrated to this release's schema.
- * Failures are logged and reported, not thrown: the API answers 503 from /health until
- * the database is back, and pg reconnects on the next query.
+ * The start-up check: the database answers and has this release's schema. Throws otherwise,
+ * and the lifecycle then stops the service (systemd retries it).
  */
-export async function connectDb(): Promise<void> {
-  try {
-    await assertMigrated(pool)
-    console.log(`Connected to ${safeUrl(config.database.url)}`)
-  } catch (err) {
-    reportError(err)
-    console.error(`Database check failed: ${err instanceof Error ? err.message : String(err)}`)
-  }
+export async function checkDatabase(): Promise<void> {
+  await assertMigrated(pool)
+  console.log(`Connected to ${safeUrl(config.database.url)}`)
 }
 
 export async function closeDb(): Promise<void> {

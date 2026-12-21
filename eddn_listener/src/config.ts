@@ -14,44 +14,38 @@
  * limitations under the License.
  */
 
+// Settings from the environment, read once and checked here (CLAUDE.md: nothing else reads process.env).
+
 import path from 'node:path'
 
 import { z } from 'zod'
 
 import { databaseSettings, postgresEnv } from '@elitebgs/db'
+import { bugsnagEnv, httpEnv, loadConfig, requireWhen } from '@elitebgs/service'
 
-import { formatConfigError, loadEnv } from '../../shared/load-env.js'
-
-loadEnv(path.join(import.meta.dirname, '..'))
-
-const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
-
-const schema = z
-  .object({
-    // The HTTP port only serves /health: keep it on localhost unless a monitor elsewhere needs it
-    HOST: z.string().min(1).default('127.0.0.1'),
-    PORT: z.string().min(1).default('3013'),
-
-    ...postgresEnv,
-
-    BUGSNAG_ENABLED: bool.prefault('false'),
-    BUGSNAG_API_KEY: z.string().optional(),
-  })
-  .superRefine((env, ctx) => {
-    if (env.BUGSNAG_ENABLED && !env.BUGSNAG_API_KEY) {
-      ctx.addIssue({ code: 'custom', path: ['BUGSNAG_API_KEY'], message: 'required when BUGSNAG_ENABLED=true' })
-    }
-  })
-
-const parsed = schema.safeParse(process.env)
-if (!parsed.success) {
-  console.error(formatConfigError('eddn_listener', parsed.error))
-  process.exit(1)
-}
-const env = parsed.data
+const env = loadConfig({
+  service: 'eddn_listener',
+  dir: path.join(import.meta.dirname, '..'),
+  schema: z
+    .object({
+      // The HTTP port only serves /health: keep it on localhost unless a monitor elsewhere needs it
+      ...httpEnv('3013'),
+      // The EDDN relay to subscribe to. Only tests point it elsewhere.
+      EDDN_RELAY: z
+        .string()
+        .regex(/^tcp:\/\/[^\s/]+:\d+$/, { error: 'must be tcp://host:port' })
+        .default('tcp://eddn.edcd.io:9500'),
+      ...postgresEnv,
+      ...bugsnagEnv,
+    })
+    .superRefine((values, ctx) => {
+      requireWhen(values, ctx, 'BUGSNAG_ENABLED', 'BUGSNAG_API_KEY')
+    }),
+})
 
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },
+  eddn: { relay: env.EDDN_RELAY },
   database: databaseSettings(env, 'elitebgs-eddn-listener'),
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
 })

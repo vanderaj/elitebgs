@@ -16,9 +16,8 @@
   },
   "private": true,
   "dependencies": {
-    "@bugsnag/js": "^9.1.0",
-    "@bugsnag/plugin-express": "^9.1.0",
     "@elitebgs/db": "^9.0.0",
+    "@elitebgs/service": "^9.0.0",
     "@redis/client": "^6.4.0",
     "@resvg/resvg-js": "^2.6.2",
     "ajv": "^8.20.0",

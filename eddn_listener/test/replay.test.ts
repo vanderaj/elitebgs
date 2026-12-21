@@ -29,7 +29,7 @@ import { databaseSettings, postgresEnv, type Database } from '@elitebgs/db'
 import { dumpRows, freshSchema, loadRows, readFixtureRows, type TableName, type TableRows } from '@elitebgs/db/testing'
 import { z } from 'zod'
 
-import { loadEnv } from '../../shared/load-env.js'
+import { loadEnv } from '@elitebgs/service/env'
 import type * as DbModule from '../src/db.ts'
 import type * as JournalModule from '../src/journal.ts'
 
@@ -89,7 +89,7 @@ beforeAll(async () => {
   await loadRows(setup, { configs: fixtures.configs })
 
   dbModule = await import('../src/db.ts')
-  if (!(await dbModule.connectDb())) throw new Error('Could not use the test schema')
+  await dbModule.checkDatabase()
   journalModule = await import('../src/journal.ts')
 })
 

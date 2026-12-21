@@ -111,7 +111,7 @@ Recommended: **exit on both.** systemd's restart does the retrying, the behaviou
 
 One concern per PR, tests green, no API snapshot changes unless the PR says why. Each PR updates CLAUDE.md, the skills and the docs it affects, and moves its finding from "Known gaps" to "What is decided" in the `node-architecture` skill.
 
-1. **`@elitebgs/service` and the lifecycle** (D1, D2, D3, D10): the package with config loading, error reporting, HTTP start, start-up checks and shutdown, adopted by all four services; `shared/load-env.js` moves into it. Adds tests for the lifecycle and a SIGTERM test per service.
+1. **`@elitebgs/service` and the lifecycle** (D1, D2, D3, D10; done in PR 1): the package with config loading, error reporting, HTTP start, start-up checks and shutdown, adopted by all four services; `shared/load-env.js` moves into it. Adds tests for the lifecycle and a SIGTERM test per service.
 2. **Errors and logs** (D4, D5): the operational error hierarchy, process-level handlers, pino in place of `console` and morgan.
 3. **Listener queue** (D6) and its `/health` counters.
 4. **Journal split** (D7), with no behaviour change.

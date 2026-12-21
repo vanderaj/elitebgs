@@ -27,7 +27,7 @@ import type { Kysely } from 'kysely'
 import { databaseSettings, json, type Database } from '@elitebgs/db'
 import { freshSchema, loadRows, readFixtureRows, type TableRows } from '@elitebgs/db/testing'
 
-import { loadEnv } from '../../../shared/load-env.js'
+import { loadEnv } from '@elitebgs/service/env'
 
 const repoRoot = path.join(import.meta.dirname, '..', '..', '..')
 const fixturesDir = path.join(repoRoot, 'test', 'fixtures', 'db')

@@ -25,7 +25,7 @@ import { databaseSettings, postgresEnv, type Database } from '@elitebgs/db'
 import { freshSchema } from '@elitebgs/db/testing'
 import { z } from 'zod'
 
-import { loadEnv } from '../../shared/load-env.js'
+import { loadEnv } from '@elitebgs/service/env'
 import type * as ClientModule from '../src/client.ts'
 import type * as DbModule from '../src/db.ts'
 
@@ -66,7 +66,7 @@ beforeAll(async () => {
   closeSetup = setup.close
 
   dbModule = await import('../src/db.ts')
-  if (!(await dbModule.connectDb())) throw new Error('Could not use the test schema')
+  await dbModule.checkDatabase()
   app = (await import('../src/server.ts')).app
   bot = await import('../src/client.ts')
 })
@@ -174,5 +174,46 @@ describe('GET /health', () => {
     const res = await request(app).get('/health')
     expect(res.status).toBe(503)
     expect(res.body).toEqual({ healthy: false, user: null })
+  })
+})
+
+// Last: stopClient stops the module's client for good
+describe('shutdown', () => {
+  it('lets a join in progress finish, ignores later ones, then logs out', async () => {
+    const order: string[] = []
+    let finishRole: () => void = () => undefined
+    const slow = {
+      id: USER,
+      guild: { id: GUILD },
+      roles: {
+        add: vi.fn(
+          () =>
+            new Promise<void>((resolve) => {
+              finishRole = () => {
+                order.push('role added')
+                resolve()
+              }
+            }),
+        ),
+      },
+    }
+    const destroy = vi.spyOn(bot.client, 'destroy').mockImplementation(() => {
+      order.push('logged out')
+      return Promise.resolve()
+    })
+    bot.client.emit('guildMemberAdd', slow as never)
+    await vi.waitFor(() => {
+      expect(slow.roles.add).toHaveBeenCalled()
+    })
+
+    const stopped = bot.stopClient()
+    const late = { ...slow, roles: { add: vi.fn(() => Promise.resolve()) } }
+    bot.client.emit('guildMemberAdd', late as never)
+    finishRole()
+    await stopped
+
+    expect(order).toEqual(['role added', 'logged out'])
+    expect(destroy).toHaveBeenCalledOnce()
+    expect(late.roles.add).not.toHaveBeenCalled()
   })
 })

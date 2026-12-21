@@ -14,41 +14,24 @@
  * limitations under the License.
  */
 
-// Entry point: check the database and the EDDN relay, and serve /health.
+// Entry point: check the database, serve /health, then subscribe to EDDN. On SIGTERM it
+// unsubscribes, lets the messages in progress finish, and closes the database.
 
-import { createServer } from 'node:http'
+import { closeHttp, Lifecycle, listenHttp } from '@elitebgs/service'
 
+import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
-import { connectDb } from './db.ts'
-import { start } from './listener.ts'
+import { checkDatabase, closeDb } from './db.ts'
+import { start, stop } from './listener.ts'
 import { app } from './server.ts'
 
-void connectDb()
-start()
+const lifecycle = new Lifecycle({ service: 'eddn_listener', reportError })
 
-// A port number, or a named pipe
-const port = Number.isNaN(Number.parseInt(config.http.port, 10))
-  ? config.http.port
-  : Number.parseInt(config.http.port, 10)
-app.set('port', port)
-
-const server = createServer(app)
-const bind = typeof port === 'string' ? `Pipe ${port}` : `Port ${String(port)}`
-
-server.on('error', (error: NodeJS.ErrnoException) => {
-  if (error.syscall !== 'listen') throw error
-  if (error.code === 'EACCES' || error.code === 'EADDRINUSE') {
-    console.error(`${bind} ${error.code === 'EACCES' ? 'requires elevated privileges' : 'is already in use'}`)
-    process.exit(1)
-  }
-  throw error
+await lifecycle.start(async () => {
+  lifecycle.onShutdown('database', closeDb)
+  await checkDatabase()
+  const server = await listenHttp(app, config.http)
+  lifecycle.onShutdown('http', () => closeHttp(server))
+  start()
+  lifecycle.onShutdown('eddn', stop)
 })
-
-server.on('listening', () => {
-  const address = server.address()
-  console.log(`Listening to ${typeof address === 'string' ? `pipe ${address}` : `port ${String(address?.port)}`}`)
-  console.log(`Environment: ${String(app.get('env'))}`)
-})
-
-if (typeof port === 'string') server.listen(port)
-else server.listen(port, config.http.host)

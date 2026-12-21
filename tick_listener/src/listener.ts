@@ -16,6 +16,8 @@
 
 import { io, type Socket } from 'socket.io-client'
 
+import { InFlight } from '@elitebgs/service'
+
 import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
 import { saveTicks } from './data/ticks.ts'
@@ -80,6 +82,9 @@ export async function backfill(): Promise<number> {
   return storeTicks(times)
 }
 
+/** Saves in progress, so a shutdown can let them finish. */
+const saving = new InFlight()
+
 async function onTick(data: unknown): Promise<void> {
   const time = parseTick(data)
   if (!time) {
@@ -102,7 +107,7 @@ export function start(): Socket {
     status.connected = true
     status.connectedAt = Date.now()
     console.log(`Connected to the tick server at ${config.tick.url}`)
-    backfill().then((added) => {
+    saving.run(backfill()).then((added) => {
       if (added) console.log(`Backfilled ${String(added)} ticks`)
     }, reportError)
   })
@@ -119,8 +124,16 @@ export function start(): Socket {
   // tick.edcd.io sends the latest tick on connect and each new tick as 'message' (and also
   // as 'tick'); saving is idempotent, so handling one of them is enough.
   socket.on('message', (data: unknown) => {
-    onTick(data).catch(reportError)
+    saving.run(onTick(data)).catch(reportError)
   })
 
   return socket
+}
+
+/** Disconnect from tick.edcd.io, then wait for the ticks already received to be saved. */
+export async function stop(socket: Socket): Promise<void> {
+  socket.removeAllListeners()
+  socket.disconnect()
+  status.connected = false
+  await saving.drained()
 }

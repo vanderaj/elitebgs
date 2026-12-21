@@ -14,45 +14,32 @@
  * limitations under the License.
  */
 
+// Settings from the environment, read once and checked here (CLAUDE.md: nothing else reads process.env).
+
 import path from 'node:path'
 
 import { z } from 'zod'
 
 import { databaseSettings, postgresEnv } from '@elitebgs/db'
+import { bugsnagEnv, httpEnv, loadConfig, requireWhen } from '@elitebgs/service'
 
-import { formatConfigError, loadEnv } from '../../shared/load-env.js'
-
-loadEnv(path.join(import.meta.dirname, '..'))
-
-const bool = z.enum(['true', 'false']).transform((v) => v === 'true')
-
-const schema = z
-  .object({
-    // Only the backend calls this service: keep it on localhost unless they run on different hosts
-    HOST: z.string().min(1).default('127.0.0.1'),
-    PORT: z.string().min(1).default('3015'),
-    // Shared with the backend, which sends it as a bearer token on POST /new-member
-    GUILD_BOT_SECRET: z.string().min(32, 'must be at least 32 characters (openssl rand -hex 32)'),
-
-    ...postgresEnv,
-
-    DISCORD_BOT_TOKEN: z.string().min(1),
-
-    BUGSNAG_ENABLED: bool.prefault('false'),
-    BUGSNAG_API_KEY: z.string().optional(),
-  })
-  .superRefine((env, ctx) => {
-    if (env.BUGSNAG_ENABLED && !env.BUGSNAG_API_KEY) {
-      ctx.addIssue({ code: 'custom', path: ['BUGSNAG_API_KEY'], message: 'required when BUGSNAG_ENABLED=true' })
-    }
-  })
-
-const parsed = schema.safeParse(process.env)
-if (!parsed.success) {
-  console.error(formatConfigError('guild_bot', parsed.error))
-  process.exit(1)
-}
-const env = parsed.data
+const env = loadConfig({
+  service: 'guild_bot',
+  dir: path.join(import.meta.dirname, '..'),
+  schema: z
+    .object({
+      // Only the backend calls this service: keep it on localhost unless they run on different hosts
+      ...httpEnv('3015'),
+      // Shared with the backend, which sends it as a bearer token on POST /new-member
+      GUILD_BOT_SECRET: z.string().min(32, 'must be at least 32 characters (openssl rand -hex 32)'),
+      ...postgresEnv,
+      DISCORD_BOT_TOKEN: z.string().min(1),
+      ...bugsnagEnv,
+    })
+    .superRefine((values, ctx) => {
+      requireWhen(values, ctx, 'BUGSNAG_ENABLED', 'BUGSNAG_API_KEY')
+    }),
+})
 
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT, secret: env.GUILD_BOT_SECRET },

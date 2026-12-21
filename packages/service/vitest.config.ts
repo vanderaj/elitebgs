@@ -14,13 +14,11 @@
  * limitations under the License.
  */
 
-// Types for load-env.js (CommonJS, shared with the services not yet in TypeScript)
+import { defineConfig } from 'vitest/config'
 
-/** Fill process.env from secrets.env, <serviceDir>/.env and the root .env, never overriding. */
-export function loadEnv(serviceDir: string): void
-
-/** Format zod issues without echoing any values (they may be secrets). */
-export function formatConfigError(
-  service: string,
-  error: { issues: { path: PropertyKey[]; message: string }[] },
-): string
+export default defineConfig({
+  test: {
+    include: ['test/**/*.test.ts'],
+    testTimeout: 30000,
+  },
+})

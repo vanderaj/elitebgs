@@ -20,22 +20,14 @@ import path from 'node:path'
 
 import { z } from 'zod'
 
-import { formatConfigError, loadEnv } from '../../shared/load-env.js'
+import { httpEnv, loadConfig } from '@elitebgs/service'
 
-loadEnv(path.join(import.meta.dirname, '..'))
-
-const schema = z.object({
+const env = loadConfig({
+  service: 'dev_proxy',
+  dir: path.join(import.meta.dirname, '..'),
   // localhost only by default: the proxy forwards to the backend with no checks of its own
-  HOST: z.string().min(1).default('127.0.0.1'),
-  PORT: z.string().min(1).default('3010'),
+  schema: z.object({ ...httpEnv('3010') }),
 })
-
-const parsed = schema.safeParse(process.env)
-if (!parsed.success) {
-  console.error(formatConfigError('dev_proxy', parsed.error))
-  process.exit(1)
-}
-const env = parsed.data
 
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },

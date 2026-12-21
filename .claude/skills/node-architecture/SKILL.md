@@ -14,6 +14,8 @@ Phase 3 of the modernisation is architecture work. **Start phase 3 here**: read 
 ## What is decided (keep it)
 
 - **Services by job:** `backend` (read-only API, accounts), `eddn_listener` (the only writer of BGS data), `tick_listener` (the only writer of ticks), `guild_bot`, plus the dev-only `dev_proxy`. One writer per kind of data keeps concurrency in one place.
+- **One shared service package:** `@elitebgs/service` holds what every service's skeleton needs: `loadConfig` (the `.env` files and systemd credential, zod validation, exit naming missing keys) with the `httpEnv`/`bugsnagEnv`/`bool`/`requireWhen` schema pieces, `createReporter` (Bugsnag), `listenHttp`/`closeHttp`, and `Lifecycle` plus `InFlight`. Its `./env` entry (`loadEnv`, no dependencies) is for tools and the Vite config.
+- **Fail fast at start-up, shut down on SIGTERM** (decided 2026-12-21): each `index.ts` runs `lifecycle.start(...)`: the database check (`checkDatabase`: reachable, no pending migrations) comes before the HTTP port opens, and any failure exits 1 so systemd retries. Each resource registers `lifecycle.onShutdown(name, step)` as it opens; on SIGTERM or SIGINT the steps run in reverse (stop taking work, wait for `InFlight` work, close HTTP, Redis, the pool) within a 20 s deadline. A second signal exits at once.
 - **One shared database package:** `@elitebgs/db` holds the schema types, migrations, connection, transactions, the configs row, tick helpers and test helpers. Code shared by two or more services goes into a workspace package like it, not into copies.
 - **Data modules are the only code that queries** (`src/data/*.ts`). Callers pass and get plain typed objects, never query builders. This is what let the move to PostgreSQL leave routes and the journal alone; keep it that way for any storage change.
 - **Config is read once** from the environment in each service's `config.ts`, validated with zod; startup fails naming missing keys, never values. Nothing else reads `process.env`.
@@ -40,14 +42,11 @@ Our reading of the reference, applied to this code:
 
 Checked 2026-12-21 against master; confirm each before acting.
 
-- **Shutdown:** `eddn_listener`, `tick_listener` and `guild_bot` handle only `SIGINT` (in `db.ts`), and the backend handles neither, so a `systemctl stop` never runs a clean shutdown.
-- **Duplicated service skeleton:** each service has its own `db.ts`, `bugsnag.ts`, `config.ts` boilerplate, health server and `index.ts`. Candidates for a shared service package (config loading helpers, database open and check, error reporting, health endpoint, shutdown).
 - **Error hierarchy:** only `HttpError` exists in the backend; the listeners use plain `Error`.
 - **Logging:** 28 source files call `console` directly, with no levels or structure.
 - **`eddn_listener/src/journal.ts`** is about 870 lines covering systems, factions, conflicts and stations: split it by component.
 - **Branded ids:** see the `typescript` skill. Decide here, since it touches every data module.
 - **Redis:** optional and off by default (decided 2026-12-21: it stays optional).
-- **Start-up checks aren't enforced:** every service calls `void connectDb()`, so a pending migration or an unreachable database is logged and the service runs on.
 - **Unbounded listener concurrency:** each EDDN message starts a transaction without waiting, against a pool of 10; nothing bounds or reports a backlog.
 - **API caching repeated per route,** and the **chart generator fetches its own API** over the local socket (spending the caller's rate limit).
 

@@ -102,7 +102,7 @@ function report(listener: Listener | null, started: number, final = false): void
 
 async function loadListener(): Promise<Listener> {
   const db = await import('../db.ts')
-  if (!(await db.connectDb())) throw new Error('Could not use the database (see above)')
+  await db.checkDatabase()
   const journalModule = await import('../journal.ts')
   const { listenerData } = await import('../data/listener.ts')
   return {

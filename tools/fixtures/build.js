@@ -44,7 +44,6 @@ const { pathToFileURL } = require('url')
 
 const root = path.join(__dirname, '..', '..')
 const listenerDir = path.join(root, 'eddn_listener')
-const { loadEnv } = require(path.join(root, 'shared', 'load-env'))
 
 const FIXTURE_SCHEMA = 'fixtures'
 const JOURNAL_SCHEMA = 'https://eddn.edcd.io/schemas/journal/1'
@@ -107,6 +106,8 @@ async function main() {
   console.log(`Selected ${slice.length} of ${capture.length} journal messages -> ${path.relative(root, sampleFile)}`)
 
   // Point the listener at the fixture schema before any of its modules load config.
+  // @elitebgs/service is TypeScript run directly by Node (an ES module): load it with import()
+  const { loadEnv } = await import('@elitebgs/service/env')
   loadEnv(listenerDir)
   process.env.POSTGRES_SCHEMA = FIXTURE_SCHEMA
   process.env.BUGSNAG_ENABLED = 'false'

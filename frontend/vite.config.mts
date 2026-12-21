@@ -14,17 +14,17 @@
  * limitations under the License.
  */
 
-import { createRequire } from 'node:module'
 import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vitest/config'
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 import { searchForWorkspaceRoot } from 'vite'
 
+import { loadEnv } from '@elitebgs/service/env'
+
 // Fill process.env the way every service does (secrets.env, frontend/.env, the root .env).
 // Vite passes only the VUE_APP_* variables to the browser bundle: they are public.
-const require = createRequire(import.meta.url)
-require('../shared/load-env').loadEnv(fileURLToPath(new URL('.', import.meta.url)))
+loadEnv(fileURLToPath(new URL('.', import.meta.url)))
 
 const backend = 'http://127.0.0.1:3011'
 

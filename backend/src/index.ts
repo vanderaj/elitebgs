@@ -14,37 +14,25 @@
  * limitations under the License.
  */
 
-// Entry point: connect to PostgreSQL (and Redis, if the cache is on), and serve the API and the website's backend.
+// Entry point: check the database, connect the cache, and serve the API and the website's
+// backend. On SIGTERM it stops taking requests, finishes those in progress, and closes the
+// cache and the database.
 
-import { createServer } from 'node:http'
+import { closeHttp, Lifecycle, listenHttp } from '@elitebgs/service'
 
+import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
-import { app } from './server.ts'
+import { checkDatabase, closeDb } from './db.ts'
+import { app, cache } from './server.ts'
 
-// A port number, or a named pipe
-const port = Number.isNaN(Number.parseInt(config.http.port, 10))
-  ? config.http.port
-  : Number.parseInt(config.http.port, 10)
-app.set('port', port)
+const lifecycle = new Lifecycle({ service: 'backend', reportError })
 
-const server = createServer(app)
-const bind = typeof port === 'string' ? `Pipe ${port}` : `Port ${String(port)}`
-
-server.on('error', (error: NodeJS.ErrnoException) => {
-  if (error.syscall !== 'listen') throw error
-  if (error.code === 'EACCES' || error.code === 'EADDRINUSE') {
-    console.error(`${bind} ${error.code === 'EACCES' ? 'requires elevated privileges' : 'is already in use'}`)
-    process.exit(1)
-  }
-  throw error
-})
-
-server.on('listening', () => {
-  const address = server.address()
-  console.log(`Listening to ${typeof address === 'string' ? `pipe ${address}` : `port ${String(address?.port)}`}`)
+await lifecycle.start(async () => {
+  lifecycle.onShutdown('database', closeDb)
+  await checkDatabase()
+  cache.connect()
+  lifecycle.onShutdown('cache', () => cache.close())
+  const server = await listenHttp(app, config.http)
   console.log(`Environment: ${String(app.get('env'))}`)
+  lifecycle.onShutdown('http', () => closeHttp(server))
 })
-
-// Listen on the configured address and port (localhost unless HOST says otherwise)
-if (typeof port === 'string') server.listen(port)
-else server.listen(port, config.http.host)
