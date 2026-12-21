@@ -7,7 +7,7 @@ Elite BGS has no passwords. Users sign in with Discord (OAuth2, `identify` scope
 1. The browser goes to `/auth/discord`. The backend redirects it to Discord.
 2. The user approves, and Discord redirects back to `<site>/auth/discord/callback` with a code.
 3. The backend exchanges the code using `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`, and creates or updates the user in the `ebgsusers` collection. A new user gets access `NORMAL`.
-4. The session is stored in MongoDB (`sessions` collection). The browser keeps only a signed cookie, `EliteBGS`, signed with `SESSION_SECRET`. It lasts 7 days, is `HttpOnly` and `SameSite=Lax`, and is `Secure` whenever the request arrived over HTTPS.
+4. The session is stored in PostgreSQL (the `sessions` table). The browser keeps only a signed cookie, `EliteBGS`, signed with `SESSION_SECRET`. It lasts 7 days, is `HttpOnly` and `SameSite=Lax`, and is `Secure` whenever the request arrived over HTTPS.
 
 The user record is reloaded on every request, so a change to someone's access takes effect on their next page load, without them logging in again.
 
@@ -67,33 +67,33 @@ Rotating secrets:
 
 ## The first administrator
 
-Nobody is an administrator on a new installation, and the website can't create one: the Admin page needs an administrator to use it. Promote the first one directly in MongoDB:
+Nobody is an administrator on a new installation, and the website can't create one: the Admin page needs an administrator to use it. Promote the first one directly in the database:
 
 1. The person logs in to the site once with Discord. This creates their user record.
 2. Find their record. Look it up by Discord username, or by their numeric Discord user ID (Discord → Settings → Advanced → Developer Mode, then right-click the user → Copy User ID):
 
-   ```js
-   // mongosh, connected to the elite_bgs database
-   db.ebgsusers.find({ username: 'their-discord-name' }, { id: 1, username: 1, access: 1 })
+   ```sql
+   -- psql, connected to the elite_bgs database (on the host: sudo -u elitebgs psql elite_bgs)
+   SELECT id, username, access FROM users WHERE username = 'their-discord-name';
    ```
 
 3. Promote them, matching on the Discord ID (`id`), which is unique and never changes, unlike a username:
 
-   ```js
-   db.ebgsusers.updateOne({ id: '123456789012345678' }, { $set: { access: 'ADMIN' } })
+   ```sql
+   UPDATE users SET access = 'ADMIN' WHERE id = '123456789012345678';
    ```
 
-   It should report `matchedCount: 1, modifiedCount: 1`. If `matchedCount` is 0, they haven't logged in yet, or the ID is wrong.
+   It should report `UPDATE 1`. `UPDATE 0` means they haven't logged in yet, or the ID is wrong.
 
 4. They reload the site. An Administration button appears in the top bar (and in the account menu on narrow screens).
 
 From then on, give and take away access on the Admin page instead of in the database. Keep at least two administrators, so one can fix the other's account. If every administrator is locked out, repeat the steps above.
 
-On the development stack, connect with the root user from `.env`:
+On the development stack, connect as the superuser from `.env`:
 
 ```sh
-docker compose -f dev/compose.yaml --env-file .env exec mongo \
-  sh -c 'mongosh -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin elite_bgs'
+docker compose -f dev/compose.yaml --env-file .env exec postgres \
+  sh -c 'psql -U "$POSTGRES_USER" elite_bgs'
 ```
 
 To take away administrator access the same way, set `access` back to `'NORMAL'`.
@@ -105,10 +105,10 @@ To take away administrator access the same way, set `access` back to `'NORMAL'`.
 1. In the production application (or a separate one), open **Bot**, reset and copy the token, and turn on the **Server Members Intent** (privileged; the bot needs it to see joins).
 2. Invite the bot to your server with the `bot` scope and the **Manage Roles** permission. Its role must be above the role it hands out.
 3. Set `DISCORD_BOT_TOKEN` and `GUILD_BOT_SECRET` (`openssl rand -hex 32`) for `guild_bot`. For the backend, set `GUILD_BOT_ENABLED=true`, `GUILD_BOT_URL` (for example `http://127.0.0.1:4015`) and the same `GUILD_BOT_SECRET`.
-4. Fill in `guild_id`, `admin_channel_id` and `user_role_id` in the `configs` document (Developer Mode → Copy Server ID / Channel ID / Role ID):
+4. Fill in `guild_id`, `admin_channel_id` and `user_role_id` in the `configs` row (Developer Mode → Copy Server ID / Channel ID / Role ID):
 
-   ```js
-   db.configs.updateOne({}, { $set: { guild_id: '…', admin_channel_id: '…', user_role_id: '…' } })
+   ```sql
+   UPDATE configs SET guild_id = '…', admin_channel_id = '…', user_role_id = '…';
    ```
 
 The bot only acts in the guild named by `guild_id`, and posts only to `admin_channel_id`.

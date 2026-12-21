@@ -19,7 +19,6 @@
 // changed, appends a history entry, in one transaction.
 
 import lodash from 'lodash'
-import type { Types } from 'mongoose'
 import semver from 'semver'
 
 import { reportError } from './bugsnag.ts'
@@ -39,7 +38,7 @@ import type {
   SystemHistoryEntry,
   SystemRecord,
   TrendingStateEntry,
-} from './data/models.ts'
+} from './data/records.ts'
 import {
   dockMessageSchema,
   headerSchema,
@@ -101,7 +100,7 @@ function sameEntries(a: readonly object[] | undefined, b: readonly object[], key
   return lodash.isEqual(lodash.sortBy(a, [key]), lodash.sortBy(b, [key]))
 }
 
-function factionIdFor(factions: readonly FactionRecord[], name: string): Types.ObjectId {
+function factionIdFor(factions: readonly FactionRecord[], name: string): string {
   const nameLower = name.toLowerCase()
   const faction = factions.find((dbFaction) => dbFaction.name_lower === nameLower)
   if (!faction) throw new Error(`Faction ${name} is not among the system's factions`)
@@ -368,8 +367,7 @@ export class Journal {
           secondary_economy: message.SystemSecondEconomy,
         }))
 
-      // One at a time: MongoDB doesn't support parallel operations in a transaction, and a
-      // retry started while a sibling is still running fails with ConflictingOperationInProgress
+      // One at a time: a transaction is one connection, which runs one query at a time
       const factions: FactionRecord[] = []
       for (const messageFaction of message.Factions) {
         const nameLower = messageFaction.Name.toLowerCase()
@@ -396,11 +394,9 @@ export class Journal {
         conflict.Faction2.Stake.toLowerCase(),
       ])
       const stations = await data.findStationsInSystem(system._id, stationsAtStake)
-      const stationIdFor = (stake: string): Types.ObjectId | null =>
-        stations.find(
-          (dbStation) =>
-            dbStation.system_id?.equals(system._id) === true && dbStation.name_lower === stake.toLowerCase(),
-        )?._id ?? null
+      const stationIdFor = (stake: string): string | null =>
+        stations.find((dbStation) => dbStation.system_id === system._id && dbStation.name_lower === stake.toLowerCase())
+          ?._id ?? null
 
       const conflictsArray: SystemConflict[] = message.Conflicts.map((conflict) => ({
         type: conflict.WarType,
@@ -521,8 +517,6 @@ export class Journal {
           factions: factionArray,
           conflicts: conflictsArray,
           system_id: system._id,
-          system_name: system.name,
-          system_name_lower: system.name_lower,
         }
       }
     } else {
@@ -559,8 +553,6 @@ export class Journal {
         system_lower: systemNameLower,
         system_id: system._id,
         faction_id: faction._id,
-        faction_name: faction.name,
-        faction_name_lower: faction.name_lower,
         state: 'none',
         influence: 0,
         happiness: '',
@@ -574,7 +566,7 @@ export class Journal {
 
     for (const faction of factions) {
       const presences = (faction.faction_presence ??= [])
-      const presence = presences.find((p) => p.system_id.equals(system._id))
+      const presence = presences.find((p) => p.system_id === system._id)
       const presenceUpdatedAt = presence?.updated_at ?? null
       // Ignore old data. No presence (or no time) in this system yet means the message is new
       // information for it: the faction's own updated_at comes from other systems, and the
@@ -609,7 +601,7 @@ export class Journal {
         // The message matched recent history: bring the presence up to the newest entry
         const last = update.lastHistoryRecord
         if (last && (presenceUpdatedAt === null || last.updated_at > presenceUpdatedAt)) {
-          if (presences.some((p) => p.system_id.equals(last.system_id))) {
+          if (presences.some((p) => p.system_id === last.system_id)) {
             await data.setFactionPresence(
               faction.name_lower,
               {
@@ -639,8 +631,6 @@ export class Journal {
           system_lower: systemNameLower,
           system_id: system._id,
           faction_id: faction._id,
-          faction_name: faction.name,
-          faction_name_lower: faction.name_lower,
           state: messageFaction.FactionState,
           influence: messageFaction.Influence,
           happiness: update.happiness,
@@ -864,8 +854,6 @@ export class Journal {
           controlling_minor_faction_id: faction._id,
           services: serviceArray,
           station_id: station._id,
-          station_name: station.name,
-          station_name_lower: station.name_lower,
         }
       }
     } else {

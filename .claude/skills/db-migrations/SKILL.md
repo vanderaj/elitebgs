@@ -1,39 +1,40 @@
 ---
 name: db-migrations
-description: Plan, write, test and run MongoDB data and index migrations for Elite BGS (schema/model changes, Mongoose major upgrades, index builds, model consolidation, data fixes for history/master inconsistencies, and MongoDB server version upgrades). Use whenever a change alters stored document shapes, field names, indexes or collections, or needs a backfill or cleanup of production data.
+description: Plan, write, test and run PostgreSQL schema and data migrations for Elite BGS (new tables, columns, indexes, constraints, backfills, data fixes for history/master inconsistencies), the MongoDB → PostgreSQL migration tool, and PostgreSQL server upgrades. Use whenever a change alters stored tables, columns, indexes or the shapes inside jsonb columns, or needs a backfill or cleanup of production data.
 ---
 
-# MongoDB migrations
+# PostgreSQL migrations
 
-Production data in `elite_bgs` is large and append-heavy (the `ebgs_history_*_v5` collections) and is written continuously by `eddn_listener` and `tick_listener`. Migrations must be safe to run while those writers are live, or must be explicitly scheduled with the writers stopped.
+Production data in `elite_bgs` is append-heavy (the `*_history` tables) and written continuously by `eddn_listener` and `tick_listener`. Migrations must be safe to run while those writers are live, or must be explicitly scheduled with the writers stopped.
 
 ## Tooling
 
-- A migration runner in the shared package, e.g. `migrate-mongo` or a small in-house runner. Either way, the applied migrations are recorded in a `migrations` collection, files are timestamped (`migrations/20270105-add-history-index.ts`), and each has `up` and, where possible, `down`.
-- Migrations use the **native driver** (`db.collection(...)`), not Mongoose models. Models change over time and old migrations must still run.
-- Run from CI/deploy (`deploy.sh` runs pending migrations before switching releases; see `deploy-vps`), or by hand: `npm run migrate:status`, `npm run migrate:up`.
+- Migrations are SQL files in `packages/db/migrations`, named `NNNN_<what>.sql` and applied in name order, each once, each in its own transaction (`migrate()` in `packages/db/src/migrate.ts`, under an advisory lock). Applied names are recorded in `schema_migrations`.
+- `npm run db:migrate` / `npm run db:status` from the repository root (status exits 3 when migrations are pending). `deploy.sh` runs `node packages/db/src/cli.ts migrate` from the new release, with the backend's settings, before switching. Every service refuses to start while migrations are pending (`assertMigrated`).
+- Never edit a released migration; add a new one. Update `packages/db/src/schema.ts` (Kysely types) in the same change, then the data modules that use the columns, and `tools/mongo-to-postgres/src/convert.ts` if old MongoDB data maps to the change.
+- A file is sent with the simple query protocol, so it may hold several statements. Statements that can't run in a transaction (`CREATE INDEX CONCURRENTLY`, `ALTER TYPE ... ADD VALUE` before 12) don't belong in these files: ask the user how they want them run.
 
 ## Rules
 
-1. **Back up first:** `mongodump` (or a snapshot) before any production migration. Confirm with the user that it exists and where. Never run a production migration without their explicit go-ahead.
-2. **Idempotent:** running a migration twice changes nothing the second time. Use filters that select only documents that haven't been migrated yet.
-3. **Batched:** process large collections in batches (`_id` ranges, `bulkWrite` of 500–5000) with progress logging, not one giant `updateMany` that holds locks or blows the oplog. It must be resumable after interruption.
-4. **Expand → migrate → contract** for shape changes: deploy code that reads both old and new shapes, then backfill, then deploy code that reads only the new shape, then remove the old fields in a later migration.
-5. **Indexes:** `createIndex` builds online in modern MongoDB, but still check the size and build time. Define indexes in migrations, not via Mongoose `autoIndex` (turn `autoIndex` off in production). Check query plans (`explain('executionStats')`) for the API's hot queries before and after.
-6. **Validation:** after `up`, run checks (counts, sample documents, invariants such as "every faction's latest history entry matches its master record") and report the numbers.
+1. **Back up first:** `pg_dump -Fc` (or a snapshot) before any production migration that rewrites data. Confirm with the user that it exists and where. Never run a production migration without their explicit go-ahead.
+2. **Rollback-safe:** `rollback.sh` doesn't undo migrations, so the previous release must keep working on the new schema. Add columns nullable or with a default, add tables, add indexes; drop or rename only in a later release, once no live code uses the old shape (**expand → migrate → contract**).
+3. **Locks:** most `ALTER TABLE` forms take an `ACCESS EXCLUSIVE` lock. Adding a nullable column or one with a constant default is instant; adding a `NOT NULL` constraint, a foreign key or a `CHECK` scans the table (add `NOT VALID`, then `VALIDATE CONSTRAINT` in a later migration). Index builds on the big history tables block writes for their duration: check the size first and tell the user the expected time.
+4. **Batched backfills:** for large tables, update in key ranges with progress, not one statement over millions of rows. A backfill that can't finish in one transaction goes in a script (like the migration tool), not a migration file, and must be resumable and idempotent.
+5. **Validation:** after a data change, run checks (counts, sample rows, invariants such as "every faction's latest history entry matches its presence row") and report the numbers. Check query plans (`EXPLAIN (ANALYZE, BUFFERS)`) for the API's hot queries before and after an index change.
+6. **Ids:** primary keys are the `object_id` domain (24 lowercase hex) with `DEFAULT new_object_id()`. Keep that for new record tables; the API and the frontend rely on the format.
 
 ## Testing
 
-Each migration has a test that loads a fixture (including old-shape and edge-case documents) into a throwaway database in the `dev-stack` Mongo, runs `up` (twice, for idempotency), asserts the result, and runs `down` where it exists. Before production, also do a dry run against a recent anonymised copy, or at least a full-size copy, if the user can provide one.
+`packages/db/test/db.test.ts` checks the migrations apply once and in order, and that a failing one rolls back. A migration that changes data gets its own test: load rows (`loadRows` from `@elitebgs/db/testing`) including old-shape and edge-case data into a fresh schema, migrate, and assert the result. Every package's tests run on a fresh schema with all migrations applied, so a broken migration fails them all. When a change alters what the listener writes, the replay test (`eddn_listener/test/replay.test.ts`) and the table fixtures (`test/fixtures/db`, rebuilt with `tools/fixtures/build.js` or `npm run fixtures -w tools/mongo-to-postgres`) must change with it.
 
-## Mongoose upgrade notes
+## MongoDB → PostgreSQL
 
-Mongoose 5→8 changes defaults that affect stored data and queries: `strictQuery`, `_id` casting, `findOneAndUpdate` return/upsert defaults, removed paginate plugins. Check each with the characterization tests (see `api-tests`) and decide whether stored data needs a migration or only the code does.
+Sites still on MongoDB move with `tools/mongo-to-postgres` (`docs/ops/migrate-from-mongodb.md`). It reads MongoDB only, writes into an empty migrated database, keeps ids, merges duplicate natural keys (newest wins), skips orphans, derives `left` faction history entries, and reports unknown fields instead of storing them. Its `copy.test.ts` must keep reproducing `test/fixtures/db` from `test/fixtures/mongo`.
 
-## MongoDB server upgrades
+## PostgreSQL server upgrades
 
-One major at a time. Check `featureCompatibilityVersion` at each step, check that the driver supports the server, and take a backup before each step. Record the production version in `docs/ops/versions.md`.
+Major versions change the on-disk format: `pg_upgradecluster` on Debian, or dump and restore, with a backup first (steps in `docs/ops/versions.md`). Record the production version there.
 
 ## Reporting
 
-For each migration: what changes, the estimated document count and duration, the rollback plan, the validation results, and the exact command the user runs in production.
+For each migration: what changes, the table sizes and expected duration and locks, the rollback plan, the validation results, and the exact command the user runs in production.

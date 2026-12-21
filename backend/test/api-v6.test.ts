@@ -19,21 +19,20 @@
 // against the OpenAPI spec (openapi/dist/openapi.json). Inputs are picked from the
 // committed fixtures; if a snapshot changes, the behaviour changed.
 
-import type { ObjectId } from 'mongodb'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { checkResponse, spec } from '../src/modules/openapi/index.ts'
-import { type FixtureDoc, type TestContext, first, startApp, stopApp } from './helpers/app.ts'
+import { type FixtureRow, type TestContext, first, startApp, stopApp } from './helpers/app.ts'
 
 let ctx: TestContext
-// Inputs picked from the fixtures (Extended JSON documents)
+// Inputs picked from the fixtures (table rows)
 let pick: {
-  faction: FixtureDoc
-  multiSystemFaction: FixtureDoc
-  system: FixtureDoc
-  systemWithConflict: FixtureDoc
-  station: FixtureDoc
+  faction: FixtureRow
+  multiSystemFaction: FixtureRow
+  system: FixtureRow
+  systemWithConflict: FixtureRow
+  station: FixtureRow
   activeState: string
   pendingState: string
   recoveringState: string
@@ -44,21 +43,24 @@ let pick: {
 beforeAll(async () => {
   ctx = await startApp()
   vi.useFakeTimers({ toFake: ['Date'], now: ctx.now })
-  const byName = (a: FixtureDoc, b: FixtureDoc): number => a.name_lower.localeCompare(b.name_lower)
-  const factions = [...ctx.fixtures.ebgsfactionv5].sort(byName)
-  const systems = [...ctx.fixtures.ebgssystemv5].sort(byName)
-  const stations = [...ctx.fixtures.ebgsstationv5].sort(byName)
-  const presence = factions.flatMap((f) => (f.faction_presence as FixtureDoc[]).map((p) => ({ faction: f, p })))
+  const byName = (a: FixtureRow, b: FixtureRow): number => a.name_lower.localeCompare(b.name_lower)
+  // Each faction with its presences, as the API lists them
+  const presencesOf = (faction: FixtureRow): FixtureRow[] =>
+    ctx.fixtures.faction_presence.filter((p) => p.faction_id === faction._id)
+  const factions = [...ctx.fixtures.factions].sort(byName).map((f) => ({ ...f, faction_presence: presencesOf(f) }))
+  const systems = [...ctx.fixtures.systems].sort(byName)
+  const stations = [...ctx.fixtures.stations].sort(byName)
+  const presence = factions.flatMap((f) => f.faction_presence.map((p) => ({ faction: f, p })))
   const withActive = presence.find(({ p }) => p.active_states?.length)
   const withPending = presence.find(({ p }) => p.pending_states?.length)
   const withRecovering = presence.find(({ p }) => p.recovering_states?.length)
-  const ticks = ctx.fixtures.ticktimesv4.map((t) => t.time.$date as string).sort()
+  const ticks = ctx.fixtures.ticks.map((t) => t.time as string).sort()
   pick = {
     faction: first(factions),
     multiSystemFaction: first([...factions].sort((a, b) => b.faction_presence.length - a.faction_presence.length)),
     system: first(systems),
     systemWithConflict: systems.find((s) => s.conflicts?.length) ?? first(systems),
-    station: stations[0] ?? { name: 'none', _id: { $oid: '000000000000000000000000' } },
+    station: stations[0] ?? { name: 'none', _id: '000000000000000000000000' },
     activeState: withActive?.p.active_states[0].state ?? 'none',
     pendingState: withPending?.p.pending_states[0].state ?? 'none',
     recoveringState: withRecovering?.p.recovering_states[0].state ?? 'none',
@@ -102,12 +104,12 @@ describe('GET /api/ebgs/v6/factions', () => {
     'page 2': () => ({ allegiance: pick.faction.allegiance, page: 2 }),
     'by name': () => ({ name: pick.faction.name }),
     'by name, different case': () => ({ name: pick.faction.name.toUpperCase() }),
-    'by id': () => ({ id: pick.faction._id.$oid }),
+    'by id': () => ({ id: pick.faction._id }),
     beginsWith: () => ({ beginsWith: pick.faction.name.slice(0, 3) }),
     'by allegiance': () => ({ allegiance: pick.faction.allegiance }),
     'by government': () => ({ government: pick.faction.government }),
     'by system': () => ({ system: pick.multiSystemFaction.faction_presence[0].system_name }),
-    'by systemId': () => ({ systemId: pick.multiSystemFaction.faction_presence[0].system_id.$oid }),
+    'by systemId': () => ({ systemId: pick.multiSystemFaction.faction_presence[0].system_id }),
     'by activeState': () => ({ activeState: pick.activeState }),
     'by pendingState': () => ({ pendingState: pick.pendingState }),
     'by recoveringState': () => ({ recoveringState: pick.recoveringState }),
@@ -152,7 +154,7 @@ describe('GET /api/ebgs/v6/systems', () => {
     'no parameters': () => ({}),
     'by name': () => ({ name: pick.system.name }),
     'by name, different case': () => ({ name: pick.system.name.toLowerCase() }),
-    'by id': () => ({ id: pick.system._id.$oid }),
+    'by id': () => ({ id: pick.system._id }),
     beginsWith: () => ({ beginsWith: pick.system.name.slice(0, 2) }),
     'by allegiance': () => ({ allegiance: pick.system.allegiance }),
     'by government': () => ({ government: pick.system.government }),
@@ -164,7 +166,7 @@ describe('GET /api/ebgs/v6/systems', () => {
     'by faction, controlling only': () => ({ faction: pick.system.controlling_minor_faction, factionControl: true }),
     'reference distance': () => ({ referenceDistance: 50, referenceDistanceMin: 0, name: pick.system.name }),
     'near a reference system': () => ({ referenceSystem: pick.system.name, referenceDistance: 30 }),
-    'near a reference system id': () => ({ referenceSystemId: pick.system._id.$oid, referenceDistance: 30 }),
+    'near a reference system id': () => ({ referenceSystemId: pick.system._id, referenceDistance: 30 }),
     'with conflict': () => ({ name: pick.systemWithConflict.name }),
     minimal: () => ({ name: pick.system.name, minimal: true }),
     count: () => ({ name: pick.system.name, count: 2 }),
@@ -181,7 +183,7 @@ describe('GET /api/ebgs/v6/systems', () => {
     'by factionAllegiance': () => ({ factionAllegiance: pick.faction.allegiance }),
     'by factionGovernment': () => ({ factionGovernment: pick.faction.government }),
     'by faction id, controlling only': () => ({
-      factionId: pick.system.controlling_minor_faction_id.$oid,
+      factionId: pick.system.controlling_minor_faction_id,
       factionControl: true,
     }),
     sphere: () => ({ referenceSystem: pick.system.name, referenceDistance: 30, sphere: true }),
@@ -206,7 +208,7 @@ describe('GET /api/ebgs/v6/stations', () => {
   const cases = {
     'no parameters': () => ({}),
     'by name': () => ({ name: pick.station.name }),
-    'by id': () => ({ id: pick.station._id.$oid }),
+    'by id': () => ({ id: pick.station._id }),
     beginsWith: () => ({ beginsWith: pick.station.name.slice(0, 2) }),
     'by system': () => ({ system: pick.station.system }),
     'by type': () => ({ type: pick.station.type }),
@@ -218,7 +220,7 @@ describe('GET /api/ebgs/v6/stations', () => {
     'no match': () => ({ name: 'No Such Station' }),
     'invalid id': () => ({ id: 'nope' }),
     count: () => ({ name: pick.station.name, count: 2 }),
-    'by systemId': () => ({ systemId: pick.station.system_id.$oid }),
+    'by systemId': () => ({ systemId: pick.station.system_id }),
   }
   for (const [label, query] of Object.entries(cases)) {
     it(label, async () => {
@@ -245,19 +247,21 @@ describe('GET /api/ebgs/v6/ticks', () => {
 })
 
 describe('GET /api/ebgs/v6/ticks with backfilled ticks', () => {
-  // tick_listener backfills old ticks: their updated_at is when they were stored, and Mongoose
-  // adds __v. The window must follow when the tick happened, and __v must not leak out.
-  const old: { time: Date; __v: number; updated_at?: Date; _id?: ObjectId } = {
-    time: new Date('2018-11-04T20:00:25Z'),
-    __v: 0,
-  }
+  // tick_listener backfills old ticks: their updated_at is when they were stored. The window
+  // must follow when the tick happened.
+  const old: { time: Date; updated_at?: Date; _id?: string } = { time: new Date('2018-11-04T20:00:25Z') }
   beforeAll(async () => {
     // Stored inside the recent window used by the other tick tests
     old.updated_at = new Date(pick.timeMax - 60_000)
-    old._id = (await ctx.db.collection('ticktimesv4').insertOne({ ...old })).insertedId
+    const row = await ctx.db
+      .insertInto('ticks')
+      .values({ time: old.time, updated_at: old.updated_at })
+      .returning('_id')
+      .executeTakeFirstOrThrow()
+    old._id = row._id
   })
   afterAll(async () => {
-    if (old._id) await ctx.db.collection('ticktimesv4').deleteOne({ _id: old._id })
+    if (old._id) await ctx.db.deleteFrom('ticks').where('_id', '=', old._id).execute()
   })
 
   it('leaves an old tick out of a recent window', async () => {
@@ -266,7 +270,7 @@ describe('GET /api/ebgs/v6/ticks with backfilled ticks', () => {
     expect(res.body.map((t: { _id: string }) => t._id)).not.toContain(String(old._id))
   })
 
-  it('finds it in a window around when it happened, without __v', async () => {
+  it('finds it in a window around when it happened', async () => {
     const res = await get('/api/ebgs/v6/ticks', {
       timeMin: Date.parse('2018-11-04T00:00:00Z'),
       timeMax: Date.parse('2018-11-05T00:00:00Z'),
@@ -305,11 +309,11 @@ describe('GET /api/ingameids', () => {
 })
 
 describe('GET /health', () => {
-  it('reports MongoDB up (Redis is off in tests) and is never cached', async () => {
+  it('reports the database up (Redis is off in tests) and is never cached', async () => {
     const res = await request(ctx.app).get('/health')
     expect(res.status).toBe(200)
     expect(res.headers['cache-control']).toBe('no-store')
-    expect(res.body).toEqual({ mongo: 'up', redis: 'disabled' })
+    expect(res.body).toEqual({ database: 'up', redis: 'disabled' })
   })
 })
 

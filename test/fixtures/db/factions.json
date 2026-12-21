@@ -1,0 +1,2232 @@
+[
+ {
+  "_id": "6b26f232864ee4e985ee265b",
+  "name": "Jaques",
+  "name_lower": "jaques",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:03.000Z"
+ },
+ {
+  "_id": "6b26f232864ee4e985ee265c",
+  "name": "Colonia Council",
+  "name_lower": "colonia council",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:03.000Z"
+ },
+ {
+  "_id": "6b26f232864ee4e985ee265d",
+  "name": "People of Colonia",
+  "name_lower": "people of colonia",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:03.000Z"
+ },
+ {
+  "_id": "6b26f232864ee4e985ee265e",
+  "name": "Holloway Bioscience Institute",
+  "name_lower": "holloway bioscience institute",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:03.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2661",
+  "name": "Turner Research Group",
+  "name_lower": "turner research group",
+  "government": "dictatorship",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2662",
+  "name": "Sirius Corporation",
+  "name_lower": "sirius corporation",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2663",
+  "name": "Alioth Independents",
+  "name_lower": "alioth independents",
+  "government": "democracy",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2664",
+  "name": "Independent Constitution Party",
+  "name_lower": "independent constitution party",
+  "government": "democracy",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2665",
+  "name": "Natural Growth Party",
+  "name_lower": "natural growth party",
+  "government": "democracy",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2666",
+  "name": "Alioth Pro-Alliance Group",
+  "name_lower": "alioth pro-alliance group",
+  "government": "democracy",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2667",
+  "name": "Alioth Council",
+  "name_lower": "alioth council",
+  "government": "democracy",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2669",
+  "name": "Lambda-1 Tucanae Citizen's Party",
+  "name_lower": "lambda-1 tucanae citizen's party",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee266a",
+  "name": "Lambda-1 Tucanae Organisation",
+  "name_lower": "lambda-1 tucanae organisation",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee266b",
+  "name": "Lambda-1 Tucanae Industry",
+  "name_lower": "lambda-1 tucanae industry",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee266c",
+  "name": "Lambda-1 Tucanae Progressive Party",
+  "name_lower": "lambda-1 tucanae progressive party",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee266d",
+  "name": "Raiders of Lambda-1 Tucanae",
+  "name_lower": "raiders of lambda-1 tucanae",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee266e",
+  "name": "Celestial Light Brigade",
+  "name_lower": "celestial light brigade",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee266f",
+  "name": "Twin Stars Industries",
+  "name_lower": "twin stars industries",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2671",
+  "name": "Federal Congress",
+  "name_lower": "federal congress",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:48:35.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2672",
+  "name": "Mother Gaia",
+  "name_lower": "mother gaia",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:49.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2673",
+  "name": "Sol Workers' Party",
+  "name_lower": "sol workers' party",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:48:35.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2674",
+  "name": "Sol Constitution Party",
+  "name_lower": "sol constitution party",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:49.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2675",
+  "name": "Sol Nationalists",
+  "name_lower": "sol nationalists",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:49.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2676",
+  "name": "Aegis Core",
+  "name_lower": "aegis core",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:49.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2678",
+  "name": "Epsilon Fornacis Raiders",
+  "name_lower": "epsilon fornacis raiders",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:04.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2679",
+  "name": "Values Party of Velniat",
+  "name_lower": "values party of velniat",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:04.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee267a",
+  "name": "Deep Space Clan",
+  "name_lower": "deep space clan",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:04.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee267b",
+  "name": "14 i Orionis Vision Systems",
+  "name_lower": "14 i orionis vision systems",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:04.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee267d",
+  "name": "Ukraine Colonist Alliance",
+  "name_lower": "ukraine colonist alliance",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:10.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee267e",
+  "name": "Luchtaine Forge",
+  "name_lower": "luchtaine forge",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:10.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee267f",
+  "name": "Pioneers and eXplorers",
+  "name_lower": "pioneers and explorers",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:10.000Z"
+ },
+ {
+  "_id": "6b26f233864ee4e985ee2680",
+  "name": "Colonia Co-operative",
+  "name_lower": "colonia co-operative",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:35:19.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2682",
+  "name": "Workers of Manite Labour Union",
+  "name_lower": "workers of manite labour union",
+  "government": "communism",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:48:32.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2683",
+  "name": "Manite Defence Force",
+  "name_lower": "manite defence force",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2684",
+  "name": "Manite Inc",
+  "name_lower": "manite inc",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2685",
+  "name": "Manite Blue Brothers",
+  "name_lower": "manite blue brothers",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2686",
+  "name": "Defence Party of Manite",
+  "name_lower": "defence party of manite",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2687",
+  "name": "The Dark Armada",
+  "name_lower": "the dark armada",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2689",
+  "name": "Wolf 406 Transport & Co",
+  "name_lower": "wolf 406 transport & co",
+  "government": "corporate",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee268a",
+  "name": "Wolf 397 Independents",
+  "name_lower": "wolf 397 independents",
+  "government": "democracy",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee268b",
+  "name": "89 Leonis Republic Party",
+  "name_lower": "89 leonis republic party",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:49:49.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee268c",
+  "name": "Blue Fortune Organisation",
+  "name_lower": "blue fortune organisation",
+  "government": "corporate",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee268d",
+  "name": "Cartel of Wolf 397",
+  "name_lower": "cartel of wolf 397",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee268e",
+  "name": "Wolf 397 Dominion",
+  "name_lower": "wolf 397 dominion",
+  "government": "dictatorship",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee268f",
+  "name": "Social Wolf 397 Progressive Party",
+  "name_lower": "social wolf 397 progressive party",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2691",
+  "name": "HIP 115888 Transport Inc",
+  "name_lower": "hip 115888 transport inc",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2692",
+  "name": "Kamitra Empire Pact",
+  "name_lower": "kamitra empire pact",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2693",
+  "name": "Kamitra Crimson United Ltd",
+  "name_lower": "kamitra crimson united ltd",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2694",
+  "name": "United Kamitra Independents",
+  "name_lower": "united kamitra independents",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2695",
+  "name": "Kamitra Gold General Company",
+  "name_lower": "kamitra gold general company",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2696",
+  "name": "The Winged Hussars",
+  "name_lower": "the winged hussars",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2697",
+  "name": "Traditional Kamitra Freedom Party",
+  "name_lower": "traditional kamitra freedom party",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee2699",
+  "name": "Order of Kuk",
+  "name_lower": "order of kuk",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee269a",
+  "name": "Social Kuk Liberals",
+  "name_lower": "social kuk liberals",
+  "government": "democracy",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee269b",
+  "name": "Perez Ring Brewery",
+  "name_lower": "perez ring brewery",
+  "government": "corporate",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee269c",
+  "name": "Kuk Bureau",
+  "name_lower": "kuk bureau",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee269d",
+  "name": "Kuk Silver Fortune Company",
+  "name_lower": "kuk silver fortune company",
+  "government": "corporate",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee269e",
+  "name": "Terran Colonial Forces",
+  "name_lower": "terran colonial forces",
+  "government": "confederacy",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee269f",
+  "name": "Kuk Jet Comms & Co",
+  "name_lower": "kuk jet comms & co",
+  "government": "corporate",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26a1",
+  "name": "Nobles of Dagr",
+  "name_lower": "nobles of dagr",
+  "government": "feudal",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:45.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26a2",
+  "name": "LHS 411 Republic Party",
+  "name_lower": "lhs 411 republic party",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:45.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26a3",
+  "name": "Elite Fleet Republican Consortium",
+  "name_lower": "elite fleet republican consortium",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:45.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26a5",
+  "name": "Arque Commodities",
+  "name_lower": "arque commodities",
+  "government": "corporate",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26a6",
+  "name": "Uniting Arque",
+  "name_lower": "uniting arque",
+  "government": "cooperative",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26a7",
+  "name": "The Dark Wheel",
+  "name_lower": "the dark wheel",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26a8",
+  "name": "The Silverbacks",
+  "name_lower": "the silverbacks",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26a9",
+  "name": "Arque Blue Posse",
+  "name_lower": "arque blue posse",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26aa",
+  "name": "Federal Reclamation Co",
+  "name_lower": "federal reclamation co",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26ab",
+  "name": "Alliance Rapid-reaction Corps",
+  "name_lower": "alliance rapid-reaction corps",
+  "government": "cooperative",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26ad",
+  "name": "The Aces Association",
+  "name_lower": "the aces association",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26ae",
+  "name": "Nut Services",
+  "name_lower": "nut services",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26af",
+  "name": "Green Party of Nut",
+  "name_lower": "green party of nut",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26b0",
+  "name": "Ambirikar Imperial Society",
+  "name_lower": "ambirikar imperial society",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26b1",
+  "name": "Nut Empire League",
+  "name_lower": "nut empire league",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26b2",
+  "name": "Nut Bureau",
+  "name_lower": "nut bureau",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26b5",
+  "name": "Laksak Liberals",
+  "name_lower": "laksak liberals",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26b6",
+  "name": "Union of Kigana Coalition",
+  "name_lower": "union of kigana coalition",
+  "government": "confederacy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26b7",
+  "name": "Blue Galactic PLC",
+  "name_lower": "blue galactic plc",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26b8",
+  "name": "Laksak Ltd",
+  "name_lower": "laksak ltd",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26b9",
+  "name": "Dominion of Laksak",
+  "name_lower": "dominion of laksak",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26ba",
+  "name": "Laksak Gold Mafia",
+  "name_lower": "laksak gold mafia",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26bb",
+  "name": "Intergalactic Nova Republic",
+  "name_lower": "intergalactic nova republic",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26bd",
+  "name": "Fire Lotus Coalition",
+  "name_lower": "fire lotus coalition",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26be",
+  "name": "Sorbago Mastopolos Mining Inc",
+  "name_lower": "sorbago mastopolos mining inc",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26bf",
+  "name": "Future of Arro Naga",
+  "name_lower": "future of arro naga",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26c0",
+  "name": "LTT 4487 Industry",
+  "name_lower": "ltt 4487 industry",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26c1",
+  "name": "Gallant Investment Brokers",
+  "name_lower": "gallant investment brokers",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26c2",
+  "name": "Los Chupacabras",
+  "name_lower": "los chupacabras",
+  "government": "prisoncolony",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26c4",
+  "name": "Ukrainian Pilots Federation",
+  "name_lower": "ukrainian pilots federation",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:50:49.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26c5",
+  "name": "Revolutionary Party of Diaguandri",
+  "name_lower": "revolutionary party of diaguandri",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26c6",
+  "name": "Cartel of Diaguandri",
+  "name_lower": "cartel of diaguandri",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26c7",
+  "name": "Diaguandri Interstellar",
+  "name_lower": "diaguandri interstellar",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26c8",
+  "name": "Natural Diaguandri Regulatory State",
+  "name_lower": "natural diaguandri regulatory state",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26c9",
+  "name": "EXO",
+  "name_lower": "exo",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:54:09.000Z"
+ },
+ {
+  "_id": "6b26f234864ee4e985ee26ca",
+  "name": "The Brotherhood of the Dark Circle",
+  "name_lower": "the brotherhood of the dark circle",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26cc",
+  "name": "Elite Rebel Force",
+  "name_lower": "elite rebel force",
+  "government": "confederacy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:40:48.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26cd",
+  "name": "Wolf 636 Silver United Group",
+  "name_lower": "wolf 636 silver united group",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:47.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26ce",
+  "name": "Wolf 629 Crimson Family",
+  "name_lower": "wolf 629 crimson family",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:55:17.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26cf",
+  "name": "Workers of Wolf 629 Alliance",
+  "name_lower": "workers of wolf 629 alliance",
+  "government": "confederacy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:55:17.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26d0",
+  "name": "Wolf 629 & Co",
+  "name_lower": "wolf 629 & co",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:55:17.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26d1",
+  "name": "Hutton Orbital Truckers Co-Operative",
+  "name_lower": "hutton orbital truckers co-operative",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:33.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26d3",
+  "name": "Blue Netcoms Ltd",
+  "name_lower": "blue netcoms ltd",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26d4",
+  "name": "New Kali Law Party",
+  "name_lower": "new kali law party",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26d5",
+  "name": "Kali First",
+  "name_lower": "kali first",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26d6",
+  "name": "Green Party of Kali",
+  "name_lower": "green party of kali",
+  "government": "democracy",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26d7",
+  "name": "Kali Purple Organisation",
+  "name_lower": "kali purple organisation",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26d8",
+  "name": "Hidden Tradition",
+  "name_lower": "hidden tradition",
+  "government": "theocracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26da",
+  "name": "Muang Blue Creative Corporation",
+  "name_lower": "muang blue creative corporation",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26db",
+  "name": "Amsitia Holdings",
+  "name_lower": "amsitia holdings",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26dc",
+  "name": "Muang Constitution Party",
+  "name_lower": "muang constitution party",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26dd",
+  "name": "New Muang Defence Force",
+  "name_lower": "new muang defence force",
+  "government": "dictatorship",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26de",
+  "name": "Independent Muang Progressive Party",
+  "name_lower": "independent muang progressive party",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26df",
+  "name": "Muang Gold Posse",
+  "name_lower": "muang gold posse",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26e4",
+  "name": "Rackham Capital Investments",
+  "name_lower": "rackham capital investments",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:37:54.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26e8",
+  "name": "Liberals of Togher",
+  "name_lower": "liberals of togher",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:47.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26e9",
+  "name": "WISE 1800+0134 Blue Energy Inc",
+  "name_lower": "wise 1800+0134 blue energy inc",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:47.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26ea",
+  "name": "Values Party of Wolf 636",
+  "name_lower": "values party of wolf 636",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:49.000Z"
+ },
+ {
+  "_id": "6b26f235864ee4e985ee26eb",
+  "name": "Noblemen of LHS 463",
+  "name_lower": "noblemen of lhs 463",
+  "government": "feudal",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:47.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26ef",
+  "name": "Co-op of Omana",
+  "name_lower": "co-op of omana",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:39:55.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26f0",
+  "name": "New Pilots Initiative",
+  "name_lower": "new pilots initiative",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26f1",
+  "name": "Official HIP 35661 Regulatory State",
+  "name_lower": "official hip 35661 regulatory state",
+  "government": "dictatorship",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:39:55.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26f3",
+  "name": "Lokitaka Mu Ltd",
+  "name_lower": "lokitaka mu ltd",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:18.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26f4",
+  "name": "Liberals of Fusang",
+  "name_lower": "liberals of fusang",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:00:18.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26f5",
+  "name": "Zugen Dynasty",
+  "name_lower": "zugen dynasty",
+  "government": "feudal",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:43:51.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26f7",
+  "name": "People's Iota-2 Fornacis Confederation",
+  "name_lower": "people's iota-2 fornacis confederation",
+  "government": "confederacy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26f8",
+  "name": "Iota-2 Fornacis Industries",
+  "name_lower": "iota-2 fornacis industries",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26f9",
+  "name": "Iota-2 Fornacis Hand Gang",
+  "name_lower": "iota-2 fornacis hand gang",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26fa",
+  "name": "Lactonacaya Empire League",
+  "name_lower": "lactonacaya empire league",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26fb",
+  "name": "Lords of CD-36 874",
+  "name_lower": "lords of cd-36 874",
+  "government": "feudal",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26fc",
+  "name": "Uniting Iota-2 Fornacis",
+  "name_lower": "uniting iota-2 fornacis",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee26fd",
+  "name": "BFNF Solutions",
+  "name_lower": "bfnf solutions",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee2700",
+  "name": "Independent Deciat Green Party",
+  "name_lower": "independent deciat green party",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee2701",
+  "name": "Deciat Corp.",
+  "name_lower": "deciat corp.",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee2702",
+  "name": "Ryders of the Void",
+  "name_lower": "ryders of the void",
+  "government": "feudal",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee2703",
+  "name": "Windri & Co",
+  "name_lower": "windri & co",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee2704",
+  "name": "Deciat Blue Dragons",
+  "name_lower": "deciat blue dragons",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee2705",
+  "name": "Excellence Proven In Combat",
+  "name_lower": "excellence proven in combat",
+  "government": "feudal",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee2706",
+  "name": "Deciat Flag",
+  "name_lower": "deciat flag",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee2709",
+  "name": "Progressive Party of Scylla",
+  "name_lower": "progressive party of scylla",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:48:59.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee270a",
+  "name": "Eurybia Empire Consulate",
+  "name_lower": "eurybia empire consulate",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee270b",
+  "name": "Democrats of Eurybia",
+  "name_lower": "democrats of eurybia",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee270c",
+  "name": "Eurybia Blue Mafia",
+  "name_lower": "eurybia blue mafia",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee270d",
+  "name": "Eurybia Jet Major Systems",
+  "name_lower": "eurybia jet major systems",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee270e",
+  "name": "Keltim Empire League",
+  "name_lower": "keltim empire league",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "_id": "6b26f236864ee4e985ee270f",
+  "name": "Leviathan Scout Regiment",
+  "name_lower": "leviathan scout regiment",
+  "government": "patronage",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2711",
+  "name": "Cubeo Jet Council",
+  "name_lower": "cubeo jet council",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2712",
+  "name": "Cubeo Silver Advanced Industries",
+  "name_lower": "cubeo silver advanced industries",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2713",
+  "name": "Cubeo Patron's Principles",
+  "name_lower": "cubeo patron's principles",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2714",
+  "name": "Cubeo First",
+  "name_lower": "cubeo first",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2715",
+  "name": "Cubeo Purple Deeds Ltd",
+  "name_lower": "cubeo purple deeds ltd",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2716",
+  "name": "Prismatic Imperium",
+  "name_lower": "prismatic imperium",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:52:21.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2717",
+  "name": "Nexus Heavy Industries",
+  "name_lower": "nexus heavy industries",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee271f",
+  "name": "Imperial Concilium",
+  "name_lower": "imperial concilium",
+  "government": "feudal",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2720",
+  "name": "HIP 22006 Purple Cartel",
+  "name_lower": "hip 22006 purple cartel",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2721",
+  "name": "Shield of the Empire",
+  "name_lower": "shield of the empire",
+  "government": "dictatorship",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2722",
+  "name": "HIP 22006 Guardians of Tradition",
+  "name_lower": "hip 22006 guardians of tradition",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2723",
+  "name": "HIP 22006 Transport Network",
+  "name_lower": "hip 22006 transport network",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2724",
+  "name": "Independents of HIP 22006",
+  "name_lower": "independents of hip 22006",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f237864ee4e985ee2725",
+  "name": "People's HIP 22006 Republic Party",
+  "name_lower": "people's hip 22006 republic party",
+  "government": "communism",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2727",
+  "name": "The Eyes of Leshak",
+  "name_lower": "the eyes of leshak",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:30.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2728",
+  "name": "Lords of HIP 99551",
+  "name_lower": "lords of hip 99551",
+  "government": "feudal",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:30.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2729",
+  "name": "Pro-JDP League",
+  "name_lower": "pro-jdp league",
+  "government": "patronage",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:30.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee272a",
+  "name": "HIP 104349 Ring",
+  "name_lower": "hip 104349 ring",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:45:30.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee272e",
+  "name": "Social Songa Democrats",
+  "name_lower": "social songa democrats",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:46:33.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee272f",
+  "name": "German Pilot Lounge",
+  "name_lower": "german pilot lounge",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:46:33.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2730",
+  "name": "Chebay Rats",
+  "name_lower": "chebay rats",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:46:33.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2732",
+  "name": "Alliance of BD+47 2112",
+  "name_lower": "alliance of bd+47 2112",
+  "government": "confederacy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2733",
+  "name": "Wyrd People's Party",
+  "name_lower": "wyrd people's party",
+  "government": "communism",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2734",
+  "name": "Traditional Wyrd Justice Party",
+  "name_lower": "traditional wyrd justice party",
+  "government": "dictatorship",
+  "allegiance": "alliance",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2735",
+  "name": "Wyrd Raiders",
+  "name_lower": "wyrd raiders",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2736",
+  "name": "Wyrd Jet Power Industries",
+  "name_lower": "wyrd jet power industries",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "_id": "6b26f238864ee4e985ee2737",
+  "name": "Legacy Corp",
+  "name_lower": "legacy corp",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee273d",
+  "name": "Shou Xing Law Party",
+  "name_lower": "shou xing law party",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee273e",
+  "name": "Shou Xing Crimson Galactic Ind",
+  "name_lower": "shou xing crimson galactic ind",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee273f",
+  "name": "Shou Xing Creative Group",
+  "name_lower": "shou xing creative group",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2740",
+  "name": "Shou Xing Labour",
+  "name_lower": "shou xing labour",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2741",
+  "name": "Brotherhood of Shou Xing",
+  "name_lower": "brotherhood of shou xing",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2742",
+  "name": "Diamond Frogs",
+  "name_lower": "diamond frogs",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2746",
+  "name": "Haroingori Co",
+  "name_lower": "haroingori co",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2747",
+  "name": "HIP 77310 United",
+  "name_lower": "hip 77310 united",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2748",
+  "name": "Democrats of Haroingori",
+  "name_lower": "democrats of haroingori",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2749",
+  "name": "Official Haroingori Defence Force",
+  "name_lower": "official haroingori defence force",
+  "government": "dictatorship",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee274a",
+  "name": "Haroingori Purple Ring",
+  "name_lower": "haroingori purple ring",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee274b",
+  "name": "Haroingori Future",
+  "name_lower": "haroingori future",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee274d",
+  "name": "Wolf 1060 Raiders",
+  "name_lower": "wolf 1060 raiders",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee274e",
+  "name": "Independent Wolf 1060 Future",
+  "name_lower": "independent wolf 1060 future",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee274f",
+  "name": "Wolf 1060 Co",
+  "name_lower": "wolf 1060 co",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2750",
+  "name": "Natural Wolf 1060 Dominion",
+  "name_lower": "natural wolf 1060 dominion",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2751",
+  "name": "Sidewinder Syndicate",
+  "name_lower": "sidewinder syndicate",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "_id": "6b26f23a864ee4e985ee2752",
+  "name": "Wolf 1060 Major Corporation",
+  "name_lower": "wolf 1060 major corporation",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "_id": "6b26f23b864ee4e985ee2756",
+  "name": "Meene General Industries",
+  "name_lower": "meene general industries",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "_id": "6b26f23b864ee4e985ee2757",
+  "name": "Meene Silver Life Partners",
+  "name_lower": "meene silver life partners",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "_id": "6b26f23b864ee4e985ee2758",
+  "name": "United Meene Labour",
+  "name_lower": "united meene labour",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "_id": "6b26f23b864ee4e985ee2759",
+  "name": "Bureau of Meene Order",
+  "name_lower": "bureau of meene order",
+  "government": "dictatorship",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "_id": "6b26f23b864ee4e985ee275a",
+  "name": "Meene Purple Drug Empire",
+  "name_lower": "meene purple drug empire",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "_id": "6b26f23b864ee4e985ee275b",
+  "name": "Brazilian League of Pilots",
+  "name_lower": "brazilian league of pilots",
+  "government": "confederacy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "_id": "6b26f23b864ee4e985ee275c",
+  "name": "Independent HIP 29241 Green Party",
+  "name_lower": "independent hip 29241 green party",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "_id": "6b26f23c864ee4e985ee2762",
+  "name": "HIP 27986 Purple Crew",
+  "name_lower": "hip 27986 purple crew",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "_id": "6b26f23c864ee4e985ee2763",
+  "name": "Torval Mining Ltd",
+  "name_lower": "torval mining ltd",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "_id": "6b26f23c864ee4e985ee2764",
+  "name": "Steel Wolves Aegis Tactical",
+  "name_lower": "steel wolves aegis tactical",
+  "government": "corporate",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "_id": "6b26f23c864ee4e985ee2765",
+  "name": "HIP 27305 Purple Bridge Group",
+  "name_lower": "hip 27305 purple bridge group",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "_id": "6b26f23c864ee4e985ee2766",
+  "name": "Praetorian Alliance",
+  "name_lower": "praetorian alliance",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "_id": "6b26f23c864ee4e985ee2768",
+  "name": "The Svenssons",
+  "name_lower": "the svenssons",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:05.000Z"
+ },
+ {
+  "_id": "6b26f23c864ee4e985ee2769",
+  "name": "Urvasini Revolutionary Party",
+  "name_lower": "urvasini revolutionary party",
+  "government": "communism",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:05.000Z"
+ },
+ {
+  "_id": "6b26f23c864ee4e985ee276a",
+  "name": "Intergalactic Astronomical Union",
+  "name_lower": "intergalactic astronomical union",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:56:05.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee276c",
+  "name": "Epsilon Hydri Crimson Council",
+  "name_lower": "epsilon hydri crimson council",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee276d",
+  "name": "Purple Vision Services",
+  "name_lower": "purple vision services",
+  "government": "corporate",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee276e",
+  "name": "Epsilon Hydri Commodities",
+  "name_lower": "epsilon hydri commodities",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee276f",
+  "name": "The Order of Mobius",
+  "name_lower": "the order of mobius",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee2770",
+  "name": "Epsilon Hydri Coordinated",
+  "name_lower": "epsilon hydri coordinated",
+  "government": "cooperative",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee2771",
+  "name": "Corvos",
+  "name_lower": "corvos",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee2772",
+  "name": "Nobles of Epsilon Hydri",
+  "name_lower": "nobles of epsilon hydri",
+  "government": "feudal",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee2775",
+  "name": "Social Ascella Resistance",
+  "name_lower": "social ascella resistance",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee2776",
+  "name": "United Kokojina Future",
+  "name_lower": "united kokojina future",
+  "government": "democracy",
+  "allegiance": "federation",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee2777",
+  "name": "New Baldur Nationalists",
+  "name_lower": "new baldur nationalists",
+  "government": "dictatorship",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee2778",
+  "name": "Boloo Jet Ring",
+  "name_lower": "boloo jet ring",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee2779",
+  "name": "The Altruists",
+  "name_lower": "the altruists",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee277b",
+  "name": "Beta-1 Tucanae Empire Consulate",
+  "name_lower": "beta-1 tucanae empire consulate",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee277c",
+  "name": "Emperor's Will",
+  "name_lower": "emperor's will",
+  "government": "patronage",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee277d",
+  "name": "Beta-1 Tucanae Council",
+  "name_lower": "beta-1 tucanae council",
+  "government": "anarchy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee277e",
+  "name": "Beta-1 Tucanae Power Network",
+  "name_lower": "beta-1 tucanae power network",
+  "government": "corporate",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee277f",
+  "name": "Beta-1 Tucanae Resistance",
+  "name_lower": "beta-1 tucanae resistance",
+  "government": "democracy",
+  "allegiance": "independent",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "_id": "6b26f23d864ee4e985ee2780",
+  "name": "Prismatic Knights",
+  "name_lower": "prismatic knights",
+  "government": "feudal",
+  "allegiance": "empire",
+  "home_system_name": null,
+  "is_player_faction": null,
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ }
+]

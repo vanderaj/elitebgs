@@ -1,9 +1,7 @@
 [
  {
-  "_id": {
-   "$oid": "6b26f2326a7c9c7dea7bcc6d"
-  },
-  "time_offset": 60000,
+  "_id": "6b26f2326a7c9c7dea7bcc6d",
+  "singleton": true,
   "guild_id": "",
   "admin_channel_id": "",
   "user_role_id": "",
@@ -11,6 +9,7 @@
   "version_software": [],
   "whitelisted_software": [
    ".*"
-  ]
+  ],
+  "time_offset": "60000"
  }
 ]

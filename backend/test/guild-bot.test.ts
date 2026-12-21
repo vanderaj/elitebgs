@@ -45,7 +45,7 @@ beforeAll(async () => {
   await new Promise<void>((resolve) => stub.listen(0, '127.0.0.1', resolve))
 
   process.env.ELITEBGS_SKIP_DOTENV = 'true'
-  process.env.MONGO_URL = 'mongodb://127.0.0.1:1/unused'
+  process.env.POSTGRES_URL = 'postgres://127.0.0.1:1/unused'
   process.env.SESSION_SECRET = 'x'.repeat(32)
   process.env.DISCORD_CLIENT_ID = 'id'
   process.env.DISCORD_CLIENT_SECRET = 'secret'

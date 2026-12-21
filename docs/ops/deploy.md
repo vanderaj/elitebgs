@@ -1,8 +1,8 @@
 # Deploying Elite BGS
 
-How to set up a production host and ship releases to it. The target is Debian 13 (trixie) on a VPS. Every service runs under systemd as the `elitebgs` user, and nginx terminates TLS, serves the built website and proxies the backend. There is no Node server for the website: it is static files.
+How to set up a production host and ship releases to it. This is the guide for a new installation; a site that still runs on MongoDB moves across with [migrate-from-mongodb.md](migrate-from-mongodb.md). The target is Debian 13 (trixie) on a VPS. Every service runs under systemd as the `elitebgs` user, and nginx terminates TLS, serves the built website and proxies the backend. There is no Node server for the website: it is static files.
 
-The site can have a domain of its own (`https://elitebgs.example/`), or share a domain that already has a site, under a path (`https://example.org/elitebgs/`). The steps below cover both; [Sharing a domain](#sharing-a-domain) has what differs.
+The site can have a domain of its own (`https://elitebgs.example/`), or share a domain that already has a site, under a path (`https://example.org/elitebgs/`). The steps below cover both; [Sharing a domain](#sharing-a-domain) has what differs. The host can also share its PostgreSQL server with other applications: see [Sharing a PostgreSQL server](#sharing-a-postgresql-server).
 
 ```
 internet ──443──> nginx ─┬─ /, /assets/...          -> /opt/elitebgs/current/frontend/dist
@@ -10,7 +10,7 @@ internet ──443──> nginx ─┬─ /, /assets/...          -> /opt/eliteb
                                                        eddn-listener 127.0.0.1:4013
                                                        tick-listener 127.0.0.1:4014
                                                        guild-bot 127.0.0.1:4015 (optional)
-                                                       MongoDB, Redis on localhost
+                                                       PostgreSQL, Redis on localhost
 ```
 
 The files are in `deploy/`:
@@ -32,22 +32,15 @@ The files are in `deploy/`:
 Start from a fresh Debian 13 install with SSH key login. The versions are in [versions.md](versions.md).
 
 1. **Node 26**, at `/usr/bin/node`, from NodeSource (`deb.nodesource.com`, `node_26.x`) or the official tarball. Debian's own package is too old.
-2. **MongoDB 9.0** from MongoDB's apt repo (`repo.mongodb.org/apt/debian trixie/mongodb-org/9.0`). The listener writes in transactions, so run it as a replica set even on one host:
-   - in `/etc/mongod.conf` set `net.bindIp: 127.0.0.1`, `replication.replSetName: rs0`, `security.authorization: enabled` and `security.keyFile` (a file of random base64, `mongodb:mongodb 0400`);
-   - also set these two before the first start, because each applies only to what is created after it (see [Disk space](#disk-space)):
+2. **PostgreSQL**: Debian 13's own package (PostgreSQL 17) is enough; for 19, add the PostgreSQL project's apt repo (`apt.postgresql.org`, suite `trixie-pgdg`) first. Then create a role and a database for Elite BGS, both named after the `elitebgs` user the services run as:
 
-     ```yaml
-     storage:
-       wiredTiger:
-         collectionConfig:
-           blockCompressor: zstd   # history compresses to about half of the default (snappy)
-     replication:
-       replSetName: rs0
-       oplogSizeMB: 2048          # otherwise 5% of the disk, up to 50 GB
-     ```
+   ```sh
+   apt install postgresql
+   sudo -u postgres createuser elitebgs
+   sudo -u postgres createdb --owner elitebgs elite_bgs
+   ```
 
-   - `rs.initiate()` once, then create an admin user and the application user with `readWrite` on `elite_bgs`;
-   - create the `configs` document. `dev/mongo-init/` does both for development and shows what's needed.
+   The services then connect over the Unix socket with peer authentication, which Debian's `pg_hba.conf` allows by default (`local all all peer`): PostgreSQL checks the connecting process's user, so there is no password to keep. Leave PostgreSQL listening on localhost only (Debian's default). The tables are created at the first deploy (step 4), which applies the schema migrations.
 3. **Redis 8** (optional cache), from Redis's apt repo or Debian's package if it is 8.x, bound to 127.0.0.1 with a password (`requirepass`).
 4. Then, from a checkout of this repository or an unpacked release, as root:
 
@@ -71,8 +64,15 @@ Start from a fresh Debian 13 install with SSH key login. The versions are in [ve
 
 Each service reads its settings from the environment, as listed in [`.env.example`](../../.env.example). On the host they come from two places:
 
-- **Secrets** go in `/etc/elitebgs/credentials/<service>.env` (`backend`, `eddn-listener`, `tick-listener`, `guild-bot`), in `KEY=value` form. systemd hands the file to the service as `$CREDENTIALS_DIRECTORY/secrets.env`, so secrets never appear in the process environment or `systemctl show`. Put the MongoDB and Redis URLs and passwords, `SESSION_SECRET`, the Discord client secret, `GUILD_BOT_SECRET`, the bot token and Bugsnag keys here.
-- **Everything else** can go in `/etc/elitebgs/<service>.env`. The units already set `NODE_ENV=production`, `HOST=127.0.0.1`, the production `PORT` and `ELITEBGS_SKIP_DOTENV=true` (no `.env` files are read).
+- **Secrets** go in `/etc/elitebgs/credentials/<service>.env` (`backend`, `eddn-listener`, `tick-listener`, `guild-bot`), in `KEY=value` form. systemd hands the file to the service as `$CREDENTIALS_DIRECTORY/secrets.env`, so secrets never appear in the process environment or `systemctl show`. Put the Redis URL and password, `SESSION_SECRET`, the Discord client secret, `GUILD_BOT_SECRET`, the bot token and Bugsnag keys here.
+- **Everything else** can go in `/etc/elitebgs/<service>.env`. Each of the backend, listeners and bot needs the database:
+
+  ```sh
+  POSTGRES_URL=postgresql:///elite_bgs?host=/run/postgresql
+  ```
+
+  With the Unix socket and peer authentication (above) there is no `POSTGRES_USER` or `POSTGRES_PASSWORD`. A database on another host, or one that uses passwords, takes `POSTGRES_URL=postgres://host:5432/elite_bgs` (add `?sslmode=verify-full` over a network) with `POSTGRES_USER` and `POSTGRES_PASSWORD`; the password then goes in the credentials file.
+ The units already set `NODE_ENV=production`, `HOST=127.0.0.1`, the production `PORT` and `ELITEBGS_SKIP_DOTENV=true` (no `.env` files are read).
 
 The backend needs `PUBLIC_URL=https://elitebgs.example` (with the path when sharing a domain: `https://example.org/elitebgs`), and the Discord application's redirect URL must match it: see [discord-auth.md](discord-auth.md), which also covers making the first administrator. Leave `TRUST_PROXY` at its default, `loopback`, because nginx is on the same host.
 
@@ -94,7 +94,7 @@ VUE_APP_BUGSNAG_ENABLED=false deploy/scripts/build-release.sh /tmp
 # -> /tmp/elitebgs-9.0.0-<commit>.tar.gz
 ```
 
-When the site is served under a path, add `VUE_APP_BASE_PATH=/elitebgs/` (the same path, with slashes at both ends). It builds from the committed tree at `HEAD`. Each service gets its production `node_modules` (zeromq and @resvg/resvg-js include native binaries, hence the same platform), and the frontend is built with the `VUE_APP_*` variables from the environment. Those are compiled into the public bundle, so they must never hold a secret. The tarball contains `backend`, the listeners, `guild_bot`, `shared`, `openapi/dist`, `frontend/dist`, `deploy` and a `RELEASE` file naming the commit.
+When the site is served under a path, add `VUE_APP_BASE_PATH=/elitebgs/` (the same path, with slashes at both ends). It builds from the committed tree at `HEAD`. Each service gets its production `node_modules` (zeromq and @resvg/resvg-js include native binaries, hence the same platform), and the frontend is built with the `VUE_APP_*` variables from the environment. Those are compiled into the public bundle, so they must never hold a secret. The tarball contains `backend`, the listeners, `guild_bot`, `packages/db` (the database code and its migrations), `shared`, `openapi/dist`, `frontend/dist`, `deploy`, `tools/mongo-to-postgres` (for moving a site from MongoDB) and a `RELEASE` file naming the commit.
 
 ## 4. Deploy
 
@@ -107,7 +107,7 @@ Copy the tarball to the host, then as root:
 `deploy.sh`:
 
 1. unpacks the release into `/opt/elitebgs/releases/`, owned by root;
-2. runs any migrations named with `--migrate`;
+2. applies the new release's pending schema migrations (`node packages/db/src/cli.ts migrate`, as the `elitebgs` user with the backend's settings);
 3. points `/opt/elitebgs/current` at the release (an atomic rename) and restarts the enabled services;
 4. waits up to 90 seconds for every enabled service's `/health` and, with `--url`, the site's front page;
 5. if a check fails, switches back to the previous release and restarts it;
@@ -115,7 +115,7 @@ Copy the tarball to the host, then as root:
 
 nginx needs no reload: it serves from `current`, so the new website goes live at the switch.
 
-**Migrations** are not tracked or run automatically. When a release's notes ask for one, name it: `--migrate 20261221-faction-history-left`. It runs from the new release as the `elitebgs` user with the backend's credentials, before the switch. A failed migration stops the deploy with the old release still live. Read the migration's notes first (for example, run it with `--dry-run` by hand), and back up with `mongodump` before any that changes data.
+**Migrations** are the SQL files in `packages/db/migrations`. The database records which have run (table `schema_migrations`), so each runs once, in order, each in its own transaction. A failed migration stops the deploy with the old release still live and the database as it was. The services refuse to start on a database with migrations pending, naming them. Back up before a release whose notes say a migration rewrites data ([Backups](#backups)). To see what a release would apply, run `node packages/db/src/cli.ts status` from it with the same settings.
 
 ## Rolling back
 
@@ -125,42 +125,42 @@ nginx needs no reload: it serves from `current`, so the new website goes live at
 /opt/elitebgs/bin/rollback.sh elitebgs-9.0.0-<commit>
 ```
 
-This doesn't undo data migrations. Check whether the older code can read the migrated data before rolling back past one.
+This doesn't undo schema migrations. Migrations add to the schema in a way the previous release still works with; a release whose notes say otherwise can only be rolled back by restoring the backup taken before it.
 
 ## Seeding the database
 
 A new database is empty until players visit systems. Seed it from a Spansh dump as in [seeding.md](seeding.md), but on a development machine, not the VPS. The import needs the 4.8 GB dump and a lot of CPU; the result is small. Then move it across:
 
 ```sh
-# on the development machine (the compose MongoDB, or any with the seeded database)
-mongodump --uri "$MONGO_URL" --db elite_bgs --gzip --archive=elite_bgs.gz   # about 280 MB, under a minute
+# on the development machine (the compose PostgreSQL, or any with the seeded database)
+pg_dump -Fc --no-owner --no-privileges -h 127.0.0.1 -U elitebgs elite_bgs > elite_bgs.dump
 
-# copy elite_bgs.gz to the host, then there (the services stopped, or not yet started):
-mongorestore --uri "mongodb://<admin user>@127.0.0.1:27017/?authSource=admin" \
-  --gzip --archive=elite_bgs.gz --nsInclude 'elite_bgs.*' --drop
+# copy elite_bgs.dump to the host, then there, before the first deploy (or with the
+# services stopped), into the new, empty database:
+sudo -u elitebgs pg_restore --no-owner --no-privileges --exit-on-error -d elite_bgs elite_bgs.dump
 ```
 
-The restore writes every collection afresh, so it is compact and takes the host's `zstd` setting. Keep the host's `configs` document if it differs from the development one: restore with `--nsExclude 'elite_bgs.configs'`.
+The dump carries the schema, its migration records and the `configs` row. Check the row afterwards (`sudo -u elitebgs psql elite_bgs -c 'TABLE configs'`), since the development settings come with it. Then deploy as usual: `deploy.sh` applies any migrations the release has that the dump doesn't.
 
 ## Disk space
 
-Measured in December 2026 on a database seeded from Spansh, with EDDN running:
+A database seeded from Spansh's December 2026 dump takes about 1.9 GB in PostgreSQL, indexes included (stations and station history are half of it). PostgreSQL doesn't compress ordinary rows, so it needs about twice the space MongoDB did for the same data. EDDN then adds history every day: MongoDB grew by about 30 MB a day, so plan for roughly 60 MB a day in PostgreSQL (an estimate from that ratio, not yet measured over weeks), or about 20 GB a year. Add a few hundred MB for the releases kept in `/opt/elitebgs/releases`, the journal (capped by journald's `SystemMaxUse`) and the nightly dumps below, which are compressed and much smaller than the database.
 
-| | On disk |
-| --- | --- |
-| Whole database, freshly restored (data and indexes) | about 0.9 GB (snappy), 0.6 GB (zstd) |
-| Growth from EDDN | about 30 MB a day, under 1 GB a month (mostly faction history: about 90,000 entries a day, one per faction for each system visited since the last tick) |
-| Oplog | as set by `oplogSizeMB` (2 GB above) |
-| Releases | a few hundred MB each, times `--keep` |
-| journald logs, four weeks | usually under 1 GB |
-
-With the OS and packages (3–4 GB), a 20 GB disk has room for years of history. Data that has been rewritten in place (for example by a migration) can take far more space than a fresh copy: `compact` (see [seeding.md](seeding.md#existing-databases)) or a dump and restore gives it back.
-
-A full disk stops MongoDB, and with it the listener. Have the VPS provider's monitoring, or a check of your own, warn at 80%. For example, a root crontab line that writes to the journal:
+A full disk stops PostgreSQL, and with it the listener. Have the VPS provider's monitoring, or a check of your own, warn at 80%. For example, a root crontab line that writes to the journal:
 
 ```sh
 */30 * * * * [ "$(df --output=pcent / | tail -1 | tr -dc 0-9)" -lt 80 ] || logger -p user.warning -t elitebgs "disk over 80 percent full"
 ```
+
+## Backups
+
+`pg_dump` takes a consistent copy while the services run. A nightly dump, keeping a week, as a root crontab line:
+
+```sh
+15 3 * * * install -d -o elitebgs -m 0700 /var/backups/elitebgs && sudo -u elitebgs sh -c 'pg_dump -Fc elite_bgs > /var/backups/elitebgs/elite_bgs-$(date +\%a).dump'
+```
+
+(The day name in the file name keeps seven, each overwritten a week later.) Copy them off the host too. A dump restores into an empty database owned by `elitebgs` with `pg_restore --no-owner --no-privileges -d elite_bgs <file>`. The sessions and the users table are in it: treat the files as private.
 
 ## Sharing a domain
 
@@ -208,12 +208,28 @@ Its rules apply only under the Elite BGS path:
 - The account and admin routes use `PUT` and `DELETE`, which the Core Rule Set refuses by default (rule 911100). The rule allows them for those routes only. Without it, monitoring a faction and the admin page fail with 403.
 - A commented-out rule switches Elite BGS paths to detection only. Use it for the first days after going live, read the audit log for false positives, and add exclusions for what you find. Faction and system names in query strings are the likeliest cause. Then remove it.
 
-Rule ids are 1001000–1001099. The API is read-only, its query strings are validated against the OpenAPI spec, and nothing reaches a SQL database, so exclusions for the API's query parameters are safe when the Core Rule Set flags a name.
+Rule ids are 1001000–1001099. The API is read-only, its query strings are validated against the OpenAPI spec, and every database query passes its values as parameters, never as SQL text, so exclusions for the API's query parameters are safe when the Core Rule Set flags a name.
+
+## Sharing a PostgreSQL server
+
+Elite BGS can use a PostgreSQL server that other applications use too. It needs only a role and a database (or a schema) of its own: no superuser rights, no extensions, and nothing outside its database.
+
+- **A database of its own** (the usual case): create the `elitebgs` role and the `elite_bgs` database owned by it, as in [step 1](#1-prepare-the-host). With the Unix socket and peer authentication no other application's credentials are involved. If the server's `pg_hba.conf` doesn't allow peer authentication for local connections, add a line for Elite BGS above the more general ones, then `systemctl reload postgresql`:
+
+  ```
+  # TYPE  DATABASE   USER      METHOD
+  local   elite_bgs  elitebgs  peer
+  ```
+
+- **A schema in a shared database**, where you are given one database for several things: create a schema owned by the role (`CREATE SCHEMA elitebgs AUTHORIZATION elitebgs;` in that database), and set `POSTGRES_SCHEMA=elitebgs` beside `POSTGRES_URL` for every service. The migrations, the tables and the record of applied migrations all go in that schema.
+- **Another host**, such as a managed PostgreSQL: use `POSTGRES_URL=postgres://<host>:5432/<database>?sslmode=verify-full` with `POSTGRES_USER` and `POSTGRES_PASSWORD` (the password in the credentials file). The role must own the database or schema, because the migrations create tables.
+- **Connections**: each service keeps a pool of up to 10 (four services, so up to 40, though they use far fewer). PostgreSQL allows 100 by default for the whole server. On a busy shared server, set `POSTGRES_MAX_CONNECTIONS=5` per service, or limit the role: `ALTER ROLE elitebgs CONNECTION LIMIT 30;`.
+- **Memory and disk**: the database is small next to most (see [Disk space](#disk-space)); the server's existing settings are fine. Back it up with the server's other databases, or as in [Backups](#backups).
 
 ## Day to day
 
 - Status and logs: `systemctl status 'elitebgs-*'`, `journalctl -u elitebgs-backend -f`. Logs go only to journald. To keep about four weeks, set `MaxRetentionSec=4week` in `/etc/systemd/journald.conf`.
-- Health: `/opt/elitebgs/bin/healthcheck.sh`. Each service answers `GET /health` on localhost only: the backend checks MongoDB and reports Redis, the listeners report their last EDDN message or tick, and the bot whether it is logged in. nginx doesn't pass `/health` on, so it isn't public.
+- Health: `/opt/elitebgs/bin/healthcheck.sh`. Each service answers `GET /health` on localhost only: the backend checks PostgreSQL and reports Redis, the eddn-listener reports its last EDDN message and PostgreSQL, the tick-listener its last tick, and the bot whether it is logged in. nginx doesn't pass `/health` on, so it isn't public.
 - Restart everything: `systemctl restart elitebgs.target`.
 - Certificates renew through certbot's timer, which reloads nginx.
 - Hardening check: `systemd-analyze security elitebgs-backend`.

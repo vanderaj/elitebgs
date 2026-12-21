@@ -14,12 +14,16 @@
  * limitations under the License.
  */
 
+import { sql } from 'kysely'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { type TestContext, loginAs, startApp, stopApp } from './helpers/app.ts'
 
 let ctx: TestContext
+
+/** The stored users row, or undefined once deleted. */
+const storedUser = (id: string) => ctx.db.selectFrom('users').selectAll().where('_id', '=', id).executeTakeFirst()
 
 beforeAll(async () => {
   ctx = await startApp()
@@ -89,28 +93,23 @@ describe('logged-in user', () => {
     await request(ctx.app)
       .put('/frontend/users')
       .set('Cookie', cookie)
-      .send({ _id: user._id.toString(), username: user.username, discriminator: user.discriminator, access: 'ADMIN' })
-    const stored = await ctx.db.collection('ebgsusers').findOne({ _id: user._id })
+      .send({ _id: user._id, username: user.username, discriminator: user.discriminator, access: 'ADMIN' })
+    const stored = await storedUser(user._id)
     expect(stored?.access).toBe('NORMAL')
   })
 
   it('ignores form-encoded bodies, so cross-site forms cannot change the account', async () => {
     const { cookie, user } = await loginAs(ctx.db)
-    const faction = await ctx.db.collection('ebgsfactionv5').findOne({})
-    if (!faction) throw new Error('No faction in the fixtures')
-    const users = ctx.db.collection('ebgsusers')
+    const faction = await ctx.db.selectFrom('factions').select('_id').limit(1).executeTakeFirstOrThrow()
     await request(ctx.app)
       .post('/auth/user/monitor/factions')
       .set('Cookie', cookie)
       .type('form')
-      .send({ factions: faction._id.toString() })
-    expect((await users.findOne({ _id: user._id }))?.factions).toHaveLength(0)
+      .send({ factions: faction._id })
+    expect((await storedUser(user._id))?.factions).toHaveLength(0)
 
-    await request(ctx.app)
-      .post('/auth/user/monitor/factions')
-      .set('Cookie', cookie)
-      .send({ factions: faction._id.toString() })
-    expect((await users.findOne({ _id: user._id }))?.factions).toHaveLength(1)
+    await request(ctx.app).post('/auth/user/monitor/factions').set('Cookie', cookie).send({ factions: faction._id })
+    expect((await storedUser(user._id))?.factions).toHaveLength(1)
   })
 
   it('answers false once for a malformed monitor request', async () => {
@@ -125,33 +124,27 @@ describe('logged-in user', () => {
   it('can delete its own account but not another', async () => {
     const { user: other } = await loginAs(ctx.db)
     const { cookie, user } = await loginAs(ctx.db)
-    const users = ctx.db.collection('ebgsusers')
-    const denied = await request(ctx.app)
-      .delete('/auth/user/delete')
-      .set('Cookie', cookie)
-      .query({ userid: other._id.toString() })
+    const denied = await request(ctx.app).delete('/auth/user/delete').set('Cookie', cookie).query({ userid: other._id })
     expect(denied.status).toBe(403)
-    expect(await users.findOne({ _id: other._id })).not.toBeNull()
-    const ok = await request(ctx.app)
-      .delete('/auth/user/delete')
-      .set('Cookie', cookie)
-      .query({ userid: user._id.toString() })
+    expect(await storedUser(other._id)).toBeDefined()
+    const ok = await request(ctx.app).delete('/auth/user/delete').set('Cookie', cookie).query({ userid: user._id })
     expect(ok.body).toBe(true)
-    expect(await users.findOne({ _id: user._id })).toBeNull()
+    expect(await storedUser(user._id)).toBeUndefined()
   })
 
   it('is logged out everywhere once its account is deleted', async () => {
     const { cookie, user } = await loginAs(ctx.db)
     const { cookie: phone } = await loginAs(ctx.db, { id: user.id, reuse: true })
     const { cookie: bystander } = await loginAs(ctx.db)
-    const res = await request(ctx.app)
-      .delete('/auth/user/delete')
-      .set('Cookie', cookie)
-      .query({ userid: user._id.toString() })
+    const res = await request(ctx.app).delete('/auth/user/delete').set('Cookie', cookie).query({ userid: user._id })
     expect(res.body).toBe(true)
     expect(String(res.headers['set-cookie'])).toMatch(/EliteBGS=;/)
-    const sessions = ctx.db.collection('sessions')
-    expect(await sessions.countDocuments({ session: { $regex: `"user":"${user.id}"` } })).toBe(0)
+    const left = await ctx.db
+      .selectFrom('sessions')
+      .select('sid')
+      .where(sql<string>`sess -> 'passport' ->> 'user'`, '=', user.id)
+      .execute()
+    expect(left).toHaveLength(0)
     for (const c of [cookie, phone]) {
       expect((await request(ctx.app).get('/auth/check').set('Cookie', c)).body).toBe(false)
     }
@@ -170,10 +163,7 @@ describe('logged-in user', () => {
       .set('Cookie', cookie)
       .query({ system: '0123456789abcdef01234567' })
     expect(unmonitor.status).toBe(403)
-    const deleted = await request(ctx.app)
-      .delete('/auth/user/delete')
-      .set('Cookie', cookie)
-      .query({ userid: user._id.toString() })
+    const deleted = await request(ctx.app).delete('/auth/user/delete').set('Cookie', cookie).query({ userid: user._id })
     expect(deleted.body).toBe(true)
   })
 
@@ -192,7 +182,7 @@ describe('admin user', () => {
     const { user } = await loginAs(ctx.db)
     const { cookie } = await loginAs(ctx.db, { access: 'ADMIN' })
     const res = await request(ctx.app).put('/frontend/users').set('Cookie', cookie).send({
-      _id: user._id.toString(),
+      _id: user._id,
       username: 'Renamed',
       discriminator: user.discriminator,
       access: 'BANNED',
@@ -200,7 +190,7 @@ describe('admin user', () => {
       $where: 'sleep(1000)',
     })
     expect(res.body).toBe(true)
-    const stored = await ctx.db.collection('ebgsusers').findOne({ _id: user._id })
+    const stored = await storedUser(user._id)
     expect(stored).toMatchObject({ username: 'Renamed', access: 'BANNED', id: user.id })
   })
 
@@ -228,7 +218,7 @@ describe('admin user', () => {
     const res = await request(ctx.app).get('/frontend/users').set('Cookie', cookie)
     expect(res.status).toBe(200)
     expect(res.body.docs.length).toBeGreaterThan(0)
-    // The admin page reads docs and total; keep the mongoose-paginate shape.
+    // The admin page reads docs and total; keep the old paginate shape.
     expect(Object.keys(res.body).sort()).toEqual(['docs', 'limit', 'page', 'pages', 'total'])
     expect(res.body).toMatchObject({ limit: 10, page: 1, total: expect.any(Number), pages: expect.any(Number) })
   })
@@ -236,10 +226,7 @@ describe('admin user', () => {
   it("can delete another account, which ends that user's sessions", async () => {
     const { cookie: theirs, user } = await loginAs(ctx.db)
     const { cookie } = await loginAs(ctx.db, { access: 'ADMIN' })
-    const res = await request(ctx.app)
-      .delete('/auth/user/delete')
-      .set('Cookie', cookie)
-      .query({ userid: user._id.toString() })
+    const res = await request(ctx.app).delete('/auth/user/delete').set('Cookie', cookie).query({ userid: user._id })
     expect(res.body).toBe(true)
     expect(res.headers['set-cookie']).toBeUndefined()
     expect((await request(ctx.app).get('/auth/check').set('Cookie', theirs)).body).toBe(false)

@@ -2,10 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 type: object
 description: One snapshot of a faction in a system, recorded when the data changed.
-required: [_id, __v, updated_at, updated_by, state, influence, happiness, active_states, pending_states, recovering_states, conflicts]
+required: [_id, updated_at, updated_by, state, influence, happiness, active_states, pending_states, recovering_states, conflicts]
 properties:
   _id: { $ref: ./ObjectId.yaml }
-  __v: { $ref: ./Version.yaml }
   updated_at: { $ref: ./DateTime.yaml }
   updated_by:
     type: string

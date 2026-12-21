@@ -14,54 +14,42 @@
  * limitations under the License.
  */
 
-import mongoose from 'mongoose'
+// The service's database: one connection pool, opened when this module loads. Its data
+// module (src/data/) is the only user.
+
+import { assertMigrated, openDatabase, safeUrl } from '@elitebgs/db'
 
 import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
 
-// Pass query fields that aren't in the schema through to MongoDB instead of silently
-// dropping them (the default since Mongoose 7; set explicitly so it can't change under us).
-mongoose.set('strictQuery', false)
+const opened = openDatabase(config.database)
 
-// Never log credentials embedded in the connection string
-const safeUrl = config.mongo.url.replace(/\/\/[^@/]+@/, '//***@')
+export const db = opened.db
+export const pool = opened.pool
 
 /**
- * Connect to MongoDB. Mongoose queues queries until the connection is up, so callers needn't
- * wait; a failed connection is reported, not thrown.
+ * Check the database once at startup: reachable, and migrated to this release's schema.
+ * Returns whether it is; a failure is logged and reported, not thrown (pg reconnects on the
+ * next query).
  */
-export async function connectDb(): Promise<void> {
-  mongoose.connection.on('connected', () => {
-    console.log(`Connected to ${safeUrl}`)
-  })
-  mongoose.connection.on('error', (err: unknown) => {
-    reportError(err)
-    console.log(`Mongoose error ${String(err)}`)
-  })
-  mongoose.connection.on('disconnected', () => {
-    console.log('Mongoose connection disconnected')
-  })
-  process.on('SIGINT', () => {
+export async function connectDb(): Promise<boolean> {
+  process.once('SIGINT', () => {
     void closeDb().then(() => {
-      console.log(`Connection to ${safeUrl} closed via app termination`)
+      console.log(`Connection to ${safeUrl(config.database.url)} closed via app termination`)
       process.exit(0)
     })
   })
   try {
-    await mongoose.connect(config.mongo.url, {
-      ...(config.mongo.user === undefined ? {} : { user: config.mongo.user }),
-      ...(config.mongo.password === undefined ? {} : { pass: config.mongo.password }),
-    })
+    await assertMigrated(pool)
+    console.log(`Connected to ${safeUrl(config.database.url)}`)
+    return true
   } catch (err) {
     reportError(err)
+    console.error(`Database check failed: ${err instanceof Error ? err.message : String(err)}`)
+    return false
   }
 }
 
-/** The name of the connected database, or undefined before connecting. */
-export function connectedDbName(): string | undefined {
-  return mongoose.connection.db?.databaseName
-}
-
 export async function closeDb(): Promise<void> {
-  await mongoose.connection.close()
+  await opened.close()
 }

@@ -16,23 +16,27 @@
 
 // System queries for the public API and the website.
 
-import lodash from 'lodash'
+import { sql, type Expression, type ExpressionBuilder, type SqlBool } from 'kysely'
 
-import type { NamedRecord } from './factions.ts'
-import { SystemModel } from './models.ts'
+import { isObjectId, normalizeId, type Database, type SystemRow } from '@elitebgs/db'
+
+import { db } from '../db.ts'
+import { hasState, type NamedRecord } from './factions.ts'
 import {
   type ApiDoc,
   type ApiPage,
   type HistoryWindow,
-  aggregateOptions,
-  byTime,
-  capHistory,
-  dropSystemLists,
-  oneOrMany,
-  oneOrManyElement,
-  paginate,
-  toObjectId,
-} from './mongo.ts'
+  groupBy,
+  HISTORY_CAP,
+  matchNothing,
+  PAGE_SIZE,
+  pageNumber,
+  pageOf,
+  startsWith,
+  toDoc,
+  toNumber,
+  validIds,
+} from './pg.ts'
 
 /** Lists match any of their values; names and symbols lowercase. Undefined means no filter. */
 export interface SystemFilter {
@@ -86,308 +90,303 @@ export interface SystemPageOptions {
   page: number | string
 }
 
-/** Conditions for a coordinate cube of half-width `distance` around the reference system. */
-function cube(distance: number): object[] {
-  const conditions: object[] = []
-  for (const axis of ['x', 'y', 'z']) {
-    conditions.push(
-      { $gt: [`$${axis}`, { $subtract: [`$referenceSystem.${axis}`, distance] }] },
-      { $lt: [`$${axis}`, { $add: [`$referenceSystem.${axis}`, distance] }] },
+/** A system row as the API returns it. */
+export function systemDoc(row: SystemRow): ApiDoc {
+  const doc = toDoc(row, { omitNull: ['needs_permit', 'reserve_type'] })
+  doc.population = toNumber(row.population)
+  return doc
+}
+
+/** These systems as API documents, by id (missing ones are left out). */
+export async function systemDocsById(ids: string[]): Promise<Map<string, ApiDoc>> {
+  if (ids.length === 0) return new Map()
+  const rows = await db.selectFrom('systems').selectAll().where('_id', 'in', ids).execute()
+  return new Map(rows.map((row) => [row._id, systemDoc(row)]))
+}
+
+/** The system's factions list names one of these (by name_lower or faction_id). */
+function listsFaction(key: 'name_lower' | 'faction_id', values: string[]): Expression<SqlBool> {
+  return sql<SqlBool>`exists (select 1 from jsonb_array_elements(s.factions) as f where f->>${key} = any(${values}::text[]))`
+}
+
+/**
+ * One of the factions the system lists meets a condition. `fa` is the faction's record and
+ * `p` its presence in this system (null when the faction's record doesn't list the system).
+ *
+ * Written as one set of matching systems rather than a check per system: a correlated
+ * subquery expanded every system's factions list for each of the 160,000 systems (seconds),
+ * where the set is built in one pass (a tenth of a second).
+ */
+function aPresentFaction(condition: Expression<SqlBool>): Expression<SqlBool> {
+  return sql<SqlBool>`s._id in (
+    select s2._id from systems as s2
+      cross join lateral jsonb_array_elements(s2.factions) as f
+      join factions as fa on fa._id = f->>'faction_id'
+      left join faction_presence as p on p.faction_id = fa._id and p.system_id = s2._id
+     where ${condition})`
+}
+
+function conditions(filter: SystemFilter) {
+  return (eb: ExpressionBuilder<Database & { s: Database['systems'] }, 's'>) => {
+    const and: Expression<SqlBool>[] = []
+    if (filter.ids) {
+      const ids = validIds(filter.ids)
+      and.push(ids.length > 0 ? eb('s._id', 'in', ids) : matchNothing)
+    }
+    // A prefix replaces the exact names (as it always has)
+    if (filter.nameBeginsWith !== undefined) and.push(eb('s.name_lower', 'like', startsWith(filter.nameBeginsWith)))
+    else if (filter.names) and.push(eb('s.name_lower', 'in', filter.names))
+    if (filter.allegiances) and.push(eb('s.allegiance', 'in', filter.allegiances))
+    if (filter.governments) and.push(eb('s.government', 'in', filter.governments))
+    if (filter.states) and.push(eb('s.state', 'in', filter.states))
+    if (filter.primaryEconomies) and.push(eb('s.primary_economy', 'in', filter.primaryEconomies))
+    if (filter.secondaryEconomies) and.push(eb('s.secondary_economy', 'in', filter.secondaryEconomies))
+    if (filter.securities) and.push(eb('s.security', 'in', filter.securities))
+    // Factions by id take precedence over factions by name
+    if (filter.factionIds) and.push(listsFaction('faction_id', validIds(filter.factionIds)))
+    else if (filter.factionNames) and.push(listsFaction('name_lower', filter.factionNames))
+    if (filter.factionControl) {
+      if (filter.factionNames) and.push(eb('s.controlling_minor_faction', 'in', filter.factionNames))
+      if (filter.factionIds) {
+        const ids = validIds(filter.factionIds)
+        and.push(ids.length > 0 ? eb('s.controlling_minor_faction_id', 'in', ids) : matchNothing)
+      }
+    }
+    // Each of these may be met by a different faction
+    if (filter.activeStates) and.push(aPresentFaction(hasState('p.active_states', filter.activeStates)))
+    if (filter.pendingStates) and.push(aPresentFaction(hasState('p.pending_states', filter.pendingStates)))
+    if (filter.recoveringStates) and.push(aPresentFaction(hasState('p.recovering_states', filter.recoveringStates)))
+    if (filter.influence) {
+      const { gt, lt } = filter.influence
+      const range: Expression<SqlBool>[] = []
+      if (gt !== undefined) range.push(sql<SqlBool>`p.influence > ${gt}`)
+      if (lt !== undefined) range.push(sql<SqlBool>`p.influence < ${lt}`)
+      if (range.length > 0) and.push(aPresentFaction(sql.join(range, sql` and `)))
+    }
+    if (filter.factionAllegiances) {
+      and.push(aPresentFaction(sql<SqlBool>`fa.allegiance = any(${filter.factionAllegiances}::text[])`))
+    }
+    if (filter.factionGovernments) {
+      and.push(aPresentFaction(sql<SqlBool>`fa.government = any(${filter.factionGovernments}::text[])`))
+    }
+    return eb.and(and)
+  }
+}
+
+/** The systems query with the reference-system conditions, before paging. */
+function systemsQuery(filter: SystemFilter) {
+  const base = db.selectFrom('systems as s').where(conditions(filter))
+  const reference = filter.reference
+  if (!reference) return { query: base, distance: null }
+
+  // The reference system (the first with that name); no reference system, no results
+  const referenceSystem = db
+    .selectFrom('systems')
+    .select(['x', 'y', 'z'])
+    .where(
+      'name' in reference
+        ? sql<SqlBool>`name_lower = ${reference.name}`
+        : isObjectId(reference.id)
+          ? sql<SqlBool>`_id = ${normalizeId(reference.id)}`
+          : matchNothing,
     )
+    .orderBy('_id')
+    .limit(1)
+  const cube = (half: number): Expression<SqlBool> =>
+    sql<SqlBool>`(s.x > r.x - ${half} and s.x < r.x + ${half}
+              and s.y > r.y - ${half} and s.y < r.y + ${half}
+              and s.z > r.z - ${half} and s.z < r.z + ${half})`
+  const distance = sql<number>`sqrt(power(s.x - r.x, 2) + power(s.y - r.y, 2) + power(s.z - r.z, 2))`
+  let query = db
+    .selectFrom('systems as s')
+    .innerJoin(referenceSystem.as('r'), (join) => join.onTrue())
+    .where(conditions(filter))
+    .where(cube(reference.distance))
+  if (reference.excludeInner) query = query.where(sql<SqlBool>`not ${cube(reference.distanceMin)}`)
+  if (reference.sphere) {
+    query = query.where(distance, '<=', reference.distance).where(distance, '>=', reference.distanceMin)
   }
-  return conditions
+  // The reference system's columns are only used in the SQL above: callers see the systems
+  return { query: query as unknown as typeof base, distance }
 }
 
-/** All the present factions' values of one field in this system, as one list. */
-function presentFactionsList(path: string): object {
-  return {
-    $reduce: {
-      input: {
-        $map: {
-          input: '$faction_details',
-          as: 'faction_info',
-          in: {
-            $map: {
-              input: { $ifNull: [`$$faction_info.faction_presence.${path}`, []] },
-              as: 'state_object',
-              in: '$$state_object.state',
-            },
-          },
-        },
-      },
-      initialValue: [],
-      in: { $concatArrays: ['$$value', '$$this'] },
-    },
-  }
+/** System history for these systems, as the API returns it (without system_id), by system. */
+async function systemHistory(systemIds: string[], history: HistoryWindow): Promise<Map<string, ApiDoc[]>> {
+  const numbered = db
+    .selectFrom('system_history')
+    .selectAll()
+    .select(
+      'count' in history
+        ? // newest first, so count returns the latest entries
+          sql<number>`row_number() over (partition by system_id order by updated_at desc, _id desc)`.as('n')
+        : sql<number>`row_number() over (partition by system_id order by updated_at, _id)`.as('n'),
+    )
+    .where('system_id', 'in', systemIds)
+  const windowed =
+    'count' in history
+      ? numbered
+      : numbered.where('updated_at', '>=', history.from).where('updated_at', '<=', history.to)
+  const rows = await db
+    .selectFrom(windowed.as('h'))
+    .selectAll()
+    .where('h.n', '<=', 'count' in history ? history.count : HISTORY_CAP)
+    .orderBy('h.system_id')
+    .orderBy('h.n')
+    .execute()
+  return new Map(
+    [...groupBy(rows, (row) => row.system_id)].map(([id, list]) => [
+      id,
+      list.map((row) => {
+        const doc = toDoc(row, { drop: ['system_id', 'n'] })
+        doc.population = toNumber(row.population)
+        return doc
+      }),
+    ]),
+  )
 }
 
-function hasFactionFilters(filter: SystemFilter): boolean {
-  // Each is a list or an object when set, so set means present
-  return [
-    filter.activeStates,
-    filter.pendingStates,
-    filter.recoveringStates,
-    filter.influence,
-    filter.factionAllegiances,
-    filter.factionGovernments,
-  ].some((value) => value !== undefined)
+/** The history of the factions in these systems, naming the faction, by system. */
+async function factionHistoryOf(systemIds: string[], history: HistoryWindow): Promise<Map<string, ApiDoc[]>> {
+  const base = db
+    .selectFrom('faction_history as h')
+    .innerJoin('factions as fa', 'fa._id', 'h.faction_id')
+    .selectAll('h')
+    .select(['fa.name as faction_name', 'fa.name_lower as faction_name_lower'])
+    .where('h.system_id', 'in', systemIds)
+  let rows: (Record<string, unknown> & { system_id: string })[]
+  if ('count' in history) {
+    // The latest `count` entries of each faction; factions in id order, newest first
+    const latest = base.select(
+      sql<number>`row_number() over (partition by h.system_id, h.faction_id order by h.updated_at desc, h._id desc)`.as(
+        'n',
+      ),
+    )
+    const capped = db
+      .selectFrom(latest.as('l'))
+      .selectAll('l')
+      .select(
+        sql<number>`row_number() over (partition by l.system_id order by l.faction_id, l.updated_at desc, l._id desc)`.as(
+          'm',
+        ),
+      )
+      .where('l.n', '<=', history.count)
+    rows = await db
+      .selectFrom(capped.as('c'))
+      .selectAll()
+      .where('c.m', '<=', HISTORY_CAP)
+      .orderBy('c.system_id')
+      .orderBy('c.m')
+      .execute()
+  } else {
+    // Oldest first, _id breaking ties
+    const inWindow = base
+      .select(sql<number>`row_number() over (partition by h.system_id order by h.updated_at, h._id)`.as('n'))
+      .where('h.updated_at', '>=', history.from)
+      .where('h.updated_at', '<=', history.to)
+    rows = await db
+      .selectFrom(inWindow.as('w'))
+      .selectAll()
+      .where('w.n', '<=', HISTORY_CAP)
+      .orderBy('w.system_id')
+      .orderBy('w.n')
+      .execute()
+  }
+  return new Map(
+    [...groupBy(rows, (row) => row.system_id)].map(([id, list]) => [
+      id,
+      list.map((row) => toDoc(row, { drop: ['system_id', 'system', 'system_lower', 'n', 'm'], omitNull: ['left'] })),
+    ]),
+  )
+}
+
+/** The faction records of these systems' factions, each with its presence in that system. */
+async function factionDetailsOf(systems: SystemRow[]): Promise<Map<string, Map<string, ApiDoc>>> {
+  const factionIds = [
+    ...new Set(systems.flatMap((system) => system.factions.flatMap((f) => (f.faction_id ? [f.faction_id] : [])))),
+  ].filter(isObjectId)
+  if (factionIds.length === 0) return new Map()
+  const [factions, presences] = await Promise.all([
+    db.selectFrom('factions').selectAll().where('_id', 'in', factionIds).execute(),
+    db
+      .selectFrom('faction_presence')
+      .selectAll()
+      .where('faction_id', 'in', factionIds)
+      .where(
+        'system_id',
+        'in',
+        systems.map((system) => system._id),
+      )
+      .execute(),
+  ])
+  const presenceOf = new Map(presences.map((p) => [`${p.faction_id}|${p.system_id}`, p]))
+  const details = new Map<string, Map<string, ApiDoc>>()
+  for (const system of systems) {
+    const bySystem = new Map<string, ApiDoc>()
+    for (const faction of factions) {
+      const presence = presenceOf.get(`${faction._id}|${system._id}`)
+      bySystem.set(faction._id, {
+        ...toDoc(faction, { omitNull: ['home_system_name', 'is_player_faction'] }),
+        // null when the faction's record doesn't list this system (the two records disagree)
+        faction_presence: presence ? toDoc(presence, { drop: ['faction_id', 'position'] }) : null,
+      })
+    }
+    details.set(system._id, bySystem)
+  }
+  return details
 }
 
 /** One page of systems, with their history and faction details when asked for. */
 export async function findSystemsPage(
   filter: SystemFilter,
-  { history, factionHistory, factionDetails, minimal, page }: SystemPageOptions,
+  { history, factionHistory, factionDetails, minimal, page: requestedPage }: SystemPageOptions,
 ): Promise<ApiPage> {
-  const query: Record<string, unknown> = {}
-  if (filter.ids) query._id = oneOrMany(filter.ids.map(toObjectId))
-  if (filter.names) query.name_lower = oneOrMany(filter.names)
-  if (filter.allegiances) query.allegiance = oneOrMany(filter.allegiances)
-  if (filter.governments) query.government = oneOrMany(filter.governments)
-  if (filter.states) query.state = oneOrMany(filter.states)
-  if (filter.primaryEconomies) query.primary_economy = oneOrMany(filter.primaryEconomies)
-  if (filter.secondaryEconomies) query.secondary_economy = oneOrMany(filter.secondaryEconomies)
-  if (filter.factionNames) query.factions = { $elemMatch: { name_lower: oneOrMany(filter.factionNames) } }
-  if (filter.factionIds) {
-    query.factions = { $elemMatch: { faction_id: oneOrMany(filter.factionIds.map(toObjectId)) } }
-  }
-  if (filter.factionControl) {
-    if (filter.factionNames) query.controlling_minor_faction = oneOrMany(filter.factionNames)
-    if (filter.factionIds) query.controlling_minor_faction_id = oneOrMany(filter.factionIds.map(toObjectId))
-  }
-  if (filter.securities) query.security = oneOrMany(filter.securities)
-  if (filter.nameBeginsWith !== undefined) {
-    query.name_lower = { $regex: new RegExp(`^${lodash.escapeRegExp(filter.nameBeginsWith)}`) }
-  }
+  const page = pageNumber(requestedPage)
+  const { query, distance } = systemsQuery(filter)
+  const counted = await query.select((eb) => eb.fn.countAll<string>().as('total')).executeTakeFirst()
+  const total = Number(counted?.total ?? 0)
+  let pageQuery = query.selectAll('s')
+  // Nearest first from a reference system
+  pageQuery = distance
+    ? pageQuery.select(distance.as('distanceFromReferenceSystem')).orderBy(distance).orderBy('s._id')
+    : pageQuery.orderBy('s._id')
+  const systems = (await pageQuery
+    .limit(PAGE_SIZE)
+    .offset((page - 1) * PAGE_SIZE)
+    .execute()) as (SystemRow & { distanceFromReferenceSystem?: number })[]
+  const ids = systems.map((system) => system._id)
 
-  const aggregate = SystemModel.aggregate<ApiDoc>().option(aggregateOptions)
-  const countAggregate = SystemModel.aggregate<ApiDoc>().option(aggregateOptions)
-  const reference = filter.reference
-  if (reference) {
-    const referenceMatch =
-      'name' in reference ? { $eq: ['$name_lower', reference.name] } : { $eq: ['$_id', toObjectId(reference.id)] }
-    const lookup = {
-      from: 'ebgssystemv5',
-      as: 'referenceSystem',
-      pipeline: [{ $match: { $expr: referenceMatch } }],
-    }
-    const first = { referenceSystem: { $arrayElemAt: ['$referenceSystem', 0] } }
-    aggregate.lookup(lookup).addFields(first)
-    countAggregate.lookup(lookup).addFields(first)
-    const within = cube(reference.distance)
-    if (reference.excludeInner) within.push({ $not: { $and: cube(reference.distanceMin) } })
-    query.$expr = { $and: within }
-  }
+  const [histories, factionHistories, details] = await Promise.all([
+    history && ids.length > 0 ? systemHistory(ids, history) : null,
+    history && factionHistory && ids.length > 0 ? factionHistoryOf(ids, history) : null,
+    factionDetails && !minimal ? factionDetailsOf(systems) : null,
+  ])
 
-  aggregate.match(query)
-  countAggregate.match(query)
-
-  if (reference) {
-    const distance = {
-      distanceFromReferenceSystem: {
-        $sqrt: {
-          $add: ['x', 'y', 'z'].map((axis) => ({ $pow: [{ $subtract: [`$${axis}`, `$referenceSystem.${axis}`] }, 2] })),
-        },
-      },
-    }
-    aggregate.addFields(distance)
-    countAggregate.addFields(distance)
-    if (reference.sphere) {
-      const sphere = { distanceFromReferenceSystem: { $lte: reference.distance, $gte: reference.distanceMin } }
-      aggregate.match(sphere)
-      countAggregate.match(sphere)
-    }
-    aggregate.project({ referenceSystem: 0 }).sort({ distanceFromReferenceSystem: 1 })
-  }
-
-  if (history) {
-    const matchConditions: unknown[] = [{ $eq: ['$system_id', '$$id'] }]
-    const dropSystemIds = { $project: { system_id: 0, system_name: 0, system_name_lower: 0 } }
-    const dropFactionHistoryIds = { $project: { system_id: 0, system: 0, system_lower: 0 } }
-    if ('count' in history) {
-      aggregate.lookup({
-        from: 'ebgshistorysystemv5',
-        as: 'history',
-        let: { id: '$_id' },
-        pipeline: [
-          { $match: { $expr: { $and: matchConditions } } },
-          dropSystemIds,
-          // newest first, so count returns the latest entries
-          { $sort: { updated_at: -1 } },
-          { $limit: history.count },
-        ],
+  const docs = systems.map((system) => {
+    const doc = systemDoc(system)
+    if (minimal) {
+      delete doc.factions
+      delete doc.conflicts
+    } else if (details) {
+      const bySystem = details.get(system._id)
+      doc.factions = system.factions.map((faction) => {
+        const record = faction.faction_id ? bySystem?.get(faction.faction_id) : undefined
+        return record ? { ...faction, faction_details: record } : faction
       })
-      if (factionHistory) {
-        // The latest count entries of each faction
-        aggregate.lookup({
-          from: 'ebgshistoryfactionv5',
-          as: 'faction_history',
-          let: { id: '$_id' },
-          pipeline: [
-            { $match: { $expr: { $and: matchConditions } } },
-            dropSystemLists,
-            { $sort: { faction_id: 1.0, updated_at: -1.0 } },
-            { $group: { _id: { faction_id: '$faction_id' }, docs: { $push: '$$ROOT' } } },
-            { $project: { top: { $slice: ['$docs', history.count] } } },
-            { $unwind: { path: '$top' } },
-            { $replaceRoot: { newRoot: '$top' } },
-            // $group does not keep order
-            { $sort: { faction_id: 1, updated_at: -1 } },
-            dropFactionHistoryIds,
-            capHistory,
-          ],
-        })
-      }
-    } else {
-      matchConditions.push({ $gte: ['$updated_at', history.from] }, { $lte: ['$updated_at', history.to] })
-      aggregate.lookup({
-        from: 'ebgshistorysystemv5',
-        as: 'history',
-        let: { id: '$_id' },
-        pipeline: [{ $match: { $expr: { $and: matchConditions } } }, dropSystemIds, byTime, capHistory],
-      })
-      if (factionHistory) {
-        aggregate.lookup({
-          from: 'ebgshistoryfactionv5',
-          as: 'faction_history',
-          let: { id: '$_id' },
-          pipeline: [
-            { $match: { $expr: { $and: matchConditions } } },
-            dropSystemLists,
-            dropFactionHistoryIds,
-            byTime,
-            capHistory,
-          ],
-        })
-      }
     }
-  }
-
-  const factionFilters = hasFactionFilters(filter)
-  let detailsLookup = {} as Parameters<typeof aggregate.lookup>[0]
-  let detailsAddFields: Record<string, unknown> = {}
-  if (factionFilters || factionDetails) {
-    detailsLookup = {
-      from: 'ebgsfactionv5',
-      as: 'faction_details',
-      let: { faction_ids: { $map: { input: '$factions', in: '$$this.faction_id' } } },
-      pipeline: [{ $match: { $expr: { $in: ['$_id', '$$faction_ids'] } } }],
-    }
-    detailsAddFields = {
-      faction_details: {
-        $map: {
-          input: '$faction_details',
-          as: 'faction_info',
-          in: {
-            $mergeObjects: [
-              '$$faction_info',
-              {
-                // null when the faction's record does not list this system (the two records disagree)
-                faction_presence: {
-                  $ifNull: [
-                    {
-                      $arrayElemAt: [
-                        {
-                          $filter: {
-                            input: '$$faction_info.faction_presence',
-                            as: 'faction',
-                            cond: { $eq: ['$$faction.system_id', '$_id'] },
-                          },
-                        },
-                        0,
-                      ],
-                    },
-                    null,
-                  ],
-                },
-              },
-            ],
-          },
-        },
-      },
-    }
-    aggregate.lookup(detailsLookup).addFields(detailsAddFields)
-  }
-
-  if (factionFilters) {
-    const metadata = {
-      active_states: presentFactionsList('active_states'),
-      pending_states: presentFactionsList('pending_states'),
-      recovering_states: presentFactionsList('recovering_states'),
-      influences: {
-        $map: { input: '$faction_details', as: 'faction_info', in: '$$faction_info.faction_presence.influence' },
-      },
-      faction_allegiances: {
-        $map: { input: '$faction_details', as: 'faction_info', in: '$$faction_info.allegiance' },
-      },
-      faction_governments: {
-        $map: { input: '$faction_details', as: 'faction_info', in: '$$faction_info.government' },
-      },
-    }
-    aggregate.addFields(metadata)
-    countAggregate.lookup(detailsLookup).addFields(detailsAddFields).addFields(metadata)
-
-    const metadataQuery: Record<string, unknown> = {}
-    if (filter.activeStates) metadataQuery.active_states = { $elemMatch: oneOrManyElement(filter.activeStates) }
-    if (filter.pendingStates) metadataQuery.pending_states = { $elemMatch: oneOrManyElement(filter.pendingStates) }
-    if (filter.recoveringStates) {
-      metadataQuery.recovering_states = { $elemMatch: oneOrManyElement(filter.recoveringStates) }
-    }
-    if (filter.influence) {
-      // $elemMatch so that one faction meets both bounds
-      const range: { $gt?: number; $lt?: number } = {}
-      if (filter.influence.gt !== undefined) range.$gt = filter.influence.gt
-      if (filter.influence.lt !== undefined) range.$lt = filter.influence.lt
-      metadataQuery.influences = { $elemMatch: range }
-    }
-    if (filter.factionAllegiances) {
-      metadataQuery.faction_allegiances = { $elemMatch: oneOrManyElement(filter.factionAllegiances) }
-    }
-    if (filter.factionGovernments) {
-      metadataQuery.faction_governments = { $elemMatch: oneOrManyElement(filter.factionGovernments) }
-    }
-    aggregate.match(metadataQuery)
-    countAggregate.match(metadataQuery)
-    aggregate.project({
-      active_states: 0,
-      pending_states: 0,
-      recovering_states: 0,
-      influences: 0,
-      faction_allegiances: 0,
-      faction_governments: 0,
-    })
-  }
-
-  const objectToMerge: Record<string, unknown> = {}
-  if (factionDetails) {
-    objectToMerge.faction_details = {
-      $arrayElemAt: [
-        {
-          $filter: {
-            input: '$faction_details',
-            as: 'faction',
-            cond: { $eq: ['$$faction._id', '$$faction_list.faction_id'] },
-          },
-        },
-        0,
-      ],
-    }
-  }
-  aggregate.addFields({
-    factions: {
-      $map: {
-        input: '$factions',
-        as: 'faction_list',
-        in: { $mergeObjects: ['$$faction_list', objectToMerge] },
-      },
-    },
+    if (histories) doc.history = histories.get(system._id) ?? []
+    if (factionHistories) doc.faction_history = factionHistories.get(system._id) ?? []
+    return doc
   })
-  if (minimal) aggregate.project({ factions: 0, conflicts: 0 })
-  aggregate.project({ faction_details: 0 })
-
-  return paginate(SystemModel, aggregate, countAggregate, page)
+  return pageOf(docs, total, page)
 }
 
 /** A system's id and name, or null when there is none with that id. */
 export async function findSystemName(id: string): Promise<NamedRecord | null> {
-  return SystemModel.findOne({ _id: id }, { _id: 1, name: 1, name_lower: 1 }).lean<NamedRecord>()
+  if (!isObjectId(id)) return null
+  const system = await db
+    .selectFrom('systems')
+    .select(['_id', 'name', 'name_lower'])
+    .where('_id', '=', normalizeId(id))
+    .executeTakeFirst()
+  return system ?? null
 }

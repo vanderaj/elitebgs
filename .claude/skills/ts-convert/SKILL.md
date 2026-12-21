@@ -1,6 +1,6 @@
 ---
 name: ts-convert
-description: Convert an Elite BGS Node service (backend, eddn_listener, tick_listener, guild_bot, dev_proxy) or a file in it from CommonJS JavaScript to strict TypeScript ES modules. Use during the TypeScript conversion phase, when adding new backend code after that phase starts, or when asked about tsconfig, typing Mongoose models or module boundaries.
+description: Convert an Elite BGS Node service (backend, eddn_listener, tick_listener, guild_bot, dev_proxy) or a file in it from CommonJS JavaScript to strict TypeScript ES modules. Use during the TypeScript conversion phase, when adding new backend code after that phase starts, or when asked about tsconfig, typing database rows or module boundaries.
 ---
 
 # TypeScript conversion (backend services)
@@ -21,10 +21,10 @@ This is phase 2. Services are **already upgraded** (see `dep-upgrade`) and cover
 - Boundaries are typed from schemas, never hand-written twice:
   - HTTP: request/response types generated from the OpenAPI spec (`openapi-typescript`), or zod schemas the spec is generated from. Pick one direction per the `openapi` skill.
   - Config: inferred from the zod config schema (see `secrets-config`).
-  - Mongo: Mongoose schemas with `InferSchemaType`, or explicit interfaces plus `Schema<T>`. `.lean()` results get lean types.
+  - Database: the Kysely table interfaces in `packages/db/src/schema.ts`; data modules return plain row or record types derived from them (`Selectable<...>`).
   - EDDN messages: zod schemas for the fields the listener reads (`eddn_listener/src/eddn/messages.ts`), validated before use. EDDN's own JSON schema leaves those fields open, so it can't be the source.
 - Errors: a small typed error hierarchy (`NotFound`, `BadRequest`, ...) mapped to HTTP responses in a single error middleware.
-- **Database access behind query functions** (decided 2026-12-21): a move from MongoDB to PostgreSQL is to be decided before phase 3 (`docs/design/postgres-prototype.md` when it lands). So routes, the listener's message handlers and the bot never call Mongoose directly. Each service gets a small typed data module (`src/data/factions.ts`: `findFactionByName`, `factionHistory`, `upsertSystemPresence`, ...) whose functions take and return plain typed objects, not Mongoose documents or query builders. Aggregation pipelines live only there. Then a database change touches the data modules, not the callers, and the API tests prove nothing else moved.
+- **Database access behind query functions** (decided 2026-12-21; it made the move to PostgreSQL touch only the data modules): routes, the listener's message handlers and the bot never query directly. Each service has a small typed data module (`src/data/factions.ts`: `findFactionsPage`, `factionHistory`, `setFactionPresence`, ...) whose functions take and return plain typed objects, not query builders. SQL lives only there, written with Kysely through `@elitebgs/db`.
 - **TypeScript stays 5.9** until `typescript-eslint` (peer `<6.1`) and `openapi-typescript` (peer `^5`) accept a newer major. Check both before upgrading; TypeScript 7 (the native compiler) also needs `vue-tsc` support.
 
 ## Formatting and code style (user requirement, 2026-12-20)

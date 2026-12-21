@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import { MongoStore } from 'connect-mongo'
 import cors from 'cors'
 import express, { type ErrorRequestHandler, type RequestHandler } from 'express'
 import { rateLimit } from 'express-rate-limit'
@@ -26,7 +25,7 @@ import swaggerUi from 'swagger-ui-express'
 
 import { bugsnagClient, reportError } from './bugsnag.ts'
 import { config } from './config.ts'
-import { databaseIsUp, sessionStoreClient } from './data/sessions.ts'
+import { createSessionStore, databaseIsUp } from './data/sessions.ts'
 import { type NewUser, type UserProfile, createUser, findUserByDiscordId, updateUserProfile } from './data/users.ts'
 import { connectDb } from './db.ts'
 import * as openapi from './modules/openapi/index.ts'
@@ -67,8 +66,8 @@ app.use(
     // secure: 'auto' marks it Secure whenever the request came over HTTPS (through the trusted
     // proxy, see trust proxy above), and leaves plain-HTTP development working.
     cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax', secure: 'auto' },
-    // Share Mongoose's client (one connection pool) instead of opening another
-    store: MongoStore.create({ client: sessionStoreClient() }),
+    // In PostgreSQL, on the backend's own connection pool
+    store: createSessionStore(),
     resave: true,
     saveUninitialized: false,
   }),
@@ -86,11 +85,11 @@ const accountLimiter = rateLimit({
 })
 
 // For systemd and monitoring, from the host only: the reverse proxy doesn't pass /health on.
-// 503 when MongoDB can't be reached; Redis is only a cache, so it is reported but not required.
+// 503 when PostgreSQL can't be reached; Redis is only a cache, so it is reported but not required.
 app.get('/health', async (_req, res) => {
-  const mongo = (await databaseIsUp()) ? 'up' : 'down'
+  const database = (await databaseIsUp()) ? 'up' : 'down'
   res.set('Cache-Control', 'no-store')
-  res.status(mongo === 'up' ? 200 : 503).json({ mongo, redis: objCache.status() })
+  res.status(database === 'up' ? 200 : 503).json({ database, redis: objCache.status() })
 })
 
 app.use('/auth/check', accountLimiter, authCheck)
@@ -225,9 +224,7 @@ async function onAuthentication(_accessToken: string, _refreshToken: string, pro
         id: profile.id,
         username: profile.username,
         discriminator: profile.discriminator,
-      }
-      if (user.avatar || user.avatar === null) {
-        updatedUser.avatar = profile.avatar
+        avatar: profile.avatar,
       }
       try {
         await updateUserProfile(profile.id, updatedUser)

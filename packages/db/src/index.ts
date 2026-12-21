@@ -1,0 +1,28 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// The shared database package: schema types, connection, migrations, the settings and ticks
+// queries every service shares, and value helpers. Each service's own queries stay in its
+// src/data/ modules.
+
+export { getConfig } from './configs.ts'
+export { databaseIsUp, openDatabase, safeUrl, type DatabaseSettings, type OpenDatabase } from './connect.ts'
+export { databaseSettings, postgresEnv } from './env.ts'
+export { assertMigrated, migrate, migrationNames, pendingMigrations, MIGRATIONS_DIR } from './migrate.ts'
+export * from './schema.ts'
+export { listTicks, listTickTimes, saveTicks, type Tick } from './ticks.ts'
+export { inTransaction, queryRunner } from './transactions.ts'
+export { isObjectId, isRetryable, isUniqueViolation, json, normalizeId, OBJECT_ID } from './values.ts'

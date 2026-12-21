@@ -28,7 +28,7 @@ const load = (): Promise<typeof RedisCacheModule> => import('../src/modules/util
 
 beforeAll(() => {
   process.env.ELITEBGS_SKIP_DOTENV = 'true'
-  process.env.MONGO_URL = 'mongodb://127.0.0.1:1/unused'
+  process.env.POSTGRES_URL = 'postgres://127.0.0.1:1/unused'
   process.env.SESSION_SECRET = 'x'.repeat(32)
   process.env.DISCORD_CLIENT_ID = 'id'
   process.env.DISCORD_CLIENT_SECRET = 'secret'

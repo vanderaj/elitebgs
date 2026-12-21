@@ -1,4 +1,0 @@
-# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
-# SPDX-License-Identifier: Apache-2.0
-type: integer
-description: Internal document version (Mongoose `__v`). Ignore it.

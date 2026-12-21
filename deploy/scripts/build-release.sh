@@ -3,7 +3,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # Build a release tarball from the committed tree at HEAD (uncommitted changes are left
-# out): production node_modules for each service and the built frontend.
+# out): the services' production node_modules (one npm workspace install), the built
+# frontend, and the MongoDB -> PostgreSQL migration tool (tools/mongo-to-postgres) for
+# sites moving from MongoDB.
 #
 #   build-release.sh [OUTPUT_DIR]      (default: the current directory)
 #
@@ -32,20 +34,30 @@ mkdir -p "$stage"
 
 # (via a file, not a pipe: sh has no pipefail, and a failed archive must stop the build)
 git -C "$repo" archive --format=tar --output="$work/source.tar" HEAD \
-    LICENSE backend eddn_listener tick_listener guild_bot frontend shared openapi/dist deploy
+    LICENSE package.json package-lock.json .node-version packages \
+    backend eddn_listener tick_listener guild_bot frontend shared openapi deploy \
+    dev_proxy tools/eddn-capture tools/mongo-to-postgres
 tar -x -C "$stage" -f "$work/source.tar"
 rm "$work/source.tar"
 
-for service in backend eddn_listener tick_listener guild_bot; do
-    echo "build-release: $service"
-    (cd "$stage/$service" && npm ci --omit=dev --no-audit --no-fund)
-    rm -rf "$stage/$service/test"
-done
-
+# The packages are npm workspaces with one lockfile. Build the frontend with every
+# dependency installed, then reinstall only the services' production dependencies.
 echo "build-release: frontend"
-(cd "$stage/frontend" && npm ci --no-audit --no-fund && npm run build)
+(cd "$stage" && npm ci --no-audit --no-fund && npm run build -w frontend)
 # Only the static build is deployed: nginx serves it
 find "$stage/frontend" -mindepth 1 -maxdepth 1 ! -name dist -exec rm -rf {} +
+
+echo "build-release: services"
+rm -rf "$stage/node_modules" "$stage"/*/node_modules "$stage"/packages/*/node_modules
+(cd "$stage" && npm ci --omit=dev --no-audit --no-fund \
+    -w packages/db -w backend -w eddn_listener -w tick_listener -w guild_bot -w tools/mongo-to-postgres)
+for service in packages/db backend eddn_listener tick_listener guild_bot tools/mongo-to-postgres; do
+    rm -rf "${stage:?}/$service/test"
+done
+# Development-only workspaces: in the archive only so npm ci sees the whole lockfile
+rm -rf "${stage:?}/dev_proxy" "${stage:?}/tools/eddn-capture"
+# openapi/ only provides the bundle the backend serves
+find "$stage/openapi" -mindepth 1 -maxdepth 1 ! -name dist -exec rm -rf {} +
 
 printf 'release=%s\nversion=%s\ncommit=%s\nbuilt=%s\n' \
     "$name" "$version" "$(git -C "$repo" rev-parse HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \

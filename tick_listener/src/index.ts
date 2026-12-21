@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-// Entry point: connect to MongoDB and the tick server, and serve /health.
+// Entry point: check the database and the tick server, and serve /health.
 
 import { createServer } from 'node:http'
 

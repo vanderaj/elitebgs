@@ -10,7 +10,7 @@
 Description=Elite BGS EDDN listener: the only writer of BGS data
 Documentation=https://github.com/vanderaj/elitebgs/blob/master/docs/ops/deploy.md
 Wants=network-online.target
-After=network-online.target mongod.service
+After=network-online.target postgresql.service
 PartOf=elitebgs.target
 
 [Service]

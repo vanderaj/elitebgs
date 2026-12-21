@@ -1,6 +1,6 @@
 # Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
 # SPDX-License-Identifier: Apache-2.0
 type: string
-description: A MongoDB ObjectId, as 24 hexadecimal characters.
+description: 'A record id: 24 hexadecimal characters, the first 8 being the time the record was created (seconds since 1970). Ids are case-insensitive; responses use lower case.'
 pattern: '^[0-9a-fA-F]{24}$'
 examples: ['6b26f232864ee4e985ee265a']

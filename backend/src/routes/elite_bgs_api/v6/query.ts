@@ -20,7 +20,7 @@
 import type { Request } from 'express'
 import lodash from 'lodash'
 
-import type { HistoryWindow } from '../../../data/mongo.ts'
+import type { HistoryWindow } from '../../../data/pg.ts'
 
 const WEEK = 604800000
 

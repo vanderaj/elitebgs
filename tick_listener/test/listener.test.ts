@@ -18,16 +18,19 @@ import { createServer, type Server as HttpServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import path from 'node:path'
 
+import { databaseSettings, postgresEnv } from '@elitebgs/db'
+import { freshSchema } from '@elitebgs/db/testing'
 import { Server } from 'socket.io'
 import type { Socket } from 'socket.io-client'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { z } from 'zod'
 
 import { loadEnv } from '../../shared/load-env.js'
 import type * as TicksModule from '../src/data/ticks.ts'
 import type * as DbModule from '../src/db.ts'
 import type * as ListenerModule from '../src/listener.ts'
 
-const TEST_DB = 'elite_bgs_test_tick'
+const TEST_SCHEMA = 'test_tick_listener'
 
 // The modules read their configuration when imported, so they are loaded once the test
 // environment is set up (in beforeAll)
@@ -70,15 +73,16 @@ beforeAll(async () => {
   await new Promise<void>((resolve) => httpServer.listen(0, '127.0.0.1', resolve))
 
   loadEnv(path.join(import.meta.dirname, '..'))
-  const url = new URL(process.env.MONGO_URL ?? '')
-  url.pathname = `/${TEST_DB}`
-  process.env.MONGO_URL = url.toString()
+  process.env.POSTGRES_SCHEMA = TEST_SCHEMA
   process.env.BUGSNAG_ENABLED = 'false'
   process.env.TICK_URL = `http://127.0.0.1:${String((httpServer.address() as AddressInfo).port)}/`
 
+  const env = z.object(postgresEnv).parse(process.env)
+  const setup = await freshSchema({ ...databaseSettings(env, 'elitebgs-tick-test'), schema: TEST_SCHEMA })
+  await setup.close()
+
   db = await import('../src/db.ts')
-  await db.connectDb()
-  if (db.connectedDbName() !== TEST_DB) throw new Error('Refusing to run outside the test database')
+  if (!(await db.connectDb())) throw new Error('Could not use the test schema')
   ticks = await import('../src/data/ticks.ts')
   await ticks.resetTicks()
   listener = await import('../src/listener.ts')

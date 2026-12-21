@@ -102,8 +102,7 @@ function report(listener: Listener | null, started: number, final = false): void
 
 async function loadListener(): Promise<Listener> {
   const db = await import('../db.ts')
-  await db.connectDb()
-  if (db.connectedDbName() === undefined) throw new Error('Could not connect to MongoDB')
+  if (!(await db.connectDb())) throw new Error('Could not use the database (see above)')
   const journalModule = await import('../journal.ts')
   const { listenerData } = await import('../data/listener.ts')
   return {

@@ -24,7 +24,7 @@ CodeQL and Dependabot run in GitHub Actions (set them up if they're missing).
 
 - **Secrets:** nothing committed (see `secrets-config`). Check history for past `secrets.js` or `.env` commits. If any are found, the credentials must be rotated: tell the user.
 - **Code execution and SVG:** look for `eval`, `new Function`, `vm`, and template rendering of untrusted input. `backend/src/routes/chart_generator.ts` renders SVG that contains player-supplied names: check they stay escaped (`chart-generator.test.ts` has a hostile name), that `format=svg` responses keep their sandboxing `Content-Security-Policy` and `nosniff`, and that its self-calls are built from the local socket, never the Host header.
-- **NoSQL injection:** every route passing `req.query`/`req.body` into Mongoose filters. Make sure values are strings or numbers (not objects with `$` operators), set `sanitizeFilter` or strict validation, and escape regexes built from user input (name searches use regexes, which also risks ReDoS) with length limits.
+- **SQL injection:** every query goes through Kysely with values as parameters. Look for `sql.raw`, `sql.ref`/`sql.id` or string-built SQL fed from `req.query`/`req.body`, for `LIKE` patterns built from user input without escaping `%`, `_` and `\` (`startsWith()` in `backend/src/data/pg.ts` does it), and for ids that skip `validIds()`. Request bodies must be validated to plain strings and numbers before they reach a data module.
 - **Auth and session:**
   - passport upgraded (session fixation), `req.session.regenerate` on login.
   - Cookie flags: `secure`, `httpOnly`, `sameSite=lax`, `__Host-` prefix in prod.
@@ -39,7 +39,7 @@ CodeQL and Dependabot run in GitHub Actions (set them up if they're missing).
 - **Error handling:** no stack traces or internal errors in production responses. Bugsnag metadata must not include cookies, tokens or session data.
 - **Supply chain:** no git/fork dependencies, lockfiles committed, `npm ci` in CI, GitHub Actions pinned to SHAs with minimal `permissions:`, `ignore-scripts` considered for CI installs.
 - **Data from EDDN is untrusted:** validate the schema and size, reject unexpected types, and never let it reach HTML unescaped (faction/system names are rendered in the UI).
-- **Infrastructure:** Mongo and Redis bound to localhost with auth on, a TLS-only edge, firewall rules, systemd hardening (see `deploy-vps`).
+- **Infrastructure:** PostgreSQL and Redis bound to localhost with auth on (peer authentication over the Unix socket for PostgreSQL), a TLS-only edge, firewall rules, systemd hardening (see `deploy-vps`).
 - **MCP server:** read-only tools, input schemas with bounds, rate limits, no tool that reaches internal or admin endpoints, output treated as data (prompt-injection-safe descriptions, with no instructions taken from DB content).
 
 ## Output

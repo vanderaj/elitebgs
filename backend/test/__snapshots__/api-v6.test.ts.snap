@@ -5,7 +5,6 @@ exports[`GET /api/ebgs/v6/factions > beginsWith 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
         "faction_presence": [
@@ -48,7 +47,6 @@ exports[`GET /api/ebgs/v6/factions > by activeState 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265c",
         "allegiance": "independent",
         "faction_presence": [
@@ -84,7 +82,6 @@ exports[`GET /api/ebgs/v6/factions > by activeState 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee268b",
         "allegiance": "federation",
         "faction_presence": [
@@ -132,7 +129,6 @@ exports[`GET /api/ebgs/v6/factions > by activeState 1`] = `
         "updated_at": "2026-12-19T20:49:49.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee268c",
         "allegiance": "alliance",
         "faction_presence": [
@@ -168,7 +164,6 @@ exports[`GET /api/ebgs/v6/factions > by activeState 1`] = `
         "updated_at": "2026-12-19T21:02:37.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26dc",
         "allegiance": "independent",
         "faction_presence": [
@@ -211,7 +206,6 @@ exports[`GET /api/ebgs/v6/factions > by activeState 1`] = `
         "updated_at": "2026-12-19T20:51:13.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e4",
         "allegiance": "independent",
         "faction_presence": [
@@ -258,7 +252,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265b",
         "allegiance": "independent",
         "faction_presence": [
@@ -297,7 +290,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265c",
         "allegiance": "independent",
         "faction_presence": [
@@ -333,7 +325,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265d",
         "allegiance": "independent",
         "faction_presence": [
@@ -362,7 +353,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265e",
         "allegiance": "independent",
         "faction_presence": [
@@ -391,7 +381,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2662",
         "allegiance": "independent",
         "faction_presence": [
@@ -420,7 +409,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:57:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee266a",
         "allegiance": "independent",
         "faction_presence": [
@@ -444,7 +432,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:57:26.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee266c",
         "allegiance": "independent",
         "faction_presence": [
@@ -468,7 +455,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:57:26.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee266d",
         "allegiance": "independent",
         "faction_presence": [
@@ -501,7 +487,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:57:26.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee266e",
         "allegiance": "independent",
         "faction_presence": [
@@ -549,7 +534,6 @@ exports[`GET /api/ebgs/v6/factions > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:59:19.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee266f",
         "allegiance": "independent",
         "faction_presence": [
@@ -592,7 +576,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265e",
         "allegiance": "independent",
         "faction_presence": [
@@ -621,7 +604,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2662",
         "allegiance": "independent",
         "faction_presence": [
@@ -650,7 +632,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
         "updated_at": "2026-12-19T20:57:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee266a",
         "allegiance": "independent",
         "faction_presence": [
@@ -674,7 +655,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
         "updated_at": "2026-12-19T20:57:26.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee266b",
         "allegiance": "empire",
         "faction_presence": [
@@ -698,7 +678,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
         "updated_at": "2026-12-19T20:57:26.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee266f",
         "allegiance": "independent",
         "faction_presence": [
@@ -722,7 +701,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
         "updated_at": "2026-12-19T20:57:26.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
         "faction_presence": [
@@ -746,7 +724,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
         "updated_at": "2026-12-19T21:02:04.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267d",
         "allegiance": "independent",
         "faction_presence": [
@@ -777,7 +754,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
         "updated_at": "2026-12-19T21:00:10.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2684",
         "allegiance": "federation",
         "faction_presence": [
@@ -806,7 +782,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
         "updated_at": "2026-12-19T21:01:58.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2689",
         "allegiance": "alliance",
         "faction_presence": [
@@ -842,7 +817,6 @@ exports[`GET /api/ebgs/v6/factions > by government 1`] = `
         "updated_at": "2026-12-19T21:02:37.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee268c",
         "allegiance": "alliance",
         "faction_presence": [
@@ -897,7 +871,6 @@ exports[`GET /api/ebgs/v6/factions > by id 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
         "faction_presence": [
@@ -940,7 +913,6 @@ exports[`GET /api/ebgs/v6/factions > by name 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
         "faction_presence": [
@@ -983,7 +955,6 @@ exports[`GET /api/ebgs/v6/factions > by name, different case 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
         "faction_presence": [
@@ -1026,7 +997,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2667",
         "allegiance": "alliance",
         "faction_presence": [
@@ -1055,7 +1025,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
         "updated_at": "2026-12-19T20:57:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2684",
         "allegiance": "federation",
         "faction_presence": [
@@ -1084,7 +1053,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
         "updated_at": "2026-12-19T21:01:58.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee269b",
         "allegiance": "alliance",
         "faction_presence": [
@@ -1113,7 +1081,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
         "updated_at": "2026-12-19T20:57:50.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
         "faction_presence": [
@@ -1189,7 +1156,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26ab",
         "allegiance": "alliance",
         "faction_presence": [
@@ -1227,7 +1193,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26bd",
         "allegiance": "independent",
         "faction_presence": [
@@ -1256,7 +1221,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
         "updated_at": "2026-12-19T21:01:46.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26c4",
         "allegiance": "independent",
         "faction_presence": [
@@ -1285,7 +1249,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
         "updated_at": "2026-12-19T20:50:49.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26c9",
         "allegiance": "independent",
         "faction_presence": [
@@ -1321,7 +1284,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
         "updated_at": "2026-12-19T20:54:09.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26d1",
         "allegiance": "independent",
         "faction_presence": [
@@ -1350,7 +1312,6 @@ exports[`GET /api/ebgs/v6/factions > by pendingState 1`] = `
         "updated_at": "2026-12-19T20:45:33.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f237864ee4e985ee2716",
         "allegiance": "empire",
         "faction_presence": [
@@ -1398,7 +1359,6 @@ exports[`GET /api/ebgs/v6/factions > by recoveringState 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267f",
         "allegiance": "independent",
         "faction_presence": [
@@ -1443,7 +1403,6 @@ exports[`GET /api/ebgs/v6/factions > by recoveringState 1`] = `
         "updated_at": "2026-12-19T21:00:10.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee268b",
         "allegiance": "federation",
         "faction_presence": [
@@ -1491,7 +1450,6 @@ exports[`GET /api/ebgs/v6/factions > by recoveringState 1`] = `
         "updated_at": "2026-12-19T20:49:49.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a5",
         "allegiance": "alliance",
         "faction_presence": [
@@ -1542,7 +1500,6 @@ exports[`GET /api/ebgs/v6/factions > by recoveringState 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f236864ee4e985ee270e",
         "allegiance": "empire",
         "faction_presence": [
@@ -1571,7 +1528,6 @@ exports[`GET /api/ebgs/v6/factions > by recoveringState 1`] = `
         "updated_at": "2026-12-19T21:02:40.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23d864ee4e985ee276d",
         "allegiance": "independent",
         "faction_presence": [
@@ -1619,7 +1575,6 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a5",
         "allegiance": "alliance",
         "faction_presence": [
@@ -1670,7 +1625,6 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a6",
         "allegiance": "alliance",
         "faction_presence": [
@@ -1710,7 +1664,6 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
         "faction_presence": [
@@ -1786,7 +1739,6 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a8",
         "allegiance": "independent",
         "faction_presence": [
@@ -1835,7 +1787,6 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a9",
         "allegiance": "independent",
         "faction_presence": [
@@ -1878,7 +1829,6 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26aa",
         "allegiance": "federation",
         "faction_presence": [
@@ -1932,7 +1882,6 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26ab",
         "allegiance": "alliance",
         "faction_presence": [
@@ -1989,7 +1938,6 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a5",
         "allegiance": "alliance",
         "faction_presence": [
@@ -2040,7 +1988,6 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a6",
         "allegiance": "alliance",
         "faction_presence": [
@@ -2080,7 +2027,6 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
         "faction_presence": [
@@ -2156,7 +2102,6 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a8",
         "allegiance": "independent",
         "faction_presence": [
@@ -2205,7 +2150,6 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a9",
         "allegiance": "independent",
         "faction_presence": [
@@ -2248,7 +2192,6 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26aa",
         "allegiance": "federation",
         "faction_presence": [
@@ -2302,7 +2245,6 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26ab",
         "allegiance": "alliance",
         "faction_presence": [
@@ -2359,7 +2301,6 @@ exports[`GET /api/ebgs/v6/factions > count 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
         "faction_presence": [
@@ -2432,7 +2373,6 @@ exports[`GET /api/ebgs/v6/factions > count 1`] = `
         "government": "democracy",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf1e",
             "active_states": [
               {
@@ -2474,7 +2414,6 @@ exports[`GET /api/ebgs/v6/factions > count 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f23a6a7c9c7dea7bdba5",
             "active_states": [],
             "conflicts": [],
@@ -2490,7 +2429,6 @@ exports[`GET /api/ebgs/v6/factions > count 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2356a7c9c7dea7bd138",
             "active_states": [],
             "conflicts": [],
@@ -2506,7 +2444,6 @@ exports[`GET /api/ebgs/v6/factions > count 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2356a7c9c7dea7bd033",
             "active_states": [],
             "conflicts": [],
@@ -2556,7 +2493,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a5",
         "allegiance": "alliance",
         "faction_presence": [
@@ -2604,7 +2540,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "government": "corporate",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf16",
             "active_states": [
               {
@@ -2652,7 +2587,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a6",
         "allegiance": "alliance",
         "faction_presence": [
@@ -2689,7 +2623,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "government": "cooperative",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf1a",
             "active_states": [
               {
@@ -2726,7 +2659,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
         "faction_presence": [
@@ -2799,7 +2731,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "government": "democracy",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf1e",
             "active_states": [
               {
@@ -2846,7 +2777,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a8",
         "allegiance": "independent",
         "faction_presence": [
@@ -2892,7 +2822,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "government": "democracy",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf26",
             "active_states": [
               {
@@ -2938,7 +2867,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a9",
         "allegiance": "independent",
         "faction_presence": [
@@ -2978,7 +2906,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "government": "anarchy",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf22",
             "active_states": [
               {
@@ -3018,7 +2945,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26aa",
         "allegiance": "federation",
         "faction_presence": [
@@ -3069,7 +2995,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "government": "corporate",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf2a",
             "active_states": [
               {
@@ -3115,7 +3040,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2366a7c9c7dea7bd342",
             "active_states": [
               {
@@ -3166,7 +3090,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "updated_at": "2026-12-19T20:57:53.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26ab",
         "allegiance": "alliance",
         "faction_presence": [
@@ -3201,7 +3124,6 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
         "government": "cooperative",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf2e",
             "active_states": [
               {
@@ -3255,7 +3177,6 @@ exports[`GET /api/ebgs/v6/factions > history window 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
         "faction_presence": [
@@ -3328,7 +3249,6 @@ exports[`GET /api/ebgs/v6/factions > history window 1`] = `
         "government": "democracy",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2356a7c9c7dea7bd138",
             "active_states": [],
             "conflicts": [],
@@ -3344,7 +3264,6 @@ exports[`GET /api/ebgs/v6/factions > history window 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2346a7c9c7dea7bcf1e",
             "active_states": [
               {
@@ -3386,7 +3305,6 @@ exports[`GET /api/ebgs/v6/factions > history window 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2356a7c9c7dea7bd033",
             "active_states": [],
             "conflicts": [],
@@ -3402,7 +3320,6 @@ exports[`GET /api/ebgs/v6/factions > history window 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f23a6a7c9c7dea7bdba5",
             "active_states": [],
             "conflicts": [],
@@ -3452,7 +3369,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265b",
         "allegiance": "independent",
         "faction_presence": [
@@ -3491,7 +3407,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265c",
         "allegiance": "independent",
         "faction_presence": [
@@ -3527,7 +3442,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265d",
         "allegiance": "independent",
         "faction_presence": [
@@ -3556,7 +3470,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265e",
         "allegiance": "independent",
         "faction_presence": [
@@ -3585,7 +3498,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2661",
         "allegiance": "alliance",
         "faction_presence": [
@@ -3609,7 +3521,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
         "updated_at": "2026-12-19T20:57:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2663",
         "allegiance": "alliance",
         "faction_presence": [
@@ -3637,7 +3548,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
         "updated_at": "2026-12-19T20:57:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2664",
         "allegiance": "alliance",
         "faction_presence": [
@@ -3661,7 +3571,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
         "updated_at": "2026-12-19T20:57:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2665",
         "allegiance": "alliance",
         "faction_presence": [
@@ -3685,7 +3594,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
         "updated_at": "2026-12-19T20:57:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2666",
         "allegiance": "alliance",
         "faction_presence": [
@@ -3709,7 +3617,6 @@ exports[`GET /api/ebgs/v6/factions > influence range 1`] = `
         "updated_at": "2026-12-19T20:57:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2667",
         "allegiance": "alliance",
         "faction_presence": [
@@ -3757,7 +3664,6 @@ exports[`GET /api/ebgs/v6/factions > influenceLT alone 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2676",
         "allegiance": "independent",
         "faction_presence": [
@@ -3781,7 +3687,6 @@ exports[`GET /api/ebgs/v6/factions > influenceLT alone 1`] = `
         "updated_at": "2026-12-19T21:01:49.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26ce",
         "allegiance": "independent",
         "faction_presence": [
@@ -3809,7 +3714,6 @@ exports[`GET /api/ebgs/v6/factions > influenceLT alone 1`] = `
         "updated_at": "2026-12-19T20:55:17.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f236864ee4e985ee26f9",
         "allegiance": "independent",
         "faction_presence": [
@@ -3833,7 +3737,6 @@ exports[`GET /api/ebgs/v6/factions > influenceLT alone 1`] = `
         "updated_at": "2026-12-19T20:40:09.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f238864ee4e985ee272a",
         "allegiance": "independent",
         "faction_presence": [
@@ -3861,7 +3764,6 @@ exports[`GET /api/ebgs/v6/factions > influenceLT alone 1`] = `
         "updated_at": "2026-12-19T20:45:30.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23a864ee4e985ee274a",
         "allegiance": "independent",
         "faction_presence": [
@@ -3914,7 +3816,6 @@ exports[`GET /api/ebgs/v6/factions > minimal 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
         "government": "corporate",
@@ -3990,7 +3891,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2676",
         "allegiance": "independent",
         "faction_presence": [
@@ -4014,7 +3914,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
         "updated_at": "2026-12-19T21:01:49.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2678",
         "allegiance": "independent",
         "faction_presence": [
@@ -4038,7 +3937,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
         "updated_at": "2026-12-19T21:02:04.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2679",
         "allegiance": "independent",
         "faction_presence": [
@@ -4062,7 +3960,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
         "updated_at": "2026-12-19T21:02:04.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267a",
         "allegiance": "independent",
         "faction_presence": [
@@ -4086,7 +3983,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
         "updated_at": "2026-12-19T21:02:04.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267b",
         "allegiance": "independent",
         "faction_presence": [
@@ -4110,7 +4006,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
         "updated_at": "2026-12-19T21:02:04.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267d",
         "allegiance": "independent",
         "faction_presence": [
@@ -4141,7 +4036,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
         "updated_at": "2026-12-19T21:00:10.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267e",
         "allegiance": "independent",
         "faction_presence": [
@@ -4181,7 +4075,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
         "updated_at": "2026-12-19T21:00:10.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267f",
         "allegiance": "independent",
         "faction_presence": [
@@ -4226,7 +4119,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
         "updated_at": "2026-12-19T21:00:10.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2680",
         "allegiance": "independent",
         "faction_presence": [
@@ -4250,7 +4142,6 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
         "updated_at": "2026-12-19T20:35:19.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2682",
         "allegiance": "independent",
         "faction_presence": [
@@ -4303,7 +4194,6 @@ exports[`GET /api/ebgs/v6/factions > state and influence in the same system 1`] 
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265c",
         "allegiance": "independent",
         "faction_presence": [
@@ -4339,7 +4229,6 @@ exports[`GET /api/ebgs/v6/factions > state and influence in the same system 1`] 
         "updated_at": "2026-12-19T21:01:03.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee268b",
         "allegiance": "federation",
         "faction_presence": [
@@ -4387,7 +4276,6 @@ exports[`GET /api/ebgs/v6/factions > state and influence in the same system 1`] 
         "updated_at": "2026-12-19T20:49:49.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee268c",
         "allegiance": "alliance",
         "faction_presence": [
@@ -4423,7 +4311,6 @@ exports[`GET /api/ebgs/v6/factions > state and influence in the same system 1`] 
         "updated_at": "2026-12-19T21:02:37.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26dc",
         "allegiance": "independent",
         "faction_presence": [
@@ -4466,7 +4353,6 @@ exports[`GET /api/ebgs/v6/factions > state and influence in the same system 1`] 
         "updated_at": "2026-12-19T20:51:13.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e4",
         "allegiance": "independent",
         "faction_presence": [
@@ -4513,7 +4399,6 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a7",
         "allegiance": "independent",
         "faction_presence": [
@@ -4552,7 +4437,6 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
             ],
             "state": "outbreak",
             "system_details": {
-              "__v": 0,
               "_id": "6b26f234864ee4e985ee26a4",
               "allegiance": "alliance",
               "conflicts": [
@@ -4692,7 +4576,6 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
             "recovering_states": [],
             "state": "boom",
             "system_details": {
-              "__v": 0,
               "_id": "6b26f234864ee4e985ee26bc",
               "allegiance": "pilotsfederation",
               "conflicts": [],
@@ -4765,7 +4648,6 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
             "recovering_states": [],
             "state": "none",
             "system_details": {
-              "__v": 0,
               "_id": "6b26f235864ee4e985ee26cb",
               "allegiance": "independent",
               "conflicts": [
@@ -4878,7 +4760,6 @@ exports[`GET /api/ebgs/v6/stations > beginsWith 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -4946,7 +4827,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee265f",
         "all_economies": [
           {
@@ -5103,7 +4983,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
         "updated_at": "2026-12-19T21:01:33.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26b3",
         "all_economies": [
           {
@@ -5244,7 +5123,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
         "updated_at": "2026-12-19T21:02:43.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e0",
         "all_economies": [
           {
@@ -5389,7 +5267,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:50:05.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e1",
         "all_economies": [
           {
@@ -5534,7 +5411,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
         "updated_at": "2026-12-19T21:00:42.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e2",
         "all_economies": [
           {
@@ -5679,7 +5555,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:37:24.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e5",
         "all_economies": [
           {
@@ -5836,7 +5711,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
         "updated_at": "2026-12-19T21:00:31.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26ec",
         "all_economies": [
           {
@@ -5969,7 +5843,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:54:47.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f236864ee4e985ee26fe",
         "all_economies": [
           {
@@ -6054,7 +5927,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:40:08.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f237864ee4e985ee2719",
         "all_economies": [
           {
@@ -6183,7 +6055,6 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
         "updated_at": "2026-12-19T20:43:15.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f237864ee4e985ee271d",
         "all_economies": [
           {
@@ -6335,7 +6206,6 @@ exports[`GET /api/ebgs/v6/stations > by economy 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f238864ee4e985ee272b",
         "all_economies": [
           {
@@ -6380,7 +6250,6 @@ exports[`GET /api/ebgs/v6/stations > by economy 1`] = `
         "updated_at": "2026-12-19T20:59:52.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -6448,7 +6317,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e0",
         "all_economies": [
           {
@@ -6593,7 +6461,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
         "updated_at": "2026-12-19T20:50:05.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e5",
         "all_economies": [
           {
@@ -6750,7 +6617,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
         "updated_at": "2026-12-19T21:00:31.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e6",
         "all_economies": [
           {
@@ -6891,7 +6757,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
         "updated_at": "2026-12-19T20:38:32.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f237864ee4e985ee271c",
         "all_economies": [
           {
@@ -7032,7 +6897,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
         "updated_at": "2026-12-19T20:49:30.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f238864ee4e985ee272c",
         "all_economies": [
           {
@@ -7177,7 +7041,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
         "updated_at": "2026-12-19T20:55:52.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f239864ee4e985ee273a",
         "all_economies": [
           {
@@ -7318,7 +7181,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
         "updated_at": "2026-12-19T20:52:39.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23a864ee4e985ee2744",
         "all_economies": [
           {
@@ -7463,7 +7325,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
         "updated_at": "2026-12-19T16:32:21.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -7512,7 +7373,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
         "updated_at": "2026-12-19T20:55:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee2760",
         "all_economies": [
           {
@@ -7657,7 +7517,6 @@ exports[`GET /api/ebgs/v6/stations > by government 1`] = `
         "updated_at": "2026-12-19T20:55:42.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23d864ee4e985ee2773",
         "all_economies": [
           {
@@ -7825,7 +7684,6 @@ exports[`GET /api/ebgs/v6/stations > by id 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -7893,7 +7751,6 @@ exports[`GET /api/ebgs/v6/stations > by name 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -7961,7 +7818,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee265f",
         "all_economies": [
           {
@@ -8118,7 +7974,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
         "updated_at": "2026-12-19T21:01:33.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e1",
         "all_economies": [
           {
@@ -8263,7 +8118,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
         "updated_at": "2026-12-19T21:00:42.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e2",
         "all_economies": [
           {
@@ -8408,7 +8262,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
         "updated_at": "2026-12-19T20:37:24.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e6",
         "all_economies": [
           {
@@ -8549,7 +8402,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
         "updated_at": "2026-12-19T20:38:32.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f236864ee4e985ee26fe",
         "all_economies": [
           {
@@ -8634,7 +8486,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
         "updated_at": "2026-12-19T20:40:08.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f237864ee4e985ee2718",
         "all_economies": [
           {
@@ -8727,7 +8578,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
         "updated_at": "2026-12-19T20:43:50.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f237864ee4e985ee2719",
         "all_economies": [
           {
@@ -8856,7 +8706,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
         "updated_at": "2026-12-19T20:43:15.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f237864ee4e985ee271c",
         "all_economies": [
           {
@@ -8997,7 +8846,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
         "updated_at": "2026-12-19T20:49:30.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f239864ee4e985ee273b",
         "all_economies": [
           {
@@ -9142,7 +8990,6 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
         "updated_at": "2026-12-19T20:49:49.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23a864ee4e985ee2743",
         "all_economies": [
           {
@@ -9314,7 +9161,6 @@ exports[`GET /api/ebgs/v6/stations > by system 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -9363,7 +9209,6 @@ exports[`GET /api/ebgs/v6/stations > by system 1`] = `
         "updated_at": "2026-12-19T20:55:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23d864ee4e985ee2773",
         "all_economies": [
           {
@@ -9531,7 +9376,6 @@ exports[`GET /api/ebgs/v6/stations > by systemId 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -9580,7 +9424,6 @@ exports[`GET /api/ebgs/v6/stations > by systemId 1`] = `
         "updated_at": "2026-12-19T20:55:25.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23d864ee4e985ee2773",
         "all_economies": [
           {
@@ -9748,7 +9591,6 @@ exports[`GET /api/ebgs/v6/stations > by type 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f238864ee4e985ee272b",
         "all_economies": [
           {
@@ -9793,7 +9635,6 @@ exports[`GET /api/ebgs/v6/stations > by type 1`] = `
         "updated_at": "2026-12-19T20:59:52.000Z",
       },
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -9861,7 +9702,6 @@ exports[`GET /api/ebgs/v6/stations > count 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -9878,7 +9718,6 @@ exports[`GET /api/ebgs/v6/stations > count 1`] = `
         "government": "$government_democracy;",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f23c6a7c9c7dea7bdf72",
             "allegiance": "independent",
             "controlling_minor_faction": "sidewinder syndicate",
@@ -9966,7 +9805,6 @@ exports[`GET /api/ebgs/v6/stations > history window 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee275f",
         "all_economies": [
           {
@@ -9983,7 +9821,6 @@ exports[`GET /api/ebgs/v6/stations > history window 1`] = `
         "government": "$government_democracy;",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f23c6a7c9c7dea7bdf72",
             "allegiance": "independent",
             "controlling_minor_faction": "sidewinder syndicate",
@@ -10109,7 +9946,6 @@ exports[`GET /api/ebgs/v6/systems > beginsWith 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -10188,7 +10024,6 @@ exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265a",
         "allegiance": "independent",
         "conflicts": [],
@@ -10233,7 +10068,6 @@ exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
         "z": 19808.125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2688",
         "allegiance": "alliance",
         "conflicts": [
@@ -10338,7 +10172,6 @@ exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
         "z": -10.40625,
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26d9",
         "allegiance": "independent",
         "conflicts": [
@@ -10443,7 +10276,6 @@ exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
         "z": -3.46875,
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e3",
         "allegiance": "independent",
         "conflicts": [],
@@ -10492,7 +10324,6 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -10552,7 +10383,6 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2688",
         "allegiance": "alliance",
         "conflicts": [
@@ -10657,7 +10487,6 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
         "z": -10.40625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -10717,7 +10546,6 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
         "z": -16.3125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a4",
         "allegiance": "alliance",
         "conflicts": [
@@ -10844,7 +10672,6 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
         "z": 61.125,
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e7",
         "allegiance": "alliance",
         "conflicts": [],
@@ -10918,7 +10745,6 @@ exports[`GET /api/ebgs/v6/systems > by faction 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -10997,7 +10823,6 @@ exports[`GET /api/ebgs/v6/systems > by faction id, controlling only 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -11076,7 +10901,6 @@ exports[`GET /api/ebgs/v6/systems > by faction, controlling only 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -11155,7 +10979,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265a",
         "allegiance": "independent",
         "conflicts": [],
@@ -11200,7 +11023,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
         "z": 19808.125,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -11260,7 +11082,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2668",
         "allegiance": "independent",
         "conflicts": [],
@@ -11320,7 +11141,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
         "z": 74.46875,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2670",
         "allegiance": "federation",
         "conflicts": [],
@@ -11375,7 +11195,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
         "z": 0,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2677",
         "allegiance": "independent",
         "conflicts": [],
@@ -11420,7 +11239,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
         "z": -238.9375,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267c",
         "allegiance": "independent",
         "conflicts": [
@@ -11488,7 +11306,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
         "z": 19825.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2681",
         "allegiance": "empire",
         "conflicts": [],
@@ -11543,7 +11360,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
         "z": 166.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2688",
         "allegiance": "alliance",
         "conflicts": [
@@ -11648,7 +11464,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
         "z": -10.40625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2690",
         "allegiance": "independent",
         "conflicts": [],
@@ -11708,7 +11523,6 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
         "z": 63.84375,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -11787,7 +11601,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265a",
         "allegiance": "independent",
         "conflicts": [],
@@ -11832,7 +11645,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
         "z": 19808.125,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -11892,7 +11704,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2668",
         "allegiance": "independent",
         "conflicts": [],
@@ -11952,7 +11763,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
         "z": 74.46875,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2677",
         "allegiance": "independent",
         "conflicts": [],
@@ -11997,7 +11807,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
         "z": -238.9375,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267c",
         "allegiance": "independent",
         "conflicts": [
@@ -12065,7 +11874,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
         "z": 19825.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2681",
         "allegiance": "empire",
         "conflicts": [],
@@ -12120,7 +11928,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
         "z": 166.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2688",
         "allegiance": "alliance",
         "conflicts": [
@@ -12225,7 +12032,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
         "z": -10.40625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2690",
         "allegiance": "independent",
         "conflicts": [],
@@ -12285,7 +12091,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
         "z": 63.84375,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -12345,7 +12150,6 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
         "z": -16.3125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a4",
         "allegiance": "alliance",
         "conflicts": [
@@ -12491,7 +12295,6 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -12551,7 +12354,6 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2670",
         "allegiance": "federation",
         "conflicts": [],
@@ -12606,7 +12408,6 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
         "z": 0,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2677",
         "allegiance": "independent",
         "conflicts": [],
@@ -12651,7 +12452,6 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
         "z": -238.9375,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26b4",
         "allegiance": "federation",
         "conflicts": [],
@@ -12711,7 +12511,6 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
         "z": 116.03125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26bc",
         "allegiance": "pilotsfederation",
         "conflicts": [],
@@ -12771,7 +12570,6 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
         "z": 27.15625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26c3",
         "allegiance": "independent",
         "conflicts": [
@@ -12854,7 +12652,6 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
         "z": -103.25,
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26cb",
         "allegiance": "independent",
         "conflicts": [
@@ -12937,7 +12734,6 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
         "z": 20.09375,
       },
       {
-        "__v": 0,
         "_id": "6b26f23a864ee4e985ee274c",
         "allegiance": "independent",
         "conflicts": [
@@ -13056,7 +12852,6 @@ exports[`GET /api/ebgs/v6/systems > by id 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -13135,7 +12930,6 @@ exports[`GET /api/ebgs/v6/systems > by name 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -13214,7 +13008,6 @@ exports[`GET /api/ebgs/v6/systems > by name, different case 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -13293,7 +13086,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -13353,7 +13145,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2681",
         "allegiance": "empire",
         "conflicts": [],
@@ -13408,7 +13199,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
         "z": 166.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -13468,7 +13258,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
         "z": -16.3125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a4",
         "allegiance": "alliance",
         "conflicts": [
@@ -13595,7 +13384,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
         "z": 61.125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26bc",
         "allegiance": "pilotsfederation",
         "conflicts": [],
@@ -13655,7 +13443,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
         "z": 27.15625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26c3",
         "allegiance": "independent",
         "conflicts": [
@@ -13738,7 +13525,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
         "z": -103.25,
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26cb",
         "allegiance": "independent",
         "conflicts": [
@@ -13821,7 +13607,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
         "z": 20.09375,
       },
       {
-        "__v": 0,
         "_id": "6b26f237864ee4e985ee2710",
         "allegiance": "empire",
         "conflicts": [],
@@ -13881,7 +13666,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
         "z": 84.21875,
       },
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee2761",
         "allegiance": "federation",
         "conflicts": [
@@ -13954,7 +13738,6 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
         "z": -202.0625,
       },
       {
-        "__v": 0,
         "_id": "6b26f23d864ee4e985ee277a",
         "allegiance": "independent",
         "conflicts": [
@@ -14056,7 +13839,6 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -14116,7 +13898,6 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26ac",
         "allegiance": "empire",
         "conflicts": [
@@ -14194,7 +13975,6 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
         "z": -67.9375,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26bc",
         "allegiance": "pilotsfederation",
         "conflicts": [],
@@ -14254,7 +14034,6 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
         "z": 27.15625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26c3",
         "allegiance": "independent",
         "conflicts": [
@@ -14337,7 +14116,6 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
         "z": -103.25,
       },
       {
-        "__v": 0,
         "_id": "6b26f236864ee4e985ee26ee",
         "allegiance": "independent",
         "conflicts": [],
@@ -14377,7 +14155,6 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
         "z": 116.8125,
       },
       {
-        "__v": 0,
         "_id": "6b26f23c864ee4e985ee2761",
         "allegiance": "federation",
         "conflicts": [
@@ -14450,7 +14227,6 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
         "z": -202.0625,
       },
       {
-        "__v": 0,
         "_id": "6b26f23d864ee4e985ee2774",
         "allegiance": "independent",
         "conflicts": [],
@@ -14505,7 +14281,6 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
         "z": 75.5625,
       },
       {
-        "__v": 0,
         "_id": "6b26f23d864ee4e985ee277a",
         "allegiance": "independent",
         "conflicts": [
@@ -14607,7 +14382,6 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267c",
         "allegiance": "independent",
         "conflicts": [
@@ -14675,7 +14449,6 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
         "z": 19825.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2688",
         "allegiance": "alliance",
         "conflicts": [
@@ -14780,7 +14553,6 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
         "z": -10.40625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a4",
         "allegiance": "alliance",
         "conflicts": [
@@ -14907,7 +14679,6 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
         "z": 61.125,
       },
       {
-        "__v": 0,
         "_id": "6b26f236864ee4e985ee2708",
         "allegiance": "independent",
         "conflicts": [
@@ -14990,7 +14761,6 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
         "z": -30.5,
       },
       {
-        "__v": 0,
         "_id": "6b26f23d864ee4e985ee276b",
         "allegiance": "independent",
         "conflicts": [
@@ -15114,7 +14884,6 @@ exports[`GET /api/ebgs/v6/systems > by secondaryEconomy 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -15174,7 +14943,6 @@ exports[`GET /api/ebgs/v6/systems > by secondaryEconomy 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2670",
         "allegiance": "federation",
         "conflicts": [],
@@ -15248,7 +15016,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -15308,7 +15075,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2670",
         "allegiance": "federation",
         "conflicts": [],
@@ -15363,7 +15129,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
         "z": 0,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2677",
         "allegiance": "independent",
         "conflicts": [],
@@ -15408,7 +15173,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
         "z": -238.9375,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2681",
         "allegiance": "empire",
         "conflicts": [],
@@ -15463,7 +15227,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
         "z": 166.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -15523,7 +15286,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
         "z": -16.3125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a0",
         "allegiance": "independent",
         "conflicts": [],
@@ -15563,7 +15325,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
         "z": 20.28125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26ac",
         "allegiance": "empire",
         "conflicts": [
@@ -15641,7 +15402,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
         "z": -67.9375,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26b4",
         "allegiance": "federation",
         "conflicts": [],
@@ -15701,7 +15461,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
         "z": 116.03125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26bc",
         "allegiance": "pilotsfederation",
         "conflicts": [],
@@ -15761,7 +15520,6 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
         "z": 27.15625,
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26d2",
         "allegiance": "federation",
         "conflicts": [
@@ -15880,7 +15638,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265a",
         "allegiance": "independent",
         "conflicts": [],
@@ -15925,7 +15682,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
         "z": 19808.125,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -15985,7 +15741,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2668",
         "allegiance": "independent",
         "conflicts": [],
@@ -16045,7 +15800,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
         "z": 74.46875,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2670",
         "allegiance": "federation",
         "conflicts": [],
@@ -16100,7 +15854,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
         "z": 0,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267c",
         "allegiance": "independent",
         "conflicts": [
@@ -16168,7 +15921,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
         "z": 19825.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2688",
         "allegiance": "alliance",
         "conflicts": [
@@ -16273,7 +16025,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
         "z": -10.40625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2690",
         "allegiance": "independent",
         "conflicts": [],
@@ -16333,7 +16084,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
         "z": 63.84375,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -16393,7 +16143,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
         "z": -16.3125,
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26d9",
         "allegiance": "independent",
         "conflicts": [
@@ -16498,7 +16247,6 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
         "z": -3.46875,
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26e7",
         "allegiance": "alliance",
         "conflicts": [],
@@ -16572,7 +16320,6 @@ exports[`GET /api/ebgs/v6/systems > count 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -16619,7 +16366,6 @@ exports[`GET /api/ebgs/v6/systems > count 1`] = `
         "government": "$government_democracy;",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bccd6",
             "allegiance": "alliance",
             "conflicts": [],
@@ -16705,7 +16451,6 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a4",
         "allegiance": "alliance",
         "conflicts": [
@@ -16782,7 +16527,6 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
         "factions": [
           {
             "faction_details": {
-              "__v": 0,
               "_id": "6b26f234864ee4e985ee26a5",
               "allegiance": "alliance",
               "faction_presence": {
@@ -16836,7 +16580,6 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
           },
           {
             "faction_details": {
-              "__v": 0,
               "_id": "6b26f234864ee4e985ee26a6",
               "allegiance": "alliance",
               "faction_presence": {
@@ -16879,7 +16622,6 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
           },
           {
             "faction_details": {
-              "__v": 0,
               "_id": "6b26f234864ee4e985ee26a7",
               "allegiance": "independent",
               "faction_presence": {
@@ -16932,7 +16674,6 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
           },
           {
             "faction_details": {
-              "__v": 0,
               "_id": "6b26f234864ee4e985ee26a9",
               "allegiance": "independent",
               "faction_presence": {
@@ -16978,7 +16719,6 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
           },
           {
             "faction_details": {
-              "__v": 0,
               "_id": "6b26f234864ee4e985ee26a8",
               "allegiance": "independent",
               "faction_presence": {
@@ -17030,7 +16770,6 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
           },
           {
             "faction_details": {
-              "__v": 0,
               "_id": "6b26f234864ee4e985ee26aa",
               "allegiance": "federation",
               "faction_presence": {
@@ -17087,7 +16826,6 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
           },
           {
             "faction_details": {
-              "__v": 0,
               "_id": "6b26f234864ee4e985ee26ab",
               "allegiance": "alliance",
               "faction_presence": {
@@ -17162,7 +16900,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -17171,7 +16908,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
         "controlling_minor_faction_id": "6b26f233864ee4e985ee2663",
         "faction_history": [
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bcce0",
             "active_states": [],
             "conflicts": [],
@@ -17187,7 +16923,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bcce4",
             "active_states": [],
             "conflicts": [],
@@ -17208,7 +16943,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bccea",
             "active_states": [
               {
@@ -17228,7 +16962,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bccf8",
             "active_states": [],
             "conflicts": [],
@@ -17244,7 +16977,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bccef",
             "active_states": [],
             "conflicts": [],
@@ -17260,7 +16992,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bccf3",
             "active_states": [],
             "conflicts": [],
@@ -17276,7 +17007,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
             "updated_by": "EDDN",
           },
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bccfd",
             "active_states": [],
             "conflicts": [],
@@ -17337,7 +17067,6 @@ exports[`GET /api/ebgs/v6/systems > factionHistory with count 1`] = `
         "government": "$government_democracy;",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bccd6",
             "allegiance": "alliance",
             "conflicts": [],
@@ -17423,7 +17152,6 @@ exports[`GET /api/ebgs/v6/systems > history window 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -17470,7 +17198,6 @@ exports[`GET /api/ebgs/v6/systems > history window 1`] = `
         "government": "$government_democracy;",
         "history": [
           {
-            "__v": 0,
             "_id": "6b26f2336a7c9c7dea7bccd6",
             "allegiance": "alliance",
             "conflicts": [],
@@ -17556,7 +17283,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f232864ee4e985ee265a",
         "allegiance": "independent",
         "conflicts": [],
@@ -17601,7 +17327,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
         "z": 19808.125,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -17661,7 +17386,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee267c",
         "allegiance": "independent",
         "conflicts": [
@@ -17729,7 +17453,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
         "z": 19825.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2681",
         "allegiance": "empire",
         "conflicts": [],
@@ -17784,7 +17507,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
         "z": 166.90625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2688",
         "allegiance": "alliance",
         "conflicts": [
@@ -17889,7 +17611,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
         "z": -10.40625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -17949,7 +17670,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
         "z": -16.3125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a4",
         "allegiance": "alliance",
         "conflicts": [
@@ -18076,7 +17796,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
         "z": 61.125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26b4",
         "allegiance": "federation",
         "conflicts": [],
@@ -18136,7 +17855,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
         "z": 116.03125,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26c3",
         "allegiance": "independent",
         "conflicts": [
@@ -18219,7 +17937,6 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
         "z": -103.25,
       },
       {
-        "__v": 0,
         "_id": "6b26f235864ee4e985ee26cb",
         "allegiance": "independent",
         "conflicts": [
@@ -18331,7 +18048,6 @@ exports[`GET /api/ebgs/v6/systems > minimal 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "controlling_minor_faction": "alioth independents",
@@ -18382,7 +18098,6 @@ exports[`GET /api/ebgs/v6/systems > near a reference system 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -18443,7 +18158,6 @@ exports[`GET /api/ebgs/v6/systems > near a reference system 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -18523,7 +18237,6 @@ exports[`GET /api/ebgs/v6/systems > near a reference system id 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -18584,7 +18297,6 @@ exports[`GET /api/ebgs/v6/systems > near a reference system id 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -18722,7 +18434,6 @@ exports[`GET /api/ebgs/v6/systems > shell 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -18812,7 +18523,6 @@ exports[`GET /api/ebgs/v6/systems > sphere 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f233864ee4e985ee2660",
         "allegiance": "alliance",
         "conflicts": [],
@@ -18873,7 +18583,6 @@ exports[`GET /api/ebgs/v6/systems > sphere 1`] = `
         "z": -20.65625,
       },
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee2698",
         "allegiance": "alliance",
         "conflicts": [],
@@ -18953,7 +18662,6 @@ exports[`GET /api/ebgs/v6/systems > with conflict 1`] = `
   "body": {
     "docs": [
       {
-        "__v": 0,
         "_id": "6b26f234864ee4e985ee26a4",
         "allegiance": "alliance",
         "conflicts": [

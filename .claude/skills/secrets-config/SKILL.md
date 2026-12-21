@@ -8,7 +8,7 @@ description: Add, rename, rotate or remove a secret or config setting for any El
 ## Target design
 
 1. Each service loads config **once**, from `process.env`, in `config.(js|ts)`. The config is validated with a schema (zod), and the process exits at startup with a clear message naming any missing or invalid key (never its value). No other module reads `process.env` or `require('./secrets')`.
-2. Variable names are `UPPER_SNAKE`, prefixed by area: `MONGO_URL`, `MONGO_USER`, `MONGO_PASSWORD`, `REDIS_URL`, `SESSION_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `BUGSNAG_API_KEY`, `GUILD_BOT_URL`, etc. Booleans are `true`/`false` strings, parsed by the schema.
+2. Variable names are `UPPER_SNAKE`, prefixed by area: `POSTGRES_URL`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `REDIS_URL`, `SESSION_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `BUGSNAG_API_KEY`, `GUILD_BOT_URL`, etc. Booleans are `true`/`false` strings, parsed by the schema.
 3. Secrets and plain config share one schema but are marked differently. Plain config (ports, hosts) can have defaults. Secrets never do.
 4. Sources, by stage:
    - **Local dev, now:** a gitignored `.env` at the repo root (`chmod 600`), loaded by `node --env-file=.env`. That's built into Node, so there's no dotenv dependency. A tracked `.env.example` lists every key with placeholder values and a one-line comment.
@@ -28,7 +28,7 @@ description: Add, rename, rotate or remove a secret or config setting for any El
 
 ## Migrating a service off `secrets.js`
 
-Map the old keys to the new names (`elite_bgs_db_url` → `MONGO_URL`, `bugsnag_use` → `BUGSNAG_ENABLED`, `redis_*` → `REDIS_URL` + `REDIS_CACHE_TTL`, ...). Replace every `require('./secrets')` with the config module, delete the `secrets.js` documentation for that service, and keep `.gitignore` entries for `secrets.*` and `.env*` (except `.env.example`). Then `grep -rn "secrets')" <service>` must return nothing.
+Map the old keys to the new names (`elite_bgs_db_url` → `POSTGRES_URL` (once `MONGO_URL`), `bugsnag_use` → `BUGSNAG_ENABLED`, `redis_*` → `REDIS_URL` + `REDIS_CACHE_TTL`, ...). Replace every `require('./secrets')` with the config module, delete the `secrets.js` documentation for that service, and keep `.gitignore` entries for `secrets.*` and `.env*` (except `.env.example`). Then `grep -rn "secrets')" <service>` must return nothing.
 
 ## Hygiene checks (run after any change here)
 

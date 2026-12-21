@@ -24,13 +24,16 @@
 //    (so history has more than one entry), some single-visit ones, and docked
 //    messages for stations in those systems. uploaderID is removed.
 //    -> test/fixtures/eddn/bgs-sample.ndjson
-// 2. Replays that slice through the real eddn_listener code into the throwaway
-//    database elite_bgs_fixtures, plus recent ticks from tick.edcd.io.
-// 3. Exports the resulting collections as Extended JSON.
-//    -> test/fixtures/db/<collection>.json
+// 2. Replays that slice through the real eddn_listener code into the throwaway schema
+//    fixtures (dropped and recreated), plus recent ticks from tick.edcd.io.
+// 3. Exports the resulting tables as JSON.
+//    -> test/fixtures/db/<table>.json
 //
-// Uses MONGO_URL/MONGO_USER/MONGO_PASSWORD from the environment or .env, with the
-// database name replaced by elite_bgs_fixtures. Never point this at production.
+// Uses POSTGRES_URL/POSTGRES_USER/POSTGRES_PASSWORD from the environment or .env, with the
+// schema set to fixtures: the database's own tables are not touched.
+//
+// The rebuilt fixtures get new record ids, so the backend's API snapshots change with them
+// (npx vitest run -u in backend/, after checking the differences are only ids and data).
 
 const fs = require('fs')
 const path = require('path')
@@ -42,9 +45,8 @@ const { pathToFileURL } = require('url')
 const root = path.join(__dirname, '..', '..')
 const listenerDir = path.join(root, 'eddn_listener')
 const { loadEnv } = require(path.join(root, 'shared', 'load-env'))
-const { toExtendedJson } = require('./ejson')
 
-const FIXTURE_DB = 'elite_bgs_fixtures'
+const FIXTURE_SCHEMA = 'fixtures'
 const JOURNAL_SCHEMA = 'https://eddn.edcd.io/schemas/journal/1'
 const JUMP_EVENTS = new Set(['FSDJump', 'Location', 'CarrierJump'])
 
@@ -104,35 +106,30 @@ async function main() {
   fs.writeFileSync(sampleFile, slice.map((m) => JSON.stringify(m)).join('\n') + '\n')
   console.log(`Selected ${slice.length} of ${capture.length} journal messages -> ${path.relative(root, sampleFile)}`)
 
-  // Point the listener at the fixture database before any of its modules load config.
+  // Point the listener at the fixture schema before any of its modules load config.
   loadEnv(listenerDir)
-  const url = new URL(process.env.MONGO_URL)
-  url.pathname = `/${FIXTURE_DB}`
-  process.env.MONGO_URL = url.toString()
+  process.env.POSTGRES_SCHEMA = FIXTURE_SCHEMA
   process.env.BUGSNAG_ENABLED = 'false'
 
-  // The listener is TypeScript run directly by Node (ES modules): load it with import()
+  // @elitebgs/db and the listener are TypeScript run directly by Node (ES modules): load
+  // them with import()
+  const { databaseSettings, postgresEnv } = await import('@elitebgs/db')
+  const { dumpRows, freshSchema, writeFixtureRows } = await import('@elitebgs/db/testing')
+  const { z } = await import('zod')
+  const env = z.object(postgresEnv).parse(process.env)
+  const setup = await freshSchema({ ...databaseSettings(env, 'elitebgs-fixtures'), schema: FIXTURE_SCHEMA })
+  // Migration 0002 seeds the configs row; accept every tool at any version
+  await setup.db
+    .updateTable('configs')
+    .set({ version_software: '[]', whitelisted_software: ['.*'] })
+    .execute()
+
   const listener = (file) => import(pathToFileURL(path.join(listenerDir, 'src', file)).href)
-  const mongoose = require(path.join(listenerDir, 'node_modules', 'mongoose'))
   const { connectDb, closeDb } = await listener('db.ts')
-  await connectDb()
-  const db = mongoose.connection.db
-  if (!db) throw new Error('Could not connect to MongoDB')
-  if (db.databaseName !== FIXTURE_DB) throw new Error(`Refusing to run against ${db.databaseName}`)
-  for (const { name } of await db.listCollections().toArray()) await db.collection(name).drop()
-  await db.collection('configs').insertOne({
-    time_offset: 60000,
-    guild_id: '',
-    admin_channel_id: '',
-    user_role_id: '',
-    blacklisted_software: [],
-    version_software: [],
-    // The listener rejects everything when this list is empty; '.*' allows every tool.
-    whitelisted_software: ['.*'],
-  })
+  if (!(await connectDb())) throw new Error('Could not use the fixtures schema')
 
   const { Journal } = await listener('journal.ts')
-  // The same clock as test/replay.test.ts: one hour after the newest message
+  // The same clock as eddn_listener/test/replay.test.ts: one hour after the newest message
   const newest = Math.max(...slice.map((m) => Date.parse(m.message.timestamp)))
   const journal = new Journal({ now: () => newest + 60 * 60 * 1000 })
 
@@ -142,23 +139,20 @@ async function main() {
 
   const response = await fetch('https://tick.edcd.io/api/ticks')
   const allTicks = await response.json()
+  // updated_at is the tick time, as when the fixtures were first made: the tests take the
+  // newest updated_at in the fixtures as the time they run at
   const ticks = allTicks
     .slice(-Number(args.ticks))
     .map((t) => ({ time: new Date(t.TIME), updated_at: new Date(t.TIME) }))
-  // The tickTimesV4 model (models/tick_times_v5.js) maps to the ticktimesv4 collection.
-  await db.collection('ticktimesv4').insertMany(ticks)
+  await setup.db.insertInto('ticks').values(ticks).execute()
 
   const outDir = path.join(root, 'test', 'fixtures', 'db')
   fs.rmSync(outDir, { recursive: true, force: true })
-  fs.mkdirSync(outDir, { recursive: true })
-  const collections = (await db.listCollections().toArray()).map((c) => c.name).sort()
-  for (const name of collections) {
-    const docs = await db.collection(name).find({}).sort({ _id: 1 }).toArray()
-    fs.writeFileSync(path.join(outDir, `${name}.json`), JSON.stringify(docs.map(toExtendedJson), null, 1) + '\n')
-    console.log(`  ${name}: ${docs.length}`)
-  }
+  const counts = writeFixtureRows(outDir, await dumpRows(setup.pool))
+  for (const [table, count] of Object.entries(counts)) console.log(`  ${table}: ${count}`)
 
-  await mongoose.connection.close()
+  await closeDb()
+  await setup.close()
 }
 
 main().catch((err) => {

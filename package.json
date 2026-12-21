@@ -2,22 +2,37 @@
     "name": "elitebgs",
     "version": "9.0.0",
     "license": "Apache-2.0",
+    "private": true,
+    "workspaces": [
+        "packages/*",
+        "backend",
+        "eddn_listener",
+        "tick_listener",
+        "guild_bot",
+        "dev_proxy",
+        "frontend",
+        "openapi",
+        "tools/eddn-capture",
+        "tools/mongo-to-postgres"
+    ],
     "scripts": {
         "start:dev": "run-p start:dev:backend start:dev:eddn_listener start:dev:frontend start:dev:guild_bot start:dev:tick_listener",
-        "start:dev:backend": "npm run startdev --prefix backend",
-        "start:dev:eddn_listener": "npm run startdev --prefix eddn_listener",
-        "start:dev:frontend": "npm run startdev --prefix frontend",
-        "start:dev:guild_bot": "npm run startdev --prefix guild_bot",
-        "start:dev:tick_listener": "npm run startdev --prefix tick_listener",
-        "lint:fix": "run-p lint:fix:backend lint:fix:eddn_listener lint:fix:frontend lint:fix:guild_bot lint:fix:tick_listener",
-        "lint:fix:backend": "npm run lint:fix --prefix backend",
-        "lint:fix:eddn_listener": "npm run lint:fix --prefix eddn_listener",
-        "lint:fix:frontend": "npm run lint:fix --prefix frontend",
-        "lint:fix:guild_bot": "npm run lint:fix --prefix guild_bot",
-        "lint:fix:tick_listener": "npm run lint:fix --prefix tick_listener"
+        "start:dev:backend": "npm run startdev -w backend",
+        "start:dev:eddn_listener": "npm run startdev -w eddn_listener",
+        "start:dev:frontend": "npm run startdev -w frontend",
+        "start:dev:guild_bot": "npm run startdev -w guild_bot",
+        "start:dev:tick_listener": "npm run startdev -w tick_listener",
+        "lint": "npm run lint --workspaces --if-present",
+        "lint:fix": "npm run lint:fix --workspaces --if-present",
+        "format:check": "npm run format:check --workspaces --if-present",
+        "typecheck": "npm run typecheck --workspaces --if-present",
+        "db:migrate": "npm run migrate -w packages/db",
+        "db:status": "npm run status -w packages/db"
     },
-    "private": true,
     "devDependencies": {
         "npm-run-all": "^4.1.5"
+    },
+    "engines": {
+        "node": ">=26"
     }
 }

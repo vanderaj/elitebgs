@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-// Entry point: connect to MongoDB, log in to Discord, and serve /new-member and /health.
+// Entry point: check the database, log in to Discord, and serve /new-member and /health.
 
 import { createServer } from 'node:http'
 

@@ -15,24 +15,13 @@
  */
 
 // The bot's only database access: it reads the Discord settings and the website's users, and
-// writes nothing. The backend owns both collections and their indexes.
+// writes nothing.
 
-import mongoose from 'mongoose'
+import { getConfig } from '@elitebgs/db'
 
-const configSchema = new mongoose.Schema(
-  {
-    guild_id: String,
-    admin_channel_id: String,
-    user_role_id: String,
-  },
-  { autoIndex: false },
-)
-const ConfigModel = mongoose.model('configs', configSchema)
+import { db } from '../db.ts'
 
-const userSchema = new mongoose.Schema({ id: String }, { autoIndex: false })
-const UserModel = mongoose.model('ebgsUsers', userSchema)
-
-/** The bot's settings from the configs document. */
+/** The bot's settings from the configs row. */
 export interface DiscordSettings {
   guildId: string
   adminChannelId: string
@@ -42,17 +31,18 @@ export interface DiscordSettings {
 
 /** The Discord settings, or null when the guild or the admin channel isn't set. */
 export async function getDiscordSettings(): Promise<DiscordSettings | null> {
-  const settings = await ConfigModel.findOne({}).lean()
-  if (!settings?.guild_id || !settings.admin_channel_id) return null
+  const settings = await getConfig(db)
+  if (!settings.guild_id || !settings.admin_channel_id) return null
   return {
     guildId: settings.guild_id,
     adminChannelId: settings.admin_channel_id,
     // An empty role id, like a missing one, means no role
-    userRoleId: settings.user_role_id === '' ? null : (settings.user_role_id ?? null),
+    userRoleId: settings.user_role_id === '' ? null : settings.user_role_id,
   }
 }
 
 /** Whether a Discord user has signed up on the website. */
 export async function isRegisteredUser(discordId: string): Promise<boolean> {
-  return (await UserModel.exists({ id: discordId })) !== null
+  const user = await db.selectFrom('users').select('_id').where('id', '=', discordId).executeTakeFirst()
+  return user !== undefined
 }

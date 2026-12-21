@@ -16,19 +16,25 @@
 
 // Station queries for the public API.
 
-import lodash from 'lodash'
+import { sql, type Expression, type ExpressionBuilder, type SqlBool } from 'kysely'
 
-import { StationModel } from './models.ts'
+import type { Database } from '@elitebgs/db'
+
+import { db } from '../db.ts'
 import {
   type ApiDoc,
   type ApiPage,
   type HistoryWindow,
-  aggregateOptions,
-  byTime,
-  oneOrMany,
-  paginate,
-  toObjectId,
-} from './mongo.ts'
+  groupBy,
+  matchNothing,
+  PAGE_SIZE,
+  pageNumber,
+  pageOf,
+  servicesOf,
+  startsWith,
+  toDoc,
+  validIds,
+} from './pg.ts'
 
 /** Lists match any of their values; names and symbols lowercase. Undefined means no filter. */
 export interface StationFilter {
@@ -45,60 +51,90 @@ export interface StationFilter {
   states?: string[] | undefined
 }
 
-function stationQuery(filter: StationFilter): Record<string, unknown> {
-  const query: Record<string, unknown> = {}
-  if (filter.ids) query._id = oneOrMany(filter.ids.map(toObjectId))
-  if (filter.names) query.name_lower = oneOrMany(filter.names)
-  if (filter.types) query.type = oneOrMany(filter.types)
-  if (filter.systems) query.system_lower = oneOrMany(filter.systems)
-  if (filter.systemIds) query.system_id = oneOrMany(filter.systemIds.map(toObjectId))
-  if (filter.economies) query.economy = oneOrMany(filter.economies)
-  if (filter.allegiances) query.allegiance = oneOrMany(filter.allegiances)
-  if (filter.governments) query.government = oneOrMany(filter.governments)
-  if (filter.states) query.state = oneOrMany(filter.states)
-  if (filter.nameBeginsWith !== undefined) {
-    query.name_lower = { $regex: new RegExp(`^${lodash.escapeRegExp(filter.nameBeginsWith)}`) }
+function conditions(filter: StationFilter) {
+  return (eb: ExpressionBuilder<Database, 'stations'>) => {
+    const and: Expression<SqlBool>[] = []
+    if (filter.ids) {
+      const ids = validIds(filter.ids)
+      and.push(ids.length > 0 ? eb('_id', 'in', ids) : matchNothing)
+    }
+    // A prefix replaces the exact names (as it always has)
+    if (filter.nameBeginsWith !== undefined) and.push(eb('name_lower', 'like', startsWith(filter.nameBeginsWith)))
+    else if (filter.names) and.push(eb('name_lower', 'in', filter.names))
+    if (filter.types) and.push(eb('type', 'in', filter.types))
+    if (filter.systems) and.push(eb('system_lower', 'in', filter.systems))
+    if (filter.systemIds) {
+      const ids = validIds(filter.systemIds)
+      and.push(ids.length > 0 ? eb('system_id', 'in', ids) : matchNothing)
+    }
+    if (filter.economies) and.push(eb('economy', 'in', filter.economies))
+    if (filter.allegiances) and.push(eb('allegiance', 'in', filter.allegiances))
+    if (filter.governments) and.push(eb('government', 'in', filter.governments))
+    if (filter.states) and.push(eb('state', 'in', filter.states))
+    return eb.and(and)
   }
-  return query
+}
+
+/** Station history for these stations, as the API returns it (without station_id), by station. */
+async function stationHistory(stationIds: string[], history: HistoryWindow): Promise<Map<string, ApiDoc[]>> {
+  const numbered = db
+    .selectFrom('station_history')
+    .selectAll()
+    .select(
+      'count' in history
+        ? // newest first, so count returns the latest entries
+          sql<number>`row_number() over (partition by station_id order by updated_at desc, _id desc)`.as('n')
+        : // oldest first, _id breaking ties
+          sql<number>`row_number() over (partition by station_id order by updated_at, _id)`.as('n'),
+    )
+    .where('station_id', 'in', stationIds)
+  let query = db.selectFrom(
+    ('count' in history
+      ? numbered
+      : numbered.where('updated_at', '>=', history.from).where('updated_at', '<=', history.to)
+    ).as('h'),
+  )
+  if ('count' in history) query = query.where('h.n', '<=', history.count)
+  const rows = await query.selectAll().orderBy('h.station_id').orderBy('h.n').execute()
+  return new Map(
+    [...groupBy(rows, (row) => row.station_id)].map(([id, list]) => [
+      id,
+      list.map((row) => ({ ...toDoc(row, { drop: ['station_id', 'n'] }), services: servicesOf(row.services) })),
+    ]),
+  )
 }
 
 /** One page of stations, with their history when asked for. */
 export async function findStationsPage(
   filter: StationFilter,
-  { history, page }: { history: HistoryWindow | null; page: number | string },
+  { history, page: requestedPage }: { history: HistoryWindow | null; page: number | string },
 ): Promise<ApiPage> {
-  const query = stationQuery(filter)
-  const aggregate = StationModel.aggregate<ApiDoc>().option(aggregateOptions)
-  aggregate.match(query)
-  const countAggregate = StationModel.aggregate<ApiDoc>().option(aggregateOptions)
-  countAggregate.match(query)
-
-  if (history) {
-    const matchConditions: unknown[] = [{ $eq: ['$station_id', '$$id'] }]
-    const dropIds = { $project: { station_id: 0, station_name: 0, station_name_lower: 0 } }
-    if ('count' in history) {
-      aggregate.lookup({
-        from: 'ebgshistorystationv5',
-        as: 'history',
-        let: { id: '$_id' },
-        pipeline: [
-          { $match: { $expr: { $and: matchConditions } } },
-          dropIds,
-          // newest first, so count returns the latest entries
-          { $sort: { updated_at: -1 } },
-          { $limit: history.count },
-        ],
-      })
-    } else {
-      matchConditions.push({ $gte: ['$updated_at', history.from] }, { $lte: ['$updated_at', history.to] })
-      aggregate.lookup({
-        from: 'ebgshistorystationv5',
-        as: 'history',
-        let: { id: '$_id' },
-        pipeline: [{ $match: { $expr: { $and: matchConditions } } }, dropIds, byTime],
-      })
-    }
-  }
-
-  return paginate(StationModel, aggregate, countAggregate, page)
+  const page = pageNumber(requestedPage)
+  const where = conditions(filter)
+  const counted = await db
+    .selectFrom('stations')
+    .select((eb) => eb.fn.countAll<string>().as('total'))
+    .where(where)
+    .executeTakeFirst()
+  const stations = await db
+    .selectFrom('stations')
+    .selectAll()
+    .where(where)
+    .orderBy('_id')
+    .limit(PAGE_SIZE)
+    .offset((page - 1) * PAGE_SIZE)
+    .execute()
+  const histories =
+    history && stations.length > 0
+      ? await stationHistory(
+          stations.map((station) => station._id),
+          history,
+        )
+      : null
+  const docs = stations.map((station) => {
+    const doc: ApiDoc = { ...toDoc(station), services: servicesOf(station.services) }
+    if (histories) doc.history = histories.get(station._id) ?? []
+    return doc
+  })
+  return pageOf(docs, Number(counted?.total ?? 0), page)
 }

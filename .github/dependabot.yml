@@ -4,16 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  # npm updates are grouped per package. Majors are left to the Phase 1 upgrade work.
+  # npm updates for every workspace come from the root lockfile. Majors are left to
+  # deliberate upgrade work (the dep-upgrade skill).
   - package-ecosystem: npm
-    directories:
-      - /backend
-      - /eddn_listener
-      - /frontend
-      - /guild_bot
-      - /tick_listener
-      - /dev_proxy
-      - /tools/eddn-capture
+    directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 10

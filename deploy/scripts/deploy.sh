@@ -5,14 +5,15 @@
 # Install a release tarball from build-release.sh and switch to it. Run as root on the
 # host. On a failed health check it switches back to the previous release.
 #
-#   deploy.sh [--migrate NAME]... [--keep N] [--url https://example.org/] TARBALL
+#   deploy.sh [--keep N] [--url https://example.org/] TARBALL
 #
-#   --migrate NAME  run backend/migrations/NAME.ts from the new release, as the
-#                   elitebgs user with the backend's credentials, before switching
-#                   (repeatable; in the order given). Migrations are not tracked: name
-#                   only the ones the release notes ask for.
 #   --keep N        releases to keep, counting the current one (default 5)
 #   --url URL       also check the site's front page through nginx
+#
+# Before switching it applies the new release's pending schema migrations
+# (packages/db/migrations; the database records which have run), as the elitebgs user
+# with the backend's credentials. A failed migration stops the deploy with the old
+# release still live, and leaves the database as it was (each runs in a transaction).
 
 set -eu
 
@@ -21,13 +22,11 @@ here=$(dirname "$(readlink -f "$0")")
 
 keep=5
 url=
-migrations=
 while [ $# -gt 0 ]; do
     case "$1" in
-        --migrate) migrations="$migrations $2"; shift 2 ;;
         --keep) keep=$2; shift 2 ;;
         --url) url=$2; shift 2 ;;
-        -h | --help) sed -n '5,17p' "$0"; exit 0 ;;
+        -h | --help) sed -n '5,15p' "$0"; exit 0 ;;
         -*) echo "deploy: unknown option $1" >&2; exit 2 ;;
         *) break ;;
     esac
@@ -59,21 +58,15 @@ else
     echo "unpacked $release"
 fi
 
-for name in $migrations; do
-    case "$name" in
-        *[!A-Za-z0-9._-]*) echo "deploy: bad migration name $name" >&2; exit 2 ;;
-    esac
-    [ -f "$target/backend/migrations/$name.ts" ] || { echo "deploy: no migration $name" >&2; exit 1; }
-    echo "migration $name"
-    systemd-run --quiet --wait --pipe --collect \
-        --unit="elitebgs-migrate-$(date +%s)" \
-        --uid=elitebgs --gid=elitebgs \
-        --working-directory="$target/backend" \
-        -p LoadCredential=secrets.env:/etc/elitebgs/credentials/backend.env \
-        -p EnvironmentFile=-/etc/elitebgs/backend.env \
-        -E NODE_ENV=production -E ELITEBGS_SKIP_DOTENV=true \
-        /usr/bin/node "migrations/$name.ts"
-done
+echo "schema migrations"
+systemd-run --quiet --wait --pipe --collect \
+    --unit="elitebgs-migrate-$(date +%s)" \
+    --uid=elitebgs --gid=elitebgs \
+    --working-directory="$target/packages/db" \
+    -p LoadCredential=secrets.env:/etc/elitebgs/credentials/backend.env \
+    -p EnvironmentFile=-/etc/elitebgs/backend.env \
+    -E NODE_ENV=production -E ELITEBGS_SKIP_DOTENV=true \
+    /usr/bin/node src/cli.ts migrate
 
 previous=$(current_release)
 switch_to "$release"

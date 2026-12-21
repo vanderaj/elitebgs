@@ -1,46 +1,45 @@
 ---
 name: dev-stack
-description: Start, stop, seed, reset or check the local Elite BGS development stack on Fedora 44 (WSL), with MongoDB and Redis in Docker and the Node services in dev mode. Use when asked to run the app locally, bring up Mongo/Redis, seed the configs document, smoke-test services, or when a test or task needs a live database.
+description: Start, stop, seed, reset or check the local Elite BGS development stack on Fedora 44 (WSL), with PostgreSQL and Redis in containers and the Node services in dev mode. Use when asked to run the app locally, bring up PostgreSQL/Redis, apply migrations, edit the configs row, smoke-test services, or when a test or task needs a live database.
 ---
 
 # Local dev stack (Fedora 44 on WSL2)
 
-MongoDB and Redis run in containers via **Docker Desktop** (`docker` is on PATH from Windows). Nothing is installed natively. The Node services run on the host.
+PostgreSQL and Redis run in containers (`dev/compose.yaml`), with Docker Desktop or Podman (`podman-compose`, or `podman run` with the same settings when no compose works). Nothing is installed natively. The Node services run on the host.
 
 ## Containers
 
-The stack is defined in `dev/compose.yaml` at the repo root. If it doesn't exist yet, create it:
-
-- `mongo`: the **same major version as production** (`docs/ops/versions.md`: MongoDB 9.0). Bound to `127.0.0.1:27017` with a named volume `elitebgs-mongo`.
-- `redis` (or `valkey`, matching production): bound to `127.0.0.1:6379` with `--requirepass` taken from `.env`.
+- `postgres`: the **same major version as production** (`docs/ops/versions.md`: PostgreSQL 19). Bound to `127.0.0.1:${POSTGRES_PORT:-5432}` with the named volume `postgres-data` (mounted at `/var/lib/postgresql`). `dev/postgres-init/01-app-role.sh` creates the application role (`POSTGRES_APP_USER`) that owns `elite_bgs` and its `public` schema, on a fresh volume only. On this machine 5432 may be taken by a Windows PostgreSQL: set `POSTGRES_PORT` and the port in `POSTGRES_URL`.
+- `redis`: bound to `127.0.0.1:6379` with `--requirepass` from `.env`.
+- `mongo` (profile `migrate`): an unauthenticated, tmpfs MongoDB 9.0, only for the migration tool's tests. Start it with `--profile migrate`.
 - Always bind to `127.0.0.1`, never `0.0.0.0`. WSL2 can forward ports to the LAN.
-- Mongo credentials come from `.env` (`MONGO_INITDB_ROOT_USERNAME`, `..._PASSWORD`) plus an app user created by an init script in `dev/mongo-init/`. Even in dev, run with auth enabled, so auth bugs show up locally.
 
 ```bash
-docker compose -f dev/compose.yaml --env-file .env up -d
+docker compose -f dev/compose.yaml --env-file .env up -d --wait
 docker compose -f dev/compose.yaml ps
-docker compose -f dev/compose.yaml logs -f mongo
+docker compose -f dev/compose.yaml logs -f postgres
 docker compose -f dev/compose.yaml down          # keep data
 docker compose -f dev/compose.yaml down -v       # wipe data: confirm with the user first
 ```
 
-## Seeding
-
-`eddn_listener` needs one document in `elite_bgs.configs` (schema in `CONTRIBUTING.md`). Seed it idempotently with `dev/seed/configs.json` and:
+## Schema and settings
 
 ```bash
-docker compose -f dev/compose.yaml exec -T mongo mongosh -u "$MONGO_APP_USER" -p "$MONGO_APP_PASSWORD" --authenticationDatabase elite_bgs elite_bgs --eval '...upsert...'
+npm run db:migrate        # from the repo root: tables plus the default configs row
+npm run db:status         # pending migrations, if any
+docker compose -f dev/compose.yaml --env-file .env exec postgres sh -c 'psql -U "$POSTGRES_USER" elite_bgs'
 ```
 
-For API tests and UI work, a small fixture dataset (a few systems, factions, stations with history, ticks) lives in `dev/seed/fixtures/`. Load it with the seed script and never point it at a remote host.
+`eddn_listener` reads the one `configs` row (columns in `CONTRIBUTING.md`); change it with SQL. Tests never use the development tables: each package recreates its own schema (`test_backend`, `test_eddn_listener`, ...) and loads `test/fixtures/db`. For real data, seed from Spansh (`docs/ops/seeding.md`) or copy an old MongoDB database with `tools/mongo-to-postgres`.
 
 ## Services
 
-Until the secrets migration is complete, services read `secrets.js`. Afterwards they read `.env`. See the `secrets-config` skill. Then:
+Services read `.env` (see the `secrets-config` skill). Then:
 
 ```bash
+npm ci                            # once, from the root (npm workspaces)
 npm run start:dev                 # all core services
-npm start --prefix dev_proxy      # browse http://localhost:3010
+npm start -w dev_proxy            # browse http://localhost:3010
 ```
 
 `eddn_listener` connects to the **live EDDN firehose** and writes real data. For isolated work, start only the services you need.
@@ -49,9 +48,10 @@ npm start --prefix dev_proxy      # browse http://localhost:3010
 
 After bringing things up, check:
 
+- `curl -s localhost:3011/health` returns `{"database":"up",...}`
 - `curl -s localhost:3011/api/ebgs/v6/ticks | head` returns JSON
 - `curl -sI localhost:3010/` returns 200 from the frontend
-- backend logs show Redis connected (if enabled) and no Mongo auth errors
+- the services' logs show `Connected to postgres://...` and no "needs migrating" errors
 
 Report what is running, its ports, and anything that failed, with the log lines.
 

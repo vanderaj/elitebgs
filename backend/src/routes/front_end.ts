@@ -17,14 +17,16 @@
 import express, { type RequestHandler } from 'express'
 import lodash from 'lodash'
 
-import { listUsersPage, updateUserFields } from '../data/users.ts'
+import { isObjectId } from '@elitebgs/db'
+
+import { ACCESS, listUsersPage, updateUserFields, type UserFields } from '../data/users.ts'
 
 const adminAccess = 'ADMIN'
 
 export const router = express.Router()
 
 // Fields an administrator may change on a user record. Anything else in the request is ignored.
-const editableUserFields = ['username', 'discriminator', 'avatar', 'access', 'factions', 'systems', 'stations']
+const editableUserFields = ['username', 'discriminator', 'avatar', 'access', 'factions', 'systems', 'stations'] as const
 
 const requireAdmin: RequestHandler = (req, res, next) => {
   if (!req.user) {
@@ -71,14 +73,18 @@ function validateUser(user: Record<string, unknown>): boolean {
   if (!isString(user.username) || !isString(user.discriminator) || !isString(user.access)) {
     return false
   }
+  if (!(ACCESS as readonly string[]).includes(user.access)) return false
   for (const list of ['factions', 'systems', 'stations']) {
     const items = user[list]
     if (items === undefined || items === null) continue
     if (!Array.isArray(items)) return false
     const valid = items.every((item: unknown) => {
       if (!item || typeof item !== 'object') return false
-      const { name, name_lower } = item as Record<string, unknown>
-      return isString(name) && isString(name_lower) && name.toLowerCase() === name_lower
+      const { id, name, name_lower } = item as Record<string, unknown>
+      // The id names a faction, system or station record
+      return (
+        isString(id) && isObjectId(id) && isString(name) && isString(name_lower) && name.toLowerCase() === name_lower
+      )
     })
     if (!valid) return false
   }
@@ -93,11 +99,18 @@ router.put('/users', requireAdmin, async (req, res, next) => {
       return
     }
     const set: Record<string, unknown> = {}
-    const unset: string[] = []
+    const unset: (keyof UserFields)[] = []
     for (const field of editableUserFields) {
       if (!Object.hasOwn(body, field)) continue
       if (body[field] === null) {
         unset.push(field)
+      } else if (field === 'factions' || field === 'systems' || field === 'stations') {
+        // Only the fields a monitored item has, with the id in its stored form
+        set[field] = (body[field] as Record<string, string>[]).map(({ id, name, name_lower }) => ({
+          id: id?.toLowerCase(),
+          name,
+          name_lower,
+        }))
       } else {
         set[field] = body[field]
       }
