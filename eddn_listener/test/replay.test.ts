@@ -284,6 +284,60 @@ describe("a faction's allegiance and government", () => {
   })
 })
 
+describe('factions listed with 0 influence', () => {
+  it('are left out unless they control the system (#234)', async () => {
+    const newest = Math.max(...sample.map((m) => Date.parse(m.message.timestamp)))
+    const jump = sample.find(
+      (m) =>
+        JUMP_EVENTS.has(m.message.event) &&
+        (m.message.Factions?.length ?? 0) >= 2 &&
+        !(Array.isArray(m.message.Conflicts) && m.message.Conflicts.length > 0),
+    )
+    if (!jump?.message.Factions)
+      throw new Error('The sample has no jump without conflicts into a system with two factions')
+    const factions = jump.message.Factions
+    const journal = new journalModule.Journal({ now: () => newest + 3 * 60 * 60 * 1000 })
+    const presenceIn = (system: string) =>
+      db
+        .selectFrom('faction_presence as p')
+        .innerJoin('factions as f', 'f._id', 'p.faction_id')
+        .select(['f.name', 'p.influence'])
+        .where('p.system_name_lower', '=', system)
+        .orderBy('f.name')
+        .execute()
+
+    // A leftover listed at 0 beside the system's real factions
+    const extra = { ...factions[0], Name: 'Zero Influence Leftover', Influence: 0 }
+    await journal.trackSystem(
+      {
+        ...jump.message,
+        StarSystem: 'Zero Influence Test System',
+        SystemAddress: 8,
+        timestamp: new Date(newest + 60 * 60 * 1000).toISOString(),
+        Factions: [...factions, extra],
+      },
+      jump.header,
+    )
+    const stored = await presenceIn('zero influence test system')
+    expect(stored.map((p) => p.name)).not.toContain('Zero Influence Leftover')
+    expect(stored).toHaveLength(factions.length)
+
+    // A controlling faction at 0 (a new colony) stays
+    const controlling = jump.message.SystemFaction?.Name ?? ''
+    await journal.trackSystem(
+      {
+        ...jump.message,
+        StarSystem: 'Zero Influence Colony',
+        SystemAddress: 9,
+        timestamp: new Date(newest + 60 * 60 * 1000).toISOString(),
+        Factions: factions.map((f) => (f.Name === controlling ? { ...f, Influence: 0 } : f)),
+      },
+      jump.header,
+    )
+    expect(await presenceIn('zero influence colony')).toContainEqual({ name: controlling, influence: 0 })
+  })
+})
+
 describe('message filter', () => {
   const jump = sample.find((m) => m.message.event === 'FSDJump') as SampleMessage & {
     message: { Factions: { Name: string }[]; SystemFaction: { Name: string } }

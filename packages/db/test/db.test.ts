@@ -18,7 +18,7 @@
 // transactions, the settings and tick helpers, and the fixture load and dump the other
 // packages' tests rely on.
 
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
@@ -37,6 +37,7 @@ import {
   listTicks,
   migrate,
   migrationNames,
+  MIGRATIONS_DIR,
   normalizeId,
   openDatabase,
   pendingMigrations,
@@ -247,5 +248,110 @@ describe('fixture rows', () => {
       .returning('position')
       .executeTakeFirstOrThrow()
     expect(Number(next.position)).toBeGreaterThan(41)
+  })
+})
+
+describe('migration 0003: factions listed with 0 influence (upstream #234)', () => {
+  it('ends leftover presences with a left entry, and keeps controlling and conflicting factions', async () => {
+    await emptyTables(opened.pool)
+    const id = (n: number) => `6b26f2406a7c9c7dea7be5${String(n).padStart(2, '0')}`
+    const at = (hour: number) => new Date(Date.UTC(2026, 11, 20, hour)).toISOString()
+    // Fixture ids, known to be well formed
+    const controller = id(71) as FactionId
+    const leftover = id(72) as FactionId
+    const fighting = id(73) as FactionId
+    const other = id(74) as FactionId
+    const system = id(70)
+    const ref = (factionId: string, name: string) => ({ faction_id: factionId, name, name_lower: name.toLowerCase() })
+    const side = (factionId: string, name: string) => ({
+      ...ref(factionId, name),
+      station_id: null,
+      stake: '',
+      stake_lower: '',
+      days_won: 0,
+    })
+    const presence = (factionId: string, influence: number) => ({
+      faction_id: factionId,
+      system_id: system,
+      system_name: 'Test',
+      system_name_lower: 'test',
+      influence,
+      updated_at: at(12),
+    })
+    const entry = (factionId: string, influence: number, hour: number) => ({
+      faction_id: factionId,
+      system_id: system,
+      system: 'Test',
+      system_lower: 'test',
+      updated_at: at(hour),
+      updated_by: 'EDDN',
+      state: 'none',
+      influence,
+    })
+    await loadRows(opened, {
+      factions: [
+        { _id: controller, name: 'Controller', name_lower: 'controller' },
+        { _id: leftover, name: 'Leftover', name_lower: 'leftover' },
+        { _id: fighting, name: 'Fighting', name_lower: 'fighting' },
+        { _id: other, name: 'Other', name_lower: 'other' },
+      ],
+      systems: [
+        {
+          _id: system,
+          name: 'Test',
+          name_lower: 'test',
+          system_address: '70',
+          controlling_minor_faction_id: controller,
+          factions: [
+            ref(controller, 'Controller'),
+            ref(leftover, 'Leftover'),
+            ref(fighting, 'Fighting'),
+            ref(other, 'Other'),
+          ],
+          conflicts: [
+            { type: 'war', status: 'active', faction1: side(fighting, 'Fighting'), faction2: side(other, 'Other') },
+          ],
+        },
+      ],
+      faction_presence: [presence(controller, 0), presence(leftover, 0), presence(fighting, 0), presence(other, 0.5)],
+      faction_history: [
+        entry(controller, 0, 9),
+        entry(leftover, 0, 7),
+        entry(leftover, 0.1, 8),
+        entry(leftover, 0, 9),
+        entry(leftover, 0, 10),
+        entry(other, 0.5, 9),
+      ],
+    })
+
+    await opened.pool.query(readFileSync(path.join(MIGRATIONS_DIR, '0003_zero_influence_factions.sql'), 'utf8'))
+
+    const presences = await opened.db
+      .selectFrom('faction_presence')
+      .select('faction_id')
+      .orderBy('faction_id')
+      .execute()
+    expect(presences.map((p) => p.faction_id)).toEqual([controller, fighting, other])
+    const history = await opened.db
+      .selectFrom('faction_history')
+      .select(['faction_id', 'influence', 'left', 'updated_at', 'updated_by'])
+      .where('faction_id', '=', leftover)
+      .orderBy('updated_at')
+      .execute()
+    // The real entry stays; the 0 ones go; it left at its first 0 after its last real entry
+    expect(history).toEqual([
+      { faction_id: leftover, influence: 0.1, left: null, updated_at: new Date(at(8)), updated_by: 'EDDN' },
+      { faction_id: leftover, influence: 0, left: true, updated_at: new Date(at(9)), updated_by: 'Elite BGS' },
+    ])
+    // The controlling faction keeps its 0 entry
+    const kept = await opened.db
+      .selectFrom('faction_history')
+      .select('_id')
+      .where('faction_id', '=', controller)
+      .execute()
+    expect(kept).toHaveLength(1)
+    const stored = await opened.db.selectFrom('systems').select('factions').executeTakeFirstOrThrow()
+    expect(stored.factions.map((f) => f.name)).toEqual(['Controller', 'Fighting', 'Other'])
+    await emptyTables(opened.pool)
   })
 })
