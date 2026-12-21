@@ -88,6 +88,7 @@ import LoginPrompt from '@/components/account/LoginPrompt.vue'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import { ACCESS_NAMES, FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
+import type { RouteLocationRaw } from 'vue-router'
 
 useHead({ title: 'Profile' })
 const auth = useAuthStore()
@@ -109,14 +110,14 @@ const lists = computed(() => [
     noun: 'faction',
     field: FIELDS.monitoredFactions,
     entities: byName(user.value?.factions),
-    route: (id: string) => ({ name: 'faction-detail', params: { factionId: id } }),
+    route: (id: string): RouteLocationRaw => ({ name: 'faction-detail', params: { factionId: id } }),
   },
   {
     kind: 'systems' as const,
     noun: 'system',
     field: FIELDS.monitoredSystems,
     entities: byName(user.value?.systems),
-    route: (id: string) => ({ name: 'system-detail', params: { systemId: id } }),
+    route: (id: string): RouteLocationRaw => ({ name: 'system-detail', params: { systemId: id } }),
   },
 ])
 
