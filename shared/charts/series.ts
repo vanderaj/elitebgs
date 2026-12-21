@@ -193,3 +193,24 @@ export function tickPoints(ticks: Tick[]): [number, number][] {
     .sort((a, b) => a - b)
     .map((time) => [time, ((time % DAY) + DAY) % DAY])
 }
+
+// Keeps the records of the `max` rows (systems or factions) with the highest latest influence: a
+// faction in 1,000+ systems would otherwise get a line or row for each. A row whose latest record
+// says it left ranks as 0.
+export function topSeries<T extends { updated_at: string; influence: number; left?: boolean }>(
+  records: T[],
+  keyOf: (record: T) => string,
+  max: number,
+): { records: T[]; total: number; shown: number } {
+  const latest = new Map<string, number>()
+  for (const record of byTime(records)) latest.set(keyOf(record), record.left ? 0 : record.influence)
+  const total = latest.size
+  if (total <= max) return { records, total, shown: total }
+  const keep = new Set(
+    [...latest]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, max)
+      .map(([key]) => key),
+  )
+  return { records: records.filter((r) => keep.has(keyOf(r))), total, shown: max }
+}

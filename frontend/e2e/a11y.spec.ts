@@ -224,6 +224,22 @@ for (const theme of ['light', 'dark'] as const) {
       })
     }
 
+    test('influence warnings have no accessibility violations', async ({ page }) => {
+      await mockApi(page)
+      // The fixture faction is over 75% in several systems, but already expanding in each: take the
+      // state away from one, so it gets an Expansion warning
+      const warned = structuredClone(faction)
+      warned.docs[0].faction_presence[1].active_states = []
+      await page.route('**/api/ebgs/v6/factions**', (route) => {
+        const query = new URL(route.request().url()).searchParams
+        if (query.has('id') && !query.has('timeMin')) void route.fulfill({ json: warned })
+        else void route.fallback()
+      })
+      await page.goto(`/factions/${faction.docs[0]._id}`)
+      await expect(page.locator('.influence-warnings').first()).toContainText('Expansion')
+      await expectNoViolations(page)
+    })
+
     test('field help in a detail list and a column header has no accessibility violations', async ({
       page,
     }, testInfo) => {

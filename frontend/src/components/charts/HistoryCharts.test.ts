@@ -160,4 +160,59 @@ describe('HistoryCharts', () => {
     click.mockRestore()
     vi.unstubAllGlobals()
   })
+
+  it('charts a faction’s 10 systems with the highest influence at first, and more on request', async () => {
+    // 30 systems, S0 lowest to S29 highest
+    const many = {
+      history: Array.from({ length: 30 }, (_, i) => ({
+        system: `S${String(i)}`,
+        updated_at: '2026-12-15T10:00:00Z',
+        influence: (i + 1) / 100,
+        state: 'none',
+      })),
+    }
+    api.answer = () => Promise.resolve(many)
+    const wrapper = mount(HistoryCharts, {
+      props: { kind: 'factions', id: 'f1' },
+      attachTo: document.body,
+      global: {
+        plugins: [createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })],
+        stubs: {
+          HistoryChart: {
+            props: ['chart'],
+            template:
+              '<pre class="chart">{{ JSON.stringify({ key: chart.key, label: chart.label, series: chart.option.series.length, rows: chart.rows.length }) }}</pre>',
+          },
+        },
+      },
+    })
+    await flushPromises()
+    const influence = () => JSON.parse(wrapper.get('.chart').text()) as { label: string; series: number; rows: number }
+    expect(influence().series).toBe(10)
+    // The table under the chart keeps every system
+    expect(influence().rows).toBe(30)
+    expect(influence().label).toContain(
+      'It shows the 10 systems with the highest influence; the table below has all 30.',
+    )
+    expect(wrapper.text()).toContain(
+      'The charts show the 10 of 30 systems with the highest influence; the tables list them all.',
+    )
+    await wrapper
+      .findAll('button')
+      .find((b) => b.text() === 'Top 25')!
+      .trigger('click')
+    expect(influence().series).toBe(25)
+    await wrapper
+      .findAll('button')
+      .find((b) => b.text() === 'All')!
+      .trigger('click')
+    expect(influence().series).toBe(30)
+    expect(wrapper.text()).toContain('The charts show all 30 systems.')
+  })
+
+  it('offers no limit when there are 10 lines or fewer', async () => {
+    const wrapper = mountCharts()
+    await flushPromises()
+    expect(wrapper.findAll('button').some((b) => b.text() === 'Top 10')).toBe(false)
+  })
 })

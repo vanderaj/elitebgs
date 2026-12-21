@@ -56,7 +56,7 @@ export const FIELDS = {
   controlling: field('Controlling', 'Whether this faction controls the system.', { guide: 'controlling-faction' }),
   influence: field(
     'Influence',
-    "The faction's share of influence in the system. All factions in a system add up to 100%.",
+    "The faction's share of influence in the system. All factions in a system add up to 100%. Warnings mark a faction close to Expansion (over 75%), a coup (over 60% without control) or Retreat (under 2.5%), and, among a system's factions, two within 2 points of each other, which can go into conflict.",
     { guide: 'influence' },
   ),
   factionState: field('State', "The faction's main state in the system.", { guide: 'states' }),

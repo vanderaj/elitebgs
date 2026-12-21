@@ -18,6 +18,7 @@
 // route so tests can use them without loading the database.
 
 import type * as charts from '../../../../shared/charts/index.ts'
+import { topSeries } from '../../../../shared/charts/series.ts'
 import { FDevIDs } from '../../fdevids.ts'
 
 // A faction in 1,000+ systems would get a line or row for each: unreadable, and big enough to
@@ -36,19 +37,7 @@ export function limitSeries<T extends { updated_at: string; influence: number; l
   records: T[],
   keyOf: (record: T) => string,
 ): { records: T[]; total: number; shown: number } {
-  const latest = new Map<string, number>()
-  for (const record of [...records].sort((a, b) => Date.parse(a.updated_at) - Date.parse(b.updated_at))) {
-    latest.set(keyOf(record), record.left ? 0 : record.influence)
-  }
-  const total = latest.size
-  if (total <= MAX_SERIES) return { records, total, shown: total }
-  const keep = new Set(
-    [...latest]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, MAX_SERIES)
-      .map(([key]) => key),
-  )
-  return { records: records.filter((r) => keep.has(keyOf(r))), total, shown: MAX_SERIES }
+  return topSeries(records, keyOf, MAX_SERIES)
 }
 
 /**
