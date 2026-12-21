@@ -1,0 +1,4929 @@
+[
+ {
+  "faction_id": "6b26f232864ee4e985ee265b",
+  "system_id": "6b26f232864ee4e985ee265a",
+  "position": "1",
+  "system_name": "Colonia",
+  "system_name_lower": "colonia",
+  "state": "expansion",
+  "influence": 0.409,
+  "happiness": "$faction_happinessband1;",
+  "active_states": [
+   {
+    "state": "investment"
+   },
+   {
+    "state": "civilliberty"
+   },
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "pirateattack",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:03.000Z"
+ },
+ {
+  "faction_id": "6b26f232864ee4e985ee265c",
+  "system_id": "6b26f232864ee4e985ee265a",
+  "position": "2",
+  "system_name": "Colonia",
+  "system_name_lower": "colonia",
+  "state": "expansion",
+  "influence": 0.319,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilunrest"
+   },
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "publicholiday",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:03.000Z"
+ },
+ {
+  "faction_id": "6b26f232864ee4e985ee265d",
+  "system_id": "6b26f232864ee4e985ee265a",
+  "position": "3",
+  "system_name": "Colonia",
+  "system_name_lower": "colonia",
+  "state": "none",
+  "influence": 0.131,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "pirateattack",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:03.000Z"
+ },
+ {
+  "faction_id": "6b26f232864ee4e985ee265e",
+  "system_id": "6b26f232864ee4e985ee265a",
+  "position": "4",
+  "system_name": "Colonia",
+  "system_name_lower": "colonia",
+  "state": "none",
+  "influence": 0.141,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "pirateattack",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:03.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2661",
+  "system_id": "6b26f233864ee4e985ee2660",
+  "position": "5",
+  "system_name": "Alioth",
+  "system_name_lower": "alioth",
+  "state": "none",
+  "influence": 0.115152,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2662",
+  "system_id": "6b26f233864ee4e985ee2660",
+  "position": "6",
+  "system_name": "Alioth",
+  "system_name_lower": "alioth",
+  "state": "none",
+  "influence": 0.09697,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2663",
+  "system_id": "6b26f233864ee4e985ee2660",
+  "position": "7",
+  "system_name": "Alioth",
+  "system_name_lower": "alioth",
+  "state": "expansion",
+  "influence": 0.315152,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2664",
+  "system_id": "6b26f233864ee4e985ee2660",
+  "position": "8",
+  "system_name": "Alioth",
+  "system_name_lower": "alioth",
+  "state": "none",
+  "influence": 0.128283,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2665",
+  "system_id": "6b26f233864ee4e985ee2660",
+  "position": "9",
+  "system_name": "Alioth",
+  "system_name_lower": "alioth",
+  "state": "none",
+  "influence": 0.115152,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2666",
+  "system_id": "6b26f233864ee4e985ee2660",
+  "position": "10",
+  "system_name": "Alioth",
+  "system_name_lower": "alioth",
+  "state": "none",
+  "influence": 0.119192,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2667",
+  "system_id": "6b26f233864ee4e985ee2660",
+  "position": "11",
+  "system_name": "Alioth",
+  "system_name_lower": "alioth",
+  "state": "none",
+  "influence": 0.110101,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:25.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2669",
+  "system_id": "6b26f233864ee4e985ee2668",
+  "position": "12",
+  "system_name": "Lambda-1 Tucanae",
+  "system_name_lower": "lambda-1 tucanae",
+  "state": "none",
+  "influence": 0.154618,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee266a",
+  "system_id": "6b26f233864ee4e985ee2668",
+  "position": "13",
+  "system_name": "Lambda-1 Tucanae",
+  "system_name_lower": "lambda-1 tucanae",
+  "state": "none",
+  "influence": 0.057229,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee266b",
+  "system_id": "6b26f233864ee4e985ee2668",
+  "position": "14",
+  "system_name": "Lambda-1 Tucanae",
+  "system_name_lower": "lambda-1 tucanae",
+  "state": "none",
+  "influence": 0.126506,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee266c",
+  "system_id": "6b26f233864ee4e985ee2668",
+  "position": "15",
+  "system_name": "Lambda-1 Tucanae",
+  "system_name_lower": "lambda-1 tucanae",
+  "state": "none",
+  "influence": 0.068273,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee266d",
+  "system_id": "6b26f233864ee4e985ee2668",
+  "position": "16",
+  "system_name": "Lambda-1 Tucanae",
+  "system_name_lower": "lambda-1 tucanae",
+  "state": "famine",
+  "influence": 0.023092,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "famine"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "blight",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee266e",
+  "system_id": "6b26f233864ee4e985ee2668",
+  "position": "17",
+  "system_name": "Lambda-1 Tucanae",
+  "system_name_lower": "lambda-1 tucanae",
+  "state": "expansion",
+  "influence": 0.506024,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilliberty"
+   },
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee266e",
+  "system_id": "6b26f23d864ee4e985ee277a",
+  "position": "18",
+  "system_name": "Beta-1 Tucanae",
+  "system_name_lower": "beta-1 tucanae",
+  "state": "expansion",
+  "influence": 0.392315,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee266f",
+  "system_id": "6b26f233864ee4e985ee2668",
+  "position": "19",
+  "system_name": "Lambda-1 Tucanae",
+  "system_name_lower": "lambda-1 tucanae",
+  "state": "none",
+  "influence": 0.064257,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:26.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2671",
+  "system_id": "6b26f233864ee4e985ee2670",
+  "position": "20",
+  "system_name": "Sol",
+  "system_name_lower": "sol",
+  "state": "none",
+  "influence": 0.165503,
+  "happiness": "none",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:48:35.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2672",
+  "system_id": "6b26f233864ee4e985ee2670",
+  "position": "21",
+  "system_name": "Sol",
+  "system_name_lower": "sol",
+  "state": "expansion",
+  "influence": 0.275174,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:49.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2673",
+  "system_id": "6b26f233864ee4e985ee2670",
+  "position": "22",
+  "system_name": "Sol",
+  "system_name_lower": "sol",
+  "state": "war",
+  "influence": 0.211366,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:48:35.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2674",
+  "system_id": "6b26f233864ee4e985ee2670",
+  "position": "23",
+  "system_name": "Sol",
+  "system_name_lower": "sol",
+  "state": "none",
+  "influence": 0.165503,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:49.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2675",
+  "system_id": "6b26f233864ee4e985ee2670",
+  "position": "24",
+  "system_name": "Sol",
+  "system_name_lower": "sol",
+  "state": "none",
+  "influence": 0.172483,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:49.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2676",
+  "system_id": "6b26f233864ee4e985ee2670",
+  "position": "25",
+  "system_name": "Sol",
+  "system_name_lower": "sol",
+  "state": "none",
+  "influence": 0.00997,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:49.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2678",
+  "system_id": "6b26f233864ee4e985ee2677",
+  "position": "26",
+  "system_name": "Col 285 Sector LB-W c2-18",
+  "system_name_lower": "col 285 sector lb-w c2-18",
+  "state": "none",
+  "influence": 0.067067,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:04.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2679",
+  "system_id": "6b26f233864ee4e985ee2677",
+  "position": "27",
+  "system_name": "Col 285 Sector LB-W c2-18",
+  "system_name_lower": "col 285 sector lb-w c2-18",
+  "state": "blight",
+  "influence": 0.652653,
+  "happiness": "$faction_happinessband3;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:04.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee267a",
+  "system_id": "6b26f233864ee4e985ee2677",
+  "position": "28",
+  "system_name": "Col 285 Sector LB-W c2-18",
+  "system_name_lower": "col 285 sector lb-w c2-18",
+  "state": "none",
+  "influence": 0.154154,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:04.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee267b",
+  "system_id": "6b26f233864ee4e985ee2677",
+  "position": "29",
+  "system_name": "Col 285 Sector LB-W c2-18",
+  "system_name_lower": "col 285 sector lb-w c2-18",
+  "state": "none",
+  "influence": 0.126126,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:04.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee267d",
+  "system_id": "6b26f233864ee4e985ee267c",
+  "position": "30",
+  "system_name": "Luchtaine",
+  "system_name_lower": "luchtaine",
+  "state": "expansion",
+  "influence": 0.477,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "investment"
+   },
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:10.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee267e",
+  "system_id": "6b26f233864ee4e985ee267c",
+  "position": "31",
+  "system_name": "Luchtaine",
+  "system_name_lower": "luchtaine",
+  "state": "war",
+  "influence": 0.167,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Colley Drilling Hub",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "colley drilling hub",
+    "opponent_name": "Pioneers and eXplorers",
+    "opponent_faction_id": "6b26f233864ee4e985ee267f",
+    "opponent_name_lower": "pioneers and explorers"
+   }
+  ],
+  "updated_at": "2026-12-19T21:00:10.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee267f",
+  "system_id": "6b26f233864ee4e985ee267c",
+  "position": "32",
+  "system_name": "Luchtaine",
+  "system_name_lower": "luchtaine",
+  "state": "war",
+  "influence": 0.167,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "infrastructurefailure",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Deshpande Mining Station",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "deshpande mining station",
+    "opponent_name": "Luchtaine Forge",
+    "opponent_faction_id": "6b26f233864ee4e985ee267e",
+    "opponent_name_lower": "luchtaine forge"
+   }
+  ],
+  "updated_at": "2026-12-19T21:00:10.000Z"
+ },
+ {
+  "faction_id": "6b26f233864ee4e985ee2680",
+  "system_id": "6b26f233864ee4e985ee267c",
+  "position": "33",
+  "system_name": "Luchtaine",
+  "system_name_lower": "luchtaine",
+  "state": "none",
+  "influence": 0.189,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:35:19.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2682",
+  "system_id": "6b26f234864ee4e985ee2681",
+  "position": "34",
+  "system_name": "Manite",
+  "system_name_lower": "manite",
+  "state": "none",
+  "influence": 0.159521,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:48:32.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2683",
+  "system_id": "6b26f234864ee4e985ee2681",
+  "position": "35",
+  "system_name": "Manite",
+  "system_name_lower": "manite",
+  "state": "none",
+  "influence": 0.038883,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2684",
+  "system_id": "6b26f234864ee4e985ee2681",
+  "position": "36",
+  "system_name": "Manite",
+  "system_name_lower": "manite",
+  "state": "none",
+  "influence": 0.324028,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2685",
+  "system_id": "6b26f234864ee4e985ee2681",
+  "position": "37",
+  "system_name": "Manite",
+  "system_name_lower": "manite",
+  "state": "none",
+  "influence": 0.057827,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2686",
+  "system_id": "6b26f234864ee4e985ee2681",
+  "position": "38",
+  "system_name": "Manite",
+  "system_name_lower": "manite",
+  "state": "none",
+  "influence": 0.042871,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2687",
+  "system_id": "6b26f234864ee4e985ee2681",
+  "position": "39",
+  "system_name": "Manite",
+  "system_name_lower": "manite",
+  "state": "boom",
+  "influence": 0.376869,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:58.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2689",
+  "system_id": "6b26f234864ee4e985ee2688",
+  "position": "40",
+  "system_name": "Wolf 397",
+  "system_name_lower": "wolf 397",
+  "state": "expansion",
+  "influence": 0.338,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "investment"
+   },
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "publicholiday",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee268a",
+  "system_id": "6b26f234864ee4e985ee2688",
+  "position": "41",
+  "system_name": "Wolf 397",
+  "system_name_lower": "wolf 397",
+  "state": "none",
+  "influence": 0.128,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "election",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "election",
+    "stake": "Asire Legacy",
+    "status": "pending",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "asire legacy",
+    "opponent_name": "Social Wolf 397 Progressive Party",
+    "opponent_faction_id": "6b26f234864ee4e985ee268f",
+    "opponent_name_lower": "social wolf 397 progressive party"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee268b",
+  "system_id": "6b26f234864ee4e985ee2688",
+  "position": "42",
+  "system_name": "Wolf 397",
+  "system_name_lower": "wolf 397",
+  "state": "war",
+  "influence": 0.114,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilunrest"
+   },
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "infrastructurefailure",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Gibson Prospect",
+    "status": "active",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "gibson prospect",
+    "opponent_name": "Wolf 397 Dominion",
+    "opponent_faction_id": "6b26f234864ee4e985ee268e",
+    "opponent_name_lower": "wolf 397 dominion"
+   }
+  ],
+  "updated_at": "2026-12-19T20:49:49.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee268c",
+  "system_id": "6b26f234864ee4e985ee2688",
+  "position": "43",
+  "system_name": "Wolf 397",
+  "system_name_lower": "wolf 397",
+  "state": "civilunrest",
+  "influence": 0.074,
+  "happiness": "$faction_happinessband3;",
+  "active_states": [
+   {
+    "state": "bust"
+   },
+   {
+    "state": "civilunrest"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "naturaldisaster",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee268d",
+  "system_id": "6b26f234864ee4e985ee2688",
+  "position": "44",
+  "system_name": "Wolf 397",
+  "system_name_lower": "wolf 397",
+  "state": "none",
+  "influence": 0.094,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee268e",
+  "system_id": "6b26f234864ee4e985ee2688",
+  "position": "45",
+  "system_name": "Wolf 397",
+  "system_name_lower": "wolf 397",
+  "state": "war",
+  "influence": 0.124,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "",
+    "status": "active",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "89 Leonis Republic Party",
+    "opponent_faction_id": "6b26f234864ee4e985ee268b",
+    "opponent_name_lower": "89 leonis republic party"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee268f",
+  "system_id": "6b26f234864ee4e985ee2688",
+  "position": "46",
+  "system_name": "Wolf 397",
+  "system_name_lower": "wolf 397",
+  "state": "none",
+  "influence": 0.128,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "election",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "election",
+    "stake": "",
+    "status": "pending",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Wolf 397 Independents",
+    "opponent_faction_id": "6b26f234864ee4e985ee268a",
+    "opponent_name_lower": "wolf 397 independents"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2691",
+  "system_id": "6b26f234864ee4e985ee2690",
+  "position": "47",
+  "system_name": "Kamitra",
+  "system_name_lower": "kamitra",
+  "state": "none",
+  "influence": 0.0999,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2692",
+  "system_id": "6b26f234864ee4e985ee2690",
+  "position": "48",
+  "system_name": "Kamitra",
+  "system_name_lower": "kamitra",
+  "state": "none",
+  "influence": 0.113886,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2693",
+  "system_id": "6b26f234864ee4e985ee2690",
+  "position": "49",
+  "system_name": "Kamitra",
+  "system_name_lower": "kamitra",
+  "state": "none",
+  "influence": 0.056943,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2694",
+  "system_id": "6b26f234864ee4e985ee2690",
+  "position": "50",
+  "system_name": "Kamitra",
+  "system_name_lower": "kamitra",
+  "state": "none",
+  "influence": 0.037962,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2695",
+  "system_id": "6b26f234864ee4e985ee2690",
+  "position": "51",
+  "system_name": "Kamitra",
+  "system_name_lower": "kamitra",
+  "state": "none",
+  "influence": 0.03996,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2696",
+  "system_id": "6b26f234864ee4e985ee2690",
+  "position": "52",
+  "system_name": "Kamitra",
+  "system_name_lower": "kamitra",
+  "state": "expansion",
+  "influence": 0.614386,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   },
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2696",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "position": "53",
+  "system_name": "Muang",
+  "system_name_lower": "muang",
+  "state": "expansion",
+  "influence": 0.532934,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   },
+   {
+    "state": "civilliberty"
+   },
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:40:01.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2696",
+  "system_id": "6b26f238864ee4e985ee272d",
+  "position": "54",
+  "system_name": "Kae Uh",
+  "system_name_lower": "kae uh",
+  "state": "expansion",
+  "influence": 0.600995,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:46:33.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2697",
+  "system_id": "6b26f234864ee4e985ee2690",
+  "position": "55",
+  "system_name": "Kamitra",
+  "system_name_lower": "kamitra",
+  "state": "none",
+  "influence": 0.036963,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:13.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee2699",
+  "system_id": "6b26f234864ee4e985ee2698",
+  "position": "56",
+  "system_name": "Kuk",
+  "system_name_lower": "kuk",
+  "state": "none",
+  "influence": 0.037298,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee269a",
+  "system_id": "6b26f234864ee4e985ee2698",
+  "position": "57",
+  "system_name": "Kuk",
+  "system_name_lower": "kuk",
+  "state": "none",
+  "influence": 0.104839,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee269b",
+  "system_id": "6b26f234864ee4e985ee2698",
+  "position": "58",
+  "system_name": "Kuk",
+  "system_name_lower": "kuk",
+  "state": "outbreak",
+  "influence": 0.305444,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee269c",
+  "system_id": "6b26f234864ee4e985ee2698",
+  "position": "59",
+  "system_name": "Kuk",
+  "system_name_lower": "kuk",
+  "state": "none",
+  "influence": 0.037298,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee269d",
+  "system_id": "6b26f234864ee4e985ee2698",
+  "position": "60",
+  "system_name": "Kuk",
+  "system_name_lower": "kuk",
+  "state": "none",
+  "influence": 0.073589,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee269e",
+  "system_id": "6b26f234864ee4e985ee2698",
+  "position": "61",
+  "system_name": "Kuk",
+  "system_name_lower": "kuk",
+  "state": "expansion",
+  "influence": 0.416331,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee269f",
+  "system_id": "6b26f234864ee4e985ee2698",
+  "position": "62",
+  "system_name": "Kuk",
+  "system_name_lower": "kuk",
+  "state": "none",
+  "influence": 0.025202,
+  "happiness": "none",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:50.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a1",
+  "system_id": "6b26f234864ee4e985ee26a0",
+  "position": "63",
+  "system_name": "Veren's Stop",
+  "system_name_lower": "veren's stop",
+  "state": "expansion",
+  "influence": 0.139202,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:45.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a1",
+  "system_id": "6b26f235864ee4e985ee26e7",
+  "position": "64",
+  "system_name": "Core Sys Sector QT-R b4-6",
+  "system_name_lower": "core sys sector qt-r b4-6",
+  "state": "expansion",
+  "influence": 0.345309,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:47.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a2",
+  "system_id": "6b26f234864ee4e985ee26a0",
+  "position": "65",
+  "system_name": "Veren's Stop",
+  "system_name_lower": "veren's stop",
+  "state": "none",
+  "influence": 0.218014,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:45.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a3",
+  "system_id": "6b26f234864ee4e985ee26a0",
+  "position": "66",
+  "system_name": "Veren's Stop",
+  "system_name_lower": "veren's stop",
+  "state": "infrastructurefailure",
+  "influence": 0.642784,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "infrastructurefailure"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:45.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a5",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "position": "67",
+  "system_name": "Arque",
+  "system_name_lower": "arque",
+  "state": "civilwar",
+  "influence": 0.077077,
+  "happiness": "$faction_happinessband3;",
+  "active_states": [
+   {
+    "state": "lockdown"
+   },
+   {
+    "state": "bust"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "infrastructurefailure",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Nightingale Astrophysics Lab",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "nightingale astrophysics lab",
+    "opponent_name": "Arque Blue Posse",
+    "opponent_faction_id": "6b26f234864ee4e985ee26a9",
+    "opponent_name_lower": "arque blue posse"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a6",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "position": "68",
+  "system_name": "Arque",
+  "system_name_lower": "arque",
+  "state": "war",
+  "influence": 0.105105,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Fujimoto Extraction Hub",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "fujimoto extraction hub",
+    "opponent_name": "Federal Reclamation Co",
+    "opponent_faction_id": "6b26f234864ee4e985ee26aa",
+    "opponent_name_lower": "federal reclamation co"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a7",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "position": "69",
+  "system_name": "Arque",
+  "system_name_lower": "arque",
+  "state": "outbreak",
+  "influence": 0.053053,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "outbreak"
+   }
+  ],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [
+   {
+    "state": "election",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "election",
+    "stake": "",
+    "status": "",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "The Silverbacks",
+    "opponent_faction_id": "6b26f234864ee4e985ee26a8",
+    "opponent_name_lower": "the silverbacks"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a7",
+  "system_id": "6b26f234864ee4e985ee26bc",
+  "position": "70",
+  "system_name": "Shinrarta Dezhra",
+  "system_name_lower": "shinrarta dezhra",
+  "state": "boom",
+  "influence": 0.155311,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:51:43.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a7",
+  "system_id": "6b26f235864ee4e985ee26cb",
+  "position": "71",
+  "system_name": "Wolf 629",
+  "system_name_lower": "wolf 629",
+  "state": "none",
+  "influence": 0.353299,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:55:17.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a8",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "position": "72",
+  "system_name": "Arque",
+  "system_name_lower": "arque",
+  "state": "expansion",
+  "influence": 0.154154,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "outbreak",
+    "trend": 0
+   },
+   {
+    "state": "election",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "election",
+    "stake": "Zoungrana Prospecting",
+    "status": "",
+    "days_won": 4,
+    "station_id": null,
+    "stake_lower": "zoungrana prospecting",
+    "opponent_name": "The Dark Wheel",
+    "opponent_faction_id": "6b26f234864ee4e985ee26a7",
+    "opponent_name_lower": "the dark wheel"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26a9",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "position": "73",
+  "system_name": "Arque",
+  "system_name_lower": "arque",
+  "state": "civilwar",
+  "influence": 0.077077,
+  "happiness": "$faction_happinessband3;",
+  "active_states": [
+   {
+    "state": "pirateattack"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Rosewell Hydroponics Holding",
+    "status": "active",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "rosewell hydroponics holding",
+    "opponent_name": "Arque Commodities",
+    "opponent_faction_id": "6b26f234864ee4e985ee26a5",
+    "opponent_name_lower": "arque commodities"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26aa",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "position": "74",
+  "system_name": "Arque",
+  "system_name_lower": "arque",
+  "state": "war",
+  "influence": 0.105105,
+  "happiness": "$faction_happinessband3;",
+  "active_states": [
+   {
+    "state": "bust"
+   },
+   {
+    "state": "lockdown"
+   },
+   {
+    "state": "expansion"
+   },
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "outbreak",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Uniting Arque",
+    "opponent_faction_id": "6b26f234864ee4e985ee26a6",
+    "opponent_name_lower": "uniting arque"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26ab",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "position": "75",
+  "system_name": "Arque",
+  "system_name_lower": "arque",
+  "state": "boom",
+  "influence": 0.428428,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [
+   {
+    "state": "publicholiday",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26ad",
+  "system_id": "6b26f234864ee4e985ee26ac",
+  "position": "76",
+  "system_name": "Nut",
+  "system_name_lower": "nut",
+  "state": "none",
+  "influence": 0.17443,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26ae",
+  "system_id": "6b26f234864ee4e985ee26ac",
+  "position": "77",
+  "system_name": "Nut",
+  "system_name_lower": "nut",
+  "state": "civilwar",
+  "influence": 0.098117,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Serre Platform",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "serre platform",
+    "opponent_name": "Green Party of Nut",
+    "opponent_faction_id": "6b26f234864ee4e985ee26af",
+    "opponent_name_lower": "green party of nut"
+   }
+  ],
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26af",
+  "system_id": "6b26f234864ee4e985ee26ac",
+  "position": "78",
+  "system_name": "Nut",
+  "system_name_lower": "nut",
+  "state": "civilwar",
+  "influence": 0.098117,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Shavyrin Station",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "shavyrin station",
+    "opponent_name": "Nut Services",
+    "opponent_faction_id": "6b26f234864ee4e985ee26ae",
+    "opponent_name_lower": "nut services"
+   }
+  ],
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26b0",
+  "system_id": "6b26f234864ee4e985ee26ac",
+  "position": "79",
+  "system_name": "Nut",
+  "system_name_lower": "nut",
+  "state": "none",
+  "influence": 0.071358,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26b1",
+  "system_id": "6b26f234864ee4e985ee26ac",
+  "position": "80",
+  "system_name": "Nut",
+  "system_name_lower": "nut",
+  "state": "boom",
+  "influence": 0.508424,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26b2",
+  "system_id": "6b26f234864ee4e985ee26ac",
+  "position": "81",
+  "system_name": "Nut",
+  "system_name_lower": "nut",
+  "state": "none",
+  "influence": 0.049554,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26b5",
+  "system_id": "6b26f234864ee4e985ee26b4",
+  "position": "82",
+  "system_name": "Laksak",
+  "system_name_lower": "laksak",
+  "state": "none",
+  "influence": 0.122984,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26b6",
+  "system_id": "6b26f234864ee4e985ee26b4",
+  "position": "83",
+  "system_name": "Laksak",
+  "system_name_lower": "laksak",
+  "state": "expansion",
+  "influence": 0.178427,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26b7",
+  "system_id": "6b26f234864ee4e985ee26b4",
+  "position": "84",
+  "system_name": "Laksak",
+  "system_name_lower": "laksak",
+  "state": "none",
+  "influence": 0.08871,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26b8",
+  "system_id": "6b26f234864ee4e985ee26b4",
+  "position": "85",
+  "system_name": "Laksak",
+  "system_name_lower": "laksak",
+  "state": "none",
+  "influence": 0.113911,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "drought",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26b9",
+  "system_id": "6b26f234864ee4e985ee26b4",
+  "position": "86",
+  "system_name": "Laksak",
+  "system_name_lower": "laksak",
+  "state": "none",
+  "influence": 0.034274,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26ba",
+  "system_id": "6b26f234864ee4e985ee26b4",
+  "position": "87",
+  "system_name": "Laksak",
+  "system_name_lower": "laksak",
+  "state": "none",
+  "influence": 0.040323,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26bb",
+  "system_id": "6b26f234864ee4e985ee26b4",
+  "position": "88",
+  "system_name": "Laksak",
+  "system_name_lower": "laksak",
+  "state": "none",
+  "influence": 0.421371,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:17.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26bd",
+  "system_id": "6b26f234864ee4e985ee26bc",
+  "position": "89",
+  "system_name": "Shinrarta Dezhra",
+  "system_name_lower": "shinrarta dezhra",
+  "state": "none",
+  "influence": 0.136273,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26be",
+  "system_id": "6b26f234864ee4e985ee26bc",
+  "position": "90",
+  "system_name": "Shinrarta Dezhra",
+  "system_name_lower": "shinrarta dezhra",
+  "state": "none",
+  "influence": 0.143287,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26bf",
+  "system_id": "6b26f234864ee4e985ee26bc",
+  "position": "91",
+  "system_name": "Shinrarta Dezhra",
+  "system_name_lower": "shinrarta dezhra",
+  "state": "boom",
+  "influence": 0.174349,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26c0",
+  "system_id": "6b26f234864ee4e985ee26bc",
+  "position": "92",
+  "system_name": "Shinrarta Dezhra",
+  "system_name_lower": "shinrarta dezhra",
+  "state": "none",
+  "influence": 0.124248,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26c1",
+  "system_id": "6b26f234864ee4e985ee26bc",
+  "position": "93",
+  "system_name": "Shinrarta Dezhra",
+  "system_name_lower": "shinrarta dezhra",
+  "state": "none",
+  "influence": 0.132265,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26c2",
+  "system_id": "6b26f234864ee4e985ee26bc",
+  "position": "94",
+  "system_name": "Shinrarta Dezhra",
+  "system_name_lower": "shinrarta dezhra",
+  "state": "none",
+  "influence": 0.134269,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:46.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26c4",
+  "system_id": "6b26f234864ee4e985ee26c3",
+  "position": "95",
+  "system_name": "Diaguandri",
+  "system_name_lower": "diaguandri",
+  "state": "war",
+  "influence": 0.1665,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:50:49.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26c5",
+  "system_id": "6b26f234864ee4e985ee26c3",
+  "position": "96",
+  "system_name": "Diaguandri",
+  "system_name_lower": "diaguandri",
+  "state": "civilwar",
+  "influence": 0.110668,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Emeagwali's Rest",
+    "status": "active",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "emeagwali's rest",
+    "opponent_name": "Diaguandri Interstellar",
+    "opponent_faction_id": "6b26f234864ee4e985ee26c7",
+    "opponent_name_lower": "diaguandri interstellar"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26c6",
+  "system_id": "6b26f234864ee4e985ee26c3",
+  "position": "97",
+  "system_name": "Diaguandri",
+  "system_name_lower": "diaguandri",
+  "state": "none",
+  "influence": 0.038883,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26c7",
+  "system_id": "6b26f234864ee4e985ee26c3",
+  "position": "98",
+  "system_name": "Diaguandri",
+  "system_name_lower": "diaguandri",
+  "state": "civilwar",
+  "influence": 0.110668,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Revolutionary Party of Diaguandri",
+    "opponent_faction_id": "6b26f234864ee4e985ee26c5",
+    "opponent_name_lower": "revolutionary party of diaguandri"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26c8",
+  "system_id": "6b26f234864ee4e985ee26c3",
+  "position": "99",
+  "system_name": "Diaguandri",
+  "system_name_lower": "diaguandri",
+  "state": "civilliberty",
+  "influence": 0.08674,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilliberty"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26c9",
+  "system_id": "6b26f234864ee4e985ee26c3",
+  "position": "100",
+  "system_name": "Diaguandri",
+  "system_name_lower": "diaguandri",
+  "state": "boom",
+  "influence": 0.378863,
+  "happiness": "$faction_happinessband1;",
+  "active_states": [
+   {
+    "state": "boom"
+   },
+   {
+    "state": "civilliberty"
+   }
+  ],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:54:09.000Z"
+ },
+ {
+  "faction_id": "6b26f234864ee4e985ee26ca",
+  "system_id": "6b26f234864ee4e985ee26c3",
+  "position": "101",
+  "system_name": "Diaguandri",
+  "system_name_lower": "diaguandri",
+  "state": "none",
+  "influence": 0.107677,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26cc",
+  "system_id": "6b26f235864ee4e985ee26cb",
+  "position": "102",
+  "system_name": "Wolf 629",
+  "system_name_lower": "wolf 629",
+  "state": "boom",
+  "influence": 0.063959,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:40:48.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26cd",
+  "system_id": "6b26f235864ee4e985ee26cb",
+  "position": "103",
+  "system_name": "Wolf 629",
+  "system_name_lower": "wolf 629",
+  "state": "none",
+  "influence": 0.111675,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:55:17.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26cd",
+  "system_id": "6b26f235864ee4e985ee26e7",
+  "position": "104",
+  "system_name": "Core Sys Sector QT-R b4-6",
+  "system_name_lower": "core sys sector qt-r b4-6",
+  "state": "none",
+  "influence": 0.137725,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:47.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26ce",
+  "system_id": "6b26f235864ee4e985ee26cb",
+  "position": "105",
+  "system_name": "Wolf 629",
+  "system_name_lower": "wolf 629",
+  "state": "bust",
+  "influence": 0.018274,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "bust"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:55:17.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26cf",
+  "system_id": "6b26f235864ee4e985ee26cb",
+  "position": "106",
+  "system_name": "Wolf 629",
+  "system_name_lower": "wolf 629",
+  "state": "civilwar",
+  "influence": 0.184772,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Grunsfeld Plant",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "grunsfeld plant",
+    "opponent_name": "Wolf 629 & Co",
+    "opponent_faction_id": "6b26f235864ee4e985ee26d0",
+    "opponent_name_lower": "wolf 629 & co"
+   }
+  ],
+  "updated_at": "2026-12-19T20:55:17.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26d0",
+  "system_id": "6b26f235864ee4e985ee26cb",
+  "position": "107",
+  "system_name": "Wolf 629",
+  "system_name_lower": "wolf 629",
+  "state": "civilwar",
+  "influence": 0.184772,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Workers of Wolf 629 Alliance",
+    "opponent_faction_id": "6b26f235864ee4e985ee26cf",
+    "opponent_name_lower": "workers of wolf 629 alliance"
+   }
+  ],
+  "updated_at": "2026-12-19T20:55:17.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26d1",
+  "system_id": "6b26f235864ee4e985ee26cb",
+  "position": "108",
+  "system_name": "Wolf 629",
+  "system_name_lower": "wolf 629",
+  "state": "none",
+  "influence": 0.083249,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:33.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26d3",
+  "system_id": "6b26f235864ee4e985ee26d2",
+  "position": "109",
+  "system_name": "Kali",
+  "system_name_lower": "kali",
+  "state": "civilwar",
+  "influence": 0.207171,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Hoffman Station",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "hoffman station",
+    "opponent_name": "Hidden Tradition",
+    "opponent_faction_id": "6b26f235864ee4e985ee26d8",
+    "opponent_name_lower": "hidden tradition"
+   }
+  ],
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26d4",
+  "system_id": "6b26f235864ee4e985ee26d2",
+  "position": "110",
+  "system_name": "Kali",
+  "system_name_lower": "kali",
+  "state": "none",
+  "influence": 0.149402,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26d5",
+  "system_id": "6b26f235864ee4e985ee26d2",
+  "position": "111",
+  "system_name": "Kali",
+  "system_name_lower": "kali",
+  "state": "civilwar",
+  "influence": 0.139442,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Kali Purple Organisation",
+    "opponent_faction_id": "6b26f235864ee4e985ee26d7",
+    "opponent_name_lower": "kali purple organisation"
+   }
+  ],
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26d6",
+  "system_id": "6b26f235864ee4e985ee26d2",
+  "position": "112",
+  "system_name": "Kali",
+  "system_name_lower": "kali",
+  "state": "boom",
+  "influence": 0.157371,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26d7",
+  "system_id": "6b26f235864ee4e985ee26d2",
+  "position": "113",
+  "system_name": "Kali",
+  "system_name_lower": "kali",
+  "state": "civilwar",
+  "influence": 0.139442,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Golden Loch Health Club",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "golden loch health club",
+    "opponent_name": "Kali First",
+    "opponent_faction_id": "6b26f235864ee4e985ee26d5",
+    "opponent_name_lower": "kali first"
+   }
+  ],
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26d8",
+  "system_id": "6b26f235864ee4e985ee26d2",
+  "position": "114",
+  "system_name": "Kali",
+  "system_name_lower": "kali",
+  "state": "civilwar",
+  "influence": 0.207171,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Kolmogorov City",
+    "status": "active",
+    "days_won": 3,
+    "station_id": "6b26f236864ee4e985ee26ed",
+    "stake_lower": "kolmogorov city",
+    "opponent_name": "Blue Netcoms Ltd",
+    "opponent_faction_id": "6b26f235864ee4e985ee26d3",
+    "opponent_name_lower": "blue netcoms ltd"
+   }
+  ],
+  "updated_at": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26da",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "position": "115",
+  "system_name": "Muang",
+  "system_name_lower": "muang",
+  "state": "civilwar",
+  "influence": 0.078842,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilliberty"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Fuentes Horticultural Collection",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "fuentes horticultural collection",
+    "opponent_name": "Muang Constitution Party",
+    "opponent_faction_id": "6b26f235864ee4e985ee26dc",
+    "opponent_name_lower": "muang constitution party"
+   }
+  ],
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26db",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "position": "116",
+  "system_name": "Muang",
+  "system_name_lower": "muang",
+  "state": "war",
+  "influence": 0.067864,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilliberty"
+   },
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "pirateattack",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Hyakutake Settlement",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "hyakutake settlement",
+    "opponent_name": "New Muang Defence Force",
+    "opponent_faction_id": "6b26f235864ee4e985ee26dd",
+    "opponent_name_lower": "new muang defence force"
+   }
+  ],
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26dc",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "position": "117",
+  "system_name": "Muang",
+  "system_name_lower": "muang",
+  "state": "civilwar",
+  "influence": 0.078842,
+  "happiness": "$faction_happinessband3;",
+  "active_states": [
+   {
+    "state": "civilunrest"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Muang Blue Creative Corporation",
+    "opponent_faction_id": "6b26f235864ee4e985ee26da",
+    "opponent_name_lower": "muang blue creative corporation"
+   }
+  ],
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26dd",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "position": "118",
+  "system_name": "Muang",
+  "system_name_lower": "muang",
+  "state": "war",
+  "influence": 0.087824,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "outbreak",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Morgan Terminal",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "morgan terminal",
+    "opponent_name": "Amsitia Holdings",
+    "opponent_faction_id": "6b26f235864ee4e985ee26db",
+    "opponent_name_lower": "amsitia holdings"
+   }
+  ],
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26de",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "position": "119",
+  "system_name": "Muang",
+  "system_name_lower": "muang",
+  "state": "none",
+  "influence": 0.057884,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26df",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "position": "120",
+  "system_name": "Muang",
+  "system_name_lower": "muang",
+  "state": "none",
+  "influence": 0.095808,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26e4",
+  "system_id": "6b26f235864ee4e985ee26e3",
+  "position": "121",
+  "system_name": "HIP 58832",
+  "system_name_lower": "hip 58832",
+  "state": "civilunrest",
+  "influence": 1,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilunrest"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:37:54.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26e8",
+  "system_id": "6b26f235864ee4e985ee26e7",
+  "position": "122",
+  "system_name": "Core Sys Sector QT-R b4-6",
+  "system_name_lower": "core sys sector qt-r b4-6",
+  "state": "none",
+  "influence": 0.146707,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:47.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26e9",
+  "system_id": "6b26f235864ee4e985ee26e7",
+  "position": "123",
+  "system_name": "Core Sys Sector QT-R b4-6",
+  "system_name_lower": "core sys sector qt-r b4-6",
+  "state": "none",
+  "influence": 0.192615,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:47.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26ea",
+  "system_id": "6b26f235864ee4e985ee26e7",
+  "position": "124",
+  "system_name": "Core Sys Sector QT-R b4-6",
+  "system_name_lower": "core sys sector qt-r b4-6",
+  "state": "none",
+  "influence": 0.093812,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:49.000Z"
+ },
+ {
+  "faction_id": "6b26f235864ee4e985ee26eb",
+  "system_id": "6b26f235864ee4e985ee26e7",
+  "position": "125",
+  "system_name": "Core Sys Sector QT-R b4-6",
+  "system_name_lower": "core sys sector qt-r b4-6",
+  "state": "none",
+  "influence": 0.083832,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:47.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26ef",
+  "system_id": "6b26f236864ee4e985ee26ee",
+  "position": "126",
+  "system_name": "Omega Carinae",
+  "system_name_lower": "omega carinae",
+  "state": "none",
+  "influence": 0.633634,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:39:55.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26f0",
+  "system_id": "6b26f236864ee4e985ee26ee",
+  "position": "127",
+  "system_name": "Omega Carinae",
+  "system_name_lower": "omega carinae",
+  "state": "expansion",
+  "influence": 0.289289,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [
+   {
+    "state": "outbreak",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:39:55.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26f0",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "position": "128",
+  "system_name": "Wyrd",
+  "system_name_lower": "wyrd",
+  "state": "expansion",
+  "influence": 0.327345,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   },
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26f1",
+  "system_id": "6b26f236864ee4e985ee26ee",
+  "position": "129",
+  "system_name": "Omega Carinae",
+  "system_name_lower": "omega carinae",
+  "state": "none",
+  "influence": 0.077077,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:39:55.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26f3",
+  "system_id": "6b26f236864ee4e985ee26f2",
+  "position": "130",
+  "system_name": "Core Sys Sector SO-R b4-5",
+  "system_name_lower": "core sys sector so-r b4-5",
+  "state": "none",
+  "influence": 0.162,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:18.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26f4",
+  "system_id": "6b26f236864ee4e985ee26f2",
+  "position": "131",
+  "system_name": "Core Sys Sector SO-R b4-5",
+  "system_name_lower": "core sys sector so-r b4-5",
+  "state": "none",
+  "influence": 0.246,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:00:18.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26f5",
+  "system_id": "6b26f236864ee4e985ee26f2",
+  "position": "132",
+  "system_name": "Core Sys Sector SO-R b4-5",
+  "system_name_lower": "core sys sector so-r b4-5",
+  "state": "boom",
+  "influence": 0.592,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilliberty"
+   },
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:43:51.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26f7",
+  "system_id": "6b26f236864ee4e985ee26f6",
+  "position": "133",
+  "system_name": "Iota-2 Fornacis",
+  "system_name_lower": "iota-2 fornacis",
+  "state": "none",
+  "influence": 0.042744,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26f8",
+  "system_id": "6b26f236864ee4e985ee26f6",
+  "position": "134",
+  "system_name": "Iota-2 Fornacis",
+  "system_name_lower": "iota-2 fornacis",
+  "state": "none",
+  "influence": 0.038767,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26f9",
+  "system_id": "6b26f236864ee4e985ee26f6",
+  "position": "135",
+  "system_name": "Iota-2 Fornacis",
+  "system_name_lower": "iota-2 fornacis",
+  "state": "none",
+  "influence": 0.016899,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26fa",
+  "system_id": "6b26f236864ee4e985ee26f6",
+  "position": "136",
+  "system_name": "Iota-2 Fornacis",
+  "system_name_lower": "iota-2 fornacis",
+  "state": "none",
+  "influence": 0.140159,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26fb",
+  "system_id": "6b26f236864ee4e985ee26f6",
+  "position": "137",
+  "system_name": "Iota-2 Fornacis",
+  "system_name_lower": "iota-2 fornacis",
+  "state": "none",
+  "influence": 0.111332,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26fc",
+  "system_id": "6b26f236864ee4e985ee26f6",
+  "position": "138",
+  "system_name": "Iota-2 Fornacis",
+  "system_name_lower": "iota-2 fornacis",
+  "state": "none",
+  "influence": 0.05169,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee26fd",
+  "system_id": "6b26f236864ee4e985ee26f6",
+  "position": "139",
+  "system_name": "Iota-2 Fornacis",
+  "system_name_lower": "iota-2 fornacis",
+  "state": "none",
+  "influence": 0.59841,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:40:09.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee2700",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "position": "140",
+  "system_name": "Deciat",
+  "system_name_lower": "deciat",
+  "state": "war",
+  "influence": 0.17,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Carson Hub",
+    "status": "active",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "carson hub",
+    "opponent_name": "Windri & Co",
+    "opponent_faction_id": "6b26f236864ee4e985ee2703",
+    "opponent_name_lower": "windri & co"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee2701",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "position": "141",
+  "system_name": "Deciat",
+  "system_name_lower": "deciat",
+  "state": "civilwar",
+  "influence": 0.116,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Gibbs Military Complex",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "gibbs military complex",
+    "opponent_name": "Deciat Flag",
+    "opponent_faction_id": "6b26f236864ee4e985ee2706",
+    "opponent_name_lower": "deciat flag"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee2702",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "position": "142",
+  "system_name": "Deciat",
+  "system_name_lower": "deciat",
+  "state": "expansion",
+  "influence": 0.241,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   },
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee2703",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "position": "143",
+  "system_name": "Deciat",
+  "system_name_lower": "deciat",
+  "state": "war",
+  "influence": 0.17,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Alonso Cultivation Estate",
+    "status": "active",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "alonso cultivation estate",
+    "opponent_name": "Independent Deciat Green Party",
+    "opponent_faction_id": "6b26f236864ee4e985ee2700",
+    "opponent_name_lower": "independent deciat green party"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee2704",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "position": "144",
+  "system_name": "Deciat",
+  "system_name_lower": "deciat",
+  "state": "none",
+  "influence": 0.046,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee2705",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "position": "145",
+  "system_name": "Deciat",
+  "system_name_lower": "deciat",
+  "state": "war",
+  "influence": 0.141,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee2706",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "position": "146",
+  "system_name": "Deciat",
+  "system_name_lower": "deciat",
+  "state": "civilwar",
+  "influence": 0.116,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Deciat Corp.",
+    "opponent_faction_id": "6b26f236864ee4e985ee2701",
+    "opponent_name_lower": "deciat corp."
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee2709",
+  "system_id": "6b26f236864ee4e985ee2708",
+  "position": "147",
+  "system_name": "Eurybia",
+  "system_name_lower": "eurybia",
+  "state": "boom",
+  "influence": 0.130303,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:48:59.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee270a",
+  "system_id": "6b26f236864ee4e985ee2708",
+  "position": "148",
+  "system_name": "Eurybia",
+  "system_name_lower": "eurybia",
+  "state": "civilwar",
+  "influence": 0.138384,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Sahni Defence Hub",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "sahni defence hub",
+    "opponent_name": "Eurybia Jet Major Systems",
+    "opponent_faction_id": "6b26f236864ee4e985ee270d",
+    "opponent_name_lower": "eurybia jet major systems"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee270b",
+  "system_id": "6b26f236864ee4e985ee2708",
+  "position": "149",
+  "system_name": "Eurybia",
+  "system_name_lower": "eurybia",
+  "state": "none",
+  "influence": 0.105051,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee270c",
+  "system_id": "6b26f236864ee4e985ee2708",
+  "position": "150",
+  "system_name": "Eurybia",
+  "system_name_lower": "eurybia",
+  "state": "boom",
+  "influence": 0.3,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "pirateattack",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee270d",
+  "system_id": "6b26f236864ee4e985ee2708",
+  "position": "151",
+  "system_name": "Eurybia",
+  "system_name_lower": "eurybia",
+  "state": "civilwar",
+  "influence": 0.138384,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Eurybia Empire Consulate",
+    "opponent_faction_id": "6b26f236864ee4e985ee270a",
+    "opponent_name_lower": "eurybia empire consulate"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee270e",
+  "system_id": "6b26f236864ee4e985ee2708",
+  "position": "152",
+  "system_name": "Eurybia",
+  "system_name_lower": "eurybia",
+  "state": "none",
+  "influence": 0.09697,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "infrastructurefailure",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "faction_id": "6b26f236864ee4e985ee270f",
+  "system_id": "6b26f236864ee4e985ee2708",
+  "position": "153",
+  "system_name": "Eurybia",
+  "system_name_lower": "eurybia",
+  "state": "lockdown",
+  "influence": 0.090909,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2711",
+  "system_id": "6b26f237864ee4e985ee2710",
+  "position": "154",
+  "system_name": "Cubeo",
+  "system_name_lower": "cubeo",
+  "state": "none",
+  "influence": 0.07,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2712",
+  "system_id": "6b26f237864ee4e985ee2710",
+  "position": "155",
+  "system_name": "Cubeo",
+  "system_name_lower": "cubeo",
+  "state": "none",
+  "influence": 0.081,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2713",
+  "system_id": "6b26f237864ee4e985ee2710",
+  "position": "156",
+  "system_name": "Cubeo",
+  "system_name_lower": "cubeo",
+  "state": "none",
+  "influence": 0.126,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2714",
+  "system_id": "6b26f237864ee4e985ee2710",
+  "position": "157",
+  "system_name": "Cubeo",
+  "system_name_lower": "cubeo",
+  "state": "none",
+  "influence": 0.087,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2715",
+  "system_id": "6b26f237864ee4e985ee2710",
+  "position": "158",
+  "system_name": "Cubeo",
+  "system_name_lower": "cubeo",
+  "state": "none",
+  "influence": 0.102,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2716",
+  "system_id": "6b26f237864ee4e985ee2710",
+  "position": "159",
+  "system_name": "Cubeo",
+  "system_name_lower": "cubeo",
+  "state": "boom",
+  "influence": 0.422,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:52:21.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2717",
+  "system_id": "6b26f237864ee4e985ee2710",
+  "position": "160",
+  "system_name": "Cubeo",
+  "system_name_lower": "cubeo",
+  "state": "expansion",
+  "influence": 0.112,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:06.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee271f",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "position": "161",
+  "system_name": "HIP 22006",
+  "system_name_lower": "hip 22006",
+  "state": "war",
+  "influence": 0.105105,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Anvil Beacon",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "anvil beacon",
+    "opponent_name": "HIP 22006 Transport Network",
+    "opponent_faction_id": "6b26f237864ee4e985ee2723",
+    "opponent_name_lower": "hip 22006 transport network"
+   }
+  ],
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2720",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "position": "162",
+  "system_name": "HIP 22006",
+  "system_name_lower": "hip 22006",
+  "state": "none",
+  "influence": 0.027027,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2721",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "position": "163",
+  "system_name": "HIP 22006",
+  "system_name_lower": "hip 22006",
+  "state": "none",
+  "influence": 0.537538,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "boom",
+    "trend": 0
+   },
+   {
+    "state": "terrorism",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2722",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "position": "164",
+  "system_name": "HIP 22006",
+  "system_name_lower": "hip 22006",
+  "state": "outbreak",
+  "influence": 0.094094,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "outbreak"
+   }
+  ],
+  "pending_states": [
+   {
+    "state": "civilwar",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Gluschenko Astrophysics Forum",
+    "status": "pending",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "gluschenko astrophysics forum",
+    "opponent_name": "People's HIP 22006 Republic Party",
+    "opponent_faction_id": "6b26f237864ee4e985ee2725",
+    "opponent_name_lower": "people's hip 22006 republic party"
+   }
+  ],
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2723",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "position": "165",
+  "system_name": "HIP 22006",
+  "system_name_lower": "hip 22006",
+  "state": "war",
+  "influence": 0.105105,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Jawara Dredging Enterprise",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "jawara dredging enterprise",
+    "opponent_name": "Imperial Concilium",
+    "opponent_faction_id": "6b26f237864ee4e985ee271f",
+    "opponent_name_lower": "imperial concilium"
+   }
+  ],
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2724",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "position": "166",
+  "system_name": "HIP 22006",
+  "system_name_lower": "hip 22006",
+  "state": "none",
+  "influence": 0.037037,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "faction_id": "6b26f237864ee4e985ee2725",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "position": "167",
+  "system_name": "HIP 22006",
+  "system_name_lower": "hip 22006",
+  "state": "none",
+  "influence": 0.094094,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "civilwar",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "pending",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "HIP 22006 Guardians of Tradition",
+    "opponent_faction_id": "6b26f237864ee4e985ee2722",
+    "opponent_name_lower": "hip 22006 guardians of tradition"
+   }
+  ],
+  "updated_at": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2727",
+  "system_id": "6b26f238864ee4e985ee2726",
+  "position": "168",
+  "system_name": "HIP 60573",
+  "system_name_lower": "hip 60573",
+  "state": "none",
+  "influence": 0.714855,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:30.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2728",
+  "system_id": "6b26f238864ee4e985ee2726",
+  "position": "169",
+  "system_name": "HIP 60573",
+  "system_name_lower": "hip 60573",
+  "state": "expansion",
+  "influence": 0.041874,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:30.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2729",
+  "system_id": "6b26f238864ee4e985ee2726",
+  "position": "170",
+  "system_name": "HIP 60573",
+  "system_name_lower": "hip 60573",
+  "state": "expansion",
+  "influence": 0.2333,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:30.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee272a",
+  "system_id": "6b26f238864ee4e985ee2726",
+  "position": "171",
+  "system_name": "HIP 60573",
+  "system_name_lower": "hip 60573",
+  "state": "retreat",
+  "influence": 0.00997,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "retreat"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:45:30.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee272e",
+  "system_id": "6b26f238864ee4e985ee272d",
+  "position": "172",
+  "system_name": "Kae Uh",
+  "system_name_lower": "kae uh",
+  "state": "none",
+  "influence": 0.216915,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:46:33.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee272f",
+  "system_id": "6b26f238864ee4e985ee272d",
+  "position": "173",
+  "system_name": "Kae Uh",
+  "system_name_lower": "kae uh",
+  "state": "expansion",
+  "influence": 0.084577,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:46:33.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2730",
+  "system_id": "6b26f238864ee4e985ee272d",
+  "position": "174",
+  "system_name": "Kae Uh",
+  "system_name_lower": "kae uh",
+  "state": "none",
+  "influence": 0.097512,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:46:33.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2732",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "position": "175",
+  "system_name": "Wyrd",
+  "system_name_lower": "wyrd",
+  "state": "boom",
+  "influence": 0.190619,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "pirateattack",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2733",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "position": "176",
+  "system_name": "Wyrd",
+  "system_name_lower": "wyrd",
+  "state": "election",
+  "influence": 0.10479,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "election"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "publicholiday",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "election",
+    "stake": "",
+    "status": "active",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Legacy Corp",
+    "opponent_faction_id": "6b26f238864ee4e985ee2737",
+    "opponent_name_lower": "legacy corp"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2734",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "position": "177",
+  "system_name": "Wyrd",
+  "system_name_lower": "wyrd",
+  "state": "civilwar",
+  "influence": 0.106786,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "outbreak",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Flewitt Industrial Workshop",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "flewitt industrial workshop",
+    "opponent_name": "Wyrd Jet Power Industries",
+    "opponent_faction_id": "6b26f238864ee4e985ee2736",
+    "opponent_name_lower": "wyrd jet power industries"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2735",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "position": "178",
+  "system_name": "Wyrd",
+  "system_name_lower": "wyrd",
+  "state": "none",
+  "influence": 0.058882,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2736",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "position": "179",
+  "system_name": "Wyrd",
+  "system_name_lower": "wyrd",
+  "state": "civilwar",
+  "influence": 0.106786,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "civilliberty",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Shepherd Engineering Hub",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "shepherd engineering hub",
+    "opponent_name": "Traditional Wyrd Justice Party",
+    "opponent_faction_id": "6b26f238864ee4e985ee2734",
+    "opponent_name_lower": "traditional wyrd justice party"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "faction_id": "6b26f238864ee4e985ee2737",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "position": "180",
+  "system_name": "Wyrd",
+  "system_name_lower": "wyrd",
+  "state": "election",
+  "influence": 0.10479,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "election"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "pirateattack",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "election",
+    "stake": "Almeida Mining Exploration",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "almeida mining exploration",
+    "opponent_name": "Wyrd People's Party",
+    "opponent_faction_id": "6b26f238864ee4e985ee2733",
+    "opponent_name_lower": "wyrd people's party"
+   }
+  ],
+  "updated_at": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee273d",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "position": "181",
+  "system_name": "Shou Xing",
+  "system_name_lower": "shou xing",
+  "state": "civilwar",
+  "influence": 0.140974,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Card Holdings",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "card holdings",
+    "opponent_name": "Shou Xing Labour",
+    "opponent_faction_id": "6b26f23a864ee4e985ee2740",
+    "opponent_name_lower": "shou xing labour"
+   }
+  ],
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee273e",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "position": "182",
+  "system_name": "Shou Xing",
+  "system_name_lower": "shou xing",
+  "state": "bust",
+  "influence": 0.039554,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "bust"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "drought",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee273f",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "position": "183",
+  "system_name": "Shou Xing",
+  "system_name_lower": "shou xing",
+  "state": "civilwar",
+  "influence": 0.08215,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Kim Mining Site",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "kim mining site",
+    "opponent_name": "Brotherhood of Shou Xing",
+    "opponent_faction_id": "6b26f23a864ee4e985ee2741",
+    "opponent_name_lower": "brotherhood of shou xing"
+   }
+  ],
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2740",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "position": "184",
+  "system_name": "Shou Xing",
+  "system_name_lower": "shou xing",
+  "state": "civilwar",
+  "influence": 0.140974,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Kryyst Leisure District",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "kryyst leisure district",
+    "opponent_name": "Shou Xing Law Party",
+    "opponent_faction_id": "6b26f23a864ee4e985ee273d",
+    "opponent_name_lower": "shou xing law party"
+   }
+  ],
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2741",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "position": "185",
+  "system_name": "Shou Xing",
+  "system_name_lower": "shou xing",
+  "state": "civilwar",
+  "influence": 0.08215,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Nakagawa Mineralogic Reserve",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "nakagawa mineralogic reserve",
+    "opponent_name": "Shou Xing Creative Group",
+    "opponent_faction_id": "6b26f23a864ee4e985ee273f",
+    "opponent_name_lower": "shou xing creative group"
+   }
+  ],
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2742",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "position": "186",
+  "system_name": "Shou Xing",
+  "system_name_lower": "shou xing",
+  "state": "none",
+  "influence": 0.514199,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2742",
+  "system_id": "6b26f23d864ee4e985ee2774",
+  "position": "187",
+  "system_name": "R Coronae Austrini",
+  "system_name_lower": "r coronae austrini",
+  "state": "none",
+  "influence": 0.353646,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2746",
+  "system_id": "6b26f23a864ee4e985ee2745",
+  "position": "188",
+  "system_name": "Haroingori",
+  "system_name_lower": "haroingori",
+  "state": "none",
+  "influence": 0.129741,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2747",
+  "system_id": "6b26f23a864ee4e985ee2745",
+  "position": "189",
+  "system_name": "Haroingori",
+  "system_name_lower": "haroingori",
+  "state": "none",
+  "influence": 0.292415,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2748",
+  "system_id": "6b26f23a864ee4e985ee2745",
+  "position": "190",
+  "system_name": "Haroingori",
+  "system_name_lower": "haroingori",
+  "state": "none",
+  "influence": 0.05988,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2749",
+  "system_id": "6b26f23a864ee4e985ee2745",
+  "position": "191",
+  "system_name": "Haroingori",
+  "system_name_lower": "haroingori",
+  "state": "boom",
+  "influence": 0.472056,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee274a",
+  "system_id": "6b26f23a864ee4e985ee2745",
+  "position": "192",
+  "system_name": "Haroingori",
+  "system_name_lower": "haroingori",
+  "state": "none",
+  "influence": 0.013972,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee274b",
+  "system_id": "6b26f23a864ee4e985ee2745",
+  "position": "193",
+  "system_name": "Haroingori",
+  "system_name_lower": "haroingori",
+  "state": "none",
+  "influence": 0.031936,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:09:56.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee274d",
+  "system_id": "6b26f23a864ee4e985ee274c",
+  "position": "194",
+  "system_name": "Wolf 1060",
+  "system_name_lower": "wolf 1060",
+  "state": "none",
+  "influence": 0.112,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee274e",
+  "system_id": "6b26f23a864ee4e985ee274c",
+  "position": "195",
+  "system_name": "Wolf 1060",
+  "system_name_lower": "wolf 1060",
+  "state": "civilwar",
+  "influence": 0.103,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Uniyal's Venture",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "uniyal's venture",
+    "opponent_name": "Wolf 1060 Major Corporation",
+    "opponent_faction_id": "6b26f23a864ee4e985ee2752",
+    "opponent_name_lower": "wolf 1060 major corporation"
+   }
+  ],
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee274f",
+  "system_id": "6b26f23a864ee4e985ee274c",
+  "position": "196",
+  "system_name": "Wolf 1060",
+  "system_name_lower": "wolf 1060",
+  "state": "civilwar",
+  "influence": 0.054,
+  "happiness": "$faction_happinessband3;",
+  "active_states": [
+   {
+    "state": "infrastructurefailure"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Hitchen Engineering Silo",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "hitchen engineering silo",
+    "opponent_name": "Natural Wolf 1060 Dominion",
+    "opponent_faction_id": "6b26f23a864ee4e985ee2750",
+    "opponent_name_lower": "natural wolf 1060 dominion"
+   }
+  ],
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2750",
+  "system_id": "6b26f23a864ee4e985ee274c",
+  "position": "197",
+  "system_name": "Wolf 1060",
+  "system_name_lower": "wolf 1060",
+  "state": "civilwar",
+  "influence": 0.114,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "publicholiday",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Wolf 1060 Co",
+    "opponent_faction_id": "6b26f23a864ee4e985ee274f",
+    "opponent_name_lower": "wolf 1060 co"
+   }
+  ],
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2751",
+  "system_id": "6b26f23a864ee4e985ee274c",
+  "position": "198",
+  "system_name": "Wolf 1060",
+  "system_name_lower": "wolf 1060",
+  "state": "expansion",
+  "influence": 0.514,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23a864ee4e985ee2752",
+  "system_id": "6b26f23a864ee4e985ee274c",
+  "position": "199",
+  "system_name": "Wolf 1060",
+  "system_name_lower": "wolf 1060",
+  "state": "civilwar",
+  "influence": 0.103,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Independent Wolf 1060 Future",
+    "opponent_faction_id": "6b26f23a864ee4e985ee274e",
+    "opponent_name_lower": "independent wolf 1060 future"
+   }
+  ],
+  "updated_at": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23b864ee4e985ee2756",
+  "system_id": "6b26f23b864ee4e985ee2755",
+  "position": "200",
+  "system_name": "Meene",
+  "system_name_lower": "meene",
+  "state": "none",
+  "influence": 0.042,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "war",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "",
+    "status": "",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Independent HIP 29241 Green Party",
+    "opponent_faction_id": "6b26f23b864ee4e985ee275c",
+    "opponent_name_lower": "independent hip 29241 green party"
+   }
+  ],
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "faction_id": "6b26f23b864ee4e985ee2757",
+  "system_id": "6b26f23b864ee4e985ee2755",
+  "position": "201",
+  "system_name": "Meene",
+  "system_name_lower": "meene",
+  "state": "none",
+  "influence": 0.085,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "faction_id": "6b26f23b864ee4e985ee2758",
+  "system_id": "6b26f23b864ee4e985ee2755",
+  "position": "202",
+  "system_name": "Meene",
+  "system_name_lower": "meene",
+  "state": "none",
+  "influence": 0.083,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "faction_id": "6b26f23b864ee4e985ee2759",
+  "system_id": "6b26f23b864ee4e985ee2755",
+  "position": "203",
+  "system_name": "Meene",
+  "system_name_lower": "meene",
+  "state": "none",
+  "influence": 0.067,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "faction_id": "6b26f23b864ee4e985ee275a",
+  "system_id": "6b26f23b864ee4e985ee2755",
+  "position": "204",
+  "system_name": "Meene",
+  "system_name_lower": "meene",
+  "state": "none",
+  "influence": 0.022,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "faction_id": "6b26f23b864ee4e985ee275b",
+  "system_id": "6b26f23b864ee4e985ee2755",
+  "position": "205",
+  "system_name": "Meene",
+  "system_name_lower": "meene",
+  "state": "boom",
+  "influence": 0.579,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "faction_id": "6b26f23b864ee4e985ee275c",
+  "system_id": "6b26f23b864ee4e985ee2755",
+  "position": "206",
+  "system_name": "Meene",
+  "system_name_lower": "meene",
+  "state": "none",
+  "influence": 0.122,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "war",
+    "trend": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Weber Dock",
+    "status": "",
+    "days_won": 4,
+    "station_id": null,
+    "stake_lower": "weber dock",
+    "opponent_name": "Meene General Industries",
+    "opponent_faction_id": "6b26f23b864ee4e985ee2756",
+    "opponent_name_lower": "meene general industries"
+   }
+  ],
+  "updated_at": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "faction_id": "6b26f23c864ee4e985ee2762",
+  "system_id": "6b26f23c864ee4e985ee2761",
+  "position": "207",
+  "system_name": "Col 285 Sector OQ-N b7-6",
+  "system_name_lower": "col 285 sector oq-n b7-6",
+  "state": "none",
+  "influence": 0.035035,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "faction_id": "6b26f23c864ee4e985ee2763",
+  "system_id": "6b26f23c864ee4e985ee2761",
+  "position": "208",
+  "system_name": "Col 285 Sector OQ-N b7-6",
+  "system_name_lower": "col 285 sector oq-n b7-6",
+  "state": "expansion",
+  "influence": 0.114114,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "faction_id": "6b26f23c864ee4e985ee2764",
+  "system_id": "6b26f23c864ee4e985ee2761",
+  "position": "209",
+  "system_name": "Col 285 Sector OQ-N b7-6",
+  "system_name_lower": "col 285 sector oq-n b7-6",
+  "state": "war",
+  "influence": 0.377377,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Adelman Camp",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "adelman camp",
+    "opponent_name": "Praetorian Alliance",
+    "opponent_faction_id": "6b26f23c864ee4e985ee2766",
+    "opponent_name_lower": "praetorian alliance"
+   }
+  ],
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "faction_id": "6b26f23c864ee4e985ee2765",
+  "system_id": "6b26f23c864ee4e985ee2761",
+  "position": "210",
+  "system_name": "Col 285 Sector OQ-N b7-6",
+  "system_name_lower": "col 285 sector oq-n b7-6",
+  "state": "none",
+  "influence": 0.096096,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "faction_id": "6b26f23c864ee4e985ee2766",
+  "system_id": "6b26f23c864ee4e985ee2761",
+  "position": "211",
+  "system_name": "Col 285 Sector OQ-N b7-6",
+  "system_name_lower": "col 285 sector oq-n b7-6",
+  "state": "war",
+  "influence": 0.377377,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "war"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "war",
+    "stake": "Bisson Reach",
+    "status": "active",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "bisson reach",
+    "opponent_name": "Steel Wolves Aegis Tactical",
+    "opponent_faction_id": "6b26f23c864ee4e985ee2764",
+    "opponent_name_lower": "steel wolves aegis tactical"
+   }
+  ],
+  "updated_at": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "faction_id": "6b26f23c864ee4e985ee2768",
+  "system_id": "6b26f23c864ee4e985ee2767",
+  "position": "212",
+  "system_name": "D Carinae",
+  "system_name_lower": "d carinae",
+  "state": "none",
+  "influence": 0.164659,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:05.000Z"
+ },
+ {
+  "faction_id": "6b26f23c864ee4e985ee2769",
+  "system_id": "6b26f23c864ee4e985ee2767",
+  "position": "213",
+  "system_name": "D Carinae",
+  "system_name_lower": "d carinae",
+  "state": "none",
+  "influence": 0.243976,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:05.000Z"
+ },
+ {
+  "faction_id": "6b26f23c864ee4e985ee276a",
+  "system_id": "6b26f23c864ee4e985ee2767",
+  "position": "214",
+  "system_name": "D Carinae",
+  "system_name_lower": "d carinae",
+  "state": "expansion",
+  "influence": 0.591365,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:56:05.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee276c",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "position": "215",
+  "system_name": "Epsilon Hydri",
+  "system_name_lower": "epsilon hydri",
+  "state": "none",
+  "influence": 0.083832,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "civilwar",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "",
+    "status": "pending",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "",
+    "opponent_name": "Epsilon Hydri Coordinated",
+    "opponent_faction_id": "6b26f23d864ee4e985ee2770",
+    "opponent_name_lower": "epsilon hydri coordinated"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee276d",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "position": "216",
+  "system_name": "Epsilon Hydri",
+  "system_name_lower": "epsilon hydri",
+  "state": "none",
+  "influence": 0.038922,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "infrastructurefailure",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee276e",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "position": "217",
+  "system_name": "Epsilon Hydri",
+  "system_name_lower": "epsilon hydri",
+  "state": "none",
+  "influence": 0.136727,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee276f",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "position": "218",
+  "system_name": "Epsilon Hydri",
+  "system_name_lower": "epsilon hydri",
+  "state": "boom",
+  "influence": 0.483034,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "boom"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee2770",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "position": "219",
+  "system_name": "Epsilon Hydri",
+  "system_name_lower": "epsilon hydri",
+  "state": "none",
+  "influence": 0.083832,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "civilwar",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Torrens Interstellar Trading Outpost",
+    "status": "pending",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "torrens interstellar trading outpost",
+    "opponent_name": "Epsilon Hydri Crimson Council",
+    "opponent_faction_id": "6b26f23d864ee4e985ee276c",
+    "opponent_name_lower": "epsilon hydri crimson council"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee2771",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "position": "220",
+  "system_name": "Epsilon Hydri",
+  "system_name_lower": "epsilon hydri",
+  "state": "civilwar",
+  "influence": 0.076846,
+  "happiness": "$faction_happinessband3;",
+  "active_states": [
+   {
+    "state": "infrastructurefailure"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Jordan Legacy",
+    "status": "active",
+    "days_won": 1,
+    "station_id": null,
+    "stake_lower": "jordan legacy",
+    "opponent_name": "Nobles of Epsilon Hydri",
+    "opponent_faction_id": "6b26f23d864ee4e985ee2772",
+    "opponent_name_lower": "nobles of epsilon hydri"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee2772",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "position": "221",
+  "system_name": "Epsilon Hydri",
+  "system_name_lower": "epsilon hydri",
+  "state": "civilwar",
+  "influence": 0.096806,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Kryyst Analysis Lab",
+    "status": "active",
+    "days_won": 3,
+    "station_id": null,
+    "stake_lower": "kryyst analysis lab",
+    "opponent_name": "Corvos",
+    "opponent_faction_id": "6b26f23d864ee4e985ee2771",
+    "opponent_name_lower": "corvos"
+   }
+  ],
+  "updated_at": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee2775",
+  "system_id": "6b26f23d864ee4e985ee2774",
+  "position": "222",
+  "system_name": "R Coronae Austrini",
+  "system_name_lower": "r coronae austrini",
+  "state": "none",
+  "influence": 0.146853,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee2776",
+  "system_id": "6b26f23d864ee4e985ee2774",
+  "position": "223",
+  "system_name": "R Coronae Austrini",
+  "system_name_lower": "r coronae austrini",
+  "state": "none",
+  "influence": 0.153846,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee2777",
+  "system_id": "6b26f23d864ee4e985ee2774",
+  "position": "224",
+  "system_name": "R Coronae Austrini",
+  "system_name_lower": "r coronae austrini",
+  "state": "none",
+  "influence": 0.096903,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee2778",
+  "system_id": "6b26f23d864ee4e985ee2774",
+  "position": "225",
+  "system_name": "R Coronae Austrini",
+  "system_name_lower": "r coronae austrini",
+  "state": "none",
+  "influence": 0.078921,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee2779",
+  "system_id": "6b26f23d864ee4e985ee2774",
+  "position": "226",
+  "system_name": "R Coronae Austrini",
+  "system_name_lower": "r coronae austrini",
+  "state": "expansion",
+  "influence": 0.16983,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "expansion"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:58:21.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee277b",
+  "system_id": "6b26f23d864ee4e985ee277a",
+  "position": "227",
+  "system_name": "Beta-1 Tucanae",
+  "system_name_lower": "beta-1 tucanae",
+  "state": "civilwar",
+  "influence": 0.120324,
+  "happiness": "$faction_happinessband3;",
+  "active_states": [
+   {
+    "state": "infrastructurefailure"
+   },
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Rocklynne Camp",
+    "status": "active",
+    "days_won": 2,
+    "station_id": null,
+    "stake_lower": "rocklynne camp",
+    "opponent_name": "Beta-1 Tucanae Power Network",
+    "opponent_faction_id": "6b26f23d864ee4e985ee277e",
+    "opponent_name_lower": "beta-1 tucanae power network"
+   }
+  ],
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee277c",
+  "system_id": "6b26f23d864ee4e985ee277a",
+  "position": "228",
+  "system_name": "Beta-1 Tucanae",
+  "system_name_lower": "beta-1 tucanae",
+  "state": "none",
+  "influence": 0.048534,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee277d",
+  "system_id": "6b26f23d864ee4e985ee277a",
+  "position": "229",
+  "system_name": "Beta-1 Tucanae",
+  "system_name_lower": "beta-1 tucanae",
+  "state": "none",
+  "influence": 0.048534,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee277e",
+  "system_id": "6b26f23d864ee4e985ee277a",
+  "position": "230",
+  "system_name": "Beta-1 Tucanae",
+  "system_name_lower": "beta-1 tucanae",
+  "state": "civilwar",
+  "influence": 0.120324,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [
+   {
+    "state": "civilwar"
+   }
+  ],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [
+   {
+    "type": "civilwar",
+    "stake": "Humphreys Oasis",
+    "status": "active",
+    "days_won": 0,
+    "station_id": null,
+    "stake_lower": "humphreys oasis",
+    "opponent_name": "Beta-1 Tucanae Empire Consulate",
+    "opponent_faction_id": "6b26f23d864ee4e985ee277b",
+    "opponent_name_lower": "beta-1 tucanae empire consulate"
+   }
+  ],
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee277f",
+  "system_id": "6b26f23d864ee4e985ee277a",
+  "position": "231",
+  "system_name": "Beta-1 Tucanae",
+  "system_name_lower": "beta-1 tucanae",
+  "state": "none",
+  "influence": 0.077856,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "faction_id": "6b26f23d864ee4e985ee2780",
+  "system_id": "6b26f23d864ee4e985ee277a",
+  "position": "232",
+  "system_name": "Beta-1 Tucanae",
+  "system_name_lower": "beta-1 tucanae",
+  "state": "none",
+  "influence": 0.192113,
+  "happiness": "$faction_happinessband2;",
+  "active_states": [],
+  "pending_states": [],
+  "recovering_states": [
+   {
+    "state": "expansion",
+    "trend": 0
+   }
+  ],
+  "conflicts": [],
+  "updated_at": "2026-12-19T20:59:19.000Z"
+ }
+]

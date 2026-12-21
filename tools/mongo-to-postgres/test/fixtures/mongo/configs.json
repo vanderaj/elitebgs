@@ -1,0 +1,16 @@
+[
+ {
+  "_id": {
+   "$oid": "6b26f2326a7c9c7dea7bcc6d"
+  },
+  "time_offset": 60000,
+  "guild_id": "",
+  "admin_channel_id": "",
+  "user_role_id": "",
+  "blacklisted_software": [],
+  "version_software": [],
+  "whitelisted_software": [
+   ".*"
+  ]
+ }
+]
