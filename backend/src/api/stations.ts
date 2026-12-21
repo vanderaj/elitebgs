@@ -29,6 +29,7 @@ export async function listStations(q: ApiQuery): Promise<ApiPage> {
     ids: optionalList(q.id),
     names: lowerList(q.name),
     nameBeginsWith: beginsWith(q),
+    nameContains: q.contains?.toLowerCase(),
     types: lowerList(q.type),
     systems: lowerList(q.system),
     systemIds: optionalList(q.systemId),

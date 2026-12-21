@@ -24,8 +24,9 @@
       Open the <router-link :to="{ name: 'systems' }">systems</router-link>,
       <router-link :to="{ name: 'factions' }">factions</router-link> or
       <router-link :to="{ name: 'stations' }">stations</router-link> page and type in the search box. The list narrows
-      as you type. Searches match the start of the name and ignore case, so <code>qa'</code> finds Qa'wakana, but
-      <code>wakana</code> doesn't. Select a name to open its page.
+      as you type. Searches ignore case. One or two characters match the start of the name; from three characters the
+      text can be anywhere in it, so <code>qa</code> and <code>wakana</code> both find Qa'wakana. Select a name to open
+      its page.
     </p>
 
     <h2>Reading a system or faction page</h2>

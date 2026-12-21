@@ -40,6 +40,7 @@ import {
   PAGE_SIZE,
   pageNumber,
   pageOf,
+  containing,
   startsWith,
   toDoc,
   toNumber,
@@ -51,6 +52,8 @@ export interface SystemFilter {
   ids?: string[] | undefined
   names?: string[] | undefined
   nameBeginsWith?: string | undefined
+  /** lower case; combines with the other name filters */
+  nameContains?: string | undefined
   allegiances?: string[] | undefined
   governments?: string[] | undefined
   states?: string[] | undefined
@@ -144,6 +147,7 @@ function conditions(filter: SystemFilter) {
     // A prefix replaces the exact names (as it always has)
     if (filter.nameBeginsWith !== undefined) and.push(eb('s.name_lower', 'like', startsWith(filter.nameBeginsWith)))
     else if (filter.names) and.push(eb('s.name_lower', 'in', filter.names))
+    if (filter.nameContains !== undefined) and.push(eb('s.name_lower', 'like', containing(filter.nameContains)))
     if (filter.allegiances) and.push(eb('s.allegiance', 'in', filter.allegiances))
     if (filter.governments) and.push(eb('s.government', 'in', filter.governments))
     if (filter.states) and.push(eb('s.state', 'in', filter.states))

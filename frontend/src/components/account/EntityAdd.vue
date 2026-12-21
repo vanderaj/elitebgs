@@ -43,7 +43,7 @@
 import { mdiPlus } from '@mdi/js'
 import { computed, ref, watch } from 'vue'
 import type { MonitorKind } from '@/api/auth'
-import { api, docsOf } from '@/api/client'
+import { api, docsOf, nameSearch } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 
 interface Option {
@@ -63,11 +63,11 @@ const busy = ref(false)
 const message = ref('')
 
 const noDataText = computed(() =>
-  searching.value ? 'Searching…' : text.value.trim() ? `No ${noun.value} starts with that` : 'Type to search',
+  searching.value ? 'Searching…' : text.value.trim() ? `No ${noun.value} matches that` : 'Type to search',
 )
 
-const search = async (beginsWith: string): Promise<Option[]> => {
-  const query = { query: { beginsWith, minimal: true, page: 1 } }
+const search = async (typed: string): Promise<Option[]> => {
+  const query = { query: { ...nameSearch(typed), minimal: true, page: 1 } }
   const { data } =
     props.kind === 'factions'
       ? await api.GET('/ebgs/v6/factions', { params: query })

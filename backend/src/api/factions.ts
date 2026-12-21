@@ -31,6 +31,7 @@ export async function listFactions(q: ApiQuery): Promise<ApiPage> {
     ids: optionalList(q.id),
     names: lowerList(q.name),
     nameBeginsWith: beginsWith(q),
+    nameContains: q.contains?.toLowerCase(),
     allegiances: lowerList(q.allegiance),
     governments: lowerList(q.government),
     systems: lowerList(q.system),

@@ -30,7 +30,7 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
 import { onMounted } from 'vue'
-import { api, docsOf, type System } from '@/api/client'
+import { api, docsOf, nameSearch, type System } from '@/api/client'
 import SearchList, { type SearchRow } from '@/components/bgs/SearchList.vue'
 import { FIELDS } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
@@ -49,8 +49,10 @@ const HEADERS = [
   { title: FIELDS.state.label, key: 'state', sortable: false },
 ]
 
-const search = async (page: number, beginsWith: string) => {
-  const { data } = await api.GET('/ebgs/v6/systems', { params: { query: { page, beginsWith, minimal: true } } })
+const search = async (page: number, text: string) => {
+  const { data } = await api.GET('/ebgs/v6/systems', {
+    params: { query: { page, ...nameSearch(text), minimal: true } },
+  })
   return data ? { docs: docsOf<System>(data), total: data.total } : null
 }
 
