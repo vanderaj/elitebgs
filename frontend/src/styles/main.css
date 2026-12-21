@@ -101,7 +101,8 @@
     margin: 0.25em 0 0;
   }
 
-  .prose a {
+  /* Text links only: a v-btn with href or to is also an <a>, and keeps its own colours */
+  .prose a:not(.v-btn) {
     color: rgb(var(--v-theme-secondary));
     text-decoration: underline;
     overflow-wrap: anywhere;
