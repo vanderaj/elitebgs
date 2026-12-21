@@ -32,7 +32,7 @@ import { createInterface } from 'node:readline'
 import { parseArgs } from 'node:util'
 import { createGunzip } from 'node:zlib'
 
-import type * as JournalModule from '../journal.ts'
+import type * as JournalModule from '../journal/index.ts'
 import type { ListenerData } from '../data/listener.ts'
 import { parseLine, toDockMessages, toJumpMessage, type SpanshRecord } from './convert.ts'
 
@@ -103,7 +103,7 @@ function report(listener: Listener | null, started: number, final = false): void
 async function loadListener(): Promise<Listener> {
   const db = await import('../db.ts')
   await db.checkDatabase()
-  const journalModule = await import('../journal.ts')
+  const journalModule = await import('../journal/index.ts')
   const { listenerData } = await import('../data/listener.ts')
   return {
     journalModule,

@@ -33,7 +33,7 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 - Personal data is removed by senders (`Wanted`, fuel/jump details, `Latitude`/`Longitude`, faction `MyReputation`/`HomeSystem`/`HappiestSystem`/`SquadronFaction`, all `*_Localised`). Never rely on those fields, and **never store them** if a sender leaks them.
 - **Live vs Legacy galaxy:** `gameversion` ≥ 4 (or `CAPI-Live-*`) is the Live galaxy. 3.8 / `CAPI-Legacy-*` is Legacy, a separate frozen galaxy whose data must not be mixed into Live BGS records. The listener currently only reports legacy messages to Bugsnag. Make sure it also **drops** them.
 
-### Events and fields Elite BGS uses (from `eddn_listener/src/journal.ts`; the zod schemas in `src/eddn/messages.ts` list every field read)
+### Events and fields Elite BGS uses (from `eddn_listener/src/journal/`; the zod schemas in `src/eddn/messages.ts` list every field read)
 
 - **`FSDJump`, `Location`, `CarrierJump`** → system + factions + conflicts:
   - System: `StarSystem`, `SystemAddress`, `StarPos`, `SystemEconomy`, `SystemSecondEconomy`, `SystemGovernment`, `SystemAllegiance`, `SystemSecurity`, `Population`, `SystemFaction{Name, FactionState}`.

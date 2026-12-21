@@ -114,7 +114,7 @@ One concern per PR, tests green, no API snapshot changes unless the PR says why.
 1. **`@elitebgs/service` and the lifecycle** (D1, D2, D3, D10; done in PR 1): the package with config loading, error reporting, HTTP start, start-up checks and shutdown, adopted by all four services; `shared/load-env.js` moves into it. Adds tests for the lifecycle and a SIGTERM test per service.
 2. **Errors and logs** (D4, D5; done in PR 2): the operational error hierarchy, process-level handlers, pino in place of `console` and morgan.
 3. **Listener queue** (D6) and its `/health` counters (done in PR 3).
-4. **Journal split** (D7), with no behaviour change.
+4. **Journal split** (D7), with no behaviour change (done in PR 4).
 5. **Backend query functions** (D8): cache middleware, query functions, chart generator in process.
 6. **Branded ids** (D9).
 7. **Phase 3 close:** a security sweep (the `security-sweep` skill), docs and CLAUDE.md pass, and the report of which upstream issues are closed and which remain.

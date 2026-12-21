@@ -25,7 +25,7 @@ import { WorkQueue, type WorkQueueStats } from '@elitebgs/service'
 import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
 import { logger } from './log.ts'
-import { JOURNAL_SCHEMAS, Journal } from './journal.ts'
+import { JOURNAL_SCHEMAS, Journal } from './journal/index.ts'
 
 /**
  * EDDN relays around 20 messages a second, so five silent minutes means the connection is
