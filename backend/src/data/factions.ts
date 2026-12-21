@@ -31,6 +31,7 @@ import {
   PAGE_SIZE,
   pageNumber,
   pageOf,
+  containing,
   startsWith,
   toDoc,
   validIds,
@@ -42,6 +43,8 @@ export interface FactionFilter {
   ids?: string[] | undefined
   names?: string[] | undefined
   nameBeginsWith?: string | undefined
+  /** lower case; combines with the other name filters */
+  nameContains?: string | undefined
   allegiances?: string[] | undefined
   governments?: string[] | undefined
   /** names of systems the faction is present in */
@@ -84,6 +87,7 @@ function factionConditions(filter: FactionFilter) {
     // A prefix replaces the exact names (as it always has)
     if (filter.nameBeginsWith !== undefined) and.push(eb('name_lower', 'like', startsWith(filter.nameBeginsWith)))
     else if (filter.names) and.push(eb('name_lower', 'in', filter.names))
+    if (filter.nameContains !== undefined) and.push(eb('name_lower', 'like', containing(filter.nameContains)))
     if (filter.allegiances) and.push(eb('allegiance', 'in', filter.allegiances))
     if (filter.governments) and.push(eb('government', 'in', filter.governments))
     const presence = eb

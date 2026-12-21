@@ -12,6 +12,7 @@ get:
     - $ref: ../components/parameters/id.yaml
     - $ref: ../components/parameters/name.yaml
     - $ref: ../components/parameters/beginsWith.yaml
+    - $ref: ../components/parameters/contains.yaml
     - name: type
       in: query
       description: Station type in lower case, such as `coriolis`. Repeat to match any of several.

@@ -13,6 +13,7 @@ get:
     - $ref: ../components/parameters/id.yaml
     - $ref: ../components/parameters/name.yaml
     - $ref: ../components/parameters/beginsWith.yaml
+    - $ref: ../components/parameters/contains.yaml
     - name: allegiance
       in: query
       description: Superpower key in lower case, such as `federation`. Repeat to match any of several.

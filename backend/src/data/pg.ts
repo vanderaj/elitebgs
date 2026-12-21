@@ -114,7 +114,17 @@ export function groupBy<T>(rows: T[], key: (row: T) => string): Map<string, T[]>
 
 /** A LIKE pattern for values beginning with prefix (%, _ and \ in it match only themselves). */
 export function startsWith(prefix: string): string {
-  return `${prefix.replace(/[\\%_]/g, '\\$&')}%`
+  return `${escapeLike(prefix)}%`
+}
+
+/** A LIKE pattern matching names that contain `text` anywhere (a trigram index serves it). */
+export function containing(text: string): string {
+  return `%${escapeLike(text)}%`
+}
+
+/** `text` with LIKE's wildcards (% and _) and its escape character taken literally. */
+function escapeLike(text: string): string {
+  return text.replace(/[\\%_]/g, '\\$&')
 }
 
 /** Ids from a request as record ids of the kind `TId`, leaving out any that can't name a record. */

@@ -1,0 +1,9 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: contains
+in: query
+description: >-
+  Names that contain this text anywhere, ignoring case: `hive` finds "The Hive".
+  At least 3 characters. Combines with the other filters, `name` and
+  `beginsWith` included.
+schema: { type: string, minLength: 3, maxLength: 100 }

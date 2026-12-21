@@ -71,6 +71,9 @@
             "$ref": "#/components/parameters/beginsWith"
           },
           {
+            "$ref": "#/components/parameters/contains"
+          },
+          {
             "name": "allegiance",
             "in": "query",
             "description": "Superpower key in lower case, such as `federation`. Repeat to match any of several.",
@@ -274,6 +277,9 @@
           },
           {
             "$ref": "#/components/parameters/beginsWith"
+          },
+          {
+            "$ref": "#/components/parameters/contains"
           },
           {
             "name": "allegiance",
@@ -625,6 +631,9 @@
           },
           {
             "$ref": "#/components/parameters/beginsWith"
+          },
+          {
+            "$ref": "#/components/parameters/contains"
           },
           {
             "name": "type",
@@ -2378,6 +2387,16 @@
         "schema": {
           "type": "string",
           "maxLength": 200
+        }
+      },
+      "contains": {
+        "name": "contains",
+        "in": "query",
+        "description": "Names that contain this text anywhere, ignoring case: `hive` finds \"The Hive\". At least 3 characters. Combines with the other filters, `name` and `beginsWith` included.",
+        "schema": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
         }
       },
       "minimal": {

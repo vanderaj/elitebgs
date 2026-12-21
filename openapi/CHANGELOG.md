@@ -23,6 +23,7 @@ The full version is `info.version` in the [OpenAPI document](dist/openapi.json),
 ### Additions
 
 - `/stations` takes `faction` (name, ignoring case) and `factionId` to find the stations a faction controls. `factionId` takes the place of `faction` when both are given (upstream issue #375).
+- `/factions`, `/systems` and `/stations` take `contains` (at least 3 characters) to find names with that text anywhere in them, ignoring case: `hive` finds "The Hive". It combines with `name`, `beginsWith` and the other filters (upstream issue #239).
 - When a faction leaves a system, its history there ends with an entry marked `left: true`, with influence 0, state `none` and no states. Databases moved from MongoDB get these entries for the past from the migration tool (`tools/mongo-to-postgres`).
 
 - Chart images (`/api/chartgenerator/...`) take `format=svg` for an SVG instead of the default PNG. Charts are now drawn on the server with Apache ECharts, the same charts as the website, instead of by a Highcharts export server. PNGs are 2400 pixels wide and every chart carries a title with the name, the chart and the time window, so the images look different, but they plot the same data. A chart shows at most 50 systems (or factions), those with the highest latest influence. When too many images are being drawn at once, the answer is `503`.

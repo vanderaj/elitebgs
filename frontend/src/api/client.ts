@@ -46,3 +46,8 @@ export type InGameIds = Schemas['InGameIds']
 // The generated page types intersect each list's docs with the generic Page's unknown[]: name
 // the element type here, once
 export const docsOf = <T>(page: { docs?: unknown } | undefined): T[] => (page?.docs as T[] | undefined) ?? []
+
+// The name filter for typed text: from 3 characters the API finds it anywhere in the name
+// (`contains`); shorter text matches the start of the name (`beginsWith`)
+export const nameSearch = (text: string): { contains: string } | { beginsWith: string } =>
+  text.length >= 3 ? { contains: text } : { beginsWith: text }

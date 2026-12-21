@@ -617,6 +617,8 @@ export interface components {
         name: string[];
         /** @description Names that start with this text, ignoring case. Overrides `name`. An empty value matches every name, but only together with `page`. */
         beginsWith: string;
+        /** @description Names that contain this text anywhere, ignoring case: `hive` finds "The Hive". At least 3 characters. Combines with the other filters, `name` and `beginsWith` included. */
+        contains: string;
         /** @description Leave out the nested lists (faction presence, or a system's factions and conflicts). Cannot be combined with history (`timeMin`, `timeMax`, `count`). */
         minimal: boolean;
         /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. History in a window is in time order, oldest first. */
@@ -656,6 +658,8 @@ export interface operations {
                 name?: components["parameters"]["name"];
                 /** @description Names that start with this text, ignoring case. Overrides `name`. An empty value matches every name, but only together with `page`. */
                 beginsWith?: components["parameters"]["beginsWith"];
+                /** @description Names that contain this text anywhere, ignoring case: `hive` finds "The Hive". At least 3 characters. Combines with the other filters, `name` and `beginsWith` included. */
+                contains?: components["parameters"]["contains"];
                 /** @description Superpower key in lower case, such as `federation`. Repeat to match any of several. */
                 allegiance?: string[];
                 /** @description Government as a plain word, such as `cooperative` (not the FDev symbol). Repeat to match any of several. */
@@ -719,6 +723,8 @@ export interface operations {
                 name?: components["parameters"]["name"];
                 /** @description Names that start with this text, ignoring case. Overrides `name`. An empty value matches every name, but only together with `page`. */
                 beginsWith?: components["parameters"]["beginsWith"];
+                /** @description Names that contain this text anywhere, ignoring case: `hive` finds "The Hive". At least 3 characters. Combines with the other filters, `name` and `beginsWith` included. */
+                contains?: components["parameters"]["contains"];
                 /** @description Superpower key in lower case, such as `empire`. Repeat to match any of several. */
                 allegiance?: string[];
                 /** @description FDev government symbol, such as `$government_democracy;`. Repeat to match any of several. */
@@ -806,6 +812,8 @@ export interface operations {
                 name?: components["parameters"]["name"];
                 /** @description Names that start with this text, ignoring case. Overrides `name`. An empty value matches every name, but only together with `page`. */
                 beginsWith?: components["parameters"]["beginsWith"];
+                /** @description Names that contain this text anywhere, ignoring case: `hive` finds "The Hive". At least 3 characters. Combines with the other filters, `name` and `beginsWith` included. */
+                contains?: components["parameters"]["contains"];
                 /** @description Station type in lower case, such as `coriolis`. Repeat to match any of several. */
                 type?: string[];
                 /** @description Stations in this system (name, ignoring case). */

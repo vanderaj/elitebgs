@@ -31,7 +31,7 @@ const settle = () => vi.advanceTimersByTimeAsync(0)
 
 const setup = async (
   path: string,
-  search: (page: number, beginsWith: string) => Promise<{ docs: Item[]; total: number } | null>,
+  search: (page: number, text: string) => Promise<{ docs: Item[]; total: number } | null>,
 ) => {
   const router = createRouter({
     history: createMemoryHistory(),
@@ -66,7 +66,7 @@ describe('SearchList', () => {
     const search = vi.fn(() => Promise.resolve({ docs: [{ _id: 'abc', name: 'Sol' }], total: 11 }))
     const { wrapper } = await setup('/systems?q=so&page=2', search)
     expect(search).toHaveBeenCalledWith(2, 'so')
-    expect(wrapper.get('[role="status"]').text()).toBe('Systems starting with “so”: 11 to 11 of 11.')
+    expect(wrapper.get('[role="status"]').text()).toBe('Systems matching “so”: 11 to 11 of 11.')
     expect(wrapper.get('a[href="/systems/abc"]').text()).toBe('Sol')
   })
 
@@ -80,7 +80,7 @@ describe('SearchList', () => {
     await settle()
     expect(router.currentRoute.value.query).toEqual({ q: 'Qa' })
     expect(search).toHaveBeenLastCalledWith(1, 'Qa')
-    expect(wrapper.get('[role="status"]').text()).toBe('No systems start with “Qa”.')
+    expect(wrapper.get('[role="status"]').text()).toBe('No systems match “Qa”.')
   })
 
   it('shows the latest search when an older answer arrives last', async () => {

@@ -31,6 +31,7 @@ import {
   pageNumber,
   pageOf,
   servicesOf,
+  containing,
   startsWith,
   toDoc,
   validIds,
@@ -41,6 +42,8 @@ export interface StationFilter {
   ids?: string[] | undefined
   names?: string[] | undefined
   nameBeginsWith?: string | undefined
+  /** lower case; combines with the other name filters */
+  nameContains?: string | undefined
   types?: string[] | undefined
   /** system names */
   systems?: string[] | undefined
@@ -64,6 +67,7 @@ function conditions(filter: StationFilter) {
     // A prefix replaces the exact names (as it always has)
     if (filter.nameBeginsWith !== undefined) and.push(eb('name_lower', 'like', startsWith(filter.nameBeginsWith)))
     else if (filter.names) and.push(eb('name_lower', 'in', filter.names))
+    if (filter.nameContains !== undefined) and.push(eb('name_lower', 'like', containing(filter.nameContains)))
     if (filter.types) and.push(eb('type', 'in', filter.types))
     if (filter.systems) and.push(eb('system_lower', 'in', filter.systems))
     if (filter.systemIds) {

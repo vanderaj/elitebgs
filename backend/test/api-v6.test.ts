@@ -255,6 +255,41 @@ describe('GET /api/ebgs/v6/stations', () => {
   })
 })
 
+describe('contains: a name search anywhere in the name (#239)', () => {
+  const kinds = [
+    ['factions', () => ctx.fixtures.factions],
+    ['systems', () => ctx.fixtures.systems],
+    ['stations', () => ctx.fixtures.stations],
+  ] as const
+  for (const [kind, rows] of kinds) {
+    it(`finds ${kind} by text inside the name, in any case`, async () => {
+      const names = rows().map((r) => r.name_lower as string)
+      // The last word of a name with several, so the match is not at the start
+      const word = names.flatMap((n) => n.split(' ').slice(1)).find((w) => w.length >= 4 && /^[a-z]+$/.test(w))
+      if (!word) throw new Error(`No ${kind} name with a second word`)
+      const expected = names.filter((n) => n.includes(word)).length
+      const res = await get(`/api/ebgs/v6/${kind}`, { contains: word.toUpperCase() })
+      expect(res.status).toBe(200)
+      expect(res.body.total).toBe(expected)
+      for (const doc of res.body.docs as { name_lower: string }[]) expect(doc.name_lower).toContain(word)
+      expect(names.some((n) => n.includes(word) && !n.startsWith(word))).toBe(true)
+    })
+  }
+
+  it('takes LIKE wildcards literally, needs 3 characters, and combines with beginsWith', async () => {
+    expect((await get('/api/ebgs/v6/factions', { contains: '%%%' })).body.total).toBe(0)
+    expect((await get('/api/ebgs/v6/factions', { contains: '___' })).body.total).toBe(0)
+    expect((await get('/api/ebgs/v6/factions', { contains: 'ab' })).status).toBe(400)
+    const name = pick.faction.name_lower as string
+    const middle = name.slice(1, 4)
+    const both = await get('/api/ebgs/v6/factions', { contains: middle, beginsWith: name.slice(0, 1) })
+    const expected = ctx.fixtures.factions.filter(
+      (f) => (f.name_lower as string).includes(middle) && (f.name_lower as string).startsWith(name.slice(0, 1)),
+    ).length
+    expect(both.body.total).toBe(expected)
+  })
+})
+
 describe('GET /api/ebgs/v6/ticks', () => {
   const url = '/api/ebgs/v6/ticks'
   it('latest tick', async () => {

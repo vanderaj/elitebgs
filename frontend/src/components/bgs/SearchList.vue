@@ -26,7 +26,7 @@
           v-model="text"
           type="search"
           :label="searchLabel"
-          :hint="`Matches the start of the name, for example ${example}`"
+          :hint="`Matches the start of the name, or anywhere in it from 3 characters, for example ${example}`"
           persistent-hint
           clearable
           autocomplete="off"
@@ -75,7 +75,7 @@ const props = defineProps<{
   example: string
   noun: string
   headers: Array<{ title: string; key: string; sortable?: boolean }>
-  search: (page: number, beginsWith: string) => Promise<{ docs: T[]; total: number } | null>
+  search: (page: number, text: string) => Promise<{ docs: T[]; total: number } | null>
   toRow: (item: T) => SearchRow
   itemRoute: (id: string) => RouteLocationRaw
 }>()
@@ -129,10 +129,10 @@ watch([query, page], load, { immediate: true })
 const status = computed(() => {
   if (loading.value) return 'Searching…'
   if (failed.value) return 'The search failed. Try again later.'
-  if (!total.value) return query.value ? `No ${props.noun} start with “${query.value}”.` : `No ${props.noun} found.`
+  if (!total.value) return query.value ? `No ${props.noun} match “${query.value}”.` : `No ${props.noun} found.`
   const first = (page.value - 1) * 10 + 1
   const last = first + items.value.length - 1
-  const matching = query.value ? ` starting with “${query.value}”` : ''
+  const matching = query.value ? ` matching “${query.value}”` : ''
   return `${props.noun.charAt(0).toUpperCase() + props.noun.slice(1)}${matching}: ${first} to ${last} of ${total.value.toLocaleString('en-GB')}.`
 })
 </script>
