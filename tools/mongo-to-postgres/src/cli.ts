@@ -35,13 +35,39 @@ import { copyDatabase } from './copy.ts'
 
 loadEnv(path.join(import.meta.dirname, '..'))
 
-const { values: args } = parseArgs({
-  options: {
-    'dry-run': { type: 'boolean', default: false },
-    report: { type: 'string' },
-    batch: { type: 'string', default: '1000' },
-  },
-})
+const usage = `Usage: npm start -w tools/mongo-to-postgres -- [options]
+
+Copies the MongoDB database named by MONGO_URL (MONGO_USER, MONGO_PASSWORD) into the
+migrated, empty PostgreSQL database named by POSTGRES_URL (POSTGRES_USER, POSTGRES_PASSWORD).
+Steps: docs/ops/migrate-from-mongodb.md
+
+  --dry-run         read and convert everything, write nothing
+  --report <file>   write the report as JSON to <file>
+  --batch <n>       rows per insert, 1 to 10000 (default 1000)
+  --help            show this help`
+
+function parseCommandLine(): { 'dry-run': boolean; report?: string; batch: string; help: boolean } {
+  try {
+    return parseArgs({
+      options: {
+        'dry-run': { type: 'boolean', default: false },
+        report: { type: 'string' },
+        batch: { type: 'string', default: '1000' },
+        help: { type: 'boolean', short: 'h', default: false },
+      },
+    }).values
+  } catch (error) {
+    // An unknown option or a missing value: say so plainly instead of a stack trace
+    console.error(`${error instanceof Error ? error.message : String(error)}\n\n${usage}`)
+    process.exit(2)
+  }
+}
+
+const args = parseCommandLine()
+if (args.help) {
+  console.log(usage)
+  process.exit(0)
+}
 
 const parsed = z
   .object({
