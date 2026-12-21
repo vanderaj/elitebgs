@@ -31,7 +31,7 @@ import type {
   SystemFactionRef,
   TrendingStateEntry,
 } from '../data/records.ts'
-import type { DockMessage, JumpMessage, MessageFaction } from '../eddn/messages.ts'
+import type { JumpMessage, MessageFaction, StationMessage } from '../eddn/messages.ts'
 
 export const HISTORY_WINDOW_MS = 48 * 60 * 60 * 1000
 
@@ -99,7 +99,8 @@ export function sameFactionStates(
 
 /** Whether the station data matches none of these history entries. */
 export function differsFromStationHistory(
-  message: DockMessage,
+  message: StationMessage,
+  type: string | undefined,
   history: readonly StoredStationHistoryEntry[],
   serviceArray: readonly StationService[],
 ): boolean {
@@ -109,7 +110,7 @@ export function differsFromStationHistory(
       item.allegiance === message.StationAllegiance.toLowerCase() &&
       item.state === message.StationFaction.FactionState.toLowerCase() &&
       item.controlling_minor_faction === message.StationFaction.Name.toLowerCase() &&
-      item.type === message.StationType.toLowerCase() &&
+      item.type === type?.toLowerCase() &&
       sameEntries(item.services ?? [], serviceArray, 'name_lower'),
   )
 }

@@ -23,7 +23,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import type { Kysely } from 'kysely'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { databaseSettings, postgresEnv, type Database } from '@elitebgs/db'
 import { dumpRows, freshSchema, loadRows, readFixtureRows, type TableName, type TableRows } from '@elitebgs/db/testing'
@@ -39,6 +39,7 @@ interface SampleMessage {
     event: string
     timestamp: string
     StarSystem?: string
+    SystemAddress?: number
     MarketID?: number
     Factions?: { Name: string }[]
     SystemFaction?: { Name: string }
@@ -517,4 +518,150 @@ describe('message filter', () => {
       expect(await check(kind, edmc('6.1.2'), {}, future)).toMatch(/too old or in the future/)
     })
   }
+})
+
+describe('stations from ApproachSettlement, and construction sites', () => {
+  const storedMarkets = new Set(fixtures.stations.map((s) => String(s.market_id)))
+  const docked = sample.find((m) => m.message.event === 'Docked' && storedMarkets.has(String(m.message.MarketID)))
+  if (!docked) throw new Error('The sample has no Docked message for a stored station')
+  const dockedSample: SampleMessage = docked
+  const newest = Math.max(...sample.map((m) => Date.parse(m.message.timestamp)))
+  const at = (minutes: number) => new Date(newest + minutes * 60 * 1000).toISOString()
+  let journal: JournalModule.Journal
+
+  beforeAll(async () => {
+    await setConfig({
+      time_offset: 60000,
+      blacklisted_software: [],
+      version_software: [],
+      whitelisted_software: ['.*'],
+    })
+    journal = new journalModule.Journal({ now: () => newest + 6 * 60 * 60 * 1000 })
+  })
+
+  /** An ApproachSettlement message with the docked sample's station, as the game sends it. */
+  function approach(fields: Record<string, unknown> = {}): Record<string, unknown> {
+    const m = dockedSample.message as Record<string, unknown>
+    return {
+      event: 'ApproachSettlement',
+      timestamp: at(60),
+      StarSystem: m.StarSystem,
+      SystemAddress: m.SystemAddress,
+      StarPos: m.StarPos,
+      MarketID: m.MarketID,
+      Name: m.StationName,
+      StationFaction: m.StationFaction,
+      StationGovernment: m.StationGovernment,
+      StationAllegiance: m.StationAllegiance,
+      StationEconomy: m.StationEconomy,
+      StationEconomies: m.StationEconomies,
+      StationServices: m.StationServices,
+      BodyID: 3,
+      BodyName: `${String(m.StarSystem)} 1 a`,
+      Latitude: 1.5,
+      Longitude: -20.25,
+      ...fields,
+    }
+  }
+
+  const stationByMarket = (marketId: unknown) =>
+    db.selectFrom('stations').selectAll().where('market_id', '=', String(marketId)).executeTakeFirst()
+
+  async function rejected(reason: string, message: Record<string, unknown>): Promise<number> {
+    const before = journalModule.rejections[reason] ?? 0
+    await journal.trackSystem(message, dockedSample.header)
+    return (journalModule.rejections[reason] ?? 0) - before
+  }
+
+  it('updates a known station, keeping its type and distance', async () => {
+    const before = await stationByMarket(dockedSample.message.MarketID)
+    if (!before) throw new Error('The docked station is not stored')
+    const services = [...(dockedSample.message.StationServices as string[]), 'approach-test-service']
+    await journal.trackSystem(approach({ StationServices: services }), dockedSample.header)
+
+    const after = await stationByMarket(dockedSample.message.MarketID)
+    expect(after?.services).toContain('approach-test-service')
+    expect(after?.updated_at).toEqual(new Date(at(60)))
+    expect(after?.type).toBe(before.type)
+    expect(after?.distance_from_star).toBe(before.distance_from_star)
+    const history = await db
+      .selectFrom('station_history')
+      .select(['type', 'services'])
+      .where('station_id', '=', before._id)
+      .where('updated_at', '=', new Date(at(60)))
+      .execute()
+    expect(history).toEqual([{ type: before.type, services }])
+  })
+
+  it('creates a new station without type or distance, which a Docked message fills in', async () => {
+    const marketId = 3_999_999_001
+    await journal.trackSystem(approach({ MarketID: marketId, Name: 'Approach Test Hub' }), dockedSample.header)
+    const created = await stationByMarket(marketId)
+    expect(created).toMatchObject({ name: 'Approach Test Hub', type: null, distance_from_star: null })
+    expect(created?.controlling_minor_faction_id).not.toBeNull()
+
+    await journal.trackSystem(
+      {
+        ...dockedSample.message,
+        timestamp: at(90),
+        MarketID: marketId,
+        StationName: 'Approach Test Hub',
+        StationType: 'OnFootSettlement',
+        DistFromStarLS: 1234.5,
+      },
+      dockedSample.header,
+    )
+    expect(await stationByMarket(marketId)).toMatchObject({ type: 'onfootsettlement', distance_from_star: 1234.5 })
+  })
+
+  it('turns away settlements without a market and those of non-BGS factions', async () => {
+    const guardian = approach({ MarketID: undefined, StationFaction: undefined, Name: 'Guardian Structure' })
+    expect(await rejected('settlement-without-market', guardian)).toBe(1)
+    const engineer = approach({ MarketID: 3_999_999_002, StationFaction: { Name: 'Domino Green' } })
+    expect(await rejected('non-bgs-faction-station', engineer)).toBe(1)
+    expect(await stationByMarket(3_999_999_002)).toBeUndefined()
+  })
+
+  it('rejects construction sites without storing them, logging each market id once', async () => {
+    const { logger } = await import('../src/log.ts')
+    const info = vi.spyOn(logger, 'info')
+    const depot = {
+      ...dockedSample.message,
+      timestamp: at(30),
+      MarketID: 3_999_999_101,
+      StationName: 'Orbital Construction Site: Test Relay',
+      StationType: 'SpaceConstructionDepot',
+      StationGovernment: '$government_Megaconstruction;',
+      StationFaction: { Name: 'Brewer Corporation' },
+      DistFromStarLS: 0,
+    }
+    expect(await rejected('construction-site', depot)).toBe(1)
+    expect(await rejected('construction-site', { ...depot, timestamp: at(31) })).toBe(1)
+    const ship = {
+      ...depot,
+      MarketID: 3_999_999_102,
+      StationType: 'SurfaceStation',
+      StationGovernment: '$government_Anarchy;',
+    }
+    ship.StationName = '$EXT_PANEL_ColonisationShip; Test Claim'
+    expect(await rejected('construction-site', ship)).toBe(1)
+    const site = approach({
+      MarketID: 3_999_999_103,
+      Name: 'Planetary Construction Site: Test Works',
+      StationGovernment: '$government_Megaconstruction;',
+    })
+    expect(await rejected('construction-site', site)).toBe(1)
+
+    for (const marketId of [3_999_999_101, 3_999_999_102, 3_999_999_103]) {
+      expect(await stationByMarket(marketId)).toBeUndefined()
+    }
+    const logged = info.mock.calls.filter(([, msg]) => msg === 'construction site seen').map(([fields]) => fields)
+    const systemAddress = dockedSample.message.SystemAddress
+    expect(logged).toEqual([
+      { constructionSite: { marketId: 3_999_999_101, systemAddress, name: 'Orbital Construction Site: Test Relay' } },
+      { constructionSite: { marketId: 3_999_999_102, systemAddress, name: '$EXT_PANEL_ColonisationShip; Test Claim' } },
+      { constructionSite: { marketId: 3_999_999_103, systemAddress, name: 'Planetary Construction Site: Test Works' } },
+    ])
+    info.mockRestore()
+  })
 })

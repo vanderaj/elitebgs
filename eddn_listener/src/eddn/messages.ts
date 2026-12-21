@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-// The EDDN journal messages the listener reads (FSDJump, Location, CarrierJump, Docked), as
-// zod schemas. Messages come from the network: nothing is used before it passes these.
+// The EDDN messages the listener reads (journal FSDJump, Location, CarrierJump and Docked,
+// and approachsettlement's ApproachSettlement), as zod schemas. Messages come from the network: nothing is used before it passes these.
 // Only the fields the listener reads are listed (others are dropped). A field the old
 // checks required is required here, and an empty string counts as missing, as it did.
 
@@ -112,4 +112,47 @@ export type DockMessageInput = z.infer<typeof dockMessageSchema>
 export interface DockMessage extends Omit<DockMessageInput, 'StationFaction' | 'StationAllegiance'> {
   StationFaction: { Name: string; FactionState: string }
   StationAllegiance: string
+}
+
+/**
+ * ApproachSettlement (its own EDDN schema, approachsettlement/1): a surface settlement or
+ * port seen on approach. It names the owner, government, economies and services like Docked,
+ * but has no station type and no distance from the star. Guardian and other ancient sites
+ * have no market or owner, so those fields being required turns them away.
+ */
+export const approachSettlementSchema = z.object({
+  event: z.literal('ApproachSettlement'),
+  timestamp,
+  StarSystem: text,
+  SystemAddress: z.number(),
+  StarPos: starPos,
+  MarketID: nonZero,
+  Name: text,
+  StationFaction: z.object({ Name: z.string(), FactionState: z.string().optional() }),
+  StationGovernment: text,
+  StationAllegiance: z.string().optional(),
+  StationEconomy: text,
+  StationEconomies: z.array(z.object({ Name: z.string(), Proportion: z.number() })),
+  StationServices: z.array(z.string()),
+})
+
+/**
+ * What the station handler reads, from a Docked or an ApproachSettlement message. The type
+ * and distance are null when the message doesn't say (ApproachSettlement): stored values are
+ * kept, and a new station has none until someone docks there.
+ */
+export interface StationMessage {
+  timestamp: string
+  StarSystem: string
+  SystemAddress: number
+  MarketID: number
+  StationName: string
+  StationType: string | null
+  DistFromStarLS: number | null
+  StationFaction: { Name: string; FactionState: string }
+  StationGovernment: string
+  StationAllegiance: string
+  StationEconomy: string
+  StationEconomies: { Name: string; Proportion: number }[]
+  StationServices: string[]
 }

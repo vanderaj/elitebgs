@@ -19,6 +19,7 @@ The full version is `info.version` in the [OpenAPI document](dist/openapi.json),
 - A chart image whose data the list endpoints would refuse (more than 10,000 history entries, for example) gets the same `400`, as documented, instead of a `500`. Chart images also stop sharing one rate-limit quota between every client: each image counts once, against the client's own limit.
 - State chart images (`/api/chartgenerator/.../active`, `pending`, `recovering`, `state`, `happiness`) whose `timeMax` is in the past end at `timeMax`. Before, the last state ran on to the time of the request (upstream issue #150).
 - History in a time window (`timeMin`, `timeMax`) is in time order, oldest first. Before, it came in whatever order the database returned, which could differ between servers.
+- A station's `type` and `distance_from_star`, and `type` in its history, can be missing. Surface settlements and ports are now also stored from the game's approach messages (EDDN's `approachsettlement` schema), which name the owner, government, economies and services but not the type or distance; a station seen only that way has neither until someone docks there.
 - Records no longer carry `__v`, the internal document version of the old MongoDB storage. Elite BGS now stores its data in PostgreSQL; ids keep their 24-hex form, and the ids of existing records are unchanged.
 
 ### Additions

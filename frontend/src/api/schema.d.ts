@@ -397,7 +397,8 @@ export interface components {
             _id: components["schemas"]["ObjectId"];
             updated_at: components["schemas"]["DateTime"];
             updated_by: string;
-            type: string;
+            /** @description Missing when the station's type was not known yet. */
+            type?: string;
             government: string;
             allegiance: string;
             state: string;
@@ -417,8 +418,8 @@ export interface components {
             name_aliases: components["schemas"]["NameAlias"][];
             /** @description The game's market ID, as a decimal string. */
             market_id: string;
-            /** @description Station type in lower case, such as `coriolis`, `orbis`, `outpost` or `surfacestation`. See `/api/ingameids/station`. */
-            type: string;
+            /** @description Station type in lower case, such as `coriolis`, `orbis`, `outpost` or `surfacestation`. See `/api/ingameids/station`. Missing for a surface settlement or port only seen on approach so far (until someone docks there). */
+            type?: string;
             system: string;
             system_lower: string;
             system_id: components["schemas"]["ObjectId"];
@@ -429,8 +430,8 @@ export interface components {
             all_economies: components["schemas"]["Economy"][];
             allegiance: string;
             state: string;
-            /** @description Distance from the arrival star in light seconds. */
-            distance_from_star: number;
+            /** @description Distance from the arrival star in light seconds. Missing for a station only seen on approach so far. */
+            distance_from_star?: number;
             controlling_minor_faction: string;
             controlling_minor_faction_cased: string;
             controlling_minor_faction_id: components["schemas"]["NullableObjectId"];

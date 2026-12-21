@@ -193,7 +193,8 @@ export interface StationHistoryEntry {
   station_id: StationId
   updated_at: Date
   updated_by: string
-  type: string
+  /** Unknown for a station only seen on approach so far */
+  type: string | undefined
   government: string
   allegiance: string
   state: string

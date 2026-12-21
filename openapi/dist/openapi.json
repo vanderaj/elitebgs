@@ -1843,7 +1843,6 @@
           "_id",
           "updated_at",
           "updated_by",
-          "type",
           "government",
           "allegiance",
           "state",
@@ -1863,7 +1862,8 @@
             "type": "string"
           },
           "type": {
-            "type": "string"
+            "type": "string",
+            "description": "Missing when the station's type was not known yet."
           },
           "government": {
             "type": "string"
@@ -1916,7 +1916,6 @@
           "name_lower",
           "name_aliases",
           "market_id",
-          "type",
           "system",
           "system_lower",
           "system_id",
@@ -1925,7 +1924,6 @@
           "all_economies",
           "allegiance",
           "state",
-          "distance_from_star",
           "controlling_minor_faction",
           "controlling_minor_faction_cased",
           "controlling_minor_faction_id",
@@ -1957,7 +1955,7 @@
           },
           "type": {
             "type": "string",
-            "description": "Station type in lower case, such as `coriolis`, `orbis`, `outpost` or `surfacestation`. See `/api/ingameids/station`."
+            "description": "Station type in lower case, such as `coriolis`, `orbis`, `outpost` or `surfacestation`. See `/api/ingameids/station`. Missing for a surface settlement or port only seen on approach so far (until someone docks there)."
           },
           "system": {
             "type": "string"
@@ -1991,7 +1989,7 @@
           "distance_from_star": {
             "type": "number",
             "minimum": 0,
-            "description": "Distance from the arrival star in light seconds."
+            "description": "Distance from the arrival star in light seconds. Missing for a station only seen on approach so far."
           },
           "controlling_minor_faction": {
             "type": "string"

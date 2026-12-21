@@ -23,7 +23,7 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 - **Payload:** each frame is zlib-deflated JSON: `{ "$schemaRef", "header", "message" }`. Current zeromq (v6) idiom: `const sock = new zmq.Subscriber(); sock.connect(url); sock.subscribe(''); for await (const [frame] of sock) JSON.parse(zlib.inflateSync(frame))`.
 - **`header`:** `uploaderID` (obfuscated by the relay; never treat it as identity), `softwareName`, `softwareVersion`, `gameversion`, `gamebuild`, `gatewayTimestamp` (set by the relay, so trust it over the message's `timestamp` for receipt time).
 - **Test traffic** uses `$schemaRef` ending in `/test`. Ignore it in production. Accept it only in test mode.
-- Elite BGS currently consumes only `https://eddn.edcd.io/schemas/journal/1`. EDDN calls this "all journal events" schema historical and slated for future deprecation, with event-specific schemas taking over. **Watch the EDDN repo** and plan for the replacement schemas covering the events we use.
+- Elite BGS consumes `https://eddn.edcd.io/schemas/journal/1` and `https://eddn.edcd.io/schemas/approachsettlement/1` (`JOURNAL_SCHEMAS` in `eddn_listener/src/journal/index.ts`). EDDN calls this "all journal events" schema historical and slated for future deprecation, with event-specific schemas taking over. **Watch the EDDN repo** and plan for the replacement schemas covering the events we use.
 - We are a **listener only**. If we ever upload, follow `docs/Developers.md` strictly (`https://eddn.edcd.io:4430/upload/`, POST JSON, never retry 400/426, wait at least 1 minute before other retries, `/test` schemas while developing).
 
 ## Journal schema (`journal/1`) as it affects us
@@ -40,6 +40,8 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
   - `Factions[]`: `Name`, `Government`, `Allegiance`, `Influence` (0–1 float), `Happiness`, `FactionState`, `ActiveStates[]`, `PendingStates[]{State, Trend}`, `RecoveringStates[]{State, Trend}`.
   - `Conflicts[]`: `WarType` (war, civilwar, election), `Status` (active, pending, ""), `Faction1`/`Faction2` `{Name, Stake, WonDays}`.
 - **`Docked`, `Location` with `Docked: true`** → station: `StationName`, `MarketID` (station key), `StationType`, `StationFaction{Name}`, `StationGovernment`, `StationAllegiance`, `StationEconomy`, `StationEconomies[]`, `StationServices[]`, `DistFromStarLS`.
+- **`ApproachSettlement`** (its own schema, `approachsettlement/1`) → the same station update as Docked, for surface settlements and ports nobody docks at: `Name` (as `StationName`), `MarketID`, `StationFaction`, `StationGovernment`, `StationAllegiance`, `StationEconomy`, `StationEconomies[]`, `StationServices[]`. It has **no `StationType` and no `DistFromStarLS`**: the stored values are kept, and a station first seen this way has neither (the API leaves them out) until a Docked message fills them in. Guardian and other ancient sites have no `MarketID` or owner: rejected as `settlement-without-market`. Engineer bases are turned away as `non-bgs-faction-station`.
+- **Colonisation (verified 2026-12-22):** EDDN relays no `Colonisation*` journal events, and nothing names a system's architect (dropped: not BGS). A colonised system becomes a BGS system through ordinary FSDJump/Location messages; its stations arrive through Docked and ApproachSettlement once built. **Construction sites** are never stored: Docked or ApproachSettlement with `StationType` `SpaceConstructionDepot`/`PlanetaryConstructionDepot`, government `$government_Megaconstruction;` (owner "Brewer Corporation", names like "Planetary Construction Site: X") or a name starting `$EXT_PANEL_ColonisationShip` are rejected as `construction-site` before the schema check. **MarketID trial:** the journal logs each site once per run (`construction site seen`, with `marketId`, `systemAddress`, `name`) so that after a Thursday tick we can see whether the finished station keeps the site's MarketID. If it doesn't, the user wants the logging removed. `fsssignaldiscovered` station signals and `dockinggranted` have no owner and are not used.
 - **Keys and identity:**
   - **`SystemAddress`** identifies a system, not the name. Systems get renamed; the listener handles name changes at the same coordinates.
   - **`MarketID`** identifies a station.
@@ -47,7 +49,7 @@ Fetch with `gh api repos/EDCD/EDDN/contents/schemas/journal-v1.0.json?ref=live -
 - Values arrive in the `$` symbol form in some fields (e.g. `$economy_Industrial;`, `$government_Democracy;`, `$SYSTEM_SECURITY_medium;`, `$Faction_HappinessBand2;`). Normalise them with FDevIDs mappings, and keep the raw form only if needed.
 - **Scope: classic BGS only until the modernization is finished.** Don't add these fields:
   - Powerplay 2.0 fields (`ControllingPower`, `Powers`, `PowerplayState*`, `PowerplayConflictProgress`): **planned for later**.
-  - Colonisation data: **planned for later**.
+  - Colonisation data beyond the above (construction progress, the architect): not BGS.
   - `ThargoidWar`: the war is over, so it's never needed.
   - `Scan`, `SAASignalsFound`, `CodexEntry`: not BGS.
 
