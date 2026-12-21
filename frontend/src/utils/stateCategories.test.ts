@@ -15,7 +15,7 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { STATE_CATEGORIES, categoryOrder, stateCategory } from './stateCategories'
+import { STATE_CATEGORIES, categoryOrder, hasStatesOfKinds, stateCategory, statesKey } from './stateCategories'
 
 describe('state categories', () => {
   it('groups states as the BGS does', () => {
@@ -64,5 +64,40 @@ describe('state categories', () => {
     expect(stateCategory('somethingnew').label).toBe('Other')
     expect(categoryOrder('war')).toBeLessThan(categoryOrder('boom'))
     expect(categoryOrder('boom')).toBeLessThan(categoryOrder('coldwar'))
+  })
+})
+
+describe('hasStatesOfKinds', () => {
+  const states = [{ state: 'boom' }, { state: 'lockdown' }, { state: 'election' }]
+
+  it('needs a state of every kind asked for', () => {
+    expect(hasStatesOfKinds(states, ['economic', 'security'])).toBe(true)
+    expect(hasStatesOfKinds(states, ['economic', 'events'])).toBe(false)
+    expect(hasStatesOfKinds([{ state: 'boom' }], ['economic', 'security'])).toBe(false)
+  })
+
+  it('matches anything when no kind is asked for, and nothing without states otherwise', () => {
+    expect(hasStatesOfKinds([], [])).toBe(true)
+    expect(hasStatesOfKinds([], ['conflict'])).toBe(false)
+  })
+})
+
+describe('statesKey', () => {
+  it('sorts rows with the same states together, by kind, and rows with none last', () => {
+    const rows = [
+      [{ state: 'lockdown' }],
+      [],
+      [{ state: 'boom' }, { state: 'war' }],
+      [{ state: 'war' }, { state: 'boom' }],
+      [{ state: 'boom' }],
+    ]
+    const sorted = [...rows].sort((a, b) => statesKey(a).localeCompare(statesKey(b)))
+    expect(sorted).toEqual([
+      [{ state: 'boom' }, { state: 'war' }],
+      [{ state: 'war' }, { state: 'boom' }],
+      [{ state: 'boom' }],
+      [{ state: 'lockdown' }],
+      [],
+    ])
   })
 })

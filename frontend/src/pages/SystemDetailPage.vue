@@ -39,8 +39,8 @@
           />
         </v-col>
       </v-row>
-      <state-key class="mt-4" />
-      <presence-table :rows="rows" :filter="filter" link-to="faction" class="mt-2" />
+      <state-key v-model="kinds" class="mt-4" />
+      <presence-table :rows="rows" :filter="filter" :kinds="kinds" link-to="faction" class="mt-2" />
 
       <history-charts :id="systemId" kind="systems" class="mt-8" />
 
@@ -115,6 +115,7 @@ import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames
 import { formatCount } from '@/utils/bgs'
 import { systemRows } from '@/utils/presence'
 import { systemLinks } from '@/utils/external'
+import type { StateCategoryKey } from '@/utils/stateCategories'
 
 const { systemId } = defineProps<{ systemId: string }>()
 // The charts load ECharts, so they come in their own chunk
@@ -129,6 +130,8 @@ const { entity: system, state } = useEntity<System>(
 useHead({ title: () => system.value?.name ?? 'System' })
 
 const filter = ref('')
+// State kinds chosen in the state key
+const kinds = ref<StateCategoryKey[]>([])
 
 const details = computed((): DetailItem[] => {
   const s = system.value as System

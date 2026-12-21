@@ -46,6 +46,7 @@ export const FIELDS = {
   security: field(
     'Security',
     'The level of security in the system. Criminal means it is run by a Criminal (formerly Anarchy) faction.',
+    { guide: 'security' },
   ),
   population: field('Population', 'How many people live in the system.'),
   state: field('State', "The controlling faction's main state in the system.", { guide: 'states' }),
@@ -86,9 +87,13 @@ export const FIELDS = {
   conflictStatus: field('Status', 'Pending, active or ended.', { guide: 'conflicts' }),
   opponent: field('Opponent', 'The faction on the other side.', { guide: 'conflicts' }),
   stake: field('At stake', 'The station or settlement the winner gains from the loser.', { guide: 'conflicts' }),
-  daysWon: field('Days won', 'Days won so far. The first faction to win four days wins the conflict.', {
-    guide: 'conflicts',
-  }),
+  daysWon: field(
+    'Days won',
+    'Days won so far. The first faction to win four days wins; otherwise the one with more days after seven, and an equal count is a draw.',
+    {
+      guide: 'conflicts',
+    },
+  ),
   targetDistance: field('Distance (ly)', 'How far the system is from the expanding system, in light years.', {
     guide: 'expansion',
   }),

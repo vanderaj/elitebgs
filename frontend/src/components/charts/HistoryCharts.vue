@@ -15,7 +15,7 @@
 -->
 
 <!-- A system's or faction's history over the last few days, or between two dates typed or picked
-     (upstream #220): influence, state, active, pending and recovering states, and happiness, each as
+     (upstream #220): influence, state, active, pending and recovering states, and (for a system) happiness, each as
      a chart with the same data as a table -->
 <template>
   <section :aria-labelledby="headingId">
@@ -256,6 +256,8 @@ const charts = computed((): ChartView[] => {
   const views = [influenceView(lines)]
   if (only) return views
   for (const spec of TIMELINES) {
+    // Happiness matters little to the BGS now: shown for a system's factions only
+    if (spec.key === 'happiness' && !isSystem) continue
     const timeline = isSystem
       ? systemTimeline(h, spec.key, shown.value.timeMax)
       : factionTimeline(h as FactionHistory, spec.key, shown.value.timeMax)

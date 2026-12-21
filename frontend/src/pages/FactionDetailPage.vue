@@ -31,7 +31,7 @@
             v-model="filter"
             type="search"
             label="Filter systems"
-            hint="By name, state or happiness"
+            hint="By name or state"
             persistent-hint
             clearable
             autocomplete="off"
@@ -39,8 +39,8 @@
           />
         </v-col>
       </v-row>
-      <state-key class="mt-4" />
-      <presence-table :rows="rows" :filter="filter" link-to="system" show-tick-change class="mt-2" />
+      <state-key v-model="kinds" class="mt-4" />
+      <presence-table :rows="rows" :filter="filter" :kinds="kinds" link-to="system" show-tick-change class="mt-2" />
 
       <history-charts :id="factionId" kind="factions" class="mt-8" />
 
@@ -103,6 +103,7 @@ import { formatCount } from '@/utils/bgs'
 import { factionLinks } from '@/utils/external'
 import { factionRows } from '@/utils/presence'
 import { tickChanges } from '@/utils/trend'
+import type { StateCategoryKey } from '@/utils/stateCategories'
 
 const { factionId } = defineProps<{ factionId: string }>()
 // The charts load ECharts, so they come in their own chunk
@@ -117,6 +118,8 @@ const { entity: faction, state } = useEntity<Faction>(
 useHead({ title: () => faction.value?.name ?? 'Faction' })
 
 const filter = ref('')
+// State kinds chosen in the state key
+const kinds = ref<StateCategoryKey[]>([])
 const presence = computed(() => faction.value?.faction_presence ?? [])
 function controls(p: (typeof presence.value)[number]) {
   return p.system_details?.controlling_minor_faction_id === faction.value?._id

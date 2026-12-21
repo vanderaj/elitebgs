@@ -241,16 +241,56 @@ for (const theme of ['light', 'dark'] as const) {
       await expectNoViolations(page)
     })
 
+    test('the state key filtering a table has no accessibility violations', async ({ page }) => {
+      await mockApi(page)
+      await page.goto(`/factions/${faction.docs[0]._id}`)
+      const economic = page.getByRole('button', { name: 'Economic', exact: true })
+      await economic.click()
+      await expect(economic).toHaveAttribute('aria-pressed', 'true')
+      await expectNoViolations(page)
+    })
+
+    test('the home page search with results has no accessibility violations', async ({ page }) => {
+      await mockApi(page)
+      await page.goto('/')
+      await page.getByRole('searchbox', { name: 'Name' }).fill('Sol')
+      await expect(page.getByRole('status').filter({ hasText: /^Matches:/ })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
     test('the narrow-screen menu has no accessibility violations', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 })
       await mockApi(page)
       await page.goto('/')
       await page.getByRole('button', { name: 'More' }).click()
       await expect(page.getByRole('menuitem', { name: 'About' })).toBeVisible()
+      await expect(page.getByRole('menuitem', { name: 'Systems' })).toBeVisible()
       await expectNoViolations(page)
     })
   })
 }
+
+test('the search pages are one click away without logging in', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'narrow', 'On narrow screens they are in the More menu (tested above)')
+  await mockApi(page)
+  await page.goto('/')
+  const nav = page.getByRole('navigation', { name: 'Main' })
+  await nav.getByRole('link', { name: 'Factions' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Factions' })).toBeVisible()
+})
+
+test('the top bar fits at the narrowest width that shows its links', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'narrow', 'Narrow screens use the More menu')
+  await page.setViewportSize({ width: 960, height: 720 })
+  await mockApi(page, true)
+  await page.goto('/')
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
+  const overflow = await page.evaluate(() => {
+    const bar = document.querySelector('.v-toolbar__content')!
+    return bar.scrollWidth - bar.clientWidth
+  })
+  expect(overflow).toBeLessThanOrEqual(0)
+})
 
 test('the page reflows without horizontal scrolling', async ({ page }) => {
   await mockApi(page)
