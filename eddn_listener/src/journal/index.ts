@@ -120,10 +120,21 @@ export class Journal {
 
   async #trackJump(raw: Record<string, unknown>, header: unknown): Promise<void> {
     const checked = await this.checkMessageJump(raw, header)
-    // Leave out factions that don't take part in the BGS
+    // Leave out factions that don't take part in the BGS: the non-BGS operators, and factions
+    // listed with 0 influence. The game lists some of those after they have gone (upstream #234),
+    // so they count as absent, except a controlling faction (a new colony's can start at 0) and
+    // one in a conflict, which the conflicts refer to.
+    const controlling = checked.SystemFaction.Name.toLowerCase()
+    const inConflict = new Set(
+      checked.Conflicts.flatMap((c) => [c.Faction1.Name.toLowerCase(), c.Faction2.Name.toLowerCase()]),
+    )
     const message: JumpMessage = {
       ...checked,
-      Factions: checked.Factions.filter((faction) => !nonBGSFactions.includes(faction.Name)),
+      Factions: checked.Factions.filter((faction) => {
+        if (nonBGSFactions.includes(faction.Name)) return false
+        const nameLower = faction.Name.toLowerCase()
+        return faction.Influence !== 0 || nameLower === controlling || inConflict.has(nameLower)
+      }),
     }
     // No BGS without minor factions, nor in systems run from a prison megaship (government
     // Prison, controlled by e.g. the Independent Detention Foundation). A non-BGS faction in
