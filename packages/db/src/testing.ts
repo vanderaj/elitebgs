@@ -113,18 +113,19 @@ export async function loadRows(opened: OpenDatabase, data: TableRows): Promise<v
 
 /** Every table's rows, sorted, as JSON-ready objects. */
 export async function dumpRows(pool: pg.Pool): Promise<Required<TableRows>> {
-  const dump = {} as Required<TableRows>
+  const dump: TableRows = {}
   for (const table of TABLES) {
     const { rows } = await pool.query<Record<string, unknown>>(`SELECT * FROM ${table} ORDER BY ${ORDER[table]}`)
     // Through JSON: Dates become ISO strings, as in the fixture files
     dump[table] = JSON.parse(JSON.stringify(rows)) as Record<string, unknown>[]
   }
-  return dump
+  // The loop filled every table
+  return dump as Required<TableRows>
 }
 
 /** Read fixture files: <dir>/<table>.json for each table that has one. */
 export function readFixtureRows(dir: string): Required<TableRows> {
-  const data = {} as Required<TableRows>
+  const data: TableRows = {}
   for (const table of TABLES) {
     try {
       data[table] = JSON.parse(readFileSync(path.join(dir, `${table}.json`), 'utf8')) as Record<string, unknown>[]
@@ -133,7 +134,8 @@ export function readFixtureRows(dir: string): Required<TableRows> {
       data[table] = []
     }
   }
-  return data
+  // The loop filled every table
+  return data as Required<TableRows>
 }
 
 /** Write fixture files: <dir>/<table>.json for each table with rows. Returns the counts written. */

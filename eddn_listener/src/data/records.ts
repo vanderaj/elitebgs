@@ -25,13 +25,15 @@ export interface NameAlias {
 }
 
 export interface SystemFactionRef {
-  faction_id: string
+  // null in rows copied from MongoDB where the faction was never matched
+  faction_id: string | null
   name: string
   name_lower: string
 }
 
 export interface SystemConflictSide {
-  faction_id: string
+  // null in rows copied from MongoDB where the faction was never matched
+  faction_id: string | null
   name: string
   name_lower: string
   station_id: string | null
@@ -206,3 +208,14 @@ export interface ListenerConfig {
   whitelisted_software: string[]
   time_offset: number
 }
+
+/**
+ * A station history entry as read back for comparison. The columns other than its keys may be
+ * null in rows copied from MongoDB, so they may be missing here.
+ */
+export type StoredStationHistoryEntry = Pick<StationHistoryEntry, 'station_id' | 'updated_at'> &
+  Partial<Omit<StationHistoryEntry, 'station_id' | 'updated_at'>> & { _id: string }
+
+/** A system history entry as read back for comparison (see StoredStationHistoryEntry). */
+export type StoredSystemHistoryEntry = Pick<SystemHistoryEntry, 'system_id' | 'updated_at' | 'factions' | 'conflicts'> &
+  Partial<Omit<SystemHistoryEntry, 'system_id' | 'updated_at' | 'factions' | 'conflicts'>> & { _id: string }

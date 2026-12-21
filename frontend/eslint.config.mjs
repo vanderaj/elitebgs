@@ -25,5 +25,18 @@ export default defineConfigWithVueTs(
   // Alt text, labels, roles and interactive elements in templates (see the accessibility skill)
   pluginVueA11y.configs['flat/recommended'],
   vueTsConfigs.recommendedTypeChecked,
+  {
+    // The same two type rules as the services (eslint.config.base.mjs; see the typescript skill)
+    rules: {
+      '@typescript-eslint/switch-exhaustiveness-check': [
+        'error',
+        { considerDefaultExhaustiveForUnions: true, requireDefaultForNonUnion: false },
+      ],
+      '@typescript-eslint/consistent-type-assertions': [
+        'error',
+        { assertionStyle: 'as', objectLiteralTypeAssertions: 'never' },
+      ],
+    },
+  },
   prettier,
 )

@@ -71,4 +71,4 @@ npx playwright test
 
 ## Code style
 
-Follow the "Formatting and code style" section of the `ts-convert` skill: one root Prettier config, one-way constructs (no enums or namespaces, named exports except SFCs, arrow callbacks, options objects). Use `<script setup lang="ts">` for components.
+Follow the "One way per construct" and "Formatting" sections of the `typescript` skill: one root Prettier config, one-way constructs (no enums or namespaces, named exports except SFCs, arrow callbacks, options objects). Use `<script setup lang="ts">` for components.

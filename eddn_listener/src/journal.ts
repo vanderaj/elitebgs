@@ -31,6 +31,8 @@ import type {
   ListenerConfig,
   StateEntry,
   StationHistoryEntry,
+  StoredStationHistoryEntry,
+  StoredSystemHistoryEntry,
   StationRecord,
   StationService,
   SystemConflict,
@@ -110,7 +112,7 @@ function factionIdFor(factions: readonly FactionRecord[], name: string): string 
 /** Whether the system data matches none of these history entries. */
 function differsFromSystemHistory(
   message: JumpMessage,
-  history: readonly SystemHistoryEntry[],
+  history: readonly StoredSystemHistoryEntry[],
   factionArray: readonly SystemFactionRef[],
   conflictsArray: readonly SystemConflict[],
 ): boolean {
@@ -167,7 +169,7 @@ function sameFactionStates(
 /** Whether the station data matches none of these history entries. */
 function differsFromStationHistory(
   message: DockMessage,
-  history: readonly StationHistoryEntry[],
+  history: readonly StoredStationHistoryEntry[],
   serviceArray: readonly StationService[],
 ): boolean {
   return !history.some(
@@ -177,7 +179,7 @@ function differsFromStationHistory(
       item.state === message.StationFaction.FactionState.toLowerCase() &&
       item.controlling_minor_faction === message.StationFaction.Name.toLowerCase() &&
       item.type === message.StationType.toLowerCase() &&
-      sameEntries(item.services, serviceArray, 'name_lower'),
+      sameEntries(item.services ?? [], serviceArray, 'name_lower'),
   )
 }
 
