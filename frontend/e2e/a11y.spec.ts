@@ -214,6 +214,33 @@ for (const theme of ['light', 'dark'] as const) {
       })
     }
 
+    test('field help in a detail list and a column header has no accessibility violations', async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name === 'narrow', 'Narrow tables have no header row; the column help is tested there')
+      await mockApi(page)
+      await page.goto(`/factions/${faction.docs[0]._id}`)
+      await page.getByRole('button', { name: 'About Government' }).click()
+      await expect(page.getByRole('dialog', { name: 'Government' })).toBeVisible()
+      await expectNoViolations(page)
+      await page.keyboard.press('Escape')
+      await page
+        .getByRole('columnheader', { name: /Influence/ })
+        .getByRole('button', { name: 'About Influence' })
+        .click()
+      await expect(page.getByRole('dialog', { name: 'Influence' })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    test('the narrow-screen column help has no accessibility violations', async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 })
+      await mockApi(page)
+      await page.goto(`/factions/${faction.docs[0]._id}`)
+      await page.getByRole('button', { name: 'About these columns' }).first().click()
+      await expect(page.getByRole('dialog', { name: 'About these columns' })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
     test('the narrow-screen menu has no accessibility violations', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 })
       await mockApi(page)
@@ -262,4 +289,37 @@ test('keyboard users can skip to the content and see where focus is', async ({ p
   await page.keyboard.press('Tab')
   const outline = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)
   expect(outline).not.toBe('none')
+})
+
+test('keyboard users can open field help, follow it to the Guide and land on the term', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'narrow', 'Narrow tables have no header row')
+  await mockApi(page)
+  await page.goto(`/factions/${faction.docs[0]._id}`)
+  const help = page.getByRole('columnheader', { name: /Influence/ }).getByRole('button', { name: 'About Influence' })
+  // A target of at least 24 by 24 px (2.5.8)
+  const box = await help.boundingBox()
+  expect(box?.width).toBeGreaterThanOrEqual(24)
+  expect(box?.height).toBeGreaterThanOrEqual(24)
+  const sortBefore = await page.getByRole('columnheader', { name: /Influence/ }).getAttribute('aria-sort')
+
+  await help.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Influence' })
+  await expect(dialog).toBeVisible()
+  // Opening help doesn't sort the table
+  expect(await page.getByRole('columnheader', { name: /Influence/ }).getAttribute('aria-sort')).toBe(sortBefore)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(help).toBeFocused()
+
+  await page.keyboard.press('Enter')
+  await dialog.getByRole('link', { name: 'More about influence in the Guide' }).click()
+  await expect(page).toHaveURL(/\/guide#influence$/)
+  const term = page.getByRole('heading', { name: 'Influence', exact: true })
+  await expect(term).toBeFocused()
+  await expect(term).toBeInViewport()
+  // Not hidden under the app bar (2.4.11)
+  const bar = await page.getByRole('banner').boundingBox()
+  const heading = await term.boundingBox()
+  expect(heading!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height)
 })

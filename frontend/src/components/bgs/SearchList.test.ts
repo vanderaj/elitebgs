@@ -21,6 +21,7 @@ import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import SearchList, { type SearchRequest, type SearchRow } from './SearchList.vue'
+import { FIELDS } from '@/fields'
 
 interface Item {
   _id: string
@@ -49,7 +50,7 @@ async function setup(
       searchLabel: 'System name',
       example: 'Sol',
       noun: 'systems',
-      headers: [{ title: 'System', key: 'name', sortable: false }],
+      headers: [{ title: 'System', field: FIELDS.system, key: 'name', sortable: false }],
       search,
       toRow: ((item: Item): SearchRow => ({ id: item._id, name: item.name })) as (item: unknown) => SearchRow,
       itemRoute: (id: string) => ({ name: 'system-detail', params: { systemId: id } }),

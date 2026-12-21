@@ -39,13 +39,13 @@ useHead({ title: 'Stations' })
 const names = useGameNamesStore()
 
 const HEADERS = [
-  { title: FIELDS.station.label, key: 'name', sortable: false },
-  { title: FIELDS.system.label, key: 'system', sortable: false },
-  { title: FIELDS.stationType.label, key: 'type', sortable: false },
-  { title: FIELDS.government.label, key: 'government', sortable: false },
-  { title: FIELDS.allegiance.label, key: 'allegiance', sortable: false },
-  { title: FIELDS.economy.label, key: 'economy', sortable: false },
-  { title: FIELDS.state.label, key: 'state', sortable: false },
+  { title: FIELDS.station.label, field: FIELDS.station, key: 'name', sortable: false },
+  { title: FIELDS.system.label, field: FIELDS.system, key: 'system', sortable: false },
+  { title: FIELDS.stationType.label, field: FIELDS.stationType, key: 'type', sortable: false },
+  { title: FIELDS.government.label, field: FIELDS.government, key: 'government', sortable: false },
+  { title: FIELDS.allegiance.label, field: FIELDS.allegiance, key: 'allegiance', sortable: false },
+  { title: FIELDS.economy.label, field: FIELDS.economy, key: 'economy', sortable: false },
+  { title: FIELDS.state.label, field: FIELDS.state, key: 'state', sortable: false },
 ]
 
 async function search({ page, text, signal }: SearchRequest) {

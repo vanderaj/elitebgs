@@ -73,6 +73,14 @@ describe('MainLayout', () => {
     expect(document.activeElement?.id).toBe('main')
   })
 
+  it('focuses the term a Guide link points to', async () => {
+    const { router } = await mountApp()
+    await router.push('/guide#influence')
+    await flushPromises()
+    expect(document.activeElement?.id).toBe('influence')
+    expect(document.activeElement?.textContent).toBe('Influence')
+  })
+
   it('asks for the game names on each page, from one place', async () => {
     const { router } = await mountApp()
     const names = useGameNamesStore()

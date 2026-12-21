@@ -46,8 +46,9 @@
 
       <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
       <p v-if="!conflicts.length">Not in a conflict anywhere.</p>
+      <columns-help v-if="conflicts.length" :fields="CONFLICT_HEADERS.map((h) => h.field)" />
       <v-data-table
-        v-else
+        v-if="conflicts.length"
         mobile-breakpoint="sm"
         :headers="CONFLICT_HEADERS"
         :items="conflicts"
@@ -55,6 +56,9 @@
         hide-default-footer
         density="comfortable"
       >
+        <template v-for="h in CONFLICT_HEADERS" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
+          <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
+        </template>
         <template #[`item.system`]="{ item }">
           <router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: item.systemId } }">{{
             item.system
@@ -81,6 +85,8 @@ import { useHead } from '@unhead/vue'
 import { computed, defineAsyncComponent, ref, shallowRef, watch } from 'vue'
 import type { Faction } from '@/api/client'
 import { fetchFaction, fetchFactionHistoryEntries } from '@/api/entities'
+import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
+import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
 import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
@@ -158,13 +164,13 @@ const rows = computed(() =>
 )
 
 const CONFLICT_HEADERS = [
-  { title: FIELDS.system.label, key: 'system' },
-  { title: FIELDS.conflictType.label, key: 'type' },
-  { title: FIELDS.conflictStatus.label, key: 'status' },
-  { title: FIELDS.opponent.label, key: 'opponent' },
-  { title: FIELDS.stake.label, key: 'stake' },
-  { title: FIELDS.daysWon.label, key: 'daysWon', align: 'end' as const },
-  { title: FIELDS.updated.label, key: 'updated' },
+  { title: FIELDS.system.label, field: FIELDS.system, key: 'system' },
+  { title: FIELDS.conflictType.label, field: FIELDS.conflictType, key: 'type' },
+  { title: FIELDS.conflictStatus.label, field: FIELDS.conflictStatus, key: 'status' },
+  { title: FIELDS.opponent.label, field: FIELDS.opponent, key: 'opponent' },
+  { title: FIELDS.stake.label, field: FIELDS.stake, key: 'stake' },
+  { title: FIELDS.daysWon.label, field: FIELDS.daysWon, key: 'daysWon', align: 'end' as const },
+  { title: FIELDS.updated.label, field: FIELDS.updated, key: 'updated' },
 ]
 
 const conflicts = computed(() =>

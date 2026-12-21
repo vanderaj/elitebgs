@@ -93,6 +93,16 @@
       account.
     </p>
 
+    <h2 id="terms">BGS terms</h2>
+    <p>
+      What the background simulation's terms mean on Elite BGS. Each field and column on the site has an information
+      button beside its name that says what it shows, with a link here where there is more to say.
+    </p>
+    <template v-for="(entry, id) in GLOSSARY" :key="id">
+      <h3 :id="id" tabindex="-1">{{ entry.term }}</h3>
+      <p v-for="(paragraph, i) in entry.paragraphs" :key="i">{{ paragraph }}</p>
+    </template>
+
     <h2>Where the data comes from</h2>
     <p>
       Elite BGS gets its data from
@@ -112,6 +122,7 @@
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
+import { GLOSSARY } from '@/glossary'
 
 useHead({ title: 'Guide' })
 </script>

@@ -39,9 +39,9 @@ useHead({ title: 'Factions' })
 const names = useGameNamesStore()
 
 const HEADERS = [
-  { title: FIELDS.faction.label, key: 'name', sortable: false },
-  { title: FIELDS.government.label, key: 'government', sortable: false },
-  { title: FIELDS.allegiance.label, key: 'allegiance', sortable: false },
+  { title: FIELDS.faction.label, field: FIELDS.faction, key: 'name', sortable: false },
+  { title: FIELDS.government.label, field: FIELDS.government, key: 'government', sortable: false },
+  { title: FIELDS.allegiance.label, field: FIELDS.allegiance, key: 'allegiance', sortable: false },
 ]
 
 async function search({ page, text, signal }: SearchRequest) {

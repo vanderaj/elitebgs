@@ -49,15 +49,21 @@ onMounted(() => {
 onUnmounted(() => clearInterval(tickTimer))
 
 // After an in-app navigation, move focus to the new page so screen readers announce it and
-// keyboard users start from the top of the content (not on the first page load)
+// keyboard users start from the top of the content (not on the first page load). A link to a
+// part of a page (#term) focuses that part instead, when it can take focus (tabindex="-1").
 const main = useTemplateRef<{ $el: HTMLElement }>('main')
+const route = useRoute()
 function focusMain() {
   return main.value?.$el.focus()
 }
-const route = useRoute()
+function focusTarget() {
+  const target = route.hash ? document.getElementById(decodeURIComponent(route.hash.slice(1))) : null
+  if (target?.getAttribute('tabindex') === '-1') target.focus()
+  else focusMain()
+}
 watch(
   () => route.path,
-  () => void nextTick(focusMain),
+  () => void nextTick(focusTarget),
 )
 
 // The game's display names, for every page. Asked for once; if that fails, again on the next
