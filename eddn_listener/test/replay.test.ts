@@ -31,7 +31,7 @@ import { z } from 'zod'
 
 import { loadEnv } from '@elitebgs/service/env'
 import type * as DbModule from '../src/db.ts'
-import type * as JournalModule from '../src/journal.ts'
+import type * as JournalModule from '../src/journal/index.ts'
 
 interface SampleMessage {
   header: Record<string, unknown> & { gameversion?: string }
@@ -90,7 +90,7 @@ beforeAll(async () => {
 
   dbModule = await import('../src/db.ts')
   await dbModule.checkDatabase()
-  journalModule = await import('../src/journal.ts')
+  journalModule = await import('../src/journal/index.ts')
 })
 
 afterAll(async () => {

@@ -22,7 +22,7 @@ import { databaseIsUp } from '@elitebgs/db'
 import { bugsnagClient } from './bugsnag.ts'
 import { logger } from './log.ts'
 import { pool } from './db.ts'
-import { rejections } from './journal.ts'
+import { rejections } from './journal/index.ts'
 import { queueStats, SILENCE_LIMIT_MS, status } from './listener.ts'
 
 export const app = express()

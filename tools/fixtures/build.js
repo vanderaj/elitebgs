@@ -129,7 +129,7 @@ async function main() {
   const { connectDb, closeDb } = await listener('db.ts')
   if (!(await connectDb())) throw new Error('Could not use the fixtures schema')
 
-  const { Journal } = await listener('journal.ts')
+  const { Journal } = await listener('journal/index.ts')
   // The same clock as eddn_listener/test/replay.test.ts: one hour after the newest message
   const newest = Math.max(...slice.map((m) => Date.parse(m.message.timestamp)))
   const journal = new Journal({ now: () => newest + 60 * 60 * 1000 })

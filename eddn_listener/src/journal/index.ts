@@ -1,0 +1,158 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// Stores EDDN journal messages: systems and their factions (FSDJump, Location, CarrierJump)
+// and stations (Docked). Each message updates the current-state records and, when something
+// changed, appends history entries, in one transaction. The parts live in this folder:
+// checks (shape, software, timestamp), systems, factions, conflicts, stations, and the
+// comparisons with stored data (compare.ts); this class runs them in order.
+
+import { reportError } from '../bugsnag.ts'
+import { listenerData, type ListenerData } from '../data/listener.ts'
+import type { DockMessage, JumpMessage } from '../eddn/messages.ts'
+import { nonBGSFactions } from '../non-bgs-factions.ts'
+import { checkDockMessage, checkJumpMessage } from './checks.ts'
+import { findStationsAtStake, systemConflicts } from './conflicts.ts'
+import type { JournalContext } from './context.ts'
+import { findOrCreateFactions, saveFactions, systemFactionRefs } from './factions.ts'
+import { countRejection, failures, MessageRejected } from './rejections.ts'
+import { findOrCreateStation, saveStation, stationServices } from './stations.ts'
+import { findOrCreateSystem, saveSystem } from './systems.ts'
+
+export { failures, MessageRejected, rejections } from './rejections.ts'
+export { correctCoordinates } from './systems.ts'
+
+/** The EDDN schemas whose messages the journal handles. */
+export const JOURNAL_SCHEMAS: readonly string[] = ['https://eddn.edcd.io/schemas/journal/1']
+
+const JUMP_EVENTS = new Set(['FSDJump', 'Location', 'CarrierJump'])
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+export interface JournalOptions {
+  /** The current time in ms. Tests replace it to replay old messages as if they were live. */
+  now?: () => number
+  /** Recorded as updated_by in history. The Spansh importer sets 'Spansh'. */
+  source?: string
+  /** A trusted source (the Spansh importer) skips the software checks, not the timestamp check. */
+  trustedSource?: boolean
+  /** Database access; tests pass one with a failing write */
+  data?: ListenerData
+}
+
+export class Journal {
+  readonly now: () => number
+  readonly source: string
+  readonly trustedSource: boolean
+  readonly #data: ListenerData
+  readonly #context: JournalContext
+
+  constructor(options: JournalOptions = {}) {
+    this.now = options.now ?? (() => Date.now())
+    this.source = options.source ?? 'EDDN'
+    this.trustedSource = options.trustedSource ?? false
+    this.#data = options.data ?? listenerData
+    this.#context = { data: this.#data, now: this.now, source: this.source }
+  }
+
+  /** Store one journal message (the envelope's message and header). Never throws. */
+  async trackSystem(message: unknown, header: unknown): Promise<void> {
+    // Game versions below 4 (or none) come from the separate Legacy galaxy or from
+    // clients too old to say: their BGS data doesn't belong with the live galaxy's.
+    const gameversion = isRecord(header) && typeof header.gameversion === 'string' ? header.gameversion : ''
+    if (!gameversion || !(Number.parseFloat(gameversion) >= 4)) {
+      countRejection('legacy-game-version')
+      return
+    }
+    if (!isRecord(message)) {
+      countRejection('invalid-message')
+      return
+    }
+    if (typeof message.event === 'string' && JUMP_EVENTS.has(message.event)) {
+      await this.#handle(message, () => this.#trackJump(message, header))
+    }
+    if (message.event === 'Docked' || (message.event === 'Location' && message.Docked)) {
+      await this.#handle(message, () => this.#trackDock(message, header))
+    }
+  }
+
+  async #handle(message: unknown, track: () => Promise<void>): Promise<void> {
+    try {
+      await track()
+    } catch (err) {
+      if (err instanceof MessageRejected) {
+        countRejection(err.reason)
+      } else {
+        failures.count++
+        reportError(err, { metaData: { message } })
+      }
+    }
+  }
+
+  /** Check an FSDJump, Location or CarrierJump message, and fill in its defaults. */
+  checkMessageJump(raw: unknown, rawHeader: unknown): Promise<JumpMessage> {
+    return checkJumpMessage(raw, rawHeader, this.#checkOptions())
+  }
+
+  /** Check a Docked (or docked Location) message, and fill in its defaults. */
+  checkMessageDock(raw: unknown, rawHeader: unknown): Promise<DockMessage> {
+    return checkDockMessage(raw, rawHeader, this.#checkOptions())
+  }
+
+  #checkOptions() {
+    return { data: this.#data, now: this.now, trustedSource: this.trustedSource }
+  }
+
+  async #trackJump(raw: Record<string, unknown>, header: unknown): Promise<void> {
+    const checked = await this.checkMessageJump(raw, header)
+    // Leave out factions that don't take part in the BGS
+    const message: JumpMessage = {
+      ...checked,
+      Factions: checked.Factions.filter((faction) => !nonBGSFactions.includes(faction.Name)),
+    }
+    // No BGS without minor factions, nor in systems run from a prison megaship (government
+    // Prison, controlled by e.g. the Independent Detention Foundation). A non-BGS faction in
+    // control is not enough on its own: the Pilots' Federation runs Shinrarta Dezhra.
+    if (message.Factions.length === 0 || message.SystemGovernment.toLowerCase() === '$government_prison;') {
+      throw new MessageRejected('no-bgs-factions', 'System has no BGS factions')
+    }
+    const context = this.#context
+    await this.#data.inTransaction(async () => {
+      const system = await findOrCreateSystem(context, message)
+      const factions = await findOrCreateFactions(context, message, system._id)
+      const factionArray = systemFactionRefs(message, factions)
+      const stations = await findStationsAtStake(context, message, system._id)
+      const conflictsArray = systemConflicts(message, factions, stations, system._id)
+      const updatedSystem = await saveSystem(context, message, system, factionArray, conflictsArray)
+      // Undefined when the system already has newer data. Then the message's factions are
+      // stale too: updating them from it would remove factions that have arrived since, or
+      // add back ones that have left.
+      if (updatedSystem) await saveFactions(context, message, factions, stations, updatedSystem)
+    })
+  }
+
+  async #trackDock(raw: Record<string, unknown>, header: unknown): Promise<void> {
+    const message = await this.checkMessageDock(raw, header)
+    const serviceArray = stationServices(message)
+    const context = this.#context
+    await this.#data.inTransaction(async () => {
+      const { station, faction } = await findOrCreateStation(context, message)
+      await saveStation(context, message, station, faction, serviceArray)
+    })
+  }
+}
