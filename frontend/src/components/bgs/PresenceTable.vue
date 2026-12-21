@@ -92,32 +92,45 @@ export interface PresenceRow {
   tickChange?: TickChange
 }
 
-const props = defineProps<{
+const {
+  rows,
+  filter = '',
+  linkTo,
+  showTickChange,
+} = defineProps<{
   rows: PresenceRow[]
   filter?: string | null
   linkTo: 'faction' | 'system'
   showTickChange?: boolean
 }>()
 
-const changeIcon = (change: TickChange | undefined) =>
-  change?.kind !== 'change' ? undefined : change.points > 0 ? mdiArrowUp : change.points < 0 ? mdiArrowDown : mdiMinus
+function changeIcon(change: TickChange | undefined) {
+  return change?.kind !== 'change'
+    ? undefined
+    : change.points > 0
+      ? mdiArrowUp
+      : change.points < 0
+        ? mdiArrowDown
+        : mdiMinus
+}
 
-const route = (id: string) =>
-  props.linkTo === 'faction'
+function route(id: string) {
+  return linkTo === 'faction'
     ? { name: 'faction-detail', params: { factionId: id } }
     : { name: 'system-detail', params: { systemId: id } }
+}
 
 const headers = computed(() => [
   { title: 'Controlling', key: 'controlling', sortable: true, width: 1 },
-  { title: props.linkTo === 'faction' ? FIELDS.faction.label : FIELDS.system.label, key: 'name' },
-  ...(props.linkTo === 'faction'
+  { title: linkTo === 'faction' ? FIELDS.faction.label : FIELDS.system.label, key: 'name' },
+  ...(linkTo === 'faction'
     ? [
         { title: FIELDS.government.label, key: 'government' },
         { title: FIELDS.allegiance.label, key: 'allegiance' },
       ]
     : []),
   { title: FIELDS.influence.label, key: 'influence', align: 'end' as const },
-  ...(props.showTickChange
+  ...(showTickChange
     ? [
         {
           title: FIELDS.tickChange.label,
@@ -132,12 +145,12 @@ const headers = computed(() => [
   { title: FIELDS.activeStates.label, key: 'active', sortable: false },
   { title: FIELDS.pendingStates.label, key: 'pending', sortable: false },
   { title: FIELDS.recoveringStates.label, key: 'recovering', sortable: false },
-  ...(props.linkTo === 'system' ? [{ title: FIELDS.population.label, key: 'population', align: 'end' as const }] : []),
+  ...(linkTo === 'system' ? [{ title: FIELDS.population.label, key: 'population', align: 'end' as const }] : []),
   { title: FIELDS.updated.label, key: 'updated' },
 ])
 
 // Name, state and happiness: what the filter box says it searches
-const matches = (_value: unknown, query: string, item?: { raw: PresenceRow }) => {
+function matches(_value: unknown, query: string, item?: { raw: PresenceRow }) {
   if (!item) return false
   const q = query.toLowerCase()
   const { name, state, happiness, government, allegiance } = item.raw

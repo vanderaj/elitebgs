@@ -42,7 +42,7 @@
       <state-key class="mt-4" />
       <presence-table :rows="rows" :filter="filter" link-to="system" show-tick-change class="mt-2" />
 
-      <history-charts :id="factionId" kind="factions" :name="faction.name" class="mt-8" />
+      <history-charts :id="factionId" kind="factions" class="mt-8" />
 
       <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
       <p v-if="!conflicts.length">Not in a conflict anywhere.</p>
@@ -78,7 +78,7 @@
 <script setup lang="ts">
 import { mdiFilterVariant } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import { computed, defineAsyncComponent, onMounted, ref, shallowRef, toRef, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, shallowRef, watch } from 'vue'
 import type { Faction } from '@/api/client'
 import { fetchFaction, fetchFactionHistoryEntries } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
@@ -89,6 +89,7 @@ import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import StateKey from '@/components/bgs/StateKey.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { useEntity } from '@/composables/useEntity'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
 import { useTicksStore } from '@/stores/ticks'
@@ -97,20 +98,23 @@ import { factionLinks } from '@/utils/external'
 import { factionRows } from '@/utils/presence'
 import { tickChanges } from '@/utils/trend'
 
-const props = defineProps<{ factionId: string }>()
+const { factionId } = defineProps<{ factionId: string }>()
 // The charts load ECharts, so they come in their own chunk
 const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
 const names = useGameNamesStore()
-onMounted(() => void names.load())
 
-const { entity: faction, state } = useEntity<Faction>(toRef(props, 'factionId'), (id) => fetchFaction(id, true))
+const { entity: faction, state } = useEntity<Faction>(
+  () => factionId,
+  (id, { signal }) => fetchFaction(id, { systemDetails: true, signal }),
+)
 
 useHead({ title: () => faction.value?.name ?? 'Faction' })
 
 const filter = ref('')
 const presence = computed(() => faction.value?.faction_presence ?? [])
-const controls = (p: (typeof presence.value)[number]) =>
-  p.system_details?.controlling_minor_faction_id === faction.value?._id
+function controls(p: (typeof presence.value)[number]) {
+  return p.system_details?.controlling_minor_faction_id === faction.value?._id
+}
 
 const details = computed((): DetailItem[] => {
   const f = faction.value as Faction
@@ -128,16 +132,20 @@ const details = computed((): DetailItem[] => {
 const BEFORE_TICK_MS = 2 * 24 * 60 * 60 * 1000
 const ticks = useTicksStore()
 const historyBeforeTick = shallowRef<NonNullable<Faction['history']>>([])
+const historyRequests = useLatestRequest()
 watch(
-  () => [props.factionId, ticks.current?.time] as const,
-  async ([id, tick], _old, onCleanup) => {
-    let stale = false
-    onCleanup(() => (stale = true))
+  () => [factionId, ticks.current?.time] as const,
+  async ([id, tick]) => {
+    const signal = historyRequests.start()
     historyBeforeTick.value = []
     if (!tick) return
     const tickMs = Date.parse(tick)
-    const found = await fetchFactionHistoryEntries(id, tickMs - BEFORE_TICK_MS, tickMs - 1).catch(() => [])
-    if (!stale) historyBeforeTick.value = found
+    const found = await fetchFactionHistoryEntries(id, {
+      timeMin: tickMs - BEFORE_TICK_MS,
+      timeMax: tickMs - 1,
+      signal,
+    }).catch(() => [])
+    if (!signal.aborted) historyBeforeTick.value = found
   },
   { immediate: true },
 )

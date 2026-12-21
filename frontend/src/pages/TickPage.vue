@@ -104,7 +104,7 @@ const status = computed(() => {
   return `${n} ${n === 1 ? 'tick' : 'ticks'} from ${from.value} to ${to.value}`
 })
 
-const load = () => {
+function load() {
   if (!from.value || !to.value) return
   const { timeMin, timeMax } = utcDayRange(from.value, to.value)
   void ticks.loadHistory(timeMin, timeMax)

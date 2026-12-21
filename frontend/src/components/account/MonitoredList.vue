@@ -58,6 +58,7 @@ import type { Faction, System } from '@/api/client'
 import { fetchFactions, fetchSystems } from '@/api/entities'
 import EntityAdd from '@/components/account/EntityAdd.vue'
 import PresencePanel from '@/components/account/PresencePanel.vue'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
 import { useGameNamesStore } from '@/stores/gameNames'
@@ -71,13 +72,13 @@ interface Item {
   to: RouteLocationRaw
 }
 
-const props = defineProps<{ kind: MonitorKind; entities: MonitoredEntity[] }>()
+const { kind, entities } = defineProps<{ kind: MonitorKind; entities: MonitoredEntity[] }>()
 const auth = useAuthStore()
 const names = useGameNamesStore()
 
-const noun = computed(() => (props.kind === 'factions' ? 'faction' : 'system'))
-const field = computed(() => (props.kind === 'factions' ? 'monitoredFactions' : 'monitoredSystems'))
-const headingId = computed(() => `monitored-${props.kind}`)
+const noun = computed(() => (kind === 'factions' ? 'faction' : 'system'))
+const field = computed(() => (kind === 'factions' ? 'monitoredFactions' : 'monitoredSystems'))
+const headingId = computed(() => `monitored-${kind}`)
 
 // The current records, by id; reloaded when the monitored list changes
 const records = shallowRef(new Map<string, Faction | System>())
@@ -85,48 +86,51 @@ const loading = ref(false)
 const failed = ref(false)
 const message = ref('')
 
-let latest = 0
+const requests = useLatestRequest()
 watch(
-  () => props.entities.map((e) => e.id).join(),
+  () => entities.map((e) => e.id).join(),
   async (joined) => {
     const ids = joined ? joined.split(',') : []
-    const mine = ++latest
+    const signal = requests.start()
     loading.value = true
     try {
-      const found: (Faction | System)[] = props.kind === 'factions' ? await fetchFactions(ids) : await fetchSystems(ids)
-      if (mine !== latest) return
+      const found: (Faction | System)[] =
+        kind === 'factions' ? await fetchFactions(ids, { signal }) : await fetchSystems(ids, { signal })
+      if (signal.aborted) return
       records.value = new Map(found.map((r) => [r._id, r]))
       failed.value = false
     } catch {
-      if (mine === latest) failed.value = true
+      if (!signal.aborted) failed.value = true
     } finally {
-      if (mine === latest) loading.value = false
+      if (!signal.aborted) loading.value = false
     }
   },
   { immediate: true },
 )
 
-const factionSummary = (f: Faction) =>
-  [
+function factionSummary(f: Faction) {
+  return [
     names.name('government', f.government),
     names.name('superpower', f.allegiance),
     `present in ${countOf(f.faction_presence?.length ?? 0, 'system')}`,
   ].join(' · ')
+}
 
-const systemSummary = (s: System) =>
-  [
+function systemSummary(s: System) {
+  return [
     s.controlling_minor_faction_cased ? `Controlled by ${s.controlling_minor_faction_cased}` : 'No controlling faction',
     names.name('state', s.state),
     `population ${formatCount(s.population ?? 0)}`,
   ].join(' · ')
+}
 
 const items = computed((): Item[] =>
-  [...props.entities]
+  [...entities]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((e) => {
       const record = records.value.get(e.id)
       const summary = record
-        ? props.kind === 'factions'
+        ? kind === 'factions'
           ? factionSummary(record as Faction)
           : systemSummary(record as System)
         : loading.value
@@ -138,15 +142,15 @@ const items = computed((): Item[] =>
         summary,
         found: record !== undefined,
         to:
-          props.kind === 'factions'
+          kind === 'factions'
             ? { name: 'faction-detail', params: { factionId: e.id } }
             : { name: 'system-detail', params: { systemId: e.id } },
       }
     }),
 )
 
-const remove = async (item: Item) => {
-  const ok = await auth.setMonitored(props.kind, item.id, false)
+async function remove(item: Item) {
+  const ok = await auth.setMonitored(kind, item.id, false)
   message.value = ok
     ? `${item.name} is no longer monitored.`
     : `Could not stop monitoring ${item.name}. Try again later.`

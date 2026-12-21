@@ -44,6 +44,8 @@ import { mdiPlus } from '@mdi/js'
 import { computed, ref, watch } from 'vue'
 import type { MonitorKind } from '@/api/auth'
 import { api, docsOf, nameSearch } from '@/api/client'
+import { useDebounce } from '@/composables/useDebounce'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { useAuthStore } from '@/stores/auth'
 
 interface Option {
@@ -51,10 +53,10 @@ interface Option {
   name: string
 }
 
-const props = defineProps<{ kind: MonitorKind }>()
+const { kind } = defineProps<{ kind: MonitorKind }>()
 const auth = useAuthStore()
 
-const noun = computed(() => (props.kind === 'factions' ? 'faction' : 'system'))
+const noun = computed(() => (kind === 'factions' ? 'faction' : 'system'))
 const text = ref('')
 const options = ref<Option[]>([])
 const chosen = ref<Option | null>(null)
@@ -66,42 +68,48 @@ const noDataText = computed(() =>
   searching.value ? 'Searching…' : text.value.trim() ? `No ${noun.value} matches that` : 'Type to search',
 )
 
-const search = async (typed: string): Promise<Option[]> => {
+async function search(typed: string, signal: AbortSignal): Promise<Option[]> {
   const query = { query: { ...nameSearch(typed), minimal: true, page: 1 } }
   const { data } =
-    props.kind === 'factions'
-      ? await api.GET('/ebgs/v6/factions', { params: query })
-      : await api.GET('/ebgs/v6/systems', { params: query })
+    kind === 'factions'
+      ? await api.GET('/ebgs/v6/factions', { params: query, signal })
+      : await api.GET('/ebgs/v6/systems', { params: query, signal })
   return docsOf<Option & { _id: string }>(data).map((d) => ({ id: d._id, name: d.name }))
 }
 
-// Search 300 ms after typing stops; only the latest search's answer is shown
-let timer: ReturnType<typeof setTimeout> | undefined
-let latest = 0
+// Search once typing pauses. A newer search, or clearing the box, aborts the one in progress,
+// so an old answer never shows up later.
+const typing = useDebounce(300)
+const requests = useLatestRequest()
+
+async function runSearch(q: string) {
+  const signal = requests.start()
+  searching.value = true
+  const found = await search(q, signal).catch(() => [])
+  if (signal.aborted) return
+  options.value = found
+  searching.value = false
+}
+
 watch(text, (value) => {
-  clearTimeout(timer)
+  typing.cancel()
+  requests.cancel()
+  searching.value = false
   const q = (value ?? '').trim()
   if (!q || q === chosen.value?.name) {
     options.value = []
     return
   }
-  timer = setTimeout(async () => {
-    const mine = ++latest
-    searching.value = true
-    const found = await search(q).catch(() => [])
-    if (mine !== latest) return
-    options.value = found
-    searching.value = false
-  }, 300)
+  typing.run(() => void runSearch(q))
 })
 
-const add = async (option: Option | null) => {
+async function add(option: Option | null) {
   if (!option) return
-  if (auth.isMonitored(props.kind, option.id)) {
+  if (auth.isMonitored(kind, option.id)) {
     message.value = `${option.name} is already monitored.`
   } else {
     busy.value = true
-    const ok = await auth.setMonitored(props.kind, option.id, true)
+    const ok = await auth.setMonitored(kind, option.id, true)
     busy.value = false
     message.value = ok ? `${option.name} is now monitored.` : `Could not monitor ${option.name}. Try again later.`
   }

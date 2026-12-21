@@ -19,15 +19,18 @@ import type { ExpansionTarget, ExpansionTargets } from '@/api/client'
 // Words for the expansion targets panel, kept out of the component so they can be tested
 
 /** What sets a target apart: an invasion, a past retreat, or only after a misfire. */
-export const targetNotes = (t: ExpansionTarget): string =>
-  [t.invasion && 'Invasion', t.retreated && 'Retreated before', t.extended && 'After a misfire']
+export function targetNotes(t: ExpansionTarget): string {
+  return [t.invasion && 'Invasion', t.retreated && 'Retreated before', t.extended && 'After a misfire']
     .filter(Boolean)
     .join(', ')
+}
 
-const distance = (t: ExpansionTarget) => `${t.distance.toLocaleString('en-GB', { maximumFractionDigits: 2 })} ly`
+function distance(t: ExpansionTarget) {
+  return `${t.distance.toLocaleString('en-GB', { maximumFractionDigits: 2 })} ly`
+}
 
 /** One sentence naming the most likely target, or saying there is none. */
-export const likelySummary = (result: ExpansionTargets): string => {
+export function likelySummary(result: ExpansionTargets): string {
   const t = result.likely
   if (!t) {
     return `No populated system within ${result.extendedRange} ly that ${result.faction.name} isn't already in: an expansion from ${result.system.name} would fail.`

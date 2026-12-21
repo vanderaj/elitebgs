@@ -78,39 +78,46 @@ import { useTheme } from 'vuetify'
 import { fetchFactionHistory, fetchSystemHistory } from '@/api/entities'
 import { chartTheme } from '@/components/charts/chartTheme'
 import HistoryChart, { type ChartView } from '@/components/charts/HistoryChart.vue'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatInfluence } from '@/utils/bgs'
 import { toDateInput, utcDayRange } from '@/utils/time'
 
-const props = withDefaults(
-  defineProps<{
-    kind: 'systems' | 'factions'
-    id: string
-    name: string
-    heading?: string
-    headingTag?: 'h2' | 'h3'
-    // Only the influence chart (the home page's panels)
-    only?: 'influence'
-    initialDays?: number
-  }>(),
-  { heading: 'History', headingTag: 'h2', only: undefined, initialDays: 10 },
-)
+const {
+  kind,
+  id,
+  heading = 'History',
+  headingTag = 'h2',
+  only = undefined,
+  initialDays = 10,
+} = defineProps<{
+  kind: 'systems' | 'factions'
+  id: string
+  heading?: string
+  headingTag?: 'h2' | 'h3'
+  // Only the influence chart (the home page's panels)
+  only?: 'influence'
+  // The period shown at first; read once, when the charts open
+  initialDays?: number
+}>()
 
 const DAY_OPTIONS = [7, 10, 30]
 const DAY = 24 * 60 * 60 * 1000
 
 const names = useGameNamesStore()
 const vuetifyTheme = useTheme()
-const headingId = computed(() => `history-${props.kind}-${props.id}`)
-// A preset number of days up to now, or 'custom': the dates in `from` and `to`
-const period = ref<number | 'custom'>(props.initialDays)
+const headingId = computed(() => `history-${kind}-${id}`)
+// A preset number of days up to now, or 'custom': the dates in `from` and `to`. They start from
+// initialDays once; after that they are the reader's choice.
+const startDays = initialDays // eslint-disable-line vue/no-setup-props-reactivity-loss -- read once on purpose
+const period = ref<number | 'custom'>(startDays)
 const today = toDateInput(Date.now())
-const from = ref(toDateInput(Date.now() - (props.initialDays - 1) * DAY))
+const from = ref(toDateInput(Date.now() - (startDays - 1) * DAY))
 const to = ref(today)
 const tab = ref('influence')
 
 /** The window asked for; `live` when it runs to now, so open states last until "Now" */
-const windowOf = (): { timeMin: number; timeMax: number; live: boolean } => {
+function windowOf(): { timeMin: number; timeMax: number; live: boolean } {
   const now = Date.now()
   if (period.value !== 'custom') return { timeMin: now - period.value * DAY, timeMax: now, live: true }
   const range = utcDayRange(from.value || today, to.value || today, now)
@@ -124,26 +131,24 @@ const failed = ref<false | 'error' | 'too-long'>(false)
 // The window shown: where open states end, and whether that is "Now"
 const shown = ref({ timeMin: 0, timeMax: Date.now(), live: true })
 
-let latest = 0
+const requests = useLatestRequest()
 watch(
-  () => [props.id, period.value, from.value, to.value] as const,
+  () => [id, period.value, from.value, to.value] as const,
   async ([id]) => {
-    const mine = ++latest
+    const signal = requests.start()
     loading.value = true
     const range = windowOf()
     try {
-      const found =
-        props.kind === 'systems'
-          ? await fetchSystemHistory(id, range.timeMin, range.timeMax)
-          : await fetchFactionHistory(id, range.timeMin, range.timeMax)
-      if (mine !== latest) return
+      const window = { timeMin: range.timeMin, timeMax: range.timeMax, signal }
+      const found = kind === 'systems' ? await fetchSystemHistory(id, window) : await fetchFactionHistory(id, window)
+      if (signal.aborted) return
       history.value = found
       shown.value = range
       failed.value = false
     } catch (err) {
-      if (mine === latest) failed.value = err instanceof Error && err.message.endsWith(': 400') ? 'too-long' : 'error'
+      if (!signal.aborted) failed.value = err instanceof Error && err.message.endsWith(': 400') ? 'too-long' : 'error'
     } finally {
-      if (mine === latest) loading.value = false
+      if (!signal.aborted) loading.value = false
     }
   },
   { immediate: true },
@@ -166,16 +171,20 @@ const status = computed(() => {
     : `The last ${String(period.value)} days, to ${formatUtc(shown.value.timeMax)}.`
 })
 
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const narrow = () => window.matchMedia('(max-width: 599px)').matches
+function reducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+function narrow() {
+  return window.matchMedia('(max-width: 599px)').matches
+}
 const options = computed(() => ({
   theme: chartTheme(vuetifyTheme.current.value.dark, 'transparent'),
   animation: !reducedMotion(),
 }))
 
-const rowNoun = computed(() => (props.kind === 'systems' ? 'Faction' : 'System'))
+const rowNoun = computed(() => (kind === 'systems' ? 'Faction' : 'System'))
 
-const influenceView = (lines: Line[]): ChartView => {
+function influenceView(lines: Line[]): ChartView {
   const rows = lines.flatMap((line) => {
     const values = line.points.filter((p): p is [number, number] => p[1] !== null)
     const first = values[0]
@@ -215,7 +224,7 @@ const TIMELINES: { key: TimelineKind; title: string; names: 'state' | 'happiness
   { key: 'happiness', title: 'Happiness', names: 'happiness' },
 ]
 
-const timelineView = (timeline: Timeline, spec: (typeof TIMELINES)[number]): ChartView => {
+function timelineView(timeline: Timeline, spec: (typeof TIMELINES)[number]): ChartView {
   const label = (value: string) => names.name(spec.names, value)
   return {
     key: spec.key,
@@ -242,10 +251,10 @@ const timelineView = (timeline: Timeline, spec: (typeof TIMELINES)[number]): Cha
 const charts = computed((): ChartView[] => {
   const h = history.value
   if (!h) return []
-  const isSystem = props.kind === 'systems'
+  const isSystem = kind === 'systems'
   const lines = isSystem ? systemInfluence(h) : factionInfluence(h as FactionHistory)
   const views = [influenceView(lines)]
-  if (props.only) return views
+  if (only) return views
   for (const spec of TIMELINES) {
     const timeline = isSystem
       ? systemTimeline(h, spec.key, shown.value.timeMax)

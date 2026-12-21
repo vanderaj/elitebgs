@@ -43,18 +43,15 @@
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import { computed, defineAsyncComponent, onMounted } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
 import { useAuthStore } from '@/stores/auth'
-import { useGameNamesStore } from '@/stores/gameNames'
 
 useHead({ title: '' })
 
 // Only logged-in users see the dashboard, so it loads on demand and keeps the home page light
 const MonitoredList = defineAsyncComponent(() => import('@/components/account/MonitoredList.vue'))
 const auth = useAuthStore()
-const names = useGameNamesStore()
-onMounted(() => void names.load())
 
 const monitoring = computed(() => auth.authenticated && !auth.isBanned)
 </script>

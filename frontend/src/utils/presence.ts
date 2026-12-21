@@ -22,8 +22,8 @@ type NameOf = (kind: NameKind, value: string | null | undefined) => string
 
 // The rows of a faction's systems table. Whether it controls a system comes from the system's
 // details, so it is only known when the faction was fetched with systemDetails.
-export const factionRows = (faction: Faction, name: NameOf): PresenceRow[] =>
-  (faction.faction_presence ?? []).map((p) => ({
+export function factionRows(faction: Faction, name: NameOf): PresenceRow[] {
+  return (faction.faction_presence ?? []).map((p) => ({
     id: p.system_id,
     name: p.system_name,
     controlling: p.system_details?.controlling_minor_faction_id === faction._id,
@@ -36,10 +36,11 @@ export const factionRows = (faction: Faction, name: NameOf): PresenceRow[] =>
     population: p.system_details?.population,
     updated: p.updated_at,
   }))
+}
 
 // The rows of a system's factions table; needs the system fetched with factionDetails
-export const systemRows = (system: System, name: NameOf): PresenceRow[] =>
-  (system.factions ?? []).flatMap((f) => {
+export function systemRows(system: System, name: NameOf): PresenceRow[] {
+  return (system.factions ?? []).flatMap((f) => {
     const details = f.faction_details
     const p = details?.faction_presence
     if (!details || !p) return []
@@ -61,3 +62,4 @@ export const systemRows = (system: System, name: NameOf): PresenceRow[] =>
       },
     ]
   })
+}

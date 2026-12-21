@@ -27,11 +27,11 @@ import { useTheme } from 'vuetify'
 import BgsChart from '@/components/charts/BgsChart.vue'
 import { chartTheme } from '@/components/charts/chartTheme'
 
-const props = defineProps<{ ticks: Tick[] }>()
+const { ticks } = defineProps<{ ticks: Tick[] }>()
 const vuetifyTheme = useTheme()
 
 const option = computed(() =>
-  tickOption(tickPoints(props.ticks), {
+  tickOption(tickPoints(ticks), {
     theme: chartTheme(vuetifyTheme.current.value.dark, 'transparent'),
     animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   }),

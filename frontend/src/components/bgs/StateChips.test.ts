@@ -22,8 +22,8 @@ import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import StateChips from './StateChips.vue'
 
-const mountChips = (states: Array<{ state: string; trend?: number }>) =>
-  mount(StateChips, {
+function mountChips(states: Array<{ state: string; trend?: number }>) {
+  return mount(StateChips, {
     props: { states: states as never },
     global: {
       plugins: [
@@ -37,6 +37,7 @@ const mountChips = (states: Array<{ state: string; trend?: number }>) =>
       ],
     },
   })
+}
 
 describe('StateChips', () => {
   it('names each state, and says its trend in words', () => {

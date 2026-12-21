@@ -24,10 +24,12 @@ export interface ExternalLink {
 }
 
 // The game's ids are whole numbers; anything else gets no link
-const isGameId = (id: string | null | undefined): id is string => typeof id === 'string' && /^\d{1,20}$/.test(id)
+function isGameId(id: string | null | undefined): id is string {
+  return typeof id === 'string' && /^\d{1,20}$/.test(id)
+}
 
-export const systemLinks = (systemAddress: string | null | undefined): ExternalLink[] =>
-  isGameId(systemAddress)
+export function systemLinks(systemAddress: string | null | undefined): ExternalLink[] {
+  return isGameId(systemAddress)
     ? [
         // EDSM redirects this to its own page for the system
         { site: 'EDSM', href: `https://www.edsm.net/en/system?systemID64=${systemAddress}` },
@@ -35,15 +37,20 @@ export const systemLinks = (systemAddress: string | null | undefined): ExternalL
         { site: 'Spansh', href: `https://spansh.co.uk/system/${systemAddress}` },
       ]
     : []
+}
 
-export const stationLinks = (marketId: string | null | undefined): ExternalLink[] =>
-  isGameId(marketId)
+export function stationLinks(marketId: string | null | undefined): ExternalLink[] {
+  return isGameId(marketId)
     ? [
         { site: 'Inara', href: `https://inara.cz/elite/station/?search=${marketId}` },
         { site: 'Spansh', href: `https://spansh.co.uk/station/${marketId}` },
       ]
     : []
+}
 
 // Factions have no game id in the journal: Inara finds them by name, which is unique
-export const factionLinks = (name: string | null | undefined): ExternalLink[] =>
-  name ? [{ site: 'Inara', href: `https://inara.cz/elite/minorfaction/?search=${encodeURIComponent(name)}` }] : []
+export function factionLinks(name: string | null | undefined): ExternalLink[] {
+  return name
+    ? [{ site: 'Inara', href: `https://inara.cz/elite/minorfaction/?search=${encodeURIComponent(name)}` }]
+    : []
+}

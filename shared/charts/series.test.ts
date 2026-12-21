@@ -27,18 +27,23 @@ import {
 } from './options.ts'
 import { factionInfluence, factionTimeline, systemInfluence, systemTimeline, tickPoints, toTimeline } from './series.ts'
 
-const t = (day: number, hour = 0) =>
-  `2026-12-${String(day).padStart(2, '0')}T${String(hour).padStart(2, '0')}:00:00.000Z`
-const ms = (day: number, hour = 0) => Date.parse(t(day, hour))
+function t(day: number, hour = 0) {
+  return `2026-12-${String(day).padStart(2, '0')}T${String(hour).padStart(2, '0')}:00:00.000Z`
+}
+function ms(day: number, hour = 0) {
+  return Date.parse(t(day, hour))
+}
 const theme = { text: '#000', muted: '#555', grid: '#ccc', background: '#fff', palette: ['#111', '#222'] }
 
-const record = (faction_name: string, day: number, influence: number, extra = {}) => ({
-  faction_name,
-  updated_at: t(day),
-  influence,
-  state: 'none',
-  ...extra,
-})
+function record(faction_name: string, day: number, influence: number, extra = {}) {
+  return {
+    faction_name,
+    updated_at: t(day),
+    influence,
+    state: 'none',
+    ...extra,
+  }
+}
 
 describe('systemInfluence', () => {
   const system = {

@@ -106,6 +106,8 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { type AdminUser, fetchUsers, setAccess } from '@/api/admin'
 import { type Access, deleteAccount } from '@/api/auth'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
+import { useDebounce } from '@/composables/useDebounce'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { ACCESS_NAMES, FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
 import { countOf, formatCount } from '@/utils/bgs'
@@ -125,7 +127,9 @@ const ACCESS_OPTIONS = (Object.keys(ACCESS_NAMES) as Access[]).map((value) => ({
   title: ACCESS_NAMES[value],
 }))
 
-const isSelf = (user: AdminUser) => user._id === auth.user?._id
+function isSelf(user: AdminUser) {
+  return user._id === auth.user?._id
+}
 
 const text = ref('')
 const query = ref('')
@@ -138,37 +142,36 @@ const message = ref('')
 const busy = ref<string | null>(null)
 const toDelete = ref<AdminUser | null>(null)
 
-let latest = 0
-const load = async () => {
+const requests = useLatestRequest()
+async function load() {
   if (!auth.isAdmin) return
-  const mine = ++latest
+  const signal = requests.start()
   loading.value = true
   try {
-    const result = await fetchUsers(page.value, query.value)
-    if (mine !== latest) return
+    const result = await fetchUsers({ page: page.value, beginsWith: query.value, signal })
+    if (signal.aborted) return
     users.value = result.docs
     total.value = result.total
     failed.value = false
   } catch {
-    if (mine === latest) failed.value = true
+    if (!signal.aborted) failed.value = true
   } finally {
-    if (mine === latest) loading.value = false
+    if (!signal.aborted) loading.value = false
   }
 }
 
-// A new search starts at page 1, 300 ms after typing stops
-let timer: ReturnType<typeof setTimeout> | undefined
+// A new search starts at page 1, once typing pauses
+const typing = useDebounce(300)
 watch(text, (value) => {
-  clearTimeout(timer)
-  timer = setTimeout(() => {
+  typing.run(() => {
     query.value = (value ?? '').trim()
     page.value = 1
     void load()
-  }, 300)
+  })
 })
 watch(() => auth.isAdmin, load, { immediate: true })
 
-const setPage = (value: number) => {
+function setPage(value: number) {
   page.value = value
   void load()
 }
@@ -179,7 +182,7 @@ const summary = computed(() => {
   return `${formatCount(total.value)} ${total.value === 1 ? 'user' : 'users'}${query.value ? ` starting with “${query.value}”` : ''}.`
 })
 
-const changeAccess = async (user: AdminUser, access: Access) => {
+async function changeAccess(user: AdminUser, access: Access) {
   busy.value = user._id
   const ok = await setAccess(user, access).catch(() => false)
   busy.value = null
@@ -189,7 +192,7 @@ const changeAccess = async (user: AdminUser, access: Access) => {
   await load()
 }
 
-const confirmDelete = async () => {
+async function confirmDelete() {
   const user = toDelete.value
   if (!user) return
   busy.value = user._id

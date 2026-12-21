@@ -27,7 +27,9 @@ const ids = {
   station: { dodec: { name: 'Dodec Starport' } },
   happiness: { '$faction_happinessband2;': { name: 'Happy' } },
 }
-const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
+function json(body: unknown) {
+  return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
+}
 
 describe('game names', () => {
   beforeEach(() => setActivePinia(createPinia()))

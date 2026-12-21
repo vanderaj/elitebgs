@@ -19,7 +19,7 @@ import { expect } from 'vitest'
 
 // Run axe-core on a mounted component. happy-dom does no layout, so colour contrast is left
 // to the palette test (src/plugins/vuetify.test.ts) and the Playwright run (e2e/a11y.spec.ts).
-export const expectNoAxeViolations = async (element: Element) => {
+export async function expectNoAxeViolations(element: Element) {
   if (!element.isConnected)
     throw new Error('Mount with attachTo: document.body: axe only checks elements in the document')
   const results = await axe.run(element, {

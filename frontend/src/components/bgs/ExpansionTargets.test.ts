@@ -35,27 +35,31 @@ vi.mock('@/api/entities', () => ({
   },
 }))
 
-const result = (likely: Partial<ExpansionTarget> | null, targets: ExpansionTarget[] = []): Result => ({
-  system: { _id: 's0', name: 'Wolf 629' },
-  faction: { _id: 'f0', name: 'The Dark Wheel' },
-  range: 20,
-  extendedRange: 30,
-  likely: likely && target(likely),
-  targets,
-})
+function result(likely: Partial<ExpansionTarget> | null, targets: ExpansionTarget[] = []): Result {
+  return {
+    system: { _id: 's0', name: 'Wolf 629' },
+    faction: { _id: 'f0', name: 'The Dark Wheel' },
+    range: 20,
+    extendedRange: 30,
+    likely: likely && target(likely),
+    targets,
+  }
+}
 
-const target = (t: Partial<ExpansionTarget>): ExpansionTarget => ({
-  _id: 's1',
-  name: "Veren's Stop",
-  distance: 16.83,
-  factions: 3,
-  invasion: false,
-  retreated: false,
-  extended: false,
-  ...t,
-})
+function target(t: Partial<ExpansionTarget>): ExpansionTarget {
+  return {
+    _id: 's1',
+    name: "Veren's Stop",
+    distance: 16.83,
+    factions: 3,
+    invasion: false,
+    retreated: false,
+    extended: false,
+    ...t,
+  }
+}
 
-const setup = async () => {
+async function setup() {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [

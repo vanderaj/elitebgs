@@ -29,16 +29,14 @@
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import { onMounted } from 'vue'
 import { api, docsOf, nameSearch, type Faction } from '@/api/client'
-import SearchList, { type SearchRow } from '@/components/bgs/SearchList.vue'
+import SearchList, { type SearchRequest, type SearchRow } from '@/components/bgs/SearchList.vue'
 import { FIELDS } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
 
 useHead({ title: 'Factions' })
 
 const names = useGameNamesStore()
-onMounted(() => void names.load())
 
 const HEADERS = [
   { title: FIELDS.faction.label, key: 'name', sortable: false },
@@ -46,17 +44,20 @@ const HEADERS = [
   { title: FIELDS.allegiance.label, key: 'allegiance', sortable: false },
 ]
 
-const search = async (page: number, text: string) => {
+async function search({ page, text, signal }: SearchRequest) {
   const { data } = await api.GET('/ebgs/v6/factions', {
     params: { query: { page, ...nameSearch(text), minimal: true } },
+    signal,
   })
   return data ? { docs: docsOf<Faction>(data), total: data.total } : null
 }
 
-const toRow = (f: Faction): SearchRow => ({
-  id: f._id,
-  name: f.name,
-  government: names.name('government', f.government),
-  allegiance: names.name('superpower', f.allegiance),
-})
+function toRow(f: Faction): SearchRow {
+  return {
+    id: f._id,
+    name: f.name,
+    government: names.name('government', f.government),
+    allegiance: names.name('superpower', f.allegiance),
+  }
+}
 </script>

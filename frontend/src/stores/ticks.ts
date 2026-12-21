@@ -17,6 +17,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { api, type Tick } from '@/api/client'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 
 /** Hours without a tick before the site warns that the tick is late */
 export const OVERDUE_HOURS = 24
@@ -48,16 +49,16 @@ export const useTicksStore = defineStore('ticks', () => {
   const history = ref<Tick[]>([])
   const historyLoading = ref(false)
   const historyFailed = ref(false)
-  let latestRequest = 0
+  const historyRequests = useLatestRequest()
 
   const loadHistory = async (timeMin: number, timeMax: number) => {
-    const request = ++latestRequest
+    const signal = historyRequests.start()
     historyLoading.value = true
     const { data, response } = await api
-      .GET('/ebgs/v6/ticks', { params: { query: { timeMin, timeMax } } })
+      .GET('/ebgs/v6/ticks', { params: { query: { timeMin, timeMax } }, signal })
       .catch(() => ({ data: undefined, response: undefined }))
-    // A newer request has been made since: its answer wins, whichever arrives first
-    if (request !== latestRequest) return
+    // A newer request has aborted this one: its answer wins, whichever arrives first
+    if (signal.aborted) return
     historyFailed.value = !response?.ok || !data
     history.value = data ?? []
     historyLoading.value = false

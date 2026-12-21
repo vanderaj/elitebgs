@@ -60,8 +60,17 @@
 
 <script setup lang="ts" generic="T">
 import { mdiMagnify } from '@mdi/js'
-import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { type RouteLocationRaw, useRoute, useRouter } from 'vue-router'
+import { useDebounce } from '@/composables/useDebounce'
+import { useLatestRequest } from '@/composables/useLatestRequest'
+
+/** One search: a page of names matching `text`; abort it when `signal` says so */
+export interface SearchRequest {
+  page: number
+  text: string
+  signal: AbortSignal
+}
 
 export interface SearchRow {
   id: string
@@ -69,13 +78,13 @@ export interface SearchRow {
   [column: string]: string
 }
 
-const props = defineProps<{
+const { title, searchLabel, example, noun, headers, search, toRow, itemRoute } = defineProps<{
   title: string
   searchLabel: string
   example: string
   noun: string
   headers: Array<{ title: string; key: string; sortable?: boolean }>
-  search: (page: number, text: string) => Promise<{ docs: T[]; total: number } | null>
+  search: (request: SearchRequest) => Promise<{ docs: T[]; total: number } | null>
   toRow: (item: T) => SearchRow
   itemRoute: (id: string) => RouteLocationRaw
 }>()
@@ -90,34 +99,37 @@ const items = shallowRef<T[]>([])
 const total = ref(0)
 const loading = ref(false)
 const failed = ref(false)
-const rows = computed(() => items.value.map(props.toRow))
+const rows = computed(() => items.value.map(toRow))
 
 // What is in the search box; follows the URL when it changes some other way (back button)
-const text = ref(query.value)
-watch(query, (q) => {
-  if (q !== (text.value ?? '').trim()) text.value = q
-})
+const text = ref('')
+watch(
+  query,
+  (q) => {
+    if (q !== (text.value ?? '').trim()) text.value = q
+  },
+  { immediate: true },
+)
 
-// A new search starts again at page 1
-let typing: ReturnType<typeof setTimeout> | undefined
-const onInput = (value: string | null) => {
-  clearTimeout(typing)
-  typing = setTimeout(() => {
+// A new search starts again at page 1, once typing pauses
+const typing = useDebounce(300)
+function onInput(value: string | null) {
+  typing.run(() => {
     const q = (value ?? '').trim()
     void router.replace({ query: { ...route.query, q: q || undefined, page: undefined } })
-  }, 300)
+  })
 }
-onBeforeUnmount(() => clearTimeout(typing))
 
-const setPage = (next: number) =>
+function setPage(next: number) {
   void router.replace({ query: { ...route.query, page: next > 1 ? String(next) : undefined } })
+}
 
-let latest = 0
-const load = async () => {
-  const request = ++latest
+const requests = useLatestRequest()
+async function load() {
+  const signal = requests.start()
   loading.value = true
-  const result = await props.search(page.value, query.value).catch(() => null)
-  if (request !== latest) return
+  const result = await search({ page: page.value, text: query.value, signal }).catch(() => null)
+  if (signal.aborted) return
   failed.value = result === null
   items.value = result?.docs ?? []
   total.value = result?.total ?? 0
@@ -129,11 +141,11 @@ watch([query, page], load, { immediate: true })
 const status = computed(() => {
   if (loading.value) return 'Searching…'
   if (failed.value) return 'The search failed. Try again later.'
-  if (!total.value) return query.value ? `No ${props.noun} match “${query.value}”.` : `No ${props.noun} found.`
+  if (!total.value) return query.value ? `No ${noun} match “${query.value}”.` : `No ${noun} found.`
   const first = (page.value - 1) * 10 + 1
   const last = first + items.value.length - 1
   const matching = query.value ? ` matching “${query.value}”` : ''
-  return `${props.noun.charAt(0).toUpperCase() + props.noun.slice(1)}${matching}: ${first} to ${last} of ${total.value.toLocaleString('en-GB')}.`
+  return `${noun.charAt(0).toUpperCase() + noun.slice(1)}${matching}: ${first} to ${last} of ${total.value.toLocaleString('en-GB')}.`
 })
 </script>
 

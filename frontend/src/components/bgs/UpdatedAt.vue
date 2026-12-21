@@ -35,14 +35,14 @@ import { useTicksStore } from '@/stores/ticks'
 import { formatAgo, isSinceTick } from '@/utils/bgs'
 import { formatUtcDateTime } from '@/utils/time'
 
-const props = defineProps<{ time: string; compact?: boolean }>()
+const { time, compact } = defineProps<{ time: string; compact?: boolean }>()
 const ticks = useTicksStore()
 
-const full = computed(() => `${formatUtcDateTime(props.time)} UTC`)
+const full = computed(() => `${formatUtcDateTime(time)} UTC`)
 
 const chip = computed(() => {
-  const ago = formatAgo(props.time)
-  const current = isSinceTick(props.time, ticks.current?.time)
+  const ago = formatAgo(time)
+  const current = isSinceTick(time, ticks.current?.time)
   if (current === undefined) return { text: ago, color: undefined, icon: mdiHelpCircle }
   return current
     ? { text: `${ago}, this tick`, color: 'success', icon: mdiCheckCircle }

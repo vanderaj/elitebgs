@@ -49,11 +49,13 @@ const ROUTES = [
 ]
 
 const tick = [{ _id: 't1', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' }]
-const monitored = (doc: { _id: string; name: string }) => ({
-  id: doc._id,
-  name: doc.name,
-  name_lower: doc.name.toLowerCase(),
-})
+function monitored(doc: { _id: string; name: string }) {
+  return {
+    id: doc._id,
+    name: doc.name,
+    name_lower: doc.name.toLowerCase(),
+  }
+}
 const user = {
   _id: 'u1',
   id: '1',
@@ -74,7 +76,7 @@ const users = {
   pages: 1,
 }
 
-const mockApi = async (page: Page, loggedIn = false) => {
+async function mockApi(page: Page, loggedIn = false) {
   await page.route('**/api/ebgs/v6/ticks**', (route) => route.fulfill({ json: tick }))
   await page.route('**/auth/user', (route) => route.fulfill({ json: loggedIn ? user : {} }))
   await page.route('**/auth/check', (route) => route.fulfill({ json: loggedIn }))
@@ -95,7 +97,7 @@ const mockApi = async (page: Page, loggedIn = false) => {
   }
 }
 
-const expectNoViolations = async (page: Page) => {
+async function expectNoViolations(page: Page) {
   // Measure the page at rest: a menu fading in has text below its final contrast
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
   const results = await new AxeBuilder({ page })

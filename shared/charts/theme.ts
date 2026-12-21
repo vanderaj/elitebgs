@@ -49,7 +49,8 @@ export const DARK_PALETTE = [
   '#FF8A65',
 ]
 
-export const chartTheme = (dark: boolean, background: string): ChartTheme =>
-  dark
+export function chartTheme(dark: boolean, background: string): ChartTheme {
+  return dark
     ? { text: '#FFFFFF', muted: 'rgba(255, 255, 255, 0.78)', grid: '#5A5A5A', background, palette: DARK_PALETTE }
     : { text: '#000000', muted: 'rgba(0, 0, 0, 0.72)', grid: '#C8C8C8', background, palette: LIGHT_PALETTE }
+}

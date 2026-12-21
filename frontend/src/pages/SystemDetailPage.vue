@@ -42,7 +42,7 @@
       <state-key class="mt-4" />
       <presence-table :rows="rows" :filter="filter" link-to="faction" class="mt-2" />
 
-      <history-charts :id="systemId" kind="systems" :name="system.name" class="mt-8" />
+      <history-charts :id="systemId" kind="systems" class="mt-8" />
 
       <expansion-targets :system-id="systemId" class="mt-8" />
 
@@ -98,7 +98,7 @@
 <script setup lang="ts">
 import { mdiFilterVariant } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import { computed, defineAsyncComponent, onMounted, ref, toRef } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import type { System } from '@/api/client'
 import { fetchSystem } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
@@ -116,13 +116,15 @@ import { formatCount } from '@/utils/bgs'
 import { systemRows } from '@/utils/presence'
 import { systemLinks } from '@/utils/external'
 
-const props = defineProps<{ systemId: string }>()
+const { systemId } = defineProps<{ systemId: string }>()
 // The charts load ECharts, so they come in their own chunk
 const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
 const names = useGameNamesStore()
-onMounted(() => void names.load())
 
-const { entity: system, state } = useEntity<System>(toRef(props, 'systemId'), (id) => fetchSystem(id, true))
+const { entity: system, state } = useEntity<System>(
+  () => systemId,
+  (id, { signal }) => fetchSystem(id, { factionDetails: true, signal }),
+)
 
 useHead({ title: () => system.value?.name ?? 'System' })
 

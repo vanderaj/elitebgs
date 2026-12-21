@@ -31,7 +31,7 @@ import { ref } from 'vue'
 // so this informs rather than asks.
 const KEY = 'cookie-notice-dismissed'
 
-const readDismissed = () => {
+function readDismissed() {
   try {
     return localStorage.getItem(KEY) === 'true'
   } catch {
@@ -41,7 +41,7 @@ const readDismissed = () => {
 
 const show = ref(!readDismissed())
 
-const dismiss = () => {
+function dismiss() {
   show.value = false
   try {
     localStorage.setItem(KEY, 'true')

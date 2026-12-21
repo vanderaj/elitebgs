@@ -57,7 +57,11 @@ const CATEGORY_OF: Record<string, StateCategory['key']> = {
   publicholiday: 'events',
 }
 
-export const stateCategory = (state: string): StateCategory => BY_KEY[CATEGORY_OF[state] ?? 'other']
+export function stateCategory(state: string): StateCategory {
+  return BY_KEY[CATEGORY_OF[state] ?? 'other']
+}
 
 /** Position of a state's category in STATE_CATEGORIES, for sorting chips by kind */
-export const categoryOrder = (state: string): number => STATE_CATEGORIES.indexOf(stateCategory(state))
+export function categoryOrder(state: string): number {
+  return STATE_CATEGORIES.indexOf(stateCategory(state))
+}

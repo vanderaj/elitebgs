@@ -18,25 +18,29 @@ import { describe, expect, it } from 'vitest'
 import type { ExpansionTarget, ExpansionTargets } from '@/api/client'
 import { likelySummary, targetNotes } from './expansion'
 
-const result = (likely: Partial<ExpansionTarget> | null, targets: ExpansionTarget[] = []): ExpansionTargets => ({
-  system: { _id: 's0', name: 'Wolf 629' },
-  faction: { _id: 'f0', name: 'The Dark Wheel' },
-  range: 20,
-  extendedRange: 30,
-  likely: likely && target(likely),
-  targets,
-})
+function result(likely: Partial<ExpansionTarget> | null, targets: ExpansionTarget[] = []): ExpansionTargets {
+  return {
+    system: { _id: 's0', name: 'Wolf 629' },
+    faction: { _id: 'f0', name: 'The Dark Wheel' },
+    range: 20,
+    extendedRange: 30,
+    likely: likely && target(likely),
+    targets,
+  }
+}
 
-const target = (t: Partial<ExpansionTarget>): ExpansionTarget => ({
-  _id: 's1',
-  name: "Veren's Stop",
-  distance: 16.83,
-  factions: 3,
-  invasion: false,
-  retreated: false,
-  extended: false,
-  ...t,
-})
+function target(t: Partial<ExpansionTarget>): ExpansionTarget {
+  return {
+    _id: 's1',
+    name: "Veren's Stop",
+    distance: 16.83,
+    factions: 3,
+    invasion: false,
+    retreated: false,
+    extended: false,
+    ...t,
+  }
+}
 
 describe('likelySummary', () => {
   it('names the most likely target with its distance and factions', () => {

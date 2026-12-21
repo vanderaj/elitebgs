@@ -29,16 +29,14 @@
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import { onMounted } from 'vue'
 import { api, docsOf, nameSearch, type Station } from '@/api/client'
-import SearchList, { type SearchRow } from '@/components/bgs/SearchList.vue'
+import SearchList, { type SearchRequest, type SearchRow } from '@/components/bgs/SearchList.vue'
 import { FIELDS } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
 
 useHead({ title: 'Stations' })
 
 const names = useGameNamesStore()
-onMounted(() => void names.load())
 
 const HEADERS = [
   { title: FIELDS.station.label, key: 'name', sortable: false },
@@ -50,19 +48,21 @@ const HEADERS = [
   { title: FIELDS.state.label, key: 'state', sortable: false },
 ]
 
-const search = async (page: number, text: string) => {
-  const { data } = await api.GET('/ebgs/v6/stations', { params: { query: { page, ...nameSearch(text) } } })
+async function search({ page, text, signal }: SearchRequest) {
+  const { data } = await api.GET('/ebgs/v6/stations', { params: { query: { page, ...nameSearch(text) } }, signal })
   return data ? { docs: docsOf<Station>(data), total: data.total } : null
 }
 
-const toRow = (s: Station): SearchRow => ({
-  id: s._id,
-  name: s.name,
-  system: s.system,
-  type: names.name('station', s.type),
-  government: names.name('government', s.government),
-  allegiance: names.name('superpower', s.allegiance),
-  economy: names.name('economy', s.economy),
-  state: names.name('state', s.state),
-})
+function toRow(s: Station): SearchRow {
+  return {
+    id: s._id,
+    name: s.name,
+    system: s.system,
+    type: names.name('station', s.type),
+    government: names.name('government', s.government),
+    allegiance: names.name('superpower', s.allegiance),
+    economy: names.name('economy', s.economy),
+    state: names.name('state', s.state),
+  }
+}
 </script>

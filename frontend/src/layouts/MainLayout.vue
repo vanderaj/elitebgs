@@ -31,10 +31,12 @@ import { useRoute } from 'vue-router'
 import AppBar from '@/components/AppBar.vue'
 import CookieNotice from '@/components/CookieNotice.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useGameNamesStore } from '@/stores/gameNames'
 import { useTicksStore } from '@/stores/ticks'
 
 const auth = useAuthStore()
 const ticks = useTicksStore()
+const names = useGameNamesStore()
 
 // The tick is checked again every 10 minutes, so a page left open notices a new tick, or a late one
 const TICK_REFRESH_MS = 10 * 60 * 1000
@@ -49,10 +51,20 @@ onUnmounted(() => clearInterval(tickTimer))
 // After an in-app navigation, move focus to the new page so screen readers announce it and
 // keyboard users start from the top of the content (not on the first page load)
 const main = useTemplateRef<{ $el: HTMLElement }>('main')
-const focusMain = () => main.value?.$el.focus()
+function focusMain() {
+  return main.value?.$el.focus()
+}
 const route = useRoute()
 watch(
   () => route.path,
   () => void nextTick(focusMain),
+)
+
+// The game's display names, for every page. Asked for once; if that fails, again on the next
+// page (pages show tidied symbols meanwhile)
+watch(
+  () => route.path,
+  () => void names.load(),
+  { immediate: true },
 )
 </script>

@@ -28,7 +28,7 @@ const api = vi.hoisted(() => ({
   windows: [] as [number, number][],
 }))
 vi.mock('@/api/entities', () => ({
-  fetchSystemHistory: (_id: string, timeMin: number, timeMax: number) => {
+  fetchSystemHistory: (_id: string, { timeMin, timeMax }: { timeMin: number; timeMax: number }) => {
     api.windows.push([timeMin, timeMax])
     return api.answer()
   },
@@ -43,9 +43,9 @@ const HISTORY = {
   faction_history: [{ faction_name: 'Mother Gaia', updated_at: '2026-12-15T10:00:00Z', influence: 0.5, state: 'boom' }],
 }
 
-const mountCharts = () =>
-  mount(HistoryCharts, {
-    props: { kind: 'systems', id: 's1', name: 'Sol' },
+function mountCharts() {
+  return mount(HistoryCharts, {
+    props: { kind: 'systems', id: 's1' },
     attachTo: document.body,
     global: {
       plugins: [createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })],
@@ -55,9 +55,10 @@ const mountCharts = () =>
       },
     },
   })
+}
 
 /** The State chart's table rows: only the open tab is drawn, so open it first */
-const stateRows = async (wrapper: ReturnType<typeof mountCharts>) => {
+async function stateRows(wrapper: ReturnType<typeof mountCharts>) {
   const tab = wrapper.findAll('.v-tab').find((t) => t.text() === 'State')
   await tab!.trigger('click')
   await flushPromises()

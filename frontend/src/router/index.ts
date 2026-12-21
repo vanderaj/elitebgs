@@ -19,12 +19,14 @@ import MainLayout from '@/layouts/MainLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
 import type { LegalDocument } from '@/pages/LegalPage.vue'
 
-const legal = (path: string, name: string, doc: LegalDocument): RouteRecordRaw => ({
-  path,
-  name,
-  component: () => import('@/pages/LegalPage.vue'),
-  props: { doc },
-})
+function legal(path: string, name: string, doc: LegalDocument): RouteRecordRaw {
+  return {
+    path,
+    name,
+    component: () => import('@/pages/LegalPage.vue'),
+    props: { doc },
+  }
+}
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -69,9 +71,10 @@ export const routes: RouteRecordRaw[] = [
   },
 ]
 
-export const createAppRouter = () =>
-  createRouter({
+export function createAppRouter() {
+  return createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes,
     scrollBehavior: (to, from, saved) => saved ?? { top: 0 },
   })
+}

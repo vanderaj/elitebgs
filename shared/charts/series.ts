@@ -42,18 +42,23 @@ export interface Timeline {
   periods: Period[]
 }
 
-const byTime = <T extends { updated_at: string }>(records: T[]) =>
-  [...records].sort((a, b) => Date.parse(a.updated_at) - Date.parse(b.updated_at))
+function byTime<T extends { updated_at: string }>(records: T[]) {
+  return [...records].sort((a, b) => Date.parse(a.updated_at) - Date.parse(b.updated_at))
+}
 
-const percent = (influence: number) => Number.parseFloat((influence * 100).toFixed(2))
+function percent(influence: number) {
+  return Number.parseFloat((influence * 100).toFixed(2))
+}
 
-const uniqueInOrder = (values: string[]) => [...new Set(values)]
+function uniqueInOrder(values: string[]) {
+  return [...new Set(values)]
+}
 
 // One line per faction in the system. A faction's line has a gap at a system update that did not
 // list it (it had left). A faction only gets a history record when its data changes, so while it
 // is still present its line runs on at its last influence to its latest update.
 // Needs the system fetched with factionDetails.
-export const systemInfluence = (system: SystemHistory): Line[] => {
+export function systemInfluence(system: SystemHistory): Line[] {
   const records = byTime(system.faction_history ?? [])
   const present = new Map((system.history ?? []).map((h) => [h.updated_at, h.factions ?? []]))
   return uniqueInOrder(records.map((r) => r.faction_name)).map((faction) => {
@@ -80,7 +85,7 @@ export const systemInfluence = (system: SystemHistory): Line[] => {
 }
 
 // One line per system the faction has been in, with a gap from each entry that says it left
-export const factionInfluence = (faction: FactionHistory): Line[] => {
+export function factionInfluence(faction: FactionHistory): Line[] {
   const records = byTime(faction.history ?? [])
   return uniqueInOrder(records.map((r) => r.system)).map((system) => {
     const points: Line['points'] = []
@@ -109,7 +114,7 @@ interface Sample {
 // Turns samples into periods: a value starts when a row's sample first has it and ends at the
 // first later sample without it. A value still held at the last sample lasts until `end` (now,
 // or the end of the window asked for). Each starting value takes the lowest lane free in its row.
-export const toTimeline = (samples: Sample[], end: number): Timeline => {
+export function toTimeline(samples: Sample[], end: number): Timeline {
   const rows = uniqueInOrder(samples.map((s) => s.row))
   const lanes: Record<string, number> = {}
   const periods: Period[] = []
@@ -139,7 +144,7 @@ export const toTimeline = (samples: Sample[], end: number): Timeline => {
   return { rows, lanes, periods }
 }
 
-const statesOf = (record: StateSets, kind: StateKind) => {
+function statesOf(record: StateSets, kind: StateKind) {
   const states = (record[`${kind}_states`] ?? []).map((s) => s.state)
   // No state at all is shown as a period of None, as on the old site
   return states.length ? states : ['none']
@@ -147,40 +152,44 @@ const statesOf = (record: StateSets, kind: StateKind) => {
 
 type Record_ = StateSets & { updated_at: string; state: string; happiness?: string; left?: boolean }
 
-const samplesOf = <T extends Record_>(records: T[], rowOf: (r: T) => string, valuesOf: (r: T) => string[]) =>
-  byTime(records).map((r) => ({ row: rowOf(r), time: Date.parse(r.updated_at), values: valuesOf(r) }))
+function samplesOf<T extends Record_>(records: T[], rowOf: (r: T) => string, valuesOf: (r: T) => string[]) {
+  return byTime(records).map((r) => ({ row: rowOf(r), time: Date.parse(r.updated_at), values: valuesOf(r) }))
+}
 
 export type TimelineKind = 'state' | 'happiness' | StateKind
 
-const valuesFor =
-  (kind: TimelineKind) =>
-  (record: Record_): string[] => {
+function valuesFor(kind: TimelineKind) {
+  return (record: Record_): string[] => {
     // Leaving ends every period in the row and starts none
     if (record.left) return []
     if (kind === 'state') return [record.state]
     if (kind === 'happiness') return record.happiness ? [record.happiness] : []
     return statesOf(record, kind)
   }
+}
 
 // Rows are factions
-export const systemTimeline = (system: SystemHistory, kind: TimelineKind, end: number): Timeline =>
-  toTimeline(
+export function systemTimeline(system: SystemHistory, kind: TimelineKind, end: number): Timeline {
+  return toTimeline(
     samplesOf(system.faction_history ?? [], (r) => r.faction_name, valuesFor(kind)),
     end,
   )
+}
 
 // Rows are systems
-export const factionTimeline = (faction: FactionHistory, kind: TimelineKind, end: number): Timeline =>
-  toTimeline(
+export function factionTimeline(faction: FactionHistory, kind: TimelineKind, end: number): Timeline {
+  return toTimeline(
     samplesOf(faction.history ?? [], (r) => r.system, valuesFor(kind)),
     end,
   )
+}
 
 const DAY = 24 * 60 * 60 * 1000
 
 // [tick time, time of day in ms since midnight UTC], oldest first
-export const tickPoints = (ticks: Tick[]): [number, number][] =>
-  ticks
+export function tickPoints(ticks: Tick[]): [number, number][] {
+  return ticks
     .map((t) => Date.parse(t.time))
     .sort((a, b) => a - b)
     .map((time) => [time, ((time % DAY) + DAY) % DAY])
+}
