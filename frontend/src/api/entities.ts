@@ -92,6 +92,17 @@ export const fetchSystemHistory = async (
   return docsOf<SystemHistory>(data)[0] ?? null
 }
 
+// A faction's history entries in a window, as the API types them (with each system's id)
+export const fetchFactionHistoryEntries = async (
+  id: string,
+  timeMin: number,
+  timeMax: number,
+): Promise<NonNullable<Faction['history']>> => {
+  const { data, response } = await api.GET('/ebgs/v6/factions', { params: { query: { id: [id], timeMin, timeMax } } })
+  if (!data) throw new Error(`factions: ${response.status}`)
+  return docsOf<Faction>(data)[0]?.history ?? []
+}
+
 export const fetchFactionHistory = async (
   id: string,
   timeMin: number,

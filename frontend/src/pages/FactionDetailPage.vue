@@ -40,7 +40,7 @@
         </v-col>
       </v-row>
       <state-key class="mt-4" />
-      <presence-table :rows="rows" :filter="filter" link-to="system" class="mt-2" />
+      <presence-table :rows="rows" :filter="filter" link-to="system" show-tick-change class="mt-2" />
 
       <history-charts :id="factionId" kind="factions" :name="faction.name" class="mt-8" />
 
@@ -78,9 +78,9 @@
 <script setup lang="ts">
 import { mdiFilterVariant } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import { computed, defineAsyncComponent, onMounted, ref, toRef } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref, shallowRef, toRef, watch } from 'vue'
 import type { Faction } from '@/api/client'
-import { fetchFaction } from '@/api/entities'
+import { fetchFaction, fetchFactionHistoryEntries } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
 import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
@@ -91,9 +91,11 @@ import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
+import { useTicksStore } from '@/stores/ticks'
 import { formatCount } from '@/utils/bgs'
 import { factionLinks } from '@/utils/external'
 import { factionRows } from '@/utils/presence'
+import { tickChanges } from '@/utils/trend'
 
 const props = defineProps<{ factionId: string }>()
 // The charts load ECharts, so they come in their own chunk
@@ -120,7 +122,32 @@ const details = computed((): DetailItem[] => {
   ]
 })
 
-const rows = computed(() => (faction.value ? factionRows(faction.value, names.name) : []))
+// What the last tick did in each system (upstream #145): the influence values from the two days
+// before the latest tick, against the current ones. Two days keeps big factions under the API's
+// history limit; a system not updated then shows "no earlier data".
+const BEFORE_TICK_MS = 2 * 24 * 60 * 60 * 1000
+const ticks = useTicksStore()
+const historyBeforeTick = shallowRef<NonNullable<Faction['history']>>([])
+watch(
+  () => [props.factionId, ticks.current?.time] as const,
+  async ([id, tick], _old, onCleanup) => {
+    let stale = false
+    onCleanup(() => (stale = true))
+    historyBeforeTick.value = []
+    if (!tick) return
+    const tickMs = Date.parse(tick)
+    const found = await fetchFactionHistoryEntries(id, tickMs - BEFORE_TICK_MS, tickMs - 1).catch(() => [])
+    if (!stale) historyBeforeTick.value = found
+  },
+  { immediate: true },
+)
+const changes = computed(() => tickChanges(presence.value, historyBeforeTick.value, ticks.current?.time))
+
+const rows = computed(() =>
+  faction.value
+    ? factionRows(faction.value, names.name).map((row) => ({ ...row, tickChange: changes.value.get(row.id) }))
+    : [],
+)
 
 const CONFLICT_HEADERS = [
   { title: FIELDS.system.label, key: 'system' },
