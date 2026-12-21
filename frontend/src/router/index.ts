@@ -118,6 +118,8 @@ export function createAppRouter() {
   return createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes,
-    scrollBehavior: (to, from, saved) => saved ?? { top: 0 },
+    // A link to a part of a page (the Guide's terms) scrolls to it, clear of the app bar (the
+    // router ignores scroll-margin-top, so the offset matches the one in main.css)
+    scrollBehavior: (to, _from, saved) => saved ?? (to.hash ? { el: to.hash, top: 80 } : { top: 0 }),
   })
 }

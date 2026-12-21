@@ -39,12 +39,12 @@ useHead({ title: 'Systems' })
 const names = useGameNamesStore()
 
 const HEADERS = [
-  { title: FIELDS.system.label, key: 'name', sortable: false },
-  { title: FIELDS.government.label, key: 'government', sortable: false },
-  { title: FIELDS.allegiance.label, key: 'allegiance', sortable: false },
-  { title: FIELDS.primaryEconomy.label, key: 'primaryEconomy', sortable: false },
-  { title: FIELDS.secondaryEconomy.label, key: 'secondaryEconomy', sortable: false },
-  { title: FIELDS.state.label, key: 'state', sortable: false },
+  { title: FIELDS.system.label, field: FIELDS.system, key: 'name', sortable: false },
+  { title: FIELDS.government.label, field: FIELDS.government, key: 'government', sortable: false },
+  { title: FIELDS.allegiance.label, field: FIELDS.allegiance, key: 'allegiance', sortable: false },
+  { title: FIELDS.primaryEconomy.label, field: FIELDS.primaryEconomy, key: 'primaryEconomy', sortable: false },
+  { title: FIELDS.secondaryEconomy.label, field: FIELDS.secondaryEconomy, key: 'secondaryEconomy', sortable: false },
+  { title: FIELDS.state.label, field: FIELDS.state, key: 'state', sortable: false },
 ]
 
 async function search({ page, text, signal }: SearchRequest) {

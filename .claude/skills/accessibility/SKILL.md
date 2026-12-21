@@ -55,6 +55,8 @@ Faction, system and station names are data. When they appear in `alt` or labels,
 - **Route changes:** `MainLayout.vue` moves focus to `<main>` after each in-app navigation, so screen reader users hear the new page. Keep that behaviour for new layouts.
 - **Visible focus:** `src/styles/main.css` draws a `:focus-visible` outline in the body text colour, at least 3:1 against the page and the toolbar in both themes. Don't remove outlines, and don't hide focus behind sticky headers (2.4.11): `scroll-margin-top` handles anchors.
 - Hover-only content (tooltips) must not be the only way to get information, and must also show on focus.
+- Help text uses a toggletip, not a tooltip (`FieldHelp`): a labelled button (`About <field>`, `aria-haspopup="dialog"`) that opens a `role="dialog"` card on tap, click or Enter, stays open, and closes on Escape or a click elsewhere, with focus back on the button. Works on touch screens, where hover doesn't exist (1.4.13).
+- Links to a part of a page (`/guide#influence`) scroll it clear of the app bar (the router's `top: 80` offset) and focus it when the target has `tabindex="-1"` (`MainLayout`).
 
 ## Colour and contrast (1.4.1, 1.4.3, 1.4.11)
 

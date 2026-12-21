@@ -37,6 +37,7 @@
       </v-col>
     </v-row>
     <p class="text-body-medium my-2" role="status">{{ status }}</p>
+    <columns-help :fields="headers.map((h) => h.field)" />
     <v-data-table-server
       mobile-breakpoint="sm"
       :headers="headers"
@@ -51,6 +52,9 @@
       item-value="id"
       @update:page="setPage"
     >
+      <template v-for="h in headers" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
+        <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
+      </template>
       <template #[`item.name`]="{ item }">
         <router-link class="entity-link" :to="itemRoute(item.id)">{{ item.name }}</router-link>
       </template>
@@ -62,8 +66,11 @@
 import { mdiMagnify } from '@mdi/js'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { type RouteLocationRaw, useRoute, useRouter } from 'vue-router'
+import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
+import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import { useDebounce } from '@/composables/useDebounce'
 import { useLatestRequest } from '@/composables/useLatestRequest'
+import type { Field } from '@/fields'
 
 /** One search: a page of names matching `text`; abort it when `signal` says so */
 export interface SearchRequest {
@@ -83,7 +90,7 @@ const { title, searchLabel, example, noun, headers, search, toRow, itemRoute } =
   searchLabel: string
   example: string
   noun: string
-  headers: Array<{ title: string; key: string; sortable?: boolean }>
+  headers: Array<{ title: string; field: Field; key: string; sortable?: boolean }>
   search: (request: SearchRequest) => Promise<{ docs: T[]; total: number } | null>
   toRow: (item: T) => SearchRow
   itemRoute: (id: string) => RouteLocationRaw

@@ -14,19 +14,19 @@
   limitations under the License.
 -->
 
-<!-- The facts about a system, faction or station, as a description list. A value with a route
-     is a link. Ends with when the data was last updated. -->
+<!-- The facts about a system, faction or station, as a description list. Each label has its
+     field's help, and a value with a route is a link. Ends with when the data was last updated. -->
 <template>
   <dl class="detail-list">
     <div v-for="item in items" :key="item.field.label">
-      <dt>{{ item.field.label }}</dt>
+      <dt>{{ item.field.label }}<field-help :field="item.field" /></dt>
       <dd>
         <router-link v-if="item.to && item.value" :to="item.to">{{ item.value }}</router-link>
         <template v-else>{{ item.value || '—' }}</template>
       </dd>
     </div>
     <div v-if="updated">
-      <dt>{{ FIELDS.updated.label }}</dt>
+      <dt>{{ FIELDS.updated.label }}<field-help :field="FIELDS.updated" /></dt>
       <dd><updated-at :time="updated" /></dd>
     </div>
   </dl>
@@ -34,6 +34,7 @@
 
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
+import FieldHelp from '@/components/bgs/FieldHelp.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { type Field, FIELDS } from '@/fields'
 

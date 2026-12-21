@@ -31,7 +31,8 @@
 
   /* Anchored and focused targets are not hidden under the app bar (2.4.11) */
   :target,
-  main:focus {
+  main:focus,
+  [id][tabindex='-1']:focus {
     scroll-margin-top: 80px;
   }
 

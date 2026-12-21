@@ -38,6 +38,7 @@
         </v-col>
       </v-row>
       <p role="status" class="text-body-medium mb-2">{{ summary }}</p>
+      <columns-help :fields="FIELD_HEADERS.map((h) => h.field)" />
       <v-data-table-server
         mobile-breakpoint="sm"
         :headers="HEADERS"
@@ -51,6 +52,9 @@
         item-value="_id"
         @update:page="setPage"
       >
+        <template v-for="h in FIELD_HEADERS" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
+          <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
+        </template>
         <template #[`item.access`]="{ item }">
           <v-select
             :model-value="item.access"
@@ -106,6 +110,8 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { type AdminUser, fetchUsers, setAccess } from '@/api/admin'
 import { type Access, deleteAccount } from '@/api/auth'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
+import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
+import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import { useDebounce } from '@/composables/useDebounce'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { ACCESS_NAMES, FIELDS } from '@/fields'
@@ -115,10 +121,14 @@ import { countOf, formatCount } from '@/utils/bgs'
 useHead({ title: 'Users' })
 const auth = useAuthStore()
 
+// The columns that show a field, with its help (Monitoring and Delete are the admin's tools)
+const FIELD_HEADERS = [
+  { title: FIELDS.username.label, field: FIELDS.username, key: 'username', sortable: false },
+  { title: FIELDS.discordId.label, field: FIELDS.discordId, key: 'id', sortable: false },
+  { title: FIELDS.access.label, field: FIELDS.access, key: 'access', sortable: false },
+]
 const HEADERS = [
-  { title: FIELDS.username.label, key: 'username', sortable: false },
-  { title: FIELDS.discordId.label, key: 'id', sortable: false },
-  { title: FIELDS.access.label, key: 'access', sortable: false },
+  ...FIELD_HEADERS,
   { title: 'Monitoring', key: 'monitoring', sortable: false },
   { title: 'Delete', key: 'actions', sortable: false, align: 'end' as const },
 ]

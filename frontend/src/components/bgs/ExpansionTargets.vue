@@ -35,6 +35,7 @@
               misfire within {{ result.extendedRange }} ly. Retreats are known only from when Elite BGS started tracking
               the faction.
             </p>
+            <columns-help :fields="HEADERS.map((h) => h.field)" />
             <v-data-table
               mobile-breakpoint="sm"
               :headers="HEADERS"
@@ -45,6 +46,9 @@
               item-value="_id"
               no-data-text="None"
             >
+              <template v-for="h in HEADERS" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
+                <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
+              </template>
               <template #[`item.name`]="{ item }">
                 <router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: item._id } }">{{
                   item.name
@@ -74,6 +78,8 @@
 import { ref, watch } from 'vue'
 import type { ExpansionTargets } from '@/api/client'
 import { fetchExpansionTargets } from '@/api/entities'
+import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
+import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
 import { likelySummary, targetNotes } from '@/utils/expansion'
@@ -81,11 +87,28 @@ import { likelySummary, targetNotes } from '@/utils/expansion'
 const { systemId } = defineProps<{ systemId: string }>()
 
 const HEADERS = [
-  { title: 'System', key: 'name', sortable: true },
-  { title: 'Distance (ly)', key: 'distance', sortable: true, align: 'end' as const },
-  { title: 'Factions', key: 'factions', sortable: true, align: 'end' as const },
-  { title: FIELDS.controllingFaction.label, key: 'controlling_minor_faction', sortable: false },
-  { title: 'Notes', key: 'notes', sortable: false },
+  { title: FIELDS.system.label, field: FIELDS.system, key: 'name', sortable: true },
+  {
+    title: FIELDS.targetDistance.label,
+    field: FIELDS.targetDistance,
+    key: 'distance',
+    sortable: true,
+    align: 'end' as const,
+  },
+  {
+    title: FIELDS.factionCount.label,
+    field: FIELDS.factionCount,
+    key: 'factions',
+    sortable: true,
+    align: 'end' as const,
+  },
+  {
+    title: FIELDS.controllingFaction.label,
+    field: FIELDS.controllingFaction,
+    key: 'controlling_minor_faction',
+    sortable: false,
+  },
+  { title: FIELDS.targetNotes.label, field: FIELDS.targetNotes, key: 'notes', sortable: false },
 ]
 
 const open = ref<string | undefined>()

@@ -15,16 +15,20 @@
  */
 
 // Every field the BGS pages show, with its label and a short description. Pages take their
-// column and field labels from here, so the in-site help (a later stage) has one place to grow
-// from.
+// column and field labels from here, and each label's help button shows the description, with
+// a link to the Guide's explanation of the term where there is more to say (glossary.ts).
+
+import type { GlossaryId } from './glossary'
 
 export interface Field {
   label: string
   description: string
+  /** The Guide's entry for the term, for the help's "more" link */
+  guide?: GlossaryId
 }
 
-function field(label: string, description: string): Field {
-  return { label, description }
+function field(label: string, description: string, more: { guide?: GlossaryId } = {}): Field {
+  return { label, description, ...more }
 }
 
 export const FIELDS = {
@@ -44,33 +48,60 @@ export const FIELDS = {
     'The level of security in the system. Criminal means it is run by a Criminal (formerly Anarchy) faction.',
   ),
   population: field('Population', 'How many people live in the system.'),
-  state: field('State', "The controlling faction's main state in the system."),
-  controllingFaction: field('Controlling faction', 'The faction that controls the system or station.'),
-  controlling: field('Controlling', 'Whether this faction controls the system.'),
+  state: field('State', "The controlling faction's main state in the system.", { guide: 'states' }),
+  controllingFaction: field('Controlling faction', 'The faction that controls the system or station.', {
+    guide: 'controlling-faction',
+  }),
+  controlling: field('Controlling', 'Whether this faction controls the system.', { guide: 'controlling-faction' }),
   influence: field(
     'Influence',
     "The faction's share of influence in the system. All factions in a system add up to 100%.",
+    { guide: 'influence' },
   ),
-  factionState: field('State', "The faction's main state in the system."),
-  happiness: field('Happiness', 'How happy the population is with the faction.'),
-  activeStates: field('Active states', 'States in effect now.'),
-  pendingStates: field('Pending states', 'States that may begin at a coming tick, with their trend.'),
-  recoveringStates: field('Recovering states', 'States that have ended and are wearing off, with their trend.'),
+  factionState: field('State', "The faction's main state in the system.", { guide: 'states' }),
+  happiness: field('Happiness', 'How happy the population is with the faction.', { guide: 'happiness' }),
+  activeStates: field('Active states', 'States in effect now.', { guide: 'states' }),
+  pendingStates: field('Pending states', 'States that may begin at a coming tick, with their trend.', {
+    guide: 'states',
+  }),
+  recoveringStates: field('Recovering states', 'States that have ended and are wearing off, with their trend.', {
+    guide: 'states',
+  }),
   tickChange: field(
     'Change at last tick',
     'How much the influence changed at the most recent tick, in percentage points: the latest value against the last one received before the tick.',
+    { guide: 'tick' },
   ),
-  updated: field('Last updated', 'When Elite BGS last received data for this from a player.'),
+  updated: field('Last updated', 'When Elite BGS last received data for this from a player.', { guide: 'updates' }),
   systemsPresent: field('Systems present', 'How many systems the faction is present in.'),
   systemsControlled: field('Systems controlled', 'How many systems the faction controls.'),
-  stationType: field('Type', 'The kind of station.'),
-  distance: field('Distance from star', 'How far the station is from the arrival star, in light seconds.'),
+  stationType: field('Type', 'The kind of station. Not known yet for a settlement only seen on approach.', {
+    guide: 'stations',
+  }),
+  distance: field('Distance from star', 'How far the station is from the arrival star, in light seconds.', {
+    guide: 'stations',
+  }),
   services: field('Services', 'What the station offers.'),
-  conflictType: field('Type', 'War, civil war or election.'),
-  conflictStatus: field('Status', 'Pending, active or ended.'),
-  opponent: field('Opponent', 'The faction on the other side.'),
-  stake: field('At stake', 'The station or settlement the winner gains from the loser.'),
-  daysWon: field('Days won', 'Days won so far. The first faction to win four days wins the conflict.'),
+  conflictType: field('Type', 'War, civil war or election.', { guide: 'conflicts' }),
+  conflictStatus: field('Status', 'Pending, active or ended.', { guide: 'conflicts' }),
+  opponent: field('Opponent', 'The faction on the other side.', { guide: 'conflicts' }),
+  stake: field('At stake', 'The station or settlement the winner gains from the loser.', { guide: 'conflicts' }),
+  daysWon: field('Days won', 'Days won so far. The first faction to win four days wins the conflict.', {
+    guide: 'conflicts',
+  }),
+  targetDistance: field('Distance (ly)', 'How far the system is from the expanding system, in light years.', {
+    guide: 'expansion',
+  }),
+  factionCount: field(
+    'Factions',
+    'How many factions are in the system. A system with 7 is full, and expanding into it is an invasion.',
+    { guide: 'expansion' },
+  ),
+  targetNotes: field(
+    'Notes',
+    'Whether expanding there would be an invasion, and whether the faction retreated from it before.',
+    { guide: 'expansion' },
+  ),
   username: field('User name', 'The Discord user name, updated each time the user logs in.'),
   discordId: field('Discord ID', "The user's Discord account number, which never changes."),
   access: field('Access', 'Normal, administrator, or banned (can no longer change what it monitors).'),
