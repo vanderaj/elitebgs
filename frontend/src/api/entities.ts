@@ -154,3 +154,13 @@ export async function fetchFactionHistory(
   if (!data) throw new Error(`factions: ${response.status}`)
   return docsOf<FactionHistory>(data)[0] ?? null
 }
+
+// The times of the ticks in a window, in ms
+export async function fetchTickTimes({ timeMin, timeMax, signal }: HistoryWindow): Promise<number[]> {
+  const { data, response } = await api.GET('/ebgs/v6/ticks', {
+    params: { query: { timeMin, timeMax } },
+    signal: signal ?? null,
+  })
+  if (!data) throw new Error(`ticks: ${response.status}`)
+  return data.map((tick) => Date.parse(tick.time))
+}

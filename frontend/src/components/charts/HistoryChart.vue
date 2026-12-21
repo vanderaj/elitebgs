@@ -20,22 +20,28 @@
     <p v-if="chart.empty" class="text-body-large">No {{ chart.title.toLowerCase() }} history in this period.</p>
     <template v-else>
       <bgs-chart :option="chart.option" :height="chart.height" :label="chart.label" />
-      <details class="mt-2">
+      <details class="mt-2" @toggle="onToggle">
         <summary class="text-body-large">{{ chart.title }} as a table</summary>
-        <v-data-table
-          mobile-breakpoint="sm"
-          :headers="chart.headers"
-          :items="chart.rows"
-          :items-per-page="10"
-          density="compact"
-          class="mt-2"
-        />
+        <!-- Drawn only once opened: a long period can have thousands of rows -->
+        <div v-if="open" class="mt-2">
+          <slot name="table">
+            <v-data-table
+              mobile-breakpoint="sm"
+              :headers="chart.headers"
+              :items="chart.rows"
+              :items-per-page="-1"
+              hide-default-footer
+              density="compact"
+            />
+          </slot>
+        </div>
       </details>
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import BgsChart from '@/components/charts/BgsChart.vue'
 
 export interface ChartView {
@@ -50,4 +56,11 @@ export interface ChartView {
 }
 
 defineProps<{ chart: ChartView }>()
+defineSlots<{ table?: () => unknown }>()
+
+const open = ref(false)
+
+function onToggle(event: Event) {
+  open.value = event.target instanceof HTMLDetailsElement && event.target.open
+}
 </script>

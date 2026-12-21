@@ -37,6 +37,9 @@ export interface ChartOptions {
   // For an image, its width in pixels. An image can't page through a legend, so the legend
   // wraps onto as many lines as it needs instead, and the plot moves down to make room.
   width?: number
+  // The time window asked for, in ms: the time axis spans all of it, so a chart whose data
+  // starts late shows the empty days before it rather than stretching the data across the plot
+  window?: { min: number; max: number }
 }
 
 // Room above the plot: the legend, and the title (with the time window under it) when there is one
@@ -122,9 +125,10 @@ function base({ theme, animation = false, title, width }: ChartOptions) {
   }
 }
 
-function timeAxis(theme: ChartTheme) {
+function timeAxis(theme: ChartTheme, window?: { min: number; max: number }) {
   return {
     type: 'time' as const,
+    ...(window && { min: window.min, max: window.max }),
     axisLabel: { color: theme.muted, hideOverlap: true },
     axisLine: { lineStyle: { color: theme.grid } },
     splitLine: { show: true, lineStyle: { color: theme.grid, opacity: 0.5 } },
@@ -165,7 +169,7 @@ export function influenceOption(lines: Line[], options: ChartOptions) {
       bottom: 8,
       containLabel: true,
     },
-    xAxis: timeAxis(theme),
+    xAxis: timeAxis(theme, options.window),
     yAxis: {
       type: 'value' as const,
       name: 'Influence',
@@ -228,7 +232,7 @@ export function timelineOption(
       },
     },
     grid: { left: 8, right: 16, top: top(options, 48, timelineLegend(timeline, label)), bottom: 8, containLabel: true },
-    xAxis: timeAxis(theme),
+    xAxis: timeAxis(theme, options.window),
     yAxis: {
       type: 'category' as const,
       data: timeline.rows,
@@ -277,7 +281,7 @@ export function tickOption(points: [number, number][], options: ChartOptions) {
       formatter: (params: unknown) => `Tick: <b>${formatUtc((params as { value: [number, number] }).value[0])}</b>`,
     },
     grid: { left: 8, right: 16, top: top(options, 24), bottom: 8, containLabel: true },
-    xAxis: timeAxis(theme),
+    xAxis: timeAxis(theme, options.window),
     yAxis: {
       type: 'value' as const,
       name: 'Time (UTC)',

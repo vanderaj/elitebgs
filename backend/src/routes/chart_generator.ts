@@ -96,6 +96,12 @@ const windowText = (timeMin?: string, timeMax?: string) =>
     ? `${charts.formatUtc(Number(timeMin))} – ${charts.formatUtc(Number(timeMax))}`
     : undefined
 
+/** The window asked for, so the time axis spans all of it (a window still open ends now) */
+const windowOf = (query: ChartQuery): Pick<charts.ChartOptions, 'window'> =>
+  query.timeMin !== undefined && query.timeMax !== undefined
+    ? { window: { min: Number(query.timeMin), max: Math.min(Number(query.timeMax), Date.now()) } }
+    : {}
+
 /** Draw `option` and send it as SVG or PNG; `filename` is made safe for the header. */
 async function send(
   res: Response,
@@ -183,6 +189,7 @@ const entityChart =
         theme: themeFor(query),
         width: WIDTH,
         title: { text: `${doc.name}: ${TITLES[chart]}`, ...(subtext ? { subtext } : {}) },
+        ...windowOf(query),
       }
       const filename = `${doc.name}-${String(query.timeMin)}-${String(query.timeMax)}-${chart}`
       if (chart === 'influence') {
@@ -225,6 +232,7 @@ router.get('/tick', async (req, res, next) => {
       theme: themeFor(query),
       width: WIDTH,
       title: { text: 'Tick times', ...(subtext === undefined ? {} : { subtext }) },
+      ...windowOf(query),
     }
     await send(
       res,

@@ -205,6 +205,16 @@ for (const theme of ['light', 'dark'] as const) {
         await page.goto(`/${kind}/${doc._id}`)
         const history = page.locator('section', { has: page.getByRole('heading', { name: 'History' }) })
         await expect(history.getByRole('img', { name: /Influence of each/ })).toBeVisible()
+        await expect(history.getByRole('button', { name: 'Download every change (CSV)' })).toBeVisible()
+        await expectNoViolations(page)
+        // The influence tables: a row per tick for a system; a row per system, opening to its ticks, for a faction
+        await history.getByText('Influence as a table').click()
+        await expect(history.getByRole('table').first()).toBeVisible()
+        if (kind === 'factions') {
+          const open = history.getByRole('button', { name: /^Ticks in / }).first()
+          await open.click()
+          await expect(open).toHaveAttribute('aria-expanded', 'true')
+        }
         await expectNoViolations(page)
         await history.getByRole('tab', { name: 'Pending states', exact: true }).click()
         await expect(history.getByRole('img', { name: /Pending states of each/ })).toBeVisible()
