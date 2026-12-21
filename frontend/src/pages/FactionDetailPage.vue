@@ -31,7 +31,7 @@
             v-model="filter"
             type="search"
             label="Filter systems"
-            hint="By name or state"
+            hint="By name, state or warning"
             persistent-hint
             clearable
             autocomplete="off"

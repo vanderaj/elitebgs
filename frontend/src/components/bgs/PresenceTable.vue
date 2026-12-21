@@ -46,7 +46,17 @@
       <template #[`item.name`]="{ item }">
         <router-link class="entity-link" :to="route(item.id)">{{ item.name }}</router-link>
       </template>
-      <template #[`item.influence`]="{ item }">{{ formatInfluence(item.influence) }}</template>
+      <template #[`item.influence`]="{ item }">
+        {{ formatInfluence(item.influence) }}
+        <ul v-if="warnings.get(item.id)" class="influence-warnings">
+          <li v-for="warning in warnings.get(item.id)" :key="warning.kind">
+            <v-chip size="x-small" color="warning" variant="tonal" label :title="warning.detail">
+              <v-icon :icon="mdiAlertOutline" start aria-hidden="true" />
+              {{ warning.label }}<span class="d-sr-only">: {{ warning.detail }}</span>
+            </v-chip>
+          </li>
+        </ul>
+      </template>
       <template #[`item.tickChange`]="{ item }">
         <span :class="item.tickChange?.kind === 'change' ? undefined : 'text-medium-emphasis'">
           <v-icon
@@ -70,7 +80,7 @@
 </template>
 
 <script setup lang="ts">
-import { mdiArrowDown, mdiArrowUp, mdiCrown, mdiMinus } from '@mdi/js'
+import { mdiAlertOutline, mdiArrowDown, mdiArrowUp, mdiCrown, mdiMinus } from '@mdi/js'
 import { computed } from 'vue'
 import type { ActiveState, TrendingState } from '@/api/client'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
@@ -81,6 +91,7 @@ import { FIELDS } from '@/fields'
 import { formatCount, formatInfluence } from '@/utils/bgs'
 import { hasStatesOfKinds, statesKey, type StateCategoryKey } from '@/utils/stateCategories'
 import { describeChange, type TickChange } from '@/utils/trend'
+import { influenceWarnings } from '@/utils/warnings'
 import type { RouteLocationRaw } from 'vue-router'
 
 export interface PresenceRow {
@@ -89,6 +100,8 @@ export interface PresenceRow {
   controlling: boolean
   influence: number
   state: string
+  /** the state's game id ("war"), for rules that test it; `state` is its display name */
+  stateId?: string
   happiness: string
   active: ActiveState[]
   pending: TrendingState[]
@@ -120,6 +133,10 @@ const {
 const shownRows = computed(() =>
   kinds.length ? rows.filter((r) => hasStatesOfKinds([...r.active, ...r.pending, ...r.recovering], kinds)) : rows,
 )
+
+// Expansion, coup, retreat and (among one system's factions) conflict warnings, from every row so
+// filtering doesn't hide the faction a conflict warning names
+const warnings = computed(() => influenceWarnings(rows, { sameSystem: linkTo === 'faction' }))
 
 function changeIcon(change: TickChange | undefined) {
   return change?.kind !== 'change'
@@ -198,18 +215,29 @@ const headers = computed(() => [
 
 const headerFields = computed(() => headers.value.map((h) => h.field))
 
-// What the filter box says it searches: name and state, and in a system's factions table the
-// faction's government, allegiance and happiness
+// What the filter box says it searches: name, state and warnings, and in a system's factions
+// table the faction's government, allegiance and happiness
 function matches(_value: unknown, query: string, item?: { raw: PresenceRow }) {
   if (!item) return false
   const q = query.toLowerCase()
   const { name, state, happiness, government, allegiance } = item.raw
+  const warned = (warnings.value.get(item.raw.id) ?? []).map((w) => w.label)
   const searched = linkTo === 'faction' ? [name, state, happiness, government, allegiance] : [name, state]
-  return searched.some((text) => text?.toLowerCase().includes(q))
+  return [...searched, ...warned].some((text) => text?.toLowerCase().includes(q))
 }
 </script>
 
 <style scoped>
+.influence-warnings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 2px 0;
+  padding: 0;
+  list-style: none;
+}
+
 .entity-link {
   color: rgb(var(--v-theme-secondary));
   text-decoration: underline;

@@ -53,6 +53,21 @@
     >
       Download every change (CSV)
     </v-btn>
+    <div v-if="history && !only && seriesTotal > LIMITS[0]" class="d-flex flex-wrap align-center ga-3 mb-2">
+      <v-btn-toggle
+        v-model="limit"
+        mandatory
+        divided
+        variant="outlined"
+        density="compact"
+        color="primary"
+        :aria-label="`${rowNoun}s in the charts`"
+      >
+        <v-btn v-for="option in LIMITS" :key="option" :value="option">Top {{ option }}</v-btn>
+        <v-btn value="all">All</v-btn>
+      </v-btn-toggle>
+      <span class="text-body-medium">{{ limitText }}</span>
+    </div>
     <template v-if="history && !only">
       <v-tabs v-model="tab" show-arrows color="primary">
         <v-tab v-for="chart in charts" :key="chart.key" :value="chart.key">{{ chart.title }}</v-tab>
@@ -93,6 +108,7 @@ import {
   tickSpans,
   timelineHeight,
   timelineOption,
+  topSeries,
 } from '@charts'
 import { mdiDownload } from '@mdi/js'
 import { computed, ref, shallowRef, watch } from 'vue'
@@ -128,6 +144,9 @@ const {
 }>()
 
 const DAY_OPTIONS = [7, 10, 30]
+// How many lines or rows the charts show at most: a faction in 1,000+ systems is unreadable as one
+// chart. The ones with the highest latest influence are kept; the tables keep every one.
+const LIMITS = [10, 25] as const
 const DAY = 24 * 60 * 60 * 1000
 
 const names = useGameNamesStore()
@@ -141,6 +160,7 @@ const today = toDateInput(Date.now())
 const from = ref(toDateInput(Date.now() - (startDays - 1) * DAY))
 const to = ref(today)
 const tab = ref('influence')
+const limit = ref<(typeof LIMITS)[number] | 'all'>(LIMITS[0])
 
 /** The window asked for; `live` when it runs to now, so open states last until "Now" */
 function windowOf(): { timeMin: number; timeMax: number; live: boolean } {
@@ -268,8 +288,37 @@ const options = computed(() => ({
 
 const rowNoun = computed(() => (kind === 'systems' ? 'Faction' : 'System'))
 
-function influenceView(lines: Line[]): ChartView {
-  const rows = lines.flatMap((line) => {
+/** The history the charts draw: only the rows within the limit */
+const charted = computed(() => {
+  const h = history.value
+  if (!h) return { history: null, total: 0, shown: 0 }
+  const max = limit.value === 'all' ? Infinity : limit.value
+  if (kind === 'systems') {
+    const top = topSeries((h as SystemHistory).faction_history ?? [], (r) => r.faction_name, max)
+    return { history: { ...h, faction_history: top.records }, total: top.total, shown: top.shown }
+  }
+  const top = topSeries((h as FactionHistory).history ?? [], (r) => r.system, max)
+  return { history: { ...h, history: top.records }, total: top.total, shown: top.shown }
+})
+const seriesTotal = computed(() => charted.value.total)
+/** The end of each chart's description: what the chart leaves out, the table has */
+const tableNote = computed(() => {
+  const { total, shown } = charted.value
+  return shown < total
+    ? `It shows the ${String(shown)} ${rowNoun.value.toLowerCase()}s with the highest influence; the table below has all ${total.toLocaleString('en')}.`
+    : 'The table below has the same data.'
+})
+const limitText = computed(() => {
+  const { total, shown } = charted.value
+  const noun = `${rowNoun.value.toLowerCase()}s`
+  return shown < total
+    ? `The charts show the ${String(shown)} of ${total.toLocaleString('en')} ${noun} with the highest influence; the tables list them all.`
+    : `The charts show all ${total.toLocaleString('en')} ${noun}.`
+})
+
+// `drawn` is what the chart shows (within the limit); `all` gives the table every row
+function influenceView(drawn: Line[], all: Line[]): ChartView {
+  const rows = all.flatMap((line) => {
     const values = line.points.filter((p): p is [number, number] => p[1] !== null)
     const first = values[0]
     const last = values.at(-1)
@@ -287,9 +336,9 @@ function influenceView(lines: Line[]): ChartView {
     key: 'influence',
     title: 'Influence',
     empty: rows.length === 0,
-    option: influenceOption(lines, options.value),
+    option: influenceOption(drawn, options.value),
     height: 380,
-    label: `Influence of each ${rowNoun.value.toLowerCase()} ${periodText.value}, as a line chart. The table below has the same data.`,
+    label: `Influence of each ${rowNoun.value.toLowerCase()} ${periodText.value}, as a line chart. ${tableNote.value}`,
     headers: [
       { title: rowNoun.value, key: 'name' },
       { title: 'At the start', key: 'first', align: 'end' as const },
@@ -308,22 +357,23 @@ const TIMELINES: { key: TimelineKind; title: string; names: 'state' | 'happiness
   { key: 'happiness', title: 'Happiness', names: 'happiness' },
 ]
 
-function timelineView(timeline: Timeline, spec: (typeof TIMELINES)[number]): ChartView {
+// `drawn` is what the chart shows (within the limit); `all` gives the table every row
+function timelineView(drawn: Timeline, all: Timeline, spec: (typeof TIMELINES)[number]): ChartView {
   const label = (value: string) => names.name(spec.names, value)
   return {
     key: spec.key,
     title: spec.title,
-    empty: timeline.periods.length === 0,
-    option: timelineOption(timeline, label, { ...options.value, labelWidth: narrow() ? 110 : 180 }),
-    height: timelineHeight(timeline),
-    label: `${spec.title} of each ${rowNoun.value.toLowerCase()} ${periodText.value}, as bars along time. The table below has the same data.`,
+    empty: all.periods.length === 0,
+    option: timelineOption(drawn, label, { ...options.value, labelWidth: narrow() ? 110 : 180 }),
+    height: timelineHeight(drawn),
+    label: `${spec.title} of each ${rowNoun.value.toLowerCase()} ${periodText.value}, as bars along time. ${tableNote.value}`,
     headers: [
       { title: rowNoun.value, key: 'row' },
       { title: spec.title === 'Happiness' ? 'Happiness' : 'State', key: 'value' },
       { title: 'From', key: 'from' },
       { title: 'To', key: 'to' },
     ],
-    rows: timeline.periods.map((p) => ({
+    rows: all.periods.map((p) => ({
       row: p.row,
       value: label(p.value),
       from: formatUtc(p.start),
@@ -333,19 +383,21 @@ function timelineView(timeline: Timeline, spec: (typeof TIMELINES)[number]): Cha
 }
 
 const charts = computed((): ChartView[] => {
-  const h = history.value
-  if (!h) return []
+  const all = history.value
+  const drawn = charted.value.history
+  if (!all || !drawn) return []
   const isSystem = kind === 'systems'
-  const lines = isSystem ? systemInfluence(h) : factionInfluence(h as FactionHistory)
-  const views = [influenceView(lines)]
+  const linesOf = (h: SystemHistory | FactionHistory) =>
+    isSystem ? systemInfluence(h) : factionInfluence(h as FactionHistory)
+  const views = [influenceView(linesOf(drawn), linesOf(all))]
   if (only) return views
+  const end = shown.value.timeMax
   for (const spec of TIMELINES) {
     // Happiness matters little to the BGS now: shown for a system's factions only
     if (spec.key === 'happiness' && !isSystem) continue
-    const timeline = isSystem
-      ? systemTimeline(h, spec.key, shown.value.timeMax)
-      : factionTimeline(h as FactionHistory, spec.key, shown.value.timeMax)
-    views.push(timelineView(timeline, spec))
+    const timelineOf = (h: SystemHistory | FactionHistory) =>
+      isSystem ? systemTimeline(h, spec.key, end) : factionTimeline(h as FactionHistory, spec.key, end)
+    views.push(timelineView(timelineOf(drawn), timelineOf(all), spec))
   }
   return views
 })

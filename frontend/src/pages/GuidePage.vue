@@ -42,9 +42,12 @@
       influence, economic, security, events and other), with a key above each table: select colours in the key to show
       only the rows with states of each selected kind, such as Economic and Security together. Sort a state column to
       group the rows with the same states. An arrow shows whether a pending or recovering state is trending up or down.
-      Each page shows when it was last updated, and whether that was since the last tick. System pages link to the same
-      place on EDSM, Inara and Spansh, station pages to Inara and Spansh (both by the game's own id), and faction pages
-      to Inara, for more detail such as bodies and markets.
+      Warnings beside the influence mark a faction close to Expansion (over 75%), a coup (over 60% without control of
+      the system) or Retreat (under 2.5%), and, on a system's page, two factions above 7% within 2 points of each other,
+      which can go into conflict if one crosses the other; type a warning, such as “conflict risk”, in the filter to
+      list them. Each page shows when it was last updated, and whether that was since the last tick. System pages link
+      to the same place on EDSM, Inara and Spansh, station pages to Inara and Spansh (both by the game's own id), and
+      faction pages to Inara, for more detail such as bodies and markets.
     </p>
     <p>
       Open <strong>Expansion targets</strong> on a system's page to see where its controlling faction could go if it
@@ -68,13 +71,14 @@
       recovering states, and on a system's page happiness, one tab each. A very long period for a big faction can be too
       much to show at once; the page then asks for a shorter one. Point at or tap a line or bar to see its values. In
       the influence chart, select a name in the legend to hide or show its line. Under each chart, open the table to
-      read the same data as text. The time axis always spans the whole period, and the status line says when the records
-      start if that is well into it. Influence changes once a day, at the tick, so its table goes tick by tick: on a
-      system's page, a row per tick with each faction's influence and its change (a tick with no update from the system
-      is marked <strong>Not visited</strong>); on a faction's page, a row per system with its influence at the start,
-      lowest, highest and latest, which opens to show that system's ticks.
-      <strong>Download every change (CSV)</strong> saves every recorded change in the period for a spreadsheet. The tick
-      page charts the time of day of each tick.
+      read the same data as text. With more than 10 systems or factions, the charts show the 10 with the highest
+      influence at first; choose Top 25 or All to see more, and the tables always list every one. The time axis always
+      spans the whole period, and the status line says when the records start if that is well into it. Influence changes
+      once a day, at the tick, so its table goes tick by tick: on a system's page, a row per tick with each faction's
+      influence and its change (a tick with no update from the system is marked <strong>Not visited</strong>); on a
+      faction's page, a row per system with its influence at the start, lowest, highest and latest, which opens to show
+      that system's ticks. <strong>Download every change (CSV)</strong> saves every recorded change in the period for a
+      spreadsheet. The tick page charts the time of day of each tick.
     </p>
     <p>
       Elite BGS records a faction only when its data changes, so a line runs on at the last value until the next change.
