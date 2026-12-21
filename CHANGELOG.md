@@ -143,6 +143,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 ### Architecture
 
 - npm workspaces with one lockfile. Shared packages: `@elitebgs/db` for the schema, migrations, connections and transactions ([#25](https://github.com/vanderaj/elitebgs/pull/25)), and `@elitebgs/service` for configuration, logging, errors, HTTP and the start-up and shutdown lifecycle ([#34](https://github.com/vanderaj/elitebgs/pull/34), [#36](https://github.com/vanderaj/elitebgs/pull/36)).
+- The EDDN listener's message handling is split into small modules (checks, comparisons, conflicts, factions, systems, stations), with no change in behaviour ([#39](https://github.com/vanderaj/elitebgs/pull/39)).
 - Charts live in one module shared by the website and the backend ([#13](https://github.com/vanderaj/elitebgs/pull/13)).
 - The phase 3 architecture plan is in `docs/design/architecture.md` ([#33](https://github.com/vanderaj/elitebgs/pull/33)).
 
