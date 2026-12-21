@@ -124,6 +124,20 @@ for (const theme of ['light', 'dark'] as const) {
       })
     }
 
+    test('a button that links, inside page text, keeps its button colours', async ({ page }) => {
+      await mockApi(page)
+      await page.goto('/about')
+      // Axe can't always work out a button's background, so check the colours directly: page text
+      // styles links, and once made the About page's Guide button link-blue on orange
+      const guide = page.getByRole('main').getByRole('link', { name: 'Guide', exact: true })
+      const [color, decoration] = await guide.evaluate((el) => {
+        const style = getComputedStyle(el)
+        return [style.color, style.textDecorationLine]
+      })
+      expect(color).toBe(theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)')
+      expect(decoration).toBe('none')
+    })
+
     test('the login dialog has no accessibility violations', async ({ page }) => {
       await mockApi(page)
       await page.goto('/')
