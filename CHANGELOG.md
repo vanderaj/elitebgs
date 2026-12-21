@@ -120,6 +120,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
   - station renames weren't recorded;
   - a missing happiness value broke a system update;
   - unparseable timestamps were accepted ([#20](https://github.com/vanderaj/elitebgs/pull/20)).
+- A faction's allegiance and government follow the game when they change, for example when a faction leaves the Federation to become independent. Before, they kept the values from when the faction was first seen (upstream #252, [#43](https://github.com/vanderaj/elitebgs/pull/43)).
 - Messages are processed through a bounded queue: a set number at once, a set number waiting, and the rest dropped and counted, so a burst can't exhaust memory or the database pool ([#37](https://github.com/vanderaj/elitebgs/pull/37)).
 - `npm run import:spansh` seeds a database from Spansh's galaxy dump through the same code path as live messages ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
 

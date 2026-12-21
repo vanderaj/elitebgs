@@ -240,6 +240,50 @@ describe('a faction leaving a system', () => {
   })
 })
 
+describe("a faction's allegiance and government", () => {
+  it('follow a newer message, and an older one from another system does not undo them (#252)', async () => {
+    const newest = Math.max(...sample.map((m) => Date.parse(m.message.timestamp)))
+    const jump = sample
+      .filter((m) => JUMP_EVENTS.has(m.message.event) && (m.message.Factions?.length ?? 0) >= 2)
+      .sort((a, b) => Date.parse(b.message.timestamp) - Date.parse(a.message.timestamp))[0]
+    if (!jump) throw new Error('The sample has no jump into a system with two factions')
+    const changing = jump.message.Factions?.[1]
+    if (!changing) throw new Error('No second faction')
+    const affiliation = () =>
+      db
+        .selectFrom('factions')
+        .select(['allegiance', 'government'])
+        .where('name_lower', '=', changing.Name.toLowerCase())
+        .executeTakeFirstOrThrow()
+    const before = await affiliation()
+    const journal = new journalModule.Journal({ now: () => newest + 3 * 60 * 60 * 1000 })
+    const at = (minutes: number) => new Date(newest + minutes * 60 * 1000).toISOString()
+    const withAffiliation = (allegiance: string, government: string) =>
+      jump.message.Factions?.map((f) => (f === changing ? { ...f, Allegiance: allegiance, Government: government } : f))
+
+    // The faction becomes an independent cooperative
+    await journal.trackSystem(
+      { ...jump.message, timestamp: at(120), Factions: withAffiliation('Independent', 'Cooperative') },
+      jump.header,
+    )
+    expect(await affiliation()).toEqual({ allegiance: 'independent', government: 'cooperative' })
+
+    // An older message, from a system the database hasn't seen, still has the old values
+    await journal.trackSystem(
+      {
+        ...jump.message,
+        StarSystem: 'Allegiance Test System',
+        SystemAddress: 7,
+        timestamp: at(110),
+        Factions: withAffiliation(before.allegiance ?? 'Federation', before.government ?? 'Democracy'),
+      },
+      jump.header,
+    )
+    expect(await systemNamed('allegiance test system')).toBeDefined()
+    expect(await affiliation()).toEqual({ allegiance: 'independent', government: 'cooperative' })
+  })
+})
+
 describe('message filter', () => {
   const jump = sample.find((m) => m.message.event === 'FSDJump') as SampleMessage & {
     message: { Factions: { Name: string }[]; SystemFaction: { Name: string } }

@@ -120,6 +120,7 @@ export async function saveFactions(
 
     const messageFaction = message.Factions.find((f) => f.Name.toLowerCase() === faction.name_lower)
     if (!messageFaction) throw new Error(`Faction ${faction.name} is not in the message`)
+    await updateAffiliation(context, faction, messageFaction, messageTime)
     const update = await factionUpdate(context, messageFaction, faction, message, factions, stations, system)
 
     if (update.doUpdate || update.doUpdateTime) {
@@ -186,6 +187,28 @@ export async function saveFactions(
       })
     }
   }
+}
+
+/**
+ * A faction's allegiance and government are the same in every system, and can change (a faction
+ * leaving the Federation to become independent, say). Take them from a message newer than
+ * anything known about the faction, so that an older message from another system can't undo the
+ * change. Must run before the presence update, which moves the faction's updated_at on.
+ */
+async function updateAffiliation(
+  { data }: JournalContext,
+  faction: FactionRecord,
+  messageFaction: MessageFaction,
+  messageTime: Date,
+): Promise<void> {
+  if (faction.updated_at && faction.updated_at >= messageTime) return
+  // A value the message leaves out keeps the stored one
+  const government = messageFaction.Government?.toLowerCase() ?? faction.government
+  const allegiance = messageFaction.Allegiance?.toLowerCase() ?? faction.allegiance
+  if (faction.government === government && faction.allegiance === allegiance) return
+  await data.saveFaction(faction.name_lower, { government, allegiance })
+  faction.government = government
+  faction.allegiance = allegiance
 }
 
 /** The faction's states in this system from the message, and whether to store them. */
