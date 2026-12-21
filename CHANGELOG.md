@@ -82,6 +82,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - The tick list filters on the tick's time, not when it was recorded ([#10](https://github.com/vanderaj/elitebgs/pull/10)).
 - History lists are capped at 10,000 entries, come oldest first, and no longer carry faction system lists or the internal `__v` field ([#14](https://github.com/vanderaj/elitebgs/pull/14), [#23](https://github.com/vanderaj/elitebgs/pull/23), [#25](https://github.com/vanderaj/elitebgs/pull/25)).
 - Chart images are drawn with ECharts, as PNG or SVG (`format=svg`) ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
+- A station's `type` and `distance_from_star` can be missing, for a settlement only seen on approach so far ([#59](https://github.com/vanderaj/elitebgs/pull/59)).
 - The `eddbId` parameter is removed ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
 
 ### Website (frontend)
@@ -138,6 +139,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Factions the game still lists at 0 influence after they have left a system are treated as gone, and those already stored are cleaned up by a database migration. A controlling faction at 0, as in a new colony, is kept (upstream #234, [#44](https://github.com/vanderaj/elitebgs/pull/44)).
 - A faction's allegiance and government follow the game when they change, for example when a faction leaves the Federation to become independent. Before, they kept the values from when the faction was first seen (upstream #252, [#43](https://github.com/vanderaj/elitebgs/pull/43)).
 - Messages are processed through a bounded queue: a set number at once, a set number waiting, and the rest dropped and counted, so a burst can't exhaust memory or the database pool ([#37](https://github.com/vanderaj/elitebgs/pull/37)).
+- Colonisation: surface settlements and ports are also stored from approach messages (EDDN's `approachsettlement` schema), so new colony settlements appear without anyone docking. Construction sites (depots and the colonisation ship), which disappear once a station is built, are rejected by name as `construction-site`, and each one's market id is logged for a trial: does the finished station keep it? ([#59](https://github.com/vanderaj/elitebgs/pull/59)).
 - `npm run import:spansh` seeds a database from Spansh's galaxy dump through the same code path as live messages ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
 
 ### tick_listener

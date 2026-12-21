@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 type: object
 additionalProperties: false
-required: [_id, name, name_lower, name_aliases, market_id, type, system, system_lower, system_id, government, economy, all_economies, allegiance, state, distance_from_star, controlling_minor_faction, controlling_minor_faction_cased, controlling_minor_faction_id, services, updated_at]
+required: [_id, name, name_lower, name_aliases, market_id, system, system_lower, system_id, government, economy, all_economies, allegiance, state, controlling_minor_faction, controlling_minor_faction_cased, controlling_minor_faction_id, services, updated_at]
 properties:
   _id: { $ref: ./ObjectId.yaml }
   name: { type: string, examples: [Jaques Station] }
@@ -11,7 +11,7 @@ properties:
   market_id: { type: string, description: "The game's market ID, as a decimal string." }
   type:
     type: string
-    description: Station type in lower case, such as `coriolis`, `orbis`, `outpost` or `surfacestation`. See `/api/ingameids/station`.
+    description: Station type in lower case, such as `coriolis`, `orbis`, `outpost` or `surfacestation`. See `/api/ingameids/station`. Missing for a surface settlement or port only seen on approach so far (until someone docks there).
   system: { type: string }
   system_lower: { type: string }
   system_id: { $ref: ./ObjectId.yaml }
@@ -20,7 +20,10 @@ properties:
   all_economies: { type: array, items: { $ref: ./Economy.yaml } }
   allegiance: { type: string }
   state: { type: string }
-  distance_from_star: { type: number, minimum: 0, description: Distance from the arrival star in light seconds. }
+  distance_from_star:
+    type: number
+    minimum: 0
+    description: Distance from the arrival star in light seconds. Missing for a station only seen on approach so far.
   controlling_minor_faction: { type: string }
   controlling_minor_faction_cased: { type: string }
   controlling_minor_faction_id: { $ref: ./NullableObjectId.yaml }

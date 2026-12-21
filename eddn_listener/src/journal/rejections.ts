@@ -30,6 +30,27 @@ export class MessageRejected extends Error {
   }
 }
 
+/** Where a colonisation construction site is, as its message gave it (unchecked). */
+export interface ConstructionSite {
+  marketId: number | undefined
+  systemAddress: number | undefined
+  name: string | undefined
+}
+
+/**
+ * A colonisation construction site (depot, colonisation ship): gone once the station is
+ * built, so never stored. Carries the site for the MarketID trial (does a finished station
+ * keep its construction site's market id?), which the journal logs.
+ */
+export class ConstructionSiteRejected extends MessageRejected {
+  readonly site: ConstructionSite
+
+  constructor(site: ConstructionSite) {
+    super('construction-site', 'Message from a colonisation construction site')
+    this.site = site
+  }
+}
+
 /** Rejections since startup, by reason (shown by the listener's /health endpoint). */
 export const rejections: Record<string, number> = {}
 /** Messages that failed with an unexpected error (not a rejection); the importer reports it. */

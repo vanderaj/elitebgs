@@ -598,7 +598,7 @@ async function insertStationHistory(entry: StationHistoryEntry): Promise<void> {
       station_id: entry.station_id,
       updated_at: entry.updated_at,
       updated_by: entry.updated_by,
-      type: entry.type.toLowerCase(),
+      type: entry.type?.toLowerCase() ?? null,
       government: entry.government.toLowerCase(),
       allegiance: entry.allegiance.toLowerCase(),
       state: entry.state.toLowerCase(),

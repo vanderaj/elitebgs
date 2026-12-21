@@ -22,15 +22,17 @@ import semver from 'semver'
 import type { ListenerData } from '../data/listener.ts'
 import type { ListenerConfig } from '../data/records.ts'
 import {
+  approachSettlementSchema,
   dockMessageSchema,
   headerSchema,
   jumpMessageSchema,
   type DockMessage,
   type JumpMessage,
   type MessageHeader,
+  type StationMessage,
 } from '../eddn/messages.ts'
 import { nonBGSFactions } from '../non-bgs-factions.ts'
-import { MessageRejected } from './rejections.ts'
+import { ConstructionSiteRejected, MessageRejected } from './rejections.ts'
 
 const OLDEST_TIMESTAMP = new Date('2017-10-07T00:00:00Z')
 
@@ -39,6 +41,44 @@ export interface CheckOptions {
   readonly now: () => number
   /** A trusted source (the Spansh importer) skips the software checks, not the timestamp check */
   readonly trustedSource: boolean
+}
+
+const CONSTRUCTION_TYPES = new Set(['SpaceConstructionDepot', 'PlanetaryConstructionDepot'])
+const CONSTRUCTION_GOVERNMENT = '$government_Megaconstruction;'
+const COLONISATION_SHIP = '$EXT_PANEL_ColonisationShip'
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+/**
+ * Reject a colonisation construction site before its shape is checked: depots often say
+ * they are 0 ls from the star, which the schema turns away as missing, and the trial wants
+ * every one. Sites are the depot station types, the Megaconstruction government (depots,
+ * "Construction Site" settlements) and the colonisation ship.
+ */
+function rejectConstructionSite(raw: unknown): void {
+  if (!isRecord(raw)) return
+  const { StationType: type, StationGovernment: government } = raw
+  const name = raw.StationName ?? raw.Name
+  if (
+    (typeof type === 'string' && CONSTRUCTION_TYPES.has(type)) ||
+    government === CONSTRUCTION_GOVERNMENT ||
+    (typeof name === 'string' && name.startsWith(COLONISATION_SHIP))
+  ) {
+    throw new ConstructionSiteRejected({
+      marketId: typeof raw.MarketID === 'number' ? raw.MarketID : undefined,
+      systemAddress: typeof raw.SystemAddress === 'number' ? raw.SystemAddress : undefined,
+      name: typeof name === 'string' ? name.slice(0, 100) : undefined,
+    })
+  }
+}
+
+function rejectNonBGSOwner(owner: string): void {
+  const ownerLower = owner.toLowerCase()
+  if (nonBGSFactions.some((name) => name.toLowerCase() === ownerLower)) {
+    throw new MessageRejected('non-bgs-faction-station', 'Station owned by Non BGS Faction')
+  }
 }
 
 function orDefault(value: string | undefined, fallback: string): string {
@@ -65,16 +105,14 @@ export async function checkJumpMessage(raw: unknown, rawHeader: unknown, options
 
 /** Check a Docked (or docked Location) message, and fill in its defaults. */
 export async function checkDockMessage(raw: unknown, rawHeader: unknown, options: CheckOptions): Promise<DockMessage> {
+  rejectConstructionSite(raw)
   const parsed = dockMessageSchema.safeParse(raw)
   const header = headerSchema.safeParse(rawHeader)
   if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')
   const input = parsed.data
   if (input.StationType === 'FleetCarrier') throw new MessageRejected('fleet-carrier', 'Message from Fleet Carrier')
   if (input.StationType === 'MegaShip') throw new MessageRejected('megaship', 'Message from Mega Ship')
-  const ownerLower = input.StationFaction.Name.toLowerCase()
-  if (nonBGSFactions.some((name) => name.toLowerCase() === ownerLower)) {
-    throw new MessageRejected('non-bgs-faction-station', 'Station owned by Non BGS Faction')
-  }
+  rejectNonBGSOwner(input.StationFaction.Name)
   const message: DockMessage = {
     ...input,
     StationFaction: {
@@ -82,6 +120,47 @@ export async function checkDockMessage(raw: unknown, rawHeader: unknown, options
       FactionState: orDefault(input.StationFaction.FactionState, 'None'),
     },
     StationAllegiance: orDefault(input.StationAllegiance, 'Independent'),
+  }
+  await checkSoftwareAndTimestamp(message.timestamp, header.data, options)
+  return message
+}
+
+/**
+ * Check an ApproachSettlement message, and turn it into what the station handler reads: no
+ * station type or distance (the message has neither).
+ */
+export async function checkApproachSettlement(
+  raw: unknown,
+  rawHeader: unknown,
+  options: CheckOptions,
+): Promise<StationMessage> {
+  rejectConstructionSite(raw)
+  // Guardian and other ancient sites: no market, no owner, nothing for the BGS
+  if (isRecord(raw) && raw.MarketID === undefined) {
+    throw new MessageRejected('settlement-without-market', 'Settlement has no market')
+  }
+  const parsed = approachSettlementSchema.safeParse(raw)
+  const header = headerSchema.safeParse(rawHeader)
+  if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')
+  const input = parsed.data
+  rejectNonBGSOwner(input.StationFaction.Name)
+  const message: StationMessage = {
+    timestamp: input.timestamp,
+    StarSystem: input.StarSystem,
+    SystemAddress: input.SystemAddress,
+    MarketID: input.MarketID,
+    StationName: input.Name,
+    StationType: null,
+    DistFromStarLS: null,
+    StationFaction: {
+      Name: input.StationFaction.Name,
+      FactionState: orDefault(input.StationFaction.FactionState, 'None'),
+    },
+    StationGovernment: input.StationGovernment,
+    StationAllegiance: orDefault(input.StationAllegiance, 'Independent'),
+    StationEconomy: input.StationEconomy,
+    StationEconomies: input.StationEconomies,
+    StationServices: input.StationServices,
   }
   await checkSoftwareAndTimestamp(message.timestamp, header.data, options)
   return message

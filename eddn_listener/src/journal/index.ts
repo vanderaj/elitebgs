@@ -15,20 +15,28 @@
  */
 
 // Stores EDDN journal messages: systems and their factions (FSDJump, Location, CarrierJump)
-// and stations (Docked). Each message updates the current-state records and, when something
-// changed, appends history entries, in one transaction. The parts live in this folder:
+// and stations (Docked, and approachsettlement's ApproachSettlement). Each message updates
+// the current-state records and, when something changed, appends history entries, in one
+// transaction. The parts live in this folder:
 // checks (shape, software, timestamp), systems, factions, conflicts, stations, and the
 // comparisons with stored data (compare.ts); this class runs them in order.
 
 import { reportError } from '../bugsnag.ts'
 import { listenerData, type ListenerData } from '../data/listener.ts'
-import type { DockMessage, JumpMessage } from '../eddn/messages.ts'
+import type { DockMessage, JumpMessage, StationMessage } from '../eddn/messages.ts'
+import { logger } from '../log.ts'
 import { nonBGSFactions } from '../non-bgs-factions.ts'
-import { checkDockMessage, checkJumpMessage } from './checks.ts'
+import { checkApproachSettlement, checkDockMessage, checkJumpMessage } from './checks.ts'
 import { findStationsAtStake, systemConflicts } from './conflicts.ts'
 import type { JournalContext } from './context.ts'
 import { findOrCreateFactions, saveFactions, systemFactionRefs } from './factions.ts'
-import { countRejection, failures, MessageRejected } from './rejections.ts'
+import {
+  ConstructionSiteRejected,
+  countRejection,
+  failures,
+  MessageRejected,
+  type ConstructionSite,
+} from './rejections.ts'
 import { findOrCreateStation, saveStation, stationServices } from './stations.ts'
 import { findOrCreateSystem, saveSystem } from './systems.ts'
 
@@ -36,7 +44,13 @@ export { failures, MessageRejected, rejections } from './rejections.ts'
 export { correctCoordinates } from './systems.ts'
 
 /** The EDDN schemas whose messages the journal handles. */
-export const JOURNAL_SCHEMAS: readonly string[] = ['https://eddn.edcd.io/schemas/journal/1']
+export const JOURNAL_SCHEMAS: readonly string[] = [
+  'https://eddn.edcd.io/schemas/journal/1',
+  'https://eddn.edcd.io/schemas/approachsettlement/1',
+]
+
+// Construction sites already logged (the MarketID trial), so each is logged once per run
+const SITES_REMEMBERED = 100_000
 
 const JUMP_EVENTS = new Set(['FSDJump', 'Location', 'CarrierJump'])
 
@@ -61,6 +75,7 @@ export class Journal {
   readonly trustedSource: boolean
   readonly #data: ListenerData
   readonly #context: JournalContext
+  readonly #sitesLogged = new Set<number>()
 
   constructor(options: JournalOptions = {}) {
     this.now = options.now ?? (() => Date.now())
@@ -89,6 +104,9 @@ export class Journal {
     if (message.event === 'Docked' || (message.event === 'Location' && message.Docked)) {
       await this.#handle(message, () => this.#trackDock(message, header))
     }
+    if (message.event === 'ApproachSettlement') {
+      await this.#handle(message, () => this.#trackApproach(message, header))
+    }
   }
 
   async #handle(message: unknown, track: () => Promise<void>): Promise<void> {
@@ -97,11 +115,23 @@ export class Journal {
     } catch (err) {
       if (err instanceof MessageRejected) {
         countRejection(err.reason)
+        if (err instanceof ConstructionSiteRejected) this.#logConstructionSite(err.site)
       } else {
         failures.count++
         reportError(err, { metaData: { message } })
       }
     }
+  }
+
+  /**
+   * The MarketID trial: log each construction site once, so that after the weekly tick the
+   * finished stations can be checked for the same market ids. Not stored or shown anywhere.
+   */
+  #logConstructionSite(site: ConstructionSite): void {
+    if (site.marketId === undefined || this.#sitesLogged.has(site.marketId)) return
+    if (this.#sitesLogged.size >= SITES_REMEMBERED) this.#sitesLogged.clear()
+    this.#sitesLogged.add(site.marketId)
+    logger.info({ constructionSite: site }, 'construction site seen')
   }
 
   /** Check an FSDJump, Location or CarrierJump message, and fill in its defaults. */
@@ -112,6 +142,11 @@ export class Journal {
   /** Check a Docked (or docked Location) message, and fill in its defaults. */
   checkMessageDock(raw: unknown, rawHeader: unknown): Promise<DockMessage> {
     return checkDockMessage(raw, rawHeader, this.#checkOptions())
+  }
+
+  /** Check an ApproachSettlement message, and turn it into a station message. */
+  checkMessageApproach(raw: unknown, rawHeader: unknown): Promise<StationMessage> {
+    return checkApproachSettlement(raw, rawHeader, this.#checkOptions())
   }
 
   #checkOptions() {
@@ -158,7 +193,14 @@ export class Journal {
   }
 
   async #trackDock(raw: Record<string, unknown>, header: unknown): Promise<void> {
-    const message = await this.checkMessageDock(raw, header)
+    await this.#trackStation(await this.checkMessageDock(raw, header))
+  }
+
+  async #trackApproach(raw: Record<string, unknown>, header: unknown): Promise<void> {
+    await this.#trackStation(await this.checkMessageApproach(raw, header))
+  }
+
+  async #trackStation(message: StationMessage): Promise<void> {
     const serviceArray = stationServices(message)
     const context = this.#context
     await this.#data.inTransaction(async () => {

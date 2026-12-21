@@ -14,17 +14,19 @@
  * limitations under the License.
  */
 
-// Stations (Docked messages): the current-state record and its history. Stations are stored
-// only in systems, and with owners, that the database already knows.
+// Stations (Docked and ApproachSettlement messages): the current-state record and its history.
+// Stations are stored only in systems, and with owners, that the database already knows.
+// ApproachSettlement has no station type or distance: the stored ones are kept, and a station
+// first seen that way has neither until someone docks there.
 
 import type { FactionRecord, StationHistoryEntry, StationRecord, StationService } from '../data/records.ts'
-import type { DockMessage } from '../eddn/messages.ts'
+import type { StationMessage } from '../eddn/messages.ts'
 import { differsFromStationHistory, recentWindow, sameEntries } from './compare.ts'
 import type { JournalContext } from './context.ts'
 import { MessageRejected } from './rejections.ts'
 
 /** The station's services as stored. */
-export function stationServices(message: DockMessage): StationService[] {
+export function stationServices(message: StationMessage): StationService[] {
   return message.StationServices.map((service) => ({
     name: service,
     name_lower: service.toLowerCase(),
@@ -37,7 +39,7 @@ export function stationServices(message: DockMessage): StationService[] {
  */
 export async function findOrCreateStation(
   { data }: JournalContext,
-  message: DockMessage,
+  message: StationMessage,
 ): Promise<{ station: StationRecord; faction: FactionRecord }> {
   const marketId = String(message.MarketID)
   const system = await data.findSystemByAddress(String(message.SystemAddress))
@@ -63,7 +65,7 @@ export async function findOrCreateStation(
         name: economy.Name,
         proportion: economy.Proportion,
       })),
-      distance_from_star: message.DistFromStarLS,
+      distance_from_star: message.DistFromStarLS ?? undefined,
     }))
   return { station, faction }
 }
@@ -71,7 +73,7 @@ export async function findOrCreateStation(
 /** Update the station record (and its history when something changed), unless it has newer data. */
 export async function saveStation(
   { data, now, source }: JournalContext,
-  message: DockMessage,
+  message: StationMessage,
   station: StationRecord,
   faction: FactionRecord,
   serviceArray: StationService[],
@@ -109,8 +111,11 @@ export async function saveStation(
   }
 
   // A distance of 0 counts as missing too
-  // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
-  if (!station.distance_from_star) station.distance_from_star = message.DistFromStarLS
+  if (!station.distance_from_star && message.DistFromStarLS !== null) {
+    station.distance_from_star = message.DistFromStarLS
+  }
+  // The message's type, or the stored one when it doesn't say
+  const type = message.StationType ?? station.type
 
   let history: StationHistoryEntry | null = null
   if (
@@ -118,17 +123,17 @@ export async function saveStation(
     station.allegiance !== message.StationAllegiance.toLowerCase() ||
     station.state !== message.StationFaction.FactionState.toLowerCase() ||
     station.controlling_minor_faction !== message.StationFaction.Name.toLowerCase() ||
-    station.type !== message.StationType.toLowerCase() ||
+    station.type !== type?.toLowerCase() ||
     nameIsDifferent ||
     !sameEntries(station.services, serviceArray, 'name_lower')
   ) {
     const { from, to } = recentWindow(now())
     const recent = await data.stationHistoryBetween(station._id, from, to)
-    if (differsFromStationHistory(message, recent, serviceArray)) {
+    if (differsFromStationHistory(message, type, recent, serviceArray)) {
       station.government = message.StationGovernment
       station.allegiance = message.StationAllegiance
       station.state = message.StationFaction.FactionState
-      station.type = message.StationType
+      if (type !== undefined) station.type = type
       station.controlling_minor_faction_cased = message.StationFaction.Name
       station.controlling_minor_faction = message.StationFaction.Name
       station.controlling_minor_faction_id = faction._id
@@ -137,7 +142,7 @@ export async function saveStation(
       history = {
         updated_at: messageTime,
         updated_by: source,
-        type: message.StationType,
+        type,
         government: message.StationGovernment,
         allegiance: message.StationAllegiance,
         state: message.StationFaction.FactionState,

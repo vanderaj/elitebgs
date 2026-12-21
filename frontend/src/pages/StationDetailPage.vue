@@ -63,10 +63,13 @@ const { entity: station, state } = useEntity<Station>(() => stationId, fetchStat
 
 useHead({ title: () => station.value?.name ?? 'Station' })
 
+// A station only seen on approach so far has no type or distance until someone docks there
+const NOT_KNOWN = 'Not known yet'
+
 const details = computed((): DetailItem[] => {
   const s = station.value as Station
   return [
-    { field: FIELDS.stationType, value: names.name('station', s.type) },
+    { field: FIELDS.stationType, value: s.type ? names.name('station', s.type) : NOT_KNOWN },
     { field: FIELDS.system, value: s.system, to: { name: 'system-detail', params: { systemId: s.system_id } } },
     {
       field: FIELDS.controllingFaction,
@@ -79,7 +82,10 @@ const details = computed((): DetailItem[] => {
     { field: FIELDS.allegiance, value: names.name('superpower', s.allegiance) },
     { field: FIELDS.state, value: names.name('state', s.state) },
     { field: FIELDS.economy, value: names.name('economy', s.economy) },
-    { field: FIELDS.distance, value: formatDistance(s.distance_from_star) },
+    {
+      field: FIELDS.distance,
+      value: s.distance_from_star === undefined ? NOT_KNOWN : formatDistance(s.distance_from_star),
+    },
   ]
 })
 
