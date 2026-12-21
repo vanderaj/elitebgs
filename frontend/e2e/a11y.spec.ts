@@ -138,6 +138,16 @@ for (const theme of ['light', 'dark'] as const) {
       await expectNoViolations(page)
     })
 
+    test('conflicts say when they were last updated (#181)', async ({ page }) => {
+      await mockApi(page)
+      await page.goto(`/systems/${system.docs[0]._id}`)
+      await expect(page.getByText(/^Last updated:/).first()).toBeVisible()
+      await page.goto(`/factions/${faction.docs[0]._id}`)
+      const conflicts = page.getByRole('table').last()
+      // A column header on wide screens; on narrow ones the table becomes a list labelled per row
+      await expect(conflicts.getByText('Last updated', { exact: true }).first()).toBeVisible()
+    })
+
     test('a detail page with the monitor button has no accessibility violations', async ({ page }) => {
       await mockApi(page, true)
       await page.goto(`/factions/${faction.docs[0]._id}`)

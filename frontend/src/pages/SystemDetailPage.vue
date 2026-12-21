@@ -60,6 +60,10 @@
               >{{ titleCase(conflict.type)
               }}<template v-if="conflict.status">, {{ conflict.status }}</template></v-card-subtitle
             >
+            <!-- Conflicts come with the system's own record (upstream #181) -->
+            <v-card-text v-if="system.updated_at" class="pb-0">
+              {{ FIELDS.updated.label }}: <updated-at :time="system.updated_at" compact />
+            </v-card-text>
             <v-table density="compact">
               <thead>
                 <tr>
@@ -104,6 +108,7 @@ import ExpansionTargets from '@/components/bgs/ExpansionTargets.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import StateKey from '@/components/bgs/StateKey.vue'
+import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
