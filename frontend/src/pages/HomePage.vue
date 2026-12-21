@@ -15,7 +15,7 @@
 -->
 
 <!-- The home page: an introduction, a search for systems, factions and stations, and for a
-     logged-in user the factions and systems they monitor -->
+     logged-in user what the last tick did to the factions and systems they monitor, then each of them -->
 <template>
   <v-container :class="{ 'page-wide': monitoring }">
     <h1 class="text-headline-large mb-4">Elite BGS</h1>
@@ -37,6 +37,11 @@
       <router-link class="entity-link" :to="{ name: 'profile-data' }">profile</router-link>.
     </v-alert>
     <template v-else>
+      <tick-digest
+        v-if="auth.user?.factions?.length || auth.user?.systems?.length"
+        :factions="auth.user.factions ?? []"
+        :systems="auth.user.systems ?? []"
+      />
       <monitored-list kind="factions" :entities="auth.user?.factions ?? []" />
       <monitored-list kind="systems" :entities="auth.user?.systems ?? []" />
     </template>
@@ -54,6 +59,7 @@ useHead({ title: '' })
 
 // Only logged-in users see the dashboard, so it loads on demand and keeps the home page light
 const MonitoredList = defineAsyncComponent(() => import('@/components/account/MonitoredList.vue'))
+const TickDigest = defineAsyncComponent(() => import('@/components/account/TickDigest.vue'))
 const auth = useAuthStore()
 
 const monitoring = computed(() => auth.authenticated && !auth.isBanned)

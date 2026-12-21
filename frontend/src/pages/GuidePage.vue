@@ -106,6 +106,14 @@
       <router-link :to="{ name: 'profile-data' }">profile</router-link> lists them too, and is where you can delete your
       account. The Factions and Systems search pages link to the ones you monitor above the search box.
     </p>
+    <p>
+      Above that list, <strong>Since the last tick</strong> shows what has changed for what you monitor since the latest
+      tick: influence moves, new pending states, wars and elections with the days each side has won, and the warnings a
+      presence table would show (close to Expansion, a coup, Retreat or a conflict). A system only shows changes once a
+      commander has visited it after the tick, so the summary says how many of your systems have been updated so far.
+      The tick takes a few hours to reach every system, so a visit soon after it can still bring back the old values.
+      Coup and conflict-risk warnings need every faction in the system, so they appear only for systems you monitor.
+    </p>
 
     <h2 id="terms">BGS terms</h2>
     <p>
