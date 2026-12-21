@@ -119,4 +119,4 @@ A planned overhaul is under way. Respect these decisions when changing code:
 - The API is to be made publicly usable, with an **OpenAPI 3.1** spec covering every endpoint (replacing Swagger 2) and an **MCP server** built on top of it.
 - Every change should look for and fix security issues, and keep the end-user docs (the About, Guide and API pages in `frontend/src/pages`) and the README matching what the site does.
 
-Project skills for these workflows live in `.claude/skills/`: dev-stack, secrets-config, deploy-vps, dep-upgrade, db-migrations, api-tests, openapi, vue3-migration, accessibility, typescript, node-architecture, mcp-server, bgs-eddn, security-sweep, user-docs.
+Project skills for these workflows live in `.claude/skills/`: dev-stack, secrets-config, deploy-vps, dep-upgrade, db-migrations, api-tests, openapi, vue3-migration, accessibility, typescript, node-architecture, mcp-server, bgs-eddn, security-sweep, user-docs, and `supabase-postgres-best-practices` (vendored from Supabase, MIT: don't edit it; exceptions in db-migrations).
