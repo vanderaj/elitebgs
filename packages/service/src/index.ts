@@ -22,4 +22,5 @@ export { BadRequestError, isOperational, NotFoundError, OperationalError, Unavai
 export { closeHttp, listenHttp, parsePort, type HttpSettings, type ListenOptions } from './http.ts'
 export { InFlight, Lifecycle, type LifecycleOptions } from './lifecycle.ts'
 export { accessLog, createLogger, logEnv, redactPaths, type Logger, type LoggerSettings } from './log.ts'
+export { WorkQueue, type WorkQueueOptions, type WorkQueueStats } from './queue.ts'
 export { createReporter, type Reporter, type ReporterSettings } from './report.ts'

@@ -23,7 +23,7 @@ import { bugsnagClient } from './bugsnag.ts'
 import { logger } from './log.ts'
 import { pool } from './db.ts'
 import { rejections } from './journal.ts'
-import { SILENCE_LIMIT_MS, status } from './listener.ts'
+import { queueStats, SILENCE_LIMIT_MS, status } from './listener.ts'
 
 export const app = express()
 const production = app.get('env') === 'production'
@@ -45,6 +45,8 @@ app.get('/health', async (_req, res) => {
     lastMessageAt: status.lastMessageAt && new Date(status.lastMessageAt).toISOString(),
     messages: status.messages,
     reconnects: status.reconnects,
+    // Messages waiting or being processed, and totals since startup (dropped: the queue was full)
+    queue: queueStats(),
     // Messages ignored on purpose since startup, by reason (old software, fleet carriers...)
     rejections,
   })
