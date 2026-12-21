@@ -51,7 +51,7 @@ Checked 2026-12-21 against master; confirm each before acting.
 - **Redis:** optional and off by default (decided 2026-12-21: it stays optional).
 
 The full list, with the proposed decisions and PR order, is in `docs/design/architecture.md`.
-- **Upstream issues:** the elite-kode/elitebgs issues triaged as real (several involve the database move: #252, #234, #375, #239) are phase 3 work, each fixed with a test and cross-linked upstream. At the end of phase 3, report which issues can be closed and which are service restoration or not actionable.
+- **Upstream issues:** phase 3 is done (outcome in `docs/design/architecture.md`). The 14 elite-kode/elitebgs issues triaged as real are next, each fixed with a test and cross-linked upstream; the plan's table says where each lands.
 
 ## Starting phase 3
 

@@ -4,9 +4,9 @@ Elite BGS has no passwords. Users sign in with Discord (OAuth2, `identify` scope
 
 ## How login works
 
-1. The browser goes to `/auth/discord`. The backend redirects it to Discord.
-2. The user approves, and Discord redirects back to `<site>/auth/discord/callback` with a code.
-3. The backend exchanges the code using `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`, and creates or updates the user in the `ebgsusers` collection. A new user gets access `NORMAL`.
+1. The browser goes to `/auth/discord`. The backend redirects it to Discord with a random `state`, which it also keeps in the browser's session.
+2. The user approves, and Discord redirects back to `<site>/auth/discord/callback` with a code and the same `state`. A callback whose `state` doesn't match the session's is refused, so another site can't complete a login in the visitor's browser. The code and state are redacted from the access log.
+3. The backend exchanges the code using `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`, and creates or updates the user in the `users` table. A new user gets access `NORMAL`.
 4. The session is stored in PostgreSQL (the `sessions` table). The browser keeps only a signed cookie, `EliteBGS`, signed with `SESSION_SECRET`. It lasts 7 days, is `HttpOnly` and `SameSite=Lax`, and is `Secure` whenever the request arrived over HTTPS.
 
 The user record is reloaded on every request, so a change to someone's access takes effect on their next page load, without them logging in again.
