@@ -7,7 +7,8 @@
 #   rollback.sh [RELEASE]     (default: the newest release older than the current one)
 #   rollback.sh --list
 #
-# Data migrations are not undone: check the release notes before rolling back past one.
+# Schema migrations are not undone: the older release must work with the newer schema
+# (release notes say when it cannot; restore a backup then).
 
 set -eu
 

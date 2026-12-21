@@ -19,27 +19,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [backend, eddn_listener, frontend, guild_bot, tick_listener, dev_proxy]
+        package: [packages/db, backend, eddn_listener, frontend, guild_bot, tick_listener, dev_proxy, tools/mongo-to-postgres]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Each package pins its Node major in .node-version (fnm reads it locally too).
-          node-version-file: ${{ matrix.package }}/.node-version
+          # The repository pins its Node major in .node-version (fnm reads it locally too).
+          node-version-file: .node-version
           cache: npm
-          cache-dependency-path: ${{ matrix.package }}/package-lock.json
+      # One install for every workspace (root package-lock.json)
       - run: npm ci --ignore-scripts --no-audit --no-fund
-        working-directory: ${{ matrix.package }}
-      - run: npm run lint
-        working-directory: ${{ matrix.package }}
-      - run: npm run format:check --if-present
-        working-directory: ${{ matrix.package }}
+      - run: npm run lint -w ${{ matrix.package }}
+      - run: npm run format:check --if-present -w ${{ matrix.package }}
       # TypeScript services (the frontend type-checks in its own job)
-      - run: npm run typecheck --if-present
+      - run: npm run typecheck --if-present -w ${{ matrix.package }}
         if: matrix.package != 'frontend'
-        working-directory: ${{ matrix.package }}
 
   openapi:
     name: OpenAPI spec
@@ -50,14 +46,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: openapi/.node-version
+          node-version-file: .node-version
           cache: npm
-          cache-dependency-path: openapi/package-lock.json
       - run: npm ci --ignore-scripts --no-audit --no-fund
-        working-directory: openapi
       # Lint, re-bundle, and fail if the committed dist/openapi.json is out of date
-      - run: npm run check
-        working-directory: openapi
+      - run: npm run check -w openapi
 
   deploy-config:
     name: Deployment config
@@ -76,17 +69,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # All run against the compose MongoDB (a replica set: eddn_listener writes in transactions)
-        package: [backend, eddn_listener, tick_listener, guild_bot]
+        # All run against the compose PostgreSQL, each in its own schema; the migration tool
+        # also gets the compose MongoDB to copy from
+        package: [packages/db, backend, eddn_listener, tick_listener, guild_bot, tools/mongo-to-postgres]
+    env:
+      COMPOSE_PROFILES: ${{ matrix.package == 'tools/mongo-to-postgres' && 'migrate' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: ${{ matrix.package }}/.node-version
+          node-version-file: .node-version
           cache: npm
-          cache-dependency-path: ${{ matrix.package }}/package-lock.json
       - name: Create a throwaway .env for the test containers
         run: |
           umask 077
@@ -95,12 +90,10 @@ jobs:
               -e "s|change-me-redis|$(openssl rand -hex 24)|g" \
               -e "s|^SESSION_SECRET=.*|SESSION_SECRET=$(openssl rand -hex 32)|" \
               .env.example > .env
-      - name: Start MongoDB and Redis
+      - name: Start PostgreSQL and Redis
         run: docker compose -f dev/compose.yaml --env-file .env up -d --wait
       - run: npm ci --ignore-scripts --no-audit --no-fund
-        working-directory: ${{ matrix.package }}
-      - run: npm test
-        working-directory: ${{ matrix.package }}
+      - run: npm test -w ${{ matrix.package }}
       - name: Container logs on failure
         if: failure()
         run: docker compose -f dev/compose.yaml --env-file .env logs
@@ -114,11 +107,9 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: frontend/.node-version
+          node-version-file: .node-version
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
       - run: npm ci --ignore-scripts --no-audit --no-fund
-        working-directory: frontend
       # The API types must match the committed OpenAPI bundle (npm run api:generate after a spec change)
       - run: npm run api:check
         working-directory: frontend
@@ -129,7 +120,7 @@ jobs:
         working-directory: frontend
       - name: The bundle must not contain server secrets
         run: |
-          if grep -rIlE 'session_secret|client_secret|SESSION_SECRET|DISCORD_CLIENT_SECRET|MONGO_PASSWORD' frontend/dist; then
+          if grep -rIlE 'session_secret|client_secret|SESSION_SECRET|DISCORD_CLIENT_SECRET|POSTGRES_PASSWORD|MONGO_PASSWORD' frontend/dist; then
             echo "::error::Server-side secret names found in the browser bundle"; exit 1
           fi
       # HTML validity of index.html and the Vue templates (see the accessibility skill)
@@ -149,21 +140,17 @@ jobs:
           retention-days: 7
 
   audit:
-    name: npm audit (${{ matrix.package }})
+    name: npm audit
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        package: [backend, eddn_listener, frontend, guild_bot, tick_listener, dev_proxy, tools/eddn-capture]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: ${{ matrix.package }}/.node-version
+          node-version-file: .node-version
+      # Every workspace's production dependencies, from the one lockfile
       - run: npm audit --omit=dev --audit-level=high
-        working-directory: ${{ matrix.package }}
 
   secrets-scan:
     name: Secret scan

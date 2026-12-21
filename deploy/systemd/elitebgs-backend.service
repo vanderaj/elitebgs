@@ -10,7 +10,7 @@
 Description=Elite BGS backend: REST API, Discord login and chart images
 Documentation=https://github.com/vanderaj/elitebgs/blob/master/docs/ops/deploy.md
 Wants=network-online.target
-After=network-online.target mongod.service redis-server.service
+After=network-online.target postgresql.service redis-server.service
 PartOf=elitebgs.target
 
 [Service]

@@ -30,7 +30,7 @@ if [ ! -x /usr/bin/node ]; then
     node=$(command -v node) || { echo "check.sh: needs node on PATH to verify the units" >&2; exit 1; }
     sed -i "s|/usr/bin/node|$node|g" "$work"/elitebgs-*.service
 fi
-# mongod and redis-server are only ordering hints: they needn't exist here
+# postgresql and redis-server are only ordering hints: they needn't exist here
 (cd "$work" && SYSTEMD_LOG_LEVEL=notice systemd-analyze verify --man=no ./elitebgs-*.service ./elitebgs.target)
 for unit in "$work"/elitebgs-*.service; do
     level=$(systemd-analyze security --offline=yes --no-pager --threshold=20 "$unit" | tail -n 1)
