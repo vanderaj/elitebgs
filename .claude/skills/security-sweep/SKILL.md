@@ -23,7 +23,7 @@ CodeQL and Dependabot run in GitHub Actions (set them up if they're missing).
 ## Project-specific checks
 
 - **Secrets:** nothing committed (see `secrets-config`). Check history for past `secrets.js` or `.env` commits. If any are found, the credentials must be rotated: tell the user.
-- **Code execution and SVG:** look for `eval`, `new Function`, `vm`, and template rendering of untrusted input. `backend/src/routes/chart_generator.ts` renders SVG that contains player-supplied names: check they stay escaped (`chart-generator.test.ts` has a hostile name), that `format=svg` responses keep their sandboxing `Content-Security-Policy` and `nosniff`, and that its self-calls are built from the local socket, never the Host header.
+- **Code execution and SVG:** look for `eval`, `new Function`, `vm`, and template rendering of untrusted input. `backend/src/routes/chart_generator.ts` renders SVG that contains player-supplied names: check they stay escaped (`chart-generator.test.ts` has a hostile name), that `format=svg` responses keep their sandboxing `Content-Security-Policy` and `nosniff`. It reads its data through the API's query functions in `backend/src/api/`, not over HTTP.
 - **SQL injection:** every query goes through Kysely with values as parameters. Look for `sql.raw`, `sql.ref`/`sql.id` or string-built SQL fed from `req.query`/`req.body`, for `LIKE` patterns built from user input without escaping `%`, `_` and `\` (`startsWith()` in `backend/src/data/pg.ts` does it), and for ids that skip `validIds()`. Request bodies must be validated to plain strings and numbers before they reach a data module.
 - **Auth and session:**
   - passport upgraded (session fixation), `req.session.regenerate` on login.

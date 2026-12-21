@@ -19,14 +19,18 @@
 // it with resvg. No export server.
 
 import * as echarts from 'echarts'
-import express, { type Request, type RequestHandler, type Response } from 'express'
+import express, { type RequestHandler, type Response } from 'express'
 
 import { BadRequestError, NotFoundError } from '@elitebgs/service'
 
 import * as charts from '../../../shared/charts/index.ts'
-import { FDevIDs } from '../fdevids.ts'
+import { listFactions } from '../api/factions.ts'
+import type { ApiQuery } from '../api/query.ts'
+import { listSystems } from '../api/systems.ts'
+import { listTicks } from '../api/ticks.ts'
 import { svgToPng } from '../modules/charts/png.ts'
-import { major as apiMajor, validateQuery } from '../modules/openapi/index.ts'
+import { labelFor, limitSeries } from '../modules/charts/series.ts'
+import { validateQuery } from '../modules/openapi/index.ts'
 
 // With no canvas, ECharts estimates text widths, and the font resvg draws with is wider than
 // its guess: long faction names spilled past the edge. Measure generously instead (0.6 em per
@@ -45,16 +49,10 @@ router.use('/factions', validateQuery('renderFactionChart'))
 router.use('/systems', validateQuery('renderSystemChart'))
 router.use('/tick', validateQuery('renderTickChart'))
 
-// The data comes from this site's own public API, so the images show exactly what the API
-// serves. The call goes back to this very server, on the local address and port the request
-// arrived on (never the Host header, which the client controls), and times out instead of
-// hanging the request.
-const API_TIMEOUT_MS = 15000
+// The data comes from the public API's own query functions (src/api), so the images show
+// exactly what the API serves.
 const WIDTH = 1200
 const PNG_SCALE = 2
-// A faction in 1,000+ systems would get a line or row for each: unreadable, and big enough to
-// break the renderer. Images show the systems (or factions) with the highest latest influence.
-export const MAX_SERIES = 50
 // Nothing within MAX_SERIES should come near this; it is a last guard for the renderer
 const MAX_HEIGHT = 6000
 
@@ -70,30 +68,16 @@ interface ChartQuery {
 /** A faction or system with its history, as the public API returns it. */
 type Entity = charts.SystemHistory & charts.FactionHistory & { name: string }
 
-/** The base URL of this server as seen from itself: the request's local socket address. */
-function selfUrl(req: Request): string {
-  const { localAddress = '127.0.0.1', localPort } = req.socket
-  const host = localAddress.includes(':') ? `[${localAddress}]` : localAddress
-  return `http://${host}:${String(localPort)}`
-}
-
-/** GET JSON from this site's API at `path` with query `qs` (undefined values skipped); throws on a non-2xx status. */
-async function getApi(req: Request, path: string, qs: Record<string, string | undefined> = {}): Promise<unknown> {
-  const target = new URL(`${selfUrl(req)}/api/ebgs/v${String(apiMajor)}${path}`)
-  for (const [key, value] of Object.entries(qs)) {
-    if (value !== undefined) target.searchParams.append(key, value)
-  }
-  const res = await fetch(target, { signal: AbortSignal.timeout(API_TIMEOUT_MS) })
-  if (!res.ok) {
-    throw new Error(`${String(res.status)} - ${await res.text()}`)
-  }
-  return res.json()
+/**
+ * What `list` answers for `qs`, in the JSON form the API sends (dates as ISO strings, undefined
+ * fields left out), which is what the chart builders take.
+ */
+async function fromApi(list: (q: ApiQuery) => Promise<unknown>, qs: ApiQuery): Promise<unknown> {
+  return JSON.parse(JSON.stringify(await list(qs))) as unknown
 }
 
 const themeFor = (query: ChartQuery) =>
   query.theme === 'dark' ? charts.chartTheme(true, '#121212') : charts.chartTheme(false, '#FFFFFF')
-
-const nameOf = (kind: string) => (value: string) => FDevIDs[kind]?.[value]?.name ?? value
 
 const TITLES = {
   influence: 'Influence',
@@ -111,31 +95,6 @@ const windowText = (timeMin?: string, timeMax?: string) =>
   timeMin !== undefined && timeMax !== undefined
     ? `${charts.formatUtc(Number(timeMin))} – ${charts.formatUtc(Number(timeMax))}`
     : undefined
-
-/** Display names for timeline values, shared with the chart data tests. */
-export function labelFor(chart: charts.TimelineKind): (value: string) => string {
-  return nameOf(chart === 'happiness' ? 'happiness' : 'state')
-}
-
-/** Keep the records of the MAX_SERIES keys (systems or factions) with the highest latest influence. */
-export function limitSeries<T extends { updated_at: string; influence: number; left?: boolean }>(
-  records: T[],
-  keyOf: (record: T) => string,
-): { records: T[]; total: number; shown: number } {
-  const latest = new Map<string, number>()
-  for (const record of [...records].sort((a, b) => Date.parse(a.updated_at) - Date.parse(b.updated_at))) {
-    latest.set(keyOf(record), record.left ? 0 : record.influence)
-  }
-  const total = latest.size
-  if (total <= MAX_SERIES) return { records, total, shown: total }
-  const keep = new Set(
-    [...latest]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, MAX_SERIES)
-      .map(([key]) => key),
-  )
-  return { records: records.filter((r) => keep.has(keyOf(r))), total, shown: MAX_SERIES }
-}
 
 /** Draw `option` and send it as SVG or PNG; `filename` is made safe for the header. */
 async function send(
@@ -173,12 +132,12 @@ async function send(
 }
 
 /** A faction's or system's history from the API, or 404 when there is none. */
-async function history(req: Request, kind: 'factions' | 'systems', query: ChartQuery): Promise<Entity> {
+async function history(kind: 'factions' | 'systems', query: ChartQuery): Promise<Entity> {
   const qs = { name: query.name, timeMin: query.timeMin, timeMax: query.timeMax }
   const page = (
     kind === 'factions'
-      ? await getApi(req, '/factions', qs)
-      : await getApi(req, '/systems', { ...qs, factionDetails: 'true', factionHistory: 'true' })
+      ? await fromApi(listFactions, qs)
+      : await fromApi(listSystems, { ...qs, factionDetails: 'true', factionHistory: 'true' })
   ) as { docs?: Entity[] }
   const doc = page.docs?.[0]
   if (!doc) {
@@ -198,7 +157,7 @@ const entityChart =
         return
       }
       const query = req.query as ChartQuery
-      const fetched = await history(req, kind, query)
+      const fetched = await history(kind, query)
       // Rows and lines are factions in a system's charts, systems in a faction's
       let doc: Entity
       let limited: { total: number; shown: number }
@@ -257,7 +216,7 @@ router.get('/systems/:chart', entityChart('systems'))
 router.get('/tick', async (req, res, next) => {
   try {
     const query = req.query as ChartQuery
-    const ticks = await getApi(req, '/ticks', { timeMin: query.timeMin, timeMax: query.timeMax })
+    const ticks = await fromApi(listTicks, { timeMin: query.timeMin, timeMax: query.timeMax })
     if (!Array.isArray(ticks) || ticks.length === 0) {
       throw new NotFoundError('No ticks in this time window')
     }
