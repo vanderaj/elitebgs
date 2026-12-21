@@ -1,0 +1,172 @@
+# Changelog
+
+Changes to the Elite BGS application, by release. The application follows [Semantic Versioning](https://semver.org) and its version is in every `package.json`.
+
+The public API has a version of its own (`info.version` in the OpenAPI document, sent in every response's `API-Version` header). Its changes are listed in detail in [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md); this file only summarises them.
+
+Each entry links the pull request that made the change. Entries are grouped by topic, then by service.
+
+## 9.0.0 (unreleased): the EDCD Edition
+
+The first release from [vanderaj/elitebgs](https://github.com/vanderaj/elitebgs), after the original project stopped being maintained. Nearly everything has been rebuilt: current Node and libraries, PostgreSQL instead of MongoDB, a new Vue 3 website, a documented public API, systemd deployment, and strict TypeScript throughout.
+
+### Highlights
+
+- **PostgreSQL** replaces MongoDB, with a tool that moves an existing site across and keeps every record's id ([#25](https://github.com/vanderaj/elitebgs/pull/25)).
+- **A new website** in Vue 3, Vuetify 4 and TypeScript, accessible to WCAG 2.2 AA in light and dark themes, with every page of the old site ported ([#9](https://github.com/vanderaj/elitebgs/pull/9)–[#13](https://github.com/vanderaj/elitebgs/pull/13), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
+- **API v6** with an OpenAPI 3.1 specification, request validation, rate limits and CORS ([#7](https://github.com/vanderaj/elitebgs/pull/7), [#8](https://github.com/vanderaj/elitebgs/pull/8)).
+- **Charts drawn with Apache ECharts** on the website and in chart images, instead of Highcharts and its export server ([#13](https://github.com/vanderaj/elitebgs/pull/13), [#14](https://github.com/vanderaj/elitebgs/pull/14)).
+- **Seeding from Spansh:** a new installation can be filled from Spansh's galaxy dump ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
+- **systemd and nginx** replace pm2 ([#15](https://github.com/vanderaj/elitebgs/pull/15), [#16](https://github.com/vanderaj/elitebgs/pull/16)).
+- **EDDB support is removed**, because EDDB has shut down ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
+
+### Security
+
+Details of these issues are deliberately left out.
+
+- An authorization flaw let a signed-in user reach administrator functions. It was reported privately to the original project ([#1](https://github.com/vanderaj/elitebgs/pull/1)).
+- Server secrets could end up in the website's JavaScript bundle. Only public `VUE_APP_*` settings reach the browser now, and CI fails a build that contains a server secret name. Installations that followed the old setup guide should rotate their credentials ([#1](https://github.com/vanderaj/elitebgs/pull/1)).
+- A page on another site could make changes to a signed-in user's account (cross-site request forgery). The session cookie is now `SameSite=Lax`, `httpOnly` and `Secure` over HTTPS, and the backend accepts only JSON bodies ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#12](https://github.com/vanderaj/elitebgs/pull/12)).
+- Account routes could be made to hang, crash or use excessive CPU with crafted input ([#1](https://github.com/vanderaj/elitebgs/pull/1)).
+- Client addresses could be spoofed through a forwarding header, defeating per-client limits. The backend now trusts only the configured proxy ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#2](https://github.com/vanderaj/elitebgs/pull/2)).
+- Logging in now starts a new session, which closes a session-fixation weakness ([#2](https://github.com/vanderaj/elitebgs/pull/2)).
+- Login, account, admin and API routes are rate limited per client ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#7](https://github.com/vanderaj/elitebgs/pull/7)).
+- The guild bot's endpoint accepted unauthenticated requests from any network. It now needs a shared secret, checks its input, is rate limited, listens on localhost only, and can't mention anyone in what it posts ([#5](https://github.com/vanderaj/elitebgs/pull/5)).
+- Crash reports could carry session cookies and secrets. All services now redact them, and the EDDN uploader id too ([#10](https://github.com/vanderaj/elitebgs/pull/10), [#36](https://github.com/vanderaj/elitebgs/pull/36)).
+- Banned accounts weren't actually restricted, and a deleted account's sessions stayed valid. Both are fixed ([#12](https://github.com/vanderaj/elitebgs/pull/12)).
+- A crafted request for a chart image could take the whole backend down. Image conversion now runs in a separate, limited process ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
+- The website loaded fonts and scripts from third-party CDNs without integrity checks. Everything is now bundled, and nginx sends a strict Content Security Policy and security headers ([#9](https://github.com/vanderaj/elitebgs/pull/9), [#15](https://github.com/vanderaj/elitebgs/pull/15)).
+- Every service and the development proxy listened on all network interfaces. They now listen on localhost unless configured otherwise ([#3](https://github.com/vanderaj/elitebgs/pull/3)–[#5](https://github.com/vanderaj/elitebgs/pull/5), [#15](https://github.com/vanderaj/elitebgs/pull/15), [#24](https://github.com/vanderaj/elitebgs/pull/24)).
+- Production error responses no longer include internal error messages ([#7](https://github.com/vanderaj/elitebgs/pull/7)).
+- A dependency fetched from a personal git fork is replaced by its npm release ([#1](https://github.com/vanderaj/elitebgs/pull/1)).
+- Dependencies are current, and `npm audit` reports no vulnerabilities. It blocks CI, alongside gitleaks and CodeQL ([#1](https://github.com/vanderaj/elitebgs/pull/1)–[#5](https://github.com/vanderaj/elitebgs/pull/5), [#17](https://github.com/vanderaj/elitebgs/pull/17), [#26](https://github.com/vanderaj/elitebgs/pull/26)).
+- A `SECURITY.md` describes supported versions and private vulnerability reporting ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
+
+### Resilience and operations
+
+- Services check their database and pending migrations at start-up. On failure they exit, so systemd retries; before, they logged the problem and carried on ([#34](https://github.com/vanderaj/elitebgs/pull/34)).
+- Services shut down cleanly on `SIGTERM`, which systemd sends: they stop taking work, finish what's in progress, then close their connections ([#34](https://github.com/vanderaj/elitebgs/pull/34)).
+- An unexpected error is logged, reported, and ends the process cleanly so systemd starts a fresh one ([#36](https://github.com/vanderaj/elitebgs/pull/36)).
+- Logs are structured JSON (pino), one line per event, with levels and context, and secrets redacted. The backend's access log records every request; before, it missed most of them ([#36](https://github.com/vanderaj/elitebgs/pull/36)).
+- Every service has a `GET /health` endpoint for monitoring and deploys ([#3](https://github.com/vanderaj/elitebgs/pull/3)–[#5](https://github.com/vanderaj/elitebgs/pull/5), [#15](https://github.com/vanderaj/elitebgs/pull/15)).
+- Redis is optional and off by default. If it goes down, requests carry on without the cache; before, they hung ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#2](https://github.com/vanderaj/elitebgs/pull/2), [#28](https://github.com/vanderaj/elitebgs/pull/28)).
+- Calls between services have timeouts ([#2](https://github.com/vanderaj/elitebgs/pull/2)).
+
+### Configuration
+
+- Settings come from the environment, checked at start-up; a missing setting is named, never its value. `secrets.js` is gone. systemd credentials are supported, and `.env.example` documents every variable ([#1](https://github.com/vanderaj/elitebgs/pull/1)).
+- `PUBLIC_URL` sets the site's address, which may include a path ([#14](https://github.com/vanderaj/elitebgs/pull/14), [#16](https://github.com/vanderaj/elitebgs/pull/16)).
+- New settings: `API_RATE_LIMIT`, `ACCOUNT_RATE_LIMIT`, `TRUST_PROXY`, `GUILD_BOT_SECRET`, `LOG_LEVEL`, `EDDN_RELAY`, `EDDN_CONCURRENCY` and `EDDN_QUEUE_LIMIT`.
+
+### Data storage
+
+- PostgreSQL replaces MongoDB. Each kind of data has a current-state table and an append-only history table. Records keep their 24-character ids, so links and API clients keep working. `tools/mongo-to-postgres` moves an existing site ([#25](https://github.com/vanderaj/elitebgs/pull/25)).
+- Filtered queries run in under a second without a cache; one example went from 7.5 s to 0.3 s ([#25](https://github.com/vanderaj/elitebgs/pull/25)).
+- Faction history no longer repeats each faction's whole system list, which had made up 99% of stored history. When a faction leaves a system, a `left` entry is written instead ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
+- Faction, system and station names and ids are unique, so messages arriving at the same time can't create duplicates ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
+
+### API
+
+See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
+
+- **v6** at `/api/ebgs/v6`, described by an OpenAPI 3.1 document. Swagger UI is at `/api/ebgs/v6/docs`, and `/api/ebgs/v5` answers `410 Gone` ([#7](https://github.com/vanderaj/elitebgs/pull/7), [#8](https://github.com/vanderaj/elitebgs/pull/8)).
+- Query strings are validated: a bad parameter gets a `400` naming it, instead of a `500` or being ignored ([#7](https://github.com/vanderaj/elitebgs/pull/7)).
+- Many filter bugs are fixed, for example influence and state filters that overwrote each other, and filters that never matched ([#7](https://github.com/vanderaj/elitebgs/pull/7)).
+- The tick list filters on the tick's time, not when it was recorded ([#10](https://github.com/vanderaj/elitebgs/pull/10)).
+- History lists are capped at 10,000 entries, come oldest first, and no longer carry faction system lists or the internal `__v` field ([#14](https://github.com/vanderaj/elitebgs/pull/14), [#23](https://github.com/vanderaj/elitebgs/pull/23), [#25](https://github.com/vanderaj/elitebgs/pull/25)).
+- Chart images are drawn with ECharts, as PNG or SVG (`format=svg`) ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
+- The `eddbId` parameter is removed ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
+
+### Website (frontend)
+
+- Rewritten in Vue 3, Vite, Vuetify 4, Pinia and strict TypeScript, with an API client generated from the OpenAPI document ([#9](https://github.com/vanderaj/elitebgs/pull/9)).
+- Ported pages:
+  - About, Guide, legal pages, API overview and Tick ([#10](https://github.com/vanderaj/elitebgs/pull/10));
+  - system, faction and station search and detail pages ([#11](https://github.com/vanderaj/elitebgs/pull/11));
+  - the home dashboard, profile and admin pages ([#12](https://github.com/vanderaj/elitebgs/pull/12)).
+- History charts on system, faction and home pages, each with a data table as a text alternative ([#13](https://github.com/vanderaj/elitebgs/pull/13)).
+- Accessible to WCAG 2.2 AA in both themes: contrast-checked palettes, keyboard navigation, a skip link, focus handling and reduced motion. Checked by automated tests on every route ([#9](https://github.com/vanderaj/elitebgs/pull/9)–[#13](https://github.com/vanderaj/elitebgs/pull/13)).
+- The About and legal pages are rewritten in the third person, without personal details, and the privacy policy describes what the site actually stores ([#10](https://github.com/vanderaj/elitebgs/pull/10)).
+- Law & Disorder names: anarchy factions show as Criminal, and the new security levels and station types are named ([#11](https://github.com/vanderaj/elitebgs/pull/11), [#14](https://github.com/vanderaj/elitebgs/pull/14)).
+- The site can be served under a path of a shared domain ([#16](https://github.com/vanderaj/elitebgs/pull/16)).
+- Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
+
+### backend
+
+- Express 5, current libraries, Node 26 ([#2](https://github.com/vanderaj/elitebgs/pull/2)).
+- All database access goes through data modules, so routes never query directly ([#21](https://github.com/vanderaj/elitebgs/pull/21)).
+- Chart images come from the same chart code as the website, rendered on the server ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
+- One error handler, with shared error types for bad requests, missing data and busy resources ([#36](https://github.com/vanderaj/elitebgs/pull/36)).
+- Users can delete their own accounts again; deleting an account signs it out everywhere ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#12](https://github.com/vanderaj/elitebgs/pull/12)).
+- Discord login setup is documented, including making the first administrator ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
+
+### eddn_listener
+
+- Current libraries, Node 26 and zeromq 6 ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
+- Writes for each message happen in one transaction. Before, a failure could leave a record without its history ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#25](https://github.com/vanderaj/elitebgs/pull/25)).
+- Message filtering:
+  - minimum software versions now apply to every message type ([#3](https://github.com/vanderaj/elitebgs/pull/3));
+  - Legacy galaxy messages are dropped ([#3](https://github.com/vanderaj/elitebgs/pull/3));
+  - systems with no BGS, such as prison megaship systems, are rejected ([#8](https://github.com/vanderaj/elitebgs/pull/8));
+  - every message is checked against a schema of the fields used ([#20](https://github.com/vanderaj/elitebgs/pull/20)).
+- Expected rejections are counted and shown on `/health` instead of being reported as errors ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
+- The watchdog reconnects after five minutes without messages ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
+- Faction presences are updated only from accepted system messages, one system at a time. This made a Spansh import about five times faster and ended write conflicts on large factions ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
+- Fixed:
+  - station renames weren't recorded;
+  - a missing happiness value broke a system update;
+  - unparseable timestamps were accepted ([#20](https://github.com/vanderaj/elitebgs/pull/20)).
+- Messages are processed through a bounded queue: a set number at once, a set number waiting, and the rest dropped and counted, so a burst can't exhaust memory or the database pool ([#37](https://github.com/vanderaj/elitebgs/pull/37)).
+- `npm run import:spansh` seeds a database from Spansh's galaxy dump through the same code path as live messages ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
+
+### tick_listener
+
+- Records ticks again: tick.edcd.io moved to Socket.IO 4, which the old client couldn't talk to ([#4](https://github.com/vanderaj/elitebgs/pull/4)).
+- Fetches missed ticks after every reconnection, and the full history on an empty database ([#4](https://github.com/vanderaj/elitebgs/pull/4)).
+- Checks tick values, and saves each tick once ([#4](https://github.com/vanderaj/elitebgs/pull/4)).
+- The unreliable in-house tick detector is removed: tick.edcd.io is the only tick source ([#1](https://github.com/vanderaj/elitebgs/pull/1)).
+
+### guild_bot
+
+- discord.js 14 ([#5](https://github.com/vanderaj/elitebgs/pull/5)).
+- Acts only in the configured server, and survives missing settings or channels ([#5](https://github.com/vanderaj/elitebgs/pull/5)).
+- Finishes handling a member who is joining before it shuts down ([#34](https://github.com/vanderaj/elitebgs/pull/34)).
+
+### Deployment
+
+- systemd units for each service, hardened and given secrets through systemd credentials; pm2 is removed ([#15](https://github.com/vanderaj/elitebgs/pull/15)).
+- nginx serves the website and proxies the backend, with TLS, rate limits, security headers and a Content Security Policy. The frontend's Express server is removed ([#15](https://github.com/vanderaj/elitebgs/pull/15)).
+- Scripts to install a host, build a release, deploy with a health check and automatic rollback, and roll back by hand ([#15](https://github.com/vanderaj/elitebgs/pull/15)).
+- Serving under a path of another site's domain, and rules for ModSecurity with the OWASP Core Rule Set ([#16](https://github.com/vanderaj/elitebgs/pull/16)).
+- Docs cover install, PostgreSQL setup and sharing a server, backups, disk space, seeding and migrating from MongoDB ([#15](https://github.com/vanderaj/elitebgs/pull/15), [#16](https://github.com/vanderaj/elitebgs/pull/16), [#25](https://github.com/vanderaj/elitebgs/pull/25)).
+
+### Architecture
+
+- npm workspaces with one lockfile. Shared packages: `@elitebgs/db` for the schema, migrations, connections and transactions ([#25](https://github.com/vanderaj/elitebgs/pull/25)), and `@elitebgs/service` for configuration, logging, errors, HTTP and the start-up and shutdown lifecycle ([#34](https://github.com/vanderaj/elitebgs/pull/34), [#36](https://github.com/vanderaj/elitebgs/pull/36)).
+- Charts live in one module shared by the website and the backend ([#13](https://github.com/vanderaj/elitebgs/pull/13)).
+- The phase 3 architecture plan is in `docs/design/architecture.md` ([#33](https://github.com/vanderaj/elitebgs/pull/33)).
+
+### Development
+
+- Every service is strict TypeScript, run directly by Node 26 with no build step ([#18](https://github.com/vanderaj/elitebgs/pull/18)–[#20](https://github.com/vanderaj/elitebgs/pull/20), [#22](https://github.com/vanderaj/elitebgs/pull/22), [#24](https://github.com/vanderaj/elitebgs/pull/24)), with stricter lint rules ([#27](https://github.com/vanderaj/elitebgs/pull/27)).
+- One Prettier format for the whole repository ([#18](https://github.com/vanderaj/elitebgs/pull/18)).
+- A local stack in containers (`dev/compose.yaml`), and a development proxy at `localhost:3010` in TypeScript ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#24](https://github.com/vanderaj/elitebgs/pull/24)). Supported server and runtime versions are recorded in `docs/ops/versions.md` ([#6](https://github.com/vanderaj/elitebgs/pull/6)).
+- Tests against a real database:
+  - API snapshots checked against the OpenAPI document;
+  - a replay of real EDDN data that must reproduce the fixtures exactly;
+  - process tests for start-up and shutdown;
+  - accessibility tests with Playwright and axe ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#3](https://github.com/vanderaj/elitebgs/pull/3), [#9](https://github.com/vanderaj/elitebgs/pull/9), [#34](https://github.com/vanderaj/elitebgs/pull/34)).
+- CI runs lint, type checks, every test suite, the OpenAPI check, deployment config checks, `npm audit`, gitleaks and CodeQL ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#23](https://github.com/vanderaj/elitebgs/pull/23)).
+- Project skills and `CLAUDE.md` describe the workflows ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#27](https://github.com/vanderaj/elitebgs/pull/27), [#35](https://github.com/vanderaj/elitebgs/pull/35)).
+- `CHANGELOG.md` (this file).
+
+## 8.1.1 (2024-09-07)
+
+The original project's last release.
+
+- eddn_listener: a message with an old game version no longer crashes the listener.
+- eddn_listener: handles a faction history entry being added when the faction's record wasn't updated.
+
+## 8.1.0 (2023-03-27)
+
+The baseline this changelog starts from. For earlier changes, see the [original repository](https://github.com/elite-kode/elitebgs).
