@@ -43,13 +43,28 @@
       </v-col>
     </v-row>
     <p role="status" class="text-body-medium mb-2">{{ status }}</p>
+    <v-btn
+      v-if="history && !only && recordCount > 0"
+      variant="text"
+      color="primary"
+      :prepend-icon="mdiDownload"
+      class="mb-2"
+      @click="downloadCsv"
+    >
+      Download every change (CSV)
+    </v-btn>
     <template v-if="history && !only">
       <v-tabs v-model="tab" show-arrows color="primary">
         <v-tab v-for="chart in charts" :key="chart.key" :value="chart.key">{{ chart.title }}</v-tab>
       </v-tabs>
       <v-tabs-window v-model="tab">
         <v-tabs-window-item v-for="chart in charts" :key="chart.key" :value="chart.key">
-          <history-chart :chart="chart" />
+          <history-chart :chart="chart">
+            <template v-if="chart.key === 'influence'" #table>
+              <influence-tables v-if="systemTable" :system="systemTable" />
+              <influence-tables v-else-if="factionSummary" :faction="factionSummary" />
+            </template>
+          </history-chart>
         </v-tabs-window-item>
       </v-tabs-window>
     </template>
@@ -59,25 +74,33 @@
 
 <script setup lang="ts">
 import {
+  factionCsvRecords,
   factionInfluence,
+  factionTickSummary,
   factionTimeline,
   type FactionHistory,
   formatUtc,
+  historyCsv,
   influenceOption,
   type Line,
+  systemCsvRecords,
   systemInfluence,
+  systemTickTable,
   systemTimeline,
   type SystemHistory,
   type Timeline,
   type TimelineKind,
+  tickSpans,
   timelineHeight,
   timelineOption,
 } from '@charts'
+import { mdiDownload } from '@mdi/js'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useTheme } from 'vuetify'
-import { fetchFactionHistory, fetchSystemHistory } from '@/api/entities'
+import { fetchFactionHistory, fetchSystemHistory, fetchTickTimes } from '@/api/entities'
 import { chartTheme } from '@/components/charts/chartTheme'
 import HistoryChart, { type ChartView } from '@/components/charts/HistoryChart.vue'
+import InfluenceTables from '@/components/charts/InfluenceTables.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatInfluence } from '@/utils/bgs'
@@ -88,6 +111,7 @@ const {
   id,
   heading = 'History',
   headingTag = 'h2',
+  name = undefined,
   only = undefined,
   initialDays = 10,
 } = defineProps<{
@@ -95,6 +119,8 @@ const {
   id: string
   heading?: string
   headingTag?: 'h2' | 'h3'
+  // The system's or faction's name, for the CSV file's name
+  name?: string
   // Only the influence chart (the home page's panels)
   only?: 'influence'
   // The period shown at first; read once, when the charts open
@@ -125,6 +151,8 @@ function windowOf(): { timeMin: number; timeMax: number; live: boolean } {
 }
 
 const history = shallowRef<SystemHistory | FactionHistory | null>(null)
+// The ticks from a little before the window to its end: the first span starts at the tick before it
+const tickTimes = shallowRef<number[]>([])
 const loading = ref(false)
 // 'too-long': the API refused the window (more history than it returns at once)
 const failed = ref<false | 'error' | 'too-long'>(false)
@@ -140,9 +168,13 @@ watch(
     const range = windowOf()
     try {
       const window = { timeMin: range.timeMin, timeMax: range.timeMax, signal }
+      // Without ticks the tables still work, as one span: never fail the history for them
+      const ticks = fetchTickTimes({ ...window, timeMin: range.timeMin - 2 * DAY }).catch(() => [])
       const found = kind === 'systems' ? await fetchSystemHistory(id, window) : await fetchFactionHistory(id, window)
+      const times = await ticks
       if (signal.aborted) return
       history.value = found
+      tickTimes.value = times
       shown.value = range
       failed.value = false
     } catch (err) {
@@ -166,10 +198,61 @@ const status = computed(() => {
     return 'There is too much history in that period to show at once. Choose a shorter one.'
   if (failed.value) return 'Could not load the history. Try again later.'
   if (loading.value) return 'Loading the history…'
-  return period.value === 'custom'
-    ? `From ${formatUtc(shown.value.timeMin)} to ${formatUtc(shown.value.timeMax)}.`
-    : `The last ${String(period.value)} days, to ${formatUtc(shown.value.timeMax)}.`
+  const window =
+    period.value === 'custom'
+      ? `From ${formatUtc(shown.value.timeMin)} to ${formatUtc(shown.value.timeMax)}.`
+      : `The last ${String(period.value)} days, to ${formatUtc(shown.value.timeMax)}.`
+  // Say so when the records start well into the period, so a short line isn't read as all there is
+  const first = firstRecord.value
+  return first !== undefined && first - shown.value.timeMin > DAY / 2
+    ? `${window} The first record in this period is from ${formatUtc(first)}.`
+    : window
 })
+
+function recordsOf(h: SystemHistory | FactionHistory): { updated_at: string }[] {
+  return kind === 'systems' ? ((h as SystemHistory).faction_history ?? []) : ((h as FactionHistory).history ?? [])
+}
+
+const recordCount = computed(() => (history.value ? recordsOf(history.value).length : 0))
+
+const firstRecord = computed(() => {
+  const times = history.value ? recordsOf(history.value).map((r) => Date.parse(r.updated_at)) : []
+  return times.length ? Math.min(...times) : undefined
+})
+
+const spans = computed(() => tickSpans(tickTimes.value, shown.value.timeMin, shown.value.timeMax))
+const systemTable = computed(() =>
+  kind === 'systems' && history.value ? systemTickTable(history.value, spans.value) : undefined,
+)
+const factionSummary = computed(() =>
+  kind === 'factions' && history.value ? factionTickSummary(history.value as FactionHistory, spans.value) : undefined,
+)
+
+function downloadCsv() {
+  const h = history.value
+  if (!h) return
+  const records = kind === 'systems' ? systemCsvRecords(h) : factionCsvRecords(h as FactionHistory)
+  const csv = historyCsv(records, {
+    rowTitle: kind === 'systems' ? 'Faction' : 'System',
+    label: (state) => names.name('state', state),
+  })
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = csvFilename()
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
+/** "lave-influence-2026-12-12-to-2026-12-21.csv": the name reduced to safe characters */
+function csvFilename(): string {
+  const base = (name ?? kind.slice(0, -1))
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, '-')
+    .replaceAll(/^-|-$/g, '')
+  const dates = `${toDateInput(shown.value.timeMin)}-to-${toDateInput(shown.value.timeMax)}`
+  return `${base || kind.slice(0, -1)}-influence-${dates}.csv`
+}
 
 function reducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -180,6 +263,7 @@ function narrow() {
 const options = computed(() => ({
   theme: chartTheme(vuetifyTheme.current.value.dark, 'transparent'),
   animation: !reducedMotion(),
+  window: { min: shown.value.timeMin, max: shown.value.timeMax },
 }))
 
 const rowNoun = computed(() => (kind === 'systems' ? 'Faction' : 'System'))

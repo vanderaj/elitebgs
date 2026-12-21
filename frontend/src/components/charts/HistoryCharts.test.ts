@@ -20,12 +20,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
+import { useGameNamesStore } from '@/stores/gameNames'
 import HistoryCharts from './HistoryCharts.vue'
 
 // The history fetchers, stubbed: each test says what they answer, and the windows asked for are kept
 const api = vi.hoisted(() => ({
   answer: (): Promise<unknown> => Promise.resolve(null),
   windows: [] as [number, number][],
+  ticks: (): Promise<number[]> => Promise.resolve([]),
+  tickWindows: [] as [number, number][],
 }))
 vi.mock('@/api/entities', () => ({
   fetchSystemHistory: (_id: string, { timeMin, timeMax }: { timeMin: number; timeMax: number }) => {
@@ -33,6 +36,10 @@ vi.mock('@/api/entities', () => ({
     return api.answer()
   },
   fetchFactionHistory: () => api.answer(),
+  fetchTickTimes: ({ timeMin, timeMax }: { timeMin: number; timeMax: number }) => {
+    api.tickWindows.push([timeMin, timeMax])
+    return api.ticks()
+  },
 }))
 
 const NOW = Date.parse('2026-12-21T12:00:00Z')
@@ -70,7 +77,9 @@ describe('HistoryCharts', () => {
   beforeEach(() => {
     vi.useFakeTimers({ now: NOW, toFake: ['Date'] })
     api.windows.length = 0
+    api.tickWindows.length = 0
     api.answer = () => Promise.resolve(HISTORY)
+    api.ticks = () => Promise.resolve([])
   })
   afterEach(() => {
     vi.useRealTimers()
@@ -81,7 +90,12 @@ describe('HistoryCharts', () => {
     const wrapper = mountCharts()
     await flushPromises()
     expect(api.windows).toEqual([[NOW - 10 * DAY, NOW]])
-    expect(wrapper.get('[role="status"]').text()).toBe('The last 10 days, to 21 Dec 2026, 12:00 UTC.')
+    // Ticks from two days earlier, for the tick before the window
+    expect(api.tickWindows).toEqual([[NOW - 12 * DAY, NOW]])
+    // The record starts on 15 Dec, well into the window: the status says so
+    expect(wrapper.get('[role="status"]').text()).toBe(
+      'The last 10 days, to 21 Dec 2026, 12:00 UTC. The first record in this period is from 15 Dec 2026, 10:00 UTC.',
+    )
     expect((await stateRows(wrapper))[0]!.to).toBe('Now')
   })
 
@@ -94,7 +108,7 @@ describe('HistoryCharts', () => {
     await to!.setValue('2026-12-18')
     await flushPromises()
     expect(api.windows.at(-1)).toEqual([Date.parse('2026-12-10T00:00:00Z'), Date.parse('2026-12-19T00:00:00Z') - 1])
-    expect(wrapper.get('[role="status"]').text()).toBe('From 10 Dec 2026, 00:00 UTC to 18 Dec 2026, 23:59 UTC.')
+    expect(wrapper.get('[role="status"]').text()).toMatch(/^From 10 Dec 2026, 00:00 UTC to 18 Dec 2026, 23:59 UTC\./)
     expect((await stateRows(wrapper))[0]!.to).toBe('18 Dec 2026, 23:59 UTC')
   })
 
@@ -105,5 +119,45 @@ describe('HistoryCharts', () => {
     expect(wrapper.get('[role="status"]').text()).toBe(
       'There is too much history in that period to show at once. Choose a shorter one.',
     )
+  })
+
+  it('still shows the history when the ticks cannot be loaded', async () => {
+    api.ticks = () => Promise.reject(new Error('ticks: 500'))
+    const wrapper = mountCharts()
+    await flushPromises()
+    expect(wrapper.get('[role="status"]').text()).toMatch(/^The last 10 days/)
+    expect((await stateRows(wrapper))[0]!.to).toBe('Now')
+  })
+
+  it('downloads every change as CSV, named after the system and the dates', async () => {
+    const created: Blob[] = []
+    const createObjectURL = vi.fn((blob: Blob) => {
+      created.push(blob)
+      return 'blob:csv'
+    })
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }))
+    let filename = ''
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      filename = this.download
+    })
+    const wrapper = mount(HistoryCharts, {
+      props: { kind: 'systems', id: 's1', name: 'Lave' },
+      attachTo: document.body,
+      global: {
+        plugins: [createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })],
+        stubs: { HistoryChart: true },
+      },
+    })
+    await flushPromises()
+    vi.mocked(useGameNamesStore().name).mockImplementation((_kind, value) =>
+      value === 'boom' ? 'Boom' : (value ?? ''),
+    )
+    const button = wrapper.findAll('button').find((b) => b.text() === 'Download every change (CSV)')
+    await button!.trigger('click')
+    expect(filename).toBe('lave-influence-2026-12-11-to-2026-12-21.csv')
+    const text = await created[0]!.text()
+    expect(text.split('\r\n')[1]).toBe('2026-12-15T10:00:00Z,Mother Gaia,50,,Boom,,,,')
+    click.mockRestore()
+    vi.unstubAllGlobals()
   })
 })

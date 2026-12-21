@@ -16,5 +16,6 @@
 
 export * from './options.ts'
 export * from './series.ts'
+export * from './tables.ts'
 export * from './theme.ts'
 export type * from './types.ts'

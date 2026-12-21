@@ -42,7 +42,7 @@
       <state-key v-model="kinds" class="mt-4" />
       <presence-table :rows="rows" :filter="filter" :kinds="kinds" link-to="faction" class="mt-2" />
 
-      <history-charts :id="systemId" kind="systems" class="mt-8" />
+      <history-charts :id="systemId" kind="systems" :name="system.name" class="mt-8" />
 
       <expansion-targets :system-id="systemId" class="mt-8" />
 

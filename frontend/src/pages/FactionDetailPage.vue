@@ -42,7 +42,7 @@
       <state-key v-model="kinds" class="mt-4" />
       <presence-table :rows="rows" :filter="filter" :kinds="kinds" link-to="system" show-tick-change class="mt-2" />
 
-      <history-charts :id="factionId" kind="factions" class="mt-8" />
+      <history-charts :id="factionId" kind="factions" :name="faction.name" class="mt-8" />
 
       <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
       <p v-if="!conflicts.length">Not in a conflict anywhere.</p>
