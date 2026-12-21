@@ -18,7 +18,16 @@
 
 import { sql } from 'kysely'
 
-import { json, normalizeId, type Access, type MonitoredItem, type UserRow } from '@elitebgs/db'
+import {
+  json,
+  type Access,
+  type FactionId,
+  type MonitoredItem,
+  type StationId,
+  type SystemId,
+  type UserId,
+  type UserRow,
+} from '@elitebgs/db'
 
 import { db } from '../db.ts'
 import { startsWith } from './pg.ts'
@@ -87,9 +96,9 @@ const USERS_PER_PAGE = 10
  * One page of users for the admin page: by record id, or by a prefix of the username or
  * Discord id (case-insensitive).
  */
-export async function listUsersPage(filter: { id?: string; beginsWith?: string }, page: number): Promise<UsersPage> {
+export async function listUsersPage(filter: { id?: UserId; beginsWith?: string }, page: number): Promise<UsersPage> {
   let query = db.selectFrom('users')
-  if (filter.id) query = query.where('_id', '=', normalizeId(filter.id))
+  if (filter.id) query = query.where('_id', '=', filter.id)
   if (filter.beginsWith) {
     const prefix = startsWith(filter.beginsWith.toLowerCase())
     query = query.where((eb) => eb.or([eb(eb.fn('lower', ['username']), 'like', prefix), eb('id', 'like', prefix)]))
@@ -111,9 +120,9 @@ export interface UserFields {
   discriminator?: string
   avatar?: string
   access?: Access
-  factions?: MonitoredItem[]
-  systems?: MonitoredItem[]
-  stations?: MonitoredItem[]
+  factions?: MonitoredItem<FactionId>[]
+  systems?: MonitoredItem<SystemId>[]
+  stations?: MonitoredItem<StationId>[]
 }
 
 const USER_FIELDS = [
@@ -130,7 +139,7 @@ const USER_FIELDS = [
  * Set fields of a user record, and clear others (the admin page's edit). A cleared list is
  * empty, a cleared access level NORMAL, a cleared text field null.
  */
-export async function updateUserFields(userId: string, set: UserFields, unset: (keyof UserFields)[]): Promise<void> {
+export async function updateUserFields(userId: UserId, set: UserFields, unset: (keyof UserFields)[]): Promise<void> {
   // Column names come only from this list, never from the caller's keys
   const values: Record<string, unknown> = {}
   for (const field of USER_FIELDS) {
@@ -140,14 +149,14 @@ export async function updateUserFields(userId: string, set: UserFields, unset: (
       values[field] = isList ? json(set[field]) : set[field]
   }
   if (Object.keys(values).length === 0) return
-  await db.updateTable('users').set(values).where('_id', '=', normalizeId(userId)).execute()
+  await db.updateTable('users').set(values).where('_id', '=', userId).execute()
 }
 
 /** Add factions or systems to what a user monitors (those already there are left alone). */
 export async function addMonitored(
-  userId: string,
+  userId: UserId,
   list: 'factions' | 'systems',
-  items: MonitoredItem[],
+  items: MonitoredItem<FactionId | SystemId>[],
 ): Promise<void> {
   if (items.length === 0) return
   const column = sql.ref(list)
@@ -162,19 +171,23 @@ export async function addMonitored(
 }
 
 /** Stop a user monitoring a faction or system (by the faction's or system's id). */
-export async function removeMonitored(userId: string, list: 'factions' | 'systems', id: string): Promise<void> {
+export async function removeMonitored(
+  userId: UserId,
+  list: 'factions' | 'systems',
+  id: FactionId | SystemId,
+): Promise<void> {
   const column = sql.ref(list)
   await db
     .updateTable('users')
     .set({
       [list]: sql`coalesce((select jsonb_agg(item) from jsonb_array_elements(${column}) as item
-                             where item->>'id' <> ${id.toLowerCase()}), '[]'::jsonb)`,
+                             where item->>'id' <> ${id}), '[]'::jsonb)`,
     })
     .where('_id', '=', userId)
     .execute()
 }
 
 /** Delete a user record; returns it, or null when there was none. */
-export async function deleteUser(userId: string): Promise<UserRecord | null> {
-  return (await db.deleteFrom('users').where('_id', '=', normalizeId(userId)).returningAll().executeTakeFirst()) ?? null
+export async function deleteUser(userId: UserId): Promise<UserRecord | null> {
+  return (await db.deleteFrom('users').where('_id', '=', userId).returningAll().executeTakeFirst()) ?? null
 }

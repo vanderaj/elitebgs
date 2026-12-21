@@ -19,7 +19,7 @@
 
 import { sql, type Expression, type SqlBool } from 'kysely'
 
-import { isObjectId, normalizeId } from '@elitebgs/db'
+import { toId, type RecordId } from '@elitebgs/db'
 
 import { MAX_HISTORY } from '../modules/utilities/history_limit.ts'
 
@@ -117,9 +117,9 @@ export function startsWith(prefix: string): string {
   return `${prefix.replace(/[\\%_]/g, '\\$&')}%`
 }
 
-/** Ids from a request in the stored form, leaving out any that can't name a record. */
-export function validIds(ids: string[]): string[] {
-  return ids.filter(isObjectId).map(normalizeId)
+/** Ids from a request as record ids of the kind `TId`, leaving out any that can't name a record. */
+export function validIds<TId extends RecordId>(ids: string[]): TId[] {
+  return ids.flatMap((id) => toId<TId>(id) ?? [])
 }
 
 /** Never true: a filter on ids none of which can exist (an invalid id can't be a query value). */

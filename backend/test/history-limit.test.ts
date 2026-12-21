@@ -22,14 +22,14 @@ import type { Insertable } from 'kysely'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
-import type { Database } from '@elitebgs/db'
+import type { Database, FactionId, SystemId } from '@elitebgs/db'
 
 import { MAX_HISTORY } from '../src/modules/utilities/history_limit.ts'
 import { type TestContext, startApp, stopApp } from './helpers/app.ts'
 
 let ctx: TestContext
-let faction: { _id: string; name: string }
-let presence: { system_id: string; system_name: string | null; system_name_lower: string | null }
+let faction: { _id: FactionId; name: string }
+let presence: { system_id: SystemId; system_name: string | null; system_name_lower: string | null }
 
 beforeAll(async () => {
   ctx = await startApp()

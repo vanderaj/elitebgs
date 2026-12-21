@@ -18,7 +18,7 @@
 
 import { sql, type ExpressionBuilder, type Expression, type SqlBool } from 'kysely'
 
-import { isObjectId, normalizeId, type Database } from '@elitebgs/db'
+import { toId, type Database, type FactionId, type SystemId } from '@elitebgs/db'
 
 import { db } from '../db.ts'
 import {
@@ -78,7 +78,7 @@ function factionConditions(filter: FactionFilter) {
   return (eb: ExpressionBuilder<Database, 'factions'>) => {
     const and: Expression<SqlBool>[] = []
     if (filter.ids) {
-      const ids = validIds(filter.ids)
+      const ids = validIds<FactionId>(filter.ids)
       and.push(ids.length > 0 ? eb('factions._id', 'in', ids) : matchNothing)
     }
     // A prefix replaces the exact names (as it always has)
@@ -95,7 +95,7 @@ function factionConditions(filter: FactionFilter) {
       and.push(eb.exists(presence.where('p.system_name_lower', 'in', systems)))
     }
     if (filter.systemIds) {
-      const systemIds = validIds(filter.systemIds)
+      const systemIds = validIds<SystemId>(filter.systemIds)
       and.push(systemIds.length > 0 ? eb.exists(presence.where('p.system_id', 'in', systemIds)) : matchNothing)
     }
     // The state and influence filters must all hold in one system
@@ -112,14 +112,14 @@ function factionConditions(filter: FactionFilter) {
 
 /** History rows for these factions, as the API returns them (without faction_id), by faction. */
 async function factionHistory(
-  factionIds: string[],
+  factionIds: FactionId[],
   history: HistoryWindow,
   historySystems: FactionPageOptions['historySystems'],
 ): Promise<Map<string, ApiDoc[]>> {
   const systemCondition = (eb: ExpressionBuilder<Database, 'faction_history'>) => {
     if (!historySystems) return eb.lit(true)
     if ('names' in historySystems) return eb('system_lower', 'in', historySystems.names)
-    const ids = validIds(historySystems.ids)
+    const ids = validIds<SystemId>(historySystems.ids)
     return ids.length > 0 ? eb('faction_history.system_id', 'in', ids) : matchNothing
   }
   let rows: (Record<string, unknown> & { faction_id: string })[]
@@ -251,19 +251,20 @@ export async function findFactionsPage(
 }
 
 /** A faction's or system's id and name. */
-export interface NamedRecord {
-  _id: string
+export interface NamedRecord<TId extends FactionId | SystemId = FactionId | SystemId> {
+  _id: TId
   name: string
   name_lower: string
 }
 
 /** A faction's id and name, or null when there is none with that id. */
-export async function findFactionName(id: string): Promise<NamedRecord | null> {
-  if (!isObjectId(id)) return null
+export async function findFactionName(id: string): Promise<NamedRecord<FactionId> | null> {
+  const factionId = toId<FactionId>(id)
+  if (factionId === null) return null
   const faction = await db
     .selectFrom('factions')
     .select(['_id', 'name', 'name_lower'])
-    .where('_id', '=', normalizeId(id))
+    .where('_id', '=', factionId)
     .executeTakeFirst()
   return faction ?? null
 }

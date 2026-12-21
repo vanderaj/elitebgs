@@ -25,4 +25,4 @@ export { assertMigrated, migrate, migrationNames, pendingMigrations, MIGRATIONS_
 export * from './schema.ts'
 export { listTicks, listTickTimes, saveTicks, type Tick } from './ticks.ts'
 export { inTransaction, queryRunner } from './transactions.ts'
-export { isObjectId, isRetryable, isUniqueViolation, json, normalizeId, OBJECT_ID } from './values.ts'
+export { isObjectId, isRetryable, isUniqueViolation, json, normalizeId, OBJECT_ID, toId } from './values.ts'

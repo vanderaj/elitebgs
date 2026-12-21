@@ -17,7 +17,7 @@
 import express, { type RequestHandler } from 'express'
 import lodash from 'lodash'
 
-import { isObjectId } from '@elitebgs/db'
+import { isObjectId, toId, type UserId } from '@elitebgs/db'
 
 import { ACCESS, listUsersPage, updateUserFields, type UserFields } from '../data/users.ts'
 
@@ -44,7 +44,8 @@ router.get('/users', requireAdmin, async (req, res, next) => {
   try {
     const { id, beginsWith } = req.query
     // Each parameter must be a single string: a repeated one arrives as an array
-    if (id !== undefined && (typeof id !== 'string' || !/^[a-f0-9]{24}$/i.test(id))) {
+    const userId = typeof id === 'string' ? toId<UserId>(id) : null
+    if (id !== undefined && userId === null) {
       res.status(400).json({ message: 'id must be a user id' })
       return
     }
@@ -58,7 +59,7 @@ router.get('/users', requireAdmin, async (req, res, next) => {
       return
     }
     const result = await listUsersPage(
-      { ...(id === undefined ? {} : { id }), ...(beginsWith === undefined ? {} : { beginsWith }) },
+      { ...(userId === null ? {} : { id: userId }), ...(beginsWith === undefined ? {} : { beginsWith }) },
       page ? Number(page) : 1,
     )
     res.status(200).json(result)
@@ -94,7 +95,8 @@ function validateUser(user: Record<string, unknown>): boolean {
 router.put('/users', requireAdmin, async (req, res, next) => {
   try {
     const body = (req.body ?? {}) as Record<string, unknown>
-    if (typeof body._id !== 'string' || !/^[a-f0-9]{24}$/i.test(body._id) || !validateUser(body)) {
+    const userId = typeof body._id === 'string' ? toId<UserId>(body._id) : null
+    if (userId === null || !validateUser(body)) {
       res.send(false)
       return
     }
@@ -119,7 +121,7 @@ router.put('/users', requireAdmin, async (req, res, next) => {
       res.send(false)
       return
     }
-    await updateUserFields(body._id, set, unset)
+    await updateUserFields(userId, set, unset)
     res.send(true)
   } catch (error) {
     next(error)

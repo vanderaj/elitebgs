@@ -16,6 +16,8 @@
 
 import express, { type Request, type Response } from 'express'
 
+import { toId, type FactionId, type SystemId, type UserId } from '@elitebgs/db'
+
 import { findFactionName } from '../../data/factions.ts'
 import { endSessionsOf } from '../../data/sessions.ts'
 import { findSystemName } from '../../data/systems.ts'
@@ -77,7 +79,7 @@ function monitor(list: 'factions' | 'systems') {
     if (!user) return
     try {
       const body = req.body as Record<string, unknown> | undefined
-      const newItems: MonitoredItem[] = []
+      const newItems: MonitoredItem<FactionId | SystemId>[] = []
       await Promise.all(
         arrayfy(body?.[list])
           .filter((id) => user[list].findIndex((element) => element.id === id) === -1)
@@ -101,10 +103,11 @@ function unmonitor(list: 'factions' | 'systems', param: 'faction' | 'system') {
     const user = req.user
     if (!user) return
     try {
-      const id = req.query[param]
+      const raw = req.query[param]
       // Only a single value can name the entry; anything else matches none
-      if (id) {
-        await removeMonitored(user._id, list, id as string)
+      const id = typeof raw === 'string' ? toId<FactionId | SystemId>(raw) : null
+      if (id !== null) {
+        await removeMonitored(user._id, list, id)
       }
       res.send(true)
     } catch (err) {
@@ -125,12 +128,13 @@ router.delete('/delete', async (req, res) => {
     res.status(403).send(false)
     return
   }
-  if (!/^[a-f0-9]{24}$/i.test(userid)) {
+  const userId = toId<UserId>(userid)
+  if (userId === null) {
     res.send(false)
     return
   }
   try {
-    const deleted = await deleteUser(userid)
+    const deleted = await deleteUser(userId)
     if (!deleted) {
       res.send(false)
       return

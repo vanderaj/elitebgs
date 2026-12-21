@@ -24,7 +24,7 @@ import signature from 'cookie-signature'
 import type { Express } from 'express'
 import type { Kysely } from 'kysely'
 
-import { databaseSettings, json, type Database } from '@elitebgs/db'
+import { databaseSettings, json, type Database, type UserId } from '@elitebgs/db'
 import { freshSchema, loadRows, readFixtureRows, type TableRows } from '@elitebgs/db/testing'
 
 import { loadEnv } from '@elitebgs/service/env'
@@ -112,7 +112,7 @@ export async function startApp(): Promise<TestContext> {
 }
 
 export interface TestUser {
-  _id: string
+  _id: UserId
   id: string
   username: string
   discriminator: string

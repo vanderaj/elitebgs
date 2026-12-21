@@ -28,6 +28,7 @@ Phase 3 of the modernisation is architecture work. **Start phase 3 here**: read 
 - **Every service has `GET /health`** on localhost, used by `deploy.sh` and `healthcheck.sh`.
 - **CPU-heavy work leaves the event loop:** chart PNG conversion runs in a child process.
 - **Backend query functions** (decided 2026-12-21): each public list endpoint's work (query string → filter → data module → history limit) is a function in `backend/src/api/` (`listFactions`, `listSystems`, `listStations`, `listTicks`). The routes in `routes/elite_bgs_api/v6/index.ts` only validate, cache (`cacheResponses`, one middleware) and answer; the chart generator calls the same functions in process. An MCP server can call them too.
+- **Branded record ids** (decided 2026-12-21): `FactionId`, `SystemId`, `StationId` and `UserId` from `@elitebgs/db`, through the schema, the records and every data module; text becomes an id only through `toId()`. See the `typescript` skill.
 - **Logs go to stdout** and so to journald; no log files.
 
 ## Principles for new structure
@@ -47,7 +48,6 @@ Our reading of the reference, applied to this code:
 
 Checked 2026-12-21 against master; confirm each before acting.
 
-- **Branded ids:** see the `typescript` skill. Decide here, since it touches every data module.
 - **Redis:** optional and off by default (decided 2026-12-21: it stays optional).
 
 The full list, with the proposed decisions and PR order, is in `docs/design/architecture.md`.

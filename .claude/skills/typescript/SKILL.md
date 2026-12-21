@@ -71,9 +71,13 @@ default: {
 
 For something that must be released however the block exits (a pool client, a temporary directory, a child process), give it a `[Symbol.dispose]()` or `[Symbol.asyncDispose]()` method and declare it with `using` / `await using` instead of `try`/`finally`. Node 26 runs it natively and `tsc` accepts it with the shared settings.
 
-### Branded ids (phase 3 design)
+### Branded ids
 
-All record ids are 24-hex strings, so a faction id passed where a system id belongs type-checks today. A brand (`type FactionId = string & { readonly __brand: 'FactionId' }`) would catch that at no runtime cost. It touches the Kysely schema types, every data module and the record types, so it is decided in phase 3 (`node-architecture`), not added piecemeal. Until then, name id variables and parameters for what they identify (`factionId`, `systemId`).
+All record ids are 24-hex strings, so `@elitebgs/db` brands them: `FactionId`, `SystemId`, `StationId` and `UserId` (`Brand<string, 'FactionId'>` in `schema.ts`). The Kysely tables, the jsonb shapes, the listener's records and the data modules' parameters all use them, so a faction id passed where a system id belongs is a compile error. History, tick and config row ids stay plain strings: nothing passes them between records.
+
+- A branded id comes from its column (a select returns it) or from `toId<FactionId>(text)`, which checks the 24-hex form, lowercases it and returns null when it can't name a record. That is the only way a request's text becomes an id; the backend's `validIds<TId>()` uses it for id filters.
+- Never `as FactionId` in service code. A test may brand a literal fixture id with `as`, with a comment.
+- A function taking an id names its kind (`systemId: SystemId`), and one taking any monitored item's id uses the union (`FactionId | SystemId`).
 
 ## Tests
 

@@ -18,7 +18,15 @@
 
 import { sql, type Expression, type ExpressionBuilder, type SqlBool } from 'kysely'
 
-import { isObjectId, normalizeId, type Database, type SystemRow } from '@elitebgs/db'
+import {
+  isObjectId,
+  normalizeId,
+  toId,
+  type Database,
+  type FactionId,
+  type SystemId,
+  type SystemRow,
+} from '@elitebgs/db'
 
 import { db } from '../db.ts'
 import { hasState, type NamedRecord } from './factions.ts'
@@ -98,7 +106,7 @@ export function systemDoc(row: SystemRow): ApiDoc {
 }
 
 /** These systems as API documents, by id (missing ones are left out). */
-export async function systemDocsById(ids: string[]): Promise<Map<string, ApiDoc>> {
+export async function systemDocsById(ids: SystemId[]): Promise<Map<string, ApiDoc>> {
   if (ids.length === 0) return new Map()
   const rows = await db.selectFrom('systems').selectAll().where('_id', 'in', ids).execute()
   return new Map(rows.map((row) => [row._id, systemDoc(row)]))
@@ -130,7 +138,7 @@ function conditions(filter: SystemFilter) {
   return (eb: ExpressionBuilder<Database & { s: Database['systems'] }, 's'>) => {
     const and: Expression<SqlBool>[] = []
     if (filter.ids) {
-      const ids = validIds(filter.ids)
+      const ids = validIds<SystemId>(filter.ids)
       and.push(ids.length > 0 ? eb('s._id', 'in', ids) : matchNothing)
     }
     // A prefix replaces the exact names (as it always has)
@@ -143,12 +151,12 @@ function conditions(filter: SystemFilter) {
     if (filter.secondaryEconomies) and.push(eb('s.secondary_economy', 'in', filter.secondaryEconomies))
     if (filter.securities) and.push(eb('s.security', 'in', filter.securities))
     // Factions by id take precedence over factions by name
-    if (filter.factionIds) and.push(listsFaction('faction_id', validIds(filter.factionIds)))
+    if (filter.factionIds) and.push(listsFaction('faction_id', validIds<FactionId>(filter.factionIds)))
     else if (filter.factionNames) and.push(listsFaction('name_lower', filter.factionNames))
     if (filter.factionControl) {
       if (filter.factionNames) and.push(eb('s.controlling_minor_faction', 'in', filter.factionNames))
       if (filter.factionIds) {
-        const ids = validIds(filter.factionIds)
+        const ids = validIds<FactionId>(filter.factionIds)
         and.push(ids.length > 0 ? eb('s.controlling_minor_faction_id', 'in', ids) : matchNothing)
       }
     }
@@ -211,7 +219,7 @@ function systemsQuery(filter: SystemFilter) {
 }
 
 /** System history for these systems, as the API returns it (without system_id), by system. */
-async function systemHistory(systemIds: string[], history: HistoryWindow): Promise<Map<string, ApiDoc[]>> {
+async function systemHistory(systemIds: SystemId[], history: HistoryWindow): Promise<Map<string, ApiDoc[]>> {
   const numbered = db
     .selectFrom('system_history')
     .selectAll()
@@ -246,7 +254,7 @@ async function systemHistory(systemIds: string[], history: HistoryWindow): Promi
 }
 
 /** The history of the factions in these systems, naming the faction, by system. */
-async function factionHistoryOf(systemIds: string[], history: HistoryWindow): Promise<Map<string, ApiDoc[]>> {
+async function factionHistoryOf(systemIds: SystemId[], history: HistoryWindow): Promise<Map<string, ApiDoc[]>> {
   const base = db
     .selectFrom('faction_history as h')
     .innerJoin('factions as fa', 'fa._id', 'h.faction_id')
@@ -381,12 +389,13 @@ export async function findSystemsPage(
 }
 
 /** A system's id and name, or null when there is none with that id. */
-export async function findSystemName(id: string): Promise<NamedRecord | null> {
-  if (!isObjectId(id)) return null
+export async function findSystemName(id: string): Promise<NamedRecord<SystemId> | null> {
+  const systemId = toId<SystemId>(id)
+  if (systemId === null) return null
   const system = await db
     .selectFrom('systems')
     .select(['_id', 'name', 'name_lower'])
-    .where('_id', '=', normalizeId(id))
+    .where('_id', '=', systemId)
     .executeTakeFirst()
   return system ?? null
 }

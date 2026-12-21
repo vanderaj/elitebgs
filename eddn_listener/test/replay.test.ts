@@ -355,10 +355,12 @@ describe('message filter', () => {
       .where('name_lower', '=', 'race test faction')
       .execute()
     expect(factions).toHaveLength(1)
+    const factionId = factions[0]?._id
+    if (factionId === undefined) throw new Error('the faction was not created')
     const presences = await db
       .selectFrom('faction_presence')
       .select('system_name')
-      .where('faction_id', '=', factions[0]?._id ?? '')
+      .where('faction_id', '=', factionId)
       .execute()
     expect(presences.map((p) => p.system_name).sort()).toEqual(messages.map((m) => m.StarSystem).sort())
   })
