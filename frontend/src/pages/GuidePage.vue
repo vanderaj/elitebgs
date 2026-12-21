@@ -92,7 +92,9 @@
       <a href="https://github.com/EDCD/EDDN" target="_blank" rel="noopener noreferrer">EDDN</a>, the network that
       commanders' tools use to share what they see in game. A system is only updated when someone with such a tool
       visits it, so quiet systems can be days out of date. Check the <em>last updated</em> time on each page. The
-      <router-link :to="{ name: 'tick' }">tick</router-link> page shows when the background simulation last updated.
+      <router-link :to="{ name: 'tick' }">tick</router-link> page shows when the background simulation last updated. The
+      tick time at the top of every page turns into a warning, with an alert icon, when there has been no tick for 24
+      hours.
     </p>
     <p>
       The data is also available to your own tools through the

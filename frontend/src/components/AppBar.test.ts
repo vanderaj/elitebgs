@@ -52,6 +52,30 @@ describe('AppBar', () => {
     expect(wrapper.get('[aria-label="Last tick at 14:05 UTC"]').text()).toContain('14:05')
   })
 
+  it('warns, in words and with an icon, when there has been no tick for a day (#295)', async () => {
+    const wrapper = await mountBar({
+      ticks: {
+        current: { _id: 't', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' },
+        checkedAt: Date.parse('2026-12-20T16:30:00.000Z'),
+      },
+    })
+    const button = wrapper.get('[aria-label^="No tick for 26 hours"]')
+    expect(button.attributes('aria-label')).toBe('No tick for 26 hours: the last was at 19 Dec 2026, 14:05 UTC')
+    expect(button.text()).toContain('No tick for 26 h')
+    await expectNoAxeViolations(wrapper.element)
+  })
+
+  it('does not warn within a day of the last tick', async () => {
+    const wrapper = await mountBar({
+      ticks: {
+        current: { _id: 't', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' },
+        checkedAt: Date.parse('2026-12-20T14:00:00.000Z'),
+      },
+    })
+    expect(wrapper.find('[aria-label="Last tick at 14:05 UTC"]').exists()).toBe(true)
+    expect(wrapper.text()).not.toContain('No tick')
+  })
+
   it('has no axe violations, logged out or logged in', async () => {
     for (const user of [null, { _id: 'a', id: '1', username: 'Cmdr', access: 'ADMIN' }]) {
       const wrapper = await mountBar({ auth: { user } })

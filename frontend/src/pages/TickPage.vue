@@ -28,6 +28,11 @@
       >.
     </p>
 
+    <v-alert v-if="ticks.overdue && ticks.current" type="warning" variant="tonal" class="mb-6">
+      No tick for {{ ticks.hoursSinceTick }} hours: the last was at {{ formatUtcDateTime(ticks.current.time) }} UTC. The
+      simulation sometimes misses a day; until it ticks, influence and states stay as they are.
+    </v-alert>
+
     <h2 class="text-headline-small mb-4">Ticks by date</h2>
     <v-row>
       <v-col cols="12" sm="6" md="3">

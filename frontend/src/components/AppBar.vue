@@ -31,11 +31,12 @@
       <v-btn
         variant="text"
         :to="{ name: 'tick' }"
-        :prepend-icon="smAndUp ? mdiAlarm : undefined"
+        :prepend-icon="ticks.overdue ? mdiAlertCircleOutline : smAndUp ? mdiAlarm : undefined"
         :aria-label="tickLabel"
         :title="tickLabel"
       >
-        {{ tickTime }}
+        {{ tickTime
+        }}<template v-if="ticks.overdue && smAndUp">&nbsp;· No tick for {{ ticks.hoursSinceTick }} h</template>
       </v-btn>
       <v-btn icon :aria-label="themeLabel" :title="themeLabel" @click="themeStore.toggle()">
         <v-icon :icon="themeStore.name === 'light' ? mdiWeatherNight : mdiWhiteBalanceSunny" />
@@ -85,6 +86,7 @@
 import {
   mdiAccount,
   mdiAlarm,
+  mdiAlertCircleOutline,
   mdiDotsVertical,
   mdiInformation,
   mdiLogout,
@@ -100,7 +102,7 @@ import LoginDialog from '@/components/LoginDialog.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useThemeStore } from '@/stores/theme'
 import { useTicksStore } from '@/stores/ticks'
-import { formatUtcTime } from '@/utils/time'
+import { formatUtcDateTime, formatUtcTime } from '@/utils/time'
 
 const { mdAndUp, smAndUp } = useDisplay()
 const auth = useAuthStore()
@@ -110,11 +112,13 @@ const loginOpen = ref(false)
 
 const tickTime = computed(() => (ticks.current ? formatUtcTime(ticks.current.time) : '--:--'))
 const tickLabel = computed(() =>
-  ticks.current
-    ? `Last tick at ${tickTime.value} UTC`
-    : ticks.failed
-      ? 'Last tick unavailable'
-      : 'Loading the last tick',
+  ticks.current && ticks.overdue
+    ? `No tick for ${String(ticks.hoursSinceTick)} hours: the last was at ${formatUtcDateTime(ticks.current.time)} UTC`
+    : ticks.current
+      ? `Last tick at ${tickTime.value} UTC`
+      : ticks.failed
+        ? 'Last tick unavailable'
+        : 'Loading the last tick',
 )
 const themeLabel = computed(() =>
   themeStore.name === 'light' ? 'Switch to the dark theme' : 'Switch to the light theme',
