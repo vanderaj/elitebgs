@@ -18,6 +18,8 @@ import path from 'node:path'
 
 import { z } from 'zod'
 
+import { databaseSettings, postgresEnv } from '@elitebgs/db'
+
 import { formatConfigError, loadEnv } from '../../shared/load-env.js'
 
 loadEnv(path.join(import.meta.dirname, '..'))
@@ -30,9 +32,7 @@ const schema = z
     HOST: z.string().min(1).default('127.0.0.1'),
     PORT: z.string().min(1).default('3013'),
 
-    MONGO_URL: z.string().min(1),
-    MONGO_USER: z.string().optional(),
-    MONGO_PASSWORD: z.string().optional(),
+    ...postgresEnv,
 
     BUGSNAG_ENABLED: bool.prefault('false'),
     BUGSNAG_API_KEY: z.string().optional(),
@@ -52,6 +52,6 @@ const env = parsed.data
 
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },
-  mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
+  database: databaseSettings(env, 'elitebgs-eddn-listener'),
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
 })

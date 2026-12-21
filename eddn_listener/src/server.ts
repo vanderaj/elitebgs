@@ -17,7 +17,10 @@
 import express, { type ErrorRequestHandler } from 'express'
 import logger from 'morgan'
 
+import { databaseIsUp } from '@elitebgs/db'
+
 import { bugsnagClient } from './bugsnag.ts'
+import { pool } from './db.ts'
 import { rejections } from './journal.ts'
 import { SILENCE_LIMIT_MS, status } from './listener.ts'
 
@@ -30,12 +33,14 @@ const bugsnagExpress = bugsnagClient?.getPlugin('express')
 if (bugsnagExpress) app.use(bugsnagExpress.requestHandler)
 app.use(logger(production ? 'combined' : 'dev'))
 
-// For systemd/monitoring: healthy while EDDN messages keep arriving.
-app.get('/health', (_req, res) => {
+// For systemd/monitoring: healthy while EDDN messages keep arriving and the database answers.
+app.get('/health', async (_req, res) => {
   const lastActivity = status.lastMessageAt ?? status.connectedAt ?? 0
-  const healthy = Date.now() - lastActivity <= SILENCE_LIMIT_MS
+  const database = (await databaseIsUp(pool)) ? 'up' : 'down'
+  const healthy = Date.now() - lastActivity <= SILENCE_LIMIT_MS && database === 'up'
   res.status(healthy ? 200 : 503).json({
     healthy,
+    database,
     lastMessageAt: status.lastMessageAt && new Date(status.lastMessageAt).toISOString(),
     messages: status.messages,
     reconnects: status.reconnects,

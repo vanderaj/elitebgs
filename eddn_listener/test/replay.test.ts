@@ -15,29 +15,23 @@
  */
 
 // Characterization test: replaying the committed EDDN sample through the real listener
-// must reproduce the committed DB fixtures (which tools/fixtures/build.js generated the
-// same way). ObjectIds are random on every run, so documents are compared by what they
-// refer to (system, faction and station names) rather than by id.
+// must reproduce the committed table fixtures (test/fixtures/db, which tools/fixtures/build.js
+// generates the same way). Ids are new on every run, so rows are compared by what they refer
+// to (system, faction and station names) rather than by id.
 
 import fs from 'node:fs'
-import { createRequire } from 'node:module'
 import path from 'node:path'
 
-import mongoose, { type mongo } from 'mongoose'
+import type { Kysely } from 'kysely'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+
+import { databaseSettings, postgresEnv, type Database } from '@elitebgs/db'
+import { dumpRows, freshSchema, loadRows, readFixtureRows, type TableName, type TableRows } from '@elitebgs/db/testing'
+import { z } from 'zod'
 
 import { loadEnv } from '../../shared/load-env.js'
 import type * as DbModule from '../src/db.ts'
 import type * as JournalModule from '../src/journal.ts'
-
-const require = createRequire(import.meta.url)
-const root = path.join(import.meta.dirname, '..', '..')
-const listenerDir = path.join(import.meta.dirname, '..')
-// Documents as Extended JSON: ObjectIds are { $oid } objects
-type ExtendedJsonDoc = Record<string, unknown>
-const { toExtendedJson } = require(path.join(root, 'tools', 'fixtures', 'ejson')) as {
-  toExtendedJson: (docs: unknown) => ExtendedJsonDoc[]
-}
 
 interface SampleMessage {
   header: Record<string, unknown> & { gameversion?: string }
@@ -51,22 +45,27 @@ interface SampleMessage {
   }
 }
 
-const TEST_DB = 'elite_bgs_test_listener'
-const fixtureDir = path.join(root, 'test', 'fixtures', 'db')
+type Row = Record<string, unknown>
+
+const TEST_SCHEMA = 'test_eddn_listener'
+const root = path.join(import.meta.dirname, '..', '..')
+const listenerDir = path.join(import.meta.dirname, '..')
+const fixtures = readFixtureRows(path.join(root, 'test', 'fixtures', 'db'))
 const sample = fs
   .readFileSync(path.join(root, 'test', 'fixtures', 'eddn', 'bgs-sample.ndjson'), 'utf8')
   .split('\n')
   .filter(Boolean)
   .map((line) => JSON.parse(line) as SampleMessage)
-// Collections the listener writes (configs is seeded, ticks come from tick.edcd.io)
-const listenerCollections = [
-  'ebgssystemv5',
-  'ebgsfactionv5',
-  'ebgsstationv5',
-  'ebgshistorysystemv5',
-  'ebgshistoryfactionv5',
-  'ebgshistorystationv5',
-]
+// Tables the listener writes (configs is seeded, ticks come from tick.edcd.io)
+const listenerTables = [
+  'systems',
+  'factions',
+  'faction_presence',
+  'stations',
+  'system_history',
+  'faction_history',
+  'station_history',
+] as const satisfies readonly TableName[]
 
 const JUMP_EVENTS = new Set(['FSDJump', 'Location', 'CarrierJump'])
 
@@ -74,116 +73,124 @@ const JUMP_EVENTS = new Set(['FSDJump', 'Location', 'CarrierJump'])
 // environment is set up (in beforeAll); the type-only imports above load nothing
 let dbModule: typeof DbModule
 let journalModule: typeof JournalModule
-let db: mongo.Db
-
-function readFixture(name: string): ExtendedJsonDoc[] {
-  return JSON.parse(fs.readFileSync(path.join(fixtureDir, `${name}.json`), 'utf8')) as ExtendedJsonDoc[]
-}
+let db: Kysely<Database>
+let closeSetup: () => Promise<void>
+let dump: () => Promise<Required<TableRows>>
 
 beforeAll(async () => {
   loadEnv(listenerDir)
-  const url = new URL(process.env.MONGO_URL ?? '')
-  url.pathname = `/${TEST_DB}`
-  process.env.MONGO_URL = url.toString()
+  process.env.POSTGRES_SCHEMA = TEST_SCHEMA
   process.env.BUGSNAG_ENABLED = 'false'
+  const env = z.object(postgresEnv).parse(process.env)
+  const setup = await freshSchema({ ...databaseSettings(env, 'elitebgs-listener-test'), schema: TEST_SCHEMA })
+  db = setup.db
+  closeSetup = setup.close
+  dump = () => dumpRows(setup.pool)
+  await loadRows(setup, { configs: fixtures.configs })
 
   dbModule = await import('../src/db.ts')
-  await dbModule.connectDb()
-  if (dbModule.connectedDbName() !== TEST_DB) throw new Error('Refusing to run outside the test database')
-  const connected = mongoose.connection.db
-  if (!connected) throw new Error('Not connected')
-  db = connected
-  // Drop collections (not just documents) so the indexes are the current models' ones
-  for (const { name } of await db.listCollections().toArray()) {
-    if (!name.startsWith('system.')) await db.collection(name).drop()
-  }
-  // Create every model's indexes (unique keys guard concurrent writes)
-  const { allModels } = await import('../src/data/models.ts')
-  for (const model of allModels) await model.init()
+  if (!(await dbModule.connectDb())) throw new Error('Could not use the test schema')
   journalModule = await import('../src/journal.ts')
-  const [{ _id, ...config } = {}] = readFixture('configs')
-  await db.collection('configs').insertOne(config)
 })
 
 afterAll(async () => {
   await dbModule.closeDb()
+  await closeSetup()
 })
 
-/** Replace ObjectIds with labels naming the document they point to; drop history ids. */
-function normalize(collections: Record<string, ExtendedJsonDoc[]>): Record<string, unknown[]> {
+const OBJECT_ID = /^[0-9a-f]{24}$/
+
+/**
+ * Replace ids with labels naming the row they point to, drop history rows' own ids, and
+ * number each faction's presences from 0 (positions are global counters).
+ */
+function normalize(tables: Partial<Record<TableName, Row[]>>): Record<string, unknown[]> {
   const labels = new Map<string, string>()
-  const oid = (doc: ExtendedJsonDoc): string => (doc._id as { $oid: string }).$oid
-  for (const s of collections.ebgssystemv5 ?? []) labels.set(oid(s), `system:${String(s.name_lower)}`)
-  for (const f of collections.ebgsfactionv5 ?? []) labels.set(oid(f), `faction:${String(f.name_lower)}`)
-  for (const s of collections.ebgsstationv5 ?? []) {
-    labels.set(oid(s), `station:${String(s.name_lower)}@${String(s.system_lower)}`)
+  for (const s of tables.systems ?? []) labels.set(String(s._id), `system:${String(s.name_lower)}`)
+  for (const f of tables.factions ?? []) labels.set(String(f._id), `faction:${String(f.name_lower)}`)
+  for (const s of tables.stations ?? []) {
+    labels.set(String(s._id), `station:${String(s.name_lower)}@${String(s.system_lower)}`)
   }
-  const relabel = (value: unknown): unknown => {
-    if (Array.isArray(value)) return value.map(relabel)
+  const relabel = (value: unknown, key?: string): unknown => {
+    if (Array.isArray(value)) return value.map((v) => relabel(v))
     if (value && typeof value === 'object') {
-      if ('$oid' in value && typeof value.$oid === 'string') return labels.get(value.$oid) ?? 'unknown-id'
-      // History entries' own ids are random and refer to nothing: drop them
-      const id: unknown = '_id' in value ? value._id : undefined
-      const unlabelledId =
-        typeof id === 'object' && id !== null && '$oid' in id && typeof id.$oid === 'string' && !labels.has(id.$oid)
       return Object.fromEntries(
         Object.entries(value)
-          .filter(([key]) => key !== '_id' || !unlabelledId)
-          .map(([key, v]) => [key, relabel(v)]),
+          // History rows' own ids are new on every run and refer to nothing
+          .filter(([k, v]) => !(k === '_id' && typeof v === 'string' && !labels.has(v)))
+          .map(([k, v]) => [k, relabel(v, k)]),
       )
     }
+    if (typeof value === 'string' && key !== 'name' && OBJECT_ID.test(value)) return labels.get(value) ?? 'unknown-id'
     return value
   }
-  // Key order differs between Mongoose versions; sort keys so the documents order the same
+  const presences = [...(tables.faction_presence ?? [])].sort((a, b) => Number(a.position) - Number(b.position))
+  const rank = new Map<string, number>()
+  const numbered = presences.map((p) => {
+    const n = rank.get(String(p.faction_id)) ?? 0
+    rank.set(String(p.faction_id), n + 1)
+    return { ...p, position: n }
+  })
+  // jsonb keys come back in its own order; sort keys so rows compare as text
   const canonical = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(canonical)
     if (value && typeof value === 'object') {
       return Object.fromEntries(
         Object.keys(value)
           .sort()
-          .map((key) => [key, canonical((value as Record<string, unknown>)[key])]),
+          .map((k) => [k, canonical((value as Row)[k])]),
       )
     }
     return value
   }
   const out: Record<string, unknown[]> = {}
-  for (const [name, docs] of Object.entries(collections)) {
-    out[name] = docs
-      .map((doc) => canonical(relabel(doc)))
-      .map((doc) => JSON.stringify(doc))
+  for (const table of listenerTables) {
+    const rows = table === 'faction_presence' ? numbered : (tables[table] ?? [])
+    out[table] = rows
+      .map((row) => JSON.stringify(canonical(relabel(row))))
       .sort()
-      .map((doc) => JSON.parse(doc) as unknown)
+      .map((row) => JSON.parse(row) as unknown)
   }
   return out
 }
 
+/** Replace the configs row's filter settings. */
+async function setConfig(config: {
+  time_offset: number
+  blacklisted_software: string[]
+  version_software: { name: string; version: string }[]
+  whitelisted_software: string[]
+}): Promise<void> {
+  await db
+    .updateTable('configs')
+    .set({ ...config, version_software: JSON.stringify(config.version_software) })
+    .execute()
+}
+
+const systemNamed = (nameLower: string) =>
+  db.selectFrom('systems').select('_id').where('name_lower', '=', nameLower).executeTakeFirst()
+
 describe('replaying the EDDN sample', () => {
   it('reproduces the committed fixtures', async () => {
     const newest = Math.max(...sample.map((m) => Date.parse(m.message.timestamp)))
-    // Replay as if live, one hour after the newest message. (Faking the global Date
-    // breaks the driver's replica-set monitoring from Mongoose 8 on.)
+    // Replay as if live, one hour after the newest message. (A fake global Date would
+    // also fake the timers the database driver relies on.)
     const journal = new journalModule.Journal({ now: () => newest + 60 * 60 * 1000 })
     for (const m of sample) {
       await journal.trackSystem(m.message, m.header)
     }
 
-    const actual: Record<string, ExtendedJsonDoc[]> = {}
-    const expected: Record<string, ExtendedJsonDoc[]> = {}
-    for (const name of listenerCollections) {
-      actual[name] = toExtendedJson(await db.collection(name).find({}).toArray())
-      expected[name] = readFixture(name)
-    }
-    const a = normalize(actual)
-    const e = normalize(expected)
-    for (const name of listenerCollections) {
-      expect(a[name]?.length, name).toBe(e[name]?.length)
-      expect(a[name], name).toEqual(e[name])
+    const a = normalize(await dump())
+    const e = normalize(fixtures)
+    for (const table of listenerTables) {
+      expect(a[table]?.length, table).toBe(e[table]?.length)
+      expect(a[table], table).toEqual(e[table])
     }
   })
 })
 
 describe('a faction leaving a system', () => {
-  it('ends its history there with a left entry, the same one the migration derives', async () => {
+  it('ends its history there with a left entry', async () => {
     const newest = Math.max(...sample.map((m) => Date.parse(m.message.timestamp)))
     // The latest jump into a system with several factions, replayed half an hour later without
     // one of its non-controlling factions
@@ -201,35 +208,35 @@ describe('a faction leaving a system', () => {
     const journal = new journalModule.Journal({ now: () => newest + 60 * 60 * 1000 })
     await journal.trackSystem(message, jump.header)
 
-    const history = db.collection('ebgshistoryfactionv5')
-    const left = await history.find({ left: true }).toArray()
-    expect(left).toHaveLength(1)
-    expect(left[0]).toMatchObject({
-      faction_name: leaving.Name,
-      system: jump.message.StarSystem,
-      updated_at: new Date(message.timestamp),
-      influence: 0,
-      state: 'none',
-      active_states: [],
-    })
-    const faction = await db.collection('ebgsfactionv5').findOne({ name_lower: leaving.Name.toLowerCase() })
-    const presences = (faction?.faction_presence ?? []) as { system_name: string }[]
-    expect(presences.some((p) => p.system_name === jump.message.StarSystem)).toBe(false)
-    expect(await history.countDocuments({ systems: { $exists: true } })).toBe(0)
-
-    // The migration writes the same entry for data recorded before the listener did
-    // (loaded by path: the backend is its own package, and the migration needs nothing from its node_modules)
-    const { up } = (await import(path.join(root, 'backend', 'migrations', '20261221-faction-history-left.ts'))) as {
-      up: (db: mongo.Db, options: { log: () => void }) => Promise<{ left: Record<string, number> }>
-    }
-    await history.deleteMany({ left: true })
-    const report = await up(db, { log: () => undefined })
-    expect(report.left).toEqual({ found: 1, written: 1, skippedUnknownFaction: 0 })
-    const derived = await history.find({ left: true }).toArray()
-    const strip = (doc: object): object => Object.fromEntries(Object.entries(doc).filter(([key]) => key !== '_id'))
-    expect(derived.map(strip)).toEqual(left.map(strip))
-    // and running it again changes nothing
-    expect((await up(db, { log: () => undefined })).left.written).toBe(0)
+    const left = await db
+      .selectFrom('faction_history as h')
+      .innerJoin('factions as f', 'f._id', 'h.faction_id')
+      .select(['f.name', 'f.updated_at as faction_updated_at', 'h.system', 'h.updated_at', 'h.influence', 'h.state'])
+      .select(['h.active_states', 'h.pending_states', 'h.conflicts', 'h.happiness'])
+      .where('h.left', '=', true)
+      .execute()
+    expect(left).toEqual([
+      {
+        name: leaving.Name,
+        faction_updated_at: new Date(message.timestamp),
+        system: jump.message.StarSystem,
+        updated_at: new Date(message.timestamp),
+        influence: 0,
+        state: 'none',
+        happiness: '',
+        active_states: [],
+        pending_states: [],
+        conflicts: [],
+      },
+    ])
+    const stillPresent = await db
+      .selectFrom('faction_presence as p')
+      .innerJoin('factions as f', 'f._id', 'p.faction_id')
+      .select('p.system_name')
+      .where('f.name_lower', '=', leaving.Name.toLowerCase())
+      .where('p.system_name', '=', jump.message.StarSystem ?? '')
+      .execute()
+    expect(stillPresent).toHaveLength(0)
   })
 })
 
@@ -239,7 +246,7 @@ describe('message filter', () => {
   }
   // A Docked message for a station the listener stored (others are fleet carriers, megaships
   // or stations owned by non-BGS factions, which it rejects for those reasons)
-  const storedMarkets = new Set(readFixture('ebgsstationv5').map((s) => s.market_id))
+  const storedMarkets = new Set(fixtures.stations.map((s) => String(s.market_id)))
   const docked = sample.find((m) => m.message.event === 'Docked' && storedMarkets.has(String(m.message.MarketID)))
   if (!docked) throw new Error('The sample has no Docked message for a stored station')
   const dockedSample: SampleMessage = docked
@@ -261,7 +268,7 @@ describe('message filter', () => {
     config: Record<string, unknown> = {},
     timestamp?: string,
   ): Promise<string> {
-    await db.collection('configs').replaceOne({}, { ...baseConfig, ...config })
+    await setConfig({ ...baseConfig, ...config })
     const source = kind === 'dock' ? dockedSample : jump
     const message = structuredClone(source.message)
     if (timestamp) message.timestamp = timestamp
@@ -290,12 +297,12 @@ describe('message filter', () => {
       await journal.trackSystem(message, { ...jump.header, gameversion })
     }
     expect(rejections['legacy-game-version']).toBe(before + 3)
-    expect(await db.collection('ebgssystemv5').findOne({ name_lower: 'legacy only system' })).toBeNull()
+    expect(await systemNamed('legacy only system')).toBeUndefined()
   })
 
   it('counts expected rejections instead of reporting them as errors', async () => {
     const { rejections } = journalModule
-    await db.collection('configs').replaceOne({}, baseConfig)
+    await setConfig(baseConfig)
     const before = rejections['old-software-version'] ?? 0
     await journal.trackSystem(structuredClone(jump.message), { ...jump.header, ...edmc('5.0.0') })
     expect(rejections['old-software-version']).toBe(before + 1)
@@ -303,7 +310,7 @@ describe('message filter', () => {
 
   it('ignores systems with no BGS factions, such as prison ship systems', async () => {
     const { rejections } = journalModule
-    await db.collection('configs').replaceOne({}, baseConfig)
+    await setConfig(baseConfig)
     const before = rejections['no-bgs-factions'] ?? 0
     const message = structuredClone(jump.message)
     message.StarSystem = 'Prison Ship Test System'
@@ -314,7 +321,7 @@ describe('message filter', () => {
     message.Conflicts = []
     await journal.trackSystem(message, jump.header)
     expect(rejections['no-bgs-factions']).toBe(before + 1)
-    expect(await db.collection('ebgssystemv5').findOne({ name_lower: 'prison ship test system' })).toBeNull()
+    expect(await systemNamed('prison ship test system')).toBeUndefined()
 
     // A prison megaship's operator in control, even with a minor faction listed
     const megaship = structuredClone(jump.message)
@@ -324,11 +331,11 @@ describe('message filter', () => {
     megaship.SystemGovernment = '$government_Prison;'
     await journal.trackSystem(megaship, jump.header)
     expect(rejections['no-bgs-factions']).toBe(before + 2)
-    expect(await db.collection('ebgssystemv5').findOne({ name_lower: 'prison megaship test system' })).toBeNull()
+    expect(await systemNamed('prison megaship test system')).toBeUndefined()
   })
 
   it('creates one record when concurrent messages bring the same new faction', async () => {
-    await db.collection('configs').replaceOne({}, baseConfig)
+    await setConfig(baseConfig)
     const messages = [3, 4, 5].map((address) => {
       const message = structuredClone(jump.message)
       message.StarSystem = `Race Test System ${String(address)}`
@@ -342,19 +349,29 @@ describe('message filter', () => {
     const failuresBefore = failures.count
     await Promise.all(messages.map((m) => journal.trackSystem(m, jump.header)))
     expect(failures.count).toBe(failuresBefore)
-    expect(await db.collection('ebgsfactionv5').countDocuments({ name_lower: 'race test faction' })).toBe(1)
-    const faction = await db.collection('ebgsfactionv5').findOne({ name_lower: 'race test faction' })
-    const presences = (faction?.faction_presence ?? []) as { system_name: string }[]
+    const factions = await db
+      .selectFrom('factions')
+      .select('_id')
+      .where('name_lower', '=', 'race test faction')
+      .execute()
+    expect(factions).toHaveLength(1)
+    const presences = await db
+      .selectFrom('faction_presence')
+      .select('system_name')
+      .where('faction_id', '=', factions[0]?._id ?? '')
+      .execute()
     expect(presences.map((p) => p.system_name).sort()).toEqual(messages.map((m) => m.StarSystem).sort())
   })
 
   it('rolls back the master record when the history write fails', async () => {
-    await db.collection('configs').replaceOne({}, baseConfig)
+    await setConfig(baseConfig)
     const message = structuredClone(jump.message)
     message.StarSystem = 'Rollback Test System'
     message.SystemAddress = 2
     const { rejections } = journalModule
     const rejectedBefore = JSON.stringify(rejections)
+    const counts = async () => Object.fromEntries(Object.entries(await dump()).map(([t, rows]) => [t, rows.length]))
+    const before = await counts()
     let historyCalls = 0
     const { listenerData } = await import('../src/data/listener.ts')
     const failingJournal = new journalModule.Journal({
@@ -369,8 +386,9 @@ describe('message filter', () => {
     await failingJournal.trackSystem(message, jump.header)
     expect(JSON.stringify(rejections)).toBe(rejectedBefore)
     expect(historyCalls).toBeGreaterThan(0)
-    expect(await db.collection('ebgssystemv5').findOne({ name_lower: 'rollback test system' })).toBeNull()
-    expect(await db.collection('ebgshistorysystemv5').countDocuments({ system: 'Rollback Test System' })).toBe(0)
+    expect(await systemNamed('rollback test system')).toBeUndefined()
+    // Nothing of the message was kept: no system, presences or history rows
+    expect(await counts()).toEqual(before)
   })
 
   for (const kind of ['jump', 'dock'] as const) {
