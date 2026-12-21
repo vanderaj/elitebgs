@@ -46,6 +46,8 @@ import type {
   FactionRecord,
   ListenerConfig,
   StationHistoryEntry,
+  StoredStationHistoryEntry,
+  StoredSystemHistoryEntry,
   StationRecord,
   SystemConflict,
   SystemFactionRef,
@@ -70,11 +72,21 @@ async function inTransaction<T>(fn: () => Promise<T>): Promise<T> {
 
 const lower = (value: string | undefined | null): string | undefined => value?.toLowerCase() ?? undefined
 
+/** The keys of T whose values can be null. */
+type NullableKeys<T> = { [K in keyof T]-?: null extends T[K] ? K : never }[keyof T]
+
+/**
+ * T with its nullable columns optional and never null; the NOT NULL columns stay required, so
+ * the record types' required fields are still checked.
+ */
+type WithoutNulls<T> = { [K in Exclude<keyof T, NullableKeys<T>>]: T[K] } & {
+  [K in NullableKeys<T>]?: Exclude<T[K], null>
+}
+
 /** The row without its null columns: records leave a missing value out. */
-function withoutNulls<T extends object>(row: T): { [K in keyof T]?: Exclude<T[K], null> } {
-  return Object.fromEntries(Object.entries(row).filter(([, value]) => value !== null)) as {
-    [K in keyof T]?: Exclude<T[K], null>
-  }
+function withoutNulls<T extends object>(row: T): WithoutNulls<T> {
+  // Object.fromEntries can't carry the mapped type; the filter is what makes it true
+  return Object.fromEntries(Object.entries(row).filter(([, value]) => value !== null)) as WithoutNulls<T>
 }
 
 /** Only the given columns that have a value, so an update leaves the others alone. */
@@ -168,7 +180,7 @@ function systemValues(system: RecordUpdate<SystemRecord> & { reserve_type?: stri
 
 function toSystem(row: SystemRow): SystemRecord {
   const { population, ...rest } = withoutNulls(row)
-  return { ...rest, ...(population === undefined ? {} : { population: Number(population) }) } as SystemRecord
+  return { ...rest, ...(population === undefined ? {} : { population: Number(population) }) } satisfies SystemRecord
 }
 
 const FACTION_COLUMNS = [
@@ -196,7 +208,7 @@ function factionValues(
   )
 }
 
-const toFaction = (row: FactionRow): FactionRecord => withoutNulls(row) as FactionRecord
+const toFaction = (row: FactionRow): FactionRecord => withoutNulls(row)
 
 /** A faction's states in one system, in full: a presence replaces every state column. */
 function stateValues(entry: Omit<FactionPresence, 'system_name' | 'system_name_lower' | 'system_id'>) {
@@ -265,7 +277,7 @@ const servicesOf = (names: string[]) => names.map((name) => ({ name, name_lower:
 
 function toStation(row: StationRow): StationRecord {
   const station = withoutNulls(row)
-  return { ...station, services: servicesOf(station.services ?? []) } as StationRecord
+  return { ...station, services: servicesOf(station.services) } satisfies StationRecord
 }
 
 // --- Settings
@@ -324,7 +336,7 @@ async function saveSystem(systemAddress: string, system: RecordUpdate<SystemReco
 }
 
 /** The system's history entries recorded between from and to, newest first. */
-async function systemHistoryBetween(systemId: string, from: Date, to: Date): Promise<WithId<SystemHistoryEntry>[]> {
+async function systemHistoryBetween(systemId: string, from: Date, to: Date): Promise<StoredSystemHistoryEntry[]> {
   const rows = await q()
     .selectFrom('system_history')
     .selectAll()
@@ -338,7 +350,7 @@ async function systemHistoryBetween(systemId: string, from: Date, to: Date): Pro
     return {
       ...rest,
       ...(population === undefined ? {} : { population: Number(population) }),
-    } as WithId<SystemHistoryEntry>
+    } satisfies StoredSystemHistoryEntry
   })
 }
 
@@ -560,7 +572,7 @@ async function saveStation(marketId: string, station: RecordUpdate<StationRecord
 }
 
 /** The station's history entries recorded between from and to, newest first. */
-async function stationHistoryBetween(stationId: string, from: Date, to: Date): Promise<WithId<StationHistoryEntry>[]> {
+async function stationHistoryBetween(stationId: string, from: Date, to: Date): Promise<StoredStationHistoryEntry[]> {
   const rows = await q()
     .selectFrom('station_history')
     .selectAll()
@@ -571,7 +583,7 @@ async function stationHistoryBetween(stationId: string, from: Date, to: Date): P
     .execute()
   return rows.map((row) => {
     const entry = withoutNulls(row)
-    return { ...entry, services: servicesOf(entry.services ?? []) } as WithId<StationHistoryEntry>
+    return { ...entry, services: servicesOf(entry.services) } satisfies StoredStationHistoryEntry
   })
 }
 

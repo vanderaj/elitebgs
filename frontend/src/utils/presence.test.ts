@@ -41,7 +41,10 @@ describe('presence rows', () => {
   })
 
   it('has no rows for a record without its presence list', () => {
-    expect(systemRows({} as System, name)).toEqual([])
-    expect(factionRows({} as Faction, name)).toEqual([])
+    // Deliberately incomplete records: the API can leave the lists out
+    const system: Partial<System> = {}
+    const faction: Partial<Faction> = {}
+    expect(systemRows(system as System, name)).toEqual([])
+    expect(factionRows(faction as Faction, name)).toEqual([])
   })
 })

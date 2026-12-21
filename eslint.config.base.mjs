@@ -24,7 +24,7 @@
 //   import { typescriptService } from '../eslint.config.base.mjs'
 //   export default typescriptService({ js, prettier, globals, tseslint, tsconfigRootDir: import.meta.dirname })
 //
-// The construct rules follow the ts-convert skill: one way to write each thing.
+// The construct rules follow the typescript skill: one way to write each thing.
 
 /**
  * @param {{ js: any, prettier: any, globals: any, tseslint: any, tsconfigRootDir: string, ignores?: string[] }} options
@@ -61,9 +61,16 @@ export function typescriptService({ js, prettier, globals, tseslint, tsconfigRoo
         '@typescript-eslint/no-import-type-side-effects': 'error',
         // A leading underscore marks a parameter a signature requires but the body doesn't use
         '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
-        // Mongoose's types describe plain option objects (schema definitions, Date filters) as class
-        // instances, so this rule flags ordinary Mongoose code
-        '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
+        // Every member of a union handled in a switch, or an explicit default
+        '@typescript-eslint/switch-exhaustiveness-check': [
+          'error',
+          { considerDefaultExhaustiveForUnions: true, requireDefaultForNonUnion: false },
+        ],
+        // Check an object literal's type with `satisfies T`, not `as T`
+        '@typescript-eslint/consistent-type-assertions': [
+          'error',
+          { assertionStyle: 'as', objectLiteralTypeAssertions: 'never' },
+        ],
         'no-restricted-syntax': [
           'error',
           { selector: 'ExportDefaultDeclaration', message: 'Use named exports.' },
