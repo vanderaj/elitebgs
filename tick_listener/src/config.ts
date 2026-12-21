@@ -21,7 +21,7 @@ import path from 'node:path'
 import { z } from 'zod'
 
 import { databaseSettings, postgresEnv } from '@elitebgs/db'
-import { bugsnagEnv, httpEnv, loadConfig, requireWhen } from '@elitebgs/service'
+import { bugsnagEnv, httpEnv, loadConfig, logEnv, requireWhen } from '@elitebgs/service'
 
 const env = loadConfig({
   service: 'tick_listener',
@@ -34,6 +34,7 @@ const env = loadConfig({
       TICK_URL: z.url({ protocol: /^https?$/ }).default('https://tick.edcd.io'),
       ...postgresEnv,
       ...bugsnagEnv,
+      ...logEnv,
     })
     .superRefine((values, ctx) => {
       requireWhen(values, ctx, 'BUGSNAG_ENABLED', 'BUGSNAG_API_KEY')
@@ -45,4 +46,5 @@ export const config = Object.freeze({
   tick: { url: env.TICK_URL.replace(/\/+$/, '') },
   database: databaseSettings(env, 'elitebgs-tick-listener'),
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
+  log: { level: env.LOG_LEVEL },
 })

@@ -16,13 +16,20 @@
 
 // The backend as a process: it stops cleanly on SIGTERM, and doesn't start without its database.
 
-import { spawn } from 'node:child_process'
+import { spawn, type ChildProcess } from 'node:child_process'
 import crypto from 'node:crypto'
 import path from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import { startApp, stopApp } from './helpers/app.ts'
+
+// A test that fails or times out mustn't leave its service running (with no one reading its output)
+const running = new Set<ChildProcess>()
+afterEach(() => {
+  for (const child of running) child.kill('SIGKILL')
+  running.clear()
+})
 
 const serviceDir = path.join(import.meta.dirname, '..')
 
@@ -35,6 +42,7 @@ function runBackend(
     cwd: serviceDir,
     env: {
       ...process.env,
+      LOG_LEVEL: 'info',
       NODE_ENV: 'production',
       PORT: '0',
       POSTGRES_SCHEMA: 'test_backend',
@@ -48,6 +56,8 @@ function runBackend(
       ...env,
     },
   })
+  running.add(child)
+  child.on('exit', () => running.delete(child))
   let output = ''
   const collect = (chunk: Buffer) => {
     output += chunk.toString()
@@ -70,7 +80,7 @@ describe('the backend process', () => {
     let health: number | undefined
     const result = await runBackend({}, (output, stop) => {
       const port = /Listening on http:\/\/127\.0\.0\.1:(\d+)/.exec(output)?.[1]
-      if (port && health === undefined && output.includes('[backend] started')) {
+      if (port && health === undefined && output.includes('started')) {
         health = 0
         void fetch(`http://127.0.0.1:${port}/health`).then((res) => {
           health = res.status
@@ -79,15 +89,15 @@ describe('the backend process', () => {
       }
     })
     expect(health).toBe(200)
-    expect(result.output).toContain('[backend] SIGTERM: shutting down')
-    expect(result.output).toContain('[backend] shut down cleanly')
+    expect(result.output).toContain('SIGTERM: shutting down')
+    expect(result.output).toContain('shut down cleanly')
     expect(result.code).toBe(0)
   })
 
   it('exits 1 without listening when PostgreSQL is unreachable', async () => {
     // Nothing listens on port 1
     const result = await runBackend({ POSTGRES_URL: 'postgres://127.0.0.1:1/elite_bgs', ELITEBGS_SKIP_DOTENV: 'true' })
-    expect(result.output).toContain('[backend] start-up failed')
+    expect(result.output).toContain('start-up failed')
     expect(result.output).not.toContain('Listening on')
     expect(result.code).toBe(1)
   })

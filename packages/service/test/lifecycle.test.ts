@@ -17,33 +17,44 @@
 import { spawn, type ChildProcess } from 'node:child_process'
 import path from 'node:path'
 
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { InFlight, Lifecycle } from '../src/index.ts'
+import { createLogger, InFlight, Lifecycle } from '../src/index.ts'
 
-/** A stand-in for process signals and exit, recording what the lifecycle does. */
-function harness() {
-  const handlers = new Map<string, (signal: NodeJS.Signals) => void>()
+// A test that fails or times out mustn't leave its service running (with no one reading its output)
+const running = new Set<ChildProcess>()
+afterEach(() => {
+  for (const child of running) child.kill('SIGKILL')
+  running.clear()
+})
+
+/** A stand-in for process signals, crashes and exit, recording what the lifecycle does. */
+function harness({ reportMs = 0 } = {}) {
+  const handlers = new Map<string, (value: unknown) => void>()
   const exits: number[] = []
   const reported: unknown[] = []
-  const signals = {
-    on: (event: string, handler: (signal: NodeJS.Signals) => void) => {
+  const events = {
+    on: (event: string, handler: (value: unknown) => void) => {
       handlers.set(event, handler)
-      return signals
+      return events
     },
     off: (event: string) => {
       handlers.delete(event)
-      return signals
+      return events
     },
-  } as unknown as Pick<NodeJS.Process, 'on' | 'off'>
+  } as unknown as Pick<NodeJS.EventEmitter, 'on' | 'off'>
   const lifecycle = new Lifecycle({
-    service: 'test',
-    reportError: (err) => reported.push(err),
+    logger: createLogger({ service: 'test', version: '0.0.0', level: 'silent' }),
+    reportError: async (err) => {
+      if (reportMs > 0) await new Promise((resolve) => setTimeout(resolve, reportMs))
+      reported.push(err)
+    },
     exit: (code) => exits.push(code),
-    signals,
+    events,
     deadlineMs: 200,
+    crashDeadlineMs: 100,
   })
-  const send = (signal: NodeJS.Signals) => handlers.get(signal)?.(signal)
+  const send = (event: string, value: unknown = event) => handlers.get(event)?.(value)
   return { lifecycle, exits, reported, send, handlers }
 }
 
@@ -110,6 +121,48 @@ describe('Lifecycle', () => {
     expect(exits).toEqual([1])
   })
 
+  it('shuts down with exit 1 on an uncaught exception, after reporting it', async () => {
+    const { lifecycle, exits, reported, send } = harness()
+    const closed = vi.fn()
+    await lifecycle.start(() => {
+      lifecycle.onShutdown('database', closed)
+    })
+    const error = new Error('broken invariant')
+    send('uncaughtException', error)
+    await lifecycle.shutdown()
+    expect(reported).toEqual([error])
+    expect(closed).toHaveBeenCalledOnce()
+    expect(exits).toEqual([1])
+  })
+
+  it('treats an unhandled rejection the same way', async () => {
+    const { lifecycle, exits, reported, send } = harness()
+    await lifecycle.start(() => undefined)
+    send('unhandledRejection', 'not an Error')
+    await lifecycle.shutdown()
+    expect(reported).toEqual(['not an Error'])
+    expect(exits).toEqual([1])
+  })
+
+  it("doesn't wait long for a crash report", async () => {
+    const { lifecycle, exits, reported, send } = harness({ reportMs: 1000 })
+    await lifecycle.start(() => undefined)
+    const started = Date.now()
+    send('uncaughtException', new Error('broken'))
+    await lifecycle.shutdown()
+    expect(Date.now() - started).toBeLessThan(500)
+    expect(reported).toHaveLength(0)
+    expect(exits).toEqual([1])
+  })
+
+  it('stops handling signals and crashes once shut down', async () => {
+    const { lifecycle, handlers } = harness()
+    await lifecycle.start(() => undefined)
+    expect([...handlers.keys()].sort()).toEqual(['SIGINT', 'SIGTERM', 'uncaughtException', 'unhandledRejection'])
+    await lifecycle.shutdown()
+    expect(handlers.size).toBe(0)
+  })
+
   it('exits at once on a second signal', async () => {
     const { lifecycle, exits, send } = harness()
     await lifecycle.start(() => {
@@ -131,14 +184,6 @@ describe('Lifecycle', () => {
     await Promise.all([lifecycle.shutdown(), lifecycle.shutdown()])
     expect(step).toHaveBeenCalledOnce()
     expect(exits).toEqual([0])
-  })
-
-  it('stops listening for signals after shutting down', async () => {
-    const { lifecycle, handlers } = harness()
-    await lifecycle.start(() => undefined)
-    expect(handlers.size).toBe(2)
-    await lifecycle.shutdown()
-    expect(handlers.size).toBe(0)
   })
 })
 
@@ -177,6 +222,8 @@ function runFixture(env: Record<string, string>, onOutput?: (text: string, child
   const child = spawn(process.execPath, [path.join(import.meta.dirname, 'fixtures', 'service.ts')], {
     env: { ...process.env, ...env },
   })
+  running.add(child)
+  child.on('exit', () => running.delete(child))
   let output = ''
   const collect = (chunk: Buffer) => {
     output += chunk.toString()
@@ -214,6 +261,19 @@ describe('a service process', () => {
   it('exits 1 when start-up fails', async () => {
     const result = await runFixture({ FAIL_START: 'true' })
     expect(result.output).toContain('start-up failed: database unreachable')
+    expect(result.code).toBe(1)
+  })
+
+  it('logs, reports and exits 1 on an uncaught exception, closing what it opened', async () => {
+    const result = await runFixture({ CRASH: 'true' })
+    const fatal = result.output
+      .split('\n')
+      .filter((line) => line.startsWith('{'))
+      .map((line) => JSON.parse(line) as { level: string; msg: string })
+      .find((entry) => entry.level === 'fatal')
+    expect(fatal?.msg).toBe('uncaught error: shutting down (broken invariant)')
+    expect(result.output).toContain('reported broken invariant')
+    expect(result.output).toContain('resource closed')
     expect(result.code).toBe(1)
   })
 

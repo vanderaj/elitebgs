@@ -19,6 +19,7 @@ import { Client, Events, GatewayIntentBits } from 'discord.js'
 import { InFlight } from '@elitebgs/service'
 
 import { reportError } from './bugsnag.ts'
+import { logger } from './log.ts'
 import { getDiscordSettings, isRegisteredUser } from './data/discord.ts'
 
 // GuildMembers is a privileged intent: enable "Server Members Intent" for the bot in the
@@ -44,7 +45,7 @@ export interface JoiningMember {
 export async function announce(text: string): Promise<boolean> {
   const settings = await getDiscordSettings()
   if (!settings) {
-    console.log('guild_id or admin_channel_id is not set in the configs document; not announcing')
+    logger.warn('guild_id or admin_channel_id is not set in the configs row; not announcing')
     return false
   }
   const channel = await client.channels.fetch(settings.adminChannelId)
@@ -66,7 +67,7 @@ export async function onGuildMemberAdd(member: JoiningMember): Promise<void> {
 }
 
 client.once(Events.ClientReady, (ready) => {
-  console.log(`Elite BGS Bot ready as ${ready.user.tag}`)
+  logger.info(`Elite BGS Bot ready as ${ready.user.tag}`)
 })
 
 /** Join events being handled, so a shutdown can let them finish. */

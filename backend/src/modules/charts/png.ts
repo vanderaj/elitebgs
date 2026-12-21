@@ -23,7 +23,7 @@
 import { spawn } from 'node:child_process'
 import path from 'node:path'
 
-import { HttpError } from '../utilities/http_error.ts'
+import { UnavailableError } from '@elitebgs/service'
 
 const SCRIPT = path.join(import.meta.dirname, 'svg-to-png.ts')
 export const MAX_RUNNING = 2
@@ -41,7 +41,7 @@ function acquire(): Promise<void> {
     return Promise.resolve()
   }
   if (waiting.length >= MAX_WAITING) {
-    return Promise.reject(new HttpError(503, 'Too many chart images being drawn: try again shortly'))
+    return Promise.reject(new UnavailableError('Too many chart images being drawn: try again shortly'))
   }
   return new Promise((resolve) => {
     waiting.push(resolve)

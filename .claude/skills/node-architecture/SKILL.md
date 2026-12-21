@@ -19,11 +19,13 @@ Phase 3 of the modernisation is architecture work. **Start phase 3 here**: read 
 - **One shared database package:** `@elitebgs/db` holds the schema types, migrations, connection, transactions, the configs row, tick helpers and test helpers. Code shared by two or more services goes into a workspace package like it, not into copies.
 - **Data modules are the only code that queries** (`src/data/*.ts`). Callers pass and get plain typed objects, never query builders. This is what let the move to PostgreSQL leave routes and the journal alone; keep it that way for any storage change.
 - **Config is read once** from the environment in each service's `config.ts`, validated with zod; startup fails naming missing keys, never values. Nothing else reads `process.env`.
-- **The API contract is the OpenAPI spec**, validated at the edge (`validateQuery`); cross-parameter rules throw `HttpError(400, ...)`; production 5xx bodies say only `Internal Server Error`.
+- **The API contract is the OpenAPI spec**, validated at the edge (`validateQuery`); cross-parameter rules throw `BadRequestError`; production 5xx bodies say only `Internal Server Error`.
 - **Writes are transactions** (`inTransaction`, retried on insert races and deadlocks), and every query in a data module goes through `queryRunner` so it joins the current one.
+- **Two kinds of error** (decided 2026-12-21): operational errors are `OperationalError` subclasses from `@elitebgs/service` (`BadRequestError`, `NotFoundError`, `UnavailableError`), answered with their `status` and logged; the listener's `MessageRejected` is a counted outcome, not an error. Anything else is a programmer error: don't catch it locally; the lifecycle's `uncaughtException`/`unhandledRejection` handlers log, report and exit 1 so systemd restarts a clean process.
+- **Structured logs with pino** (decided 2026-12-21): each service's `src/log.ts` `logger`, JSON lines with `level`, `service`, `version` and context fields (pass objects: `logger.info({ tick }, 'New tick')`, errors as `{ err }`). Add a redaction path in `redactPaths` for anything secret or personal before logging it. No `console` in services.
 - **Every service has `GET /health`** on localhost, used by `deploy.sh` and `healthcheck.sh`.
 - **CPU-heavy work leaves the event loop:** chart PNG conversion runs in a child process.
-- **Logs go to stdout/stderr** and so to journald; no log files.
+- **Logs go to stdout** and so to journald; no log files.
 
 ## Principles for new structure
 
@@ -42,8 +44,6 @@ Our reading of the reference, applied to this code:
 
 Checked 2026-12-21 against master; confirm each before acting.
 
-- **Error hierarchy:** only `HttpError` exists in the backend; the listeners use plain `Error`.
-- **Logging:** 28 source files call `console` directly, with no levels or structure.
 - **`eddn_listener/src/journal.ts`** is about 870 lines covering systems, factions, conflicts and stations: split it by component.
 - **Branded ids:** see the `typescript` skill. Decide here, since it touches every data module.
 - **Redis:** optional and off by default (decided 2026-12-21: it stays optional).

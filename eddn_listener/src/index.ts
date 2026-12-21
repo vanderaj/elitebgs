@@ -19,18 +19,19 @@
 
 import { closeHttp, Lifecycle, listenHttp } from '@elitebgs/service'
 
-import { reportError } from './bugsnag.ts'
+import { reporter } from './bugsnag.ts'
 import { config } from './config.ts'
 import { checkDatabase, closeDb } from './db.ts'
+import { logger } from './log.ts'
 import { start, stop } from './listener.ts'
 import { app } from './server.ts'
 
-const lifecycle = new Lifecycle({ service: 'eddn_listener', reportError })
+const lifecycle = new Lifecycle({ logger, reportError: (err) => reporter.reportError(err) })
 
 await lifecycle.start(async () => {
   lifecycle.onShutdown('database', closeDb)
   await checkDatabase()
-  const server = await listenHttp(app, config.http)
+  const server = await listenHttp(app, { ...config.http, logger })
   lifecycle.onShutdown('http', () => closeHttp(server))
   start()
   lifecycle.onShutdown('eddn', stop)

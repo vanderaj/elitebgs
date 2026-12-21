@@ -19,9 +19,10 @@ import crypto from 'node:crypto'
 import cors from 'cors'
 import express from 'express'
 
+import { BadRequestError } from '@elitebgs/service'
+
 import { type SystemFilter, findSystemsPage } from '../../../data/systems.ts'
 import { checkHistoryLimit } from '../../../modules/utilities/history_limit.ts'
-import { HttpError } from '../../../modules/utilities/http_error.ts'
 import { objCache } from '../../../modules/utilities/rediscache.ts'
 
 import { apiQuery, beginsWith, hasFilter, historyWindow, lowerList, optionalList, pageOf } from './query.ts'
@@ -43,11 +44,10 @@ router.get('/', cors(), async (req, res, next) => {
     const q = apiQuery(req)
     if (Number(q.referenceDistanceMin) && Number(q.referenceDistanceMin) !== 0) {
       if (Number(q.referenceDistance) > Number(q.referenceDistanceMin) + 10) {
-        throw new HttpError(400, 'referenceDistance cannot be more than 10 LY of referenceDistanceMin')
+        throw new BadRequestError('referenceDistance cannot be more than 10 LY of referenceDistanceMin')
       }
     } else if (Number(q.referenceDistance) > 30) {
-      throw new HttpError(
-        400,
+      throw new BadRequestError(
         'referenceDistance cannot be more than 30 LY. Use referenceDistanceMin to calculate a shell',
       )
     }
@@ -92,10 +92,10 @@ router.get('/', cors(), async (req, res, next) => {
     const history = historyWindow(q)
     const minimal = q.minimal === 'true'
     if (history && minimal) {
-      throw new HttpError(400, 'Minimal cannot work with History')
+      throw new BadRequestError('Minimal cannot work with History')
     }
     if (!hasFilter(filter)) {
-      throw new HttpError(400, 'Add at least 1 query parameter to limit traffic')
+      throw new BadRequestError('Add at least 1 query parameter to limit traffic')
     }
     // Only with a faction filter: it narrows which factions count, it isn't a filter itself
     filter.factionControl = q.factionControl === 'true'

@@ -19,14 +19,15 @@
 import { createReporter } from '@elitebgs/service'
 
 import { config } from './config.ts'
+import { logger } from './log.ts'
 import { version } from './version.ts'
 
-const reporter = createReporter({ ...config.bugsnag, version })
+export const reporter = createReporter({ ...config.bugsnag, version, logger })
 
 /** The Bugsnag client, or null when crash reporting is off. */
 export const bugsnagClient = reporter.client
 
 /** Log an error, and send it to Bugsnag when that is on. */
 export function reportError(err: unknown, metadata: Record<string, unknown> = {}): void {
-  reporter.reportError(err, metadata)
+  void reporter.reportError(err, metadata)
 }

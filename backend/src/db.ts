@@ -20,6 +20,7 @@
 import { assertMigrated, openDatabase, safeUrl } from '@elitebgs/db'
 
 import { config } from './config.ts'
+import { logger } from './log.ts'
 
 const opened = openDatabase(config.database)
 
@@ -32,7 +33,7 @@ export const pool = opened.pool
  */
 export async function checkDatabase(): Promise<void> {
   await assertMigrated(pool)
-  console.log(`Connected to ${safeUrl(config.database.url)}`)
+  logger.info(`Connected to ${safeUrl(config.database.url)}`)
 }
 
 export async function closeDb(): Promise<void> {

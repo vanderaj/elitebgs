@@ -15,9 +15,10 @@
  */
 
 import express, { type ErrorRequestHandler } from 'express'
-import logger from 'morgan'
+import { accessLog } from '@elitebgs/service'
 
 import { bugsnagClient } from './bugsnag.ts'
+import { logger } from './log.ts'
 import { status } from './listener.ts'
 
 export const app = express()
@@ -27,7 +28,7 @@ const bugsnagExpress = bugsnagClient?.getPlugin('express')
 
 // Middleware runs in order: Bugsnag and the request log must come before the routes
 if (bugsnagExpress) app.use(bugsnagExpress.requestHandler)
-app.use(logger(production ? 'combined' : 'dev'))
+app.use(accessLog(logger))
 
 // For systemd/monitoring: healthy while connected to the tick server.
 // (Ticks themselves are irregular, so their age says little about our health.)
@@ -45,7 +46,8 @@ if (bugsnagExpress) app.use(bugsnagExpress.errorHandler)
 
 // Error handler: stack traces only outside production
 const errorHandler: ErrorRequestHandler = (err: { status?: number; message?: string }, _req, res, _next) => {
-  if (!production) console.log(err)
+  // Client errors are in the access log; a server error is a fault, so log it in full
+  if ((err.status ?? 500) >= 500) logger.error({ err }, err.message ?? 'request failed')
   res.status(err.status ?? 500).send({ message: err.message, error: production ? {} : err })
 }
 app.use(errorHandler)

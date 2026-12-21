@@ -25,7 +25,7 @@ import Ajv2020Module, { type ErrorObject, type Options, type ValidateFunction } 
 import addFormatsModule from 'ajv-formats'
 import type { RequestHandler } from 'express'
 
-import { HttpError } from '../utilities/http_error.ts'
+import { BadRequestError } from '@elitebgs/service'
 
 // Both are CommonJS packages whose types declare an ES default export, so TypeScript (NodeNext)
 // sees the default under .default; Node provides it there too.
@@ -156,7 +156,7 @@ export function validateQuery(operationId: string): RequestHandler {
       return
     }
     const error = check.errors?.[0]
-    next(new HttpError(400, error ? describeError(error) : 'invalid query string'))
+    next(new BadRequestError(error ? describeError(error) : 'invalid query string'))
   }
 }
 

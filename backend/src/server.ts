@@ -18,15 +18,17 @@ import cors from 'cors'
 import express, { type ErrorRequestHandler, type RequestHandler } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import session from 'express-session'
-import logger from 'morgan'
 import passport from 'passport'
 import { type Profile, Strategy as DiscordStrategy } from 'passport-discord'
 import swaggerUi from 'swagger-ui-express'
+
+import { accessLog } from '@elitebgs/service'
 
 import { bugsnagClient, reportError } from './bugsnag.ts'
 import { config } from './config.ts'
 import { createSessionStore, databaseIsUp } from './data/sessions.ts'
 import { type NewUser, type UserProfile, createUser, findUserByDiscordId, updateUserProfile } from './data/users.ts'
+import { logger } from './log.ts'
 import * as openapi from './modules/openapi/index.ts'
 import { notifyGuildBot } from './modules/utilities/guild_bot.ts'
 import { createCache, setObjCache } from './modules/utilities/rediscache.ts'
@@ -53,6 +55,8 @@ const bugsnagMiddleware = bugsnagClient?.getPlugin('express')
 if (bugsnagMiddleware) {
   app.use(bugsnagMiddleware.requestHandler)
 }
+// The access log comes before every route, so each request is logged once it finishes
+app.use(accessLog(logger))
 // JSON only: the frontend never posts forms, and accepting form bodies would let a
 // cross-site HTML form drive the cookie-authenticated routes (CSRF).
 app.use(express.json())
@@ -165,37 +169,23 @@ interface ErrorFields {
   message?: string
 }
 
-// development error handler
-// will print stacktrace
-if (app.get('env') === 'development') {
-  app.use(logger('dev'))
-  const developmentErrors: ErrorRequestHandler = (err: ErrorFields, _req, res, _next) => {
-    res.status(statusOf(err.status))
-    res.send({
-      message: err.message,
-      error: err,
-    })
-    console.log(err)
+// The error handler. Client errors say what was wrong (and are in the access log); server
+// errors are faults: logged in full, and in production answered with no details.
+const development = app.get('env') === 'development'
+const errorHandler: ErrorRequestHandler = (err: ErrorFields, _req, res, _next) => {
+  const status = statusOf(err.status, err.statusCode)
+  if (status >= 500) logger.error({ err }, err.message ?? 'request failed')
+  res.status(status)
+  if (development) {
+    res.send({ message: err.message, error: err })
+    return
   }
-  app.use(developmentErrors)
+  res.send({
+    message: status < 500 && err.expose !== false ? err.message : 'Internal Server Error',
+    error: {},
+  })
 }
-
-// production error handler
-// no stacktraces leaked to user
-if (app.get('env') === 'production') {
-  app.use(logger('combined'))
-  const productionErrors: ErrorRequestHandler = (err: ErrorFields, _req, res, _next) => {
-    const status = statusOf(err.status, err.statusCode)
-    res.status(status)
-    // Client errors say what was wrong; server errors keep their details in the log.
-    if (status >= 500) console.error(err)
-    res.send({
-      message: status < 500 && err.expose !== false ? err.message : 'Internal Server Error',
-      error: {},
-    })
-  }
-  app.use(productionErrors)
-}
+app.use(errorHandler)
 
 passport.serializeUser((user, done) => {
   done(null, user.id)

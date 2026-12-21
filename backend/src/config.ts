@@ -20,7 +20,7 @@ import { z } from 'zod'
 
 import { databaseSettings, postgresEnv } from '@elitebgs/db'
 
-import { bool, bugsnagEnv, httpEnv, loadConfig, loadEnv, requireWhen } from '@elitebgs/service'
+import { bool, bugsnagEnv, httpEnv, loadConfig, logEnv, loadEnv, requireWhen } from '@elitebgs/service'
 
 const serviceDir = path.join(import.meta.dirname, '..')
 
@@ -81,6 +81,7 @@ const schema = z
     REDIS_CACHE_TTL: z.coerce.number().int().positive().default(300),
 
     ...bugsnagEnv,
+    ...logEnv,
   })
   .superRefine((env, ctx) => {
     requireWhen(env, ctx, 'GUILD_BOT_ENABLED', 'GUILD_BOT_URL')
@@ -103,4 +104,5 @@ export const config = Object.freeze({
   guildBot: { enabled: env.GUILD_BOT_ENABLED, url: env.GUILD_BOT_URL, secret: env.GUILD_BOT_SECRET },
   redis: { enabled: env.REDIS_ENABLED, url: env.REDIS_URL, ttl: env.REDIS_CACHE_TTL },
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
+  log: { level: env.LOG_LEVEL },
 })

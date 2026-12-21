@@ -18,6 +18,8 @@
 
 export { bool, bugsnagEnv, httpEnv, loadConfig, requireWhen, type LoadConfigOptions } from './config.ts'
 export { formatConfigError, loadEnv, type ConfigIssue } from './env.ts'
-export { closeHttp, listenHttp, parsePort, type HttpSettings } from './http.ts'
+export { BadRequestError, isOperational, NotFoundError, OperationalError, UnavailableError } from './errors.ts'
+export { closeHttp, listenHttp, parsePort, type HttpSettings, type ListenOptions } from './http.ts'
 export { InFlight, Lifecycle, type LifecycleOptions } from './lifecycle.ts'
+export { accessLog, createLogger, logEnv, redactPaths, type Logger, type LoggerSettings } from './log.ts'
 export { createReporter, type Reporter, type ReporterSettings } from './report.ts'

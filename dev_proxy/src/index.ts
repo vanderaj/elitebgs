@@ -19,12 +19,13 @@
 import { listenHttp } from '@elitebgs/service'
 
 import { config } from './config.ts'
+import { logger } from './log.ts'
 import { app } from './server.ts'
 
 try {
-  await listenHttp(app, config.http)
-  console.log(`Environment: ${String(app.get('env'))}`)
+  await listenHttp(app, { ...config.http, logger })
+  logger.info(`Environment: ${String(app.get('env'))}`)
 } catch (error) {
-  console.error(error instanceof Error ? error.message : error)
+  logger.fatal(error instanceof Error ? error.message : String(error))
   process.exit(1)
 }

@@ -17,42 +17,56 @@
 // A service's start and stop. Start-up either completes or the process exits non-zero, so
 // systemd restarts it (RestartSec=5) and a deploy's health check sees the failure. On SIGTERM
 // (systemd's stop) or SIGINT (Ctrl+C), the registered shutdown steps run, newest first, so
-// the service stops taking work before it closes what that work needs.
+// the service stops taking work before it closes what that work needs. An uncaught exception or
+// unhandled rejection is a programmer error: it is logged and reported, and the service shuts
+// down with exit code 1 within a short deadline.
+
+import type { Logger } from './log.ts'
 
 export interface LifecycleOptions {
-  /** The service's name, for log lines */
-  service: string
-  /** Reports a failed start-up or shutdown step */
-  reportError: (err: unknown) => void
+  logger: Logger
+  /** Reports a failed start-up, a failed shutdown step or a crash */
+  reportError: (err: unknown) => Promise<void>
   /** The longest a shutdown may take before the process exits anyway (within systemd's 30 s) */
   deadlineMs?: number
+  /** The same, after a crash: the process may be in a bad state, so don't wait long */
+  crashDeadlineMs?: number
   /** Ends the process; tests replace it */
   exit?: (code: number) => void
-  /** Where signals come from; tests replace it */
-  signals?: Pick<NodeJS.Process, 'on' | 'off'>
+  /** Where signals and crashes are reported; tests replace it */
+  events?: Pick<NodeJS.EventEmitter, 'on' | 'off'>
 }
 
 type Step = () => Promise<void> | void
 
 export class Lifecycle {
-  readonly #service: string
-  readonly #reportError: (err: unknown) => void
+  readonly #logger: Logger
+  readonly #reportError: (err: unknown) => Promise<void>
   readonly #deadlineMs: number
+  readonly #crashDeadlineMs: number
   readonly #exit: (code: number) => void
-  readonly #signals: Pick<NodeJS.Process, 'on' | 'off'>
+  readonly #events: Pick<NodeJS.EventEmitter, 'on' | 'off'>
   readonly #steps: { name: string; step: Step }[] = []
   #stopping: Promise<void> | null = null
 
-  constructor({ service, reportError, deadlineMs = 20000, exit, signals = process }: LifecycleOptions) {
-    this.#service = service
+  constructor({
+    logger,
+    reportError,
+    deadlineMs = 20000,
+    crashDeadlineMs = 5000,
+    exit,
+    events = process,
+  }: LifecycleOptions) {
+    this.#logger = logger
     this.#reportError = reportError
     this.#deadlineMs = deadlineMs
+    this.#crashDeadlineMs = crashDeadlineMs
     this.#exit =
       exit ??
       ((code) => {
         process.exit(code)
       })
-    this.#signals = signals
+    this.#events = events
   }
 
   /** Whether a shutdown has begun: work in progress should finish, new work shouldn't start. */
@@ -69,19 +83,22 @@ export class Lifecycle {
   }
 
   /**
-   * Run start-up. Signal handling begins first, so a stop during start-up still runs the
-   * steps registered so far. If start-up throws, the error is reported and the service shuts
-   * down with exit code 1.
+   * Run start-up. Signal and crash handling begin first, so a stop during start-up still runs
+   * the steps registered so far. If start-up throws, the error is reported and the service
+   * shuts down with exit code 1.
    */
   async start(startup: () => Promise<void> | void): Promise<void> {
-    this.#signals.on('SIGTERM', this.#onSignal)
-    this.#signals.on('SIGINT', this.#onSignal)
+    this.#events.on('SIGTERM', this.#onSignal)
+    this.#events.on('SIGINT', this.#onSignal)
+    this.#events.on('uncaughtException', this.#onCrash)
+    this.#events.on('unhandledRejection', this.#onCrash)
     try {
       await startup()
-      if (!this.stopping) console.log(`[${this.#service}] started`)
+      if (!this.stopping) this.#logger.info('started')
     } catch (err) {
-      console.error(`[${this.#service}] start-up failed: ${err instanceof Error ? err.message : String(err)}`)
-      this.#reportError(err)
+      // The reporter logs the error itself, with its stack
+      this.#logger.fatal(`start-up failed: ${err instanceof Error ? err.message : String(err)}`)
+      void this.#reportError(err)
       await this.shutdown(1)
     }
   }
@@ -91,44 +108,60 @@ export class Lifecycle {
    * deadline passed. Calling it again returns the shutdown already under way.
    */
   shutdown(code = 0): Promise<void> {
-    this.#stopping ??= this.#runShutdown(code)
+    this.#stopping ??= this.#runShutdown(code, this.#deadlineMs)
     return this.#stopping
   }
 
   readonly #onSignal = (signal: NodeJS.Signals): void => {
     if (this.stopping) {
-      console.error(`[${this.#service}] ${signal} again: exiting now`)
+      this.#logger.warn(`${signal} again: exiting now`)
       this.#exit(1)
       return
     }
-    console.log(`[${this.#service}] ${signal}: shutting down`)
+    this.#logger.info(`${signal}: shutting down`)
     void this.shutdown(0)
   }
 
-  async #runShutdown(code: number): Promise<void> {
+  // A programmer error nothing caught: log it, report it (waiting for the report, briefly), and
+  // shut down so systemd starts a clean process.
+  readonly #onCrash = (reason: unknown): void => {
+    this.#logger.fatal(`uncaught error: shutting down (${reason instanceof Error ? reason.message : String(reason)})`)
+    if (this.stopping) return
+    this.#stopping = (async () => {
+      const deadline = new Promise<void>((resolve) => {
+        setTimeout(resolve, this.#crashDeadlineMs).unref()
+      })
+      await Promise.race([this.#reportError(reason), deadline])
+      await this.#runShutdown(1, this.#crashDeadlineMs)
+    })()
+  }
+
+  async #runShutdown(code: number, deadlineMs: number): Promise<void> {
     let exitCode = code
     const deadline = new Promise<'deadline'>((resolve) => {
-      setTimeout(resolve, this.#deadlineMs, 'deadline').unref()
+      setTimeout(resolve, deadlineMs, 'deadline').unref()
     })
     const steps = (async () => {
       for (const { name, step } of [...this.#steps].reverse()) {
         try {
           await step()
         } catch (err) {
-          console.error(`[${this.#service}] shutdown step "${name}" failed`)
-          this.#reportError(err)
+          this.#logger.error({ step: name }, `shutdown step "${name}" failed`)
+          void this.#reportError(err)
           exitCode = 1
         }
       }
     })()
     if ((await Promise.race([steps, deadline])) === 'deadline') {
-      console.error(`[${this.#service}] shutdown took longer than ${String(this.#deadlineMs)} ms: exiting`)
+      this.#logger.error(`shutdown took longer than ${String(deadlineMs)} ms: exiting`)
       exitCode = 1
     } else {
-      console.log(`[${this.#service}] shut down${exitCode === 0 ? ' cleanly' : ''}`)
+      this.#logger.info(`shut down${exitCode === 0 ? ' cleanly' : ''}`)
     }
-    this.#signals.off('SIGTERM', this.#onSignal)
-    this.#signals.off('SIGINT', this.#onSignal)
+    this.#events.off('SIGTERM', this.#onSignal)
+    this.#events.off('SIGINT', this.#onSignal)
+    this.#events.off('uncaughtException', this.#onCrash)
+    this.#events.off('unhandledRejection', this.#onCrash)
     this.#exit(exitCode)
   }
 }

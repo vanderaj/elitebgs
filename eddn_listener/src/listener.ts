@@ -24,6 +24,7 @@ import { InFlight } from '@elitebgs/service'
 
 import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
+import { logger } from './log.ts'
 import { JOURNAL_SCHEMAS, Journal } from './journal.ts'
 
 /**
@@ -58,7 +59,7 @@ function connectToEDDN(): void {
   sock.subscribe()
   socket = sock
   status.connectedAt = Date.now()
-  console.log(`Subscribed to the EDDN relay at ${config.eddn.relay}`)
+  logger.info(`Subscribed to the EDDN relay at ${config.eddn.relay}`)
   void receive(sock)
 }
 
