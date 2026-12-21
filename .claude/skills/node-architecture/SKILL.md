@@ -38,7 +38,7 @@ Our reading of the reference, applied to this code:
 
 ## Known gaps (phase 3 candidates)
 
-Checked 2026-12-21; confirm each before acting.
+Checked 2026-12-21 against master; confirm each before acting.
 
 - **Shutdown:** `eddn_listener`, `tick_listener` and `guild_bot` handle only `SIGINT` (in `db.ts`), and the backend handles neither, so a `systemctl stop` never runs a clean shutdown.
 - **Duplicated service skeleton:** each service has its own `db.ts`, `bugsnag.ts`, `config.ts` boilerplate, health server and `index.ts`. Candidates for a shared service package (config loading helpers, database open and check, error reporting, health endpoint, shutdown).
@@ -46,7 +46,12 @@ Checked 2026-12-21; confirm each before acting.
 - **Logging:** 28 source files call `console` directly, with no levels or structure.
 - **`eddn_listener/src/journal.ts`** is about 870 lines covering systems, factions, conflicts and stations: split it by component.
 - **Branded ids:** see the `typescript` skill. Decide here, since it touches every data module.
-- **Redis:** the backend cache is optional and off by default; decide whether it stays.
+- **Redis:** optional and off by default (decided 2026-12-21: it stays optional).
+- **Start-up checks aren't enforced:** every service calls `void connectDb()`, so a pending migration or an unreachable database is logged and the service runs on.
+- **Unbounded listener concurrency:** each EDDN message starts a transaction without waiting, against a pool of 10; nothing bounds or reports a backlog.
+- **API caching repeated per route,** and the **chart generator fetches its own API** over the local socket (spending the caller's rate limit).
+
+The full list, with the proposed decisions and PR order, is in `docs/design/architecture.md`.
 - **Upstream issues:** the elite-kode/elitebgs issues triaged as real (several involve the database move: #252, #234, #375, #239) are phase 3 work, each fixed with a test and cross-linked upstream. At the end of phase 3, report which issues can be closed and which are service restoration or not actionable.
 
 ## Starting phase 3
