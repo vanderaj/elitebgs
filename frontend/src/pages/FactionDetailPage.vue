@@ -69,6 +69,7 @@
           >
           <template v-else>{{ item.opponent }}</template>
         </template>
+        <template #[`item.updated`]="{ item }"><updated-at :time="item.updated" compact /></template>
       </v-data-table>
     </template>
   </v-container>
@@ -86,6 +87,7 @@ import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import StateKey from '@/components/bgs/StateKey.vue'
+import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
@@ -127,6 +129,7 @@ const CONFLICT_HEADERS = [
   { title: FIELDS.opponent.label, key: 'opponent' },
   { title: FIELDS.stake.label, key: 'stake' },
   { title: FIELDS.daysWon.label, key: 'daysWon', align: 'end' as const },
+  { title: FIELDS.updated.label, key: 'updated' },
 ]
 
 const conflicts = computed(() =>
@@ -140,6 +143,8 @@ const conflicts = computed(() =>
       opponentId: c.opponent_faction_id,
       stake: c.stake || 'Nothing',
       daysWon: c.days_won ?? 0,
+      // Conflicts come with the faction's presence in the system (upstream #181)
+      updated: p.updated_at,
     })),
   ),
 )
