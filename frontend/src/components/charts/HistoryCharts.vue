@@ -14,14 +14,15 @@
   limitations under the License.
 -->
 
-<!-- A system's or faction's history over the last few days: influence, state, active, pending and
-     recovering states, and happiness, each as a chart with the same data as a table -->
+<!-- A system's or faction's history over the last few days, or between two dates typed or picked
+     (upstream #220): influence, state, active, pending and recovering states, and happiness, each as
+     a chart with the same data as a table -->
 <template>
   <section :aria-labelledby="headingId">
     <div class="d-flex flex-wrap align-center justify-space-between ga-4 mb-2">
       <component :is="headingTag" :id="headingId" class="text-headline-small">{{ heading }}</component>
       <v-btn-toggle
-        v-model="days"
+        v-model="period"
         mandatory
         divided
         variant="outlined"
@@ -30,8 +31,17 @@
         :aria-label="`${heading}: period`"
       >
         <v-btn v-for="option in DAY_OPTIONS" :key="option" :value="option">{{ option }} days</v-btn>
+        <v-btn value="custom">Custom</v-btn>
       </v-btn-toggle>
     </div>
+    <v-row v-if="period === 'custom'" dense class="mb-1">
+      <v-col cols="12" sm="6" md="3">
+        <v-text-field v-model="from" type="date" label="From (UTC)" :max="today" density="compact" hide-details />
+      </v-col>
+      <v-col cols="12" sm="6" md="3">
+        <v-text-field v-model="to" type="date" label="To (UTC)" :max="today" density="compact" hide-details />
+      </v-col>
+    </v-row>
     <p role="status" class="text-body-medium mb-2">{{ status }}</p>
     <template v-if="history && !only">
       <v-tabs v-model="tab" show-arrows color="primary">
@@ -70,6 +80,7 @@ import { chartTheme } from '@/components/charts/chartTheme'
 import HistoryChart, { type ChartView } from '@/components/charts/HistoryChart.vue'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatInfluence } from '@/utils/bgs'
+import { toDateInput, utcDayRange } from '@/utils/time'
 
 const props = withDefaults(
   defineProps<{
@@ -91,32 +102,46 @@ const DAY = 24 * 60 * 60 * 1000
 const names = useGameNamesStore()
 const vuetifyTheme = useTheme()
 const headingId = computed(() => `history-${props.kind}-${props.id}`)
-const days = ref(props.initialDays)
+// A preset number of days up to now, or 'custom': the dates in `from` and `to`
+const period = ref<number | 'custom'>(props.initialDays)
+const today = toDateInput(Date.now())
+const from = ref(toDateInput(Date.now() - (props.initialDays - 1) * DAY))
+const to = ref(today)
 const tab = ref('influence')
+
+/** The window asked for; `live` when it runs to now, so open states last until "Now" */
+const windowOf = (): { timeMin: number; timeMax: number; live: boolean } => {
+  const now = Date.now()
+  if (period.value !== 'custom') return { timeMin: now - period.value * DAY, timeMax: now, live: true }
+  const range = utcDayRange(from.value || today, to.value || today, now)
+  return { ...range, live: range.timeMax === now }
+}
 
 const history = shallowRef<SystemHistory | FactionHistory | null>(null)
 const loading = ref(false)
-const failed = ref(false)
-const now = ref(Date.now())
+// 'too-long': the API refused the window (more history than it returns at once)
+const failed = ref<false | 'error' | 'too-long'>(false)
+// The window shown: where open states end, and whether that is "Now"
+const shown = ref({ timeMin: 0, timeMax: Date.now(), live: true })
 
 let latest = 0
 watch(
-  () => [props.id, days.value] as const,
-  async ([id, span]) => {
+  () => [props.id, period.value, from.value, to.value] as const,
+  async ([id]) => {
     const mine = ++latest
     loading.value = true
-    const end = Date.now()
+    const range = windowOf()
     try {
       const found =
         props.kind === 'systems'
-          ? await fetchSystemHistory(id, end - span * DAY, end)
-          : await fetchFactionHistory(id, end - span * DAY, end)
+          ? await fetchSystemHistory(id, range.timeMin, range.timeMax)
+          : await fetchFactionHistory(id, range.timeMin, range.timeMax)
       if (mine !== latest) return
       history.value = found
-      now.value = end
+      shown.value = range
       failed.value = false
-    } catch {
-      if (mine === latest) failed.value = true
+    } catch (err) {
+      if (mine === latest) failed.value = err instanceof Error && err.message.endsWith(': 400') ? 'too-long' : 'error'
     } finally {
       if (mine === latest) loading.value = false
     }
@@ -124,10 +149,21 @@ watch(
   { immediate: true },
 )
 
+/** "over the last 10 days" or "from <date> to <date>", for the status and chart descriptions */
+const periodText = computed(() =>
+  period.value === 'custom'
+    ? `from ${formatUtc(shown.value.timeMin)} to ${formatUtc(shown.value.timeMax)}`
+    : `over the last ${String(period.value)} days`,
+)
+
 const status = computed(() => {
+  if (failed.value === 'too-long')
+    return 'There is too much history in that period to show at once. Choose a shorter one.'
   if (failed.value) return 'Could not load the history. Try again later.'
   if (loading.value) return 'Loading the history…'
-  return `The last ${days.value} days, to ${formatUtc(now.value)}.`
+  return period.value === 'custom'
+    ? `From ${formatUtc(shown.value.timeMin)} to ${formatUtc(shown.value.timeMax)}.`
+    : `The last ${String(period.value)} days, to ${formatUtc(shown.value.timeMax)}.`
 })
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -160,7 +196,7 @@ const influenceView = (lines: Line[]): ChartView => {
     empty: rows.length === 0,
     option: influenceOption(lines, options.value),
     height: 380,
-    label: `Influence of each ${rowNoun.value.toLowerCase()} over the last ${days.value} days, as a line chart. The table below has the same data.`,
+    label: `Influence of each ${rowNoun.value.toLowerCase()} ${periodText.value}, as a line chart. The table below has the same data.`,
     headers: [
       { title: rowNoun.value, key: 'name' },
       { title: 'At the start', key: 'first', align: 'end' as const },
@@ -187,7 +223,7 @@ const timelineView = (timeline: Timeline, spec: (typeof TIMELINES)[number]): Cha
     empty: timeline.periods.length === 0,
     option: timelineOption(timeline, label, { ...options.value, labelWidth: narrow() ? 110 : 180 }),
     height: timelineHeight(timeline),
-    label: `${spec.title} of each ${rowNoun.value.toLowerCase()} over the last ${days.value} days, as bars along time. The table below has the same data.`,
+    label: `${spec.title} of each ${rowNoun.value.toLowerCase()} ${periodText.value}, as bars along time. The table below has the same data.`,
     headers: [
       { title: rowNoun.value, key: 'row' },
       { title: spec.title === 'Happiness' ? 'Happiness' : 'State', key: 'value' },
@@ -198,7 +234,7 @@ const timelineView = (timeline: Timeline, spec: (typeof TIMELINES)[number]): Cha
       row: p.row,
       value: label(p.value),
       from: formatUtc(p.start),
-      to: p.end === now.value ? 'Now' : formatUtc(p.end),
+      to: shown.value.live && p.end === shown.value.timeMax ? 'Now' : formatUtc(p.end),
     })),
   }
 }
@@ -212,8 +248,8 @@ const charts = computed((): ChartView[] => {
   if (props.only) return views
   for (const spec of TIMELINES) {
     const timeline = isSystem
-      ? systemTimeline(h, spec.key, now.value)
-      : factionTimeline(h as FactionHistory, spec.key, now.value)
+      ? systemTimeline(h, spec.key, shown.value.timeMax)
+      : factionTimeline(h as FactionHistory, spec.key, shown.value.timeMax)
     views.push(timelineView(timeline, spec))
   }
   return views

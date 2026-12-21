@@ -57,10 +57,12 @@
 
     <h2>History charts</h2>
     <p>
-      Below the tables, a system's or faction's page charts its history over the last 7, 10 or 30 days: influence,
-      state, active, pending and recovering states, and happiness, one tab each. Point at or tap a line or bar to see
-      its values. In the influence chart, select a name in the legend to hide or show its line. Under each chart, open
-      the table to read the same data as text. The tick page charts the time of day of each tick.
+      Below the tables, a system's or faction's page charts its history over the last 7, 10 or 30 days, or between two
+      dates you choose (<strong>Custom</strong>; type or pick them, in UTC): influence, state, active, pending and
+      recovering states, and happiness, one tab each. A very long period for a big faction can be too much to show at
+      once; the page then asks for a shorter one. Point at or tap a line or bar to see its values. In the influence
+      chart, select a name in the legend to hide or show its line. Under each chart, open the table to read the same
+      data as text. The tick page charts the time of day of each tick.
     </p>
     <p>
       Elite BGS records a faction only when its data changes, so a line runs on at the last value until the next change.
