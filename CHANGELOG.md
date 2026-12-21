@@ -106,6 +106,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - A faction's systems table shows what the last tick did to its influence in each system, sortable, so you can see where it is trending up or down (upstream #145, [#54](https://github.com/vanderaj/elitebgs/pull/54)).
 - A system's factions table shows each faction's government and allegiance, and its filter matches them (upstream #65, [#55](https://github.com/vanderaj/elitebgs/pull/55)).
 - A search overtaken by a newer one, or by leaving the page, is cancelled rather than left running; the account page's add box no longer shows an old search's results after it is cleared. The code uses Vue 3.5's props destructuring, function declarations and stricter lint rules ([#57](https://github.com/vanderaj/elitebgs/pull/57)).
+- Route names and params are checked when the site is built (typed routes from Vue Router 5) ([#58](https://github.com/vanderaj/elitebgs/pull/58)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend

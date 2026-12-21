@@ -72,6 +72,7 @@ import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { FIELDS } from '@/fields'
 import { formatCount, formatInfluence } from '@/utils/bgs'
 import { describeChange, type TickChange } from '@/utils/trend'
+import type { RouteLocationRaw } from 'vue-router'
 
 export interface PresenceRow {
   id: string
@@ -114,7 +115,7 @@ function changeIcon(change: TickChange | undefined) {
         : mdiMinus
 }
 
-function route(id: string) {
+function route(id: string): RouteLocationRaw {
   return linkTo === 'faction'
     ? { name: 'faction-detail', params: { factionId: id } }
     : { name: 'system-detail', params: { systemId: id } }
