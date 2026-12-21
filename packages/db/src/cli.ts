@@ -25,7 +25,7 @@ import path from 'node:path'
 import { z } from 'zod'
 
 import { formatConfigError, loadEnv } from '../../../shared/load-env.js'
-import { openDatabase, safeUrl } from './connect.ts'
+import { openDatabase } from './connect.ts'
 import { databaseSettings, postgresEnv } from './env.ts'
 import { migrate, pendingMigrations } from './migrate.ts'
 
@@ -42,11 +42,8 @@ const { pool, close } = openDatabase(databaseSettings(parsed.data, 'elitebgs-mig
 try {
   if (command === 'migrate') {
     const applied = await migrate(pool)
-    console.log(
-      applied.length === 0
-        ? `${safeUrl(parsed.data.POSTGRES_URL)}: up to date`
-        : `${safeUrl(parsed.data.POSTGRES_URL)}: applied ${String(applied.length)} migration(s)`,
-    )
+    // Nothing about the connection is printed: the URL may carry a password
+    console.log(applied.length === 0 ? 'Up to date' : `Applied ${applied.join(', ')}`)
   } else if (command === 'status') {
     const pending = await pendingMigrations(pool)
     console.log(pending.length === 0 ? 'No pending migrations' : `Pending: ${pending.join(', ')}`)

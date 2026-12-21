@@ -116,19 +116,30 @@ export interface UserFields {
   stations?: MonitoredItem[]
 }
 
+const USER_FIELDS = [
+  'username',
+  'discriminator',
+  'avatar',
+  'access',
+  'factions',
+  'systems',
+  'stations',
+] as const satisfies readonly (keyof UserFields)[]
+
 /**
  * Set fields of a user record, and clear others (the admin page's edit). A cleared list is
  * empty, a cleared access level NORMAL, a cleared text field null.
  */
 export async function updateUserFields(userId: string, set: UserFields, unset: (keyof UserFields)[]): Promise<void> {
+  // Column names come only from this list, never from the caller's keys
   const values: Record<string, unknown> = {}
-  for (const [field, value] of Object.entries(set)) {
-    values[field] = field === 'factions' || field === 'systems' || field === 'stations' ? json(value) : value
+  for (const field of USER_FIELDS) {
+    const isList = field === 'factions' || field === 'systems' || field === 'stations'
+    if (unset.includes(field)) values[field] = isList ? '[]' : field === 'access' ? 'NORMAL' : null
+    else if (Object.hasOwn(set, field) && set[field] !== undefined)
+      values[field] = isList ? json(set[field]) : set[field]
   }
-  for (const field of unset) {
-    values[field] =
-      field === 'factions' || field === 'systems' || field === 'stations' ? '[]' : field === 'access' ? 'NORMAL' : null
-  }
+  if (Object.keys(values).length === 0) return
   await db.updateTable('users').set(values).where('_id', '=', normalizeId(userId)).execute()
 }
 
