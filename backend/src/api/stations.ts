@@ -36,6 +36,8 @@ export async function listStations(q: ApiQuery): Promise<ApiPage> {
     allegiances: lowerList(q.allegiance),
     governments: lowerList(q.government),
     states: lowerList(q.state),
+    factionNames: lowerList(q.faction),
+    factionIds: optionalList(q.factionId),
   }
   if (!hasFilter(filter)) {
     throw new BadRequestError('Add at least 1 query parameter to limit traffic')

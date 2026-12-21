@@ -221,12 +221,38 @@ describe('GET /api/ebgs/v6/stations', () => {
     'invalid id': () => ({ id: 'nope' }),
     count: () => ({ name: pick.station.name, count: 2 }),
     'by systemId': () => ({ systemId: pick.station.system_id }),
+    'by faction': () => ({ faction: pick.station.controlling_minor_faction_cased }),
+    'by factionId': () => ({ factionId: pick.station.controlling_minor_faction_id }),
   }
   for (const [label, query] of Object.entries(cases)) {
     it(label, async () => {
       expect(await get(url, query())).toMatchSnapshot()
     })
   }
+
+  it('finds the stations a faction controls, by name in any case or by id (#375)', async () => {
+    const factionId = pick.station.controlling_minor_faction_id as string
+    const expected = new Set(
+      ctx.fixtures.stations.filter((s) => s.controlling_minor_faction_id === factionId).map((s) => s._id as string),
+    )
+    expect(expected.size).toBeGreaterThan(0)
+    const matches = async (query: Record<string, unknown>) => {
+      const res = await get(url, query)
+      expect(res.status).toBe(200)
+      const docs = res.body.docs as { _id: string }[]
+      expect(docs.every((d) => expected.has(d._id))).toBe(true)
+      return res.body.total as number
+    }
+    expect(await matches({ faction: String(pick.station.controlling_minor_faction_cased).toUpperCase() })).toBe(
+      expected.size,
+    )
+    expect(await matches({ factionId })).toBe(expected.size)
+    // factionId takes the place of faction
+    expect(await matches({ factionId, faction: 'No Such Faction' })).toBe(expected.size)
+    // A well-formed id that names no faction matches nothing; a malformed one is refused
+    expect(await matches({ factionId: '0'.repeat(24) })).toBe(0)
+    expect((await get(url, { factionId: 'nope' })).status).toBe(400)
+  })
 })
 
 describe('GET /api/ebgs/v6/ticks', () => {
