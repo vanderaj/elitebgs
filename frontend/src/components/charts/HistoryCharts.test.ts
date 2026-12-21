@@ -28,7 +28,7 @@ const api = vi.hoisted(() => ({
   windows: [] as [number, number][],
 }))
 vi.mock('@/api/entities', () => ({
-  fetchSystemHistory: (_id: string, timeMin: number, timeMax: number) => {
+  fetchSystemHistory: (_id: string, { timeMin, timeMax }: { timeMin: number; timeMax: number }) => {
     api.windows.push([timeMin, timeMax])
     return api.answer()
   },

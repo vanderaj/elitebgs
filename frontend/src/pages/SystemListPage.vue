@@ -31,7 +31,7 @@
 import { useHead } from '@unhead/vue'
 import { onMounted } from 'vue'
 import { api, docsOf, nameSearch, type System } from '@/api/client'
-import SearchList, { type SearchRow } from '@/components/bgs/SearchList.vue'
+import SearchList, { type SearchRequest, type SearchRow } from '@/components/bgs/SearchList.vue'
 import { FIELDS } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
 
@@ -49,9 +49,10 @@ const HEADERS = [
   { title: FIELDS.state.label, key: 'state', sortable: false },
 ]
 
-async function search(page: number, text: string) {
+async function search({ page, text, signal }: SearchRequest) {
   const { data } = await api.GET('/ebgs/v6/systems', {
     params: { query: { page, ...nameSearch(text), minimal: true } },
+    signal,
   })
   return data ? { docs: docsOf<System>(data), total: data.total } : null
 }

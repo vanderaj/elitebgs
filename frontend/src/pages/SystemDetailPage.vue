@@ -124,7 +124,7 @@ onMounted(() => void names.load())
 
 const { entity: system, state } = useEntity<System>(
   () => systemId,
-  (id) => fetchSystem(id, true),
+  (id, { signal }) => fetchSystem(id, { factionDetails: true, signal }),
 )
 
 useHead({ title: () => system.value?.name ?? 'System' })

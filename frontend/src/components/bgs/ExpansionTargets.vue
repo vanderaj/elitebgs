@@ -74,6 +74,7 @@
 import { ref, watch } from 'vue'
 import type { ExpansionTargets } from '@/api/client'
 import { fetchExpansionTargets } from '@/api/entities'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
 import { likelySummary, targetNotes } from '@/utils/expansion'
 
@@ -92,16 +93,17 @@ const result = ref<ExpansionTargets | null>(null)
 const loading = ref(false)
 const failed = ref(false)
 let loadedFor: string | undefined
+const requests = useLatestRequest()
 
+// Loads when the panel is first opened, and again for a new system (the page is reused)
 async function load() {
   if (open.value !== 'targets' || loadedFor === systemId) return
-  const id = systemId
-  loadedFor = id
+  loadedFor = systemId
+  const signal = requests.start()
   loading.value = true
   failed.value = false
-  const answer = await fetchExpansionTargets(id).catch(() => undefined)
-  // A newer system's answer wins
-  if (id !== systemId) return
+  const answer = await fetchExpansionTargets(systemId, { signal }).catch(() => undefined)
+  if (signal.aborted) return
   loading.value = false
   if (answer === undefined) {
     failed.value = true
@@ -115,7 +117,9 @@ watch(open, load)
 watch(
   () => systemId,
   () => {
+    requests.cancel()
     result.value = null
+    loading.value = false
     loadedFor = undefined
     void load()
   },

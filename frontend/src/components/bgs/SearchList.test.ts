@@ -20,7 +20,7 @@ import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import SearchList, { type SearchRow } from './SearchList.vue'
+import SearchList, { type SearchRequest, type SearchRow } from './SearchList.vue'
 
 interface Item {
   _id: string
@@ -33,7 +33,7 @@ function settle() {
 
 async function setup(
   path: string,
-  search: (page: number, text: string) => Promise<{ docs: Item[]; total: number } | null>,
+  search: (request: SearchRequest) => Promise<{ docs: Item[]; total: number } | null>,
 ) {
   const router = createRouter({
     history: createMemoryHistory(),
@@ -67,7 +67,7 @@ describe('SearchList', () => {
   it('searches with the query and page in the URL, and links each result', async () => {
     const search = vi.fn(() => Promise.resolve({ docs: [{ _id: 'abc', name: 'Sol' }], total: 11 }))
     const { wrapper } = await setup('/systems?q=so&page=2', search)
-    expect(search).toHaveBeenCalledWith(2, 'so')
+    expect(search).toHaveBeenCalledWith(expect.objectContaining({ page: 2, text: 'so' }))
     expect(wrapper.get('[role="status"]').text()).toBe('Systems matching “so”: 11 to 11 of 11.')
     expect(wrapper.get('a[href="/systems/abc"]').text()).toBe('Sol')
   })
@@ -81,16 +81,20 @@ describe('SearchList', () => {
     await vi.advanceTimersByTimeAsync(1)
     await settle()
     expect(router.currentRoute.value.query).toEqual({ q: 'Qa' })
-    expect(search).toHaveBeenLastCalledWith(1, 'Qa')
+    expect(search).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, text: 'Qa' }))
     expect(wrapper.get('[role="status"]').text()).toBe('No systems match “Qa”.')
   })
 
   it('shows the latest search when an older answer arrives last', async () => {
     const answers: Array<(value: { docs: Item[]; total: number }) => void> = []
-    const search = vi.fn(() => new Promise<{ docs: Item[]; total: number }>((resolve) => answers.push(resolve)))
+    const search = vi.fn<(request: SearchRequest) => Promise<{ docs: Item[]; total: number }>>(
+      () => new Promise((resolve) => answers.push(resolve)),
+    )
     const { router, wrapper } = await setup('/systems?q=a', search)
     await router.replace({ query: { q: 'b' } })
     await settle()
+    // The older search is aborted, not just ignored
+    expect(search.mock.calls.map(([request]) => request.signal.aborted)).toEqual([true, false])
     answers[1]!({ docs: [{ _id: 'b1', name: 'Beta' }], total: 1 })
     await settle()
     answers[0]!({ docs: [{ _id: 'a1', name: 'Alpha' }], total: 1 })

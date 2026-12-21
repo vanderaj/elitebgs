@@ -60,8 +60,17 @@
 
 <script setup lang="ts" generic="T">
 import { mdiMagnify } from '@mdi/js'
-import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { type RouteLocationRaw, useRoute, useRouter } from 'vue-router'
+import { useDebounce } from '@/composables/useDebounce'
+import { useLatestRequest } from '@/composables/useLatestRequest'
+
+/** One search: a page of names matching `text`; abort it when `signal` says so */
+export interface SearchRequest {
+  page: number
+  text: string
+  signal: AbortSignal
+}
 
 export interface SearchRow {
   id: string
@@ -75,7 +84,7 @@ const { title, searchLabel, example, noun, headers, search, toRow, itemRoute } =
   example: string
   noun: string
   headers: Array<{ title: string; key: string; sortable?: boolean }>
-  search: (page: number, text: string) => Promise<{ docs: T[]; total: number } | null>
+  search: (request: SearchRequest) => Promise<{ docs: T[]; total: number } | null>
   toRow: (item: T) => SearchRow
   itemRoute: (id: string) => RouteLocationRaw
 }>()
@@ -98,27 +107,25 @@ watch(query, (q) => {
   if (q !== (text.value ?? '').trim()) text.value = q
 })
 
-// A new search starts again at page 1
-let typing: ReturnType<typeof setTimeout> | undefined
+// A new search starts again at page 1, once typing pauses
+const typing = useDebounce(300)
 function onInput(value: string | null) {
-  clearTimeout(typing)
-  typing = setTimeout(() => {
+  typing.run(() => {
     const q = (value ?? '').trim()
     void router.replace({ query: { ...route.query, q: q || undefined, page: undefined } })
-  }, 300)
+  })
 }
-onBeforeUnmount(() => clearTimeout(typing))
 
 function setPage(next: number) {
   void router.replace({ query: { ...route.query, page: next > 1 ? String(next) : undefined } })
 }
 
-let latest = 0
+const requests = useLatestRequest()
 async function load() {
-  const request = ++latest
+  const signal = requests.start()
   loading.value = true
-  const result = await search(page.value, query.value).catch(() => null)
-  if (request !== latest) return
+  const result = await search({ page: page.value, text: query.value, signal }).catch(() => null)
+  if (signal.aborted) return
   failed.value = result === null
   items.value = result?.docs ?? []
   total.value = result?.total ?? 0

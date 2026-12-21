@@ -24,8 +24,8 @@ function json(body: unknown, status = 200) {
 describe('admin users API', () => {
   it('asks for a page, and a search only when there is one', async () => {
     const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json({ docs: [], total: 0 })))
-    await fetchUsers(2, '', fetchFn)
-    await fetchUsers(1, 'cmdr', fetchFn)
+    await fetchUsers({ page: 2, beginsWith: '' }, fetchFn)
+    await fetchUsers({ page: 1, beginsWith: 'cmdr' }, fetchFn)
     expect(fetchFn.mock.calls.map(([url]) => url)).toEqual([
       '/frontend/users?page=2',
       '/frontend/users?page=1&beginsWith=cmdr',
@@ -34,7 +34,7 @@ describe('admin users API', () => {
 
   it('throws when the server refuses the list', async () => {
     const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json({ message: 'Admin access required' }, 403)))
-    await expect(fetchUsers(1, '', fetchFn)).rejects.toThrow('users: 403')
+    await expect(fetchUsers({ page: 1, beginsWith: '' }, fetchFn)).rejects.toThrow('users: 403')
   })
 
   it('sends the access change as JSON with the fields the server checks', async () => {

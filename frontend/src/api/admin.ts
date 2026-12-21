@@ -30,10 +30,17 @@ export interface UserPage {
 type Fetch = typeof fetch
 
 // One page (10 users) whose user name or Discord id starts with beginsWith
-export async function fetchUsers(page: number, beginsWith: string, fetchFn: Fetch = fetch): Promise<UserPage> {
+/** A page of users whose names begin with `beginsWith` ('' for everyone) */
+export interface UserQuery {
+  page: number
+  beginsWith: string
+  signal?: AbortSignal
+}
+
+export async function fetchUsers({ page, beginsWith, signal }: UserQuery, fetchFn: Fetch = fetch): Promise<UserPage> {
   const query = new URLSearchParams({ page: String(page) })
   if (beginsWith) query.set('beginsWith', beginsWith)
-  const response = await fetchFn(sitePath(`/frontend/users?${query}`))
+  const response = await fetchFn(sitePath(`/frontend/users?${query}`), { signal: signal ?? null })
   if (!response.ok) throw new Error(`users: ${response.status}`)
   const body = (await response.json()) as Partial<UserPage>
   return { docs: body.docs ?? [], total: body.total ?? 0 }

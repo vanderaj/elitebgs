@@ -15,21 +15,28 @@
  */
 
 import { type MaybeRefOrGetter, ref, shallowRef, toValue, watch } from 'vue'
+import type { RequestOptions } from '@/api/entities'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 
 const OBJECT_ID = /^[0-9a-f]{24}$/i
 
 export type LoadState = 'loading' | 'loaded' | 'not-found' | 'failed'
 
-// Load one system, faction or station by id, again whenever the id changes (a link from one
-// detail page to another reuses the page). The fetcher answers the entity, null when there is
-// no such entity, or throws when the request fails. Only the latest request's answer is kept.
-export function useEntity<T>(id: MaybeRefOrGetter<string>, fetcher: (id: string) => Promise<T | null>) {
+/**
+ * Load one system, faction or station by id, again whenever the id changes (a link from one
+ * detail page to another reuses the page). The fetcher answers the entity, null when there is
+ * no such entity, or throws when the request fails. A newer id aborts the older request.
+ */
+export function useEntity<T>(
+  id: MaybeRefOrGetter<string>,
+  fetcher: (id: string, options: RequestOptions) => Promise<T | null>,
+) {
   const entity = shallowRef<T | null>(null)
   const state = ref<LoadState>('loading')
-  let latest = 0
+  const requests = useLatestRequest()
 
   const load = async () => {
-    const request = ++latest
+    const signal = requests.start()
     // Records are addressed by 24-hex-digit record ids: anything else can't exist, so don't ask
     const current = toValue(id)
     if (!OBJECT_ID.test(current)) {
@@ -39,12 +46,12 @@ export function useEntity<T>(id: MaybeRefOrGetter<string>, fetcher: (id: string)
     }
     state.value = 'loading'
     try {
-      const found = await fetcher(current)
-      if (request !== latest) return
+      const found = await fetcher(current, { signal })
+      if (signal.aborted) return
       entity.value = found
       state.value = found ? 'loaded' : 'not-found'
     } catch {
-      if (request !== latest) return
+      if (signal.aborted) return
       entity.value = null
       state.value = 'failed'
     }

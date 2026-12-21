@@ -78,6 +78,7 @@ import { useTheme } from 'vuetify'
 import { fetchFactionHistory, fetchSystemHistory } from '@/api/entities'
 import { chartTheme } from '@/components/charts/chartTheme'
 import HistoryChart, { type ChartView } from '@/components/charts/HistoryChart.vue'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatInfluence } from '@/utils/bgs'
 import { toDateInput, utcDayRange } from '@/utils/time'
@@ -130,26 +131,24 @@ const failed = ref<false | 'error' | 'too-long'>(false)
 // The window shown: where open states end, and whether that is "Now"
 const shown = ref({ timeMin: 0, timeMax: Date.now(), live: true })
 
-let latest = 0
+const requests = useLatestRequest()
 watch(
   () => [id, period.value, from.value, to.value] as const,
   async ([id]) => {
-    const mine = ++latest
+    const signal = requests.start()
     loading.value = true
     const range = windowOf()
     try {
-      const found =
-        kind === 'systems'
-          ? await fetchSystemHistory(id, range.timeMin, range.timeMax)
-          : await fetchFactionHistory(id, range.timeMin, range.timeMax)
-      if (mine !== latest) return
+      const window = { timeMin: range.timeMin, timeMax: range.timeMax, signal }
+      const found = kind === 'systems' ? await fetchSystemHistory(id, window) : await fetchFactionHistory(id, window)
+      if (signal.aborted) return
       history.value = found
       shown.value = range
       failed.value = false
     } catch (err) {
-      if (mine === latest) failed.value = err instanceof Error && err.message.endsWith(': 400') ? 'too-long' : 'error'
+      if (!signal.aborted) failed.value = err instanceof Error && err.message.endsWith(': 400') ? 'too-long' : 'error'
     } finally {
-      if (mine === latest) loading.value = false
+      if (!signal.aborted) loading.value = false
     }
   },
   { immediate: true },

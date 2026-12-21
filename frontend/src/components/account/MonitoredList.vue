@@ -58,6 +58,7 @@ import type { Faction, System } from '@/api/client'
 import { fetchFactions, fetchSystems } from '@/api/entities'
 import EntityAdd from '@/components/account/EntityAdd.vue'
 import PresencePanel from '@/components/account/PresencePanel.vue'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
 import { useGameNamesStore } from '@/stores/gameNames'
@@ -85,22 +86,23 @@ const loading = ref(false)
 const failed = ref(false)
 const message = ref('')
 
-let latest = 0
+const requests = useLatestRequest()
 watch(
   () => entities.map((e) => e.id).join(),
   async (joined) => {
     const ids = joined ? joined.split(',') : []
-    const mine = ++latest
+    const signal = requests.start()
     loading.value = true
     try {
-      const found: (Faction | System)[] = kind === 'factions' ? await fetchFactions(ids) : await fetchSystems(ids)
-      if (mine !== latest) return
+      const found: (Faction | System)[] =
+        kind === 'factions' ? await fetchFactions(ids, { signal }) : await fetchSystems(ids, { signal })
+      if (signal.aborted) return
       records.value = new Map(found.map((r) => [r._id, r]))
       failed.value = false
     } catch {
-      if (mine === latest) failed.value = true
+      if (!signal.aborted) failed.value = true
     } finally {
-      if (mine === latest) loading.value = false
+      if (!signal.aborted) loading.value = false
     }
   },
   { immediate: true },

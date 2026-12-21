@@ -106,6 +106,8 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { type AdminUser, fetchUsers, setAccess } from '@/api/admin'
 import { type Access, deleteAccount } from '@/api/auth'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
+import { useDebounce } from '@/composables/useDebounce'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { ACCESS_NAMES, FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
 import { countOf, formatCount } from '@/utils/bgs'
@@ -140,33 +142,32 @@ const message = ref('')
 const busy = ref<string | null>(null)
 const toDelete = ref<AdminUser | null>(null)
 
-let latest = 0
+const requests = useLatestRequest()
 async function load() {
   if (!auth.isAdmin) return
-  const mine = ++latest
+  const signal = requests.start()
   loading.value = true
   try {
-    const result = await fetchUsers(page.value, query.value)
-    if (mine !== latest) return
+    const result = await fetchUsers({ page: page.value, beginsWith: query.value, signal })
+    if (signal.aborted) return
     users.value = result.docs
     total.value = result.total
     failed.value = false
   } catch {
-    if (mine === latest) failed.value = true
+    if (!signal.aborted) failed.value = true
   } finally {
-    if (mine === latest) loading.value = false
+    if (!signal.aborted) loading.value = false
   }
 }
 
-// A new search starts at page 1, 300 ms after typing stops
-let timer: ReturnType<typeof setTimeout> | undefined
+// A new search starts at page 1, once typing pauses
+const typing = useDebounce(300)
 watch(text, (value) => {
-  clearTimeout(timer)
-  timer = setTimeout(() => {
+  typing.run(() => {
     query.value = (value ?? '').trim()
     page.value = 1
     void load()
-  }, 300)
+  })
 })
 watch(() => auth.isAdmin, load, { immediate: true })
 

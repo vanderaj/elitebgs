@@ -89,6 +89,7 @@ import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import StateKey from '@/components/bgs/StateKey.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { useEntity } from '@/composables/useEntity'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
 import { useTicksStore } from '@/stores/ticks'
@@ -105,7 +106,7 @@ onMounted(() => void names.load())
 
 const { entity: faction, state } = useEntity<Faction>(
   () => factionId,
-  (id) => fetchFaction(id, true),
+  (id, { signal }) => fetchFaction(id, { systemDetails: true, signal }),
 )
 
 useHead({ title: () => faction.value?.name ?? 'Faction' })
@@ -132,16 +133,20 @@ const details = computed((): DetailItem[] => {
 const BEFORE_TICK_MS = 2 * 24 * 60 * 60 * 1000
 const ticks = useTicksStore()
 const historyBeforeTick = shallowRef<NonNullable<Faction['history']>>([])
+const historyRequests = useLatestRequest()
 watch(
   () => [factionId, ticks.current?.time] as const,
-  async ([id, tick], _old, onCleanup) => {
-    let stale = false
-    onCleanup(() => (stale = true))
+  async ([id, tick]) => {
+    const signal = historyRequests.start()
     historyBeforeTick.value = []
     if (!tick) return
     const tickMs = Date.parse(tick)
-    const found = await fetchFactionHistoryEntries(id, tickMs - BEFORE_TICK_MS, tickMs - 1).catch(() => [])
-    if (!stale) historyBeforeTick.value = found
+    const found = await fetchFactionHistoryEntries(id, {
+      timeMin: tickMs - BEFORE_TICK_MS,
+      timeMax: tickMs - 1,
+      signal,
+    }).catch(() => [])
+    if (!signal.aborted) historyBeforeTick.value = found
   },
   { immediate: true },
 )

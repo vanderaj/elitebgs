@@ -44,6 +44,8 @@ import { mdiPlus } from '@mdi/js'
 import { computed, ref, watch } from 'vue'
 import type { MonitorKind } from '@/api/auth'
 import { api, docsOf, nameSearch } from '@/api/client'
+import { useDebounce } from '@/composables/useDebounce'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import { useAuthStore } from '@/stores/auth'
 
 interface Option {
@@ -66,33 +68,39 @@ const noDataText = computed(() =>
   searching.value ? 'Searching…' : text.value.trim() ? `No ${noun.value} matches that` : 'Type to search',
 )
 
-async function search(typed: string): Promise<Option[]> {
+async function search(typed: string, signal: AbortSignal): Promise<Option[]> {
   const query = { query: { ...nameSearch(typed), minimal: true, page: 1 } }
   const { data } =
     kind === 'factions'
-      ? await api.GET('/ebgs/v6/factions', { params: query })
-      : await api.GET('/ebgs/v6/systems', { params: query })
+      ? await api.GET('/ebgs/v6/factions', { params: query, signal })
+      : await api.GET('/ebgs/v6/systems', { params: query, signal })
   return docsOf<Option & { _id: string }>(data).map((d) => ({ id: d._id, name: d.name }))
 }
 
-// Search 300 ms after typing stops; only the latest search's answer is shown
-let timer: ReturnType<typeof setTimeout> | undefined
-let latest = 0
+// Search once typing pauses. A newer search, or clearing the box, aborts the one in progress,
+// so an old answer never shows up later.
+const typing = useDebounce(300)
+const requests = useLatestRequest()
+
+async function runSearch(q: string) {
+  const signal = requests.start()
+  searching.value = true
+  const found = await search(q, signal).catch(() => [])
+  if (signal.aborted) return
+  options.value = found
+  searching.value = false
+}
+
 watch(text, (value) => {
-  clearTimeout(timer)
+  typing.cancel()
+  requests.cancel()
+  searching.value = false
   const q = (value ?? '').trim()
   if (!q || q === chosen.value?.name) {
     options.value = []
     return
   }
-  timer = setTimeout(async () => {
-    const mine = ++latest
-    searching.value = true
-    const found = await search(q).catch(() => [])
-    if (mine !== latest) return
-    options.value = found
-    searching.value = false
-  }, 300)
+  typing.run(() => void runSearch(q))
 })
 
 async function add(option: Option | null) {
