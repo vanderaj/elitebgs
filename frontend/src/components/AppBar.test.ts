@@ -52,6 +52,34 @@ describe('AppBar', () => {
     expect(wrapper.get('[aria-label="Last tick at 14:05 UTC"]').text()).toContain('14:05')
   })
 
+  it('warns, in words and with an icon, when there has been no tick for a day (#295)', async () => {
+    const wrapper = await mountBar({
+      ticks: {
+        current: { _id: 't', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' },
+        checkedAt: Date.parse('2026-12-20T16:30:00.000Z'),
+      },
+    })
+    const button = wrapper.get('a[href$="tick"]')
+    const label = button.attributes('aria-label') ?? ''
+    expect(label).toBe('Last tick at 14:05 UTC, no tick for 26 hours (19 Dec 2026, 14:05 UTC)')
+    // The visible text is part of the accessible name (WCAG 2.5.3; axe's label-content-name-mismatch,
+    // which the Playwright run checks but this unit check doesn't)
+    expect(button.text()).toContain('14:05 UTC, no tick for 26 hours')
+    expect(label).toContain(button.text().replace(/\s+/g, ' ').trim())
+    await expectNoAxeViolations(wrapper.element)
+  })
+
+  it('does not warn within a day of the last tick', async () => {
+    const wrapper = await mountBar({
+      ticks: {
+        current: { _id: 't', time: '2026-12-19T14:05:31.000Z', updated_at: '2026-12-19T14:20:00.000Z' },
+        checkedAt: Date.parse('2026-12-20T14:00:00.000Z'),
+      },
+    })
+    expect(wrapper.find('[aria-label="Last tick at 14:05 UTC"]').exists()).toBe(true)
+    expect(wrapper.text()).not.toContain('No tick')
+  })
+
   it('has no axe violations, logged out or logged in', async () => {
     for (const user of [null, { _id: 'a', id: '1', username: 'Cmdr', access: 'ADMIN' }]) {
       const wrapper = await mountBar({ auth: { user } })

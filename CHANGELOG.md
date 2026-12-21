@@ -99,6 +99,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Search boxes find names with the typed text anywhere in them from three characters, so `hive` finds The Hive (upstream #239, [#46](https://github.com/vanderaj/elitebgs/pull/46)).
 - System pages have an Expansion targets panel for the controlling faction (upstream #109, [#47](https://github.com/vanderaj/elitebgs/pull/47)).
 - System pages link to EDSM, Inara and Spansh by id64, station pages to Inara and Spansh by market ID, and faction pages to Inara, replacing the old EDDB links (upstream #373, [#49](https://github.com/vanderaj/elitebgs/pull/49)).
+- The tick time in the toolbar warns, in words and with an icon, when there has been no tick for 24 hours, and the tick page explains the delay. Open pages check for a new tick every 10 minutes (upstream #295, [#50](https://github.com/vanderaj/elitebgs/pull/50)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend

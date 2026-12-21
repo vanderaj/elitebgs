@@ -26,7 +26,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onMounted, useTemplateRef, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppBar from '@/components/AppBar.vue'
 import CookieNotice from '@/components/CookieNotice.vue'
@@ -36,10 +36,15 @@ import { useTicksStore } from '@/stores/ticks'
 const auth = useAuthStore()
 const ticks = useTicksStore()
 
+// The tick is checked again every 10 minutes, so a page left open notices a new tick, or a late one
+const TICK_REFRESH_MS = 10 * 60 * 1000
+let tickTimer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
   void auth.load()
   void ticks.loadCurrent()
+  tickTimer = setInterval(() => void ticks.loadCurrent(), TICK_REFRESH_MS)
 })
+onUnmounted(() => clearInterval(tickTimer))
 
 // After an in-app navigation, move focus to the new page so screen readers announce it and
 // keyboard users start from the top of the content (not on the first page load)

@@ -37,6 +37,30 @@ describe('ticks store', () => {
     expect(ticks.failed).toBe(false)
   })
 
+  it('counts the hours from the latest tick to the last check, overdue from 24 (#295)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve(new Response(JSON.stringify([tick]), { headers: { 'Content-Type': 'application/json' } })),
+      ),
+    )
+    const ticks = useTicksStore()
+    expect(ticks.hoursSinceTick).toBeNull()
+    expect(ticks.overdue).toBe(false)
+    vi.useFakeTimers({ now: Date.parse('2026-12-20T14:05:30.000Z'), toFake: ['Date'] })
+    try {
+      await ticks.loadCurrent()
+      expect(ticks.hoursSinceTick).toBe(23)
+      expect(ticks.overdue).toBe(false)
+      vi.setSystemTime(Date.parse('2026-12-20T14:05:31.000Z'))
+      await ticks.loadCurrent()
+      expect(ticks.hoursSinceTick).toBe(24)
+      expect(ticks.overdue).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('records a failure instead of throwing', async () => {
     vi.stubGlobal(
       'fetch',

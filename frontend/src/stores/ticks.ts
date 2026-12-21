@@ -15,19 +15,34 @@
  */
 
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { api, type Tick } from '@/api/client'
+
+/** Hours without a tick before the site warns that the tick is late */
+export const OVERDUE_HOURS = 24
 
 export const useTicksStore = defineStore('ticks', () => {
   const current = ref<Tick | null>(null)
   const failed = ref(false)
+  // When the latest tick was last asked for (ms since the epoch)
+  const checkedAt = ref<number | null>(null)
 
   // The latest tick (the API answers newest first)
   const loadCurrent = async () => {
     const { data, response } = await api.GET('/ebgs/v6/ticks').catch(() => ({ data: undefined, response: undefined }))
     failed.value = !response?.ok || !data
     current.value = data?.[0] ?? null
+    checkedAt.value = Date.now()
   }
+
+  // Whole hours from the latest tick to the last check, or null before both are known
+  const hoursSinceTick = computed(() =>
+    current.value && checkedAt.value !== null
+      ? Math.floor((checkedAt.value - Date.parse(current.value.time)) / 3_600_000)
+      : null,
+  )
+  // The simulation usually ticks daily; sometimes it doesn't tick at all (upstream #295)
+  const overdue = computed(() => hoursSinceTick.value !== null && hoursSinceTick.value >= OVERDUE_HOURS)
 
   // Every tick in a window, newest first, for the tick page
   const history = ref<Tick[]>([])
@@ -48,5 +63,16 @@ export const useTicksStore = defineStore('ticks', () => {
     historyLoading.value = false
   }
 
-  return { current, failed, loadCurrent, history, historyLoading, historyFailed, loadHistory }
+  return {
+    current,
+    failed,
+    checkedAt,
+    hoursSinceTick,
+    overdue,
+    loadCurrent,
+    history,
+    historyLoading,
+    historyFailed,
+    loadHistory,
+  }
 })
