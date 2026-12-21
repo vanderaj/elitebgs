@@ -27,12 +27,14 @@ interface Item {
   name: string
 }
 
-const settle = () => vi.advanceTimersByTimeAsync(0)
+function settle() {
+  return vi.advanceTimersByTimeAsync(0)
+}
 
-const setup = async (
+async function setup(
   path: string,
   search: (page: number, text: string) => Promise<{ docs: Item[]; total: number } | null>,
-) => {
+) {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [

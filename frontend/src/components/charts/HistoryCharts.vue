@@ -110,7 +110,7 @@ const to = ref(today)
 const tab = ref('influence')
 
 /** The window asked for; `live` when it runs to now, so open states last until "Now" */
-const windowOf = (): { timeMin: number; timeMax: number; live: boolean } => {
+function windowOf(): { timeMin: number; timeMax: number; live: boolean } {
   const now = Date.now()
   if (period.value !== 'custom') return { timeMin: now - period.value * DAY, timeMax: now, live: true }
   const range = utcDayRange(from.value || today, to.value || today, now)
@@ -166,8 +166,12 @@ const status = computed(() => {
     : `The last ${String(period.value)} days, to ${formatUtc(shown.value.timeMax)}.`
 })
 
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const narrow = () => window.matchMedia('(max-width: 599px)').matches
+function reducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+function narrow() {
+  return window.matchMedia('(max-width: 599px)').matches
+}
 const options = computed(() => ({
   theme: chartTheme(vuetifyTheme.current.value.dark, 'transparent'),
   animation: !reducedMotion(),
@@ -175,7 +179,7 @@ const options = computed(() => ({
 
 const rowNoun = computed(() => (props.kind === 'systems' ? 'Faction' : 'System'))
 
-const influenceView = (lines: Line[]): ChartView => {
+function influenceView(lines: Line[]): ChartView {
   const rows = lines.flatMap((line) => {
     const values = line.points.filter((p): p is [number, number] => p[1] !== null)
     const first = values[0]
@@ -215,7 +219,7 @@ const TIMELINES: { key: TimelineKind; title: string; names: 'state' | 'happiness
   { key: 'happiness', title: 'Happiness', names: 'happiness' },
 ]
 
-const timelineView = (timeline: Timeline, spec: (typeof TIMELINES)[number]): ChartView => {
+function timelineView(timeline: Timeline, spec: (typeof TIMELINES)[number]): ChartView {
   const label = (value: string) => names.name(spec.names, value)
   return {
     key: spec.key,

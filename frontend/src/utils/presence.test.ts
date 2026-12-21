@@ -20,7 +20,9 @@ import faction from '../../e2e/fixtures/faction.json'
 import system from '../../e2e/fixtures/system.json'
 import { factionRows, systemRows } from './presence'
 
-const name = (_kind: string, value: string | null | undefined) => `<${value}>`
+function name(_kind: string, value: string | null | undefined) {
+  return `<${value}>`
+}
 
 describe('presence rows', () => {
   it('lists a system’s factions, marking the controlling one', () => {

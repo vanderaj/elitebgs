@@ -19,7 +19,7 @@ import { browserConfig } from '@/config'
 
 // Crash reporting, only when VUE_APP_BUGSNAG_ENABLED=true at build time. Loaded on demand so
 // the default build doesn't carry it.
-export const installBugsnag = async (app: App) => {
+export async function installBugsnag(app: App) {
   const { enabled, apiKey } = browserConfig.bugsnag
   if (!enabled || !apiKey) return
   const [{ default: Bugsnag }, { default: BugsnagPluginVue }] = await Promise.all([

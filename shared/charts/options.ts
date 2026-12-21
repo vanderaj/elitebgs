@@ -46,7 +46,7 @@ const LEGEND_LINE = 38
 
 // How many lines a wrapped legend of these names takes. Text is measured as the server does,
 // generously (0.6 em a character at 12 px), plus the symbol and the gaps.
-const legendLines = (names: string[], width: number): number => {
+function legendLines(names: string[], width: number): number {
   const available = width - 10
   let lines = 1
   let used = 0
@@ -63,64 +63,76 @@ const legendLines = (names: string[], width: number): number => {
 }
 
 // Extra height an image's wrapped legend needs beyond its first line
-export const legendExtra = (names: string[], options: ChartOptions): number =>
-  options.width ? (legendLines(names, options.width) - 1) * LEGEND_LINE : 0
+export function legendExtra(names: string[], options: ChartOptions): number {
+  return options.width ? (legendLines(names, options.width) - 1) * LEGEND_LINE : 0
+}
 
-const top = (options: ChartOptions, plot: number, names: string[] = []) =>
-  plot + (options.title ? TITLE_HEIGHT : 0) + legendExtra(names, options)
+function top(options: ChartOptions, plot: number, names: string[] = []) {
+  return plot + (options.title ? TITLE_HEIGHT : 0) + legendExtra(names, options)
+}
 
 // Names in tooltips come from players' data: tooltips are HTML, so escape them
-export const escapeHtml = (text: string): string =>
-  text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c)
+export function escapeHtml(text: string): string {
+  return text.replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c,
+  )
+}
 
-const pad = (n: number) => String(n).padStart(2, '0')
+function pad(n: number) {
+  return String(n).padStart(2, '0')
+}
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 // "15 Dec 2026, 03:20 UTC": the game runs on UTC
-export const formatUtc = (ms: number): string => {
+export function formatUtc(ms: number): string {
   const d = new Date(ms)
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`
 }
 
-export const formatTimeOfDay = (ms: number): string => {
+export function formatTimeOfDay(ms: number): string {
   const d = new Date(ms)
   return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`
 }
 
-const base = ({ theme, animation = false, title, width }: ChartOptions) => ({
-  ...(title && {
-    title: {
-      ...title,
-      left: 'center',
-      textStyle: { color: theme.text, fontSize: 18, fontWeight: 500 as const },
-      subtextStyle: { color: theme.muted },
+function base({ theme, animation = false, title, width }: ChartOptions) {
+  return {
+    ...(title && {
+      title: {
+        ...title,
+        left: 'center',
+        textStyle: { color: theme.text, fontSize: 18, fontWeight: 500 as const },
+        subtextStyle: { color: theme.muted },
+      },
+    }),
+    animation,
+    useUTC: true,
+    backgroundColor: theme.background,
+    color: theme.palette,
+    textStyle: { color: theme.text, fontFamily: 'Roboto, sans-serif' },
+    aria: { enabled: true },
+    legend: {
+      type: width ? ('plain' as const) : ('scroll' as const),
+      top: title ? TITLE_HEIGHT : 0,
+      itemGap: LEGEND_GAP,
+      textStyle: { color: theme.text },
+      pageTextStyle: { color: theme.text },
     },
-  }),
-  animation,
-  useUTC: true,
-  backgroundColor: theme.background,
-  color: theme.palette,
-  textStyle: { color: theme.text, fontFamily: 'Roboto, sans-serif' },
-  aria: { enabled: true },
-  legend: {
-    type: width ? ('plain' as const) : ('scroll' as const),
-    top: title ? TITLE_HEIGHT : 0,
-    itemGap: LEGEND_GAP,
-    textStyle: { color: theme.text },
-    pageTextStyle: { color: theme.text },
-  },
-  tooltip: { confine: true },
-})
+    tooltip: { confine: true },
+  }
+}
 
-const timeAxis = (theme: ChartTheme) => ({
-  type: 'time' as const,
-  axisLabel: { color: theme.muted, hideOverlap: true },
-  axisLine: { lineStyle: { color: theme.grid } },
-  splitLine: { show: true, lineStyle: { color: theme.grid, opacity: 0.5 } },
-})
+function timeAxis(theme: ChartTheme) {
+  return {
+    type: 'time' as const,
+    axisLabel: { color: theme.muted, hideOverlap: true },
+    axisLine: { lineStyle: { color: theme.grid } },
+    splitLine: { show: true, lineStyle: { color: theme.grid, opacity: 0.5 } },
+  }
+}
 
 // Influence over time: one line per faction or system, gaps where it was absent
-export const influenceOption = (lines: Line[], options: ChartOptions) => {
+export function influenceOption(lines: Line[], options: ChartOptions) {
   const { theme } = options
   const common = base(options)
   return {
@@ -173,8 +185,9 @@ export const influenceOption = (lines: Line[], options: ChartOptions) => {
 }
 
 // Height for a timeline: a band per row, taller for rows with several lanes
-export const timelineHeight = (timeline: Timeline): number =>
-  90 + timeline.rows.reduce((sum, row) => sum + 14 + 16 * (timeline.lanes[row] ?? 1), 0)
+export function timelineHeight(timeline: Timeline): number {
+  return 90 + timeline.rows.reduce((sum, row) => sum + 14 + 16 * (timeline.lanes[row] ?? 1), 0)
+}
 
 interface RenderApi {
   value: (dimension: number) => number
@@ -184,17 +197,17 @@ interface RenderApi {
 }
 
 // The legend of a timeline: the display names of its values, in order
-export const timelineLegend = (timeline: Timeline, label: (value: string) => string): string[] =>
-  [...new Set(timeline.periods.map((p) => p.value))].map(label).sort((a, b) => a.localeCompare(b))
+export function timelineLegend(timeline: Timeline, label: (value: string) => string): string[] {
+  return [...new Set(timeline.periods.map((p) => p.value))].map(label).sort((a, b) => a.localeCompare(b))
+}
 
 // Periods (states or happiness) as bars along time, one series per value so the legend shows
 // each value's colour. label names a value (game names come from the caller).
-export const timelineOption = (
+export function timelineOption(
   timeline: Timeline,
   label: (value: string) => string,
-  // labelWidth: room for the row names, in pixels (less on a narrow screen)
   options: ChartOptions & { labelWidth?: number },
-) => {
+) {
   const { theme } = options
   const common = base(options)
   const values = [...new Set(timeline.periods.map((p) => p.value))].sort((a, b) => label(a).localeCompare(label(b)))
@@ -252,7 +265,7 @@ export const timelineOption = (
 const DAY = 24 * 60 * 60 * 1000
 
 // When each tick happened: the date along, the time of day (UTC) up
-export const tickOption = (points: [number, number][], options: ChartOptions) => {
+export function tickOption(points: [number, number][], options: ChartOptions) {
   const { theme } = options
   const common = base(options)
   return {

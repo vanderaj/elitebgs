@@ -99,7 +99,9 @@ const details = computed((): DetailItem[] => [
   { field: FIELDS.access, value: user.value ? ACCESS_NAMES[user.value.access] : undefined },
 ])
 
-const byName = (entities: MonitoredEntity[] = []) => [...entities].sort((a, b) => a.name.localeCompare(b.name))
+function byName(entities: MonitoredEntity[] = []) {
+  return [...entities].sort((a, b) => a.name.localeCompare(b.name))
+}
 
 const lists = computed(() => [
   {
@@ -119,7 +121,7 @@ const lists = computed(() => [
 ])
 
 const message = ref('')
-const remove = async (kind: MonitorKind, entity: MonitoredEntity) => {
+async function remove(kind: MonitorKind, entity: MonitoredEntity) {
   const ok = await auth.setMonitored(kind, entity.id, false)
   message.value = ok
     ? `${entity.name} is no longer monitored.`
@@ -130,7 +132,7 @@ const confirming = ref(false)
 const deleting = ref(false)
 const failed = ref(false)
 const deleted = ref(false)
-const deleteAccount = async () => {
+async function deleteAccount() {
   deleting.value = true
   failed.value = false
   const ok = await auth.deleteAccount()

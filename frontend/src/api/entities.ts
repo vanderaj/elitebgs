@@ -20,21 +20,21 @@ import { api, docsOf, type ExpansionTargets, type Faction, type Station, type Sy
 // The public API's systems, factions and stations by id. A single lookup answers null when there
 // is no such record: an id that isn't a record id (24 hex digits) is answered 400, an unknown one with no docs.
 
-export const fetchSystem = async (id: string, factionDetails = false): Promise<System | null> => {
+export async function fetchSystem(id: string, factionDetails = false): Promise<System | null> {
   const { data, response } = await api.GET('/ebgs/v6/systems', { params: { query: { id: [id], factionDetails } } })
   if (response.status === 400) return null
   if (!data) throw new Error(`systems: ${response.status}`)
   return docsOf<System>(data)[0] ?? null
 }
 
-export const fetchFaction = async (id: string, systemDetails = false): Promise<Faction | null> => {
+export async function fetchFaction(id: string, systemDetails = false): Promise<Faction | null> {
   const { data, response } = await api.GET('/ebgs/v6/factions', { params: { query: { id: [id], systemDetails } } })
   if (response.status === 400) return null
   if (!data) throw new Error(`factions: ${response.status}`)
   return docsOf<Faction>(data)[0] ?? null
 }
 
-export const fetchStation = async (id: string): Promise<Station | null> => {
+export async function fetchStation(id: string): Promise<Station | null> {
   const { data, response } = await api.GET('/ebgs/v6/stations', { params: { query: { id: [id] } } })
   if (response.status === 400) return null
   if (!data) throw new Error(`stations: ${response.status}`)
@@ -43,7 +43,7 @@ export const fetchStation = async (id: string): Promise<Station | null> => {
 
 // Where the system's controlling faction could expand to; null when the system has no
 // coordinates or no controlling faction (404)
-export const fetchExpansionTargets = async (systemId: string): Promise<ExpansionTargets | null> => {
+export async function fetchExpansionTargets(systemId: string): Promise<ExpansionTargets | null> {
   const { data, response } = await api.GET('/ebgs/v6/expansion-targets', { params: { query: { systemId } } })
   if (response.status === 404) return null
   if (!data) throw new Error(`expansion targets: ${response.status}`)
@@ -53,10 +53,11 @@ export const fetchExpansionTargets = async (systemId: string): Promise<Expansion
 // The API answers 10 records a page, so many ids are asked for 10 at a time
 const PAGE_SIZE = 10
 
-export const chunk = <T>(items: T[], size = PAGE_SIZE): T[][] =>
-  Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, (i + 1) * size))
+export function chunk<T>(items: T[], size = PAGE_SIZE): T[][] {
+  return Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, (i + 1) * size))
+}
 
-export const fetchSystems = async (ids: string[]): Promise<System[]> => {
+export async function fetchSystems(ids: string[]): Promise<System[]> {
   const pages = await Promise.all(
     chunk(ids).map(async (part) => {
       const { data, response } = await api.GET('/ebgs/v6/systems', { params: { query: { id: part } } })
@@ -67,7 +68,7 @@ export const fetchSystems = async (ids: string[]): Promise<System[]> => {
   return pages.flat()
 }
 
-export const fetchFactions = async (ids: string[]): Promise<Faction[]> => {
+export async function fetchFactions(ids: string[]): Promise<Faction[]> {
   const pages = await Promise.all(
     chunk(ids).map(async (part) => {
       const { data, response } = await api.GET('/ebgs/v6/factions', { params: { query: { id: part } } })
@@ -80,11 +81,7 @@ export const fetchFactions = async (ids: string[]): Promise<Faction[]> => {
 
 // History for the charts: a system with its factions' history, or a faction with its history, over
 // [timeMin, timeMax] (ms since the epoch)
-export const fetchSystemHistory = async (
-  id: string,
-  timeMin: number,
-  timeMax: number,
-): Promise<SystemHistory | null> => {
+export async function fetchSystemHistory(id: string, timeMin: number, timeMax: number): Promise<SystemHistory | null> {
   const { data, response } = await api.GET('/ebgs/v6/systems', {
     params: { query: { id: [id], factionDetails: true, factionHistory: true, timeMin, timeMax } },
   })
@@ -93,21 +90,21 @@ export const fetchSystemHistory = async (
 }
 
 // A faction's history entries in a window, as the API types them (with each system's id)
-export const fetchFactionHistoryEntries = async (
+export async function fetchFactionHistoryEntries(
   id: string,
   timeMin: number,
   timeMax: number,
-): Promise<NonNullable<Faction['history']>> => {
+): Promise<NonNullable<Faction['history']>> {
   const { data, response } = await api.GET('/ebgs/v6/factions', { params: { query: { id: [id], timeMin, timeMax } } })
   if (!data) throw new Error(`factions: ${response.status}`)
   return docsOf<Faction>(data)[0]?.history ?? []
 }
 
-export const fetchFactionHistory = async (
+export async function fetchFactionHistory(
   id: string,
   timeMin: number,
   timeMax: number,
-): Promise<FactionHistory | null> => {
+): Promise<FactionHistory | null> {
   const { data, response } = await api.GET('/ebgs/v6/factions', { params: { query: { id: [id], timeMin, timeMax } } })
   if (!data) throw new Error(`factions: ${response.status}`)
   return docsOf<FactionHistory>(data)[0] ?? null

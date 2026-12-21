@@ -21,22 +21,31 @@ const whole = new Intl.NumberFormat('en-GB')
 const lightSeconds = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 })
 
 // 0.727365 -> "72.74%"
-export const formatInfluence = (influence: number): string => percent.format(influence)
+export function formatInfluence(influence: number): string {
+  return percent.format(influence)
+}
 
 // 7412624187 -> "7,412,624,187"
-export const formatCount = (value: number): string => whole.format(value)
+export function formatCount(value: number): string {
+  return whole.format(value)
+}
 
 // (1, 'system') -> "1 system", (2, 'system') -> "2 systems"
-export const countOf = (value: number, noun: string): string =>
-  `${formatCount(value)} ${value === 1 ? noun : `${noun}s`}`
+export function countOf(value: number, noun: string): string {
+  return `${formatCount(value)} ${value === 1 ? noun : `${noun}s`}`
+}
 
 // 1086.6 -> "1,087 ls"
-export const formatDistance = (ls: number): string => `${lightSeconds.format(ls)} ls`
+export function formatDistance(ls: number): string {
+  return `${lightSeconds.format(ls)} ls`
+}
 
 export type Trend = 'up' | 'down' | 'steady'
 
 // The game reports a pending or recovering state's trend as a signed number
-export const trendOf = (trend: number): Trend => (trend > 0 ? 'up' : trend < 0 ? 'down' : 'steady')
+export function trendOf(trend: number): Trend {
+  return trend > 0 ? 'up' : trend < 0 ? 'down' : 'steady'
+}
 
 export const TREND_LABEL: Record<Trend, string> = {
   up: 'trending up',
@@ -52,7 +61,7 @@ const UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
 ]
 
 // "3 hours ago", "yesterday", "just now"
-export const formatAgo = (iso: string, now = Date.now()): string => {
+export function formatAgo(iso: string, now = Date.now()): string {
   const diff = Date.parse(iso) - now
   for (const [unit, ms] of UNITS) {
     if (Math.abs(diff) >= ms) return relative.format(Math.round(diff / ms), unit)
@@ -61,5 +70,6 @@ export const formatAgo = (iso: string, now = Date.now()): string => {
 }
 
 // Whether a record was updated after the latest tick, i.e. shows the current BGS state
-export const isSinceTick = (updatedAt: string, tickTime: string | undefined): boolean | undefined =>
-  tickTime === undefined ? undefined : Date.parse(updatedAt) > Date.parse(tickTime)
+export function isSinceTick(updatedAt: string, tickTime: string | undefined): boolean | undefined {
+  return tickTime === undefined ? undefined : Date.parse(updatedAt) > Date.parse(tickTime)
+}

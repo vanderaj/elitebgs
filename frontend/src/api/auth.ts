@@ -45,47 +45,55 @@ export type MonitorKind = 'factions' | 'systems'
 const MONITOR_PARAM: Record<MonitorKind, string> = { factions: 'faction', systems: 'system' }
 
 // The account routes answer true on success and false (still 200) on failure
-const succeeded = async (response: Response) => response.ok && (await response.json()) === true
+async function succeeded(response: Response) {
+  return response.ok && (await response.json()) === true
+}
 
 // JSON only: the server ignores form bodies, so cross-site forms can't change the account
-export const monitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> =>
-  succeeded(
+export async function monitor(kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> {
+  return succeeded(
     await fetchFn(sitePath(`/auth/user/monitor/${kind}`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ [kind]: [id] }),
     }),
   )
+}
 
-export const unmonitor = async (kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> =>
-  succeeded(
+export async function unmonitor(kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> {
+  return succeeded(
     await fetchFn(sitePath(`/auth/user/monitor/${kind}?${new URLSearchParams({ [MONITOR_PARAM[kind]]: id })}`), {
       method: 'DELETE',
     }),
   )
+}
 
 type Fetch = typeof fetch
 
 // Deletes an account: users may delete their own, administrators anyone's. The server ends every
 // session of that account; when it is the caller's own, the caller is logged out.
-export const deleteAccount = async (userId: string, fetchFn: Fetch = fetch): Promise<boolean> =>
-  succeeded(
+export async function deleteAccount(userId: string, fetchFn: Fetch = fetch): Promise<boolean> {
+  return succeeded(
     await fetchFn(sitePath(`/auth/user/delete?${new URLSearchParams({ userid: userId })}`), { method: 'DELETE' }),
   )
+}
 
-export const fetchAuthenticated = async (fetchFn: Fetch = fetch): Promise<boolean> => {
+export async function fetchAuthenticated(fetchFn: Fetch = fetch): Promise<boolean> {
   const response = await fetchFn(sitePath('/auth/check'))
   return response.ok && (await response.json()) === true
 }
 
-const isAuthUser = (value: unknown): value is AuthUser =>
-  typeof value === 'object' &&
-  value !== null &&
-  typeof (value as AuthUser).id === 'string' &&
-  typeof (value as AuthUser).username === 'string'
+function isAuthUser(value: unknown): value is AuthUser {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as AuthUser).id === 'string' &&
+    typeof (value as AuthUser).username === 'string'
+  )
+}
 
 // The logged-in user, or null (the endpoint answers {} when nobody is logged in)
-export const fetchAuthUser = async (fetchFn: Fetch = fetch): Promise<AuthUser | null> => {
+export async function fetchAuthUser(fetchFn: Fetch = fetch): Promise<AuthUser | null> {
   const response = await fetchFn(sitePath('/auth/user'))
   if (!response.ok) return null
   const body: unknown = await response.json()

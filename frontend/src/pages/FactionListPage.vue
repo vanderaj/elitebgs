@@ -46,17 +46,19 @@ const HEADERS = [
   { title: FIELDS.allegiance.label, key: 'allegiance', sortable: false },
 ]
 
-const search = async (page: number, text: string) => {
+async function search(page: number, text: string) {
   const { data } = await api.GET('/ebgs/v6/factions', {
     params: { query: { page, ...nameSearch(text), minimal: true } },
   })
   return data ? { docs: docsOf<Faction>(data), total: data.total } : null
 }
 
-const toRow = (f: Faction): SearchRow => ({
-  id: f._id,
-  name: f.name,
-  government: names.name('government', f.government),
-  allegiance: names.name('superpower', f.allegiance),
-})
+function toRow(f: Faction): SearchRow {
+  return {
+    id: f._id,
+    name: f.name,
+    government: names.name('government', f.government),
+    allegiance: names.name('superpower', f.allegiance),
+  }
+}
 </script>

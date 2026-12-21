@@ -23,7 +23,7 @@ export type ThemeName = 'light' | 'dark'
 const STORAGE_KEY = 'theme'
 
 // The stored choice, else the system preference
-export const initialTheme = (): ThemeName => {
+export function initialTheme(): ThemeName {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored === 'light' || stored === 'dark') return stored

@@ -17,8 +17,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fetchUsers, setAccess } from './admin'
 
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+}
 
 describe('admin users API', () => {
   it('asks for a page, and a search only when there is one', async () => {

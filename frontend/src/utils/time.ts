@@ -22,7 +22,9 @@ const utcTime = new Intl.DateTimeFormat('en-GB', {
 })
 
 // Game time is UTC: "14:05"
-export const formatUtcTime = (iso: string): string => utcTime.format(new Date(iso))
+export function formatUtcTime(iso: string): string {
+  return utcTime.format(new Date(iso))
+}
 
 const utcDateTime = new Intl.DateTimeFormat('en-GB', {
   year: 'numeric',
@@ -35,20 +37,25 @@ const utcDateTime = new Intl.DateTimeFormat('en-GB', {
 })
 
 // "19 Dec 2026, 14:05", in game time (UTC)
-export const formatUtcDateTime = (iso: string): string => utcDateTime.format(new Date(iso))
+export function formatUtcDateTime(iso: string): string {
+  return utcDateTime.format(new Date(iso))
+}
 
 // The same moment in the reader's own time zone and locale
-export const formatLocalDateTime = (iso: string, locale?: string, timeZone?: string): string =>
-  new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone }).format(new Date(iso))
+export function formatLocalDateTime(iso: string, locale?: string, timeZone?: string): string {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone }).format(new Date(iso))
+}
 
 const DAY = 86_400_000
 
 // A UTC calendar date as an <input type="date"> value: "2026-12-19"
-export const toDateInput = (time: number): string => new Date(time).toISOString().slice(0, 10)
+export function toDateInput(time: number): string {
+  return new Date(time).toISOString().slice(0, 10)
+}
 
 // The milliseconds covered by a range of UTC calendar dates (both days whole), never past now.
 // Dates given in the wrong order are swapped.
-export const utcDayRange = (from: string, to: string, now = Date.now()): { timeMin: number; timeMax: number } => {
+export function utcDayRange(from: string, to: string, now = Date.now()): { timeMin: number; timeMax: number } {
   const [start, end] = [Date.parse(`${from}T00:00:00Z`), Date.parse(`${to}T00:00:00Z`)].sort((a, b) => a - b) as [
     number,
     number,

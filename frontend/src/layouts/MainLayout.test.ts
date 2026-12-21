@@ -26,7 +26,7 @@ import { routes } from '@/router'
 import { expectNoAxeViolations } from '@/test/axe'
 import App from '@/App.vue'
 
-const mountApp = async () => {
+async function mountApp() {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/')
   const wrapper = mount(App, {

@@ -109,8 +109,9 @@ useHead({ title: () => faction.value?.name ?? 'Faction' })
 
 const filter = ref('')
 const presence = computed(() => faction.value?.faction_presence ?? [])
-const controls = (p: (typeof presence.value)[number]) =>
-  p.system_details?.controlling_minor_faction_id === faction.value?._id
+function controls(p: (typeof presence.value)[number]) {
+  return p.system_details?.controlling_minor_faction_id === faction.value?._id
+}
 
 const details = computed((): DetailItem[] => {
   const f = faction.value as Faction

@@ -36,6 +36,18 @@ export default defineConfigWithVueTs(
         'error',
         { assertionStyle: 'as', objectLiteralTypeAssertions: 'never' },
       ],
+      // Top-level functions are declarations, arrows are for callbacks and closures (as in the
+      // services, plus top-level functions that aren't exported, such as a component's handlers)
+      'func-style': ['error', 'declaration', { allowArrowFunctions: true, overrides: { namedExports: 'declaration' } }],
+      'prefer-arrow-callback': 'error',
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'Program > VariableDeclaration > VariableDeclarator > ArrowFunctionExpression, Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > ArrowFunctionExpression',
+          message: 'Write a top-level function as a function declaration (see the typescript skill).',
+        },
+      ],
     },
   },
   prettier,

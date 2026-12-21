@@ -18,10 +18,11 @@ import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAuthStore } from './auth'
 
-const respond = (body: unknown, status = 200) =>
-  vi.fn(() =>
+function respond(body: unknown, status = 200) {
+  return vi.fn(() =>
     Promise.resolve(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })),
   )
+}
 
 describe('auth store', () => {
   beforeEach(() => setActivePinia(createPinia()))

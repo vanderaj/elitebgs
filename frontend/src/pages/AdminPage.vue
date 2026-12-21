@@ -125,7 +125,9 @@ const ACCESS_OPTIONS = (Object.keys(ACCESS_NAMES) as Access[]).map((value) => ({
   title: ACCESS_NAMES[value],
 }))
 
-const isSelf = (user: AdminUser) => user._id === auth.user?._id
+function isSelf(user: AdminUser) {
+  return user._id === auth.user?._id
+}
 
 const text = ref('')
 const query = ref('')
@@ -139,7 +141,7 @@ const busy = ref<string | null>(null)
 const toDelete = ref<AdminUser | null>(null)
 
 let latest = 0
-const load = async () => {
+async function load() {
   if (!auth.isAdmin) return
   const mine = ++latest
   loading.value = true
@@ -168,7 +170,7 @@ watch(text, (value) => {
 })
 watch(() => auth.isAdmin, load, { immediate: true })
 
-const setPage = (value: number) => {
+function setPage(value: number) {
   page.value = value
   void load()
 }
@@ -179,7 +181,7 @@ const summary = computed(() => {
   return `${formatCount(total.value)} ${total.value === 1 ? 'user' : 'users'}${query.value ? ` starting with “${query.value}”` : ''}.`
 })
 
-const changeAccess = async (user: AdminUser, access: Access) => {
+async function changeAccess(user: AdminUser, access: Access) {
   busy.value = user._id
   const ok = await setAccess(user, access).catch(() => false)
   busy.value = null
@@ -189,7 +191,7 @@ const changeAccess = async (user: AdminUser, access: Access) => {
   await load()
 }
 
-const confirmDelete = async () => {
+async function confirmDelete() {
   const user = toDelete.value
   if (!user) return
   busy.value = user._id

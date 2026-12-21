@@ -93,7 +93,7 @@ const loading = ref(false)
 const failed = ref(false)
 let loadedFor: string | undefined
 
-const load = async () => {
+async function load() {
   if (open.value !== 'targets' || loadedFor === props.systemId) return
   const id = props.systemId
   loadedFor = id

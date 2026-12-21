@@ -106,19 +106,21 @@ watch(
   { immediate: true },
 )
 
-const factionSummary = (f: Faction) =>
-  [
+function factionSummary(f: Faction) {
+  return [
     names.name('government', f.government),
     names.name('superpower', f.allegiance),
     `present in ${countOf(f.faction_presence?.length ?? 0, 'system')}`,
   ].join(' · ')
+}
 
-const systemSummary = (s: System) =>
-  [
+function systemSummary(s: System) {
+  return [
     s.controlling_minor_faction_cased ? `Controlled by ${s.controlling_minor_faction_cased}` : 'No controlling faction',
     names.name('state', s.state),
     `population ${formatCount(s.population ?? 0)}`,
   ].join(' · ')
+}
 
 const items = computed((): Item[] =>
   [...props.entities]
@@ -145,7 +147,7 @@ const items = computed((): Item[] =>
     }),
 )
 
-const remove = async (item: Item) => {
+async function remove(item: Item) {
   const ok = await auth.setMonitored(props.kind, item.id, false)
   message.value = ok
     ? `${item.name} is no longer monitored.`

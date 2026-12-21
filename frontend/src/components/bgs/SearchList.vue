@@ -100,7 +100,7 @@ watch(query, (q) => {
 
 // A new search starts again at page 1
 let typing: ReturnType<typeof setTimeout> | undefined
-const onInput = (value: string | null) => {
+function onInput(value: string | null) {
   clearTimeout(typing)
   typing = setTimeout(() => {
     const q = (value ?? '').trim()
@@ -109,11 +109,12 @@ const onInput = (value: string | null) => {
 }
 onBeforeUnmount(() => clearTimeout(typing))
 
-const setPage = (next: number) =>
+function setPage(next: number) {
   void router.replace({ query: { ...route.query, page: next > 1 ? String(next) : undefined } })
+}
 
 let latest = 0
-const load = async () => {
+async function load() {
   const request = ++latest
   loading.value = true
   const result = await props.search(page.value, query.value).catch(() => null)

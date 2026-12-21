@@ -27,7 +27,7 @@ import { routes } from '@/router'
 import { expectNoAxeViolations } from '@/test/axe'
 import AppBar from './AppBar.vue'
 
-const mountBar = async (state: Record<string, unknown>) => {
+async function mountBar(state: Record<string, unknown>) {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/')
   const pinia = createTestingPinia({ initialState: state, stubActions: true, createSpy: vi.fn })

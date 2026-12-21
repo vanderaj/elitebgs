@@ -20,7 +20,9 @@ import { useEntity } from './useEntity'
 
 const ID = '6b270317864ee4e985ee3ba6'
 const OTHER = '6b2701f1864ee4e985ee358c'
-const settle = () => new Promise((resolve) => setTimeout(resolve))
+function settle() {
+  return new Promise((resolve) => setTimeout(resolve))
+}
 
 describe('useEntity', () => {
   it('loads the entity, then reports a missing one', async () => {

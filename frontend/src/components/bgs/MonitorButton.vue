@@ -45,7 +45,7 @@ const monitored = computed(() => auth.isMonitored(props.kind, props.id))
 const busy = ref(false)
 const message = ref('')
 
-const toggle = async () => {
+async function toggle() {
   const on = !monitored.value
   busy.value = true
   const ok = await auth.setMonitored(props.kind, props.id, on)

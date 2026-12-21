@@ -25,13 +25,14 @@ export type NameKind = keyof InGameIds
 const SYMBOL_PREFIX: Partial<Record<NameKind, string>> = { government: 'government', economy: 'economy' }
 
 // "civil war" -> "Civil War", "$economy_hightech;" -> "Hightech": better than a raw symbol
-export const fallbackName = (value: string): string =>
-  value
+export function fallbackName(value: string): string {
+  return value
     .replace(/^\$(?:[a-z]+_)*?([a-z]+);$/i, '$1')
     .split(/[\s_]+/)
     .filter(Boolean)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join(' ')
+}
 
 // Display names for the game's symbols (states, governments, economies...), from /ingameids
 export const useGameNamesStore = defineStore('gameNames', () => {

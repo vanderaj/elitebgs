@@ -23,7 +23,9 @@ export interface Field {
   description: string
 }
 
-const field = (label: string, description: string): Field => ({ label, description })
+function field(label: string, description: string): Field {
+  return { label, description }
+}
 
 export const FIELDS = {
   system: field('System', 'A star system.'),
@@ -122,5 +124,8 @@ const SERVICE_NAMES: Record<string, string> = {
 }
 
 // "techBroker" -> "Tech Broker" for a service not in the table
-export const serviceName = (key: string): string =>
-  SERVICE_NAMES[key.toLowerCase()] ?? key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase())
+export function serviceName(key: string): string {
+  return (
+    SERVICE_NAMES[key.toLowerCase()] ?? key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase())
+  )
+}

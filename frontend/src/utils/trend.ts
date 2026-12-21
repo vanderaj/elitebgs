@@ -40,11 +40,11 @@ interface Entry {
  * For each system the faction is in: its current influence minus the last value received
  * before `tick`, in percentage points (influence is a fraction, 0.123 = 12.3%).
  */
-export const tickChanges = (
+export function tickChanges(
   presence: readonly Presence[],
   historyBeforeTick: readonly Entry[],
   tick: string | undefined,
-): Map<string, TickChange> => {
+): Map<string, TickChange> {
   const changes = new Map<string, TickChange>()
   const tickMs = tick === undefined ? Number.NaN : Date.parse(tick)
   // The last entry before the tick, per system
@@ -72,7 +72,7 @@ export const tickChanges = (
 }
 
 /** How a change reads: "up 1.20 points", "no change", "not updated since the tick", ... */
-export const describeChange = (change: TickChange | undefined): string => {
+export function describeChange(change: TickChange | undefined): string {
   if (!change || change.kind === 'unknown') return 'no earlier data'
   if (change.kind === 'stale') return 'not updated since the tick'
   if (change.points === 0) return 'no change'

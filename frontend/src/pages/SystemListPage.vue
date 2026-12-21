@@ -49,20 +49,22 @@ const HEADERS = [
   { title: FIELDS.state.label, key: 'state', sortable: false },
 ]
 
-const search = async (page: number, text: string) => {
+async function search(page: number, text: string) {
   const { data } = await api.GET('/ebgs/v6/systems', {
     params: { query: { page, ...nameSearch(text), minimal: true } },
   })
   return data ? { docs: docsOf<System>(data), total: data.total } : null
 }
 
-const toRow = (s: System): SearchRow => ({
-  id: s._id,
-  name: s.name,
-  government: names.name('government', s.government),
-  allegiance: names.name('superpower', s.allegiance),
-  primaryEconomy: names.name('economy', s.primary_economy),
-  secondaryEconomy: names.name('economy', s.secondary_economy),
-  state: names.name('state', s.state),
-})
+function toRow(s: System): SearchRow {
+  return {
+    id: s._id,
+    name: s.name,
+    government: names.name('government', s.government),
+    allegiance: names.name('superpower', s.allegiance),
+    primaryEconomy: names.name('economy', s.primary_economy),
+    secondaryEconomy: names.name('economy', s.secondary_economy),
+    state: names.name('state', s.state),
+  }
+}
 </script>

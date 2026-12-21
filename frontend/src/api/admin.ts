@@ -30,7 +30,7 @@ export interface UserPage {
 type Fetch = typeof fetch
 
 // One page (10 users) whose user name or Discord id starts with beginsWith
-export const fetchUsers = async (page: number, beginsWith: string, fetchFn: Fetch = fetch): Promise<UserPage> => {
+export async function fetchUsers(page: number, beginsWith: string, fetchFn: Fetch = fetch): Promise<UserPage> {
   const query = new URLSearchParams({ page: String(page) })
   if (beginsWith) query.set('beginsWith', beginsWith)
   const response = await fetchFn(sitePath(`/frontend/users?${query}`))
@@ -40,7 +40,7 @@ export const fetchUsers = async (page: number, beginsWith: string, fetchFn: Fetc
 }
 
 // The server checks the user name and discriminator are strings, and writes them back unchanged
-export const setAccess = async (user: AdminUser, access: Access, fetchFn: Fetch = fetch): Promise<boolean> => {
+export async function setAccess(user: AdminUser, access: Access, fetchFn: Fetch = fetch): Promise<boolean> {
   const response = await fetchFn(sitePath('/frontend/users'), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },

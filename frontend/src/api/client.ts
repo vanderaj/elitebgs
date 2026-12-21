@@ -20,13 +20,14 @@ import { basePath } from './base'
 
 // The public API, typed from the OpenAPI spec (src/api/schema.d.ts is generated from
 // openapi/dist/openapi.json with `npm run api:generate`). Paths are relative to <base>/api.
-export const createApiClient = (options: ClientOptions = {}) =>
-  createClient<paths>({
+export function createApiClient(options: ClientOptions = {}) {
+  return createClient<paths>({
     baseUrl: `${globalThis.location?.origin ?? ''}${basePath}/api`,
     // Look fetch up on each call rather than capturing it now (tests replace it)
     fetch: (request) => globalThis.fetch(request),
     ...options,
   })
+}
 
 export const api = createApiClient()
 
@@ -47,9 +48,12 @@ export type ExpansionTarget = Schemas['ExpansionTarget']
 
 // The generated page types intersect each list's docs with the generic Page's unknown[]: name
 // the element type here, once
-export const docsOf = <T>(page: { docs?: unknown } | undefined): T[] => (page?.docs as T[] | undefined) ?? []
+export function docsOf<T>(page: { docs?: unknown } | undefined): T[] {
+  return (page?.docs as T[] | undefined) ?? []
+}
 
 // The name filter for typed text: from 3 characters the API finds it anywhere in the name
 // (`contains`); shorter text matches the start of the name (`beginsWith`)
-export const nameSearch = (text: string): { contains: string } | { beginsWith: string } =>
-  text.length >= 3 ? { contains: text } : { beginsWith: text }
+export function nameSearch(text: string): { contains: string } | { beginsWith: string } {
+  return text.length >= 3 ? { contains: text } : { beginsWith: text }
+}

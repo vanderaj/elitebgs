@@ -66,7 +66,7 @@ const noDataText = computed(() =>
   searching.value ? 'Searching…' : text.value.trim() ? `No ${noun.value} matches that` : 'Type to search',
 )
 
-const search = async (typed: string): Promise<Option[]> => {
+async function search(typed: string): Promise<Option[]> {
   const query = { query: { ...nameSearch(typed), minimal: true, page: 1 } }
   const { data } =
     props.kind === 'factions'
@@ -95,7 +95,7 @@ watch(text, (value) => {
   }, 300)
 })
 
-const add = async (option: Option | null) => {
+async function add(option: Option | null) {
   if (!option) return
   if (auth.isMonitored(props.kind, option.id)) {
     message.value = `${option.name} is already monitored.`

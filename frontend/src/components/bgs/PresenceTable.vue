@@ -99,13 +99,21 @@ const props = defineProps<{
   showTickChange?: boolean
 }>()
 
-const changeIcon = (change: TickChange | undefined) =>
-  change?.kind !== 'change' ? undefined : change.points > 0 ? mdiArrowUp : change.points < 0 ? mdiArrowDown : mdiMinus
+function changeIcon(change: TickChange | undefined) {
+  return change?.kind !== 'change'
+    ? undefined
+    : change.points > 0
+      ? mdiArrowUp
+      : change.points < 0
+        ? mdiArrowDown
+        : mdiMinus
+}
 
-const route = (id: string) =>
-  props.linkTo === 'faction'
+function route(id: string) {
+  return props.linkTo === 'faction'
     ? { name: 'faction-detail', params: { factionId: id } }
     : { name: 'system-detail', params: { systemId: id } }
+}
 
 const headers = computed(() => [
   { title: 'Controlling', key: 'controlling', sortable: true, width: 1 },
@@ -137,7 +145,7 @@ const headers = computed(() => [
 ])
 
 // Name, state and happiness: what the filter box says it searches
-const matches = (_value: unknown, query: string, item?: { raw: PresenceRow }) => {
+function matches(_value: unknown, query: string, item?: { raw: PresenceRow }) {
   if (!item) return false
   const q = query.toLowerCase()
   const { name, state, happiness, government, allegiance } = item.raw

@@ -19,4 +19,6 @@
 export const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 // A path on this site's backend or pages (starting with '/'), under the base path
-export const sitePath = (path: string): string => `${basePath}${path}`
+export function sitePath(path: string): string {
+  return `${basePath}${path}`
+}

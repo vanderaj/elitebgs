@@ -49,7 +49,9 @@ onUnmounted(() => clearInterval(tickTimer))
 // After an in-app navigation, move focus to the new page so screen readers announce it and
 // keyboard users start from the top of the content (not on the first page load)
 const main = useTemplateRef<{ $el: HTMLElement }>('main')
-const focusMain = () => main.value?.$el.focus()
+function focusMain() {
+  return main.value?.$el.focus()
+}
 const route = useRoute()
 watch(
   () => route.path,

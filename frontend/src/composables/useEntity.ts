@@ -23,7 +23,7 @@ export type LoadState = 'loading' | 'loaded' | 'not-found' | 'failed'
 // Load one system, faction or station by id, again whenever the id changes (a link from one
 // detail page to another reuses the page). The fetcher answers the entity, null when there is
 // no such entity, or throws when the request fails. Only the latest request's answer is kept.
-export const useEntity = <T>(id: Ref<string>, fetcher: (id: string) => Promise<T | null>) => {
+export function useEntity<T>(id: Ref<string>, fetcher: (id: string) => Promise<T | null>) {
   const entity = shallowRef<T | null>(null)
   const state = ref<LoadState>('loading')
   let latest = 0

@@ -22,7 +22,7 @@ import { darkTheme, lightTheme } from './vuetify'
 const TEXT = 4.5
 
 /** `color` at `alpha` over `under`, both #rrggbb */
-const tint = (color: string, under: string, alpha: number): string => {
+function tint(color: string, under: string, alpha: number): string {
   const parts = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
   const over = parts(color)
   const base = parts(under)
