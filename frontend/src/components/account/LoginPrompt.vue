@@ -32,5 +32,8 @@ import { mdiLogin } from '@mdi/js'
 import { ref } from 'vue'
 import LoginDialog from '@/components/LoginDialog.vue'
 
+// The default slot says why the page needs a login
+defineSlots<{ default: () => unknown }>()
+
 const open = ref(false)
 </script>

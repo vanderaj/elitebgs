@@ -102,10 +102,14 @@ const failed = ref(false)
 const rows = computed(() => items.value.map(toRow))
 
 // What is in the search box; follows the URL when it changes some other way (back button)
-const text = ref(query.value)
-watch(query, (q) => {
-  if (q !== (text.value ?? '').trim()) text.value = q
-})
+const text = ref('')
+watch(
+  query,
+  (q) => {
+    if (q !== (text.value ?? '').trim()) text.value = q
+  },
+  { immediate: true },
+)
 
 // A new search starts again at page 1, once typing pauses
 const typing = useDebounce(300)

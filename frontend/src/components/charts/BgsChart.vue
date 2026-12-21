@@ -37,9 +37,9 @@ import { SVGRenderer } from 'echarts/renderers'
 import { computed } from 'vue'
 import VChart from 'vue-echarts'
 
-use([SVGRenderer, LineChart, CustomChart, GridComponent, LegendComponent, TooltipComponent])
-
 const { option, height, label } = defineProps<{ option: object; height: number; label: string }>()
+
+use([SVGRenderer, LineChart, CustomChart, GridComponent, LegendComponent, TooltipComponent])
 
 // The shared builders return plain objects; aria is off because the label and the data table
 // describe the chart (ECharts' own description would replace the label)

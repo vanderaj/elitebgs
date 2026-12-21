@@ -23,6 +23,7 @@ import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { routes } from '@/router'
+import { useGameNamesStore } from '@/stores/gameNames'
 import { expectNoAxeViolations } from '@/test/axe'
 import App from '@/App.vue'
 
@@ -70,5 +71,15 @@ describe('MainLayout', () => {
     await router.push('/about')
     await flushPromises()
     expect(document.activeElement?.id).toBe('main')
+  })
+
+  it('asks for the game names on each page, from one place', async () => {
+    const { router } = await mountApp()
+    const names = useGameNamesStore()
+    expect(names.load).toHaveBeenCalledTimes(1)
+    await router.push('/about')
+    await flushPromises()
+    // The store skips the request when the names are already loaded or on their way
+    expect(names.load).toHaveBeenCalledTimes(2)
   })
 })

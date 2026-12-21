@@ -26,7 +26,7 @@ The Vue 2 site was rewritten in Vue 3 and TypeScript, and every old page was por
 | `api/` | Every backend call: `client.ts` (typed client, `nameSearch`, `docsOf`), `entities.ts` (fetchers for systems, factions, stations and history), `auth.ts` (`/auth/*`), `admin.ts`, and `base.ts` (`sitePath()`; never write a bare `/api`) |
 | `pages/` | One component per route. Each composes features and sets the title |
 | `components/bgs/`, `account/`, `charts/`, `legal/` | Feature components |
-| `composables/` | Stateful reusable logic (`useEntity`) |
+| `composables/` | Stateful reusable logic: `useEntity`, `useLatestRequest`, `useDebounce` |
 | `stores/` | App-wide state only: `auth`, `theme`, `ticks`, `gameNames` |
 | `utils/` | Pure functions (formatting, presence rows, trends, state categories, external links), each with a `*.test.ts` beside it |
 | `fields.ts` | Labels and help text for data fields, shared by tables and detail lists |
@@ -34,16 +34,19 @@ The Vue 2 site was rewritten in Vue 3 and TypeScript, and every old page was por
 
 ## House patterns
 
-- **Pages** take route params as props (`props: true` in `router/index.ts`). They pass `toRef(props, 'systemId')` to `useEntity(id, fetcher)`, which reloads whenever the id changes: a link from one detail page to another reuses the component, so `onMounted` alone would show stale data. Every route except home is lazy (`() => import(...)`).
-- **Loading state:** each async view has `loading`, `failed` and empty states, with the text in a live region (`role="status"`). When a request can be overtaken (by typing, paging or a changed id), only the latest answer is kept. The existing code uses a `latest` counter. New code uses `onWatcherCleanup` (Vue 3.5) with an `AbortController`, and passes `signal` to the client.
+- **Pages** take route params as props (`props: true` in `router/index.ts`). They destructure them (`const { systemId } = defineProps<...>()`) and pass `() => systemId` to `useEntity(id, fetcher)`, which reloads whenever the id changes: a link from one detail page to another reuses the component, so `onMounted` alone would show stale data. Every route except home is lazy (`() => import(...)`).
+- **Loading state:** each async view has `loading`, `failed` and empty states, with the text in a live region (`role="status"`). When a request can be overtaken (by typing, paging or a changed id), use `useLatestRequest()`: `const signal = requests.start()` aborts the previous request; pass `{ signal }` to the fetcher (every fetcher in `src/api` takes an options object with one) and drop the answer when `signal.aborted` is set after the await. Debounce a search box with `useDebounce(300)`. Both clean up when the component or store goes away. Don't write request counters or bare `setTimeout`s.
 - **Search and paging live in the URL** (`SearchList`: `route.query.q`, `page`, and `router.replace`), so back, refresh and shared links all work. Keep ephemeral filters there too, not in a store.
+- **The in-game names** are loaded by `MainLayout` on every route change (a no-op once loaded); pages only call `names.name(...)`.
 - **Stores** hold only state that crosses pages: the logged-in user, the theme, the latest tick and the in-game names. A page's own data stays in the page or a composable. In a component, read store values through the store (`ticks.overdue`), or use `storeToRefs` before destructuring.
 - **Logic goes in `utils/`** as pure, tested functions. Components stay thin: they bind data, handle events and lay things out.
 - **Heavy components load on demand:** charts use `defineAsyncComponent`, so ECharts stays out of the main bundle.
 - **Theme colours** come only from theme roles (`rgb(var(--v-theme-...))`, or `color="state-conflict"`). Never use raw colours. New roles need contrast tests in `vuetify.test.ts`.
 - **Player-supplied names** (factions, systems, stations, users) are always rendered with interpolation. There is no `v-html` in the site, so keep it that way.
-- **Cleanup:** timers, intervals and listeners are cleared in `onBeforeUnmount` or `onUnmounted`, or with `onWatcherCleanup`.
-- **Prefer Vue 3.5 APIs** in new code: `useTemplateRef`, `defineModel` for `v-model` contracts, `useId()` for label and `aria-*` ids, type-only `defineProps`/`defineEmits`, and `MaybeRefOrGetter` plus `toValue` for composable inputs (see `create-adaptable-composable`).
+- **Cleanup:** timers, intervals and listeners are cleared in `onBeforeUnmount`/`onUnmounted` or `onScopeDispose` (as the two composables do).
+- **Vue 3.5 APIs:** props are destructured from type-only `defineProps`, with defaults written in the destructure (no `withDefaults`); pass a destructured prop to a watcher or composable as a getter (`() => id`). Use `useTemplateRef`, `defineModel` for `v-model` contracts, `defineSlots` for slots, `useId()` for label and `aria-*` ids, type-literal `defineEmits`, and `MaybeRefOrGetter` plus `toValue` for composable inputs (see `create-adaptable-composable`).
+- **Functions:** top-level functions, in `.ts` files and in `<script setup>` (handlers included), are `function` declarations; arrows are for callbacks and closures (`typescript`).
+- **Lint enforces most of this:** `eslint.config.mjs` adds, beyond `flat/recommended`: function declarations at top level, props destructuring, block order, macro order, type-based props and emits, explicit slots, no unused props, refs or emits, `useTemplateRef`, typed refs, and button `type`s. Fix the code rather than disabling a rule; the one disable in the site (`HistoryCharts`' one-off read of `initialDays`) says why.
 
 ## Stores, routes and tests
 

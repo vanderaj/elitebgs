@@ -78,7 +78,7 @@
 <script setup lang="ts">
 import { mdiFilterVariant } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import { computed, defineAsyncComponent, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, shallowRef, watch } from 'vue'
 import type { Faction } from '@/api/client'
 import { fetchFaction, fetchFactionHistoryEntries } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
@@ -102,7 +102,6 @@ const { factionId } = defineProps<{ factionId: string }>()
 // The charts load ECharts, so they come in their own chunk
 const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
 const names = useGameNamesStore()
-onMounted(() => void names.load())
 
 const { entity: faction, state } = useEntity<Faction>(
   () => factionId,

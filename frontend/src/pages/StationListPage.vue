@@ -29,7 +29,6 @@
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import { onMounted } from 'vue'
 import { api, docsOf, nameSearch, type Station } from '@/api/client'
 import SearchList, { type SearchRequest, type SearchRow } from '@/components/bgs/SearchList.vue'
 import { FIELDS } from '@/fields'
@@ -38,7 +37,6 @@ import { useGameNamesStore } from '@/stores/gameNames'
 useHead({ title: 'Stations' })
 
 const names = useGameNamesStore()
-onMounted(() => void names.load())
 
 const HEADERS = [
   { title: FIELDS.station.label, key: 'name', sortable: false },

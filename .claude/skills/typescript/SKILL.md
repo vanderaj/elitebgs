@@ -29,7 +29,7 @@ Every value from outside is checked at the boundary and typed from one source, n
 
 Lint enforces these where it can, so they don't depend on review.
 
-- **Functions:** `function` declarations for top-level and exported named functions; arrow functions for callbacks, closures and inline handlers. No `function` expressions, no `.bind(this)`. (`func-style`, `prefer-arrow-callback`)
+- **Functions:** `function` declarations for top-level and exported named functions; arrow functions for callbacks, closures and inline handlers. No `function` expressions, no `.bind(this)`. (`func-style`, `prefer-arrow-callback`; the frontend also rejects any top-level arrow function, exported or not, with a `no-restricted-syntax` selector, which covers `<script setup>` handlers)
 - **Closures:** arrows capturing `const` bindings. `for...of` over index loops. No IIFEs.
 - **Enums:** none. An `as const` object with its union derived from it (`type State = (typeof State)[keyof typeof State]`), or a plain string-literal union. Enum-like game values come from FDevIDs this way. (`no-restricted-syntax`)
 - **Namespaces:** none. ES modules only.
