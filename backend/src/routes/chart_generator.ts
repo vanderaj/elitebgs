@@ -21,11 +21,12 @@
 import * as echarts from 'echarts'
 import express, { type Request, type RequestHandler, type Response } from 'express'
 
+import { BadRequestError, NotFoundError } from '@elitebgs/service'
+
 import * as charts from '../../../shared/charts/index.ts'
 import { FDevIDs } from '../fdevids.ts'
 import { svgToPng } from '../modules/charts/png.ts'
 import { major as apiMajor, validateQuery } from '../modules/openapi/index.ts'
-import { HttpError } from '../modules/utilities/http_error.ts'
 
 // With no canvas, ECharts estimates text widths, and the font resvg draws with is wider than
 // its guess: long faction names spilled past the edge. Measure generously instead (0.6 em per
@@ -145,7 +146,7 @@ async function send(
   filename: string,
 ): Promise<void> {
   if (height > MAX_HEIGHT) {
-    throw new HttpError(400, 'This chart would be too tall to draw: use a shorter time window')
+    throw new BadRequestError('This chart would be too tall to draw: use a shorter time window')
   }
   const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width: WIDTH, height })
   let svg: string
@@ -181,7 +182,7 @@ async function history(req: Request, kind: 'factions' | 'systems', query: ChartQ
   ) as { docs?: Entity[] }
   const doc = page.docs?.[0]
   if (!doc) {
-    throw new HttpError(404, 'No data for this name and time window')
+    throw new NotFoundError('No data for this name and time window')
   }
   return doc
 }
@@ -258,7 +259,7 @@ router.get('/tick', async (req, res, next) => {
     const query = req.query as ChartQuery
     const ticks = await getApi(req, '/ticks', { timeMin: query.timeMin, timeMax: query.timeMax })
     if (!Array.isArray(ticks) || ticks.length === 0) {
-      throw new HttpError(404, 'No ticks in this time window')
+      throw new NotFoundError('No ticks in this time window')
     }
     const subtext = windowText(query.timeMin, query.timeMax)
     const options: charts.ChartOptions = {

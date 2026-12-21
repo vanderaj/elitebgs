@@ -19,7 +19,9 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     include: ['test/**/*.test.ts'],
-    // Every test file shares one MongoDB test database, so run files one at a time.
+    // No log lines in test output (the process tests ask for them back)
+    env: { LOG_LEVEL: 'silent' },
+    // Every test file shares one PostgreSQL test schema, so run files one at a time.
     fileParallelism: false,
     testTimeout: 20000,
     hookTimeout: 60000,

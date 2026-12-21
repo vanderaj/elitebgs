@@ -18,10 +18,16 @@
 
 import { createServer, type RequestListener, type Server } from 'node:http'
 
+import type { Logger } from './log.ts'
+
 export interface HttpSettings {
   host: string
   /** A port number, or a named pipe or Unix socket path */
   port: string
+}
+
+export interface ListenOptions extends HttpSettings {
+  logger: Logger
 }
 
 /** A port number when PORT is one, otherwise the pipe or socket path it names. */
@@ -33,7 +39,7 @@ export function parsePort(port: string): number | string {
  * Listen on the configured address. Resolves once listening; rejects, with a message that
  * says why, when the address can't be used (in use, or needing privileges).
  */
-export function listenHttp(listener: RequestListener, { host, port }: HttpSettings): Promise<Server> {
+export function listenHttp(listener: RequestListener, { host, port, logger }: ListenOptions): Promise<Server> {
   const target = parsePort(port)
   const server = createServer(listener)
   return new Promise((resolve, reject) => {
@@ -45,7 +51,7 @@ export function listenHttp(listener: RequestListener, { host, port }: HttpSettin
     })
     server.once('listening', () => {
       const address = server.address()
-      console.log(
+      logger.info(
         `Listening on ${typeof address === 'string' ? `pipe ${address}` : `http://${host}:${String(address?.port)}`}`,
       )
       resolve(server)

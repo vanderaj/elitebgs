@@ -17,7 +17,7 @@
 // The service as a process: on SIGTERM it finishes the messages it has received before it
 // exits, and it doesn't start without its database.
 
-import { spawn } from 'node:child_process'
+import { spawn, type ChildProcess } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { deflateSync } from 'node:zlib'
@@ -25,9 +25,16 @@ import { deflateSync } from 'node:zlib'
 import { databaseSettings, openDatabase, postgresEnv } from '@elitebgs/db'
 import { freshSchema } from '@elitebgs/db/testing'
 import { loadEnv } from '@elitebgs/service/env'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { Publisher } from 'zeromq'
 import { z } from 'zod'
+
+// A test that fails or times out mustn't leave its service running (with no one reading its output)
+const running = new Set<ChildProcess>()
+afterEach(() => {
+  for (const child of running) child.kill('SIGKILL')
+  running.clear()
+})
 
 const TEST_SCHEMA = 'test_eddn_listener'
 const serviceDir = path.join(import.meta.dirname, '..')
@@ -61,6 +68,7 @@ function runService(
     cwd: serviceDir,
     env: {
       ...process.env,
+      LOG_LEVEL: 'info',
       PORT: '0',
       BUGSNAG_ENABLED: 'false',
       POSTGRES_SCHEMA: TEST_SCHEMA,
@@ -68,6 +76,8 @@ function runService(
       ...env,
     },
   })
+  running.add(child)
+  child.on('exit', () => running.delete(child))
   let output = ''
   const collect = (chunk: Buffer) => {
     output += chunk.toString()
@@ -107,7 +117,7 @@ describe('the eddn_listener process', () => {
     let publishing: NodeJS.Timeout | undefined
     const result = await runService({}, (output, stop) => {
       const port = /Listening on http:\/\/127\.0\.0\.1:(\d+)/.exec(output)?.[1]
-      if (port && !healthUrl && output.includes('[eddn_listener] started')) {
+      if (port && !healthUrl && output.includes('started')) {
         healthUrl = `http://127.0.0.1:${port}/health`
         // ZeroMQ subscribers join a moment after connecting: publish until the message arrives
         publishing = setInterval(() => {
@@ -126,8 +136,8 @@ describe('the eddn_listener process', () => {
       }
     })
     clearInterval(publishing)
-    expect(result.output).toContain('[eddn_listener] SIGTERM: shutting down')
-    expect(result.output).toContain('[eddn_listener] shut down cleanly')
+    expect(result.output).toContain('SIGTERM: shutting down')
+    expect(result.output).toContain('shut down cleanly')
     expect(result.code).toBe(0)
 
     // The message received before the stop was stored, not cut off
@@ -147,7 +157,7 @@ describe('the eddn_listener process', () => {
   it('exits 1 without subscribing when PostgreSQL is unreachable', async () => {
     // Nothing listens on port 1
     const result = await runService({ POSTGRES_URL: 'postgres://127.0.0.1:1/elite_bgs', ELITEBGS_SKIP_DOTENV: 'true' })
-    expect(result.output).toContain('[eddn_listener] start-up failed')
+    expect(result.output).toContain('start-up failed')
     expect(result.output).not.toContain('Subscribed to the EDDN relay')
     expect(result.code).toBe(1)
   })

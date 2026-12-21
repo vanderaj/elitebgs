@@ -19,6 +19,8 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     include: ['test/**/*.test.ts'],
+    // No log lines in test output (the process tests ask for them back)
+    env: { LOG_LEVEL: 'silent' },
     fileParallelism: false,
     testTimeout: 60000,
     hookTimeout: 60000,

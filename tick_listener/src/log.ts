@@ -14,15 +14,11 @@
  * limitations under the License.
  */
 
-/** An error the error handler reports with its status and message (for 4xx). */
-export class HttpError extends Error {
-  readonly status: number
-  readonly expose: boolean
+// This service's logger (see @elitebgs/service): JSON lines on stdout, for journald.
 
-  constructor(status: number, message: string) {
-    super(message)
-    this.name = 'HttpError'
-    this.status = status
-    this.expose = status < 500
-  }
-}
+import { createLogger } from '@elitebgs/service'
+
+import { config } from './config.ts'
+import { version } from './version.ts'
+
+export const logger = createLogger({ service: 'tick_listener', version, level: config.log.level })

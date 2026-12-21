@@ -20,17 +20,18 @@ import path from 'node:path'
 
 import { z } from 'zod'
 
-import { httpEnv, loadConfig } from '@elitebgs/service'
+import { httpEnv, loadConfig, logEnv } from '@elitebgs/service'
 
 const env = loadConfig({
   service: 'dev_proxy',
   dir: path.join(import.meta.dirname, '..'),
   // localhost only by default: the proxy forwards to the backend with no checks of its own
-  schema: z.object({ ...httpEnv('3010') }),
+  schema: z.object({ ...httpEnv('3010'), ...logEnv }),
 })
 
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },
+  log: { level: env.LOG_LEVEL },
   // The dev servers' fixed ports (npm run start:dev): backend 3011, Vite 3012
   targets: { backend: 'http://127.0.0.1:3011', frontend: 'http://127.0.0.1:3012' },
 })

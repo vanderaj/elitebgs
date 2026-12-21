@@ -20,6 +20,7 @@ import { findFactionName } from '../../data/factions.ts'
 import { endSessionsOf } from '../../data/sessions.ts'
 import { findSystemName } from '../../data/systems.ts'
 import { type MonitoredItem, addMonitored, deleteUser, removeMonitored } from '../../data/users.ts'
+import { logger } from '../../log.ts'
 
 const bannedAccess = 'BANNED'
 const adminAccess = 'ADMIN'
@@ -50,7 +51,7 @@ router.use((req, res, next) => {
 
 /** Report an error without sending a second response; the client gets `false`. */
 function fail(req: Request, res: Response, err: unknown): void {
-  console.log(err)
+  logger.error({ err }, 'account request failed')
   req.bugsnag?.notify(err instanceof Error ? err : new Error(String(err)))
   res.send(false)
 }

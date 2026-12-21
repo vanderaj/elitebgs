@@ -20,6 +20,7 @@ import { InFlight } from '@elitebgs/service'
 
 import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
+import { logger } from './log.ts'
 import { saveTicks } from './data/ticks.ts'
 
 // Elite Dangerous launched on 2014-12-16: an earlier "tick" is bad data.
@@ -88,11 +89,11 @@ const saving = new InFlight()
 async function onTick(data: unknown): Promise<void> {
   const time = parseTick(data)
   if (!time) {
-    console.log('Ignored an invalid tick value from the tick server')
+    logger.warn({ value: String(data).slice(0, 100) }, 'Ignored an invalid tick value from the tick server')
     return
   }
   status.lastTickAt = time
-  if (await storeTicks([time])) console.log(`New tick: ${time.toISOString()}`)
+  if (await storeTicks([time])) logger.info({ tick: time.toISOString() }, 'New tick')
 }
 
 /**
@@ -106,19 +107,19 @@ export function start(): Socket {
     if (status.connectedAt) status.reconnects++
     status.connected = true
     status.connectedAt = Date.now()
-    console.log(`Connected to the tick server at ${config.tick.url}`)
+    logger.info(`Connected to the tick server at ${config.tick.url}`)
     saving.run(backfill()).then((added) => {
-      if (added) console.log(`Backfilled ${String(added)} ticks`)
+      if (added) logger.info({ added }, `Backfilled ${String(added)} ticks`)
     }, reportError)
   })
 
   socket.on('disconnect', (reason) => {
     status.connected = false
-    console.log(`Disconnected from the tick server: ${reason}`)
+    logger.warn({ reason }, 'Disconnected from the tick server')
   })
 
   socket.on('connect_error', (err) => {
-    console.log(`Tick server connection error: ${err.message}`)
+    logger.warn({ err }, `Tick server connection error: ${err.message}`)
   })
 
   // tick.edcd.io sends the latest tick on connect and each new tick as 'message' (and also

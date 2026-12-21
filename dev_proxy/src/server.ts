@@ -16,15 +16,17 @@
 
 import express from 'express'
 import { createProxyMiddleware } from 'http-proxy-middleware'
-import logger from 'morgan'
+
+import { accessLog } from '@elitebgs/service'
 
 import { config } from './config.ts'
+import { logger } from './log.ts'
 
 export const app = express()
 
 app.disable('x-powered-by')
 // Before the proxies, or it never sees a request
-app.use(logger(app.get('env') === 'production' ? 'combined' : 'dev'))
+app.use(accessLog(logger))
 
 // Bodies pass through untouched: parsing them here would consume them before they're proxied
 app.use(createProxyMiddleware({ target: config.targets.backend, pathFilter: ['/api', '/auth', '/frontend'] }))

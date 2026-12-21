@@ -18,7 +18,7 @@
 // grows fast (The Dukes of Mikunn, in 2,000+ systems, gains over 200 entries a day), and an
 // unbounded window used to fail with a 500 once MongoDB's 100 MB $lookup limit was reached.
 
-import { HttpError } from './http_error.ts'
+import { BadRequestError } from '@elitebgs/service'
 
 // The most history entries one faction or system may return in one list
 export const MAX_HISTORY = 10000
@@ -32,8 +32,7 @@ export function checkHistoryLimit<TPage extends { docs: Record<string, unknown>[
     for (const field of fields) {
       const list = doc[field]
       if (Array.isArray(list) && list.length > MAX_HISTORY) {
-        throw new HttpError(
-          400,
+        throw new BadRequestError(
           `More than ${String(MAX_HISTORY)} history entries for ${String(doc.name)}: use a shorter time window (timeMin, timeMax)`,
         )
       }

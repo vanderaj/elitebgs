@@ -17,8 +17,9 @@
 import cors from 'cors'
 import express from 'express'
 
+import { NotFoundError } from '@elitebgs/service'
+
 import { FDevIDs } from '../fdevids.ts'
-import { HttpError } from '../modules/utilities/http_error.ts'
 
 export const router = express.Router()
 
@@ -29,7 +30,7 @@ router.get('/all', cors(), (_req, res) => {
 router.get('/:entity', cors(), (req, res, next) => {
   // Own keys only: names such as "constructor" must not reach Object.prototype
   if (!Object.hasOwn(FDevIDs, req.params.entity)) {
-    next(new HttpError(404, 'Not Found'))
+    next(new NotFoundError())
     return
   }
   res.send(FDevIDs[req.params.entity])

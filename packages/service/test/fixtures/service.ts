@@ -17,19 +17,27 @@
 // A minimal service for lifecycle.test.ts: an HTTP server with a slow route and a shutdown
 // that waits for it. Prints what happens, so the test can follow along.
 
-import { closeHttp, InFlight, Lifecycle, listenHttp } from '../../src/index.ts'
+import { closeHttp, createLogger, InFlight, Lifecycle, listenHttp } from '../../src/index.ts'
+
+const logger = createLogger({ service: 'fixture', version: '0.0.0' })
 
 const work = new InFlight()
 const lifecycle = new Lifecycle({
-  service: 'fixture',
+  logger,
   reportError: (err) => {
     console.error('reported', err instanceof Error ? err.message : String(err))
+    return Promise.resolve()
   },
   deadlineMs: Number(process.env.DEADLINE_MS ?? 5000),
 })
 
 await lifecycle.start(async () => {
   if (process.env.FAIL_START === 'true') throw new Error('database unreachable')
+  if (process.env.CRASH === 'true') {
+    setTimeout(() => {
+      throw new Error('broken invariant')
+    }, 50)
+  }
   lifecycle.onShutdown('resource', () => {
     console.log('resource closed')
   })
@@ -48,7 +56,7 @@ await lifecycle.start(async () => {
         }),
       )
     },
-    { host: '127.0.0.1', port: '0' },
+    { host: '127.0.0.1', port: '0', logger },
   )
   lifecycle.onShutdown('http', () => closeHttp(server))
   lifecycle.onShutdown('work', () => work.drained())

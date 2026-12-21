@@ -16,10 +16,17 @@
 
 // The service as a process: it doesn't start, or log in to Discord, without its database.
 
-import { spawn } from 'node:child_process'
+import { spawn, type ChildProcess } from 'node:child_process'
 import path from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
+
+// A test that fails or times out mustn't leave its service running (with no one reading its output)
+const running = new Set<ChildProcess>()
+afterEach(() => {
+  for (const child of running) child.kill('SIGKILL')
+  running.clear()
+})
 
 describe('the guild_bot process', () => {
   it('exits 1 without logging in or listening when PostgreSQL is unreachable', async () => {
@@ -35,11 +42,13 @@ describe('the guild_bot process', () => {
         DISCORD_BOT_TOKEN: 'not-used-the-test-never-logs-in',
       },
     })
+    running.add(child)
+    child.on('exit', () => running.delete(child))
     let output = ''
     child.stdout.on('data', (chunk: Buffer) => (output += chunk.toString()))
     child.stderr.on('data', (chunk: Buffer) => (output += chunk.toString()))
     const code = await new Promise<number | null>((resolve) => child.on('exit', resolve))
-    expect(output).toContain('[guild_bot] start-up failed')
+    expect(output).toContain('start-up failed')
     expect(output).not.toContain('Listening on')
     expect(output).not.toContain('ready as')
     expect(code).toBe(1)

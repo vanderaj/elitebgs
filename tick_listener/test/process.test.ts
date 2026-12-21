@@ -16,7 +16,7 @@
 
 // The service as a process: it stops cleanly on SIGTERM, and doesn't start without its database.
 
-import { spawn } from 'node:child_process'
+import { spawn, type ChildProcess } from 'node:child_process'
 import { createServer, type Server as HttpServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import path from 'node:path'
@@ -25,8 +25,15 @@ import { databaseSettings, postgresEnv } from '@elitebgs/db'
 import { freshSchema } from '@elitebgs/db/testing'
 import { loadEnv } from '@elitebgs/service/env'
 import { Server } from 'socket.io'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { z } from 'zod'
+
+// A test that fails or times out mustn't leave its service running (with no one reading its output)
+const running = new Set<ChildProcess>()
+afterEach(() => {
+  for (const child of running) child.kill('SIGKILL')
+  running.clear()
+})
 
 const TEST_SCHEMA = 'test_tick_listener'
 const serviceDir = path.join(import.meta.dirname, '..')
@@ -44,6 +51,7 @@ function runService(
     cwd: serviceDir,
     env: {
       ...process.env,
+      LOG_LEVEL: 'info',
       PORT: '0',
       BUGSNAG_ENABLED: 'false',
       POSTGRES_SCHEMA: TEST_SCHEMA,
@@ -51,6 +59,8 @@ function runService(
       ...env,
     },
   })
+  running.add(child)
+  child.on('exit', () => running.delete(child))
   let output = ''
   const collect = (chunk: Buffer) => {
     output += chunk.toString()
@@ -93,15 +103,15 @@ describe('the tick_listener process', () => {
         stop()
       }
     })
-    expect(result.output).toContain('[tick_listener] SIGTERM: shutting down')
-    expect(result.output).toContain('[tick_listener] shut down cleanly')
+    expect(result.output).toContain('SIGTERM: shutting down')
+    expect(result.output).toContain('shut down cleanly')
     expect(result.code).toBe(0)
   })
 
   it('exits 1 without connecting anywhere when PostgreSQL is unreachable', async () => {
     // Nothing listens on port 1
     const result = await runService({ POSTGRES_URL: 'postgres://127.0.0.1:1/elite_bgs', ELITEBGS_SKIP_DOTENV: 'true' })
-    expect(result.output).toContain('[tick_listener] start-up failed')
+    expect(result.output).toContain('start-up failed')
     expect(result.output).not.toContain('Connected to the tick server')
     expect(result.output).not.toContain('Listening on')
     expect(result.code).toBe(1)

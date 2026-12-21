@@ -17,6 +17,7 @@
 import { createClient } from '@redis/client'
 
 import { config } from '../../config.ts'
+import { logger } from '../../log.ts'
 
 /** A cache in front of the API routes. Being unavailable is never an error for callers. */
 export interface Cache {
@@ -45,7 +46,7 @@ function newClient(url: string) {
 /** The cache when Redis is off: every lookup is a miss. */
 class CacheNone implements Cache {
   connect(): void {
-    console.log('Redis is not enabled, skipping.')
+    logger.info('Redis is not enabled: no cache')
   }
 
   getKey(): Promise<null> {
@@ -80,17 +81,17 @@ class CacheRedis implements Cache {
 
   connect(): void {
     if (this.#client !== null) return
-    console.log(`Attempting to connect to Redis at ${new URL(this.#url).host}`)
+    logger.info(`Connecting to Redis at ${new URL(this.#url).host}`)
     const client = newClient(this.#url)
     client.on('ready', () => {
       this.#down = false
-      console.log('Redis is ready')
+      logger.info('Redis is ready')
     })
     // The client keeps retrying; log the outage once, not on every attempt.
     client.on('error', (err: Error) => {
       if (!this.#down) {
         this.#down = true
-        console.log(`Redis unavailable, caching paused until it reconnects: ${err.message}`)
+        logger.warn({ err }, `Redis unavailable, caching paused until it reconnects: ${err.message}`)
       }
     })
     client.connect().catch(() => {

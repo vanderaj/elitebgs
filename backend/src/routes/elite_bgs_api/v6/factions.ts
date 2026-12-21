@@ -19,9 +19,10 @@ import crypto from 'node:crypto'
 import cors from 'cors'
 import express from 'express'
 
+import { BadRequestError } from '@elitebgs/service'
+
 import { findFactionsPage } from '../../../data/factions.ts'
 import { checkHistoryLimit } from '../../../modules/utilities/history_limit.ts'
-import { HttpError } from '../../../modules/utilities/http_error.ts'
 import { objCache } from '../../../modules/utilities/rediscache.ts'
 
 import { apiQuery, beginsWith, hasFilter, historyWindow, lowerList, optionalList, pageOf } from './query.ts'
@@ -58,10 +59,10 @@ router.get('/', cors(), async (req, res, next) => {
     const history = historyWindow(q)
     const minimal = q.minimal === 'true'
     if (history && minimal) {
-      throw new HttpError(400, 'Minimal cannot work with History')
+      throw new BadRequestError('Minimal cannot work with History')
     }
     if (!hasFilter(filter)) {
-      throw new HttpError(400, 'Add at least 1 query parameter to limit traffic')
+      throw new BadRequestError('Add at least 1 query parameter to limit traffic')
     }
     // filterSystemInHistory: only the history of the systems asked for
     let historySystems: { names: string[] } | { ids: string[] } | null = null

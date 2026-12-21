@@ -19,6 +19,8 @@
 import BugsnagModule, { type Client } from '@bugsnag/js'
 import BugsnagPluginExpressModule from '@bugsnag/plugin-express'
 
+import type { Logger } from './log.ts'
+
 // Both are CommonJS packages whose types declare an ES default export, so TypeScript (NodeNext)
 // sees the default under .default; Node provides it there too.
 const Bugsnag = BugsnagModule.default
@@ -29,35 +31,76 @@ export interface ReporterSettings {
   apiKey?: string | undefined
   /** The application version, sent with each report */
   version: string
+  logger: Logger
 }
 
 export interface Reporter {
   /** The Bugsnag client, or null when crash reporting is off */
   readonly client: Client | null
-  /** Log an error, and send it to Bugsnag when that is on. */
-  reportError(err: unknown, metadata?: Record<string, unknown>): void
+  /**
+   * Log an error, and send it to Bugsnag when that is on. Resolves once Bugsnag has taken it
+   * (at once when it is off): only a crash handler, about to exit, needs to wait.
+   */
+  reportError(err: unknown, metadata?: Record<string, unknown>): Promise<void>
 }
 
 /** Start Bugsnag (once per process) when it is enabled, and return the reporter. */
-export function createReporter({ enabled, apiKey, version }: ReporterSettings): Reporter {
+export function createReporter({ enabled, apiKey, version, logger }: ReporterSettings): Reporter {
   const client = enabled
     ? Bugsnag.start({
         apiKey: apiKey ?? '',
         enabledReleaseStages: ['development', 'production'],
         plugins: [BugsnagPluginExpress],
         // The Express plugin sends request headers with each report: keep session cookies and
-        // bearer secrets out of them (Bugsnag redacts only "password" by default)
-        redactedKeys: ['password', /^cookie$/i, /^set-cookie$/i, /^authorization$/i, /secret/i, /token/i],
+        // bearer secrets out of them (Bugsnag redacts only "password" by default), and the EDDN
+        // uploader id out of message metadata
+        redactedKeys: [
+          'password',
+          /^cookie$/i,
+          /^set-cookie$/i,
+          /^authorization$/i,
+          /secret/i,
+          /token/i,
+          /^uploaderID$/i,
+        ],
+        // The service's Lifecycle handles uncaught exceptions and rejections (log, report, shut
+        // down); Bugsnag's own handlers would exit the process first
+        enabledErrorTypes: { unhandledExceptions: false, unhandledRejections: false },
+        // Bugsnag's own notices go to the service log
+        logger: {
+          debug: (...args: unknown[]) => {
+            logger.debug({ args }, 'bugsnag')
+          },
+          info: (...args: unknown[]) => {
+            logger.debug({ args }, 'bugsnag')
+          },
+          warn: (...args: unknown[]) => {
+            logger.warn({ args }, 'bugsnag')
+          },
+          error: (...args: unknown[]) => {
+            logger.error({ args }, 'bugsnag')
+          },
+        },
         appVersion: version,
       })
     : null
   return {
     client,
     reportError(err, metadata = {}) {
-      client?.notify(err instanceof Error ? err : new Error(String(err)), (event) => {
-        event.addMetadata('Custom', metadata)
+      const error = err instanceof Error ? err : new Error(String(err))
+      logger.error({ ...metadata, err: error }, error.message)
+      if (!client) return Promise.resolve()
+      return new Promise((resolve) => {
+        client.notify(
+          error,
+          (event) => {
+            event.addMetadata('Custom', metadata)
+          },
+          () => {
+            resolve()
+          },
+        )
       })
-      console.log(err)
     },
   }
 }

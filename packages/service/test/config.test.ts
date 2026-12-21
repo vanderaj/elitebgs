@@ -26,6 +26,7 @@ import {
   bool,
   bugsnagEnv,
   closeHttp,
+  createLogger,
   formatConfigError,
   httpEnv,
   listenHttp,
@@ -116,6 +117,8 @@ describe('config helpers', () => {
   })
 })
 
+const logger = createLogger({ service: 'test', version: '0.0.0', level: 'silent' })
+
 describe('HTTP', () => {
   it('parses ports and pipe paths', () => {
     expect(parsePort('3011')).toBe(3011)
@@ -123,7 +126,7 @@ describe('HTTP', () => {
   })
 
   it('listens, serves, and closes', async () => {
-    const server = await listenHttp((_req, res) => res.end('ok'), { host: '127.0.0.1', port: '0' })
+    const server = await listenHttp((_req, res) => res.end('ok'), { host: '127.0.0.1', port: '0', logger })
     const address = server.address()
     const port = typeof address === 'object' && address ? address.port : 0
     expect(await (await fetch(`http://127.0.0.1:${String(port)}/`)).text()).toBe('ok')
@@ -136,14 +139,14 @@ describe('HTTP', () => {
     await new Promise<void>((resolve) => taken.listen(0, '127.0.0.1', resolve))
     const address = taken.address()
     const port = typeof address === 'object' && address ? String(address.port) : '0'
-    await expect(listenHttp(() => undefined, { host: '127.0.0.1', port })).rejects.toThrow(
+    await expect(listenHttp(() => undefined, { host: '127.0.0.1', port, logger })).rejects.toThrow(
       `Port ${port} is already in use`,
     )
     await new Promise((resolve) => taken.close(resolve))
   })
 
   it('cuts connections still busy after the grace period', async () => {
-    const server = await listenHttp(() => undefined, { host: '127.0.0.1', port: '0' })
+    const server = await listenHttp(() => undefined, { host: '127.0.0.1', port: '0', logger })
     const address = server.address()
     const port = typeof address === 'object' && address ? address.port : 0
     const hanging = fetch(`http://127.0.0.1:${String(port)}/`).catch(() => 'cut')
