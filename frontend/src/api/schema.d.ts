@@ -84,6 +84,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ebgs/v6/expansion-targets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Expansion targets
+         * @description Where a faction in Expansion from a system could go, nearest first, and the most likely target. Expansion looks for a target in a cube of 20 ly on each side of the system (measured along each axis, not as a sphere); if it finds none, it looks again out to 30 ly. The most likely target is, in the 20 ly cube first and then in the 30 ly one, the nearest of: a system with fewer than 7 factions the faction has never retreated from; else a system with 7 factions (an invasion); else a system with fewer than 7 factions it retreated from; else a system with 7 factions it retreated from. Only populated systems the faction is not in count. Retreats are known only from the time Elite BGS has tracked the faction.
+         */
+        get: operations["listExpansionTargets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/ingameids/all": {
         parameters: {
             query?: never;
@@ -539,6 +559,45 @@ export interface components {
             /** @description Trend reported by the game (positive, zero or negative). Frontier no longer varies it, so it is usually 0. */
             trend: number;
         };
+        /** @description A populated system a faction could expand to. */
+        ExpansionTarget: {
+            _id: components["schemas"]["ObjectId"];
+            name: string;
+            /** @description Straight-line distance from the system expanded from, in light years. */
+            distance: number;
+            /** @description How many factions are in the system now. */
+            factions: number;
+            population?: number;
+            controlling_minor_faction?: string;
+            controlling_minor_faction_id?: components["schemas"]["ObjectId"];
+            /** @description The system has 7 factions or more, so the faction would have to fight its way in. */
+            invasion: boolean;
+            /** @description The faction was in this system before and retreated from it. */
+            retreated: boolean;
+            /** @description Outside the 20 ly cube, so only a target after a misfire. */
+            extended: boolean;
+        };
+        /** @description The systems a faction could expand to from one system. */
+        ExpansionTargets: {
+            /** @description The system expanded from. */
+            system: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description The expanding faction. */
+            faction: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description Half the side of the cube searched first, in light years (20). */
+            range: number;
+            /** @description Half the side of the cube searched after a misfire, in light years (30). */
+            extendedRange: number;
+            /** @description The most likely target, or null when there is none and the expansion would fail. */
+            likely: components["schemas"]["ExpansionTarget"] | null;
+            /** @description Every target within the extended range, nearest first. */
+            targets: components["schemas"]["ExpansionTarget"][];
+        };
     };
     responses: {
         /** @description A parameter is missing, malformed or out of range. The message says which. */
@@ -887,6 +946,40 @@ export interface operations {
                 };
             };
             400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listExpansionTargets: {
+        parameters: {
+            query?: {
+                /** @description The system expanded from, by name (ignoring case). Required unless `systemId` is given. */
+                system?: string;
+                /** @description The system expanded from, by ID. Takes the place of `system`. */
+                systemId?: components["schemas"]["ObjectId"];
+                /** @description The expanding faction, by name (ignoring case). Defaults to the system's controlling faction. */
+                faction?: string;
+                /** @description The expanding faction, by ID. Takes the place of `faction`. */
+                factionId?: components["schemas"]["ObjectId"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The targets, nearest first, and the most likely one. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpansionTargets"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
         };

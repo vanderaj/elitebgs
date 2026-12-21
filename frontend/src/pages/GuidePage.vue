@@ -36,6 +36,13 @@
       sort a table, and type in the filter box above it to narrow it down. The controlling faction of a system is marked
       with a crown. Each page shows when it was last updated, and whether that was since the last tick.
     </p>
+    <p>
+      Open <strong>Expansion targets</strong> on a system's page to see where its controlling faction could go if it
+      expands from there, and the most likely target. Expansion looks for a populated system within 20 light years along
+      each axis that the faction isn't in. It prefers a system with fewer than 7 factions, then a full one (an
+      invasion), and avoids systems the faction retreated from. If it finds nothing, it looks again out to 30 light
+      years. Retreats are known only from when Elite BGS started tracking the faction.
+    </p>
     <p>Pending and recovering states show their trend:</p>
     <ul>
       <li>trending down: the state is losing ground;</li>

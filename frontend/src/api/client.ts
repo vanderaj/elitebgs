@@ -42,6 +42,8 @@ export type Station = Schemas['Station']
 export type ActiveState = Schemas['ActiveState']
 export type TrendingState = Schemas['TrendingState']
 export type InGameIds = Schemas['InGameIds']
+export type ExpansionTargets = Schemas['ExpansionTargets']
+export type ExpansionTarget = Schemas['ExpansionTarget']
 
 // The generated page types intersect each list's docs with the generic Page's unknown[]: name
 // the element type here, once

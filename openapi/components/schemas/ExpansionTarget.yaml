@@ -1,0 +1,27 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A populated system a faction could expand to.
+additionalProperties: false
+required: [_id, name, distance, factions, invasion, retreated, extended]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  name: { type: string }
+  distance:
+    type: number
+    description: Straight-line distance from the system expanded from, in light years.
+  factions:
+    type: integer
+    description: How many factions are in the system now.
+  population: { type: integer }
+  controlling_minor_faction: { type: string }
+  controlling_minor_faction_id: { $ref: ./ObjectId.yaml }
+  invasion:
+    type: boolean
+    description: The system has 7 factions or more, so the faction would have to fight its way in.
+  retreated:
+    type: boolean
+    description: The faction was in this system before and retreated from it.
+  extended:
+    type: boolean
+    description: Outside the 20 ly cube, so only a target after a misfire.

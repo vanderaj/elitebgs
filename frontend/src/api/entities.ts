@@ -15,7 +15,7 @@
  */
 
 import type { FactionHistory, SystemHistory } from '@charts'
-import { api, docsOf, type Faction, type Station, type System } from '@/api/client'
+import { api, docsOf, type ExpansionTargets, type Faction, type Station, type System } from '@/api/client'
 
 // The public API's systems, factions and stations by id. A single lookup answers null when there
 // is no such record: an id that isn't a record id (24 hex digits) is answered 400, an unknown one with no docs.
@@ -39,6 +39,15 @@ export const fetchStation = async (id: string): Promise<Station | null> => {
   if (response.status === 400) return null
   if (!data) throw new Error(`stations: ${response.status}`)
   return docsOf<Station>(data)[0] ?? null
+}
+
+// Where the system's controlling faction could expand to; null when the system has no
+// coordinates or no controlling faction (404)
+export const fetchExpansionTargets = async (systemId: string): Promise<ExpansionTargets | null> => {
+  const { data, response } = await api.GET('/ebgs/v6/expansion-targets', { params: { query: { systemId } } })
+  if (response.status === 404) return null
+  if (!data) throw new Error(`expansion targets: ${response.status}`)
+  return data
 }
 
 // The API answers 10 records a page, so many ids are asked for 10 at a time

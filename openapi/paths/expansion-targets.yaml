@@ -1,0 +1,46 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listExpansionTargets
+  summary: Expansion targets
+  description: >-
+    Where a faction in Expansion from a system could go, nearest first, and the
+    most likely target. Expansion looks for a target in a cube of 20 ly on each
+    side of the system (measured along each axis, not as a sphere); if it finds
+    none, it looks again out to 30 ly. The most likely target is, in the 20 ly
+    cube first and then in the 30 ly one, the nearest of: a system with fewer
+    than 7 factions the faction has never retreated from; else a system with 7
+    factions (an invasion); else a system with fewer than 7 factions it
+    retreated from; else a system with 7 factions it retreated from. Only
+    populated systems the faction is not in count. Retreats are known only from
+    the time Elite BGS has tracked the faction.
+  tags: [Factions]
+  parameters:
+    - name: system
+      in: query
+      description: The system expanded from, by name (ignoring case). Required unless `systemId` is given.
+      schema: { type: string, minLength: 1, maxLength: 200 }
+    - name: systemId
+      in: query
+      description: The system expanded from, by ID. Takes the place of `system`.
+      schema: { $ref: ../components/schemas/ObjectId.yaml }
+    - name: faction
+      in: query
+      description: The expanding faction, by name (ignoring case). Defaults to the system's controlling faction.
+      schema: { type: string, minLength: 1, maxLength: 200 }
+    - name: factionId
+      in: query
+      description: The expanding faction, by ID. Takes the place of `faction`.
+      schema: { $ref: ../components/schemas/ObjectId.yaml }
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The targets, nearest first, and the most likely one.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/ExpansionTargets.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "404": { $ref: ../components/responses/NotFound.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }
