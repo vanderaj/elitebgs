@@ -81,8 +81,8 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img :src="link.logo" alt="" width="96" height="96" class="link-logo" />
-            <v-card-text class="text-center">{{ link.title }}</v-card-text>
+            <v-icon :icon="link.icon" size="64" color="primary" aria-hidden="true" />
+            <v-card-text class="text-center text-body-large">{{ link.title }}</v-card-text>
           </v-card>
         </v-col>
       </v-row>
@@ -99,21 +99,18 @@
 
     <footer aria-labelledby="powered-by" class="my-8">
       <h2 id="powered-by" class="text-title-large mb-4">Powered by</h2>
-      <!-- In the order a piece of BGS data meets them: from EDDN to the browser, then error reporting -->
-      <ul class="tech-list">
+      <!-- In the order a piece of BGS data meets them: from the game's players to the browser -->
+      <ul class="tech-list prose">
         <li v-for="tech in POWERED_BY" :key="tech.name">
-          <a class="tech-tile" :href="tech.url" target="_blank" rel="noopener noreferrer">
-            <img :src="tech.logo" alt="" height="48" width="120" />
-            <span class="tech-name">{{ tech.name }}</span>
-          </a>
+          <a :href="tech.url" target="_blank" rel="noopener noreferrer">{{ tech.name }}</a>
+          <span class="text-medium-emphasis">: {{ tech.role }}</span>
         </li>
       </ul>
       <div class="prose text-body-small mt-6">
         <p>Elite BGS © 2017-2026 Elite BGS Contributors and Cmdr Garud</p>
         <p>
-          All product names, logos, and brands are property of their respective owners. All company, product and service
-          names used in this website are for identification purposes only. Use of these names, logos, and brands does
-          not imply endorsement or affiliation.
+          All product and service names are property of their respective owners, and are used here only to identify
+          them. Their use does not imply endorsement or affiliation.
         </p>
       </div>
     </footer>
@@ -121,24 +118,10 @@
 </template>
 
 <script setup lang="ts">
-import { mdiAlarm, mdiChartLine, mdiCompareHorizontal, mdiHistory } from '@mdi/js'
+import { mdiAlarm, mdiChartLine, mdiCompareHorizontal, mdiForumOutline, mdiHistory, mdiSourceRepository } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import logo from '@/assets/bgs-logo.svg'
-import bugsnagLogo from '@/assets/logos/bugsnag-logo.svg'
-import discordLogo from '@/assets/logos/discord-logo.svg'
-import edcdLogo from '@/assets/logos/edcd-logo.svg'
-import eddnLogo from '@/assets/logos/eddn-logo.svg'
-import expressLogo from '@/assets/logos/express-logo.svg'
 import garudLogo from '@/assets/logos/garud-logo.svg'
-import githubLogo from '@/assets/logos/github-logo.svg'
-import html5Logo from '@/assets/logos/html5-logo.svg'
-import postgresqlLogo from '@/assets/logos/postgresql-logo.svg'
-import nodejsLogo from '@/assets/logos/nodejs-logo.svg'
-import redisLogo from '@/assets/logos/redis-logo.svg'
-import socketioLogo from '@/assets/logos/socketio-logo.svg'
-import vuejsLogo from '@/assets/logos/vuejs-logo.svg'
-import vuetifyLogo from '@/assets/logos/vuetify-logo.svg'
-import zeromqLogo from '@/assets/logos/zeromq-logo.gif'
 
 useHead({ title: 'About' })
 
@@ -163,66 +146,42 @@ const FEATURES = [
   { icon: mdiAlarm, title: 'Tick', text: 'When the background simulation last updated, and every tick before it.' },
 ]
 
+// Generic icons, not the services' logos: their brand rules aren't the site's to follow
 const LINKS = [
-  { title: 'EDCD Discord server', url: 'https://discord.gg/0uwCh6R62aQ0eeAX', logo: edcdLogo },
-  { title: 'Source code and issues on GitHub', url: SOURCE, logo: githubLogo },
+  { title: 'EDCD Discord server', url: 'https://discord.gg/0uwCh6R62aQ0eeAX', icon: mdiForumOutline },
+  { title: 'Source code and issues on GitHub', url: SOURCE, icon: mdiSourceRepository },
 ]
 
 const POWERED_BY = [
-  { name: 'EDDN', url: 'https://github.com/EDCD/EDDN', logo: eddnLogo },
-  { name: 'ZeroMQ', url: 'https://zeromq.org/', logo: zeromqLogo },
-  { name: 'Socket.IO', url: 'https://socket.io/', logo: socketioLogo },
-  { name: 'Node.js', url: 'https://nodejs.org/', logo: nodejsLogo },
-  { name: 'PostgreSQL', url: 'https://www.postgresql.org/', logo: postgresqlLogo },
-  { name: 'Redis', url: 'https://redis.io/', logo: redisLogo },
-  { name: 'Express', url: 'https://expressjs.com/', logo: expressLogo },
-  { name: 'Discord', url: 'https://discord.com/developers', logo: discordLogo },
-  { name: 'Vue.js', url: 'https://vuejs.org/', logo: vuejsLogo },
-  { name: 'Vuetify', url: 'https://vuetifyjs.com/', logo: vuetifyLogo },
-  { name: 'HTML5 and CSS3', url: 'https://www.w3.org/html/', logo: html5Logo },
-  { name: 'Bugsnag', url: 'https://www.bugsnag.com/open-source/', logo: bugsnagLogo },
+  { name: 'EDDN', url: 'https://github.com/EDCD/EDDN', role: 'the live feed of what players’ tools report' },
+  { name: 'ZeroMQ', url: 'https://zeromq.org/', role: 'carries the EDDN feed' },
+  { name: 'EDCD tick detector', url: 'https://tick.edcd.io/', role: 'when each tick happens' },
+  { name: 'Socket.IO', url: 'https://socket.io/', role: 'carries the tick updates' },
+  { name: 'Spansh', url: 'https://spansh.co.uk/dumps', role: 'galaxy data to start a new installation from' },
+  { name: 'Node.js', url: 'https://nodejs.org/', role: 'runs the listeners and the API' },
+  { name: 'PostgreSQL', url: 'https://www.postgresql.org/', role: 'stores every record and its history' },
+  { name: 'Redis', url: 'https://redis.io/', role: 'an optional cache for the API' },
+  { name: 'Express', url: 'https://expressjs.com/', role: 'serves the API' },
+  { name: 'Discord', url: 'https://discord.com/developers', role: 'logging in' },
+  { name: 'Vue.js', url: 'https://vuejs.org/', role: 'the website' },
+  { name: 'Vuetify', url: 'https://vuetifyjs.com/', role: 'the website’s components' },
+  { name: 'Apache ECharts', url: 'https://echarts.apache.org/', role: 'the charts, on the website and as images' },
+  { name: 'Material Design Icons', url: 'https://pictogrammers.com/library/mdi/', role: 'the icons (Apache 2.0)' },
+  { name: 'Roboto', url: 'https://fonts.google.com/specimen/Roboto', role: 'the typeface (SIL Open Font License)' },
+  { name: 'Bugsnag', url: 'https://www.bugsnag.com/open-source/', role: 'error reports, when switched on' },
 ]
 </script>
 
 <style scoped>
 .tech-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
+  columns: 2 20rem;
+  column-gap: 2rem;
   padding: 0;
   list-style: none;
 }
 
-/* The contact logos are dark: give them a light tile, as the technology logos have */
-.link-logo {
-  padding: 8px;
-  border-radius: 8px;
-  background: #fff;
-  object-fit: contain;
-}
-
-/* Every logo gets the same box, on a light tile so dark logos read in the dark theme */
-.tech-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 160px;
-  height: 104px;
-  padding: 12px;
-  border-radius: 8px;
-  background: #fff;
-  color: #333;
-  text-decoration: none;
-}
-
-.tech-tile img {
-  object-fit: contain;
-}
-
-.tech-name {
-  font-size: 0.8rem;
+.tech-list li {
+  break-inside: avoid;
+  margin-block-end: 0.5rem;
 }
 </style>
