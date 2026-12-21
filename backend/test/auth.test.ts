@@ -149,6 +149,20 @@ describe('logged-in user', () => {
     expect(stored?.systems.map((s) => s.name)).toEqual([system.name])
     const me = await request(ctx.app).get('/auth/user').set('Cookie', cookie)
     expect((me.body as { factions: { id: string }[] }).factions.map((f) => f.id)).toEqual([faction._id])
+
+    // And stops monitoring each, as the website asks
+    for (const [list, param, id] of [
+      ['factions', 'faction', faction._id],
+      ['systems', 'system', system._id],
+    ] as const) {
+      const res = await request(ctx.app)
+        .delete(`/auth/user/monitor/${list}`)
+        .set('Cookie', cookie)
+        .query({ [param]: id })
+      expect(res.body).toBe(true)
+    }
+    const after = await storedUser(user._id)
+    expect([after?.factions, after?.systems]).toEqual([[], []])
   })
 
   it('can delete its own account but not another', async () => {
