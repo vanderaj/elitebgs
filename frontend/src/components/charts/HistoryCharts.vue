@@ -82,30 +82,36 @@ import { useGameNamesStore } from '@/stores/gameNames'
 import { formatInfluence } from '@/utils/bgs'
 import { toDateInput, utcDayRange } from '@/utils/time'
 
-const props = withDefaults(
-  defineProps<{
-    kind: 'systems' | 'factions'
-    id: string
-    name: string
-    heading?: string
-    headingTag?: 'h2' | 'h3'
-    // Only the influence chart (the home page's panels)
-    only?: 'influence'
-    initialDays?: number
-  }>(),
-  { heading: 'History', headingTag: 'h2', only: undefined, initialDays: 10 },
-)
+const {
+  kind,
+  id,
+  heading = 'History',
+  headingTag = 'h2',
+  only = undefined,
+  initialDays = 10,
+} = defineProps<{
+  kind: 'systems' | 'factions'
+  id: string
+  heading?: string
+  headingTag?: 'h2' | 'h3'
+  // Only the influence chart (the home page's panels)
+  only?: 'influence'
+  // The period shown at first; read once, when the charts open
+  initialDays?: number
+}>()
 
 const DAY_OPTIONS = [7, 10, 30]
 const DAY = 24 * 60 * 60 * 1000
 
 const names = useGameNamesStore()
 const vuetifyTheme = useTheme()
-const headingId = computed(() => `history-${props.kind}-${props.id}`)
-// A preset number of days up to now, or 'custom': the dates in `from` and `to`
-const period = ref<number | 'custom'>(props.initialDays)
+const headingId = computed(() => `history-${kind}-${id}`)
+// A preset number of days up to now, or 'custom': the dates in `from` and `to`. They start from
+// initialDays once; after that they are the reader's choice.
+const startDays = initialDays // eslint-disable-line vue/no-setup-props-reactivity-loss -- read once on purpose
+const period = ref<number | 'custom'>(startDays)
 const today = toDateInput(Date.now())
-const from = ref(toDateInput(Date.now() - (props.initialDays - 1) * DAY))
+const from = ref(toDateInput(Date.now() - (startDays - 1) * DAY))
 const to = ref(today)
 const tab = ref('influence')
 
@@ -126,14 +132,14 @@ const shown = ref({ timeMin: 0, timeMax: Date.now(), live: true })
 
 let latest = 0
 watch(
-  () => [props.id, period.value, from.value, to.value] as const,
+  () => [id, period.value, from.value, to.value] as const,
   async ([id]) => {
     const mine = ++latest
     loading.value = true
     const range = windowOf()
     try {
       const found =
-        props.kind === 'systems'
+        kind === 'systems'
           ? await fetchSystemHistory(id, range.timeMin, range.timeMax)
           : await fetchFactionHistory(id, range.timeMin, range.timeMax)
       if (mine !== latest) return
@@ -177,7 +183,7 @@ const options = computed(() => ({
   animation: !reducedMotion(),
 }))
 
-const rowNoun = computed(() => (props.kind === 'systems' ? 'Faction' : 'System'))
+const rowNoun = computed(() => (kind === 'systems' ? 'Faction' : 'System'))
 
 function influenceView(lines: Line[]): ChartView {
   const rows = lines.flatMap((line) => {
@@ -246,10 +252,10 @@ function timelineView(timeline: Timeline, spec: (typeof TIMELINES)[number]): Cha
 const charts = computed((): ChartView[] => {
   const h = history.value
   if (!h) return []
-  const isSystem = props.kind === 'systems'
+  const isSystem = kind === 'systems'
   const lines = isSystem ? systemInfluence(h) : factionInfluence(h as FactionHistory)
   const views = [influenceView(lines)]
-  if (props.only) return views
+  if (only) return views
   for (const spec of TIMELINES) {
     const timeline = isSystem
       ? systemTimeline(h, spec.key, shown.value.timeMax)

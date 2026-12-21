@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { type Ref, ref, shallowRef, watch } from 'vue'
+import { type MaybeRefOrGetter, ref, shallowRef, toValue, watch } from 'vue'
 
 const OBJECT_ID = /^[0-9a-f]{24}$/i
 
@@ -23,7 +23,7 @@ export type LoadState = 'loading' | 'loaded' | 'not-found' | 'failed'
 // Load one system, faction or station by id, again whenever the id changes (a link from one
 // detail page to another reuses the page). The fetcher answers the entity, null when there is
 // no such entity, or throws when the request fails. Only the latest request's answer is kept.
-export function useEntity<T>(id: Ref<string>, fetcher: (id: string) => Promise<T | null>) {
+export function useEntity<T>(id: MaybeRefOrGetter<string>, fetcher: (id: string) => Promise<T | null>) {
   const entity = shallowRef<T | null>(null)
   const state = ref<LoadState>('loading')
   let latest = 0
@@ -31,14 +31,15 @@ export function useEntity<T>(id: Ref<string>, fetcher: (id: string) => Promise<T
   const load = async () => {
     const request = ++latest
     // Records are addressed by 24-hex-digit record ids: anything else can't exist, so don't ask
-    if (!OBJECT_ID.test(id.value)) {
+    const current = toValue(id)
+    if (!OBJECT_ID.test(current)) {
       entity.value = null
       state.value = 'not-found'
       return
     }
     state.value = 'loading'
     try {
-      const found = await fetcher(id.value)
+      const found = await fetcher(current)
       if (request !== latest) return
       entity.value = found
       state.value = found ? 'loaded' : 'not-found'
@@ -49,7 +50,7 @@ export function useEntity<T>(id: Ref<string>, fetcher: (id: string) => Promise<T
     }
   }
 
-  watch(id, load, { immediate: true })
+  watch(() => toValue(id), load, { immediate: true })
 
   return { entity, state, reload: load }
 }

@@ -40,6 +40,9 @@ export default defineConfigWithVueTs(
       // services, plus top-level functions that aren't exported, such as a component's handlers)
       'func-style': ['error', 'declaration', { allowArrowFunctions: true, overrides: { namedExports: 'declaration' } }],
       'prefer-arrow-callback': 'error',
+      // Vue 3.5 props: destructure them from defineProps (reactive, with native defaults)
+      'vue/define-props-destructuring': 'error',
+      'vue/no-setup-props-reactivity-loss': 'error',
       'no-restricted-syntax': [
         'error',
         {

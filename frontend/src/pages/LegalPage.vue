@@ -31,7 +31,7 @@ import TermsText from '@/components/legal/TermsText.vue'
 
 export type LegalDocument = 'terms' | 'disclaimer' | 'privacy'
 
-const props = defineProps<{ doc: LegalDocument }>()
+const { doc } = defineProps<{ doc: LegalDocument }>()
 
 const PAGES = {
   terms: { title: 'Terms and Conditions', text: TermsText },
@@ -39,7 +39,7 @@ const PAGES = {
   privacy: { title: 'Privacy Policy', text: PrivacyPolicyText },
 }
 
-const page = computed(() => PAGES[props.doc])
+const page = computed(() => PAGES[doc])
 
 useHead({ title: () => page.value.title })
 </script>

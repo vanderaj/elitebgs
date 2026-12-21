@@ -92,7 +92,12 @@ export interface PresenceRow {
   tickChange?: TickChange
 }
 
-const props = defineProps<{
+const {
+  rows,
+  filter = '',
+  linkTo,
+  showTickChange,
+} = defineProps<{
   rows: PresenceRow[]
   filter?: string | null
   linkTo: 'faction' | 'system'
@@ -110,22 +115,22 @@ function changeIcon(change: TickChange | undefined) {
 }
 
 function route(id: string) {
-  return props.linkTo === 'faction'
+  return linkTo === 'faction'
     ? { name: 'faction-detail', params: { factionId: id } }
     : { name: 'system-detail', params: { systemId: id } }
 }
 
 const headers = computed(() => [
   { title: 'Controlling', key: 'controlling', sortable: true, width: 1 },
-  { title: props.linkTo === 'faction' ? FIELDS.faction.label : FIELDS.system.label, key: 'name' },
-  ...(props.linkTo === 'faction'
+  { title: linkTo === 'faction' ? FIELDS.faction.label : FIELDS.system.label, key: 'name' },
+  ...(linkTo === 'faction'
     ? [
         { title: FIELDS.government.label, key: 'government' },
         { title: FIELDS.allegiance.label, key: 'allegiance' },
       ]
     : []),
   { title: FIELDS.influence.label, key: 'influence', align: 'end' as const },
-  ...(props.showTickChange
+  ...(showTickChange
     ? [
         {
           title: FIELDS.tickChange.label,
@@ -140,7 +145,7 @@ const headers = computed(() => [
   { title: FIELDS.activeStates.label, key: 'active', sortable: false },
   { title: FIELDS.pendingStates.label, key: 'pending', sortable: false },
   { title: FIELDS.recoveringStates.label, key: 'recovering', sortable: false },
-  ...(props.linkTo === 'system' ? [{ title: FIELDS.population.label, key: 'population', align: 'end' as const }] : []),
+  ...(linkTo === 'system' ? [{ title: FIELDS.population.label, key: 'population', align: 'end' as const }] : []),
   { title: FIELDS.updated.label, key: 'updated' },
 ])
 

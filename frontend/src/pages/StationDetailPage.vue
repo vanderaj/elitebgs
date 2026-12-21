@@ -44,7 +44,7 @@
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import { computed, onMounted, toRef } from 'vue'
+import { computed, onMounted } from 'vue'
 import type { Station } from '@/api/client'
 import { fetchStation } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
@@ -56,11 +56,11 @@ import { useGameNamesStore } from '@/stores/gameNames'
 import { formatDistance } from '@/utils/bgs'
 import { stationLinks } from '@/utils/external'
 
-const props = defineProps<{ stationId: string }>()
+const { stationId } = defineProps<{ stationId: string }>()
 const names = useGameNamesStore()
 onMounted(() => void names.load())
 
-const { entity: station, state } = useEntity<Station>(toRef(props, 'stationId'), fetchStation)
+const { entity: station, state } = useEntity<Station>(() => stationId, fetchStation)
 
 useHead({ title: () => station.value?.name ?? 'Station' })
 

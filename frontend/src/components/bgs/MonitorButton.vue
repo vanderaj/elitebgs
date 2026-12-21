@@ -37,21 +37,21 @@ import { computed, ref } from 'vue'
 import type { MonitorKind } from '@/api/auth'
 import { useAuthStore } from '@/stores/auth'
 
-const props = defineProps<{ kind: MonitorKind; id: string; name: string }>()
+const { kind, id, name } = defineProps<{ kind: MonitorKind; id: string; name: string }>()
 const auth = useAuthStore()
 
-const noun = computed(() => (props.kind === 'factions' ? 'faction' : 'system'))
-const monitored = computed(() => auth.isMonitored(props.kind, props.id))
+const noun = computed(() => (kind === 'factions' ? 'faction' : 'system'))
+const monitored = computed(() => auth.isMonitored(kind, id))
 const busy = ref(false)
 const message = ref('')
 
 async function toggle() {
   const on = !monitored.value
   busy.value = true
-  const ok = await auth.setMonitored(props.kind, props.id, on)
+  const ok = await auth.setMonitored(kind, id, on)
   busy.value = false
   message.value = ok
-    ? `${props.name} ${on ? 'is now monitored' : 'is no longer monitored'}.`
-    : `Could not ${on ? 'monitor' : 'stop monitoring'} ${props.name}. Try again later.`
+    ? `${name} ${on ? 'is now monitored' : 'is no longer monitored'}.`
+    : `Could not ${on ? 'monitor' : 'stop monitoring'} ${name}. Try again later.`
 }
 </script>

@@ -29,7 +29,6 @@
     v-if="entity"
     :id="id"
     :kind="kind"
-    :name="name"
     :heading="`${name}: influence`"
     heading-tag="h3"
     only="influence"
@@ -38,7 +37,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, toRef } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import type { MonitorKind } from '@/api/auth'
 import type { Faction, System } from '@/api/client'
 import { fetchFaction, fetchSystem } from '@/api/entities'
@@ -47,20 +46,21 @@ import { useEntity } from '@/composables/useEntity'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { factionRows, systemRows } from '@/utils/presence'
 
-const props = defineProps<{ kind: MonitorKind; id: string; name: string }>()
+const { kind, id, name } = defineProps<{ kind: MonitorKind; id: string; name: string }>()
 const names = useGameNamesStore()
 
 // The chart loads ECharts, so it comes in its own chunk
 const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
 
-const noun = computed(() => (props.kind === 'factions' ? 'faction' : 'system'))
-const { entity, state } = useEntity<Faction | System>(toRef(props, 'id'), (id) =>
-  props.kind === 'factions' ? fetchFaction(id, true) : fetchSystem(id, true),
+const noun = computed(() => (kind === 'factions' ? 'faction' : 'system'))
+const { entity, state } = useEntity<Faction | System>(
+  () => id,
+  (id) => (kind === 'factions' ? fetchFaction(id, true) : fetchSystem(id, true)),
 )
 
 const rows = computed(() => {
   if (!entity.value) return []
-  return props.kind === 'factions'
+  return kind === 'factions'
     ? factionRows(entity.value as Faction, names.name)
     : systemRows(entity.value as System, names.name)
 })

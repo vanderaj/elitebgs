@@ -39,11 +39,11 @@ import VChart from 'vue-echarts'
 
 use([SVGRenderer, LineChart, CustomChart, GridComponent, LegendComponent, TooltipComponent])
 
-const props = defineProps<{ option: object; height: number; label: string }>()
+const { option, height, label } = defineProps<{ option: object; height: number; label: string }>()
 
 // The shared builders return plain objects; aria is off because the label and the data table
 // describe the chart (ECharts' own description would replace the label)
-const themed = computed(() => ({ ...props.option, aria: { enabled: false } }))
+const themed = computed(() => ({ ...option, aria: { enabled: false } }))
 </script>
 
 <style scoped>

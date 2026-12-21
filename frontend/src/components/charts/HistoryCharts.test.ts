@@ -45,7 +45,7 @@ const HISTORY = {
 
 function mountCharts() {
   return mount(HistoryCharts, {
-    props: { kind: 'systems', id: 's1', name: 'Sol' },
+    props: { kind: 'systems', id: 's1' },
     attachTo: document.body,
     global: {
       plugins: [createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })],

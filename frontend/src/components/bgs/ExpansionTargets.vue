@@ -77,7 +77,7 @@ import { fetchExpansionTargets } from '@/api/entities'
 import { FIELDS } from '@/fields'
 import { likelySummary, targetNotes } from '@/utils/expansion'
 
-const props = defineProps<{ systemId: string }>()
+const { systemId } = defineProps<{ systemId: string }>()
 
 const HEADERS = [
   { title: 'System', key: 'name', sortable: true },
@@ -94,14 +94,14 @@ const failed = ref(false)
 let loadedFor: string | undefined
 
 async function load() {
-  if (open.value !== 'targets' || loadedFor === props.systemId) return
-  const id = props.systemId
+  if (open.value !== 'targets' || loadedFor === systemId) return
+  const id = systemId
   loadedFor = id
   loading.value = true
   failed.value = false
   const answer = await fetchExpansionTargets(id).catch(() => undefined)
   // A newer system's answer wins
-  if (id !== props.systemId) return
+  if (id !== systemId) return
   loading.value = false
   if (answer === undefined) {
     failed.value = true
@@ -113,7 +113,7 @@ async function load() {
 
 watch(open, load)
 watch(
-  () => props.systemId,
+  () => systemId,
   () => {
     result.value = null
     loadedFor = undefined

@@ -42,7 +42,7 @@
       <state-key class="mt-4" />
       <presence-table :rows="rows" :filter="filter" link-to="system" show-tick-change class="mt-2" />
 
-      <history-charts :id="factionId" kind="factions" :name="faction.name" class="mt-8" />
+      <history-charts :id="factionId" kind="factions" class="mt-8" />
 
       <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
       <p v-if="!conflicts.length">Not in a conflict anywhere.</p>
@@ -78,7 +78,7 @@
 <script setup lang="ts">
 import { mdiFilterVariant } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import { computed, defineAsyncComponent, onMounted, ref, shallowRef, toRef, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref, shallowRef, watch } from 'vue'
 import type { Faction } from '@/api/client'
 import { fetchFaction, fetchFactionHistoryEntries } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
@@ -97,13 +97,16 @@ import { factionLinks } from '@/utils/external'
 import { factionRows } from '@/utils/presence'
 import { tickChanges } from '@/utils/trend'
 
-const props = defineProps<{ factionId: string }>()
+const { factionId } = defineProps<{ factionId: string }>()
 // The charts load ECharts, so they come in their own chunk
 const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
 const names = useGameNamesStore()
 onMounted(() => void names.load())
 
-const { entity: faction, state } = useEntity<Faction>(toRef(props, 'factionId'), (id) => fetchFaction(id, true))
+const { entity: faction, state } = useEntity<Faction>(
+  () => factionId,
+  (id) => fetchFaction(id, true),
+)
 
 useHead({ title: () => faction.value?.name ?? 'Faction' })
 
@@ -130,7 +133,7 @@ const BEFORE_TICK_MS = 2 * 24 * 60 * 60 * 1000
 const ticks = useTicksStore()
 const historyBeforeTick = shallowRef<NonNullable<Faction['history']>>([])
 watch(
-  () => [props.factionId, ticks.current?.time] as const,
+  () => [factionId, ticks.current?.time] as const,
   async ([id, tick], _old, onCleanup) => {
     let stale = false
     onCleanup(() => (stale = true))

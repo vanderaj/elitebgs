@@ -51,10 +51,10 @@ interface Option {
   name: string
 }
 
-const props = defineProps<{ kind: MonitorKind }>()
+const { kind } = defineProps<{ kind: MonitorKind }>()
 const auth = useAuthStore()
 
-const noun = computed(() => (props.kind === 'factions' ? 'faction' : 'system'))
+const noun = computed(() => (kind === 'factions' ? 'faction' : 'system'))
 const text = ref('')
 const options = ref<Option[]>([])
 const chosen = ref<Option | null>(null)
@@ -69,7 +69,7 @@ const noDataText = computed(() =>
 async function search(typed: string): Promise<Option[]> {
   const query = { query: { ...nameSearch(typed), minimal: true, page: 1 } }
   const { data } =
-    props.kind === 'factions'
+    kind === 'factions'
       ? await api.GET('/ebgs/v6/factions', { params: query })
       : await api.GET('/ebgs/v6/systems', { params: query })
   return docsOf<Option & { _id: string }>(data).map((d) => ({ id: d._id, name: d.name }))
@@ -97,11 +97,11 @@ watch(text, (value) => {
 
 async function add(option: Option | null) {
   if (!option) return
-  if (auth.isMonitored(props.kind, option.id)) {
+  if (auth.isMonitored(kind, option.id)) {
     message.value = `${option.name} is already monitored.`
   } else {
     busy.value = true
-    const ok = await auth.setMonitored(props.kind, option.id, true)
+    const ok = await auth.setMonitored(kind, option.id, true)
     busy.value = false
     message.value = ok ? `${option.name} is now monitored.` : `Could not monitor ${option.name}. Try again later.`
   }

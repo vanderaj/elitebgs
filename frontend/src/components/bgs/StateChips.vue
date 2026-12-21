@@ -38,13 +38,13 @@ import { useGameNamesStore } from '@/stores/gameNames'
 import { TREND_LABEL, type Trend, trendOf } from '@/utils/bgs'
 import { categoryOrder, stateCategory } from '@/utils/stateCategories'
 
-const props = defineProps<{ states: Array<ActiveState | TrendingState> }>()
+const { states } = defineProps<{ states: Array<ActiveState | TrendingState> }>()
 const names = useGameNamesStore()
 
 const ICON: Record<Trend, string> = { up: mdiArrowUp, down: mdiArrowDown, steady: mdiMinus }
 
 const items = computed(() =>
-  props.states
+  states
     .map((s) => {
       const trend = 'trend' in s ? trendOf(s.trend) : undefined
       const category = stateCategory(s.state)
