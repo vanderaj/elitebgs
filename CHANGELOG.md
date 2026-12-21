@@ -181,6 +181,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - CI runs lint, type checks, every test suite, the OpenAPI check, deployment config checks, `npm audit`, gitleaks and CodeQL ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#23](https://github.com/vanderaj/elitebgs/pull/23)).
 - Project skills and `CLAUDE.md` describe the workflows ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#27](https://github.com/vanderaj/elitebgs/pull/27), [#35](https://github.com/vanderaj/elitebgs/pull/35)).
 - `CHANGELOG.md` (this file).
+- The frontend skill describes the finished Vue 3 site instead of the migration, with two vetted Vue skills vendored from vuejs-ai/skills ([#56](https://github.com/vanderaj/elitebgs/pull/56)).
 
 ## 8.1.1 (2024-09-07)
 
