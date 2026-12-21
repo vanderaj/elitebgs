@@ -1,48 +1,49 @@
 {
-    "name": "elitebgs-eddn-listener",
-    "version": "9.0.0",
-    "license": "Apache-2.0",
-    "type": "module",
-    "scripts": {
-        "start": "NODE_ENV=production PORT=4013 node src/index.ts",
-        "startdev": "NODE_ENV=development node --watch --inspect=localhost:9329 src/index.ts",
-        "import:spansh": "node src/spansh/import.ts",
-        "lint": "eslint .",
-        "lint:fix": "eslint . --fix",
-        "test": "vitest run",
-        "test:watch": "vitest",
-        "format": "prettier --write \"**/*.{ts,mjs}\"",
-        "format:check": "prettier --check \"**/*.{ts,mjs}\"",
-        "typecheck": "tsc"
-    },
-    "private": true,
-    "dependencies": {
-        "@bugsnag/js": "^9.1.0",
-        "@bugsnag/plugin-express": "^9.1.0",
-        "express": "^5.3.0",
-        "lodash": "^4.18.1",
-        "mongoose": "^9.13.6",
-        "morgan": "^1.12.1",
-        "semver": "^7.3.5",
-        "zeromq": "^6.8.0",
-        "zod": "^4.6.7"
-    },
-    "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "@types/express": "^5.0.6",
-        "@types/lodash": "^4.17.28",
-        "@types/morgan": "^1.9.10",
-        "@types/node": "^26.6.12",
-        "@types/semver": "^7.8.0",
-        "eslint": "^10.17.0",
-        "eslint-config-prettier": "^10.2.0",
-        "globals": "^17.15.0",
-        "prettier": "^3.10.3",
-        "typescript": "~5.9.3",
-        "typescript-eslint": "^8.76.0",
-        "vitest": "^5.1.2"
-    },
-    "engines": {
-        "node": ">=26"
-    }
+  "name": "elitebgs-eddn-listener",
+  "version": "9.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "start": "NODE_ENV=production PORT=4013 node src/index.ts",
+    "startdev": "NODE_ENV=development node --watch --inspect=localhost:9329 src/index.ts",
+    "import:spansh": "node src/spansh/import.ts",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write \"**/*.{ts,mjs}\"",
+    "format:check": "prettier --check \"**/*.{ts,mjs}\"",
+    "typecheck": "tsc"
+  },
+  "private": true,
+  "dependencies": {
+    "@bugsnag/js": "^9.1.0",
+    "@bugsnag/plugin-express": "^9.1.0",
+    "@elitebgs/db": "^9.0.0",
+    "express": "^5.3.0",
+    "kysely": "^0.29.10",
+    "lodash": "^4.18.1",
+    "morgan": "^1.12.1",
+    "semver": "^7.3.5",
+    "zeromq": "^6.8.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/lodash": "^4.17.28",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^26.6.12",
+    "@types/semver": "^7.8.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=26"
+  }
 }
