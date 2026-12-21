@@ -44,6 +44,8 @@ import {
   queryRunner,
   safeUrl,
   saveTicks,
+  toId,
+  type FactionId,
   type OpenDatabase,
 } from '../src/index.ts'
 import { dumpRows, emptyTables, freshSchema, loadRows } from '../src/testing.ts'
@@ -146,6 +148,10 @@ describe('record ids', () => {
     expect(isObjectId('6B26F2406A7C9C7DEA7BE56D')).toBe(true)
     expect(normalizeId('6B26F2406A7C9C7DEA7BE56D')).toBe('6b26f2406a7c9c7dea7be56d')
     expect(isObjectId('6b26f2406a7c9c7dea7be56')).toBe(false)
+    // toId: the checked way from a request's string to a branded id
+    expect(toId<FactionId>('6B26F2406A7C9C7DEA7BE56D')).toBe('6b26f2406a7c9c7dea7be56d')
+    expect(toId<FactionId>('6b26f2406a7c9c7dea7be56')).toBeNull()
+    expect(toId<FactionId>("6b26f2406a7c9c7dea7be56d' or 1=1")).toBeNull()
   })
 })
 
@@ -220,7 +226,8 @@ describe('fixture rows', () => {
   it('load and dump unchanged, and new presences go after loaded ones', async () => {
     await emptyTables(opened.pool)
     const system = { _id: '6b26f2406a7c9c7dea7be560', name: 'Sol', name_lower: 'sol', system_address: '10' }
-    const faction = { _id: '6b26f2406a7c9c7dea7be561', name: 'F', name_lower: 'f' }
+    // A fixture's id, known to be well formed
+    const faction = { _id: '6b26f2406a7c9c7dea7be561' as FactionId, name: 'F', name_lower: 'f' }
     await loadRows(opened, {
       systems: [{ ...system, factions: [{ faction_id: faction._id, name: 'F', name_lower: 'f' }] }],
       factions: [faction],

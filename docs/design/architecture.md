@@ -116,7 +116,7 @@ One concern per PR, tests green, no API snapshot changes unless the PR says why.
 3. **Listener queue** (D6) and its `/health` counters (done in PR 3).
 4. **Journal split** (D7), with no behaviour change (done in PR 4).
 5. **Backend query functions** (D8; done in PR 5): cache middleware, query functions, chart generator in process.
-6. **Branded ids** (D9).
+6. **Branded ids** (D9; done in PR 6).
 7. **Phase 3 close:** a security sweep (the `security-sweep` skill), docs and CLAUDE.md pass, and the report of which upstream issues are closed and which remain.
 
 ## After phase 3: the upstream issues

@@ -26,6 +26,8 @@
 
 import type { Insertable, Updateable } from 'kysely'
 
+import type { FactionId, StationId, SystemId } from '@elitebgs/db'
+
 import {
   getConfig,
   inTransaction as runInTransaction,
@@ -336,7 +338,7 @@ async function saveSystem(systemAddress: string, system: RecordUpdate<SystemReco
 }
 
 /** The system's history entries recorded between from and to, newest first. */
-async function systemHistoryBetween(systemId: string, from: Date, to: Date): Promise<StoredSystemHistoryEntry[]> {
+async function systemHistoryBetween(systemId: SystemId, from: Date, to: Date): Promise<StoredSystemHistoryEntry[]> {
   const rows = await q()
     .selectFrom('system_history')
     .selectAll()
@@ -391,7 +393,7 @@ async function findFactionByName(nameLower: string): Promise<FactionRecord | nul
  * or none). Large factions are present in thousands of systems, and the journal needs only
  * this one.
  */
-async function findFactionForSystem(nameLower: string, systemId: string): Promise<FactionRecord | null> {
+async function findFactionForSystem(nameLower: string, systemId: SystemId): Promise<FactionRecord | null> {
   const faction = await findFactionByName(nameLower)
   if (!faction) return null
   const presences = await q()
@@ -404,7 +406,9 @@ async function findFactionForSystem(nameLower: string, systemId: string): Promis
 }
 
 /** The factions with a presence in this system: ids and names only. */
-async function listFactionsPresentIn(systemId: string): Promise<Pick<FactionRecord, '_id' | 'name' | 'name_lower'>[]> {
+async function listFactionsPresentIn(
+  systemId: SystemId,
+): Promise<Pick<FactionRecord, '_id' | 'name' | 'name_lower'>[]> {
   return q()
     .selectFrom('faction_presence as p')
     .innerJoin('factions as f', 'f._id', 'p.faction_id')
@@ -491,8 +495,8 @@ async function removeFactionPresence(nameLower: string, systemNameLower: string,
 
 /** The faction's history entries in this system recorded between from and to, newest first. */
 async function factionHistoryBetween(
-  factionId: string,
-  systemId: string,
+  factionId: FactionId,
+  systemId: SystemId,
   from: Date,
   to: Date,
 ): Promise<WithId<FactionHistoryEntry>[]> {
@@ -538,7 +542,7 @@ async function stationUpdatedAt(marketId: string): Promise<Date | null> {
 }
 
 /** The stations in this system with any of these names. */
-async function findStationsInSystem(systemId: string, namesLower: string[]): Promise<StationRecord[]> {
+async function findStationsInSystem(systemId: SystemId, namesLower: string[]): Promise<StationRecord[]> {
   if (namesLower.length === 0) return []
   const rows = await q()
     .selectFrom('stations')
@@ -572,7 +576,7 @@ async function saveStation(marketId: string, station: RecordUpdate<StationRecord
 }
 
 /** The station's history entries recorded between from and to, newest first. */
-async function stationHistoryBetween(stationId: string, from: Date, to: Date): Promise<StoredStationHistoryEntry[]> {
+async function stationHistoryBetween(stationId: StationId, from: Date, to: Date): Promise<StoredStationHistoryEntry[]> {
   const rows = await q()
     .selectFrom('station_history')
     .selectAll()

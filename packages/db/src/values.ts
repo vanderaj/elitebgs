@@ -16,6 +16,8 @@
 
 // Small helpers for writing values.
 
+import type { RecordId } from './schema.ts'
+
 /** A value for a jsonb column: pg would send a JS array as a PostgreSQL array, so send JSON text. */
 export function json(value: unknown): string {
   return JSON.stringify(value)
@@ -32,6 +34,15 @@ export function isObjectId(id: string): boolean {
 /** An id from a request in the stored form (lowercase). */
 export function normalizeId(id: string): string {
   return id.toLowerCase()
+}
+
+/**
+ * An id from outside (a request, a file) as a record id of the kind `TId`, in the stored form; null
+ * when it can't name a record. The way a string becomes a branded id outside a database read.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- the caller names the kind of id
+export function toId<TId extends RecordId>(id: string): TId | null {
+  return isObjectId(id) ? (normalizeId(id) as TId) : null
 }
 
 /** Whether a PostgreSQL error is a unique-key violation (SQLSTATE 23505). */

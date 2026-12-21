@@ -18,12 +18,14 @@ import { sql } from 'kysely'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
+import type { UserId } from '@elitebgs/db'
+
 import { type TestContext, loginAs, startApp, stopApp } from './helpers/app.ts'
 
 let ctx: TestContext
 
 /** The stored users row, or undefined once deleted. */
-const storedUser = (id: string) => ctx.db.selectFrom('users').selectAll().where('_id', '=', id).executeTakeFirst()
+const storedUser = (id: UserId) => ctx.db.selectFrom('users').selectAll().where('_id', '=', id).executeTakeFirst()
 
 beforeAll(async () => {
   ctx = await startApp()

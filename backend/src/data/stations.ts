@@ -18,7 +18,7 @@
 
 import { sql, type Expression, type ExpressionBuilder, type SqlBool } from 'kysely'
 
-import type { Database } from '@elitebgs/db'
+import type { Database, StationId, SystemId } from '@elitebgs/db'
 
 import { db } from '../db.ts'
 import {
@@ -55,7 +55,7 @@ function conditions(filter: StationFilter) {
   return (eb: ExpressionBuilder<Database, 'stations'>) => {
     const and: Expression<SqlBool>[] = []
     if (filter.ids) {
-      const ids = validIds(filter.ids)
+      const ids = validIds<StationId>(filter.ids)
       and.push(ids.length > 0 ? eb('_id', 'in', ids) : matchNothing)
     }
     // A prefix replaces the exact names (as it always has)
@@ -64,7 +64,7 @@ function conditions(filter: StationFilter) {
     if (filter.types) and.push(eb('type', 'in', filter.types))
     if (filter.systems) and.push(eb('system_lower', 'in', filter.systems))
     if (filter.systemIds) {
-      const ids = validIds(filter.systemIds)
+      const ids = validIds<SystemId>(filter.systemIds)
       and.push(ids.length > 0 ? eb('system_id', 'in', ids) : matchNothing)
     }
     if (filter.economies) and.push(eb('economy', 'in', filter.economies))
@@ -76,7 +76,7 @@ function conditions(filter: StationFilter) {
 }
 
 /** Station history for these stations, as the API returns it (without station_id), by station. */
-async function stationHistory(stationIds: string[], history: HistoryWindow): Promise<Map<string, ApiDoc[]>> {
+async function stationHistory(stationIds: StationId[], history: HistoryWindow): Promise<Map<string, ApiDoc[]>> {
   const numbered = db
     .selectFrom('station_history')
     .selectAll()

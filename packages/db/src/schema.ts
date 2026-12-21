@@ -35,6 +35,25 @@ export type Int8 = ColumnType<string, string | number | bigint, string | number 
 type Int8WithDefault = ColumnType<string, string | number | bigint | undefined, string | number | bigint>
 type Id = Generated<string>
 
+// --- Record ids
+//
+// Every id is 24 lowercase hex characters, so a faction id passed where a system id belongs would
+// type-check as a plain string. Each kind of record the services pass around gets its own branded
+// type instead: mixing them is a compile error, and the brand costs nothing at run time. A string
+// becomes an id only where it is known to be one: read from its column, or checked with toId().
+
+declare const brand: unique symbol
+/** `T` marked as a `TName`: a plain `T` doesn't convert to it without a check or a cast. */
+export type Brand<T, TName extends string> = T & { readonly [brand]: TName }
+
+export type FactionId = Brand<string, 'FactionId'>
+export type SystemId = Brand<string, 'SystemId'>
+export type StationId = Brand<string, 'StationId'>
+/** A website user's record id (users._id), not their Discord id (users.id). */
+export type UserId = Brand<string, 'UserId'>
+/** Any of the branded record ids. */
+export type RecordId = FactionId | SystemId | StationId | UserId
+
 // --- The shapes inside jsonb columns, as the API returns them
 
 /** An earlier name of a renamed system or station. */
@@ -45,17 +64,17 @@ export interface NameAlias {
 
 /** A faction a system lists. */
 export interface SystemFactionRef {
-  faction_id: string | null
+  faction_id: FactionId | null
   name: string
   name_lower: string
 }
 
 /** One side of a conflict as a system records it. */
 export interface SystemConflictSide {
-  faction_id: string | null
+  faction_id: FactionId | null
   name: string
   name_lower: string
-  station_id: string | null
+  station_id: StationId | null
   stake: string
   stake_lower: string
   days_won: number
@@ -83,8 +102,8 @@ export interface FactionConflict {
   status: string
   opponent_name: string
   opponent_name_lower: string
-  opponent_faction_id: string | null
-  station_id: string | null
+  opponent_faction_id: FactionId | null
+  station_id: StationId | null
   stake: string
   stake_lower: string
   days_won: number
@@ -96,8 +115,8 @@ export interface StationEconomy {
 }
 
 /** A faction, system or station a website user monitors. */
-export interface MonitoredItem {
-  id: string
+export interface MonitoredItem<TId extends FactionId | SystemId | StationId = FactionId | SystemId | StationId> {
+  id: TId
   name: string
   name_lower: string
 }
@@ -111,7 +130,7 @@ export interface SoftwareVersion {
 // --- Tables
 
 export interface SystemsTable {
-  _id: Id
+  _id: Generated<SystemId>
   name: string
   name_lower: string
   name_aliases: JsonWithDefault<NameAlias[]>
@@ -130,7 +149,7 @@ export interface SystemsTable {
   reserve_type: string | null
   controlling_minor_faction_cased: string | null
   controlling_minor_faction: string | null
-  controlling_minor_faction_id: string | null
+  controlling_minor_faction_id: FactionId | null
   factions: JsonWithDefault<SystemFactionRef[]>
   conflicts: JsonWithDefault<SystemConflict[]>
   updated_at: Timestamp | null
@@ -138,7 +157,7 @@ export interface SystemsTable {
 
 export interface SystemHistoryTable {
   _id: Id
-  system_id: string
+  system_id: SystemId
   updated_at: Timestamp
   updated_by: string | null
   population: Int8 | null
@@ -148,13 +167,13 @@ export interface SystemHistoryTable {
   security: string | null
   controlling_minor_faction_cased: string | null
   controlling_minor_faction: string | null
-  controlling_minor_faction_id: string | null
+  controlling_minor_faction_id: FactionId | null
   factions: JsonWithDefault<SystemFactionRef[]>
   conflicts: JsonWithDefault<SystemConflict[]>
 }
 
 export interface FactionsTable {
-  _id: Id
+  _id: Generated<FactionId>
   name: string
   name_lower: string
   government: string | null
@@ -176,8 +195,8 @@ interface FactionStateColumns {
 }
 
 export interface FactionPresenceTable extends FactionStateColumns {
-  faction_id: string
-  system_id: string
+  faction_id: FactionId
+  system_id: SystemId
   position: Int8WithDefault
   system_name: string | null
   system_name_lower: string | null
@@ -186,8 +205,8 @@ export interface FactionPresenceTable extends FactionStateColumns {
 
 export interface FactionHistoryTable extends FactionStateColumns {
   _id: Id
-  faction_id: string
-  system_id: string
+  faction_id: FactionId
+  system_id: SystemId
   system: string | null
   system_lower: string | null
   updated_at: Timestamp
@@ -196,7 +215,7 @@ export interface FactionHistoryTable extends FactionStateColumns {
 }
 
 export interface StationsTable {
-  _id: Id
+  _id: Generated<StationId>
   name: string
   name_lower: string
   name_aliases: JsonWithDefault<NameAlias[]>
@@ -204,7 +223,7 @@ export interface StationsTable {
   type: string | null
   system: string | null
   system_lower: string | null
-  system_id: string | null
+  system_id: SystemId | null
   government: string | null
   economy: string | null
   all_economies: JsonWithDefault<StationEconomy[]>
@@ -213,14 +232,14 @@ export interface StationsTable {
   distance_from_star: number | null
   controlling_minor_faction_cased: string | null
   controlling_minor_faction: string | null
-  controlling_minor_faction_id: string | null
+  controlling_minor_faction_id: FactionId | null
   services: Generated<string[]>
   updated_at: Timestamp | null
 }
 
 export interface StationHistoryTable {
   _id: Id
-  station_id: string
+  station_id: StationId
   updated_at: Timestamp
   updated_by: string | null
   type: string | null
@@ -229,7 +248,7 @@ export interface StationHistoryTable {
   state: string | null
   controlling_minor_faction_cased: string | null
   controlling_minor_faction: string | null
-  controlling_minor_faction_id: string | null
+  controlling_minor_faction_id: FactionId | null
   services: Generated<string[]>
 }
 
@@ -255,16 +274,16 @@ export const ACCESS = ['NORMAL', 'BANNED', 'ADMIN'] as const
 export type Access = (typeof ACCESS)[number]
 
 export interface UsersTable {
-  _id: Id
+  _id: Generated<UserId>
   /** the Discord user id */
   id: string
   username: string | null
   avatar: string | null
   discriminator: string | null
   access: Generated<Access>
-  factions: JsonWithDefault<MonitoredItem[]>
-  systems: JsonWithDefault<MonitoredItem[]>
-  stations: JsonWithDefault<MonitoredItem[]>
+  factions: JsonWithDefault<MonitoredItem<FactionId>[]>
+  systems: JsonWithDefault<MonitoredItem<SystemId>[]>
+  stations: JsonWithDefault<MonitoredItem<StationId>[]>
 }
 
 export interface SessionsTable {

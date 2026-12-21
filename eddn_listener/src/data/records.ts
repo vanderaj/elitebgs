@@ -15,9 +15,11 @@
  */
 
 // The records the journal reads and writes, as plain objects: what the data module
-// (listener.ts) returns and takes. Ids are 24-hex strings. Most fields are optional because
+// (listener.ts) returns and takes. Ids are the branded 24-hex ids of @elitebgs/db. Most fields are optional because
 // records start in a basic form (a system or faction first seen in a conflict, say) and fill
 // in later; a missing value is left out, never null.
+
+import type { FactionId, StationId, SystemId } from '@elitebgs/db'
 
 export interface NameAlias {
   name: string
@@ -26,17 +28,17 @@ export interface NameAlias {
 
 export interface SystemFactionRef {
   // null in rows copied from MongoDB where the faction was never matched
-  faction_id: string | null
+  faction_id: FactionId | null
   name: string
   name_lower: string
 }
 
 export interface SystemConflictSide {
   // null in rows copied from MongoDB where the faction was never matched
-  faction_id: string | null
+  faction_id: FactionId | null
   name: string
   name_lower: string
-  station_id: string | null
+  station_id: StationId | null
   stake: string
   stake_lower: string
   days_won: number
@@ -51,7 +53,7 @@ export interface SystemConflict {
 
 // Fields are `| undefined` where the listener copies a possibly missing message value in
 export interface SystemRecord {
-  _id: string
+  _id: SystemId
   name: string
   name_lower: string
   name_aliases?: NameAlias[]
@@ -68,14 +70,14 @@ export interface SystemRecord {
   secondary_economy?: string | undefined
   controlling_minor_faction_cased?: string
   controlling_minor_faction?: string
-  controlling_minor_faction_id?: string | null
+  controlling_minor_faction_id?: FactionId | null
   factions?: SystemFactionRef[]
   conflicts?: SystemConflict[]
   updated_at?: Date
 }
 
 export interface SystemHistoryEntry {
-  system_id: string
+  system_id: SystemId
   updated_at: Date
   updated_by: string
   population: number
@@ -85,7 +87,7 @@ export interface SystemHistoryEntry {
   security: string
   controlling_minor_faction_cased: string
   controlling_minor_faction: string
-  controlling_minor_faction_id: string | null
+  controlling_minor_faction_id: FactionId | null
   factions: SystemFactionRef[]
   conflicts: SystemConflict[]
 }
@@ -104,8 +106,8 @@ export interface FactionConflict {
   status: string
   opponent_name: string
   opponent_name_lower: string
-  opponent_faction_id: string
-  station_id: string | null
+  opponent_faction_id: FactionId
+  station_id: StationId | null
   stake: string
   stake_lower: string
   days_won: number
@@ -115,7 +117,7 @@ export interface FactionConflict {
 export interface FactionPresence {
   system_name: string
   system_name_lower: string
-  system_id: string
+  system_id: SystemId
   state?: string
   influence?: number | undefined
   happiness?: string
@@ -127,7 +129,7 @@ export interface FactionPresence {
 }
 
 export interface FactionRecord {
-  _id: string
+  _id: FactionId
   name: string
   name_lower: string
   updated_at?: Date
@@ -137,12 +139,12 @@ export interface FactionRecord {
 }
 
 export interface FactionHistoryEntry {
-  faction_id: string
+  faction_id: FactionId
   updated_at: Date
   updated_by: string
   system: string
   system_lower: string
-  system_id: string
+  system_id: SystemId
   state: string
   influence: number | undefined
   happiness: string
@@ -165,7 +167,7 @@ export interface StationEconomy {
 }
 
 export interface StationRecord {
-  _id: string
+  _id: StationId
   name: string
   name_lower: string
   name_aliases?: NameAlias[]
@@ -173,7 +175,7 @@ export interface StationRecord {
   type?: string
   system?: string
   system_lower?: string
-  system_id?: string
+  system_id?: SystemId
   updated_at?: Date
   government?: string
   economy?: string
@@ -183,12 +185,12 @@ export interface StationRecord {
   distance_from_star?: number
   controlling_minor_faction_cased?: string
   controlling_minor_faction?: string
-  controlling_minor_faction_id?: string
+  controlling_minor_faction_id?: FactionId
   services?: StationService[]
 }
 
 export interface StationHistoryEntry {
-  station_id: string
+  station_id: StationId
   updated_at: Date
   updated_by: string
   type: string
@@ -197,7 +199,7 @@ export interface StationHistoryEntry {
   state: string
   controlling_minor_faction_cased: string
   controlling_minor_faction: string
-  controlling_minor_faction_id: string
+  controlling_minor_faction_id: FactionId
   services: StationService[]
 }
 

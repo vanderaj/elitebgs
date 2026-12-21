@@ -17,12 +17,14 @@
 // Conflicts (wars and elections) in a system: as the system lists them, and each faction's
 // own side. The station at stake is linked when the database knows it.
 
+import type { FactionId, StationId, SystemId } from '@elitebgs/db'
+
 import type { FactionConflict, FactionRecord, StationRecord, SystemConflict } from '../data/records.ts'
 import type { JumpMessage } from '../eddn/messages.ts'
 import type { JournalContext } from './context.ts'
 
 /** The id of a faction among those the message lists for the system. */
-export function factionIdFor(factions: readonly FactionRecord[], name: string): string {
+export function factionIdFor(factions: readonly FactionRecord[], name: string): FactionId {
   const nameLower = name.toLowerCase()
   const faction = factions.find((dbFaction) => dbFaction.name_lower === nameLower)
   if (!faction) throw new Error(`Faction ${name} is not among the system's factions`)
@@ -33,7 +35,7 @@ export function factionIdFor(factions: readonly FactionRecord[], name: string): 
 export function findStationsAtStake(
   { data }: JournalContext,
   message: JumpMessage,
-  systemId: string,
+  systemId: SystemId,
 ): Promise<StationRecord[]> {
   const stationsAtStake = message.Conflicts.flatMap((conflict) => [
     conflict.Faction1.Stake.toLowerCase(),
@@ -47,9 +49,9 @@ export function systemConflicts(
   message: JumpMessage,
   factions: readonly FactionRecord[],
   stations: readonly StationRecord[],
-  systemId: string,
+  systemId: SystemId,
 ): SystemConflict[] {
-  const stationIdFor = (stake: string): string | null =>
+  const stationIdFor = (stake: string): StationId | null =>
     stations.find((dbStation) => dbStation.system_id === systemId && dbStation.name_lower === stake.toLowerCase())
       ?._id ?? null
   return message.Conflicts.map((conflict) => ({

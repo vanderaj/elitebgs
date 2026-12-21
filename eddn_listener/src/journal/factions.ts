@@ -17,6 +17,8 @@
 // Factions: their records, their presence in the system (written one system at a time), and
 // their history there, including a `left` entry when a faction leaves.
 
+import type { SystemId } from '@elitebgs/db'
+
 import type {
   FactionHistoryEntry,
   FactionRecord,
@@ -43,7 +45,7 @@ interface FactionUpdate extends FactionStates {
 export async function findOrCreateFactions(
   { data }: JournalContext,
   message: JumpMessage,
-  systemId: string,
+  systemId: SystemId,
 ): Promise<FactionRecord[]> {
   // One at a time: a transaction is one connection, which runs one query at a time
   const factions: FactionRecord[] = []
