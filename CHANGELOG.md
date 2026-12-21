@@ -105,6 +105,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Express 5, current libraries, Node 26 ([#2](https://github.com/vanderaj/elitebgs/pull/2)).
 - All database access goes through data modules, so routes never query directly ([#21](https://github.com/vanderaj/elitebgs/pull/21)).
 - Chart images come from the same chart code as the website, rendered on the server ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
+- State chart images for a window that ends in the past stop at the end of the window, instead of drawing the last state up to today (upstream #150, [#48](https://github.com/vanderaj/elitebgs/pull/48)).
 - One error handler, with shared error types for bad requests, missing data and busy resources ([#36](https://github.com/vanderaj/elitebgs/pull/36)).
 - Users can delete their own accounts again; deleting an account signs it out everywhere ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#12](https://github.com/vanderaj/elitebgs/pull/12)).
 - Discord login setup is documented, including making the first administrator ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
