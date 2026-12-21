@@ -182,6 +182,19 @@ for (const theme of ['light', 'dark'] as const) {
       })
     }
 
+    for (const [path, doc] of [
+      ['/factions', faction.docs[0]],
+      ['/systems', system.docs[0]],
+    ] as const) {
+      test(`${path} logged in links to what the user monitors`, async ({ page }) => {
+        await mockApi(page, true)
+        await page.goto(path)
+        const nav = page.getByRole('navigation', { name: `Your ${path.slice(1)}` })
+        await expect(nav.getByRole('link', { name: doc.name })).toHaveAttribute('href', `${path}/${doc._id}`)
+        await expectNoViolations(page)
+      })
+    }
+
     test('the delete account dialogs have no accessibility violations', async ({ page }) => {
       await mockApi(page, true)
       await page.goto('/profile')

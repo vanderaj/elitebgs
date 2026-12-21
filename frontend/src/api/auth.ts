@@ -55,7 +55,8 @@ export async function monitor(kind: MonitorKind, id: string, fetchFn: Fetch = fe
     await fetchFn(sitePath(`/auth/user/monitor/${kind}`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ [kind]: [id] }),
+      // The route takes a comma-separated string of ids (a list would be read as none)
+      body: JSON.stringify({ [kind]: id }),
     }),
   )
 }

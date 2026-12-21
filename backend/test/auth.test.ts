@@ -114,13 +114,41 @@ describe('logged-in user', () => {
     expect((await storedUser(user._id))?.factions).toHaveLength(1)
   })
 
-  it('answers false once for a malformed monitor request', async () => {
+  it('answers false once for a malformed monitor request, rather than claiming success', async () => {
     const { cookie } = await loginAs(ctx.db)
-    for (const body of [{}, { factions: ['a', 'b'] }, { factions: 'not-an-id' }]) {
+    const tooMany = Array.from({ length: 101 }, () => '0123456789abcdef01234567').join(',')
+    for (const body of [
+      {},
+      { factions: '' },
+      { factions: ['a', 'b'] },
+      { factions: 'not-an-id' },
+      { factions: tooMany },
+    ]) {
       const res = await request(ctx.app).post('/auth/user/monitor/factions').set('Cookie', cookie).send(body)
       expect(res.status).toBe(200)
-      expect(res.body).toBe(body.factions === 'not-an-id' ? false : true)
+      expect(res.body).toBe(false)
     }
+  })
+
+  it('monitors a faction and a system as the website asks, and lists them on the user', async () => {
+    const { cookie, user } = await loginAs(ctx.db)
+    const faction = await ctx.db.selectFrom('factions').select(['_id', 'name']).limit(1).executeTakeFirstOrThrow()
+    const system = await ctx.db.selectFrom('systems').select(['_id', 'name']).limit(1).executeTakeFirstOrThrow()
+    for (const [list, id] of [
+      ['factions', faction._id],
+      ['systems', system._id],
+    ] as const) {
+      const res = await request(ctx.app)
+        .post(`/auth/user/monitor/${list}`)
+        .set('Cookie', cookie)
+        .send({ [list]: id })
+      expect(res.body).toBe(true)
+    }
+    const stored = await storedUser(user._id)
+    expect(stored?.factions.map((f) => f.name)).toEqual([faction.name])
+    expect(stored?.systems.map((s) => s.name)).toEqual([system.name])
+    const me = await request(ctx.app).get('/auth/user').set('Cookie', cookie)
+    expect((me.body as { factions: { id: string }[] }).factions.map((f) => f.id)).toEqual([faction._id])
   })
 
   it('can delete its own account but not another', async () => {

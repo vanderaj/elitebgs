@@ -103,7 +103,7 @@
       The home page lists everything you monitor, each with a one-line summary. Select one to see its full table and
       influence chart, open its page, or stop monitoring it. Your
       <router-link :to="{ name: 'profile-data' }">profile</router-link> lists them too, and is where you can delete your
-      account.
+      account. The Factions and Systems search pages link to the ones you monitor above the search box.
     </p>
 
     <h2 id="terms">BGS terms</h2>

@@ -20,6 +20,8 @@
 <template>
   <v-container>
     <h1 class="text-headline-large mb-4">{{ title }}</h1>
+    <!-- Above the search: the page's own extras, such as what the user monitors -->
+    <slot />
     <v-row>
       <v-col cols="12" sm="8" md="6">
         <v-text-field
@@ -95,6 +97,7 @@ const { title, searchLabel, example, noun, headers, search, toRow, itemRoute } =
   toRow: (item: T) => SearchRow
   itemRoute: (id: string) => RouteLocationRaw
 }>()
+defineSlots<{ default?: () => unknown }>()
 
 const route = useRoute()
 const router = useRouter()

@@ -70,6 +70,9 @@ function arrayfy(requestParam: unknown): string[] {
     .filter((element) => element !== '')
 }
 
+// The most ids one request may add: the website sends one at a time
+const MAX_MONITOR_IDS = 100
+
 /** POST handler adding factions or systems (by id, comma-separated) to what the user monitors. */
 function monitor(list: 'factions' | 'systems') {
   const find = list === 'factions' ? findFactionName : findSystemName
@@ -79,9 +82,15 @@ function monitor(list: 'factions' | 'systems') {
     if (!user) return
     try {
       const body = req.body as Record<string, unknown> | undefined
+      const ids = arrayfy(body?.[list])
+      // A body that names no id (or too many) is a mistake, not a request to add nothing
+      if (ids.length === 0 || ids.length > MAX_MONITOR_IDS) {
+        res.send(false)
+        return
+      }
       const newItems: MonitoredItem<FactionId | SystemId>[] = []
       await Promise.all(
-        arrayfy(body?.[list])
+        ids
           .filter((id) => user[list].findIndex((element) => element.id === id) === -1)
           .map(async (id) => {
             const found = await find(id)

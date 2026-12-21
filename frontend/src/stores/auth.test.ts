@@ -80,7 +80,7 @@ describe('monitoring', () => {
     expect(await auth.setMonitored('systems', 's1', true)).toBe(true)
     expect(calls[0]![0]).toBe('/auth/user/monitor/systems')
     expect(calls[0]![1]).toMatchObject({ method: 'POST', headers: { 'Content-Type': 'application/json' } })
-    expect(JSON.parse(calls[0]![1]?.body as string)).toEqual({ systems: ['s1'] })
+    expect(JSON.parse(calls[0]![1]?.body as string)).toEqual({ systems: 's1' })
     expect(auth.isMonitored('systems', 's1')).toBe(true)
   })
 
