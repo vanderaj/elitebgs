@@ -21,9 +21,10 @@
 <template>
   <span v-if="mobile">{{ field.label }}</span>
   <div v-else class="v-data-table-header__content">
-    <span>{{ field.label }}</span>
+    <!-- The help stays beside the label: Vuetify keeps room for the sort icon even while it is
+         hidden, and reverses the order in right-aligned columns -->
+    <span class="column-header__label">{{ field.label }}<field-help :field="field" /></span>
     <v-icon v-if="sortIcon" class="v-data-table-header__sort-icon" :icon="sortIcon" />
-    <field-help :field="field" />
   </div>
 </template>
 
@@ -38,3 +39,10 @@ const { field, sortIcon = undefined } = defineProps<{ field: Field; sortIcon?: V
 
 const { mobile } = useTableDisplay()
 </script>
+
+<style scoped>
+.column-header__label {
+  display: inline-flex;
+  align-items: center;
+}
+</style>

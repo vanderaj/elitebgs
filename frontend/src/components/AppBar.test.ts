@@ -89,6 +89,17 @@ describe('AppBar', () => {
     }
   })
 
+  it('links to the searches and the API without logging in, in that order', async () => {
+    const wrapper = await mountBar({ auth: { user: null } })
+    const nav = wrapper.get('nav[aria-label="Main"]')
+    expect(nav.findAll('a').map((a) => [a.text(), a.attributes('href')])).toEqual([
+      ['Systems', '/systems'],
+      ['Factions', '/factions'],
+      ['Stations', '/stations'],
+    ])
+    expect(wrapper.get('a[href="/ebgs"]').text()).toBe('Elite BGS API')
+  })
+
   it('offers login when logged out and the account menu when logged in', async () => {
     const loggedOut = await mountBar({ auth: { user: null } })
     expect(loggedOut.find('[aria-label="Log in"]').exists()).toBe(true)

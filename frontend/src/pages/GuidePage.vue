@@ -26,7 +26,8 @@
       <router-link :to="{ name: 'stations' }">stations</router-link> page and type in the search box. The list narrows
       as you type. Searches ignore case. One or two characters match the start of the name; from three characters the
       text can be anywhere in it, so <code>qa</code> and <code>wakana</code> both find Qa'wakana. Select a name to open
-      its page.
+      its page. The search on the <router-link :to="{ name: 'home' }">home</router-link> page finds all three at once,
+      showing the first few matches of each as you type.
     </p>
 
     <h2>Reading a system or faction page</h2>
@@ -38,10 +39,12 @@
       >, in percentage points); sort by it to see where the faction is rising or falling. A system nobody has visited
       since the tick says so. Select a column header to sort a table, and type in the filter box above it to narrow it
       down. The controlling faction of a system is marked with a crown. State chips are coloured by kind (conflict,
-      influence, economic, security, events and other), with a key above each table; an arrow shows whether a pending or
-      recovering state is trending up or down. Each page shows when it was last updated, and whether that was since the
-      last tick. System pages link to the same place on EDSM, Inara and Spansh, station pages to Inara and Spansh (both
-      by the game's own id), and faction pages to Inara, for more detail such as bodies and markets.
+      influence, economic, security, events and other), with a key above each table: select colours in the key to show
+      only the rows with states of each selected kind, such as Economic and Security together. Sort a state column to
+      group the rows with the same states. An arrow shows whether a pending or recovering state is trending up or down.
+      Each page shows when it was last updated, and whether that was since the last tick. System pages link to the same
+      place on EDSM, Inara and Spansh, station pages to Inara and Spansh (both by the game's own id), and faction pages
+      to Inara, for more detail such as bodies and markets.
     </p>
     <p>
       Open <strong>Expansion targets</strong> on a system's page to see where its controlling faction could go if it
@@ -62,10 +65,10 @@
     <p>
       Below the tables, a system's or faction's page charts its history over the last 7, 10 or 30 days, or between two
       dates you choose (<strong>Custom</strong>; type or pick them, in UTC): influence, state, active, pending and
-      recovering states, and happiness, one tab each. A very long period for a big faction can be too much to show at
-      once; the page then asks for a shorter one. Point at or tap a line or bar to see its values. In the influence
-      chart, select a name in the legend to hide or show its line. Under each chart, open the table to read the same
-      data as text. The tick page charts the time of day of each tick.
+      recovering states, and on a system's page happiness, one tab each. A very long period for a big faction can be too
+      much to show at once; the page then asks for a shorter one. Point at or tap a line or bar to see its values. In
+      the influence chart, select a name in the legend to hide or show its line. Under each chart, open the table to
+      read the same data as text. The tick page charts the time of day of each tick.
     </p>
     <p>
       Elite BGS records a faction only when its data changes, so a line runs on at the last value until the next change.
@@ -102,6 +105,13 @@
       <h3 :id="id" tabindex="-1">{{ entry.term }}</h3>
       <p v-for="(paragraph, i) in entry.paragraphs" :key="i">{{ paragraph }}</p>
     </template>
+    <p>
+      For strategy, and the experiments behind these rules, see
+      <a href="https://sinc.science/bgsguide.pdf" target="_blank" rel="noopener noreferrer"
+        >The Complete Elite Dangerous Background Simulation Guide</a
+      >
+      by Cmdr Purrfect (PDF).
+    </p>
 
     <h2>Where the data comes from</h2>
     <p>

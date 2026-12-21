@@ -65,3 +65,25 @@ export function stateCategory(state: string): StateCategory {
 export function categoryOrder(state: string): number {
   return STATE_CATEGORIES.indexOf(stateCategory(state))
 }
+
+export type StateCategoryKey = StateCategory['key']
+
+/**
+ * Whether the states include one of every kind asked for (the state key's filter): Economic and
+ * Security finds a system with, say, a Boom and a Lockdown. No kinds asked for matches anything.
+ */
+export function hasStatesOfKinds(states: readonly { state: string }[], kinds: readonly StateCategoryKey[]): boolean {
+  return kinds.every((kind) => states.some((s) => stateCategory(s.state).key === kind))
+}
+
+/**
+ * A sort key for a list of states: the states in chip order (by kind, then name), so sorting a
+ * table by a state column groups rows with the same states, and rows with none sort last.
+ */
+export function statesKey(states: readonly { state: string }[]): string {
+  if (!states.length) return '\uffff'
+  return states
+    .map((s) => `${String(categoryOrder(s.state))}:${s.state}`)
+    .sort()
+    .join(',')
+}

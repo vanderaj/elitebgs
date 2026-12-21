@@ -15,15 +15,15 @@
 -->
 
 <!-- A faction's presence in systems: the factions in a system (linkTo="faction") or the
-     systems a faction is in (linkTo="system"). Sorted by influence, filtered by name, state
-     or happiness. -->
+     systems a faction is in (linkTo="system"). Sorted by influence, filtered by name or state
+     (and government, allegiance and happiness for a system's factions). -->
 <template>
   <div>
     <columns-help :fields="headerFields" />
     <v-data-table
       mobile-breakpoint="sm"
       :headers="headers"
-      :items="rows"
+      :items="shownRows"
       :search="filter ?? ''"
       :custom-filter="matches"
       :sort-by="[{ key: 'influence', order: 'desc' }]"
@@ -31,7 +31,7 @@
       :hide-default-footer="linkTo === 'faction'"
       density="comfortable"
       item-value="id"
-      no-data-text="None"
+      :no-data-text="kinds.length && rows.length ? 'None with states of every kind selected' : 'None'"
       no-filter-text="Nothing matches the filter"
     >
       <template v-for="h in headers" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
@@ -79,6 +79,7 @@ import StateChips from '@/components/bgs/StateChips.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { FIELDS } from '@/fields'
 import { formatCount, formatInfluence } from '@/utils/bgs'
+import { hasStatesOfKinds, statesKey, type StateCategoryKey } from '@/utils/stateCategories'
 import { describeChange, type TickChange } from '@/utils/trend'
 import type { RouteLocationRaw } from 'vue-router'
 
@@ -104,14 +105,21 @@ export interface PresenceRow {
 const {
   rows,
   filter = '',
+  kinds = [],
   linkTo,
   showTickChange,
 } = defineProps<{
   rows: PresenceRow[]
   filter?: string | null
+  /** state kinds from the state key: only rows with a state of every one are shown */
+  kinds?: StateCategoryKey[]
   linkTo: 'faction' | 'system'
   showTickChange?: boolean
 }>()
+
+const shownRows = computed(() =>
+  kinds.length ? rows.filter((r) => hasStatesOfKinds([...r.active, ...r.pending, ...r.recovering], kinds)) : rows,
+)
 
 function changeIcon(change: TickChange | undefined) {
   return change?.kind !== 'change'
@@ -161,10 +169,27 @@ const headers = computed(() => [
       ]
     : []),
   { title: FIELDS.factionState.label, field: FIELDS.factionState, key: 'state' },
-  { title: FIELDS.happiness.label, field: FIELDS.happiness, key: 'happiness' },
-  { title: FIELDS.activeStates.label, field: FIELDS.activeStates, key: 'active', sortable: false },
-  { title: FIELDS.pendingStates.label, field: FIELDS.pendingStates, key: 'pending', sortable: false },
-  { title: FIELDS.recoveringStates.label, field: FIELDS.recoveringStates, key: 'recovering', sortable: false },
+  // Happiness matters little to the BGS now: shown in a system's factions table only
+  ...(linkTo === 'faction' ? [{ title: FIELDS.happiness.label, field: FIELDS.happiness, key: 'happiness' }] : []),
+  // State columns sort by their states, grouped by kind, so rows with the same states sit together
+  {
+    title: FIELDS.activeStates.label,
+    field: FIELDS.activeStates,
+    key: 'active',
+    value: (r: PresenceRow) => statesKey(r.active),
+  },
+  {
+    title: FIELDS.pendingStates.label,
+    field: FIELDS.pendingStates,
+    key: 'pending',
+    value: (r: PresenceRow) => statesKey(r.pending),
+  },
+  {
+    title: FIELDS.recoveringStates.label,
+    field: FIELDS.recoveringStates,
+    key: 'recovering',
+    value: (r: PresenceRow) => statesKey(r.recovering),
+  },
   ...(linkTo === 'system'
     ? [{ title: FIELDS.population.label, field: FIELDS.population, key: 'population', align: 'end' as const }]
     : []),
@@ -173,12 +198,14 @@ const headers = computed(() => [
 
 const headerFields = computed(() => headers.value.map((h) => h.field))
 
-// Name, state and happiness: what the filter box says it searches
+// What the filter box says it searches: name and state, and in a system's factions table the
+// faction's government, allegiance and happiness
 function matches(_value: unknown, query: string, item?: { raw: PresenceRow }) {
   if (!item) return false
   const q = query.toLowerCase()
   const { name, state, happiness, government, allegiance } = item.raw
-  return [name, state, happiness, government, allegiance].some((text) => text?.toLowerCase().includes(q))
+  const searched = linkTo === 'faction' ? [name, state, happiness, government, allegiance] : [name, state]
+  return searched.some((text) => text?.toLowerCase().includes(q))
 }
 </script>
 

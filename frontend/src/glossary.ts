@@ -29,35 +29,44 @@ function term(name: string, ...paragraphs: string[]): GlossaryTerm {
 export const GLOSSARY = {
   tick: term(
     'Tick',
-    'The background simulation updates about once a day, at a time that drifts and is not announced. At the tick, what commanders did since the last one (missions, trade, bounties, combat and so on) changes the factions’ influence and states.',
+    'The background simulation updates about once a day, at a time that drifts and is not announced. The tick reaches systems at different times, so a system can change a while after the tick time Elite BGS shows. At the tick, conflicts are scored first, then states begin and end (retreats included), and then what commanders did since the last tick (missions, trade, bounties, combat and so on) changes the factions’ influence.',
     'The tick page shows when the latest ticks happened. A value recorded before the latest tick is from the previous day, even if it reached Elite BGS later.',
   ),
   influence: term(
     'Influence',
     'Each faction’s share of influence in a system, as a percentage. The factions in a system add up to 100%. Commanders raise a faction’s influence by working for it and lower it by working against it, and the change shows at the next tick.',
-    'Influence drives most states: a faction with high influence can go into Expansion, and one whose influence stays very low can be made to retreat from the system. When another faction’s influence comes close to the controlling faction’s, they can go into conflict.',
+    'A faction above 75% can go into Expansion. One below 2.5% in a system it is not native to goes into Retreat and can leave the system. When one faction’s influence crosses another’s, the two can go into conflict.',
   ),
   'controlling-faction': term(
     'Controlling faction',
-    'The faction that controls a system sets its government and owns its main station. Control changes hands only through a conflict: a faction has to win a war, civil war or election against the controlling faction for the system’s main asset.',
+    'The faction that controls a system sets its government and owns its main station. Control changes hands only through a conflict: another faction has to win a war, civil war or election against the controlling faction for the system’s main asset.',
   ),
   states: term(
     'States',
     'A faction can be in several states at once in each system, and in different states in different systems. Active states are in effect now. Pending states may begin at a coming tick. Recovering states have ended and are wearing off. The main state is the one the game names first.',
-    'States follow from what happens in the system: trade can bring a Boom, crime Civil Unrest, high influence Expansion, and conflicts War, Civil War or Election. The chips on each table are coloured by kind (conflict, influence, economic, security, events and other), with a key above the table.',
-  ),
-  happiness: term(
-    'Happiness',
-    'How the population of a system feels about a faction. The game reports five levels, from Elated through Happy, Discontented and Unhappy to Despondent.',
+    'States follow from what happens in the system: trade can bring a Boom, crime Civil Unrest, high influence Expansion, and conflicts War, Civil War or Election. The chips on each table are coloured by kind (conflict, influence, economic, security, events and other), with a key above the table; select colours in the key to show only the rows with states of each selected kind.',
   ),
   conflicts: term(
     'Conflicts',
-    'Factions fight over a system’s assets in conflicts. Wars and civil wars are won by combat; elections by peaceful work such as missions and trade. A conflict is pending for a while and then active.',
-    'At each tick one side, or neither, wins the day. The first faction to win four days wins the conflict and takes the asset at stake (a station or settlement) from the loser. If the controlling faction loses its main asset, it loses control of the system.',
+    'Factions fight over a system’s assets in conflicts. A conflict starts when one faction’s influence crosses another’s and at least one of them owns an asset (a station or settlement); only factions above about 7% influence can go into conflict. The two factions’ influence is then locked until the conflict ends. A faction that doesn’t control the system and passes 60% starts a coup against the controlling faction.',
+    'Factions with the same ethos, such as two corporate factions, hold an election, won by peaceful work: missions, trade and exploration data. Other pairs go to war, won by combat, and Criminal factions always go to war. A civil war is a war between factions that share a home system, and works the same way.',
+    'A conflict lasts four to seven days. At each tick one side, or neither, wins the day. The first to win four days wins the conflict; otherwise the side with more days after the seventh wins, and an equal count is a draw. The winner takes the asset at stake from the loser, with about 1.5% of its influence; in a draw both keep their assets. If the controlling faction loses its main asset, it loses control of the system. After a war, each Odyssey settlement goes to the faction that fought most there, whoever won. A day’s cool-down follows before the two can fight again.',
   ),
   expansion: term(
     'Expansion',
     'A faction with more than 75% influence in a system can go into Expansion and move into another populated system nearby. The expansion targets on a system’s page show where it could go and the most likely target.',
+  ),
+  security: term(
+    'Security',
+    'How safe a system is: low, medium or high, or Criminal for a system run by a Criminal faction (called Anarchy before the Law & Disorder update). Handing in bounties for wanted ships raises it. Murdering a faction’s clean ships or people lowers the system’s security and that faction’s influence. Security states such as Lockdown, Civil Unrest and Civil Liberty follow from it.',
+  ),
+  smuggling: term(
+    'Smuggling',
+    'Selling illegal or stolen goods on a station’s black market lowers the influence of the faction that owns the station, and its economy (or its security, for weapons). At a station owned by a Criminal faction it raises that faction’s influence instead. In an election, smuggling counts as a tie-breaker at a station the faction owns that has a black market.',
+  ),
+  happiness: term(
+    'Happiness',
+    'How the population of a system feels about a faction. The game reports five levels, from Elated through Happy, Discontented and Unhappy to Despondent. It has little effect on the BGS now, so Elite BGS shows it on system pages only.',
   ),
   stations: term(
     'Stations',

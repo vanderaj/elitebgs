@@ -14,20 +14,45 @@
   limitations under the License.
 -->
 
-<!-- The key to the state chips' colours (upstream #222). -->
+<!-- The key to the state chips' colours (upstream #222), which is also a filter: each colour is a
+     toggle button, and the table shows only the rows with states of every kind selected. -->
 <template>
   <div class="state-key">
-    <span class="text-medium-emphasis">State colours:</span>
-    <ul class="state-key__list">
+    <span id="state-key-label" class="text-medium-emphasis">State colours:</span>
+    <ul class="state-key__list" aria-labelledby="state-key-label">
       <li v-for="category in STATE_CATEGORIES" :key="category.key">
-        <v-chip size="small" :color="category.color" variant="tonal">{{ category.label }}</v-chip>
+        <v-chip
+          tag="button"
+          type="button"
+          size="small"
+          :color="category.color"
+          :variant="isSelected(category.key) ? 'flat' : 'tonal'"
+          :prepend-icon="isSelected(category.key) ? mdiCheck : undefined"
+          :aria-pressed="isSelected(category.key)"
+          :title="`Show only rows with a ${category.label.toLowerCase()} state`"
+          @click="toggle(category.key)"
+          >{{ category.label }}</v-chip
+        >
       </li>
     </ul>
+    <span class="text-body-small text-medium-emphasis">Select colours to show only rows with states of each kind</span>
   </div>
 </template>
 
 <script setup lang="ts">
-import { STATE_CATEGORIES } from '@/utils/stateCategories'
+import { mdiCheck } from '@mdi/js'
+import { STATE_CATEGORIES, type StateCategoryKey } from '@/utils/stateCategories'
+
+/** The kinds selected: the table shows rows with a state of every one */
+const selected = defineModel<StateCategoryKey[]>({ default: () => [] })
+
+function isSelected(kind: StateCategoryKey): boolean {
+  return selected.value.includes(kind)
+}
+
+function toggle(kind: StateCategoryKey): void {
+  selected.value = isSelected(kind) ? selected.value.filter((k) => k !== kind) : [...selected.value, kind]
+}
 </script>
 
 <style scoped>

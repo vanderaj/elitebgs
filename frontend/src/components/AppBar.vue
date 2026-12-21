@@ -21,11 +21,17 @@
         <v-avatar><v-img :src="logo" alt="" /></v-avatar>
       </v-btn>
     </template>
-    <v-app-bar-title class="text-uppercase">Elite <span class="font-weight-light">BGS</span></v-app-bar-title>
-
-    <template v-if="mdAndUp">
-      <v-btn variant="text" :to="{ name: 'ebgs-api-overview' }">Elite BGS API</v-btn>
-    </template>
+    <v-app-bar-title class="text-uppercase flex-grow-0"
+      >Elite <span class="font-weight-light">BGS</span></v-app-bar-title
+    >
+    <!-- The searches sit by the title; the API, the tick and the account tools on the right -->
+    <nav v-if="mdAndUp" aria-label="Main" class="d-flex align-center ms-4">
+      <v-btn v-for="link in SEARCH_LINKS" :key="link.name" variant="text" :to="{ name: link.name }">{{
+        link.title
+      }}</v-btn>
+    </nav>
+    <v-spacer />
+    <v-btn v-if="mdAndUp" variant="text" :to="{ name: API_LINK.name }">{{ API_LINK.title }}</v-btn>
 
     <template #append>
       <v-btn
@@ -72,7 +78,13 @@
           </v-btn>
         </template>
         <v-list density="compact" role="menu">
-          <v-list-item :to="{ name: 'ebgs-api-overview' }" title="Elite BGS API" role="menuitem" />
+          <v-list-item
+            v-for="link in [...SEARCH_LINKS, API_LINK]"
+            :key="link.name"
+            :to="{ name: link.name }"
+            :title="link.title"
+            role="menuitem"
+          />
           <v-list-item v-if="auth.isAdmin" :to="{ name: 'admin-data' }" title="Administration" role="menuitem" />
           <v-list-item :to="{ name: 'about' }" title="About" role="menuitem" />
         </v-list>
@@ -103,6 +115,14 @@ import { useAuthStore } from '@/stores/auth'
 import { useThemeStore } from '@/stores/theme'
 import { useTicksStore } from '@/stores/ticks'
 import { formatUtcDateTime, formatUtcTime } from '@/utils/time'
+
+// The pages anyone can use without logging in: the searches, in the old site's order, and the API
+const SEARCH_LINKS = [
+  { name: 'systems', title: 'Systems' },
+  { name: 'factions', title: 'Factions' },
+  { name: 'stations', title: 'Stations' },
+] as const
+const API_LINK = { name: 'ebgs-api-overview', title: 'Elite BGS API' } as const
 
 const { mdAndUp, smAndUp } = useDisplay()
 const auth = useAuthStore()

@@ -40,6 +40,14 @@
     outline: none;
   }
 
+  /* Vuetify's text fields show focus themselves, with a 2px primary underline and label (at least
+     3:1 against the field in both themes), and browsers treat a clicked text input as
+     focus-visible, so the outline above would box the bare input inside the field */
+  .v-field input:focus-visible,
+  .v-field textarea:focus-visible {
+    outline: none;
+  }
+
   .skip-link {
     position: absolute;
     left: 8px;

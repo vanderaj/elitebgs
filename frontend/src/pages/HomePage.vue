@@ -14,8 +14,8 @@
   limitations under the License.
 -->
 
-<!-- The home page: an introduction, and for a logged-in user the factions and systems they
-     monitor -->
+<!-- The home page: an introduction, a search for systems, factions and stations, and for a
+     logged-in user the factions and systems they monitor -->
 <template>
   <v-container :class="{ 'page-wide': monitoring }">
     <h1 class="text-headline-large mb-4">Elite BGS</h1>
@@ -25,6 +25,8 @@
       <router-link class="entity-link" :to="{ name: 'factions' }">factions</router-link> or
       <router-link class="entity-link" :to="{ name: 'stations' }">stations</router-link>.
     </p>
+
+    <quick-search />
 
     <template v-if="!auth.loaded" />
     <login-prompt v-else-if="!auth.authenticated">
@@ -45,6 +47,7 @@
 import { useHead } from '@unhead/vue'
 import { computed, defineAsyncComponent } from 'vue'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
+import QuickSearch from '@/components/bgs/QuickSearch.vue'
 import { useAuthStore } from '@/stores/auth'
 
 useHead({ title: '' })
