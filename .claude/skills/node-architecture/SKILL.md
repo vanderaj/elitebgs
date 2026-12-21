@@ -1,0 +1,59 @@
+---
+name: node-architecture
+description: Architecture of the Elite BGS Node services - how services, the shared @elitebgs/db package, data modules, routes, config, errors, health, shutdown and logging fit together, the principles new structure follows (drawn from Node.js Best Practices), and the phase 3 architecture procedure. Use at the start of phase 3 and for any phase 3 work, when adding a service, package or module, moving code between services or into a shared package, designing error handling, shutdown, logging or retries, or when asked where code should live.
+---
+
+# Node architecture
+
+Phase 3 of the modernisation is architecture work. **Start phase 3 here**: read this skill, then follow "Starting phase 3" below. TypeScript style is in the `typescript` skill; the database in `db-migrations`; deployment in `deploy-vps`.
+
+## Reference
+
+[Node.js Best Practices](https://github.com/goldbergyoni/nodebestpractices) (goldbergyoni/nodebestpractices) is the outside reference: read its sections on project structure, error handling, code patterns, testing, going to production and security when making a phase 3 decision. It is licensed CC-BY-SA-4.0: link to it and record our own decisions here in our own words, never copy its text into this Apache-2.0 repository.
+
+## What is decided (keep it)
+
+- **Services by job:** `backend` (read-only API, accounts), `eddn_listener` (the only writer of BGS data), `tick_listener` (the only writer of ticks), `guild_bot`, plus the dev-only `dev_proxy`. One writer per kind of data keeps concurrency in one place.
+- **One shared database package:** `@elitebgs/db` holds the schema types, migrations, connection, transactions, the configs row, tick helpers and test helpers. Code shared by two or more services goes into a workspace package like it, not into copies.
+- **Data modules are the only code that queries** (`src/data/*.ts`). Callers pass and get plain typed objects, never query builders. This is what let the move to PostgreSQL leave routes and the journal alone; keep it that way for any storage change.
+- **Config is read once** from the environment in each service's `config.ts`, validated with zod; startup fails naming missing keys, never values. Nothing else reads `process.env`.
+- **The API contract is the OpenAPI spec**, validated at the edge (`validateQuery`); cross-parameter rules throw `HttpError(400, ...)`; production 5xx bodies say only `Internal Server Error`.
+- **Writes are transactions** (`inTransaction`, retried on insert races and deadlocks), and every query in a data module goes through `queryRunner` so it joins the current one.
+- **Every service has `GET /health`** on localhost, used by `deploy.sh` and `healthcheck.sh`.
+- **CPU-heavy work leaves the event loop:** chart PNG conversion runs in a child process.
+- **Logs go to stdout/stderr** and so to journald; no log files.
+
+## Principles for new structure
+
+Our reading of the reference, applied to this code:
+
+1. **Structure by component, then by layer.** A component is a business area (factions, systems, stations, ticks, accounts). Inside it: the entry layer (Express route, EDDN message handler, bot command) only translates input and output; the logic layer decides; the data layer stores. Express `req`/`res`, zeromq and discord.js types stay in the entry layer.
+2. **Share through packages with small public APIs,** not through relative imports across services.
+3. **Two kinds of error.** Operational errors (bad input, a lost connection, a duplicate key) are expected: handle them where it makes sense, map them to a response or a retry, and log them. Programmer errors (a broken invariant) are not: log and let the process exit, and systemd restarts it. Use a small typed error hierarchy, one central Express error handler, and handlers for `unhandledRejection` and `uncaughtException` that log, then exit.
+4. **Shut down cleanly on SIGTERM:** stop taking new work, finish or abandon in-flight work within a deadline, close the HTTP server, pool, Redis and sockets, then exit. systemd sends SIGTERM on stop and restart.
+5. **Structured logs:** one line of JSON per event with a level and context (service, message type, ids), so journald output can be searched. Never log secrets, sessions or commander details.
+6. **Validate at every boundary,** and only there: config, HTTP, EDDN messages, the tick feed, Discord interactions, the MongoDB migration tool's input.
+7. **Test components through their real entry points** against the compose PostgreSQL (as the API and replay tests do), with unit tests for logic that has many cases.
+8. **Measure before optimising,** and keep the measurement in the PR (as the presence-filter fix did).
+
+## Known gaps (phase 3 candidates)
+
+Checked 2026-12-21; confirm each before acting.
+
+- **Shutdown:** `eddn_listener`, `tick_listener` and `guild_bot` handle only `SIGINT` (in `db.ts`), and the backend handles neither, so a `systemctl stop` never runs a clean shutdown.
+- **Duplicated service skeleton:** each service has its own `db.ts`, `bugsnag.ts`, `config.ts` boilerplate, health server and `index.ts`. Candidates for a shared service package (config loading helpers, database open and check, error reporting, health endpoint, shutdown).
+- **Error hierarchy:** only `HttpError` exists in the backend; the listeners use plain `Error`.
+- **Logging:** 28 source files call `console` directly, with no levels or structure.
+- **`eddn_listener/src/journal.ts`** is about 870 lines covering systems, factions, conflicts and stations: split it by component.
+- **Branded ids:** see the `typescript` skill. Decide here, since it touches every data module.
+- **Redis:** the backend cache is optional and off by default; decide whether it stays.
+- **Upstream issues:** the elite-kode/elitebgs issues triaged as real (several involve the database move: #252, #234, #375, #239) are phase 3 work, each fixed with a test and cross-linked upstream. At the end of phase 3, report which issues can be closed and which are service restoration or not actionable.
+
+## Starting phase 3
+
+1. Read this skill, the `typescript` skill and the reference's relevant sections.
+2. Confirm the known gaps against the code as it is now, and add any found since.
+3. Collect the upstream issues queued for phase 3.
+4. Write the plan as `docs/design/architecture.md`: each decision with its reason, the alternatives considered and the order of PRs. One concern per PR, small enough to review, with tests green and no API snapshot changes unless the PR says why.
+5. Agree the plan with the user before starting the first PR.
+6. As decisions land, move them from "Known gaps" to "What is decided" here, and update CLAUDE.md.
