@@ -36,7 +36,7 @@
         :title="tickLabel"
       >
         {{ tickTime
-        }}<template v-if="ticks.overdue && smAndUp">&nbsp;· No tick for {{ ticks.hoursSinceTick }} h</template>
+        }}<template v-if="ticks.overdue && smAndUp"> UTC, no tick for {{ ticks.hoursSinceTick }} hours</template>
       </v-btn>
       <v-btn icon :aria-label="themeLabel" :title="themeLabel" @click="themeStore.toggle()">
         <v-icon :icon="themeStore.name === 'light' ? mdiWeatherNight : mdiWhiteBalanceSunny" />
@@ -113,7 +113,8 @@ const loginOpen = ref(false)
 const tickTime = computed(() => (ticks.current ? formatUtcTime(ticks.current.time) : '--:--'))
 const tickLabel = computed(() =>
   ticks.current && ticks.overdue
-    ? `No tick for ${String(ticks.hoursSinceTick)} hours: the last was at ${formatUtcDateTime(ticks.current.time)} UTC`
+    ? // The visible text (the time, and on wider screens the warning) is part of the name, for speech control
+      `Last tick at ${tickTime.value} UTC, no tick for ${String(ticks.hoursSinceTick)} hours (${formatUtcDateTime(ticks.current.time)} UTC)`
     : ticks.current
       ? `Last tick at ${tickTime.value} UTC`
       : ticks.failed

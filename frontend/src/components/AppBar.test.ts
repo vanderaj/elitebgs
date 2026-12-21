@@ -59,9 +59,13 @@ describe('AppBar', () => {
         checkedAt: Date.parse('2026-12-20T16:30:00.000Z'),
       },
     })
-    const button = wrapper.get('[aria-label^="No tick for 26 hours"]')
-    expect(button.attributes('aria-label')).toBe('No tick for 26 hours: the last was at 19 Dec 2026, 14:05 UTC')
-    expect(button.text()).toContain('No tick for 26 h')
+    const button = wrapper.get('a[href$="tick"]')
+    const label = button.attributes('aria-label') ?? ''
+    expect(label).toBe('Last tick at 14:05 UTC, no tick for 26 hours (19 Dec 2026, 14:05 UTC)')
+    // The visible text is part of the accessible name (WCAG 2.5.3; axe's label-content-name-mismatch,
+    // which the Playwright run checks but this unit check doesn't)
+    expect(button.text()).toContain('14:05 UTC, no tick for 26 hours')
+    expect(label).toContain(button.text().replace(/\s+/g, ' ').trim())
     await expectNoAxeViolations(wrapper.element)
   })
 
