@@ -57,9 +57,11 @@ describe('Redis cache when Redis is unavailable', () => {
   })
 })
 
-// The real Redis from dev/compose.yaml, if the root .env configures one (it does locally and in CI).
+// The real Redis from dev/compose.yaml (--profile redis), if the root .env turns the cache on
+// (CI does for the backend). Redis is optional, so without it only the outage tests above run.
 const rootEnv = path.join(import.meta.dirname, '../../.env')
-const liveRedisUrl = fs.existsSync(rootEnv) ? parseEnv(fs.readFileSync(rootEnv, 'utf8')).REDIS_URL : undefined
+const rootSettings = fs.existsSync(rootEnv) ? parseEnv(fs.readFileSync(rootEnv, 'utf8')) : {}
+const liveRedisUrl = rootSettings.REDIS_ENABLED === 'true' ? rootSettings.REDIS_URL : undefined
 
 /** A TCP proxy to Redis that the test can cut and restore, to simulate an outage. */
 function outageProxy(target: URL) {

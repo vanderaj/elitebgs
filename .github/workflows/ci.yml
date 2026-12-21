@@ -73,7 +73,8 @@ jobs:
         # also gets the compose MongoDB to copy from
         package: [packages/db, backend, eddn_listener, tick_listener, guild_bot, tools/mongo-to-postgres]
     env:
-      COMPOSE_PROFILES: ${{ matrix.package == 'tools/mongo-to-postgres' && 'migrate' || '' }}
+      # Redis is optional; the backend's cache tests use it when it's there
+      COMPOSE_PROFILES: ${{ matrix.package == 'tools/mongo-to-postgres' && 'migrate' || matrix.package == 'backend' && 'redis' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,6 +84,8 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - name: Create a throwaway .env for the test containers
+        env:
+          PACKAGE: ${{ matrix.package }}
         run: |
           umask 077
           sed -e "s|change-me-root|$(openssl rand -hex 24)|" \
@@ -90,7 +93,11 @@ jobs:
               -e "s|change-me-redis|$(openssl rand -hex 24)|g" \
               -e "s|^SESSION_SECRET=.*|SESSION_SECRET=$(openssl rand -hex 32)|" \
               .env.example > .env
-      - name: Start PostgreSQL and Redis
+          # The backend job starts Redis (COMPOSE_PROFILES), so its live cache test runs
+          if [ "$PACKAGE" = backend ]; then
+            sed -i 's|^REDIS_ENABLED=.*|REDIS_ENABLED=true|' .env
+          fi
+      - name: Start the test containers
         run: docker compose -f dev/compose.yaml --env-file .env up -d --wait
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test -w ${{ matrix.package }}

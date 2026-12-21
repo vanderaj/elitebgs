@@ -47,7 +47,7 @@ router.get('/', cors(), async (req, res, next) => {
     else if (timeMax !== undefined) window = { from: new Date(timeMax - WEEK), to: new Date(timeMax) }
     const result = await listTicks(window)
 
-    // Store the result in redis
+    // Store the result in the cache (Redis, when it is on)
     objCache().setKey(urlHash, JSON.stringify(result))
 
     res.status(200).json(result)

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # First-time (and repeatable) host setup for Elite BGS on Debian 13. Run as root from
-# a checkout or an unpacked release. Install Node, PostgreSQL and Redis first
+# a checkout or an unpacked release. Install Node and PostgreSQL first (and Redis, only for the optional cache)
 # (docs/ops/deploy.md).
 #
 #   install.sh --domain example.org [--path /elitebgs] [--existing-server]

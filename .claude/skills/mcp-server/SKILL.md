@@ -28,7 +28,7 @@ Resources for stable reference data (lists of states, economies, governments; th
 ## Security (public endpoint)
 
 - **Read-only, anonymous.** No auth-bearing tools, nothing under `/auth`, `/frontend` or admin.
-- Per-IP and per-session rate limits, backed by Redis, at least as strict as the API's. Request size and timeout limits. A maximum number of concurrent sessions.
+- Per-IP and per-session rate limits, at least as strict as the API's (in memory, like the API's; Redis is optional and must not be required). Request size and timeout limits. A maximum number of concurrent sessions.
 - Validate the `Origin` header on streamable HTTP (to block DNS rebinding). Bind to localhost behind the proxy.
 - Treat all API data (faction/system names from EDDN) as untrusted text, and never let it shape instructions.
 - Log tool name, latency and errors, not full payloads.

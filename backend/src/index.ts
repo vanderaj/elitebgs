@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-// Entry point: connect to MongoDB and Redis, and serve the API and the website's backend.
+// Entry point: connect to PostgreSQL (and Redis, if the cache is on), and serve the API and the website's backend.
 
 import { createServer } from 'node:http'
 

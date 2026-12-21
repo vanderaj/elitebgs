@@ -1,16 +1,16 @@
 ---
 name: dev-stack
-description: Start, stop, seed, reset or check the local Elite BGS development stack on Fedora 44 (WSL), with PostgreSQL and Redis in containers and the Node services in dev mode. Use when asked to run the app locally, bring up PostgreSQL/Redis, apply migrations, edit the configs row, smoke-test services, or when a test or task needs a live database.
+description: Start, stop, seed, reset or check the local Elite BGS development stack on Fedora 44 (WSL), with PostgreSQL (and optionally Redis) in containers and the Node services in dev mode. Use when asked to run the app locally, bring up PostgreSQL/Redis, apply migrations, edit the configs row, smoke-test services, or when a test or task needs a live database.
 ---
 
 # Local dev stack (Fedora 44 on WSL2)
 
-PostgreSQL and Redis run in containers (`dev/compose.yaml`), with Docker Desktop or Podman (`podman-compose`, or `podman run` with the same settings when no compose works). Nothing is installed natively. The Node services run on the host.
+PostgreSQL, and Redis when wanted, run in containers (`dev/compose.yaml`), with Docker Desktop or Podman (`podman-compose`, or `podman run` with the same settings when no compose works). Nothing is installed natively. The Node services run on the host.
 
 ## Containers
 
 - `postgres`: the **same major version as production** (`docs/ops/versions.md`: PostgreSQL 19). Bound to `127.0.0.1:${POSTGRES_PORT:-5432}` with the named volume `postgres-data` (mounted at `/var/lib/postgresql`). `dev/postgres-init/01-app-role.sh` creates the application role (`POSTGRES_APP_USER`) that owns `elite_bgs` and its `public` schema, on a fresh volume only. On this machine 5432 may be taken by a Windows PostgreSQL: set `POSTGRES_PORT` and the port in `POSTGRES_URL`.
-- `redis`: bound to `127.0.0.1:6379` with `--requirepass` from `.env`.
+- `redis` (profile `redis`, optional): bound to `127.0.0.1:6379` with `--requirepass` from `REDIS_PASSWORD` in `.env` (the container refuses to start without one). The backend uses it only with `REDIS_ENABLED=true`; the backend's live cache test runs only then. `down` needs `--profile redis` to stop it.
 - `mongo` (profile `migrate`): an unauthenticated, tmpfs MongoDB 9.0, only for the migration tool's tests. Start it with `--profile migrate`.
 - Always bind to `127.0.0.1`, never `0.0.0.0`. WSL2 can forward ports to the LAN.
 

@@ -13,7 +13,7 @@ npm workspaces with one root lockfile (`npm ci` at the root; run a package's scr
 | Package | Role | Dev port | Prod port |
 |---|---|---|---|
 | `dev_proxy` | Dev only. Single entry point at `localhost:3010`: `/api`, `/auth`, `/frontend` → backend, everything else → frontend | 3010 | — |
-| `backend` | Express REST API, Discord OAuth login, sessions, Redis cache | 3011 | 4011 |
+| `backend` | Express REST API, Discord OAuth login, sessions, optional Redis cache | 3011 | 4011 |
 | `frontend` | Vue 3 + Vuetify 4 + Pinia SPA in strict TypeScript, built with Vite (dev server on 3012). No Node server in production: nginx serves `dist/`. Every page of the old Vue 2 site has been ported | 3012 | — |
 | `eddn_listener` | ZeroMQ subscriber to EDDN (`tcp://eddn.edcd.io:9500`). The **only writer** of system/faction/station data | 3013 | 4013 |
 | `tick_listener` | socket.io 4 client to `https://tick.edcd.io/` (the only tick source), stores ticks in the `ticks` table (unique on `time`, through `saveTicks` in `@elitebgs/db`); backfills from `/api/ticks` after every (re)connect | 3014 | 4014 |
@@ -39,7 +39,7 @@ Everything is under `backend/src/` (`index.ts` starts it). Schema migrations are
 - API versioning is Semantic Versioning with only the major in the path. `info.version` in `openapi/openapi.yaml` is the single source: `modules/openapi` exports `version`/`major`, refuses to start if a path's major differs, and every `/api` response carries `API-Version`. Patch = docs and fixes, minor = additions, major = breaking (new `/vN` path). Record each change in `openapi/CHANGELOG.md`. The API version stays 6.0.0 until the user says to bump it. The application has its own Semantic Version (9.0.0: set in every `package.json`; each service's `src/version.ts` reads it); the two are independent. The table names are storage, not the API.
 - `/api` has CORS for any origin and its own per-IP rate limit (`API_RATE_LIMIT` per minute, draft-8 `RateLimit` headers); `/auth` and `/frontend` have `ACCOUNT_RATE_LIMIT`.
 - `routes/chart_generator.ts` draws the website's charts from `shared/charts` with ECharts server-side rendering (SVG) and converts them to PNG with `@resvg/resvg-js` in a child process per image (`modules/charts/svg-to-png.ts`; `format=svg` returns the SVG). Its data comes from its own public API, called on the request's local socket.
-- `modules/utilities/rediscache.ts` is an optional Redis cache (`REDIS_ENABLED`); routes use it through `objCache()`.
+- `modules/utilities/rediscache.ts` is an optional Redis cache (`REDIS_ENABLED`, off by default: PostgreSQL answers the filtered queries in under a second without it); routes use it through `objCache()`, and Redis going down only means cache misses.
 
 ### Shared and duplicated code
 
@@ -61,7 +61,8 @@ The listener's data module (`eddn_listener/src/data/listener.ts`) does what the 
 ## Commands
 
 ```bash
-# Local PostgreSQL 19 + Redis 8, bound to 127.0.0.1 (POSTGRES_PORT if 5432 is taken); init creates the app role
+# Local PostgreSQL 19, bound to 127.0.0.1 (POSTGRES_PORT if 5432 is taken); init creates the app role.
+# Add --profile redis for the optional Redis 8 cache (then REDIS_ENABLED=true)
 docker compose -f dev/compose.yaml --env-file .env up -d --wait
 npm ci                            # all workspaces, from the root
 npm run db:migrate                # apply packages/db/migrations (db:status lists pending ones)

@@ -10,7 +10,7 @@ internet ──443──> nginx ─┬─ /, /assets/...          -> /opt/eliteb
                                                        eddn-listener 127.0.0.1:4013
                                                        tick-listener 127.0.0.1:4014
                                                        guild-bot 127.0.0.1:4015 (optional)
-                                                       PostgreSQL, Redis on localhost
+                                                       PostgreSQL (and the optional Redis) on localhost
 ```
 
 The files are in `deploy/`:
@@ -41,7 +41,7 @@ Start from a fresh Debian 13 install with SSH key login. The versions are in [ve
    ```
 
    The services then connect over the Unix socket with peer authentication, which Debian's `pg_hba.conf` allows by default (`local all all peer`): PostgreSQL checks the connecting process's user, so there is no password to keep. Leave PostgreSQL listening on localhost only (Debian's default). The tables are created at the first deploy (step 4), which applies the schema migrations.
-3. **Redis 8** (optional cache), from Redis's apt repo or Debian's package if it is 8.x, bound to 127.0.0.1 with a password (`requirepass`).
+3. **Redis 8**, only if you want the optional response cache (the API answers without it; leave it out unless load calls for it): from Redis's apt repo or Debian's package if it is 8.x, bound to 127.0.0.1 with a password (`requirepass`), then `REDIS_ENABLED=true` and `REDIS_URL` for the backend.
 4. Then, from a checkout of this repository or an unpacked release, as root:
 
    ```sh
@@ -64,7 +64,7 @@ Start from a fresh Debian 13 install with SSH key login. The versions are in [ve
 
 Each service reads its settings from the environment, as listed in [`.env.example`](../../.env.example). On the host they come from two places:
 
-- **Secrets** go in `/etc/elitebgs/credentials/<service>.env` (`backend`, `eddn-listener`, `tick-listener`, `guild-bot`), in `KEY=value` form. systemd hands the file to the service as `$CREDENTIALS_DIRECTORY/secrets.env`, so secrets never appear in the process environment or `systemctl show`. Put the Redis URL and password, `SESSION_SECRET`, the Discord client secret, `GUILD_BOT_SECRET`, the bot token and Bugsnag keys here.
+- **Secrets** go in `/etc/elitebgs/credentials/<service>.env` (`backend`, `eddn-listener`, `tick-listener`, `guild-bot`), in `KEY=value` form. systemd hands the file to the service as `$CREDENTIALS_DIRECTORY/secrets.env`, so secrets never appear in the process environment or `systemctl show`. Put `SESSION_SECRET`, the Redis URL with its password (if you use the cache), the Discord client secret, `GUILD_BOT_SECRET`, the bot token and Bugsnag keys here.
 - **Everything else** can go in `/etc/elitebgs/<service>.env`. Each of the backend, listeners and bot needs the database:
 
   ```sh
