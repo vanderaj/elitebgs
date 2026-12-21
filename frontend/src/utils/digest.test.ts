@@ -140,12 +140,13 @@ describe('tickDigest from a monitored faction', () => {
 })
 
 describe('tickDigest with a monitored system', () => {
-  function inSystem(id: string, name: string, influence: number, extra: object = {}) {
+  function inSystem(id: string, name: string, influence: number, assets = 0) {
     return {
       faction_id: id,
       name,
       name_lower: name.toLowerCase(),
-      faction_details: { faction_presence: presence('Leesti', influence, AFTER, extra) },
+      assets,
+      faction_details: { faction_presence: presence('Leesti', influence, AFTER) },
     }
   }
   const SYSTEM = {
@@ -157,6 +158,12 @@ describe('tickDigest with a monitored system', () => {
       inSystem('f2', 'Beta Corp', 0.12),
       inSystem('f3', 'Gamma Ltd', 0.08),
       inSystem('f4', 'Delta Co', 0.09),
+      // Close, but neither owns an asset: no conflict when one crosses the other
+      inSystem('f5', 'Epsilon Group', 0.3),
+      inSystem('f6', 'Zeta Partners', 0.29),
+      // Close, and one owns a station
+      inSystem('f7', 'Eta Industries', 0.2, 1),
+      inSystem('f8', 'Theta Front', 0.19),
     ],
     conflicts: [
       {
@@ -198,13 +205,15 @@ describe('tickDigest with a monitored system', () => {
     expect(digest.total).toBe(4)
   })
 
-  it('warns of a coup and of conflicts once the system’s controlling faction is known', () => {
+  it('warns of a coup, and of conflicts where one side owns an asset, once the whole system is known', () => {
     const digest = tickDigest([systemObservations(SYSTEM, TICK)], TICK)
     expect(digest.warnings.map((w) => [w.observation.faction, w.warning.kind])).toEqual([
       ['Alpha Union', 'expansion'],
       ['Alpha Union', 'coup'],
       ['Gamma Ltd', 'conflict'],
       ['Delta Co', 'conflict'],
+      ['Eta Industries', 'conflict'],
+      ['Theta Front', 'conflict'],
     ])
     expect(digest.moves.map((m) => [m.observation.faction, m.points])).toEqual([['Beta Corp', 2]])
   })

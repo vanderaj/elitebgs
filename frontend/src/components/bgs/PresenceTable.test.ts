@@ -42,7 +42,12 @@ function row(name: string, influence: number, extra: Partial<PresenceRow> = {}):
 }
 
 // A system's factions: Alpha near Expansion, Beta and Gamma close enough for a conflict, Delta near Retreat
-const ROWS = [row('Alpha', 0.76, { controlling: true }), row('Beta', 0.1), row('Gamma', 0.09), row('Delta', 0.02)]
+const ROWS = [
+  row('Alpha', 0.76, { controlling: true }),
+  row('Beta', 0.1, { assets: 1 }),
+  row('Gamma', 0.09),
+  row('Delta', 0.02),
+]
 
 async function mountTable(props: { filter?: string } = {}) {
   const router = createRouter({ history: createMemoryHistory(), routes })

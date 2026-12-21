@@ -31,6 +31,8 @@ export interface Observation {
   system: string
   // Unknown from a faction's own records (they don't say who controls the system)
   controlling?: boolean
+  // How many of the system's stations it controls; known from a system's records only
+  assets?: number
   influence: number
   updatedAt: string
   state: string
@@ -146,6 +148,7 @@ export function systemObservations(
       systemId: system._id,
       system: system.name,
       controlling: f.faction_id === system.controlling_minor_faction_id,
+      ...(f.assets === undefined ? {} : { assets: f.assets }),
       influence: p.influence,
       updatedAt: p.updated_at,
       state: p.state,
@@ -230,6 +233,7 @@ export function tickDigest(
       name: o.faction,
       // Not known: treat as controlling, so a faction's own records never raise a false coup
       controlling: o.controlling ?? true,
+      ...(o.assets === undefined ? {} : { assets: o.assets }),
       influence: o.influence,
       stateId: o.state,
       active: o.active,

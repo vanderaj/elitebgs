@@ -102,6 +102,8 @@ export interface PresenceRow {
   id: string
   name: string
   controlling: boolean
+  /** how many of the system's stations the faction controls, in a system's factions table */
+  assets?: number
   influence: number
   state: string
   /** the state's game id ("war"), for rules that test it; `state` is its display name */
