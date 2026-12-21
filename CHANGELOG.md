@@ -98,6 +98,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - The site can be served under a path of a shared domain ([#16](https://github.com/vanderaj/elitebgs/pull/16)).
 - Search boxes find names with the typed text anywhere in them from three characters, so `hive` finds The Hive (upstream #239, [#46](https://github.com/vanderaj/elitebgs/pull/46)).
 - System pages have an Expansion targets panel for the controlling faction (upstream #109, [#47](https://github.com/vanderaj/elitebgs/pull/47)).
+- System pages link to EDSM, Inara and Spansh by id64, station pages to Inara and Spansh by market ID, and faction pages to Inara, replacing the old EDDB links (upstream #373, [#49](https://github.com/vanderaj/elitebgs/pull/49)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend

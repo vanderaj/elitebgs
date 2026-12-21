@@ -22,6 +22,7 @@
       <monitor-button :id="system._id" class="mb-6" kind="systems" :name="system.name" />
 
       <detail-list :items="details" :updated="system.updated_at" />
+      <external-links :links="systemLinks(system.system_address)" :name="system.name" />
 
       <h2 class="text-headline-small mt-8 mb-4">Factions</h2>
       <v-row>
@@ -97,6 +98,7 @@ import type { System } from '@/api/client'
 import { fetchSystem } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
+import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
 import ExpansionTargets from '@/components/bgs/ExpansionTargets.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
@@ -105,6 +107,7 @@ import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
 import { formatCount } from '@/utils/bgs'
 import { systemRows } from '@/utils/presence'
+import { systemLinks } from '@/utils/external'
 
 const props = defineProps<{ systemId: string }>()
 // The charts load ECharts, so they come in their own chunk

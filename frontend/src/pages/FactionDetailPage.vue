@@ -22,6 +22,7 @@
       <monitor-button :id="faction._id" class="mb-6" kind="factions" :name="faction.name" />
 
       <detail-list :items="details" :updated="faction.updated_at" />
+      <external-links :links="factionLinks(faction.name)" :name="faction.name" />
 
       <h2 class="text-headline-small mt-8 mb-4">Systems</h2>
       <v-row>
@@ -80,12 +81,14 @@ import type { Faction } from '@/api/client'
 import { fetchFaction } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
+import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
 import { formatCount } from '@/utils/bgs'
+import { factionLinks } from '@/utils/external'
 import { factionRows } from '@/utils/presence'
 
 const props = defineProps<{ factionId: string }>()

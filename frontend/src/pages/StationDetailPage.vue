@@ -21,6 +21,7 @@
       <h1 class="text-headline-large mb-4">{{ station.name }}</h1>
 
       <detail-list :items="details" :updated="station.updated_at" />
+      <external-links :links="stationLinks(station.market_id)" :name="station.name" />
 
       <h2 class="text-headline-small mt-8 mb-4">Economies</h2>
       <p v-if="!economies.length">None recorded.</p>
@@ -48,10 +49,12 @@ import type { Station } from '@/api/client'
 import { fetchStation } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
+import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS, serviceName } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatDistance } from '@/utils/bgs'
+import { stationLinks } from '@/utils/external'
 
 const props = defineProps<{ stationId: string }>()
 const names = useGameNamesStore()
