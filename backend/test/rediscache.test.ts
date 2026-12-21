@@ -19,6 +19,8 @@ import net from 'node:net'
 import path from 'node:path'
 import { parseEnv } from 'node:util'
 
+import express from 'express'
+import request from 'supertest'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 import type * as RedisCacheModule from '../src/modules/utilities/rediscache.ts'
@@ -54,6 +56,48 @@ describe('Redis cache when Redis is unavailable', () => {
     expect(() => {
       cache.setKey('some-url-hash', '{}')
     }).not.toThrow()
+  })
+})
+
+describe('cacheResponses', () => {
+  it('answers a repeated URL from the cache and never caches errors', async () => {
+    const { cacheResponses, setObjCache } = await load()
+    const store = new Map<string, string>()
+    setObjCache({
+      connect: () => undefined,
+      getKey: (key) => Promise.resolve(store.get(key) ?? null),
+      setKey: (key, data) => {
+        store.set(key, data)
+      },
+      status: () => 'up',
+      close: () => Promise.resolve(),
+    })
+    let calls = 0
+    const app = express()
+    app.get('/list', cacheResponses, (req, res) => {
+      calls += 1
+      if (req.query.fail === 'true') {
+        res.status(400).json({ message: 'bad' })
+        return
+      }
+      res.json({ calls, at: new Date(0) })
+    })
+
+    const first = await request(app).get('/list?a=1')
+    const second = await request(app).get('/list?a=1')
+    expect(first.body).toEqual({ calls: 1, at: '1970-01-01T00:00:00.000Z' })
+    expect(second.status).toBe(200)
+    expect(second.body).toEqual(first.body)
+    expect(calls).toBe(1)
+
+    // Another URL is another entry
+    expect((await request(app).get('/list?a=2')).body.calls).toBe(2)
+
+    await request(app).get('/list?fail=true')
+    const retried = await request(app).get('/list?fail=true')
+    expect(retried.status).toBe(400)
+    expect(calls).toBe(4)
+    expect(store.size).toBe(2)
   })
 })
 

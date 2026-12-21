@@ -37,10 +37,7 @@ import { router as authUser } from './routes/auth/auth_user.ts'
 import { router as authDiscord } from './routes/auth/discord.ts'
 import { router as authLogout } from './routes/auth/logout.ts'
 import { router as chartGenerator } from './routes/chart_generator.ts'
-import { router as ebgsFactions } from './routes/elite_bgs_api/v6/factions.ts'
-import { router as ebgsStations } from './routes/elite_bgs_api/v6/stations.ts'
-import { router as ebgsSystems } from './routes/elite_bgs_api/v6/systems.ts'
-import { router as tickTimes } from './routes/elite_bgs_api/v6/tick_times.ts'
+import { router as ebgsApi } from './routes/elite_bgs_api/v6/index.ts'
 import { router as frontEnd } from './routes/front_end.ts'
 import { router as ingameIds } from './routes/ingame_ids.ts'
 
@@ -142,11 +139,7 @@ app.get(`${v}/openapi.json`, (_req, res) => {
 })
 app.use(`${v}/docs`, swaggerUi.serve, swaggerUi.setup(servedSpec))
 
-const { validateQuery } = openapi
-app.use(`${v}/factions`, validateQuery('listFactions'), ebgsFactions)
-app.use(`${v}/systems`, validateQuery('listSystems'), ebgsSystems)
-app.use(`${v}/stations`, validateQuery('listStations'), ebgsStations)
-app.use(`${v}/ticks`, validateQuery('listTicks'), tickTimes)
+app.use(v, ebgsApi)
 
 app.use('/api/chartgenerator', chartGenerator)
 app.use('/api/ingameids', ingameIds)

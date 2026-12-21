@@ -1,0 +1,42 @@
+/*
+ * Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// The public API's list endpoints. Each checks its query string against the OpenAPI spec, then
+// answers from the cache or from its query function in src/api, which does the real work.
+
+import express, { type RequestHandler } from 'express'
+
+import { listFactions } from '../../../api/factions.ts'
+import type { ApiQuery } from '../../../api/query.ts'
+import { listStations } from '../../../api/stations.ts'
+import { listSystems } from '../../../api/systems.ts'
+import { listTicks } from '../../../api/ticks.ts'
+import { validateQuery } from '../../../modules/openapi/index.ts'
+import { cacheResponses } from '../../../modules/utilities/rediscache.ts'
+
+/** Answer with what `list` returns for the request's query string. */
+function answer(list: (q: ApiQuery) => Promise<unknown>): RequestHandler {
+  return async (req, res) => {
+    res.status(200).json(await list(req.query as ApiQuery))
+  }
+}
+
+export const router = express.Router()
+
+router.get('/factions', validateQuery('listFactions'), cacheResponses, answer(listFactions))
+router.get('/systems', validateQuery('listSystems'), cacheResponses, answer(listSystems))
+router.get('/stations', validateQuery('listStations'), cacheResponses, answer(listStations))
+router.get('/ticks', validateQuery('listTicks'), cacheResponses, answer(listTicks))

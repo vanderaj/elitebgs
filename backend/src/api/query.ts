@@ -17,10 +17,9 @@
 // Reading the public API's query strings into the plain filters the data modules take.
 // The OpenAPI validator has already checked each parameter's type and format.
 
-import type { Request } from 'express'
 import lodash from 'lodash'
 
-import type { HistoryWindow } from '../../../data/pg.ts'
+import type { HistoryWindow } from '../data/pg.ts'
 
 const WEEK = 604800000
 
@@ -29,17 +28,10 @@ export type Param = string | string[] | undefined
 
 /**
  * A public API query string. Express parses it without nesting, and the OpenAPI validator has
- * checked it before a route runs, so single-valued parameters are strings.
+ * checked it before a route runs, so single-valued parameters are strings. A repeatable
+ * parameter (id, name, ...) may still be a list: read those with optionalList or lowerList.
  */
 export type ApiQuery = Record<string, string | undefined>
-
-/**
- * The request's query string, as the validator left it. A repeatable parameter (id, name, ...)
- * may still be a list: read those with optionalList or lowerList.
- */
-export function apiQuery(req: Request): ApiQuery {
-  return req.query as ApiQuery
-}
 
 /** A parameter given once or repeated, as a list; undefined when absent or empty. */
 export function optionalList(value: Param, transform: (v: string) => string = (v) => v): string[] | undefined {

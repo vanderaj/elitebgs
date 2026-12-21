@@ -14,7 +14,10 @@
  * limitations under the License.
  */
 
+import crypto from 'node:crypto'
+
 import { createClient } from '@redis/client'
+import type { RequestHandler } from 'express'
 
 import { config } from '../../config.ts'
 import { logger } from '../../log.ts'
@@ -144,4 +147,23 @@ export function objCache(): Cache {
 
 export function setObjCache(cache: Cache): void {
   current = cache
+}
+
+/**
+ * Serve a GET from the cache when it is there, and cache each 200 JSON response, keyed by a
+ * SHA-256 of the URL. Errors are never cached, and a cache that is off or down only means a miss.
+ */
+export const cacheResponses: RequestHandler = async (req, res, next) => {
+  const key = crypto.createHash('sha256').update(req.originalUrl).digest('hex')
+  const cached = await objCache().getKey(key)
+  if (cached !== null) {
+    res.status(200).json(JSON.parse(cached))
+    return
+  }
+  const send = res.json
+  res.json = (body: unknown) => {
+    if (res.statusCode === 200) objCache().setKey(key, JSON.stringify(body))
+    return send.call(res, body)
+  }
+  next()
 }

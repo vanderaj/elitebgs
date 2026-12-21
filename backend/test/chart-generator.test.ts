@@ -21,7 +21,7 @@ import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { MAX_RUNNING, MAX_WAITING, svgToPng } from '../src/modules/charts/png.ts'
-import { MAX_SERIES, limitSeries } from '../src/routes/chart_generator.ts'
+import { MAX_SERIES, limitSeries } from '../src/modules/charts/series.ts'
 import { type FixtureRow, type TestContext, startApp, stopApp } from './helpers/app.ts'
 
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')

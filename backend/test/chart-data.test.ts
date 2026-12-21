@@ -23,7 +23,7 @@ import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import * as charts from '../../shared/charts/index.ts'
-import { labelFor } from '../src/routes/chart_generator.ts'
+import { labelFor } from '../src/modules/charts/series.ts'
 import legacy from './fixtures/charts/legacy-series.json' with { type: 'json' }
 import { type FixtureRow, type TestContext, startApp, stopApp } from './helpers/app.ts'
 

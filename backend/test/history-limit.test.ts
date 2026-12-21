@@ -117,6 +117,12 @@ describe('faction history', () => {
         .get('/api/ebgs/v6/systems')
         .query({ name: presence.system_name, factionHistory: true, timeMin: start, timeMax: ctx.now.getTime() })
       expect(bySystem.status).toBe(400)
+      // A chart image of that window gets the same answer, not a 500
+      const chart = await request(ctx.app)
+        .get('/api/chartgenerator/factions/influence')
+        .query({ name: faction.name, timeMin: start, timeMax: ctx.now.getTime(), format: 'svg' })
+      expect(chart.status).toBe(400)
+      expect(chart.body.message).toMatch(/^More than/)
       // A window under the limit is fine
       const short = await request(ctx.app)
         .get('/api/ebgs/v6/factions')
