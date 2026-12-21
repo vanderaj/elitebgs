@@ -19,6 +19,7 @@
 
 import express, { type RequestHandler } from 'express'
 
+import { listExpansionTargets } from '../../../api/expansion.ts'
 import { listFactions } from '../../../api/factions.ts'
 import type { ApiQuery } from '../../../api/query.ts'
 import { listStations } from '../../../api/stations.ts'
@@ -40,3 +41,4 @@ router.get('/factions', validateQuery('listFactions'), cacheResponses, answer(li
 router.get('/systems', validateQuery('listSystems'), cacheResponses, answer(listSystems))
 router.get('/stations', validateQuery('listStations'), cacheResponses, answer(listStations))
 router.get('/ticks', validateQuery('listTicks'), cacheResponses, answer(listTicks))
+router.get('/expansion-targets', validateQuery('listExpansionTargets'), cacheResponses, answer(listExpansionTargets))

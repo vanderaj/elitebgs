@@ -94,6 +94,8 @@ paths:
     $ref: paths/stations.yaml
   /ebgs/v6/ticks:
     $ref: paths/ticks.yaml
+  /ebgs/v6/expansion-targets:
+    $ref: paths/expansion-targets.yaml
   /ingameids/all:
     $ref: paths/ingameids-all.yaml
   /ingameids/{entity}:

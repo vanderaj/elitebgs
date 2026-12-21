@@ -42,6 +42,8 @@
 
       <history-charts :id="systemId" kind="systems" :name="system.name" class="mt-8" />
 
+      <expansion-targets :system-id="systemId" class="mt-8" />
+
       <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
       <p v-if="!system.conflicts?.length">No conflicts in this system.</p>
       <v-row v-else>
@@ -95,6 +97,7 @@ import type { System } from '@/api/client'
 import { fetchSystem } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
+import ExpansionTargets from '@/components/bgs/ExpansionTargets.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import { useEntity } from '@/composables/useEntity'

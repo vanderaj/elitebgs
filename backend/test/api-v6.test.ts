@@ -290,6 +290,88 @@ describe('contains: a name search anywhere in the name (#239)', () => {
   })
 })
 
+describe('GET /api/ebgs/v6/expansion-targets (#109)', () => {
+  const url = '/api/ebgs/v6/expansion-targets'
+  const source = () => first(ctx.fixtures.systems.filter((s) => s.name === 'Wolf 629'))
+  /** The fixture systems the controller of Wolf 629 could expand to, by id, and whether each is extended */
+  const expected = () => {
+    const from = source()
+    const factionId = from.controlling_minor_faction_id as string
+    const present = new Set(
+      ctx.fixtures.faction_presence.filter((p) => p.faction_id === factionId).map((p) => p.system_id as string),
+    )
+    const out = new Map<string, boolean>()
+    for (const s of ctx.fixtures.systems) {
+      if (s._id === from._id || s.x === null || !Number(s.population) || present.has(s._id as string)) continue
+      const axis = Math.max(Math.abs(s.x - from.x), Math.abs(s.y - from.y), Math.abs(s.z - from.z))
+      if (axis <= 30) out.set(s._id as string, axis > 20)
+    }
+    return out
+  }
+
+  it('lists the populated systems in the 30 ly cube the controller is not in, nearest first', async () => {
+    const res = await get(url, { system: 'WOLF 629' })
+    expect(res.status).toBe(200)
+    expect(res.body.system).toEqual({ _id: source()._id, name: 'Wolf 629' })
+    expect(res.body.faction._id).toBe(source().controlling_minor_faction_id)
+    expect([res.body.range, res.body.extendedRange]).toEqual([20, 30])
+    const targets = res.body.targets as { _id: string; distance: number; extended: boolean }[]
+    expect(new Map(targets.map((t) => [t._id, t.extended]))).toEqual(expected())
+    expect(targets.some((t) => t.extended) && targets.some((t) => !t.extended)).toBe(true)
+    const distances = targets.map((t) => t.distance)
+    expect(distances).toEqual([...distances].sort((a, b) => a - b))
+    expect(res.body.likely.extended).toBe(false)
+    expect(res).toMatchSnapshot()
+  })
+
+  it('takes the system and faction by id', async () => {
+    const byName = await get(url, { system: 'Wolf 629' })
+    const byId = await get(url, { systemId: source()._id, factionId: source().controlling_minor_faction_id })
+    expect(byId.body).toEqual(byName.body)
+  })
+
+  describe('after the faction retreated from a target', () => {
+    let retreatId: string | undefined
+    let retreatedFrom: string | undefined
+    beforeAll(async () => {
+      const first20 = (await get(url, { system: 'Wolf 629' })).body.likely as { _id: string }
+      retreatedFrom = first20._id
+      const row = await ctx.db
+        .insertInto('faction_history')
+        .values({
+          faction_id: source().controlling_minor_faction_id,
+          system_id: retreatedFrom as never,
+          updated_at: new Date(pick.timeMin),
+          influence: 0,
+          state: 'none',
+          left: true,
+        })
+        .returning('_id')
+        .executeTakeFirstOrThrow()
+      retreatId = row._id
+    })
+    afterAll(async () => {
+      if (retreatId) await ctx.db.deleteFrom('faction_history').where('_id', '=', retreatId).execute()
+    })
+
+    it('marks it retreated and prefers a target it never left', async () => {
+      const res = await get(url, { system: 'Wolf 629' })
+      const targets = res.body.targets as { _id: string; retreated: boolean; extended: boolean; invasion: boolean }[]
+      expect(targets.find((t) => t._id === retreatedFrom)?.retreated).toBe(true)
+      expect(targets.filter((t) => t.retreated)).toHaveLength(1)
+      const fresh = targets.find((t) => !t.extended && !t.retreated)
+      expect(res.body.likely._id).toBe(fresh ? fresh._id : retreatedFrom)
+    })
+  })
+
+  it('needs a system, and answers 404 for an unknown system or faction', async () => {
+    expect((await get(url, {})).status).toBe(400)
+    expect((await get(url, { system: 'No Such System' })).status).toBe(404)
+    expect((await get(url, { system: 'Wolf 629', faction: 'No Such Faction' })).status).toBe(404)
+    expect((await get(url, { systemId: 'not-an-id' })).status).toBe(400)
+  })
+})
+
 describe('GET /api/ebgs/v6/ticks', () => {
   const url = '/api/ebgs/v6/ticks'
   it('latest tick', async () => {
@@ -423,6 +505,7 @@ describe('API docs', () => {
     expect(operations.sort()).toEqual([
       'getInGameIds',
       'getInGameIdsFor',
+      'listExpansionTargets',
       'listFactions',
       'listStations',
       'listSystems',

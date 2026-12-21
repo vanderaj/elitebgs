@@ -1,5 +1,97 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`GET /api/ebgs/v6/expansion-targets (#109) > lists the populated systems in the 30 ly cube the controller is not in, nearest first 1`] = `
+{
+  "body": {
+    "extendedRange": 30,
+    "faction": {
+      "_id": "6b26f234864ee4e985ee26a7",
+      "name": "The Dark Wheel",
+    },
+    "likely": {
+      "_id": "6b26f234864ee4e985ee26a0",
+      "controlling_minor_faction": "Elite Fleet Republican Consortium",
+      "controlling_minor_faction_id": "6b26f234864ee4e985ee26a3",
+      "distance": 16.83,
+      "extended": false,
+      "factions": 3,
+      "invasion": false,
+      "name": "Veren's Stop",
+      "population": 92071049,
+      "retreated": false,
+    },
+    "range": 20,
+    "system": {
+      "_id": "6b26f235864ee4e985ee26cb",
+      "name": "Wolf 629",
+    },
+    "targets": [
+      {
+        "_id": "6b26f234864ee4e985ee26a0",
+        "controlling_minor_faction": "Elite Fleet Republican Consortium",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee26a3",
+        "distance": 16.83,
+        "extended": false,
+        "factions": 3,
+        "invasion": false,
+        "name": "Veren's Stop",
+        "population": 92071049,
+        "retreated": false,
+      },
+      {
+        "_id": "6b26f235864ee4e985ee26e7",
+        "controlling_minor_faction": "Nobles of Dagr",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee26a1",
+        "distance": 18.41,
+        "extended": false,
+        "factions": 6,
+        "invasion": false,
+        "name": "Core Sys Sector QT-R b4-6",
+        "population": 320097,
+        "retreated": false,
+      },
+      {
+        "_id": "6b26f233864ee4e985ee2670",
+        "controlling_minor_faction": "Mother Gaia",
+        "controlling_minor_faction_id": "6b26f233864ee4e985ee2672",
+        "distance": 21.89,
+        "extended": true,
+        "factions": 6,
+        "invasion": false,
+        "name": "Sol",
+        "population": 18320926115,
+        "retreated": false,
+      },
+      {
+        "_id": "6b26f236864ee4e985ee26f2",
+        "controlling_minor_faction": "Zugen Dynasty",
+        "controlling_minor_faction_id": "6b26f236864ee4e985ee26f5",
+        "distance": 28.59,
+        "extended": true,
+        "factions": 3,
+        "invasion": false,
+        "name": "Core Sys Sector SO-R b4-5",
+        "population": 2506848,
+        "retreated": false,
+      },
+      {
+        "_id": "6b26f238864ee4e985ee2731",
+        "controlling_minor_faction": "New Pilots Initiative",
+        "controlling_minor_faction_id": "6b26f236864ee4e985ee26f0",
+        "distance": 34.69,
+        "extended": true,
+        "factions": 7,
+        "invasion": true,
+        "name": "Wyrd",
+        "population": 27519138,
+        "retreated": false,
+      },
+    ],
+  },
+  "status": 200,
+}
+`;
+
 exports[`GET /api/ebgs/v6/factions > beginsWith 1`] = `
 {
   "body": {

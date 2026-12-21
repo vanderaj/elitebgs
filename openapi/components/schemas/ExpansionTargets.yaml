@@ -1,0 +1,38 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: The systems a faction could expand to from one system.
+additionalProperties: false
+required: [system, faction, range, extendedRange, likely, targets]
+properties:
+  system:
+    type: object
+    description: The system expanded from.
+    additionalProperties: false
+    required: [_id, name]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+  faction:
+    type: object
+    description: The expanding faction.
+    additionalProperties: false
+    required: [_id, name]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+  range:
+    type: integer
+    description: Half the side of the cube searched first, in light years (20).
+  extendedRange:
+    type: integer
+    description: Half the side of the cube searched after a misfire, in light years (30).
+  likely:
+    description: The most likely target, or null when there is none and the expansion would fail.
+    oneOf:
+      - $ref: ./ExpansionTarget.yaml
+      - type: "null"
+  targets:
+    type: array
+    description: Every target within the extended range, nearest first.
+    items: { $ref: ./ExpansionTarget.yaml }

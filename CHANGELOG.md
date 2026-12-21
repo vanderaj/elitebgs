@@ -75,6 +75,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 
 - `/stations` can find the stations a faction controls, by its name or id (upstream #375, [#45](https://github.com/vanderaj/elitebgs/pull/45)).
 - `/factions`, `/systems` and `/stations` take `contains` to find names with the text anywhere in them, ignoring case (upstream #239, [#46](https://github.com/vanderaj/elitebgs/pull/46)).
+- `/expansion-targets` lists where a faction could expand to from a system (20 ly cube, then 30 ly after a misfire) and picks the most likely target (upstream #109, [#47](https://github.com/vanderaj/elitebgs/pull/47)).
 - **v6** at `/api/ebgs/v6`, described by an OpenAPI 3.1 document. Swagger UI is at `/api/ebgs/v6/docs`, and `/api/ebgs/v5` answers `410 Gone` ([#7](https://github.com/vanderaj/elitebgs/pull/7), [#8](https://github.com/vanderaj/elitebgs/pull/8)).
 - Query strings are validated: a bad parameter gets a `400` naming it, instead of a `500` or being ignored ([#7](https://github.com/vanderaj/elitebgs/pull/7)).
 - Many filter bugs are fixed, for example influence and state filters that overwrote each other, and filters that never matched ([#7](https://github.com/vanderaj/elitebgs/pull/7)).
@@ -96,6 +97,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Law & Disorder names: anarchy factions show as Criminal, and the new security levels and station types are named ([#11](https://github.com/vanderaj/elitebgs/pull/11), [#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - The site can be served under a path of a shared domain ([#16](https://github.com/vanderaj/elitebgs/pull/16)).
 - Search boxes find names with the typed text anywhere in them from three characters, so `hive` finds The Hive (upstream #239, [#46](https://github.com/vanderaj/elitebgs/pull/46)).
+- System pages have an Expansion targets panel for the controlling faction (upstream #109, [#47](https://github.com/vanderaj/elitebgs/pull/47)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend
