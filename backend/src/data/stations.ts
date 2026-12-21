@@ -18,7 +18,7 @@
 
 import { sql, type Expression, type ExpressionBuilder, type SqlBool } from 'kysely'
 
-import type { Database, StationId, SystemId } from '@elitebgs/db'
+import type { Database, FactionId, StationId, SystemId } from '@elitebgs/db'
 
 import { db } from '../db.ts'
 import {
@@ -49,6 +49,9 @@ export interface StationFilter {
   allegiances?: string[] | undefined
   governments?: string[] | undefined
   states?: string[] | undefined
+  /** controlling faction names (lower case) */
+  factionNames?: string[] | undefined
+  factionIds?: string[] | undefined
 }
 
 function conditions(filter: StationFilter) {
@@ -71,6 +74,11 @@ function conditions(filter: StationFilter) {
     if (filter.allegiances) and.push(eb('allegiance', 'in', filter.allegiances))
     if (filter.governments) and.push(eb('government', 'in', filter.governments))
     if (filter.states) and.push(eb('state', 'in', filter.states))
+    // The controlling faction: by id, which takes the place of names when both are given
+    if (filter.factionIds) {
+      const ids = validIds<FactionId>(filter.factionIds)
+      and.push(ids.length > 0 ? eb('controlling_minor_faction_id', 'in', ids) : matchNothing)
+    } else if (filter.factionNames) and.push(eb('controlling_minor_faction', 'in', filter.factionNames))
     return eb.and(and)
   }
 }

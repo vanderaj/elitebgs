@@ -6312,6 +6312,436 @@ exports[`GET /api/ebgs/v6/stations > by economy 1`] = `
 }
 `;
 
+exports[`GET /api/ebgs/v6/stations > by faction 1`] = `
+{
+  "body": {
+    "docs": [
+      {
+        "_id": "6b26f23c864ee4e985ee275f",
+        "all_economies": [
+          {
+            "name": "$economy_carrier;",
+            "proportion": 1,
+          },
+        ],
+        "allegiance": "independent",
+        "controlling_minor_faction": "sidewinder syndicate",
+        "controlling_minor_faction_cased": "Sidewinder Syndicate",
+        "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
+        "distance_from_star": 655.42021,
+        "economy": "$economy_carrier;",
+        "government": "$government_democracy;",
+        "market_id": "127000000",
+        "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
+        "name_aliases": [],
+        "name_lower": "$operations_counterattack_megaship_name:#index=1;",
+        "services": [
+          {
+            "name": "dock",
+            "name_lower": "dock",
+          },
+          {
+            "name": "autodock",
+            "name_lower": "autodock",
+          },
+          {
+            "name": "flightcontroller",
+            "name_lower": "flightcontroller",
+          },
+          {
+            "name": "stationoperations",
+            "name_lower": "stationoperations",
+          },
+          {
+            "name": "socialspace",
+            "name_lower": "socialspace",
+          },
+        ],
+        "state": "expansion",
+        "system": "Wolf 1060",
+        "system_id": "6b26f23a864ee4e985ee274c",
+        "system_lower": "wolf 1060",
+        "type": "surfacestation",
+        "updated_at": "2026-12-19T20:55:25.000Z",
+      },
+      {
+        "_id": "6b26f23d864ee4e985ee2773",
+        "all_economies": [
+          {
+            "name": "$economy_refinery;",
+            "proportion": 0.76,
+          },
+          {
+            "name": "$economy_extraction;",
+            "proportion": 0.24,
+          },
+        ],
+        "allegiance": "independent",
+        "controlling_minor_faction": "sidewinder syndicate",
+        "controlling_minor_faction_cased": "Sidewinder Syndicate",
+        "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
+        "distance_from_star": 650.443866,
+        "economy": "$economy_refinery;",
+        "government": "$government_democracy;",
+        "market_id": "3229422592",
+        "name": "Pawelczyk Hangar",
+        "name_aliases": [],
+        "name_lower": "pawelczyk hangar",
+        "services": [
+          {
+            "name": "dock",
+            "name_lower": "dock",
+          },
+          {
+            "name": "autodock",
+            "name_lower": "autodock",
+          },
+          {
+            "name": "commodities",
+            "name_lower": "commodities",
+          },
+          {
+            "name": "contacts",
+            "name_lower": "contacts",
+          },
+          {
+            "name": "exploration",
+            "name_lower": "exploration",
+          },
+          {
+            "name": "missions",
+            "name_lower": "missions",
+          },
+          {
+            "name": "outfitting",
+            "name_lower": "outfitting",
+          },
+          {
+            "name": "crewlounge",
+            "name_lower": "crewlounge",
+          },
+          {
+            "name": "rearm",
+            "name_lower": "rearm",
+          },
+          {
+            "name": "refuel",
+            "name_lower": "refuel",
+          },
+          {
+            "name": "repair",
+            "name_lower": "repair",
+          },
+          {
+            "name": "shipyard",
+            "name_lower": "shipyard",
+          },
+          {
+            "name": "tuning",
+            "name_lower": "tuning",
+          },
+          {
+            "name": "engineer",
+            "name_lower": "engineer",
+          },
+          {
+            "name": "missionsgenerated",
+            "name_lower": "missionsgenerated",
+          },
+          {
+            "name": "flightcontroller",
+            "name_lower": "flightcontroller",
+          },
+          {
+            "name": "stationoperations",
+            "name_lower": "stationoperations",
+          },
+          {
+            "name": "powerplay",
+            "name_lower": "powerplay",
+          },
+          {
+            "name": "searchrescue",
+            "name_lower": "searchrescue",
+          },
+          {
+            "name": "stationMenu",
+            "name_lower": "stationmenu",
+          },
+          {
+            "name": "shop",
+            "name_lower": "shop",
+          },
+          {
+            "name": "livery",
+            "name_lower": "livery",
+          },
+          {
+            "name": "socialspace",
+            "name_lower": "socialspace",
+          },
+          {
+            "name": "bartender",
+            "name_lower": "bartender",
+          },
+          {
+            "name": "vistagenomics",
+            "name_lower": "vistagenomics",
+          },
+          {
+            "name": "pioneersupplies",
+            "name_lower": "pioneersupplies",
+          },
+          {
+            "name": "apexinterstellar",
+            "name_lower": "apexinterstellar",
+          },
+          {
+            "name": "frontlinesolutions",
+            "name_lower": "frontlinesolutions",
+          },
+          {
+            "name": "registeringcolonisation",
+            "name_lower": "registeringcolonisation",
+          },
+        ],
+        "state": "expansion",
+        "system": "Wolf 1060",
+        "system_id": "6b26f23a864ee4e985ee274c",
+        "system_lower": "wolf 1060",
+        "type": "coriolis",
+        "updated_at": "2026-12-19T20:57:58.000Z",
+      },
+    ],
+    "hasNextPage": false,
+    "hasPrevPage": false,
+    "limit": 10,
+    "nextPage": null,
+    "page": 1,
+    "pages": 1,
+    "pagingCounter": 1,
+    "prevPage": null,
+    "total": 2,
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ebgs/v6/stations > by factionId 1`] = `
+{
+  "body": {
+    "docs": [
+      {
+        "_id": "6b26f23c864ee4e985ee275f",
+        "all_economies": [
+          {
+            "name": "$economy_carrier;",
+            "proportion": 1,
+          },
+        ],
+        "allegiance": "independent",
+        "controlling_minor_faction": "sidewinder syndicate",
+        "controlling_minor_faction_cased": "Sidewinder Syndicate",
+        "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
+        "distance_from_star": 655.42021,
+        "economy": "$economy_carrier;",
+        "government": "$government_democracy;",
+        "market_id": "127000000",
+        "name": "$Operations_CounterAttack_Megaship_name:#index=1;",
+        "name_aliases": [],
+        "name_lower": "$operations_counterattack_megaship_name:#index=1;",
+        "services": [
+          {
+            "name": "dock",
+            "name_lower": "dock",
+          },
+          {
+            "name": "autodock",
+            "name_lower": "autodock",
+          },
+          {
+            "name": "flightcontroller",
+            "name_lower": "flightcontroller",
+          },
+          {
+            "name": "stationoperations",
+            "name_lower": "stationoperations",
+          },
+          {
+            "name": "socialspace",
+            "name_lower": "socialspace",
+          },
+        ],
+        "state": "expansion",
+        "system": "Wolf 1060",
+        "system_id": "6b26f23a864ee4e985ee274c",
+        "system_lower": "wolf 1060",
+        "type": "surfacestation",
+        "updated_at": "2026-12-19T20:55:25.000Z",
+      },
+      {
+        "_id": "6b26f23d864ee4e985ee2773",
+        "all_economies": [
+          {
+            "name": "$economy_refinery;",
+            "proportion": 0.76,
+          },
+          {
+            "name": "$economy_extraction;",
+            "proportion": 0.24,
+          },
+        ],
+        "allegiance": "independent",
+        "controlling_minor_faction": "sidewinder syndicate",
+        "controlling_minor_faction_cased": "Sidewinder Syndicate",
+        "controlling_minor_faction_id": "6b26f23a864ee4e985ee2751",
+        "distance_from_star": 650.443866,
+        "economy": "$economy_refinery;",
+        "government": "$government_democracy;",
+        "market_id": "3229422592",
+        "name": "Pawelczyk Hangar",
+        "name_aliases": [],
+        "name_lower": "pawelczyk hangar",
+        "services": [
+          {
+            "name": "dock",
+            "name_lower": "dock",
+          },
+          {
+            "name": "autodock",
+            "name_lower": "autodock",
+          },
+          {
+            "name": "commodities",
+            "name_lower": "commodities",
+          },
+          {
+            "name": "contacts",
+            "name_lower": "contacts",
+          },
+          {
+            "name": "exploration",
+            "name_lower": "exploration",
+          },
+          {
+            "name": "missions",
+            "name_lower": "missions",
+          },
+          {
+            "name": "outfitting",
+            "name_lower": "outfitting",
+          },
+          {
+            "name": "crewlounge",
+            "name_lower": "crewlounge",
+          },
+          {
+            "name": "rearm",
+            "name_lower": "rearm",
+          },
+          {
+            "name": "refuel",
+            "name_lower": "refuel",
+          },
+          {
+            "name": "repair",
+            "name_lower": "repair",
+          },
+          {
+            "name": "shipyard",
+            "name_lower": "shipyard",
+          },
+          {
+            "name": "tuning",
+            "name_lower": "tuning",
+          },
+          {
+            "name": "engineer",
+            "name_lower": "engineer",
+          },
+          {
+            "name": "missionsgenerated",
+            "name_lower": "missionsgenerated",
+          },
+          {
+            "name": "flightcontroller",
+            "name_lower": "flightcontroller",
+          },
+          {
+            "name": "stationoperations",
+            "name_lower": "stationoperations",
+          },
+          {
+            "name": "powerplay",
+            "name_lower": "powerplay",
+          },
+          {
+            "name": "searchrescue",
+            "name_lower": "searchrescue",
+          },
+          {
+            "name": "stationMenu",
+            "name_lower": "stationmenu",
+          },
+          {
+            "name": "shop",
+            "name_lower": "shop",
+          },
+          {
+            "name": "livery",
+            "name_lower": "livery",
+          },
+          {
+            "name": "socialspace",
+            "name_lower": "socialspace",
+          },
+          {
+            "name": "bartender",
+            "name_lower": "bartender",
+          },
+          {
+            "name": "vistagenomics",
+            "name_lower": "vistagenomics",
+          },
+          {
+            "name": "pioneersupplies",
+            "name_lower": "pioneersupplies",
+          },
+          {
+            "name": "apexinterstellar",
+            "name_lower": "apexinterstellar",
+          },
+          {
+            "name": "frontlinesolutions",
+            "name_lower": "frontlinesolutions",
+          },
+          {
+            "name": "registeringcolonisation",
+            "name_lower": "registeringcolonisation",
+          },
+        ],
+        "state": "expansion",
+        "system": "Wolf 1060",
+        "system_id": "6b26f23a864ee4e985ee274c",
+        "system_lower": "wolf 1060",
+        "type": "coriolis",
+        "updated_at": "2026-12-19T20:57:58.000Z",
+      },
+    ],
+    "hasNextPage": false,
+    "hasPrevPage": false,
+    "limit": 10,
+    "nextPage": null,
+    "page": 1,
+    "pages": 1,
+    "pagingCounter": 1,
+    "prevPage": null,
+    "total": 2,
+  },
+  "status": 200,
+}
+`;
+
 exports[`GET /api/ebgs/v6/stations > by government 1`] = `
 {
   "body": {

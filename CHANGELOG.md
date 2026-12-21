@@ -73,6 +73,7 @@ Details of these issues are deliberately left out.
 
 See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 
+- `/stations` can find the stations a faction controls, by its name or id (upstream #375, [#45](https://github.com/vanderaj/elitebgs/pull/45)).
 - **v6** at `/api/ebgs/v6`, described by an OpenAPI 3.1 document. Swagger UI is at `/api/ebgs/v6/docs`, and `/api/ebgs/v5` answers `410 Gone` ([#7](https://github.com/vanderaj/elitebgs/pull/7), [#8](https://github.com/vanderaj/elitebgs/pull/8)).
 - Query strings are validated: a bad parameter gets a `400` naming it, instead of a `500` or being ignored ([#7](https://github.com/vanderaj/elitebgs/pull/7)).
 - Many filter bugs are fixed, for example influence and state filters that overwrote each other, and filters that never matched ([#7](https://github.com/vanderaj/elitebgs/pull/7)).

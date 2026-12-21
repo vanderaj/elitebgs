@@ -818,6 +818,10 @@ export interface operations {
                 allegiance?: string[];
                 /** @description FDev government symbol. */
                 government?: string[];
+                /** @description Stations controlled by this faction (name, ignoring case). Repeat to match any of several. */
+                faction?: string[];
+                /** @description Stations controlled by the faction with this ID. Takes the place of `faction` when both are given. */
+                factionId?: components["schemas"]["ObjectId"][];
                 /** @description The controlling faction's legacy single state. */
                 state?: string[];
                 /** @description Start of the history window, in milliseconds since the Unix epoch. Giving `timeMin` or `timeMax` adds a `history` list to each result. With only one of the two, the window is 7 days from (or up to) that time. History in a window is in time order, oldest first. */
