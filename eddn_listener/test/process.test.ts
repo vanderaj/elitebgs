@@ -154,6 +154,45 @@ describe('the eddn_listener process', () => {
     }
   })
 
+  it('drops and counts messages when its queue is full, and reports it', async () => {
+    const frame = deflateSync(JSON.stringify(freshJump().envelope))
+    let healthUrl: string | undefined
+    let publishing: NodeJS.Timeout | undefined
+    let queue: { done: number; dropped: number } | undefined
+    // One at a time and no waiting room: a burst can't all be taken
+    const result = await runService({ EDDN_CONCURRENCY: '1', EDDN_QUEUE_LIMIT: '0' }, (output, stop) => {
+      const port = /Listening on http:\/\/127\.0\.0\.1:(\d+)/.exec(output)?.[1]
+      if (port && !healthUrl && output.includes('started')) {
+        healthUrl = `http://127.0.0.1:${port}/health`
+        publishing = setInterval(() => {
+          for (let i = 0; i < 50; i++) void publisher.send(frame)
+          void fetch(healthUrl ?? '')
+            .then((res) => res.json() as Promise<{ queue?: { done: number; dropped: number } }>)
+            .then((health) => {
+              if (health.queue && health.queue.dropped > 0 && publishing) {
+                queue = health.queue
+                clearInterval(publishing)
+                publishing = undefined
+                stop()
+              }
+            })
+            .catch(() => undefined)
+        }, 100)
+      }
+    })
+    clearInterval(publishing)
+    expect(queue?.dropped).toBeGreaterThan(0)
+    expect(result.output).toContain('EDDN queue full: dropping messages until it has room')
+    expect(result.code).toBe(0)
+  })
+
+  it('refuses to start with more concurrent messages than database connections', async () => {
+    const result = await runService({ EDDN_CONCURRENCY: '10', ELITEBGS_SKIP_DOTENV: 'true' })
+    expect(result.output).toContain('EDDN_CONCURRENCY')
+    expect(result.output).toContain('must be less than POSTGRES_MAX_CONNECTIONS (10)')
+    expect(result.code).toBe(1)
+  })
+
   it('exits 1 without subscribing when PostgreSQL is unreachable', async () => {
     // Nothing listens on port 1
     const result = await runService({ POSTGRES_URL: 'postgres://127.0.0.1:1/elite_bgs', ELITEBGS_SKIP_DOTENV: 'true' })

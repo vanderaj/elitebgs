@@ -20,7 +20,7 @@ import { inflateSync } from 'node:zlib'
 
 import { Subscriber } from 'zeromq'
 
-import { InFlight } from '@elitebgs/service'
+import { WorkQueue, type WorkQueueStats } from '@elitebgs/service'
 
 import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
@@ -50,8 +50,38 @@ export const status: ListenerStatus = {
 const journal = new Journal()
 let socket: Subscriber | undefined
 let watchdog: NodeJS.Timeout | undefined
-/** Messages being processed, so a shutdown can let them finish. */
-const processing = new InFlight()
+
+/**
+ * Messages waiting for or being processed. Bounded: during a burst, or while the database is
+ * slow, messages beyond the limit are dropped and counted rather than piling up in memory.
+ */
+const queue = new WorkQueue({
+  concurrency: config.eddn.concurrency,
+  limit: config.eddn.queueLimit,
+  onError: (err) => {
+    reportError(err)
+  },
+})
+
+/** The queue's counts, for /health */
+export function queueStats(): WorkQueueStats {
+  return queue.stats
+}
+
+// A full queue drops messages until it has room: log the start and end of each spell, not
+// every message.
+let droppedBefore: number | null = null
+function enqueue(task: () => Promise<unknown>): void {
+  const accepted = queue.push(task)
+  const { dropped } = queue.stats
+  if (!accepted && droppedBefore === null) {
+    droppedBefore = dropped - 1
+    logger.warn(queue.stats, 'EDDN queue full: dropping messages until it has room')
+  } else if (accepted && droppedBefore !== null) {
+    logger.info({ ...queue.stats, droppedNow: dropped - droppedBefore }, 'EDDN queue has room again')
+    droppedBefore = null
+  }
+}
 
 function connectToEDDN(): void {
   const sock = new Subscriber()
@@ -92,10 +122,7 @@ function handle(frame: Buffer): void {
     JOURNAL_SCHEMAS.includes(envelope.$schemaRef)
   ) {
     const { message, header } = envelope as { message?: unknown; header?: unknown }
-    // Not awaited: messages are processed concurrently, as they always have been.
-    processing.run(journal.trackSystem(message, header)).catch((err: unknown) => {
-      reportError(err)
-    })
+    enqueue(() => journal.trackSystem(message, header))
   }
 }
 
@@ -113,9 +140,9 @@ export function start(): void {
   }, 10000).unref()
 }
 
-/** Unsubscribe from EDDN, then wait for the messages already received to be processed. */
+/** Unsubscribe from EDDN, then wait for the messages already queued to be processed. */
 export async function stop(): Promise<void> {
   clearInterval(watchdog)
   socket?.close()
-  await processing.drained()
+  await queue.drained()
 }

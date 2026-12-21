@@ -35,18 +35,31 @@ const env = loadConfig({
         .string()
         .regex(/^tcp:\/\/[^\s/]+:\d+$/, { error: 'must be tcp://host:port' })
         .default('tcp://eddn.edcd.io:9500'),
+      // Messages processed at once: each holds a database connection, so keep it below the pool
+      EDDN_CONCURRENCY: z.coerce.number().int().min(1).default(8),
+      // Messages that may wait for a free slot; more are dropped and counted (EDDN repeats itself)
+      EDDN_QUEUE_LIMIT: z.coerce.number().int().min(0).default(500),
       ...postgresEnv,
       ...bugsnagEnv,
       ...logEnv,
     })
     .superRefine((values, ctx) => {
       requireWhen(values, ctx, 'BUGSNAG_ENABLED', 'BUGSNAG_API_KEY')
+      // Leave the pool (default 10) a connection for /health and the configs row
+      const pool = values.POSTGRES_MAX_CONNECTIONS ?? 10
+      if (values.EDDN_CONCURRENCY >= pool) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['EDDN_CONCURRENCY'],
+          message: `must be less than POSTGRES_MAX_CONNECTIONS (${String(pool)})`,
+        })
+      }
     }),
 })
 
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },
-  eddn: { relay: env.EDDN_RELAY },
+  eddn: { relay: env.EDDN_RELAY, concurrency: env.EDDN_CONCURRENCY, queueLimit: env.EDDN_QUEUE_LIMIT },
   database: databaseSettings(env, 'elitebgs-eddn-listener'),
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
   log: { level: env.LOG_LEVEL },

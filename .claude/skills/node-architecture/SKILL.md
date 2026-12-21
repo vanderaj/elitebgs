@@ -23,6 +23,7 @@ Phase 3 of the modernisation is architecture work. **Start phase 3 here**: read 
 - **Writes are transactions** (`inTransaction`, retried on insert races and deadlocks), and every query in a data module goes through `queryRunner` so it joins the current one.
 - **Two kinds of error** (decided 2026-12-21): operational errors are `OperationalError` subclasses from `@elitebgs/service` (`BadRequestError`, `NotFoundError`, `UnavailableError`), answered with their `status` and logged; the listener's `MessageRejected` is a counted outcome, not an error. Anything else is a programmer error: don't catch it locally; the lifecycle's `uncaughtException`/`unhandledRejection` handlers log, report and exit 1 so systemd restarts a clean process.
 - **Structured logs with pino** (decided 2026-12-21): each service's `src/log.ts` `logger`, JSON lines with `level`, `service`, `version` and context fields (pass objects: `logger.info({ tick }, 'New tick')`, errors as `{ err }`). Add a redaction path in `redactPaths` for anything secret or personal before logging it. No `console` in services.
+- **Bounded work in the EDDN listener** (decided 2026-12-21: drop and count): a `WorkQueue` runs `EDDN_CONCURRENCY` messages at once (kept below the pool size, checked at start-up) with up to `EDDN_QUEUE_LIMIT` waiting; more are dropped, counted in `/health` and logged once per spell. Shutdown drains the queue.
 - **Every service has `GET /health`** on localhost, used by `deploy.sh` and `healthcheck.sh`.
 - **CPU-heavy work leaves the event loop:** chart PNG conversion runs in a child process.
 - **Logs go to stdout** and so to journald; no log files.
@@ -47,7 +48,6 @@ Checked 2026-12-21 against master; confirm each before acting.
 - **`eddn_listener/src/journal.ts`** is about 870 lines covering systems, factions, conflicts and stations: split it by component.
 - **Branded ids:** see the `typescript` skill. Decide here, since it touches every data module.
 - **Redis:** optional and off by default (decided 2026-12-21: it stays optional).
-- **Unbounded listener concurrency:** each EDDN message starts a transaction without waiting, against a pool of 10; nothing bounds or reports a backlog.
 - **API caching repeated per route,** and the **chart generator fetches its own API** over the local socket (spending the caller's rate limit).
 
 The full list, with the proposed decisions and PR order, is in `docs/design/architecture.md`.
