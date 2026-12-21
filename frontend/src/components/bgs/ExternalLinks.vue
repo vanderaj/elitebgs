@@ -17,10 +17,10 @@
 <!-- "Elsewhere": the same system or station on other community sites, opened in a new tab. -->
 <template>
   <p v-if="links.length" class="mt-4">
-    <span class="text-medium-emphasis">Elsewhere:</span>
+    <span class="text-medium-emphasis me-1">Elsewhere:</span>
     <template v-for="(link, i) in links" :key="link.site">
       <template v-if="i > 0">, </template>
-      <a :href="link.href" target="_blank" rel="noopener noreferrer"
+      <a class="external-link" :href="link.href" target="_blank" rel="noopener noreferrer"
         >{{ name }} on {{ link.site }}<span class="d-sr-only"> (opens in a new tab)</span></a
       >
     </template>
@@ -32,3 +32,10 @@ import type { ExternalLink } from '@/utils/external'
 
 defineProps<{ links: ExternalLink[]; name: string }>()
 </script>
+
+<style scoped>
+.external-link {
+  color: rgb(var(--v-theme-secondary));
+  text-decoration: underline;
+}
+</style>
