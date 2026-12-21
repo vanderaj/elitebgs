@@ -19,7 +19,7 @@ Debug ports (Node inspector, dev mode only): backend 9129, eddn_listener 9329, t
 
 - Git and a GitHub account
 - Node.js 26: the repository pins its major in `.node-version`. With fnm and `--use-on-cd`, the right version is picked up when you `cd` into the repository; `fnm install` fetches it.
-- A container runtime for PostgreSQL and Redis: Docker (on WSL, turn on WSL integration for your distro in Docker Desktop) or Podman with `podman-compose`
+- A container runtime for PostgreSQL (and Redis, if you want the optional cache): Docker (on WSL, turn on WSL integration for your distro in Docker Desktop) or Podman with `podman-compose`
 - A Discord application for login (see [Discord login](#discord-login))
 - Optional: a Bugsnag account for crash reporting, and a Discord server for `guild_bot` notifications
 
@@ -53,7 +53,7 @@ chmod 600 .env
 
 Then edit `.env`. Every variable is described in [`.env.example`](.env.example). At minimum:
 
-- Replace every `change-me-*` value with a random one (`openssl rand -hex 24`). Use the same value for `POSTGRES_APP_PASSWORD` and `POSTGRES_PASSWORD`, and put the Redis password in `REDIS_URL` too.
+- Replace every `change-me-*` value with a random one (`openssl rand -hex 24`). Use the same value for `POSTGRES_APP_PASSWORD` and `POSTGRES_PASSWORD`, and if you use Redis, put its password in `REDIS_URL` too.
 - Set `SESSION_SECRET` (at least 32 characters). Changing it later logs everyone out.
 - Set `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` (see below).
 
@@ -69,16 +69,16 @@ Never commit `.env`. Variables starting with `VUE_APP_` are built into the publi
 
 Production setup, making the first administrator, and the optional `guild_bot` are in [docs/ops/discord-auth.md](docs/ops/discord-auth.md).
 
-## Start PostgreSQL and Redis
+## Start PostgreSQL
 
 ```console
 docker compose -f dev/compose.yaml --env-file .env up -d --wait
 npm run db:migrate
 ```
 
-This starts PostgreSQL 19 and Redis 8, listening only on `127.0.0.1`. On first start it creates the `elite_bgs` database and an application role (`POSTGRES_APP_USER`) that owns it. `npm run db:migrate` then creates the tables and the default `configs` row described below; run it again whenever you pull new migrations (`npm run db:status` lists pending ones, and the services refuse to start until they are applied). If port 5432 is already taken, for example by a PostgreSQL installed on Windows, set `POSTGRES_PORT` in `.env` and use that port in `POSTGRES_URL`.
+This starts PostgreSQL 19, listening only on `127.0.0.1`. On first start it creates the `elite_bgs` database and an application role (`POSTGRES_APP_USER`) that owns it. `npm run db:migrate` then creates the tables and the default `configs` row described below; run it again whenever you pull new migrations (`npm run db:status` lists pending ones, and the services refuse to start until they are applied). If port 5432 is already taken, for example by a PostgreSQL installed on Windows, set `POSTGRES_PORT` in `.env` and use that port in `POSTGRES_URL`.
 
-Stop them with `docker compose -f dev/compose.yaml down`. Add `-v` to delete the data as well.
+Stop the containers with `docker compose -f dev/compose.yaml down` (add `--profile redis` if you started Redis: `down` leaves services of profiles you don't name running). Add `-v` to delete the data as well.
 
 To look at the data: `docker compose -f dev/compose.yaml --env-file .env exec postgres sh -c 'psql -U "$POSTGRES_USER" elite_bgs'`.
 
@@ -158,7 +158,13 @@ Lint everything with `npm run lint` from the root, or one package with `npm run 
 
 ### Redis caching
 
-Set `REDIS_ENABLED=true` and `REDIS_URL` in `.env`. `REDIS_CACHE_TTL` is the cache lifetime in seconds.
+The backend can cache API responses in Redis. It is off by default: the API answers its filtered queries in well under a second without it. To try it, start Redis 8 with the compose stack and turn it on in `.env`:
+
+```console
+docker compose -f dev/compose.yaml --env-file .env --profile redis up -d --wait
+```
+
+Then set `REDIS_ENABLED=true` (with `REDIS_URL`); `REDIS_CACHE_TTL` is the cache lifetime in seconds. The backend's cache tests use this Redis when `.env` names one; without it they test only the cache being unavailable. If Redis goes down while the backend runs, requests carry on uncached.
 
 ### Admin notifications with `guild_bot`
 

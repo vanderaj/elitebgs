@@ -15,7 +15,7 @@
  */
 
 // The settings row (configs): the EDDN software filters the listener applies and the Discord
-// ids guild_bot uses. Migration 0002 creates it; it is edited in place (docs/ops/install.md).
+// ids guild_bot uses. Migration 0002 creates it; it is edited in place (CONTRIBUTING.md, "The configs row").
 
 import type { Kysely } from 'kysely'
 

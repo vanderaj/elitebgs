@@ -9,7 +9,7 @@ description: Write and run Elite BGS tests (characterization tests that pin curr
 
 - **Vitest** for backend and service tests (and the frontend unit tests after the Vite move).
 - **supertest** against the Express `app` (export the app without calling `listen`).
-- **Real PostgreSQL and Redis** in containers (`dev-stack` compose, also in CI), not an in-memory stand-in, so behaviour matches the production server version. Each package recreates its own schema (`freshSchema` from `@elitebgs/db/testing`, e.g. `test_backend`) with all migrations applied, and loads the table fixtures in `test/fixtures/db`.
+- **Real PostgreSQL** in a container (`dev-stack` compose, also in CI; Redis too for the backend's cache tests, which skip the live part when `.env` leaves `REDIS_ENABLED` off), not an in-memory stand-in, so behaviour matches the production server version. Each package recreates its own schema (`freshSchema` from `@elitebgs/db/testing`, e.g. `test_backend`) with all migrations applied, and loads the table fixtures in `test/fixtures/db`.
 - **Playwright** for e2e. It replaces the Cypress stub in `frontend/tests/e2e`.
 - Fixtures: realistic systems, factions, stations, history and ticks in `test/fixtures/`. Build them by trimming real API responses and journal events, not by inventing shapes.
 

@@ -110,7 +110,7 @@ router.get('/', cors(), async (req, res, next) => {
       ['history', 'faction_history'],
     )
 
-    // Store the result in redis
+    // Store the result in the cache (Redis, when it is on)
     objCache().setKey(urlHash, JSON.stringify(result))
 
     res.status(200).json(result)

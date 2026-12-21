@@ -57,7 +57,7 @@ router.get('/', cors(), async (req, res, next) => {
     }
     const result = await findStationsPage(filter, { history: historyWindow(q), page: pageOf(q) })
 
-    // Store the result in redis
+    // Store the result in the cache (Redis, when it is on)
     objCache().setKey(urlHash, JSON.stringify(result))
 
     res.status(200).json(result)

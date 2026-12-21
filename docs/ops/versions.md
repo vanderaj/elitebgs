@@ -7,7 +7,7 @@ Checked 2026-12-21. Update this file when a version moves.
 | --- | --- | --- | --- |
 | Node.js | 26 (current LTS) | `.node-version` at the repository root (fnm locally, `node-version-file` in CI) | NodeSource or the official tarball, pinned to 26 (Debian's package lags) |
 | PostgreSQL | 19 (17 or later works) | `postgres:19` in `dev/compose.yaml` | Debian 13's own `postgresql` package (17), or 19 from the PostgreSQL project's apt repo (`apt.postgresql.org`, `trixie-pgdg`) |
-| Redis | 8.x (8.12 when checked) | `redis:8` in `dev/compose.yaml` | Redis's own apt repo, or Debian's package if it is 8.x. Valkey 8+ also works with `@redis/client` but isn't tested |
+| Redis (optional cache) | 8.x (8.12 when checked) | `redis:8` in `dev/compose.yaml` (`--profile redis`) | Redis's own apt repo, or Debian's package if it is 8.x. Valkey 8+ also works with `@redis/client` but isn't tested |
 | MongoDB | only to move an old site: 9.0 or whatever the old site runs | `mongo:9.0` in `dev/compose.yaml`, profile `migrate`, for the migration tool's tests | not needed; see [migrate-from-mongodb.md](migrate-from-mongodb.md) |
 
 PostgreSQL 14 is the oldest that could run the schema (it uses SQL-standard function bodies), but only 17 and 19 are tested. Nothing in Elite BGS needs an extension.
