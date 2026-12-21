@@ -1,7 +1,10 @@
-# Local MongoDB and Redis for Elite BGS development.
+# Local PostgreSQL and Redis for Elite BGS development.
 #
 #   docker compose -f dev/compose.yaml --env-file .env up -d
 #   (or: podman-compose -f dev/compose.yaml --env-file .env up -d)
+#
+# MongoDB is only for testing the MongoDB -> PostgreSQL migration tool
+# (tools/mongo-to-postgres): it starts with --profile migrate.
 #
 # Ports are bound to 127.0.0.1 only. WSL2 can otherwise forward them to your LAN.
 # Pin these to the same major versions as production.
@@ -9,39 +12,45 @@
 name: elitebgs
 
 services:
-  mongo:
-    image: docker.io/library/mongo:9.0
+  postgres:
+    image: docker.io/library/postgres:19
     restart: unless-stopped
-    # Single-node replica set: the listener writes in transactions, which need one.
-    # A replica set with auth needs a keyfile; a throwaway one is generated per start.
-    entrypoint: ['bash', '-c']
-    command:
-      - >-
-        openssl rand -base64 756 > /tmp/keyfile && chmod 400 /tmp/keyfile && chown mongodb:mongodb /tmp/keyfile &&
-        exec docker-entrypoint.sh mongod --replSet rs0 --keyFile /tmp/keyfile --bind_ip_all
+    ports:
+      # POSTGRES_PORT if 5432 is taken (e.g. by a PostgreSQL installed on Windows)
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    environment:
+      POSTGRES_USER: ${POSTGRES_ROOT_USER:?set POSTGRES_ROOT_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_ROOT_PASSWORD:?set POSTGRES_ROOT_PASSWORD in .env}
+      POSTGRES_DB: elite_bgs
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:?set POSTGRES_APP_USER in .env}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?set POSTGRES_APP_PASSWORD in .env}
+    volumes:
+      # The image's data directory moved with PostgreSQL 18: mount its parent
+      - postgres-data:/var/lib/postgresql
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d elite_bgs']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  mongo:
+    # Only for the migration tool's tests (--profile migrate): a throwaway MongoDB to copy
+    # from, without authentication and reachable from this machine only. Never put real
+    # data in it.
+    image: docker.io/library/mongo:9.0
+    profiles: [migrate]
     ports:
       - '127.0.0.1:27017:27017'
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?set MONGO_ROOT_USER in .env}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in .env}
-      MONGO_INITDB_DATABASE: elite_bgs
-      MONGO_APP_USER: ${MONGO_APP_USER:?set MONGO_APP_USER in .env}
-      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD in .env}
-    volumes:
-      - mongo-data:/data/db
-      - ./mongo-init:/docker-entrypoint-initdb.d:ro
+    tmpfs:
+      - /data/db
     healthcheck:
-      # Initiates the replica set on first start, then just reports its status.
-      test:
-        - CMD-SHELL
-        - >-
-          mongosh --quiet -u "$$MONGO_INITDB_ROOT_USERNAME" -p "$$MONGO_INITDB_ROOT_PASSWORD" --eval
-          "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }"
-          | grep -q 1
-      interval: 10s
-      timeout: 10s
-      retries: 10
-      start_period: 20s
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand({ ping: 1 }).ok']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
 
   redis:
     image: docker.io/library/redis:8
@@ -58,4 +67,4 @@ services:
       REDIS_PASSWORD: ${REDIS_PASSWORD}
 
 volumes:
-  mongo-data:
+  postgres-data:
