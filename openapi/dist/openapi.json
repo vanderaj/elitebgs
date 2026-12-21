@@ -1257,7 +1257,6 @@
         "type": "object",
         "required": [
           "_id",
-          "__v",
           "name",
           "name_lower",
           "government",
@@ -1267,9 +1266,6 @@
         "properties": {
           "_id": {
             "$ref": "#/components/schemas/ObjectId"
-          },
-          "__v": {
-            "$ref": "#/components/schemas/Version"
           },
           "name": {
             "type": "string",
@@ -1309,7 +1305,6 @@
         "description": "One snapshot of a faction in a system, recorded when the data changed.",
         "required": [
           "_id",
-          "__v",
           "updated_at",
           "updated_by",
           "state",
@@ -1323,9 +1318,6 @@
         "properties": {
           "_id": {
             "$ref": "#/components/schemas/ObjectId"
-          },
-          "__v": {
-            "$ref": "#/components/schemas/Version"
           },
           "updated_at": {
             "$ref": "#/components/schemas/DateTime"
@@ -1628,7 +1620,7 @@
         }
       },
       "NullableObjectId": {
-        "description": "A MongoDB ObjectId, or null when Elite BGS has no record of the referenced item.",
+        "description": "A record id, or null when Elite BGS has no record of the referenced item.",
         "oneOf": [
           {
             "$ref": "#/components/schemas/ObjectId"
@@ -1640,7 +1632,7 @@
       },
       "ObjectId": {
         "type": "string",
-        "description": "A MongoDB ObjectId, as 24 hexadecimal characters.",
+        "description": "A record id: 24 hexadecimal characters, the first 8 being the time the record was created (seconds since 1970). Ids are case-insensitive; responses use lower case.",
         "pattern": "^[0-9a-fA-F]{24}$",
         "examples": [
           "6b26f232864ee4e985ee265a"
@@ -1733,7 +1725,6 @@
         "additionalProperties": false,
         "required": [
           "_id",
-          "__v",
           "updated_at",
           "updated_by",
           "type",
@@ -1748,9 +1739,6 @@
         "properties": {
           "_id": {
             "$ref": "#/components/schemas/ObjectId"
-          },
-          "__v": {
-            "$ref": "#/components/schemas/Version"
           },
           "updated_at": {
             "$ref": "#/components/schemas/DateTime"
@@ -1808,7 +1796,6 @@
         "additionalProperties": false,
         "required": [
           "_id",
-          "__v",
           "name",
           "name_lower",
           "name_aliases",
@@ -1832,9 +1819,6 @@
         "properties": {
           "_id": {
             "$ref": "#/components/schemas/ObjectId"
-          },
-          "__v": {
-            "$ref": "#/components/schemas/Version"
           },
           "name": {
             "type": "string",
@@ -2042,7 +2026,6 @@
         "additionalProperties": false,
         "required": [
           "_id",
-          "__v",
           "updated_at",
           "updated_by",
           "population",
@@ -2059,9 +2042,6 @@
         "properties": {
           "_id": {
             "$ref": "#/components/schemas/ObjectId"
-          },
-          "__v": {
-            "$ref": "#/components/schemas/Version"
           },
           "updated_at": {
             "$ref": "#/components/schemas/DateTime"
@@ -2146,7 +2126,6 @@
         "additionalProperties": false,
         "required": [
           "_id",
-          "__v",
           "name",
           "name_lower",
           "name_aliases",
@@ -2169,9 +2148,6 @@
         "properties": {
           "_id": {
             "$ref": "#/components/schemas/ObjectId"
-          },
-          "__v": {
-            "$ref": "#/components/schemas/Version"
           },
           "name": {
             "type": "string",
@@ -2332,10 +2308,6 @@
             "description": "Trend reported by the game (positive, zero or negative). Frontier no longer varies it, so it is usually 0."
           }
         }
-      },
-      "Version": {
-        "type": "integer",
-        "description": "Internal document version (Mongoose `__v`). Ignore it."
       }
     },
     "parameters": {

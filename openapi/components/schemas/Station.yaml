@@ -2,10 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 type: object
 additionalProperties: false
-required: [_id, __v, name, name_lower, name_aliases, market_id, type, system, system_lower, system_id, government, economy, all_economies, allegiance, state, distance_from_star, controlling_minor_faction, controlling_minor_faction_cased, controlling_minor_faction_id, services, updated_at]
+required: [_id, name, name_lower, name_aliases, market_id, type, system, system_lower, system_id, government, economy, all_economies, allegiance, state, distance_from_star, controlling_minor_faction, controlling_minor_faction_cased, controlling_minor_faction_id, services, updated_at]
 properties:
   _id: { $ref: ./ObjectId.yaml }
-  __v: { $ref: ./Version.yaml }
   name: { type: string, examples: [Jaques Station] }
   name_lower: { type: string }
   name_aliases: { type: array, items: { $ref: ./NameAlias.yaml } }

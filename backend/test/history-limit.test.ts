@@ -14,31 +14,35 @@
  * limitations under the License.
  */
 
-// History limits for factions and systems: entries recorded before the migration
-// 20261221-faction-history-left still carry a `systems` list, which the API must never
-// return, and a history list over MAX_HISTORY entries gets a 400 instead of a 500.
+// Faction history through the API: entries written when a faction leaves a system come
+// back with `left: true`, and a history list over MAX_HISTORY entries gets a 400 instead
+// of a 500.
 
-import type { mongo } from 'mongoose'
+import type { Insertable } from 'kysely'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
+import type { Database } from '@elitebgs/db'
+
 import { MAX_HISTORY } from '../src/modules/utilities/history_limit.ts'
-import { type TestContext, first, startApp, stopApp } from './helpers/app.ts'
+import { type TestContext, startApp, stopApp } from './helpers/app.ts'
 
 let ctx: TestContext
-let faction: mongo.WithId<mongo.Document>
-let presence: mongo.Document
-let history: mongo.Collection
+let faction: { _id: string; name: string }
+let presence: { system_id: string; system_name: string | null; system_name_lower: string | null }
 
 beforeAll(async () => {
   ctx = await startApp()
   vi.useFakeTimers({ toFake: ['Date'], now: ctx.now })
-  const db = ctx.db
-  history = db.collection('ebgshistoryfactionv5')
-  const found = await db.collection('ebgsfactionv5').findOne({ 'faction_presence.0': { $exists: true } })
-  if (!found) throw new Error('No faction with a presence in the fixtures')
-  faction = found
-  presence = first(found.faction_presence as mongo.Document[])
+  const found = await ctx.db
+    .selectFrom('faction_presence as p')
+    .innerJoin('factions as f', 'f._id', 'p.faction_id')
+    .select(['f._id', 'f.name', 'p.system_id', 'p.system_name', 'p.system_name_lower'])
+    .orderBy('p.position')
+    .limit(1)
+    .executeTakeFirstOrThrow()
+  faction = { _id: found._id, name: found.name }
+  presence = { system_id: found.system_id, system_name: found.system_name, system_name_lower: found.system_name_lower }
 })
 
 afterAll(async () => {
@@ -46,70 +50,67 @@ afterAll(async () => {
   await stopApp()
 })
 
-const entry = (time: number, extra: mongo.Document = {}) => ({
+const entry = (time: number, extra: Partial<Insertable<Database['faction_history']>> = {}) => ({
   faction_id: faction._id,
-  faction_name: faction.name,
-  faction_name_lower: faction.name_lower,
+  system_id: presence.system_id,
   system: presence.system_name,
   system_lower: presence.system_name_lower,
-  system_id: presence.system_id,
   updated_at: new Date(time),
-  updated_by: 'EDDN',
+  updated_by: 'Test',
   state: 'none',
   influence: 0.1,
   happiness: '',
-  active_states: [],
-  pending_states: [],
-  recovering_states: [],
-  conflicts: [],
-  __v: 0,
   ...extra,
 })
 
 const day = 24 * 60 * 60 * 1000
 
 describe('faction history', () => {
-  it('never returns the systems lists of an unmigrated database', async () => {
+  it('returns the entry written when a faction left a system', async () => {
     const time = ctx.now.getTime() - day
-    const { insertedId } = await history.insertOne(
-      entry(time, { systems: [{ name: 'Somewhere', name_lower: 'somewhere' }] }),
-    )
+    const { _id } = await ctx.db
+      .insertInto('faction_history')
+      .values(entry(time, { influence: 0, left: true }))
+      .returning('_id')
+      .executeTakeFirstOrThrow()
     try {
       const window = { timeMin: time - day, timeMax: ctx.now.getTime() }
       const responses = [
         await request(ctx.app)
           .get('/api/ebgs/v6/factions')
           .query({ name: faction.name, ...window }),
-        await request(ctx.app).get('/api/ebgs/v6/factions').query({ name: faction.name, count: 5 }),
         await request(ctx.app)
           .get('/api/ebgs/v6/systems')
           .query({ name: presence.system_name, factionHistory: true, ...window }),
-        await request(ctx.app)
-          .get('/api/ebgs/v6/systems')
-          .query({ name: presence.system_name, factionHistory: true, count: 5 }),
       ]
       for (const res of responses) {
         expect(res.status).toBe(200)
         const lists = [...(res.body.docs[0].history ?? []), ...(res.body.docs[0].faction_history ?? [])]
-        expect(lists.some((e) => e._id === String(insertedId))).toBe(true)
-        expect(JSON.stringify(res.body)).not.toContain('"systems":[')
+        expect(lists.find((e: { _id: string }) => e._id === _id)).toMatchObject({ left: true, influence: 0 })
+        // Entries recorded while present carry no `left` field
+        expect(lists.filter((e: { left?: boolean }) => e.left === undefined).length).toBeGreaterThan(0)
       }
     } finally {
-      await history.deleteOne({ _id: insertedId })
+      await ctx.db.deleteFrom('faction_history').where('_id', '=', _id).execute()
     }
   })
 
   it(`answers 400 for more than ${String(MAX_HISTORY)} entries in one list`, async () => {
     const start = ctx.now.getTime() - 5 * day
-    const entries = Array.from({ length: MAX_HISTORY + 1 }, (_, i) => entry(start + i * 1000, { many: true }))
-    await history.insertMany(entries)
+    const entries = Array.from({ length: MAX_HISTORY + 1 }, (_, i) => entry(start + i * 1000, { updated_by: 'many' }))
+    for (let i = 0; i < entries.length; i += 1000) {
+      await ctx.db
+        .insertInto('faction_history')
+        .values(entries.slice(i, i + 1000))
+        .execute()
+    }
     try {
       const res = await request(ctx.app)
         .get('/api/ebgs/v6/factions')
         .query({ name: faction.name, timeMin: start, timeMax: ctx.now.getTime() })
       expect(res.status).toBe(400)
       expect(res.body.message).toBe(
-        `More than ${String(MAX_HISTORY)} history entries for ${String(faction.name)}: use a shorter time window (timeMin, timeMax)`,
+        `More than ${String(MAX_HISTORY)} history entries for ${faction.name}: use a shorter time window (timeMin, timeMax)`,
       )
       // The same window from the system's side
       const bySystem = await request(ctx.app)
@@ -122,7 +123,7 @@ describe('faction history', () => {
         .query({ name: faction.name, timeMin: start, timeMax: start + 60 * 1000 })
       expect(short.status).toBe(200)
     } finally {
-      await history.deleteMany({ many: true })
+      await ctx.db.deleteFrom('faction_history').where('updated_by', '=', 'many').execute()
     }
   })
 })

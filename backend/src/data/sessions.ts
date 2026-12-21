@@ -14,40 +14,39 @@
  * limitations under the License.
  */
 
-// Login sessions (stored by connect-mongo) and the database's health.
+// Login sessions (stored by connect-pg-simple in the sessions table) and the database's health.
 
-import lodash from 'lodash'
-import mongoose from 'mongoose'
+import connectPgSimple from 'connect-pg-simple'
+import session from 'express-session'
+import { sql, type SqlBool } from 'kysely'
+
+import { databaseIsUp as poolIsUp } from '@elitebgs/db'
+
+import { db, pool } from '../db.ts'
+
+/** The session store: the backend's own connection pool, and the table the migrations create. */
+export function createSessionStore(): session.Store {
+  const PgStore = connectPgSimple(session)
+  return new PgStore({
+    pool,
+    tableName: 'sessions',
+    createTableIfMissing: false,
+    // Expired sessions are deleted every 15 minutes
+    pruneSessionInterval: 15 * 60,
+  })
+}
 
 /** End every session signed in as this Discord user, on every device. */
 export async function endSessionsOf(discordId: string): Promise<void> {
-  // A session's data is a JSON string with passport.user set to the Discord id
-  const id = JSON.stringify(discordId)
-  await mongoose.connection
-    .collection('sessions')
-    .deleteMany({ session: { $regex: `"passport":\\{"user":${lodash.escapeRegExp(id)}\\}` } })
+  // passport stores the Discord id as passport.user in the session's data
+  // (the expression matches the sessions_user index)
+  await db
+    .deleteFrom('sessions')
+    .where(sql<SqlBool>`sess -> 'passport' ->> 'user' = ${discordId}`)
+    .execute()
 }
 
-/** The database client, for the session store. */
-export function sessionStoreClient(): ReturnType<typeof mongoose.connection.getClient> {
-  return mongoose.connection.getClient()
-}
-
-/** Whether the database answers a ping within two seconds. */
+/** Whether the database answers a trivial query within two seconds. */
 export async function databaseIsUp(): Promise<boolean> {
-  const db = mongoose.connection.db
-  if (mongoose.connection.readyState !== mongoose.ConnectionStates.connected || !db) return false
-  try {
-    await Promise.race([
-      db.admin().ping(),
-      new Promise((_resolve, reject) => {
-        setTimeout(() => {
-          reject(new Error('timeout'))
-        }, 2000).unref()
-      }),
-    ])
-    return true
-  } catch {
-    return false
-  }
+  return poolIsUp(pool)
 }

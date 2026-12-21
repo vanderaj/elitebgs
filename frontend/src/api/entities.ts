@@ -18,7 +18,7 @@ import type { FactionHistory, SystemHistory } from '@charts'
 import { api, docsOf, type Faction, type Station, type System } from '@/api/client'
 
 // The public API's systems, factions and stations by id. A single lookup answers null when there
-// is no such record: an id that isn't an ObjectId is answered 400, an unknown one with no docs.
+// is no such record: an id that isn't a record id (24 hex digits) is answered 400, an unknown one with no docs.
 
 export const fetchSystem = async (id: string, factionDetails = false): Promise<System | null> => {
   const { data, response } = await api.GET('/ebgs/v6/systems', { params: { query: { id: [id], factionDetails } } })

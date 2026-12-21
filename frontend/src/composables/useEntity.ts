@@ -30,7 +30,7 @@ export const useEntity = <T>(id: Ref<string>, fetcher: (id: string) => Promise<T
 
   const load = async () => {
     const request = ++latest
-    // Records are addressed by MongoDB ObjectId: anything else can't exist, so don't ask
+    // Records are addressed by 24-hex-digit record ids: anything else can't exist, so don't ask
     if (!OBJECT_ID.test(id.value)) {
       entity.value = null
       state.value = 'not-found'

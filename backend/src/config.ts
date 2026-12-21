@@ -18,6 +18,8 @@ import path from 'node:path'
 
 import { z } from 'zod'
 
+import { databaseSettings, postgresEnv } from '@elitebgs/db'
+
 import { formatConfigError, loadEnv } from '../../shared/load-env.js'
 
 loadEnv(path.join(import.meta.dirname, '..'))
@@ -45,9 +47,7 @@ const schema = z
     // Where the HTTP server listens. Keep it on localhost behind the reverse proxy.
     HOST: z.string().min(1).default('127.0.0.1'),
     PORT: z.string().min(1).default('3011'),
-    MONGO_URL: z.string().min(1),
-    MONGO_USER: z.string().optional(),
-    MONGO_PASSWORD: z.string().optional(),
+    ...postgresEnv,
 
     // Where the site is served, e.g. https://bgs.example.org. Builds the Discord OAuth callback
     // (<PUBLIC_URL>/auth/discord/callback) and the API server URL in the served OpenAPI spec.
@@ -102,7 +102,7 @@ const env = parsed.data
 
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },
-  mongo: { url: env.MONGO_URL, user: env.MONGO_USER, password: env.MONGO_PASSWORD },
+  database: databaseSettings(env, 'elitebgs-backend'),
   publicUrl: env.PUBLIC_URL,
   sessionSecret: env.SESSION_SECRET,
   trustProxy: env.TRUST_PROXY,

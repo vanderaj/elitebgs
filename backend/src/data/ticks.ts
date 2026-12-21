@@ -16,22 +16,16 @@
 
 // Tick queries for the public API.
 
-import { TickModel } from './models.ts'
+import { listTicks as listStoredTicks, type Tick } from '@elitebgs/db'
 
-/** A tick as the API returns it. */
-export interface Tick {
-  _id: unknown
-  time: Date
-  updated_at?: Date
-}
+import { db } from '../db.ts'
+
+export type { Tick } from '@elitebgs/db'
 
 /**
  * Ticks newest first: those in the window, or only the latest without one. The window is on
- * when the tick happened (time), not when the record was written (updated_at): tick_listener
- * backfills old ticks with a recent updated_at.
+ * when the tick happened (time), not when the row was written (updated_at).
  */
 export async function listTicks(window: { from: Date; to: Date } | null): Promise<Tick[]> {
-  const query = window ? { time: { $gte: window.from, $lte: window.to } } : {}
-  const ticks = TickModel.find(query, { __v: 0 }).sort({ time: -1 }).lean<Tick[]>()
-  return window ? ticks : ticks.limit(1)
+  return listStoredTicks(db, window)
 }

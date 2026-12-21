@@ -132,7 +132,7 @@ import expressLogo from '@/assets/logos/express-logo.svg'
 import garudLogo from '@/assets/logos/garud-logo.svg'
 import githubLogo from '@/assets/logos/github-logo.svg'
 import html5Logo from '@/assets/logos/html5-logo.svg'
-import mongodbLogo from '@/assets/logos/mongodb-logo.svg'
+import postgresqlLogo from '@/assets/logos/postgresql-logo.svg'
 import nodejsLogo from '@/assets/logos/nodejs-logo.svg'
 import redisLogo from '@/assets/logos/redis-logo.svg'
 import socketioLogo from '@/assets/logos/socketio-logo.svg'
@@ -173,7 +173,7 @@ const POWERED_BY = [
   { name: 'ZeroMQ', url: 'https://zeromq.org/', logo: zeromqLogo },
   { name: 'Socket.IO', url: 'https://socket.io/', logo: socketioLogo },
   { name: 'Node.js', url: 'https://nodejs.org/', logo: nodejsLogo },
-  { name: 'MongoDB', url: 'https://www.mongodb.com/', logo: mongodbLogo },
+  { name: 'PostgreSQL', url: 'https://www.postgresql.org/', logo: postgresqlLogo },
   { name: 'Redis', url: 'https://redis.io/', logo: redisLogo },
   { name: 'Express', url: 'https://expressjs.com/', logo: expressLogo },
   { name: 'Discord', url: 'https://discord.com/developers', logo: discordLogo },

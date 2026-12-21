@@ -3,10 +3,9 @@
 type: object
 description: One snapshot of a system, recorded when its data changed.
 additionalProperties: false
-required: [_id, __v, updated_at, updated_by, population, government, allegiance, state, security, controlling_minor_faction, controlling_minor_faction_cased, controlling_minor_faction_id, factions, conflicts]
+required: [_id, updated_at, updated_by, population, government, allegiance, state, security, controlling_minor_faction, controlling_minor_faction_cased, controlling_minor_faction_id, factions, conflicts]
 properties:
   _id: { $ref: ./ObjectId.yaml }
-  __v: { $ref: ./Version.yaml }
   updated_at: { $ref: ./DateTime.yaml }
   updated_by: { type: string }
   population: { type: integer, minimum: 0 }

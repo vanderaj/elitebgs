@@ -79,7 +79,7 @@ function monitor(list: 'factions' | 'systems') {
       const newItems: MonitoredItem[] = []
       await Promise.all(
         arrayfy(body?.[list])
-          .filter((id) => user[list].findIndex((element) => element.id.toString() === id) === -1)
+          .filter((id) => user[list].findIndex((element) => element.id === id) === -1)
           .map(async (id) => {
             const found = await find(id)
             if (!found) throw new Error(missing)
@@ -120,7 +120,7 @@ router.delete('/monitor/systems', unmonitor('systems', 'system'))
 router.delete('/delete', async (req, res) => {
   const user = req.user
   const userid = req.query.userid
-  if (!user || typeof userid !== 'string' || !(String(user._id) === userid || user.access === adminAccess)) {
+  if (!user || typeof userid !== 'string' || !(user._id === userid || user.access === adminAccess)) {
     res.status(403).send(false)
     return
   }
@@ -137,7 +137,7 @@ router.delete('/delete', async (req, res) => {
     // End every session of the deleted account, on every device, so none is left holding its
     // Discord id
     await endSessionsOf(deleted.id)
-    if (String(user._id) === userid) {
+    if (user._id === userid) {
       // This session's record is gone: drop it here too, so it isn't saved back
       req.session.destroy(() => {
         res.clearCookie('EliteBGS', { path: '/', httpOnly: true, sameSite: 'lax' })

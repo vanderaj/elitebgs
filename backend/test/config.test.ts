@@ -30,7 +30,7 @@ const loadPublicUrl = (publicUrl: string, nodeEnv = 'production'): string | { er
     PATH: process.env.PATH,
     ELITEBGS_SKIP_DOTENV: 'true',
     NODE_ENV: nodeEnv,
-    MONGO_URL: 'mongodb://127.0.0.1:27017/x',
+    POSTGRES_URL: 'postgres://127.0.0.1:5432/x',
     SESSION_SECRET: 'x'.repeat(32),
     DISCORD_CLIENT_ID: 'id',
     DISCORD_CLIENT_SECRET: 'secret',

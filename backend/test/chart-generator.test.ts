@@ -22,7 +22,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { MAX_RUNNING, MAX_WAITING, svgToPng } from '../src/modules/charts/png.ts'
 import { MAX_SERIES, limitSeries } from '../src/routes/chart_generator.ts'
-import { type FixtureDoc, type TestContext, startApp, stopApp } from './helpers/app.ts'
+import { type FixtureRow, type TestContext, startApp, stopApp } from './helpers/app.ts'
 
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')
 
@@ -32,7 +32,7 @@ let window: { timeMin: number; timeMax: number }
 beforeAll(async () => {
   ctx = await startApp()
   vi.useFakeTimers({ toFake: ['Date'], now: ctx.now })
-  const ticks = ctx.fixtures.ticktimesv4.map((t) => Date.parse(t.time.$date as string)).sort()
+  const ticks = ctx.fixtures.ticks.map((t) => Date.parse(t.time as string)).sort()
   window = { timeMin: ticks[0] ?? 0, timeMax: ctx.now.getTime() }
 })
 
@@ -41,10 +41,9 @@ afterAll(async () => {
   await stopApp()
 })
 
-const firstName = (docs: FixtureDoc[]): string =>
+const firstName = (docs: FixtureRow[]): string =>
   [...docs].sort((a, b) => a.name_lower.localeCompare(b.name_lower))[0]?.name
-const nameFor = (kind: string) =>
-  firstName(kind === 'factions' ? ctx.fixtures.ebgsfactionv5 : ctx.fixtures.ebgssystemv5)
+const nameFor = (kind: string) => firstName(kind === 'factions' ? ctx.fixtures.factions : ctx.fixtures.systems)
 
 /** supertest buffers image/png but not image/svg+xml; collect either as a Buffer. */
 const binary = (res: request.Response, done: (err: Error | null, body: Buffer) => void) => {
@@ -92,8 +91,9 @@ describe('GET /api/chartgenerator', () => {
     // Names come from players via EDDN; make one hostile
     const name = nameFor('factions')
     const hostile = '<script>alert(1)</script> & "x"'
-    const factions = ctx.db.collection('ebgsfactionv5')
-    await factions.updateOne({ name }, { $set: { name: hostile, name_lower: hostile.toLowerCase() } })
+    const rename = (from: string, to: string) =>
+      ctx.db.updateTable('factions').set({ name: to, name_lower: to.toLowerCase() }).where('name', '=', from).execute()
+    await rename(name, hostile)
     try {
       const res = await get('factions/influence', { name: hostile, ...window, format: 'svg' })
       expect(res.status).toBe(200)
@@ -102,7 +102,7 @@ describe('GET /api/chartgenerator', () => {
       expect(svg).toContain('&lt;script&gt;')
       expect(res.headers['content-disposition']).toMatch(/^inline; filename="[\w.-]+\.svg"$/)
     } finally {
-      await factions.updateOne({ name: hostile }, { $set: { name, name_lower: name.toLowerCase() } })
+      await rename(hostile, name)
     }
   })
 

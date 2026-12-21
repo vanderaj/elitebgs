@@ -170,5 +170,3 @@ components:
       $ref: components/schemas/Tick.yaml
     TrendingState:
       $ref: components/schemas/TrendingState.yaml
-    Version:
-      $ref: components/schemas/Version.yaml

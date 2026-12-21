@@ -236,7 +236,6 @@ export interface components {
         };
         FactionCore: {
             _id: components["schemas"]["ObjectId"];
-            __v: components["schemas"]["Version"];
             /** @example Jaques */
             name: string;
             /** @example jaques */
@@ -254,7 +253,6 @@ export interface components {
         /** @description One snapshot of a faction in a system, recorded when the data changed. */
         FactionHistoryCore: {
             _id: components["schemas"]["ObjectId"];
-            __v: components["schemas"]["Version"];
             updated_at: components["schemas"]["DateTime"];
             /** @description Source of the data. `EDDN` for everything recorded since 2020. */
             updated_by: string;
@@ -343,10 +341,10 @@ export interface components {
             name: string;
             name_lower: string;
         };
-        /** @description A MongoDB ObjectId, or null when Elite BGS has no record of the referenced item. */
+        /** @description A record id, or null when Elite BGS has no record of the referenced item. */
         NullableObjectId: components["schemas"]["ObjectId"] | null;
         /**
-         * @description A MongoDB ObjectId, as 24 hexadecimal characters.
+         * @description A record id: 24 hexadecimal characters, the first 8 being the time the record was created (seconds since 1970). Ids are case-insensitive; responses use lower case.
          * @example 6b26f232864ee4e985ee265a
          */
         ObjectId: string;
@@ -377,7 +375,6 @@ export interface components {
         };
         StationHistory: {
             _id: components["schemas"]["ObjectId"];
-            __v: components["schemas"]["Version"];
             updated_at: components["schemas"]["DateTime"];
             updated_by: string;
             type: string;
@@ -394,7 +391,6 @@ export interface components {
         } & components["schemas"]["Page"];
         Station: {
             _id: components["schemas"]["ObjectId"];
-            __v: components["schemas"]["Version"];
             /** @example Jaques Station */
             name: string;
             name_lower: string;
@@ -460,7 +456,6 @@ export interface components {
         /** @description One snapshot of a system, recorded when its data changed. */
         SystemHistory: {
             _id: components["schemas"]["ObjectId"];
-            __v: components["schemas"]["Version"];
             updated_at: components["schemas"]["DateTime"];
             updated_by: string;
             population: number;
@@ -483,7 +478,6 @@ export interface components {
         } & components["schemas"]["Page"];
         System: {
             _id: components["schemas"]["ObjectId"];
-            __v: components["schemas"]["Version"];
             /** @example Colonia */
             name: string;
             /** @example colonia */
@@ -545,8 +539,6 @@ export interface components {
             /** @description Trend reported by the game (positive, zero or negative). Frontier no longer varies it, so it is usually 0. */
             trend: number;
         };
-        /** @description Internal document version (Mongoose `__v`). Ignore it. */
-        Version: number;
     };
     responses: {
         /** @description A parameter is missing, malformed or out of range. The message says which. */

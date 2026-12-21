@@ -1,6 +1,6 @@
 # Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
 # SPDX-License-Identifier: Apache-2.0
-description: A MongoDB ObjectId, or null when Elite BGS has no record of the referenced item.
+description: A record id, or null when Elite BGS has no record of the referenced item.
 oneOf:
   - $ref: ./ObjectId.yaml
   - type: 'null'

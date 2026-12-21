@@ -25,7 +25,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import * as charts from '../../shared/charts/index.ts'
 import { labelFor } from '../src/routes/chart_generator.ts'
 import legacy from './fixtures/charts/legacy-series.json' with { type: 'json' }
-import { type FixtureDoc, type TestContext, startApp, stopApp } from './helpers/app.ts'
+import { type FixtureRow, type TestContext, startApp, stopApp } from './helpers/app.ts'
 
 let ctx: TestContext
 let query: { timeMin: number; timeMax: number }
@@ -35,7 +35,7 @@ const expected = legacy as unknown as Record<string, unknown>
 beforeAll(async () => {
   ctx = await startApp()
   vi.useFakeTimers({ toFake: ['Date'], now: ctx.now })
-  const ticks = ctx.fixtures.ticktimesv4.map((t) => Date.parse(t.time.$date as string)).sort()
+  const ticks = ctx.fixtures.ticks.map((t) => Date.parse(t.time as string)).sort()
   query = { timeMin: ticks[0] ?? 0, timeMax: ctx.now.getTime() }
 })
 
@@ -45,11 +45,11 @@ afterAll(async () => {
 })
 
 /** The same entity the old characterization tests charted: the first by name. */
-const firstName = (docs: FixtureDoc[]): string =>
+const firstName = (docs: FixtureRow[]): string =>
   [...docs].sort((a, b) => a.name_lower.localeCompare(b.name_lower))[0]?.name
 
 async function history(kind: string) {
-  const docs = kind === 'factions' ? ctx.fixtures.ebgsfactionv5 : ctx.fixtures.ebgssystemv5
+  const docs = kind === 'factions' ? ctx.fixtures.factions : ctx.fixtures.systems
   const extra = kind === 'systems' ? { factionDetails: true, factionHistory: true } : {}
   const res = await request(ctx.app)
     .get(`/api/ebgs/v6/${kind}`)

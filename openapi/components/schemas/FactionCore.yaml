@@ -1,10 +1,9 @@
 # Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
 # SPDX-License-Identifier: Apache-2.0
 type: object
-required: [_id, __v, name, name_lower, government, allegiance, updated_at]
+required: [_id, name, name_lower, government, allegiance, updated_at]
 properties:
   _id: { $ref: ./ObjectId.yaml }
-  __v: { $ref: ./Version.yaml }
   name: { type: string, examples: [Jaques] }
   name_lower: { type: string, examples: [jaques] }
   government:
