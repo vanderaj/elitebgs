@@ -54,6 +54,10 @@ export const FIELDS = {
   activeStates: field('Active states', 'States in effect now.'),
   pendingStates: field('Pending states', 'States that may begin at a coming tick, with their trend.'),
   recoveringStates: field('Recovering states', 'States that have ended and are wearing off, with their trend.'),
+  tickChange: field(
+    'Change at last tick',
+    'How much the influence changed at the most recent tick, in percentage points: the latest value against the last one received before the tick.',
+  ),
   updated: field('Last updated', 'When Elite BGS last received data for this from a player.'),
   systemsPresent: field('Systems present', 'How many systems the faction is present in.'),
   systemsControlled: field('Systems controlled', 'How many systems the faction controls.'),

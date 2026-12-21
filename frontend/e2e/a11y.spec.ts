@@ -148,6 +148,13 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(conflicts.getByText('Last updated', { exact: true }).first()).toBeVisible()
     })
 
+    test("a faction's systems show the change at the last tick (#145)", async ({ page }) => {
+      await mockApi(page)
+      await page.goto(`/factions/${faction.docs[0]._id}`)
+      const systems = page.getByRole('table').first()
+      await expect(systems.getByText('Change at last tick', { exact: true }).first()).toBeVisible()
+    })
+
     test('a detail page with the monitor button has no accessibility violations', async ({ page }) => {
       await mockApi(page, true)
       await page.goto(`/factions/${faction.docs[0]._id}`)

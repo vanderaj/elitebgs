@@ -42,6 +42,17 @@
       <router-link class="entity-link" :to="route(item.id)">{{ item.name }}</router-link>
     </template>
     <template #[`item.influence`]="{ item }">{{ formatInfluence(item.influence) }}</template>
+    <template #[`item.tickChange`]="{ item }">
+      <span :class="item.tickChange?.kind === 'change' ? undefined : 'text-medium-emphasis'">
+        <v-icon
+          v-if="changeIcon(item.tickChange)"
+          :icon="changeIcon(item.tickChange)"
+          size="small"
+          aria-hidden="true"
+        />
+        {{ describeChange(item.tickChange) }}
+      </span>
+    </template>
     <template #[`item.population`]="{ item }">{{
       item.population === undefined ? '' : formatCount(item.population)
     }}</template>
@@ -53,13 +64,14 @@
 </template>
 
 <script setup lang="ts">
-import { mdiCrown } from '@mdi/js'
+import { mdiArrowDown, mdiArrowUp, mdiCrown, mdiMinus } from '@mdi/js'
 import { computed } from 'vue'
 import type { ActiveState, TrendingState } from '@/api/client'
 import StateChips from '@/components/bgs/StateChips.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { FIELDS } from '@/fields'
 import { formatCount, formatInfluence } from '@/utils/bgs'
+import { describeChange, type TickChange } from '@/utils/trend'
 
 export interface PresenceRow {
   id: string
@@ -73,9 +85,19 @@ export interface PresenceRow {
   recovering: TrendingState[]
   population?: number
   updated: string
+  /** what the last tick did to the influence (upstream #145); only shown with showTickChange */
+  tickChange?: TickChange
 }
 
-const props = defineProps<{ rows: PresenceRow[]; filter?: string | null; linkTo: 'faction' | 'system' }>()
+const props = defineProps<{
+  rows: PresenceRow[]
+  filter?: string | null
+  linkTo: 'faction' | 'system'
+  showTickChange?: boolean
+}>()
+
+const changeIcon = (change: TickChange | undefined) =>
+  change?.kind !== 'change' ? undefined : change.points > 0 ? mdiArrowUp : change.points < 0 ? mdiArrowDown : mdiMinus
 
 const route = (id: string) =>
   props.linkTo === 'faction'
@@ -86,6 +108,16 @@ const headers = computed(() => [
   { title: 'Controlling', key: 'controlling', sortable: true, width: 1 },
   { title: props.linkTo === 'faction' ? FIELDS.faction.label : FIELDS.system.label, key: 'name' },
   { title: FIELDS.influence.label, key: 'influence', align: 'end' as const },
+  ...(props.showTickChange
+    ? [
+        {
+          title: FIELDS.tickChange.label,
+          key: 'tickChange',
+          // Sorts by the change; rows without one sort as no change
+          value: (row: PresenceRow) => (row.tickChange?.kind === 'change' ? row.tickChange.points : 0),
+        },
+      ]
+    : []),
   { title: FIELDS.factionState.label, key: 'state' },
   { title: FIELDS.happiness.label, key: 'happiness' },
   { title: FIELDS.activeStates.label, key: 'active', sortable: false },
