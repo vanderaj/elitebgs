@@ -104,6 +104,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - History charts take a custom period between two dates, typed or picked, besides 7, 10 and 30 days. Charts for a period in the past end at its end (upstream #220, [#52](https://github.com/vanderaj/elitebgs/pull/52)).
 - Conflicts say when their data was last updated: a column in a faction's conflicts table, a line on each of a system's conflict cards (upstream #181, [#53](https://github.com/vanderaj/elitebgs/pull/53)).
 - A faction's systems table shows what the last tick did to its influence in each system, sortable, so you can see where it is trending up or down (upstream #145, [#54](https://github.com/vanderaj/elitebgs/pull/54)).
+- A system's factions table shows each faction's government and allegiance, and its filter matches them (upstream #65, [#55](https://github.com/vanderaj/elitebgs/pull/55)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend

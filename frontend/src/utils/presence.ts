@@ -40,13 +40,17 @@ export const factionRows = (faction: Faction, name: NameOf): PresenceRow[] =>
 // The rows of a system's factions table; needs the system fetched with factionDetails
 export const systemRows = (system: System, name: NameOf): PresenceRow[] =>
   (system.factions ?? []).flatMap((f) => {
-    const p = f.faction_details?.faction_presence
-    if (!p) return []
+    const details = f.faction_details
+    const p = details?.faction_presence
+    if (!details || !p) return []
     return [
       {
         id: f.faction_id,
         name: f.name,
         controlling: f.faction_id === system.controlling_minor_faction_id,
+        // Each faction's own government and allegiance (upstream #65)
+        government: name('government', details.government),
+        allegiance: name('superpower', details.allegiance),
         influence: p.influence,
         state: name('state', p.state),
         happiness: name('happiness', p.happiness),
