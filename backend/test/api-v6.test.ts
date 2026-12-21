@@ -336,6 +336,22 @@ describe('API docs', () => {
     expect(target.origin).toBe('https://discord.com')
     expect(target.searchParams.get('redirect_uri')).toBe('https://bgs.example.test/auth/discord/callback')
   })
+  it('refuses a Discord callback whose state is not the one it sent (login CSRF)', async () => {
+    const agent = request.agent(ctx.app)
+    const start = await agent.get('/auth/discord')
+    const state = new URL(start.headers.location ?? '').searchParams.get('state')
+    expect(state).toMatch(/^[\w-]{16,}$/)
+    // Another site's code and state, or none: refused before any call to Discord
+    for (const query of [{ code: 'x', state: 'forged' }, { code: 'x' }]) {
+      const res = await agent.get('/auth/discord/callback').query(query)
+      expect(res.status).toBe(302)
+      expect(res.headers.location).toBe('/')
+      expect((await agent.get('/auth/check')).body).toBe(false)
+    }
+    // Without the session that holds the state, even the right one is refused
+    const res = await request(ctx.app).get('/auth/discord/callback').query({ code: 'x', state })
+    expect(res.headers.location).toBe('/')
+  })
   it('serves the docs page', async () => {
     const res = await request(ctx.app).get('/api/ebgs/v6/docs/')
     expect(res.status).toBe(200)

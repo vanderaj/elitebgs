@@ -21,6 +21,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   accessLog,
+  loggableUrl,
   BadRequestError,
   createLogger,
   createReporter,
@@ -115,6 +116,19 @@ describe('accessLog', () => {
     ])
     expect(JSON.stringify(lines)).not.toContain('secret-session')
     expect(typeof lines[0]?.responseTime).toBe('number')
+  })
+
+  it("leaves secret query values out of the URL it logs (an OAuth callback's code and state)", async () => {
+    const { logger, lines } = memoryLogger()
+    const { server, base } = await serve(logger)
+    await fetch(`${base}/ok?code=oauth-code-123&state=st-456&name=sol`)
+    await closeHttp(server)
+    expect((lines[0]?.req as { url: string }).url).toBe('/ok?code=%5Bredacted%5D&state=%5Bredacted%5D&name=sol')
+    expect(JSON.stringify(lines)).not.toMatch(/oauth-code-123|st-456/)
+    expect(loggableUrl('/api/ebgs/v6/factions?name=sol&API_KEY=k')).toBe(
+      '/api/ebgs/v6/factions?name=sol&API_KEY=%5Bredacted%5D',
+    )
+    expect(loggableUrl('/api/ebgs/v6/factions?name=a%20b')).toBe('/api/ebgs/v6/factions?name=a%20b')
   })
 })
 

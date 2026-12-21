@@ -69,6 +69,25 @@ export function createLogger({ service, version, level = 'info', destination }: 
   return destination ? pino(options, destination) : pino(options)
 }
 
+// Query parameters whose values are secrets: the OAuth callback's code and state, and anything
+// named like a credential
+const SECRET_PARAM = /^(code|state|token|access_token|refresh_token|secret|password|api_?key|key)$/i
+
+/** A request URL as it may be logged: the values of secret query parameters replaced. */
+export function loggableUrl(url: string): string {
+  const query = url.indexOf('?')
+  if (query === -1) return url
+  const params = new URLSearchParams(url.slice(query + 1))
+  let changed = false
+  for (const name of new Set(params.keys())) {
+    if (SECRET_PARAM.test(name)) {
+      params.set(name, '[redacted]')
+      changed = true
+    }
+  }
+  return changed ? `${url.slice(0, query)}?${params.toString()}` : url
+}
+
 interface ExpressRequest extends IncomingMessage {
   ip?: string
   originalUrl?: string
@@ -91,7 +110,7 @@ export function accessLog(logger: Logger): HttpLogger {
       // Only what an access log needs: no headers, so no cookies or bearer secrets
       req: (req: ExpressRequest) => ({
         method: req.method,
-        url: req.originalUrl ?? req.url,
+        url: loggableUrl(req.originalUrl ?? req.url ?? ''),
         remoteAddress: req.ip ?? req.socket.remoteAddress,
         userAgent: req.headers['user-agent'],
       }),

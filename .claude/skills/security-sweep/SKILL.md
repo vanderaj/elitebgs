@@ -27,10 +27,10 @@ CodeQL and Dependabot run in GitHub Actions (set them up if they're missing).
 - **SQL injection:** every query goes through Kysely with values as parameters. Look for `sql.raw`, `sql.ref`/`sql.id` or string-built SQL fed from `req.query`/`req.body`, for `LIKE` patterns built from user input without escaping `%`, `_` and `\` (`startsWith()` in `backend/src/data/pg.ts` does it), and for ids that skip `validIds()`. Request bodies must be validated to plain strings and numbers before they reach a data module.
 - **Auth and session:**
   - passport upgraded (session fixation), `req.session.regenerate` on login.
-  - Cookie flags: `secure`, `httpOnly`, `sameSite=lax`, `__Host-` prefix in prod.
+  - Cookie flags: `secure`, `httpOnly`, `sameSite=lax`. No `__Host-` prefix: it requires `Path=/`, and an install under a path of a shared domain rewrites the cookie's path (decided at the phase 3 sweep).
   - `resave: false`, and a `session_secret` with enough entropy that can be rotated.
   - `trust proxy` set correctly behind nginx.
-  - The Discord OAuth `state` parameter.
+  - The Discord OAuth `state` parameter (`state: true` on the strategy; `api-v6.test.ts` forges a callback).
   - Admin routes check the role on the server for every request.
   - Logout invalidates the server session.
 - **CORS:** dev-only `cors()` is currently wide open. For the public API, allow any origin on read-only endpoints **without credentials**, and lock down the credentialed `/auth`, `/frontend` and admin routes.
@@ -38,7 +38,7 @@ CodeQL and Dependabot run in GitHub Actions (set them up if they're missing).
 - **Rate limiting and abuse:** per-IP limits for the public API and MCP (in memory; a shared store such as Redis only if there is ever more than one backend process), limits on page size and history window, request body limits, timeouts on outbound calls (EDDN status, Discord, guild_bot).
 - **Error handling:** no stack traces or internal errors in production responses. Bugsnag metadata must not include cookies, tokens or session data.
 - **Supply chain:** no git/fork dependencies, lockfiles committed, `npm ci` in CI, GitHub Actions pinned to SHAs with minimal `permissions:`, `ignore-scripts` considered for CI installs.
-- **Data from EDDN is untrusted:** validate the schema and size, reject unexpected types, and never let it reach HTML unescaped (faction/system names are rendered in the UI).
+- **Data from EDDN is untrusted:** frames inflate through `decodeFrame()` (`eddn_listener/src/eddn/frame.ts`, capped at 2 MiB); validate the schema and size, reject unexpected types, and never let it reach HTML unescaped (faction/system names are rendered in the UI).
 - **Infrastructure:** PostgreSQL (and Redis, if used) bound to localhost with auth on (peer authentication over the Unix socket for PostgreSQL), a TLS-only edge, firewall rules, systemd hardening (see `deploy-vps`).
 - **MCP server:** read-only tools, input schemas with bounds, rate limits, no tool that reaches internal or admin endpoints, output treated as data (prompt-injection-safe descriptions, with no instructions taken from DB content).
 

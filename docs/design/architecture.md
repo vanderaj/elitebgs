@@ -117,7 +117,13 @@ One concern per PR, tests green, no API snapshot changes unless the PR says why.
 4. **Journal split** (D7), with no behaviour change (done in PR 4).
 5. **Backend query functions** (D8; done in PR 5): cache middleware, query functions, chart generator in process.
 6. **Branded ids** (D9; done in PR 6).
-7. **Phase 3 close:** a security sweep (the `security-sweep` skill), docs and CLAUDE.md pass, and the report of which upstream issues are closed and which remain.
+7. **Phase 3 close** (done in PR 7): a security sweep (the `security-sweep` skill), docs and CLAUDE.md pass, and the report of which upstream issues are closed and which remain.
+
+## Outcome (2026-12-21)
+
+Phase 3 is complete: D1–D10 landed in PRs #34, #36, #37, #39, #40 and #41, and the closing sweep in #42. The sweep found and fixed four issues (login CSRF through a missing OAuth state, the OAuth code in logs and crash reports, a session surviving logout, and unbounded inflation of EDDN frames); `npm audit` reports none.
+
+None of the upstream issues below was closed by phase 3: it changed structure, not behaviour. All 14 are still valid against the code, and each now has an obvious home (the table's last column). #373 is half done: the dead EDDB links were removed in phase 1, and what remains is the replacement links. The 17 closable issues (10 completed, 7 not planned or belonging to BGSBot or the live site) were closed upstream on 2026-12-21.
 
 ## After phase 3: the upstream issues
 
@@ -125,13 +131,13 @@ Open on elite-kode/elitebgs, each to be fixed with a test and cross-linked there
 
 | Issue | Change | Lands in |
 |---|---|---|
-| #252 allegiance and government changes ignored | listener updates them from accepted messages | journal faction module (after 4) |
-| #234 factions with 0 influence | ignore 0-influence entries; clean up existing rows with a data migration | journal faction module, migration |
-| #375 minor faction filter on stations | `faction`/`factionId` parameters | backend stations query, OpenAPI (minor version) |
+| #252 allegiance and government changes ignored | listener updates them from accepted messages | `eddn_listener/src/journal/factions.ts` |
+| #234 factions with 0 influence | ignore 0-influence entries; clean up existing rows with a data migration | `eddn_listener/src/journal/factions.ts`, migration |
+| #375 minor faction filter on stations | `faction`/`factionId` parameters | `backend/src/api/stations.ts` and `data/stations.ts`, OpenAPI (minor version) |
 | #239 search anywhere in a name | `contains` search with a trigram index | migration, backend data modules, OpenAPI |
-| #109 expansion targets | new endpoint and panel | backend query function, frontend |
+| #109 expansion targets | new endpoint and panel | a query function in `backend/src/api/`, frontend |
 | #150 charts drawn up to today for a past range | end the series at the range end | `shared/charts` |
-| #373 dead EDDB links | links to Inara, EDSM and Spansh by id | frontend |
+| #373 dead EDDB links | links to Inara, EDSM and Spansh by id (the dead links are already gone) | frontend |
 | #295 no tick for 24 hours | toolbar warning (text and icon) | frontend |
 | #222 state chip colours by type | colour by category | frontend, `shared` state categories (with #123) |
 | #123 categorise states | state category table | `shared`, frontend |
