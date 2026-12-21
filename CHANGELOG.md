@@ -100,6 +100,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - System pages have an Expansion targets panel for the controlling faction (upstream #109, [#47](https://github.com/vanderaj/elitebgs/pull/47)).
 - System pages link to EDSM, Inara and Spansh by id64, station pages to Inara and Spansh by market ID, and faction pages to Inara, replacing the old EDDB links (upstream #373, [#49](https://github.com/vanderaj/elitebgs/pull/49)).
 - The tick time in the toolbar warns, in words and with an icon, when there has been no tick for 24 hours, and the tick page explains the delay. Open pages check for a new tick every 10 minutes (upstream #295, [#50](https://github.com/vanderaj/elitebgs/pull/50)).
+- Faction states are grouped into kinds (conflict, influence, economic, security, events, other): state chips are coloured and ordered by kind, with a colour key, and screen readers hear the kind. Every colour is contrast-checked in both themes (upstream #123 and #222, [#51](https://github.com/vanderaj/elitebgs/pull/51)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend

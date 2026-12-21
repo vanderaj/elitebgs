@@ -14,15 +14,17 @@
   limitations under the License.
 -->
 
-<!-- A faction's active, pending or recovering states. A trend is shown by an arrow and in words,
-     never by colour alone (WCAG 1.4.1). -->
+<!-- A faction's active, pending or recovering states, ordered and coloured by category
+     (upstream #123, #222). The category is also in the chip's text for screen readers and in its
+     tooltip, and a trend is shown by an arrow and in words: never by colour alone (WCAG 1.4.1). -->
 <template>
   <span v-if="!states.length" class="text-medium-emphasis">None</span>
   <ul v-else class="state-chips">
     <li v-for="item in items" :key="item.state">
-      <v-chip size="small" :color="item.color" variant="tonal">
+      <v-chip size="small" :color="item.color" variant="tonal" :title="item.title">
         <v-icon v-if="item.icon" :icon="item.icon" start aria-hidden="true" />
-        {{ item.name }}<span v-if="item.trend" class="d-sr-only">, {{ item.trend }}</span>
+        {{ item.name }}<span class="d-sr-only">, {{ item.category }}</span
+        ><span v-if="item.trend" class="d-sr-only">, {{ item.trend }}</span>
       </v-chip>
     </li>
   </ul>
@@ -34,24 +36,31 @@ import { computed } from 'vue'
 import type { ActiveState, TrendingState } from '@/api/client'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { TREND_LABEL, type Trend, trendOf } from '@/utils/bgs'
+import { categoryOrder, stateCategory } from '@/utils/stateCategories'
 
 const props = defineProps<{ states: Array<ActiveState | TrendingState> }>()
 const names = useGameNamesStore()
 
 const ICON: Record<Trend, string> = { up: mdiArrowUp, down: mdiArrowDown, steady: mdiMinus }
-const COLOR: Record<Trend, string> = { up: 'success', down: 'error', steady: 'info' }
 
 const items = computed(() =>
-  props.states.map((s) => {
-    const trend = 'trend' in s ? trendOf(s.trend) : undefined
-    return {
-      state: s.state,
-      name: names.name('state', s.state),
-      trend: trend && TREND_LABEL[trend],
-      icon: trend && ICON[trend],
-      color: trend ? COLOR[trend] : undefined,
-    }
-  }),
+  props.states
+    .map((s) => {
+      const trend = 'trend' in s ? trendOf(s.trend) : undefined
+      const category = stateCategory(s.state)
+      const name = names.name('state', s.state)
+      return {
+        state: s.state,
+        name,
+        category: category.label,
+        order: categoryOrder(s.state),
+        trend: trend && TREND_LABEL[trend],
+        icon: trend && ICON[trend],
+        color: category.color,
+        title: [`${category.label} state`, trend && TREND_LABEL[trend]].filter(Boolean).join(', '),
+      }
+    })
+    .sort((a, b) => a.order - b.order),
 )
 </script>
 

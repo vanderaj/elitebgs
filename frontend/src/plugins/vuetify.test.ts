@@ -21,6 +21,20 @@ import { darkTheme, lightTheme } from './vuetify'
 // WCAG 2.2 AA: 4.5:1 for normal-size text
 const TEXT = 4.5
 
+/** `color` at `alpha` over `under`, both #rrggbb */
+const tint = (color: string, under: string, alpha: number): string => {
+  const parts = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  const over = parts(color)
+  const base = parts(under)
+  return `#${over
+    .map((c, i) =>
+      Math.round(c * alpha + base[i]! * (1 - alpha))
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`
+}
+
 describe.each([
   ['light', lightTheme],
   ['dark', darkTheme],
@@ -41,6 +55,11 @@ describe.each([
   it.each(roles.filter((role) => role !== 'toolbar'))('%s: readable as text on surface and background', (role) => {
     expect(contrastRatio(colors[role]!, colors.surface!)).toBeGreaterThanOrEqual(TEXT)
     expect(contrastRatio(colors[role]!, colors.background!)).toBeGreaterThanOrEqual(TEXT)
+  })
+
+  // Tonal chips (state categories): text in the colour on its own 12% tint over the surface
+  it.each(roles.filter((role) => role.startsWith('state-')))('%s: readable on its tonal chip', (role) => {
+    expect(contrastRatio(colors[role]!, tint(colors[role]!, colors.surface!, 0.12))).toBeGreaterThanOrEqual(TEXT)
   })
 
   it('body text is readable on surface and background', () => {

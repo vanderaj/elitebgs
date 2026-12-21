@@ -39,6 +39,7 @@
           />
         </v-col>
       </v-row>
+      <state-key class="mt-4" />
       <presence-table :rows="rows" :filter="filter" link-to="system" class="mt-2" />
 
       <history-charts :id="factionId" kind="factions" :name="faction.name" class="mt-8" />
@@ -84,6 +85,7 @@ import EntityStatus from '@/components/bgs/EntityStatus.vue'
 import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
+import StateKey from '@/components/bgs/StateKey.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
