@@ -24,12 +24,15 @@
     :search="search"
     :to-row="toRow"
     :item-route="(id) => ({ name: 'faction-detail', params: { factionId: id } })"
-  />
+  >
+    <monitored-links kind="factions" />
+  </search-list>
 </template>
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
 import { api, docsOf, nameSearch, type Faction } from '@/api/client'
+import MonitoredLinks from '@/components/account/MonitoredLinks.vue'
 import SearchList, { type SearchRequest, type SearchRow } from '@/components/bgs/SearchList.vue'
 import { FIELDS } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
