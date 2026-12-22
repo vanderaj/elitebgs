@@ -15,17 +15,19 @@
 -->
 
 <template>
-  <v-app-bar color="toolbar" density="comfortable">
+  <v-app-bar color="toolbar" density="comfortable" flat border="b" class="app-bar">
     <template #prepend>
-      <v-btn :to="{ name: 'home' }" exact icon aria-label="Elite BGS home">
+      <!-- The logo and, on wide screens, the site's name: one link home. Below 1280px the name
+           would push the tools off the bar when the tick is overdue -->
+      <v-btn :to="{ name: 'home' }" exact variant="text" height="48" class="home-link px-1" aria-label="Elite BGS home">
         <v-avatar><v-img :src="logo" alt="" /></v-avatar>
+        <span v-if="lgAndUp" class="home-title text-uppercase ms-3"
+          >Elite <span class="font-weight-light">BGS</span></span
+        >
       </v-btn>
     </template>
-    <v-app-bar-title class="text-uppercase flex-grow-0"
-      >Elite <span class="font-weight-light">BGS</span></v-app-bar-title
-    >
     <!-- The searches sit by the title; the API, the tick and the account tools on the right -->
-    <nav v-if="mdAndUp" aria-label="Main" class="d-flex align-center ms-4">
+    <nav v-if="mdAndUp" aria-label="Main" class="d-flex align-center ms-2">
       <v-btn v-for="link in SEARCH_LINKS" :key="link.name" variant="text" :to="{ name: link.name }">{{
         link.title
       }}</v-btn>
@@ -36,6 +38,7 @@
     <template #append>
       <v-btn
         variant="text"
+        :color="ticks.overdue ? 'warning' : undefined"
         :to="{ name: 'tick' }"
         :prepend-icon="ticks.overdue ? mdiAlertCircleOutline : smAndUp ? mdiAlarm : undefined"
         :aria-label="tickLabel"
@@ -124,7 +127,7 @@ const SEARCH_LINKS = [
 ] as const
 const API_LINK = { name: 'ebgs-api-overview', title: 'Elite BGS API' } as const
 
-const { mdAndUp, smAndUp } = useDisplay()
+const { lgAndUp, mdAndUp, smAndUp } = useDisplay()
 const auth = useAuthStore()
 const themeStore = useThemeStore()
 const ticks = useTicksStore()
@@ -145,3 +148,25 @@ const themeLabel = computed(() =>
   themeStore.name === 'light' ? 'Switch to the dark theme' : 'Switch to the light theme',
 )
 </script>
+
+<style scoped>
+/* The page you are on is underlined in the site's orange (and is the current link to screen
+   readers), instead of the grey fill. The home link is the site's name, not a page tab. */
+.app-bar :deep(.v-btn--active:not(.v-btn--icon)) {
+  box-shadow: inset 0 -3px 0 rgb(var(--v-theme-primary));
+}
+
+.app-bar :deep(.v-btn--active:not(.v-btn--icon) > .v-btn__overlay) {
+  opacity: 0;
+}
+
+.app-bar :deep(.home-link.v-btn--active) {
+  box-shadow: none;
+}
+
+.home-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+</style>

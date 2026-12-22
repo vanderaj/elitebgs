@@ -54,6 +54,7 @@
       item-value="id"
       @update:page="setPage"
     >
+      <template #loading><loading-outline shape="table" /></template>
       <template v-for="h in headers" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
         <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
       </template>
@@ -68,6 +69,7 @@
 import { mdiMagnify } from '@mdi/js'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { type RouteLocationRaw, useRoute, useRouter } from 'vue-router'
+import LoadingOutline from '@/components/LoadingOutline.vue'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import { useDebounce } from '@/composables/useDebounce'

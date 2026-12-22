@@ -50,12 +50,15 @@ describe.each([
     expect(contrastRatio(colors[role]!, colors[`on-${role}`]!)).toBeGreaterThanOrEqual(TEXT)
   })
 
-  // The toolbar is only ever a fill; every other colour is also used as text (text and
-  // outlined variants, links)
-  it.each(roles.filter((role) => role !== 'toolbar'))('%s: readable as text on surface and background', (role) => {
-    expect(contrastRatio(colors[role]!, colors.surface!)).toBeGreaterThanOrEqual(TEXT)
-    expect(contrastRatio(colors[role]!, colors.background!)).toBeGreaterThanOrEqual(TEXT)
-  })
+  // The toolbar and the notice are only ever fills; every other colour is also used as text
+  // (text and outlined variants, links)
+  it.each(roles.filter((role) => role !== 'toolbar' && role !== 'notice'))(
+    '%s: readable as text on surface and background',
+    (role) => {
+      expect(contrastRatio(colors[role]!, colors.surface!)).toBeGreaterThanOrEqual(TEXT)
+      expect(contrastRatio(colors[role]!, colors.background!)).toBeGreaterThanOrEqual(TEXT)
+    },
+  )
 
   // Tonal chips (state categories): text in the colour on its own 12% tint over the surface
   it.each(roles.filter((role) => role.startsWith('state-')))('%s: readable on its tonal chip', (role) => {

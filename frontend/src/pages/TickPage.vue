@@ -55,6 +55,7 @@
       item-value="id"
       no-data-text="No ticks in these dates"
     >
+      <template #loading><loading-outline shape="table" /></template>
       <template #headers="{ columns }">
         <tr>
           <th v-for="column in columns" :key="column.key ?? ''" scope="col">{{ column.title }}</th>
@@ -65,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+import LoadingOutline from '@/components/LoadingOutline.vue'
 import { useHead } from '@unhead/vue'
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { useTicksStore } from '@/stores/ticks'

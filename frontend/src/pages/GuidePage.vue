@@ -38,16 +38,16 @@
         >Change at last tick</strong
       >, in percentage points); sort by it to see where the faction is rising or falling. A system nobody has visited
       since the tick says so. Select a column header to sort a table, and type in the filter box above it to narrow it
-      down. The controlling faction of a system is marked with a crown. State chips are coloured by kind (conflict,
-      influence, economic, security, events and other), with a key above each table: select colours in the key to show
-      only the rows with states of each selected kind, such as Economic and Security together. Sort a state column to
-      group the rows with the same states. An arrow shows whether a pending or recovering state is trending up or down.
-      A bar under each influence shows its share of the system at a glance. Warnings beside the influence mark a faction
-      close to Expansion (over 75%), a coup (over 60% without control of the system) or Retreat (under 2.5%), and, on a
-      system's page, two factions above 7% within 2 points of each other, which can go into conflict if one crosses the
-      other and at least one of them owns a station, port, settlement or installation there (the controlling faction
-      always does); type a warning, such as “conflict risk”, in the filter to list them. Each page shows when it was
-      last updated, and whether that was since the last tick. System pages link to the same place on EDSM, Inara and
+      down. The controlling faction of a system is marked with a crown. State chips show their kind by colour and icon
+      (conflict, influence, economic, security, events and other), with a key above each table: select kinds in the key
+      to show only the rows with states of each selected kind, such as Economic and Security together. Sort a state
+      column to group the rows with the same states. An arrow shows whether a pending or recovering state is trending up
+      or down. A bar under each influence shows its share of the system at a glance. Warnings beside the influence mark
+      a faction close to Expansion (over 75%), a coup (over 60% without control of the system) or Retreat (under 2.5%),
+      and, on a system's page, two factions above 7% within 2 points of each other, which can go into conflict if one
+      crosses the other and at least one of them owns a station, port, settlement or installation there (the controlling
+      faction always does); type a warning, such as “conflict risk”, in the filter to list them. Each page shows when it
+      was last updated, and whether that was since the last tick. System pages link to the same place on EDSM, Inara and
       Spansh, station pages to Inara and Spansh (both by the game's own id), and faction pages to Inara, for more detail
       such as bodies and markets.
     </p>

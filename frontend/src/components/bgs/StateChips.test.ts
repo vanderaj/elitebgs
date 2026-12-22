@@ -20,6 +20,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
+import { mdiArrowUp, mdiShieldOutline, mdiSwordCross } from '@mdi/js'
 import StateChips from './StateChips.vue'
 
 function mountChips(states: Array<{ state: string; trend?: number }>) {
@@ -33,7 +35,8 @@ function mountChips(states: Array<{ state: string; trend?: number }>) {
           // name() is a lookup, not something to stub
           stubActions: false,
         }),
-        createVuetify({ components, directives }),
+        // SVG icons, as the site uses
+        createVuetify({ components, directives, icons: { defaultSet: 'mdi', aliases, sets: { mdi } } }),
       ],
     },
   })
@@ -69,6 +72,13 @@ describe('StateChips', () => {
     expect(chips[0]!.attributes('title')).toBe('Conflict state, trending up')
     expect(chips[1]!.classes()).toContain('text-state-security')
     expect(chips[1]!.attributes('title')).toBe('Security state')
+  })
+
+  it('marks each chip’s kind with an icon, before the name, and its trend after it', () => {
+    const chips = mountChips([{ state: 'war', trend: 1 }, { state: 'lockdown' }]).findAll('.v-chip')
+    const paths = (i: number) => chips[i]!.findAll('svg path').map((p) => p.attributes('d'))
+    expect(paths(0)).toEqual([mdiSwordCross, mdiArrowUp])
+    expect(paths(1)).toEqual([mdiShieldOutline])
   })
 
   it('says None when there are no states', () => {

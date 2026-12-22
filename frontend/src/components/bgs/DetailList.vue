@@ -102,6 +102,15 @@ defineProps<{ items: DetailItem[]; updated?: string }>()
   overflow-wrap: anywhere;
 }
 
+.detail-list :deep(.v-chip) {
+  /* A long chip (how long ago) wraps inside its card */
+  max-width: 100%;
+  height: auto;
+  min-height: 24px;
+  padding-block: 2px;
+  white-space: normal;
+}
+
 .detail-list :deep(a) {
   color: rgb(var(--v-theme-secondary));
   text-decoration: underline;

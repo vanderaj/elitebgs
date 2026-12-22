@@ -20,6 +20,7 @@
   <section aria-labelledby="tick-digest" class="mb-8">
     <h2 id="tick-digest" class="text-headline-small mb-2">Since the last tick</h2>
     <p role="status" class="text-body-medium mb-4">{{ status }}</p>
+    <loading-outline v-if="!digest && !failed && ticks.current" shape="cards" />
     <v-row v-if="digest" dense>
       <v-col v-for="part in parts" :key="part.key" cols="12" md="6">
         <v-card variant="tonal" class="h-100 pa-4">
@@ -95,6 +96,7 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import type { MonitoredEntity } from '@/api/auth'
 import { fetchFactionHistoryEntries, fetchFactions, fetchSystemWithFactionHistory } from '@/api/entities'
+import LoadingOutline from '@/components/LoadingOutline.vue'
 import ObservationLinks from '@/components/account/ObservationLinks.vue'
 import StateChips from '@/components/bgs/StateChips.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'

@@ -52,6 +52,7 @@
         item-value="_id"
         @update:page="setPage"
       >
+        <template #loading><loading-outline shape="table" /></template>
         <template v-for="h in FIELD_HEADERS" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
           <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
         </template>
@@ -109,6 +110,7 @@ import { useHead } from '@unhead/vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { type AdminUser, fetchUsers, setAccess } from '@/api/admin'
 import { type Access, deleteAccount } from '@/api/auth'
+import LoadingOutline from '@/components/LoadingOutline.vue'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'

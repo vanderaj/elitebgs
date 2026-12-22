@@ -17,7 +17,10 @@
 <!-- The current presence table of one monitored faction (its systems) or system (its factions).
      Mounted when its panel is first opened, so the larger detailed records load only on demand. -->
 <template>
-  <p v-if="state === 'loading'" role="status">Loading…</p>
+  <template v-if="state === 'loading'">
+    <p role="status">Loading…</p>
+    <loading-outline shape="table" :rows="3" />
+  </template>
   <p v-else-if="state === 'failed'" role="alert">Could not load the {{ noun }}'s details. Try again later.</p>
   <presence-table
     v-else-if="entity"
@@ -41,6 +44,7 @@ import { computed, defineAsyncComponent } from 'vue'
 import type { MonitorKind } from '@/api/auth'
 import type { Faction, System } from '@/api/client'
 import { fetchFaction, fetchSystem } from '@/api/entities'
+import LoadingOutline from '@/components/LoadingOutline.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import { useEntity } from '@/composables/useEntity'
 import { useGameNamesStore } from '@/stores/gameNames'

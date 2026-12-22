@@ -89,6 +89,15 @@ describe('AppBar', () => {
     }
   })
 
+  // Whether the name shows beside the logo depends on the width: e2e/a11y.spec.ts checks it at 960 and 1280px
+  it('links home from the logo, before the searches', async () => {
+    const wrapper = await mountBar({ auth: { user: null } })
+    const home = wrapper.get('a[aria-label="Elite BGS home"]')
+    expect(home.attributes('href')).toBe('/')
+    const nav = wrapper.get('nav[aria-label="Main"]').element
+    expect(home.element.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('links to the searches and the API without logging in, in that order', async () => {
     const wrapper = await mountBar({ auth: { user: null } })
     const nav = wrapper.get('nav[aria-label="Main"]')
