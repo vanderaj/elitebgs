@@ -53,8 +53,8 @@
     </ul>
     <p>
       While you are logged in, your browser holds one cookie, which keeps you logged in for up to 7 days. The cookie
-      can't be read by scripts on the page, and it identifies a session record on the server that holds your Discord
-      user ID. Logging out ends the session.
+      can't be read by scripts on the page, is sent only over HTTPS, and it identifies a session record on the server
+      that holds your Discord user ID. Logging out ends the session.
     </p>
     <p>
       When you log in for the first time, your Discord user ID may be posted in a staff channel of the Elite BGS Discord

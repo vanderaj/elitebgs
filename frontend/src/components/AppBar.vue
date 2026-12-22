@@ -67,7 +67,7 @@
         </template>
         <v-list density="compact" role="menu">
           <v-list-item :to="{ name: 'profile-data' }" :prepend-icon="mdiAccount" title="Profile" role="menuitem" />
-          <v-list-item :href="logoutUrl" :prepend-icon="mdiLogout" title="Log out" role="menuitem" />
+          <v-list-item :prepend-icon="mdiLogout" title="Log out" role="menuitem" @click="logOut" />
         </v-list>
       </v-menu>
       <v-btn v-else icon aria-label="Log in" title="Log in" @click="loginOpen = true">
@@ -111,7 +111,7 @@ import {
 } from '@mdi/js'
 import { computed, ref } from 'vue'
 import { useDisplay } from 'vuetify'
-import { logoutUrl } from '@/api/auth'
+import { sitePath } from '@/api/base'
 import logo from '@/assets/bgs-logo.svg'
 import LoginDialog from '@/components/LoginDialog.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -144,6 +144,11 @@ const tickLabel = computed(() =>
         ? 'Last tick unavailable'
         : 'Loading the last tick',
 )
+// After logging out, load the home page afresh, so nothing of the account stays on screen
+async function logOut() {
+  if (await auth.logout()) window.location.assign(sitePath('/'))
+}
+
 const themeLabel = computed(() =>
   themeStore.name === 'light' ? 'Switch to the dark theme' : 'Switch to the light theme',
 )

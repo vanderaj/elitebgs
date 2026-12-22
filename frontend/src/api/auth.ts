@@ -51,7 +51,7 @@ async function succeeded(response: Response) {
   return response.ok && (await response.json()) === true
 }
 
-// JSON only: the server ignores form bodies, so cross-site forms can't change the account
+// JSON only: the server refuses other bodies, and changes from other sites (CSRF)
 export async function monitor(kind: MonitorKind, id: string, fetchFn: Fetch = fetch): Promise<boolean> {
   return succeeded(
     await fetchFn(sitePath(`/auth/user/monitor/${kind}`), {
@@ -115,4 +115,8 @@ export async function fetchAuthUser(fetchFn: Fetch = fetch): Promise<AuthUser | 
 }
 
 export const loginUrl = sitePath('/auth/discord')
-export const logoutUrl = sitePath('/auth/logout')
+
+// Logs out (a POST, so other sites can't log users out with a link). Answers whether it worked.
+export async function logout(fetchFn: Fetch = fetch): Promise<boolean> {
+  return succeeded(await fetchFn(sitePath('/auth/logout'), { method: 'POST' }))
+}

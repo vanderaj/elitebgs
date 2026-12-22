@@ -15,7 +15,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { hideSystems, monitor, unmonitor } from './auth'
+import { hideSystems, logout, monitor, unmonitor } from './auth'
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -56,5 +56,19 @@ describe('hiding systems', () => {
       '{"faction":"f1","systems":["s1","s2"]}',
     ])
     expect(new Headers(init!.headers).get('Content-Type')).toBe('application/json')
+  })
+})
+
+describe('logging out', () => {
+  it('posts, so other sites cannot log users out with a link', async () => {
+    const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json(true)))
+    expect(await logout(fetchFn)).toBe(true)
+    const [url, init] = fetchFn.mock.calls[0]!
+    expect([url, init?.method, init?.body]).toEqual(['/auth/logout', 'POST', undefined])
+  })
+
+  it('reports a refused logout', async () => {
+    const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json({ message: 'Forbidden' }, 403)))
+    expect(await logout(fetchFn)).toBe(false)
   })
 })

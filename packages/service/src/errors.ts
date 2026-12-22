@@ -39,6 +39,13 @@ export class BadRequestError extends OperationalError {
   }
 }
 
+/** The request is understood but refused, such as a cross-site request to an account route (403). */
+export class ForbiddenError extends OperationalError {
+  constructor(message = 'Forbidden', options?: ErrorOptions) {
+    super(403, message, options)
+  }
+}
+
 /** Nothing matches (404). */
 export class NotFoundError extends OperationalError {
   constructor(message = 'Not Found', options?: ErrorOptions) {

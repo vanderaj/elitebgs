@@ -168,7 +168,8 @@ export async function loginAs(
     })
     .execute()
   const secret = process.env.SESSION_SECRET ?? ''
-  return { cookie: `EliteBGS=${encodeURIComponent(`s:${signature.sign(sid, secret)}`)}`, user: doc }
+  // An https site with a domain to itself (PUBLIC_URL above) names its cookie __Host-EliteBGS
+  return { cookie: `__Host-EliteBGS=${encodeURIComponent(`s:${signature.sign(sid, secret)}`)}`, user: doc }
 }
 
 export async function stopApp(): Promise<void> {

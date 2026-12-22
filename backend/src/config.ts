@@ -22,6 +22,8 @@ import { databaseSettings, postgresEnv } from '@elitebgs/db'
 
 import { bool, bugsnagEnv, httpEnv, loadConfig, logEnv, loadEnv, requireWhen } from '@elitebgs/service'
 
+import { sessionCookieFor } from './modules/security/session_cookie.ts'
+
 const serviceDir = path.join(import.meta.dirname, '..')
 
 // Loaded first (loadConfig loads again, overriding nothing): NODE_ENV may come from a .env file
@@ -96,7 +98,10 @@ export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },
   database: databaseSettings(env, 'elitebgs-backend'),
   publicUrl: env.PUBLIC_URL,
+  /** The site's origin (scheme, host and port), the one origin trusted to change accounts */
+  origin: new URL(env.PUBLIC_URL).origin,
   sessionSecret: env.SESSION_SECRET,
+  sessionCookie: sessionCookieFor(env.PUBLIC_URL),
   trustProxy: env.TRUST_PROXY,
   accountRateLimit: env.ACCOUNT_RATE_LIMIT,
   apiRateLimit: env.API_RATE_LIMIT,

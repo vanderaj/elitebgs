@@ -27,13 +27,14 @@ CodeQL and Dependabot run in GitHub Actions (set them up if they're missing).
 - **SQL injection:** every query goes through Kysely with values as parameters. Look for `sql.raw`, `sql.ref`/`sql.id` or string-built SQL fed from `req.query`/`req.body`, for `LIKE` patterns built from user input without escaping `%`, `_` and `\` (`startsWith()` and `containing()` in `backend/src/data/pg.ts` do it), and for ids that skip `validIds()`. Request bodies must be validated to plain strings and numbers before they reach a data module.
 - **Auth and session:**
   - passport upgraded (session fixation), `req.session.regenerate` on login.
-  - Cookie flags: `secure`, `httpOnly`, `sameSite=lax`. No `__Host-` prefix: it requires `Path=/`, and an install under a path of a shared domain rewrites the cookie's path (decided at the phase 3 sweep).
+  - Cookie flags: `secure` (always on an https `PUBLIC_URL`), `httpOnly`, `sameSite=lax`, and a prefix from `sessionCookieFor()` (`backend/src/modules/security/session_cookie.ts`): `__Host-` when the site has its domain to itself, `__Secure-` under a path of a shared domain, since nginx rewrites the cookie's path there and `__Host-` requires `Path=/`.
   - `resave: false`, and a `session_secret` with enough entropy that can be rotated.
   - `trust proxy` set correctly behind nginx.
   - The Discord OAuth `state` parameter (`state: true` on the strategy; `api-v6.test.ts` forges a callback).
   - Admin routes check the role on the server for every request.
   - Logout invalidates the server session.
-- **CORS:** dev-only `cors()` is currently wide open. For the public API, allow any origin on read-only endpoints **without credentials**, and lock down the credentialed `/auth`, `/frontend` and admin routes.
+- **CSRF:** `csrfProtection` and `jsonBodiesOnly` (`backend/src/modules/security/csrf.ts`) guard `/auth` and `/frontend`: state-changing requests only from the site itself (Fetch Metadata `Sec-Fetch-Site`, then the trusted origin from `PUBLIC_URL`, then Origin against Host), JSON bodies only (415 otherwise), and no state change on GET (logout is a POST). SameSite=Lax is the second layer. CodeQL's `js/missing-token-validation` recognises only token libraries (most of them abandoned), so it still flags these routes; dismiss its alerts citing this middleware and `backend/test/csrf.test.ts`, rather than adding session writes to satisfy its heuristic.
+- **CORS:** the public `/api` allows any origin **without credentials**; the credentialed `/auth` and `/frontend` routes send no CORS headers at all (checked in `csrf.test.ts`). Never add `credentials: true` or a reflected origin.
 - **Headers:** `helmet` (or nginx) with a CSP that fits Vuetify/ECharts (no `unsafe-eval`), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`.
 - **Rate limiting and abuse:** per-IP limits for the public API and MCP (in memory; a shared store such as Redis only if there is ever more than one backend process), limits on page size and history window, request body limits, timeouts on outbound calls (EDDN status, Discord, guild_bot).
 - **Error handling:** no stack traces or internal errors in production responses. Bugsnag metadata must not include cookies, tokens or session data.

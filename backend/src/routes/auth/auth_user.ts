@@ -18,6 +18,7 @@ import express, { type Request, type Response } from 'express'
 
 import { toId, type FactionId, type SystemId, type UserId } from '@elitebgs/db'
 
+import { config } from '../../config.ts'
 import { findFactionName } from '../../data/factions.ts'
 import { endSessionsOf } from '../../data/sessions.ts'
 import { findSystemName } from '../../data/systems.ts'
@@ -183,7 +184,12 @@ router.delete('/delete', async (req, res) => {
     if (user._id === userid) {
       // This session's record is gone: drop it here too, so it isn't saved back
       req.session.destroy(() => {
-        res.clearCookie('EliteBGS', { path: '/', httpOnly: true, sameSite: 'lax' })
+        res.clearCookie(config.sessionCookie.name, {
+          path: '/',
+          httpOnly: true,
+          sameSite: 'lax',
+          secure: config.sessionCookie.secure,
+        })
         res.send(true)
       })
       return
