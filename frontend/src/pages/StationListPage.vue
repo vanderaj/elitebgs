@@ -24,12 +24,21 @@
     :search="search"
     :to-row="toRow"
     :item-route="(id) => ({ name: 'station-detail', params: { stationId: id } })"
-  />
+    :filters="['faction']"
+    :filter-text="owner ? ` owned by ${owner}` : ''"
+  >
+    <template #filters>
+      <faction-picker v-model="owner" label="Owned by" hint="The faction that controls the station" />
+    </template>
+  </search-list>
 </template>
 
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { api, docsOf, nameSearch, type Station } from '@/api/client'
+import FactionPicker from '@/components/bgs/FactionPicker.vue'
 import SearchList, { type SearchRequest, type SearchRow } from '@/components/bgs/SearchList.vue'
 import { FIELDS } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
@@ -37,6 +46,15 @@ import { useGameNamesStore } from '@/stores/gameNames'
 useHead({ title: 'Stations' })
 
 const names = useGameNamesStore()
+const route = useRoute()
+const router = useRouter()
+
+// The owning faction lives in the URL (?faction=<name>), like the search, so it can be linked to
+const owner = computed({
+  get: () => (typeof route.query.faction === 'string' && route.query.faction ? route.query.faction : null),
+  set: (name: string | null) =>
+    void router.replace({ query: { ...route.query, faction: name ?? undefined, page: undefined } }),
+})
 
 const HEADERS = [
   { title: FIELDS.station.label, field: FIELDS.station, key: 'name', sortable: false },
@@ -48,8 +66,11 @@ const HEADERS = [
   { title: FIELDS.state.label, field: FIELDS.state, key: 'state', sortable: false },
 ]
 
-async function search({ page, text, signal }: SearchRequest) {
-  const { data } = await api.GET('/ebgs/v6/stations', { params: { query: { page, ...nameSearch(text) } }, signal })
+async function search({ page, text, filters, signal }: SearchRequest) {
+  // The API needs a filter: with only a faction, every station it owns
+  const name = text || !filters.faction ? nameSearch(text) : {}
+  const faction = filters.faction ? { faction: [filters.faction] } : {}
+  const { data } = await api.GET('/ebgs/v6/stations', { params: { query: { page, ...name, ...faction } }, signal })
   return data ? { docs: docsOf<Station>(data), total: data.total } : null
 }
 

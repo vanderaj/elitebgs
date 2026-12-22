@@ -35,6 +35,7 @@ function settle() {
 async function setup(
   path: string,
   search: (request: SearchRequest) => Promise<{ docs: Item[]; total: number } | null>,
+  extra: { filters?: string[]; filterText?: string } = {},
 ) {
   const router = createRouter({
     history: createMemoryHistory(),
@@ -54,6 +55,7 @@ async function setup(
       search,
       toRow: ((item: Item): SearchRow => ({ id: item._id, name: item.name })) as (item: unknown) => SearchRow,
       itemRoute: (id: string) => ({ name: 'system-detail', params: { systemId: id } }),
+      ...extra,
     },
     global: { plugins: [router, createVuetify({ components, directives })] },
   })
@@ -102,6 +104,23 @@ describe('SearchList', () => {
     await settle()
     expect(wrapper.text()).toContain('Beta')
     expect(wrapper.text()).not.toContain('Alpha')
+  })
+
+  it('passes the page’s own filters from the URL, and searches again when one changes', async () => {
+    const search = vi.fn(() => Promise.resolve({ docs: [{ _id: 'abc', name: 'Sol' }], total: 1 }))
+    const { router, wrapper } = await setup('/systems?faction=Alpha%20Union&other=x', search, {
+      filters: ['faction'],
+      filterText: ' owned by Alpha Union',
+    })
+    expect(search).toHaveBeenLastCalledWith(expect.objectContaining({ filters: { faction: 'Alpha Union' } }))
+    expect(wrapper.get('[role="status"]').text()).toBe('Systems owned by Alpha Union: 1 to 1 of 1.')
+    // A key that isn't one of the page's filters changes nothing
+    await router.replace({ query: { faction: 'Alpha Union', other: 'y' } })
+    await settle()
+    expect(search).toHaveBeenCalledTimes(1)
+    await router.replace({ query: { faction: 'Beta Corp' } })
+    await settle()
+    expect(search).toHaveBeenLastCalledWith(expect.objectContaining({ filters: { faction: 'Beta Corp' } }))
   })
 
   it('says when the search failed', async () => {

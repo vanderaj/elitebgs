@@ -15,8 +15,8 @@
 -->
 
 <!-- The search page for systems, factions or stations: a name search and a page of results
-     from the server. The search and page live in the URL (?q=&page=), so links, reloads and
-     the back button keep them. -->
+     from the server. The search, the page and any of the page's own filters live in the URL
+     (?q=&page=&faction=), so links, reloads and the back button keep them. -->
 <template>
   <v-container>
     <h1 class="text-headline-large mb-4">{{ title }}</h1>
@@ -36,6 +36,10 @@
           :prepend-inner-icon="mdiMagnify"
           @update:model-value="onInput"
         />
+      </v-col>
+      <!-- The page's own filters, beside the search -->
+      <v-col v-if="$slots.filters" cols="12" sm="8" md="6">
+        <slot name="filters" />
       </v-col>
     </v-row>
     <p class="text-body-medium my-2" role="status">{{ status }}</p>
@@ -80,6 +84,8 @@ import type { Field } from '@/fields'
 export interface SearchRequest {
   page: number
   text: string
+  /** the page's own filters from the URL (`filters` prop), when set */
+  filters: Record<string, string>
   signal: AbortSignal
 }
 
@@ -89,7 +95,18 @@ export interface SearchRow {
   [column: string]: string
 }
 
-const { title, searchLabel, example, noun, headers, search, toRow, itemRoute } = defineProps<{
+const {
+  title,
+  searchLabel,
+  example,
+  noun,
+  headers,
+  search,
+  toRow,
+  itemRoute,
+  filters = [],
+  filterText = '',
+} = defineProps<{
   title: string
   searchLabel: string
   example: string
@@ -98,14 +115,28 @@ const { title, searchLabel, example, noun, headers, search, toRow, itemRoute } =
   search: (request: SearchRequest) => Promise<{ docs: T[]; total: number } | null>
   toRow: (item: T) => SearchRow
   itemRoute: (id: string) => RouteLocationRaw
+  /** URL query keys of the page's own filters, besides q and page: a change searches again */
+  filters?: string[]
+  /** the filters in words for the status, such as " owned by Alpha Union" */
+  filterText?: string
 }>()
-defineSlots<{ default?: () => unknown }>()
+defineSlots<{ default?: () => unknown; filters?: () => unknown }>()
 
 const route = useRoute()
 const router = useRouter()
 
 const query = computed(() => (typeof route.query.q === 'string' ? route.query.q : ''))
 const page = computed(() => Math.max(1, Number(route.query.page) || 1))
+const filterValues = computed(() =>
+  Object.fromEntries(
+    filters.flatMap((key) => {
+      const value = route.query[key]
+      return typeof value === 'string' && value ? [[key, value]] : []
+    }),
+  ),
+)
+// Compared as text, so a new object with the same filters doesn't search again
+const filterKey = computed(() => JSON.stringify(filterValues.value))
 
 const items = shallowRef<T[]>([])
 const total = ref(0)
@@ -140,7 +171,9 @@ const requests = useLatestRequest()
 async function load() {
   const signal = requests.start()
   loading.value = true
-  const result = await search({ page: page.value, text: query.value, signal }).catch(() => null)
+  const result = await search({ page: page.value, text: query.value, filters: filterValues.value, signal }).catch(
+    () => null,
+  )
   if (signal.aborted) return
   failed.value = result === null
   items.value = result?.docs ?? []
@@ -148,16 +181,17 @@ async function load() {
   loading.value = false
 }
 
-watch([query, page], load, { immediate: true })
+watch([query, page, filterKey], load, { immediate: true })
 
 const status = computed(() => {
   if (loading.value) return 'Searching…'
   if (failed.value) return 'The search failed. Try again later.'
-  if (!total.value) return query.value ? `No ${noun} match “${query.value}”.` : `No ${noun} found.`
+  if (!total.value)
+    return query.value ? `No ${noun}${filterText} match “${query.value}”.` : `No ${noun}${filterText} found.`
   const first = (page.value - 1) * 10 + 1
   const last = first + items.value.length - 1
   const matching = query.value ? ` matching “${query.value}”` : ''
-  return `${noun.charAt(0).toUpperCase() + noun.slice(1)}${matching}: ${first} to ${last} of ${total.value.toLocaleString('en-GB')}.`
+  return `${noun.charAt(0).toUpperCase() + noun.slice(1)}${filterText}${matching}: ${first} to ${last} of ${total.value.toLocaleString('en-GB')}.`
 })
 </script>
 

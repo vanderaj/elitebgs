@@ -35,6 +35,7 @@ const ROUTES = [
   '/factions',
   `/factions/${faction.docs[0]._id}`,
   '/stations',
+  '/stations?faction=Mother%20Gaia',
   `/stations/${station.docs[0]._id}`,
   '/profile',
   '/admin',
