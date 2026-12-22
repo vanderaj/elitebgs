@@ -48,7 +48,11 @@ export const lightTheme = {
     info: colors.indigo.darken1,
     success: colors.green.darken3,
     warning: '#8A5300', // dark amber: yellow can't be text on white
-    toolbar: colors.deepOrange.darken4,
+    // The top bar is the page's own colour, set off by a border: the orange is kept for the
+    // logo, the current page's mark and buttons
+    toolbar: WHITE,
+    // Fill only: the cookie notice, dark on the light page
+    notice: colors.grey.darken4,
     // State chips by category (utils/stateCategories.ts), drawn as tonal chips: text in the
     // colour on a 12% tint of it, so each needs a margin over 4.5:1 on white
     'state-conflict': colors.red.darken4,
@@ -66,7 +70,8 @@ export const lightTheme = {
     'on-info': WHITE,
     'on-success': WHITE,
     'on-warning': WHITE,
-    'on-toolbar': WHITE,
+    'on-toolbar': BLACK,
+    'on-notice': WHITE,
     'on-state-conflict': WHITE,
     'on-state-influence': WHITE,
     'on-state-economic': WHITE,
@@ -93,6 +98,7 @@ export const darkTheme = {
     success: colors.green.lighten1,
     warning: colors.yellow.base,
     toolbar: colors.grey.darken4,
+    notice: colors.grey.lighten2,
     'state-conflict': colors.red.lighten3,
     'state-influence': colors.purple.lighten3,
     'state-economic': colors.green.lighten2,
@@ -109,6 +115,7 @@ export const darkTheme = {
     'on-success': BLACK,
     'on-warning': BLACK,
     'on-toolbar': WHITE,
+    'on-notice': BLACK,
     'on-state-conflict': BLACK,
     'on-state-influence': BLACK,
     'on-state-economic': BLACK,

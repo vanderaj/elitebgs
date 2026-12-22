@@ -44,7 +44,7 @@ export const GLOSSARY = {
   states: term(
     'States',
     'A faction can be in several states at once in each system, and in different states in different systems. Active states are in effect now. Pending states may begin at a coming tick. Recovering states have ended and are wearing off. The main state is the one the game names first.',
-    'States follow from what happens in the system: trade can bring a Boom, crime Civil Unrest, high influence Expansion, and conflicts War, Civil War or Election. The chips on each table are coloured by kind (conflict, influence, economic, security, events and other), with a key above the table; select colours in the key to show only the rows with states of each selected kind.',
+    'States follow from what happens in the system: trade can bring a Boom, crime Civil Unrest, high influence Expansion, and conflicts War, Civil War or Election. The chips on each table show their kind (conflict, influence, economic, security, events and other) by colour and icon, with a key above the table; select kinds in the key to show only the rows with states of each selected kind.',
   ),
   conflicts: term(
     'Conflicts',

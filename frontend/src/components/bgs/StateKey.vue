@@ -18,7 +18,7 @@
      toggle button, and the table shows only the rows with states of every kind selected. -->
 <template>
   <div class="state-key">
-    <span id="state-key-label" class="text-medium-emphasis">State colours:</span>
+    <span id="state-key-label" class="text-medium-emphasis">State kinds:</span>
     <ul class="state-key__list" aria-labelledby="state-key-label">
       <li v-for="category in STATE_CATEGORIES" :key="category.key">
         <v-chip
@@ -27,7 +27,8 @@
           size="small"
           :color="category.color"
           :variant="isSelected(category.key) ? 'flat' : 'tonal'"
-          :prepend-icon="isSelected(category.key) ? mdiCheck : undefined"
+          :prepend-icon="category.icon"
+          :append-icon="isSelected(category.key) ? mdiCheck : undefined"
           :aria-pressed="isSelected(category.key)"
           :title="`Show only rows with a ${category.label.toLowerCase()} state`"
           @click="toggle(category.key)"
@@ -35,7 +36,7 @@
         >
       </li>
     </ul>
-    <span class="text-body-small text-medium-emphasis">Select colours to show only rows with states of each kind</span>
+    <span class="text-body-small text-medium-emphasis">Select kinds to show only rows with states of each</span>
   </div>
 </template>
 

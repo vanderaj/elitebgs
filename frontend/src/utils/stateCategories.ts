@@ -14,16 +14,26 @@
  * limitations under the License.
  */
 
-// The kinds of faction state (upstream #123), each with a theme colour for its chips (#222).
-// The colours are contrast-checked in both themes (plugins/vuetify.test.ts).
+// The kinds of faction state (upstream #123), each with a theme colour for its chips (#222) and
+// an icon, so the kind doesn't rest on colour alone. The colours are contrast-checked in both
+// themes (plugins/vuetify.test.ts).
+
+import {
+  mdiCalendarAlert,
+  mdiCashMultiple,
+  mdiDotsHorizontalCircleOutline,
+  mdiFlagOutline,
+  mdiShieldOutline,
+  mdiSwordCross,
+} from '@mdi/js'
 
 export const STATE_CATEGORIES = [
-  { key: 'conflict', label: 'Conflict', color: 'state-conflict' },
-  { key: 'influence', label: 'Influence', color: 'state-influence' },
-  { key: 'economic', label: 'Economic', color: 'state-economic' },
-  { key: 'security', label: 'Security', color: 'state-security' },
-  { key: 'events', label: 'Events', color: 'state-events' },
-  { key: 'other', label: 'Other', color: 'state-other' },
+  { key: 'conflict', label: 'Conflict', color: 'state-conflict', icon: mdiSwordCross },
+  { key: 'influence', label: 'Influence', color: 'state-influence', icon: mdiFlagOutline },
+  { key: 'economic', label: 'Economic', color: 'state-economic', icon: mdiCashMultiple },
+  { key: 'security', label: 'Security', color: 'state-security', icon: mdiShieldOutline },
+  { key: 'events', label: 'Events', color: 'state-events', icon: mdiCalendarAlert },
+  { key: 'other', label: 'Other', color: 'state-other', icon: mdiDotsHorizontalCircleOutline },
 ] as const
 
 export type StateCategory = (typeof STATE_CATEGORIES)[number]

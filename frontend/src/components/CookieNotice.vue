@@ -15,9 +15,9 @@
 -->
 
 <template>
-  <v-snackbar v-model="show" timeout="-1" location="bottom" color="toolbar">
+  <v-snackbar v-model="show" timeout="-1" location="bottom" color="notice">
     This site uses a cookie only to keep you logged in.
-    <router-link :to="{ name: 'privacy-policy' }" class="text-white">Privacy policy</router-link>
+    <router-link :to="{ name: 'privacy-policy' }" class="notice-link">Privacy policy</router-link>
     <template #actions>
       <v-btn variant="text" @click="dismiss">Got it</v-btn>
     </template>
@@ -50,3 +50,11 @@ function dismiss() {
   }
 }
 </script>
+
+<style scoped>
+/* The notice's own text colour, underlined as a link */
+.notice-link {
+  color: inherit;
+  text-decoration: underline;
+}
+</style>

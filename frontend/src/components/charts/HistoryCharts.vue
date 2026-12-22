@@ -43,6 +43,7 @@
       </v-col>
     </v-row>
     <p role="status" class="text-body-medium mb-2">{{ status }}</p>
+    <loading-outline v-if="loading" shape="chart" />
     <v-btn
       v-if="history && !only && recordCount > 0"
       variant="text"
@@ -114,6 +115,7 @@ import { mdiDownload } from '@mdi/js'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useTheme } from 'vuetify'
 import { fetchFactionHistory, fetchSystemHistory, fetchTickTimes } from '@/api/entities'
+import LoadingOutline from '@/components/LoadingOutline.vue'
 import { chartTheme } from '@/components/charts/chartTheme'
 import HistoryChart, { type ChartView } from '@/components/charts/HistoryChart.vue'
 import InfluenceTables from '@/components/charts/InfluenceTables.vue'

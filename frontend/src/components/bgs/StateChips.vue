@@ -22,8 +22,9 @@
   <ul v-else class="state-chips">
     <li v-for="item in items" :key="item.state">
       <v-chip size="small" :color="item.color" variant="tonal" :title="item.title">
-        <v-icon v-if="item.icon" :icon="item.icon" start aria-hidden="true" />
-        {{ item.name }}<span class="d-sr-only">, {{ item.category }}</span
+        <v-icon :icon="item.kindIcon" start aria-hidden="true" />{{ item.name
+        }}<v-icon v-if="item.icon" :icon="item.icon" end aria-hidden="true" /><span class="d-sr-only"
+          >, {{ item.category }}</span
         ><span v-if="item.trend" class="d-sr-only">, {{ item.trend }}</span>
       </v-chip>
     </li>
@@ -57,6 +58,7 @@ const items = computed(() =>
         trend: trend && TREND_LABEL[trend],
         icon: trend && ICON[trend],
         color: category.color,
+        kindIcon: category.icon,
         title: [`${category.label} state`, trend && TREND_LABEL[trend]].filter(Boolean).join(', '),
       }
     })

@@ -15,7 +15,7 @@
 -->
 
 <template>
-  <v-app-bar color="toolbar" density="comfortable">
+  <v-app-bar color="toolbar" density="comfortable" flat border="b" class="app-bar">
     <template #prepend>
       <v-btn :to="{ name: 'home' }" exact icon aria-label="Elite BGS home">
         <v-avatar><v-img :src="logo" alt="" /></v-avatar>
@@ -36,6 +36,7 @@
     <template #append>
       <v-btn
         variant="text"
+        :color="ticks.overdue ? 'warning' : undefined"
         :to="{ name: 'tick' }"
         :prepend-icon="ticks.overdue ? mdiAlertCircleOutline : smAndUp ? mdiAlarm : undefined"
         :aria-label="tickLabel"
@@ -145,3 +146,15 @@ const themeLabel = computed(() =>
   themeStore.name === 'light' ? 'Switch to the dark theme' : 'Switch to the light theme',
 )
 </script>
+
+<style scoped>
+/* The page you are on is underlined in the site's orange (and is the current link to screen
+   readers), instead of the grey fill */
+.app-bar :deep(.v-btn--active:not(.v-btn--icon)) {
+  box-shadow: inset 0 -3px 0 rgb(var(--v-theme-primary));
+}
+
+.app-bar :deep(.v-btn--active:not(.v-btn--icon) > .v-btn__overlay) {
+  opacity: 0;
+}
+</style>

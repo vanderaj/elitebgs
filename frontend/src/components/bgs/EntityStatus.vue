@@ -20,7 +20,7 @@
   <div v-if="state !== 'loaded'" role="status">
     <template v-if="state === 'loading'">
       <h1 class="text-headline-large mb-4">Loading the {{ noun }}…</h1>
-      <v-progress-linear indeterminate color="secondary" aria-hidden="true" />
+      <loading-outline shape="detail" />
     </template>
     <template v-else>
       <h1 class="text-headline-large mb-4">
@@ -39,6 +39,7 @@
 </template>
 
 <script setup lang="ts">
+import LoadingOutline from '@/components/LoadingOutline.vue'
 import type { LoadState } from '@/composables/useEntity'
 
 defineProps<{ state: LoadState; noun: string; back: 'systems' | 'factions' | 'stations' }>()
