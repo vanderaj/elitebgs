@@ -48,8 +48,16 @@
       </template>
       <template #[`item.influence`]="{ item }">
         {{ formatInfluence(item.influence) }}
-        <!-- The share at a glance; the number above says it, so the bar is hidden from screen readers -->
-        <span class="influence-bar" aria-hidden="true">
+        <!-- Its course over the history charts' window, once they have loaded it -->
+        <influence-sparkline
+          v-if="influenceLines"
+          :points="pointsOf(item)"
+          :time-min="influenceLines!.timeMin"
+          :time-max="influenceLines!.timeMax"
+          :period="influenceLines!.period"
+        />
+        <!-- Otherwise the share at a glance; the number above says it, so the bar is hidden from screen readers -->
+        <span v-else class="influence-bar" aria-hidden="true">
           <span :style="{ width: `${Math.min(100, Math.max(0, item.influence * 100))}%` }" />
         </span>
         <ul v-if="warnings.get(item.id)" class="influence-warnings">
@@ -89,10 +97,12 @@ import { computed } from 'vue'
 import type { ActiveState, TrendingState } from '@/api/client'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
+import InfluenceSparkline from '@/components/bgs/InfluenceSparkline.vue'
 import StateChips from '@/components/bgs/StateChips.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { FIELDS } from '@/fields'
 import { formatCount, formatInfluence } from '@/utils/bgs'
+import type { InfluenceLines } from '@/utils/sparkline'
 import { hasStatesOfKinds, statesKey, type StateCategoryKey } from '@/utils/stateCategories'
 import { describeChange, type TickChange } from '@/utils/trend'
 import { influenceWarnings } from '@/utils/warnings'
@@ -127,6 +137,7 @@ const {
   kinds = [],
   linkTo,
   showTickChange,
+  influenceLines = null,
 } = defineProps<{
   rows: PresenceRow[]
   filter?: string | null
@@ -134,7 +145,18 @@ const {
   kinds?: StateCategoryKey[]
   linkTo: 'faction' | 'system'
   showTickChange?: boolean
+  /** each row's influence over the history charts' window, by name: drawn as sparklines */
+  influenceLines?: InfluenceLines | null
 }>()
+
+const lineByName = computed(() => new Map((influenceLines?.lines ?? []).map((line) => [line.name, line])))
+// A row with no record in the window hasn't changed in it: a flat line from its last update
+function pointsOf(row: PresenceRow): [number, number | null][] {
+  const line = lineByName.value.get(row.name)
+  if (line) return line.points
+  const since = Math.max(influenceLines?.timeMin ?? 0, Date.parse(row.updated) || 0)
+  return [[since, row.influence * 100]]
+}
 
 const shownRows = computed(() =>
   kinds.length ? rows.filter((r) => hasStatesOfKinds([...r.active, ...r.pending, ...r.recovering], kinds)) : rows,

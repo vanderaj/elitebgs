@@ -99,6 +99,19 @@ describe('HistoryCharts', () => {
     expect((await stateRows(wrapper))[0]!.to).toBe('Now')
   })
 
+  it('hands each row’s influence line to the table beside it, and none when it fails', async () => {
+    const wrapper = mountCharts()
+    await flushPromises()
+    const sent = wrapper.emitted('influence')!.at(-1)![0] as { lines: unknown[]; timeMin: number; period: string }
+    expect(sent.lines.length).toBeGreaterThan(0)
+    expect(sent.timeMin).toBe(NOW - 10 * DAY)
+    expect(sent.period).toBe('over the last 10 days')
+    api.answer = () => Promise.reject(new Error('systems: 400'))
+    await wrapper.get('button[value="7"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.emitted('influence')!.at(-1)).toEqual([null])
+  })
+
   it('takes a custom range of UTC dates, and ends open states at its end (#220)', async () => {
     const wrapper = mountCharts()
     await flushPromises()

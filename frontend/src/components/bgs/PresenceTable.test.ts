@@ -23,6 +23,7 @@ import * as directives from 'vuetify/directives'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { routes } from '@/router'
 import { expectNoAxeViolations } from '@/test/axe'
+import type { InfluenceLines } from '@/utils/sparkline'
 import PresenceTable, { type PresenceRow } from './PresenceTable.vue'
 
 function row(name: string, influence: number, extra: Partial<PresenceRow> = {}): PresenceRow {
@@ -49,7 +50,7 @@ const ROWS = [
   row('Delta', 0.02),
 ]
 
-async function mountTable(props: { filter?: string } = {}) {
+async function mountTable(props: { filter?: string; influenceLines?: InfluenceLines } = {}) {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/')
   return mount(PresenceTable, {
@@ -77,6 +78,12 @@ afterEach(() => {
 })
 
 describe('PresenceTable warnings', () => {
+  it('shows bars until the history has loaded', async () => {
+    const wrapper = await mountTable()
+    expect(wrapper.findAll('.influence-bar')).toHaveLength(ROWS.length)
+    expect(wrapper.find('.sparkline').exists()).toBe(false)
+  })
+
   it('marks influence close to Expansion, Retreat and a conflict, with the reason in words', async () => {
     const wrapper = await mountTable()
     expect(warningsByRow(wrapper)).toEqual({
@@ -87,6 +94,33 @@ describe('PresenceTable warnings', () => {
     })
     // Screen readers get the sentence, not just the chip's word
     expect(wrapper.text()).toContain('Retreat risk: Under 2.5% influence (2.0%): goes into Retreat unless native')
+    await expectNoAxeViolations(wrapper.element)
+  })
+
+  it('draws a sparkline of each row, flat for one not updated in the window', async () => {
+    const wrapper = await mountTable({
+      influenceLines: {
+        lines: [
+          {
+            name: 'Alpha',
+            points: [
+              [0, 70],
+              [50, 76],
+            ],
+          },
+        ],
+        timeMin: 0,
+        timeMax: 100,
+        period: 'over the last 10 days',
+      },
+    })
+    const rows = wrapper.findAll('tbody tr')
+    expect(rows[0]!.get('.sparkline svg').attributes('aria-hidden')).toBe('true')
+    expect(rows[0]!.text()).toContain('Up from 70.0% to 76.0% over the last 10 days')
+    expect(rows[0]!.find('.influence-bar').exists()).toBe(false)
+    // No record in the window: unchanged in it
+    expect(rows[1]!.text()).toContain('Steady at 10.0% over the last 10 days')
+    expect(rows.every((r) => !r.find('.influence-bar').exists())).toBe(true)
     await expectNoAxeViolations(wrapper.element)
   })
 
