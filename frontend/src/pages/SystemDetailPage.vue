@@ -129,6 +129,7 @@ import { formatCount } from '@/utils/bgs'
 import { systemRows } from '@/utils/presence'
 import { systemLinks } from '@/utils/external'
 import type { StateCategoryKey } from '@/utils/stateCategories'
+import { stateHintText } from '@/utils/stateHints'
 import type { InfluenceLines } from '@/utils/sparkline'
 
 const { systemId } = defineProps<{ systemId: string }>()
@@ -160,7 +161,7 @@ const details = computed((): DetailItem[] => {
     { field: FIELDS.secondaryEconomy, value: names.name('economy', s.secondary_economy) },
     { field: FIELDS.security, value: names.name('security', s.security) },
     { field: FIELDS.population, value: formatCount(s.population) },
-    { field: FIELDS.state, value: names.name('state', s.state) },
+    { field: FIELDS.state, value: names.name('state', s.state), hint: stateHintText(s.state) },
     {
       field: FIELDS.controllingFaction,
       value: s.controlling_minor_faction_cased,

@@ -108,3 +108,13 @@ describe('the state key as a filter', () => {
     wrapper.unmount()
   })
 })
+
+describe('StateKey tooltips', () => {
+  it('say which rows each kind shows, with the right article', () => {
+    const wrapper = mount(StateKey, { global: { plugins: [createVuetify({ components, directives })] } })
+    const titles = wrapper.findAll('[title]').map((el) => el.attributes('title'))
+    expect(titles).toContain('Show only rows with a conflict state')
+    expect(titles).toContain('Show only rows with an influence state')
+    expect(titles).toContain('Show only rows with an economic state')
+  })
+})

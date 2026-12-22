@@ -16,10 +16,11 @@
 
 <!-- The facts about a system, faction or station, as a description list drawn as a grid of cards,
      each with its field's icon. Each label has its field's help, and a value with a route is a
-     link. Ends with when the data was last updated. -->
+     link. Ends with when the data was last updated. A card can have a tooltip (the State card says
+     how to extend or end its state). -->
 <template>
   <dl class="detail-list">
-    <div v-for="item in items" :key="item.field.label" class="detail-card">
+    <div v-for="item in items" :key="item.field.label" class="detail-card" :title="item.hint">
       <v-icon v-if="fieldIcon(item.field)" :icon="fieldIcon(item.field)" class="detail-icon" aria-hidden="true" />
       <dt>{{ item.field.label }}<field-help :field="item.field" /></dt>
       <dd>
@@ -45,6 +46,8 @@ export interface DetailItem {
   field: Field
   value: string | undefined
   to?: RouteLocationRaw
+  /** A tooltip for the card, such as how to extend or end the state shown */
+  hint?: string | undefined
 }
 
 defineProps<{ items: DetailItem[]; updated?: string }>()
