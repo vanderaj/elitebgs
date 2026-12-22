@@ -54,4 +54,23 @@ describe('DetailList', () => {
     for (const card of cards) expect(card.get('.detail-icon').attributes('aria-hidden')).toBe('true')
     await expectNoAxeViolations(wrapper.element)
   })
+
+  it('gives a card the tooltip its item asks for', async () => {
+    const router = createRouter({ history: createMemoryHistory(), routes })
+    await router.push('/')
+    const wrapper = mount(DetailList, {
+      props: {
+        items: [
+          { field: FIELDS.state, value: 'Boom', hint: 'Extend: trade' },
+          { field: FIELDS.government, value: 'Democracy' },
+        ],
+      },
+      global: {
+        plugins: [router, createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })],
+      },
+    })
+    const cards = wrapper.findAll('dl > .detail-card')
+    expect(cards[0]!.attributes('title')).toBe('Extend: trade')
+    expect(cards[1]!.attributes('title')).toBeUndefined()
+  })
 })

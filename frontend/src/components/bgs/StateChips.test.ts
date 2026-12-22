@@ -66,12 +66,20 @@ describe('StateChips', () => {
     ).toBe('Boom, Economic')
   })
 
-  it('colours each chip by its category and names it in the tooltip', () => {
-    const chips = mountChips([{ state: 'war', trend: 1 }, { state: 'lockdown' }]).findAll('.v-chip')
+  it('colours each chip by its category, and names it with hints to extend or end it in the tooltip', () => {
+    const chips = mountChips([{ state: 'war', trend: 1 }, { state: 'lockdown' }, { state: 'nosuchstate' }]).findAll(
+      '.v-chip',
+    )
     expect(chips[0]!.classes()).toContain('text-state-conflict')
-    expect(chips[0]!.attributes('title')).toBe('Conflict state, trending up')
+    expect(chips[0]!.attributes('title')).toBe(
+      'Conflict state, trending up\nWin days: combat bonds, bounties, combat missions\nLength: until one side wins 4 days, 7 days at most',
+    )
     expect(chips[1]!.classes()).toContain('text-state-security')
-    expect(chips[1]!.attributes('title')).toBe('Security state')
+    expect(chips[1]!.attributes('title')).toBe(
+      'Security state\nExtend: murders, illegal weapons, missions against it\nEnd: bounties: nothing else helps',
+    )
+    // A state new to the game has no hints yet
+    expect(chips[2]!.attributes('title')).toBe('Other state')
   })
 
   it('marks each chip’s kind with an icon, before the name, and its trend after it', () => {

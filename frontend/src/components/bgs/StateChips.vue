@@ -16,7 +16,8 @@
 
 <!-- A faction's active, pending or recovering states, ordered and coloured by category
      (upstream #123, #222). The category is also in the chip's text for screen readers and in its
-     tooltip, and a trend is shown by an arrow and in words: never by colour alone (WCAG 1.4.1). -->
+     tooltip, and a trend is shown by an arrow and in words: never by colour alone (WCAG 1.4.1).
+     The tooltip adds how to extend or end the state; the Guide lists the same hints. -->
 <template>
   <span v-if="!states.length" class="text-medium-emphasis">None</span>
   <ul v-else class="state-chips">
@@ -38,6 +39,7 @@ import type { ActiveState, TrendingState } from '@/api/client'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { TREND_LABEL, type Trend, trendOf } from '@/utils/bgs'
 import { categoryOrder, stateCategory } from '@/utils/stateCategories'
+import { stateHintText } from '@/utils/stateHints'
 
 const { states } = defineProps<{ states: Array<ActiveState | TrendingState> }>()
 const names = useGameNamesStore()
@@ -59,7 +61,12 @@ const items = computed(() =>
         icon: trend && ICON[trend],
         color: category.color,
         kindIcon: category.icon,
-        title: [`${category.label} state`, trend && TREND_LABEL[trend]].filter(Boolean).join(', '),
+        title: [
+          [`${category.label} state`, trend && TREND_LABEL[trend]].filter(Boolean).join(', '),
+          stateHintText(s.state),
+        ]
+          .filter(Boolean)
+          .join('\n'),
       }
     })
     .sort((a, b) => a.order - b.order),

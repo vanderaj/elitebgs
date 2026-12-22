@@ -55,6 +55,7 @@ import { FIELDS, serviceName } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatDistance } from '@/utils/bgs'
 import { stationLinks } from '@/utils/external'
+import { stateHintText } from '@/utils/stateHints'
 
 const { stationId } = defineProps<{ stationId: string }>()
 const names = useGameNamesStore()
@@ -80,7 +81,7 @@ const details = computed((): DetailItem[] => {
     },
     { field: FIELDS.government, value: names.name('government', s.government) },
     { field: FIELDS.allegiance, value: names.name('superpower', s.allegiance) },
-    { field: FIELDS.state, value: names.name('state', s.state) },
+    { field: FIELDS.state, value: names.name('state', s.state), hint: stateHintText(s.state) },
     { field: FIELDS.economy, value: names.name('economy', s.economy) },
     {
       field: FIELDS.distance,

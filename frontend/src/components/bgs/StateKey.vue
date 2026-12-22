@@ -30,7 +30,7 @@
           :prepend-icon="category.icon"
           :append-icon="isSelected(category.key) ? mdiCheck : undefined"
           :aria-pressed="isSelected(category.key)"
-          :title="`Show only rows with a ${category.label.toLowerCase()} state`"
+          :title="`Show only rows with ${article(category.label)} ${category.label.toLowerCase()} state`"
           @click="toggle(category.key)"
           >{{ category.label }}</v-chip
         >
@@ -49,6 +49,11 @@ const selected = defineModel<StateCategoryKey[]>({ default: () => [] })
 
 function isSelected(kind: StateCategoryKey): boolean {
   return selected.value.includes(kind)
+}
+
+// "an influence state", "a conflict state"
+function article(word: string): string {
+  return /^[aeiou]/i.test(word) ? 'an' : 'a'
 }
 
 function toggle(kind: StateCategoryKey): void {

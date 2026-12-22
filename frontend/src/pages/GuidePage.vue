@@ -139,6 +139,31 @@
       <h3 :id="id" tabindex="-1">{{ entry.term }}</h3>
       <p v-for="(paragraph, i) in entry.paragraphs" :key="i">{{ paragraph }}</p>
     </template>
+    <h3 id="state-hints" tabindex="-1">Extending and ending states</h3>
+    <p>
+      Hovering over a state, or the State card on a system's page, shows these hints: what makes the state last longer
+      or end sooner. Conflicts end when one side has won four days, or after seven.
+    </p>
+    <v-table density="compact" aria-label="How to extend or end each state" class="mb-4">
+      <thead>
+        <tr>
+          <th scope="col">State</th>
+          <th scope="col">Hints</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(hints, state) in STATE_HINTS" :key="state">
+          <th scope="row">{{ names.name('state', state) }}</th>
+          <td>
+            <ul class="hint-list">
+              <li v-for="hint in hints" :key="hint.label">
+                <strong>{{ hint.label }}:</strong> {{ hint.text }}
+              </li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </v-table>
     <p>
       For strategy, and the experiments behind these rules, see
       <a href="https://sinc.science/bgsguide.pdf" target="_blank" rel="noopener noreferrer"
@@ -167,6 +192,17 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
 import { GLOSSARY } from '@/glossary'
+import { useGameNamesStore } from '@/stores/gameNames'
+import { STATE_HINTS } from '@/utils/stateHints'
 
 useHead({ title: 'Guide' })
+const names = useGameNamesStore()
 </script>
+
+<style scoped>
+.hint-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+</style>
