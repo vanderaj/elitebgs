@@ -19,7 +19,7 @@
 // records start in a basic form (a system or faction first seen in a conflict, say) and fill
 // in later; a missing value is left out, never null.
 
-import type { FactionId, StationId, SystemId } from '@elitebgs/db'
+import type { FactionId, PowerplayConflictProgress, StationId, SystemId } from '@elitebgs/db'
 
 export interface NameAlias {
   name: string
@@ -74,7 +74,31 @@ export interface SystemRecord {
   factions?: SystemFactionRef[]
   conflicts?: SystemConflict[]
   updated_at?: Date
+  // PowerPlay, current values only (null clears them: the system has left PowerPlay)
+  controlling_power?: string | null
+  powers?: string[]
+  powerplay_state?: string | null
+  powerplay_control_progress?: number | null
+  powerplay_reinforcement?: number | null
+  powerplay_undermining?: number | null
+  powerplay_conflict_progress?: PowerplayConflictProgress[]
+  powerplay_updated_at?: Date | null
 }
+
+/** A system's PowerPlay columns, all set together */
+export type PowerplayValues = Required<
+  Pick<
+    SystemRecord,
+    | 'controlling_power'
+    | 'powers'
+    | 'powerplay_state'
+    | 'powerplay_control_progress'
+    | 'powerplay_reinforcement'
+    | 'powerplay_undermining'
+    | 'powerplay_conflict_progress'
+    | 'powerplay_updated_at'
+  >
+>
 
 export interface SystemHistoryEntry {
   system_id: SystemId

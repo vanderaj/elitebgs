@@ -1,0 +1,45 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+description: >-
+  The system's PowerPlay values as last reported. PowerPlay states and control change weekly, on
+  Thursdays at 07:00 UTC: values reported before the latest change may be out of date. Current
+  values only; no history is kept.
+required: [powers, conflict_progress, updated_at]
+properties:
+  controlling_power:
+    type: string
+    description: The power that controls the system. Left out when none does.
+    examples: [Edmund Mahon]
+  powers:
+    type: array
+    description: The powers present in the system (empty outside PowerPlay).
+    items: { type: string }
+    examples: [[Edmund Mahon, Aisling Duval]]
+  state:
+    type: string
+    description: >-
+      The system's PowerPlay state, in lower case: `exploited`, `fortified` and `stronghold` for a
+      controlled system, `unoccupied` for one a power can acquire. Left out outside PowerPlay.
+    examples: [stronghold]
+  control_progress:
+    type: number
+    description: The controlling power's progress through its current state.
+  reinforcement: { type: integer, minimum: 0, description: Control points from reinforcement this cycle. }
+  undermining: { type: integer, minimum: 0, description: Control points from undermining this cycle. }
+  conflict_progress:
+    type: array
+    description: >-
+      In an unoccupied system, each power's progress towards acquiring it, as a fraction of the
+      control points needed: 0.3 starts an acquisition conflict, 1 acquires the system.
+    items:
+      type: object
+      additionalProperties: false
+      required: [power, progress]
+      properties:
+        power: { type: string }
+        progress: { type: number, minimum: 0 }
+  updated_at:
+    $ref: ./DateTime.yaml
+    description: When these values were reported.

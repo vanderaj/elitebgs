@@ -46,6 +46,7 @@
         :kinds="kinds"
         :influence-lines="influenceLines"
         link-to="faction"
+        :label="`${system.name}: factions`"
         class="mt-2"
       />
 
@@ -129,6 +130,7 @@ import { formatCount } from '@/utils/bgs'
 import { systemRows } from '@/utils/presence'
 import { systemLinks } from '@/utils/external'
 import type { StateCategoryKey } from '@/utils/stateCategories'
+import { powerplayDetails, powerplaySummary } from '@/utils/powerplay'
 import { stateHintText } from '@/utils/stateHints'
 import type { InfluenceLines } from '@/utils/sparkline'
 
@@ -169,6 +171,7 @@ const details = computed((): DetailItem[] => {
         ? { name: 'faction-detail', params: { factionId: s.controlling_minor_faction_id } }
         : undefined,
     },
+    { field: FIELDS.powerplay, value: powerplaySummary(s.powerplay), note: powerplayDetails(s.powerplay) },
   ]
 })
 

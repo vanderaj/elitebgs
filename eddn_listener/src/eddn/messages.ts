@@ -62,6 +62,24 @@ const conflictSchema = z.object({
 })
 export type MessageConflict = z.infer<typeof conflictSchema>
 
+// PowerPlay fields (FSDJump, Location and CarrierJump). An unusable value is dropped (catch)
+// rather than turning the whole message away: the BGS data in it is still good.
+const powerName = z.string().min(1).max(100)
+const count = z.number().int().nonnegative().max(2_000_000_000)
+const powerplayFields = {
+  ControllingPower: powerName.optional().catch(undefined),
+  Powers: z.array(powerName).max(30).optional().catch(undefined),
+  PowerplayState: z.string().min(1).max(50).optional().catch(undefined),
+  PowerplayStateControlProgress: z.number().optional().catch(undefined),
+  PowerplayStateReinforcement: count.optional().catch(undefined),
+  PowerplayStateUndermining: count.optional().catch(undefined),
+  PowerplayConflictProgress: z
+    .array(z.object({ Power: powerName, ConflictProgress: z.number().nonnegative() }))
+    .max(30)
+    .optional()
+    .catch(undefined),
+}
+
 /** FSDJump, Location and CarrierJump: a system and its factions. */
 export const jumpMessageSchema = z.object({
   event: text,
@@ -78,6 +96,7 @@ export const jumpMessageSchema = z.object({
   Population: z.number().optional(),
   Factions: z.array(factionSchema),
   Conflicts: z.array(conflictSchema).optional(),
+  ...powerplayFields,
 })
 export type JumpMessageInput = z.infer<typeof jumpMessageSchema>
 

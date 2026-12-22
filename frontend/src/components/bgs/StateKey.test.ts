@@ -51,7 +51,7 @@ const Page = defineComponent({
     const kinds = ref<StateCategoryKey[]>([])
     return () => [
       h(StateKey, { modelValue: kinds.value, 'onUpdate:modelValue': (v: StateCategoryKey[]) => (kinds.value = v) }),
-      h(PresenceTable, { rows: ROWS, kinds: kinds.value, linkTo: 'system' }),
+      h(PresenceTable, { rows: ROWS, kinds: kinds.value, linkTo: 'system', label: 'Alpha Union: systems' }),
     ]
   },
 })

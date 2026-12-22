@@ -54,6 +54,7 @@
         :influence-lines="influenceLines"
         link-to="system"
         show-tick-change
+        :label="`${faction.name}: systems`"
         class="mt-2"
       />
 
@@ -71,6 +72,7 @@
       <columns-help v-if="conflicts.length" :fields="CONFLICT_HEADERS.map((h) => h.field)" />
       <v-data-table
         v-if="conflicts.length"
+        :aria-label="`${faction.name}: conflicts`"
         mobile-breakpoint="sm"
         :headers="CONFLICT_HEADERS"
         :items="conflicts"

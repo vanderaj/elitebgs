@@ -101,10 +101,42 @@ export interface SystemPageOptions {
   page: number | string
 }
 
+const POWERPLAY_COLUMNS = [
+  'controlling_power',
+  'powers',
+  'powerplay_state',
+  'powerplay_control_progress',
+  'powerplay_reinforcement',
+  'powerplay_undermining',
+  'powerplay_conflict_progress',
+  'powerplay_updated_at',
+]
+
+/**
+ * A system's PowerPlay values as the API returns them, grouped in one object, or undefined
+ * when no PowerPlay report has reached Elite BGS. Null values are left out.
+ */
+export function powerplayDoc(row: SystemRow): ApiDoc | undefined {
+  if (row.powerplay_updated_at === null) return undefined
+  const doc: ApiDoc = {
+    powers: row.powers,
+    conflict_progress: row.powerplay_conflict_progress,
+    updated_at: row.powerplay_updated_at,
+  }
+  if (row.controlling_power !== null) doc.controlling_power = row.controlling_power
+  if (row.powerplay_state !== null) doc.state = row.powerplay_state
+  if (row.powerplay_control_progress !== null) doc.control_progress = row.powerplay_control_progress
+  if (row.powerplay_reinforcement !== null) doc.reinforcement = row.powerplay_reinforcement
+  if (row.powerplay_undermining !== null) doc.undermining = row.powerplay_undermining
+  return doc
+}
+
 /** A system row as the API returns it. */
 export function systemDoc(row: SystemRow): ApiDoc {
-  const doc = toDoc(row, { omitNull: ['needs_permit', 'reserve_type'] })
+  const doc = toDoc(row, { omitNull: ['needs_permit', 'reserve_type'], drop: POWERPLAY_COLUMNS })
   doc.population = toNumber(row.population)
+  const powerplay = powerplayDoc(row)
+  if (powerplay) doc.powerplay = powerplay
   return doc
 }
 

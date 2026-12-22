@@ -540,6 +540,8 @@ export interface components {
             /** @description Current conflicts. Left out when `minimal=true`. */
             conflicts?: components["schemas"]["SystemConflict"][];
             updated_at: components["schemas"]["DateTime"];
+            /** @description PowerPlay values. Left out when no PowerPlay report has reached Elite BGS. */
+            powerplay?: components["schemas"]["SystemPowerplay"];
             /** @description Present when `referenceSystem` or `referenceSystemId` is given. Distance in light years. */
             distanceFromReferenceSystem?: number;
             /** @description Present when `timeMin`, `timeMax` or `count` is given. */
@@ -561,6 +563,40 @@ export interface components {
             state: string;
             /** @description Trend reported by the game (positive, zero or negative). Frontier no longer varies it, so it is usually 0. */
             trend: number;
+        };
+        /** @description The system's PowerPlay values as last reported. PowerPlay states and control change weekly, on Thursdays at 07:00 UTC: values reported before the latest change may be out of date. Current values only; no history is kept. */
+        SystemPowerplay: {
+            /**
+             * @description The power that controls the system. Left out when none does.
+             * @example Edmund Mahon
+             */
+            controlling_power?: string;
+            /**
+             * @description The powers present in the system (empty outside PowerPlay).
+             * @example [
+             *       "Edmund Mahon",
+             *       "Aisling Duval"
+             *     ]
+             */
+            powers: string[];
+            /**
+             * @description The system's PowerPlay state, in lower case: `exploited`, `fortified` and `stronghold` for a controlled system, `unoccupied` for one a power can acquire. Left out outside PowerPlay.
+             * @example stronghold
+             */
+            state?: string;
+            /** @description The controlling power's progress through its current state. */
+            control_progress?: number;
+            /** @description Control points from reinforcement this cycle. */
+            reinforcement?: number;
+            /** @description Control points from undermining this cycle. */
+            undermining?: number;
+            /** @description In an unoccupied system, each power's progress towards acquiring it, as a fraction of the control points needed: 0.3 starts an acquisition conflict, 1 acquires the system. */
+            conflict_progress: {
+                power: string;
+                progress: number;
+            }[];
+            /** @description When these values were reported. */
+            updated_at: components["schemas"]["DateTime"];
         };
         /** @description A populated system a faction could expand to. */
         ExpansionTarget: {

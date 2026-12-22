@@ -25,7 +25,10 @@
 // duplicates.
 //
 //   node src/spansh/import.ts --file galaxy_populated.json.gz [--shard 0/4] [--concurrency 4]
-//                             [--limit N] [--dry-run]
+//                             [--limit N] [--dry-run] [--powerplay-only]
+//
+// --powerplay-only sets only the PowerPlay columns of systems already in the database, where
+// the dump's PowerPlay values are newer: a quick top-up that leaves everything else alone.
 
 import { createReadStream } from 'node:fs'
 import { createInterface } from 'node:readline'
@@ -33,14 +36,23 @@ import { parseArgs } from 'node:util'
 import { createGunzip } from 'node:zlib'
 
 import type * as JournalModule from '../journal/index.ts'
+import type * as SystemsModule from '../journal/systems.ts'
 import type { ListenerData } from '../data/listener.ts'
-import { parseLine, toDockMessages, toJumpMessage, type SpanshRecord } from './convert.ts'
+import {
+  parseLine,
+  powerplayFields,
+  powerplayTime,
+  toDockMessages,
+  toJumpMessage,
+  type SpanshRecord,
+} from './convert.ts'
 
 const { values: args } = parseArgs({
   options: {
     file: { type: 'string' },
     limit: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
+    'powerplay-only': { type: 'boolean', default: false },
     concurrency: { type: 'string', default: '4' },
     shard: { type: 'string', default: '0/1' },
     'report-every': { type: 'string', default: '30' },
@@ -53,6 +65,7 @@ if (!args.file) {
 const file = args.file
 const limit = args.limit ? Number(args.limit) : Infinity
 const dryRun = args['dry-run']
+const powerplayOnly = args['powerplay-only']
 const concurrency = Math.max(1, Number(args.concurrency))
 const [shard = Number.NaN, shards = Number.NaN] = args.shard.split('/').map(Number)
 if (!(shards >= 1 && shard >= 0 && shard < shards)) {
@@ -67,6 +80,8 @@ const counts = {
   stationsImported: 0,
   stationsNewerInDb: 0,
   badLines: 0,
+  powerplayUpdated: 0,
+  powerplayNewerInDbOrUnknown: 0,
 }
 const skippedSystems: Record<string, number> = {}
 const skippedStations: Record<string, number> = {}
@@ -80,6 +95,7 @@ interface Listener {
   journalModule: typeof JournalModule
   journal: JournalModule.Journal
   data: ListenerData
+  powerplayOf: typeof SystemsModule.powerplayOf
   closeDb: () => Promise<void>
 }
 
@@ -105,7 +121,9 @@ async function loadListener(): Promise<Listener> {
   await db.checkDatabase()
   const journalModule = await import('../journal/index.ts')
   const { listenerData } = await import('../data/listener.ts')
+  const { powerplayOf } = await import('../journal/systems.ts')
   return {
+    powerplayOf,
     journalModule,
     journal: new journalModule.Journal({ source: 'Spansh', trustedSource: true }),
     data: listenerData,
@@ -113,8 +131,25 @@ async function loadListener(): Promise<Listener> {
   }
 }
 
+/** Set only the record's PowerPlay values (--powerplay-only), unless the database's are newer. */
+async function importPowerplay(listener: Listener | null, record: SpanshRecord): Promise<void> {
+  const time = powerplayTime(record)
+  if (!time) {
+    add(skippedSystems, 'no-timestamp')
+    return
+  }
+  if (!listener) return
+  const values = listener.powerplayOf(powerplayFields(record), new Date(time))
+  if (await listener.data.fillPowerplay(String(record.id64), values)) counts.powerplayUpdated++
+  else counts.powerplayNewerInDbOrUnknown++
+}
+
 /** Import one system record: the system first, then its stations. */
 async function importRecord(listener: Listener | null, record: SpanshRecord): Promise<void> {
+  if (powerplayOnly) {
+    await importPowerplay(listener, record)
+    return
+  }
   const jump = toJumpMessage(record, unknown)
   if ('skip' in jump) {
     add(skippedSystems, jump.skip)

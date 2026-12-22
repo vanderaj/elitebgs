@@ -26,6 +26,7 @@
       <dd>
         <router-link v-if="item.to && item.value" :to="item.to">{{ item.value }}</router-link>
         <template v-else>{{ item.value || '—' }}</template>
+        <span v-if="item.note" class="detail-note">{{ item.note }}</span>
       </dd>
     </div>
     <div v-if="updated" class="detail-card">
@@ -48,6 +49,8 @@ export interface DetailItem {
   to?: RouteLocationRaw
   /** A tooltip for the card, such as how to extend or end the state shown */
   hint?: string | undefined
+  /** Smaller text under the value, a line per line */
+  note?: string | undefined
 }
 
 defineProps<{ items: DetailItem[]; updated?: string }>()
@@ -103,6 +106,15 @@ defineProps<{ items: DetailItem[]; updated?: string }>()
   font-size: 1.0625rem;
   font-weight: 500;
   overflow-wrap: anywhere;
+}
+
+.detail-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  white-space: pre-line;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 
 .detail-list :deep(.v-chip) {

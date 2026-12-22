@@ -16,10 +16,34 @@
 
 // Systems: the current-state record and its history.
 
-import type { SystemConflict, SystemFactionRef, SystemHistoryEntry, SystemRecord } from '../data/records.ts'
+import type {
+  PowerplayValues,
+  SystemConflict,
+  SystemFactionRef,
+  SystemHistoryEntry,
+  SystemRecord,
+} from '../data/records.ts'
 import type { JumpMessage } from '../eddn/messages.ts'
+import type { PowerplayMessageFields } from '../spansh/convert.ts'
 import { differsFromSystemHistory, recentWindow, sameEntries } from './compare.ts'
 import type { JournalContext } from './context.ts'
+
+/** The PowerPlay values a message reports, all cleared when it has none (the system is outside PowerPlay). */
+export function powerplayOf(message: PowerplayMessageFields, time: Date): PowerplayValues {
+  return {
+    controlling_power: message.ControllingPower ?? null,
+    powers: message.Powers ?? [],
+    powerplay_state: message.PowerplayState ?? null,
+    powerplay_control_progress: message.PowerplayStateControlProgress ?? null,
+    powerplay_reinforcement: message.PowerplayStateReinforcement ?? null,
+    powerplay_undermining: message.PowerplayStateUndermining ?? null,
+    powerplay_conflict_progress: (message.PowerplayConflictProgress ?? []).map((p) => ({
+      power: p.Power,
+      progress: p.ConflictProgress,
+    })),
+    powerplay_updated_at: time,
+  }
+}
 
 /** Coordinates as the game stores them: multiples of 1/32 ly. */
 export function correctCoordinates(value: number): number {
@@ -70,6 +94,9 @@ export async function saveSystem(
 
   // Disregard old messages but accept basic records created without an updated time
   if (system.updated_at && system.updated_at >= messageTime) return undefined
+
+  // PowerPlay is current values only (no history): the newest message's values stand
+  Object.assign(system, powerplayOf(message, messageTime))
 
   // A renamed system: same address and position, new name. Keep the old name as an alias.
   system.name_aliases ??= []

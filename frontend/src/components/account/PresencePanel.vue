@@ -35,7 +35,7 @@
     :rows="rows"
     :link-to="kind === 'factions' ? 'system' : 'faction'"
     :influence-lines="influenceLines"
-    :aria-label="`${name}: ${kind === 'factions' ? 'systems' : 'factions'}`"
+    :label="`${name}: ${kind === 'factions' ? 'systems' : 'factions'}`"
   />
   <history-charts
     v-if="entity"

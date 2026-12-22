@@ -54,13 +54,20 @@ async function mountTable(props: { filter?: string; influenceLines?: InfluenceLi
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/')
   return mount(PresenceTable, {
-    props: { rows: ROWS, linkTo: 'faction', ...props },
+    props: { rows: ROWS, linkTo: 'faction' as const, label: 'Alpha: factions', ...props },
     attachTo: document.body,
     global: {
       plugins: [router, createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })],
     },
   })
 }
+
+describe('the table’s name', () => {
+  it('is on the table element itself, for screen readers', async () => {
+    const wrapper = await mountTable()
+    expect(wrapper.get('table').attributes('aria-label')).toBe('Alpha: factions')
+  })
+})
 
 function warningsByRow(wrapper: Awaited<ReturnType<typeof mountTable>>) {
   return Object.fromEntries(

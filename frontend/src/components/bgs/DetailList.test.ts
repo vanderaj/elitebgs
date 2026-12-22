@@ -73,4 +73,17 @@ describe('DetailList', () => {
     expect(cards[0]!.attributes('title')).toBe('Extend: trade')
     expect(cards[1]!.attributes('title')).toBeUndefined()
   })
+
+  it('shows a note under a value, inside its description', async () => {
+    const router = createRouter({ history: createMemoryHistory(), routes })
+    await router.push('/')
+    const wrapper = mount(DetailList, {
+      props: { items: [{ field: FIELDS.powerplay, value: 'Edmund Mahon (Stronghold)', note: 'Reinforcement 1,849' }] },
+      global: {
+        plugins: [router, createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })],
+      },
+    })
+    expect(wrapper.get('dd').text()).toBe('Edmund Mahon (Stronghold)Reinforcement 1,849')
+    expect(wrapper.get('dd .detail-note').text()).toBe('Reinforcement 1,849')
+  })
 })

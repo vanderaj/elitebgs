@@ -126,6 +126,12 @@ export interface MonitoredFaction extends MonitoredItem<FactionId> {
   hidden_systems?: SystemId[]
 }
 
+/** One power's progress towards acquiring an unoccupied system: 0.3 starts a conflict, 1 acquires it. */
+export interface PowerplayConflictProgress {
+  power: string
+  progress: number
+}
+
 /** A minimum accepted version of an EDDN uploader. */
 export interface SoftwareVersion {
   name: string
@@ -158,6 +164,16 @@ export interface SystemsTable {
   factions: JsonWithDefault<SystemFactionRef[]>
   conflicts: JsonWithDefault<SystemConflict[]>
   updated_at: Timestamp | null
+  // PowerPlay, current values only (no history): see migration 0007
+  controlling_power: string | null
+  powers: Generated<string[]>
+  /** exploited, fortified, stronghold or unoccupied */
+  powerplay_state: string | null
+  powerplay_control_progress: number | null
+  powerplay_reinforcement: number | null
+  powerplay_undermining: number | null
+  powerplay_conflict_progress: JsonWithDefault<PowerplayConflictProgress[]>
+  powerplay_updated_at: Timestamp | null
 }
 
 export interface SystemHistoryTable {

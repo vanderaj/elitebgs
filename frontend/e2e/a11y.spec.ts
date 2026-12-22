@@ -160,7 +160,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto(`/systems/${system.docs[0]._id}`)
       await expect(page.getByText(/^Last updated:/).first()).toBeVisible()
       await page.goto(`/factions/${faction.docs[0]._id}`)
-      const conflicts = page.getByRole('table').last()
+      const conflicts = page.getByRole('table', { name: /: conflicts$/ })
       // A column header on wide screens; on narrow ones the table becomes a list labelled per row
       await expect(conflicts.getByText('Last updated', { exact: true }).first()).toBeVisible()
     })
@@ -195,7 +195,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.route('**/auth/user', (route) => route.fulfill({ json: withHidden }))
       await page.goto(`/factions/${faction.docs[0]._id}`)
       await expect(page.getByText('1 of 5 systems hidden.')).toBeVisible()
-      const systems = page.getByRole('table').first()
+      const systems = page.getByRole('table', { name: /: systems$/ })
       await expect(systems).not.toContainText(first.system_name)
       await page.getByRole('button', { name: 'Show them' }).click()
       await expect(systems).toContainText(first.system_name)

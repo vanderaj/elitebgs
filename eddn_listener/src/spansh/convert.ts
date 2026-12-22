@@ -61,7 +61,7 @@ export interface SpanshRecord {
   name: string
   coords: { x: number; y: number; z: number }
   date?: string
-  timestamps?: { factions?: string }
+  timestamps?: { factions?: string; powerState?: string }
   allegiance?: string
   government?: string
   primaryEconomy?: string
@@ -72,6 +72,52 @@ export interface SpanshRecord {
   factions?: SpanshFaction[]
   stations?: SpanshStation[]
   bodies?: { distanceToArrival?: number; stations?: SpanshStation[] }[]
+  controllingPower?: string
+  powers?: string[]
+  powerState?: string
+  powerStateControlProgress?: number
+  powerStateReinforcement?: number
+  powerStateUndermining?: number
+  powerConflictProgress?: { power: string; progress: number }[]
+}
+
+/** The PowerPlay fields of a jump message */
+export type PowerplayMessageFields = Pick<
+  JumpMessageInput,
+  | 'ControllingPower'
+  | 'Powers'
+  | 'PowerplayState'
+  | 'PowerplayStateControlProgress'
+  | 'PowerplayStateReinforcement'
+  | 'PowerplayStateUndermining'
+  | 'PowerplayConflictProgress'
+>
+
+/** A record's PowerPlay values as a jump message has them (none for a system outside PowerPlay). */
+export function powerplayFields(record: SpanshRecord): PowerplayMessageFields {
+  const fields: PowerplayMessageFields = {}
+  if (record.controllingPower) fields.ControllingPower = record.controllingPower
+  if (record.powers?.length) fields.Powers = record.powers
+  if (record.powerState) fields.PowerplayState = record.powerState
+  if (record.powerStateControlProgress !== undefined)
+    fields.PowerplayStateControlProgress = record.powerStateControlProgress
+  if (record.powerStateReinforcement !== undefined) fields.PowerplayStateReinforcement = record.powerStateReinforcement
+  if (record.powerStateUndermining !== undefined) fields.PowerplayStateUndermining = record.powerStateUndermining
+  if (record.powerConflictProgress?.length) {
+    fields.PowerplayConflictProgress = record.powerConflictProgress.map((p) => ({
+      Power: p.power,
+      ConflictProgress: p.progress,
+    }))
+  }
+  return fields
+}
+
+/**
+ * When a record's PowerPlay values were seen: their own time, or for a system outside
+ * PowerPlay the faction data's time (a visit that would have reported PowerPlay if it had any).
+ */
+export function powerplayTime(record: SpanshRecord): string | undefined {
+  return record.timestamps?.powerState ?? record.timestamps?.factions
 }
 
 /** Unmapped values seen, as "field: value" → count */
@@ -329,6 +375,7 @@ export function toJumpMessage(record: SpanshRecord, unknown: UnknownValues = {})
       SystemFaction: { Name: controlling.name, FactionState: controllingFaction.FactionState },
       Factions: messageFactions,
       Conflicts: [], // not in Spansh dumps
+      ...powerplayFields(record),
     },
   }
 }

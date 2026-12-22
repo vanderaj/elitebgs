@@ -42,6 +42,9 @@ properties:
     description: Current conflicts. Left out when `minimal=true`.
     items: { $ref: ./SystemConflict.yaml }
   updated_at: { $ref: ./DateTime.yaml }
+  powerplay:
+    $ref: ./SystemPowerplay.yaml
+    description: PowerPlay values. Left out when no PowerPlay report has reached Elite BGS.
   distanceFromReferenceSystem:
     type: number
     minimum: 0
