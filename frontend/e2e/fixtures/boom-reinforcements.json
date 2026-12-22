@@ -1,0 +1,45 @@
+{
+  "power": "Aisling Duval",
+  "cycleStart": "2026-12-17T07:00:00.000Z",
+  "systems": [
+    {
+      "_id": "6b2733f49118d6590e55e8f3",
+      "name": "Bobo",
+      "controlling_faction": { "_id": "6b2713089118d6590e4d8c34", "name": "Bobo Rats" },
+      "active_states": [{ "state": "boom" }, { "state": "expansion" }],
+      "influence": 0.78022,
+      "updated_at": "2026-12-20T17:13:12.000Z",
+      "powerplay_updated_at": "2026-12-20T17:13:12.000Z",
+      "state": "exploited",
+      "control_progress": 0.094915,
+      "reinforcement": 493,
+      "undermining": 72
+    },
+    {
+      "_id": "6b2736da9118d6590e572307",
+      "name": "Col 285 Sector CG-O d6-118",
+      "controlling_faction": { "_id": "6b2706fb864ee4e985ee504b", "name": "The Gathering" },
+      "active_states": [{ "state": "civilliberty" }, { "state": "boom" }],
+      "influence": 0.99,
+      "updated_at": "2026-11-29T17:41:35.000Z",
+      "powerplay_updated_at": "2026-12-19T19:00:11.000Z",
+      "state": "fortified",
+      "control_progress": 0.175692,
+      "reinforcement": 0,
+      "undermining": 0
+    },
+    {
+      "_id": "6b2704f2864ee4e985ee49a8",
+      "name": "Alpha Centauri",
+      "controlling_faction": { "_id": "6b2702da864ee4e985ee39f8", "name": "Hutton Orbital Truckers Co-Operative" },
+      "active_states": [{ "state": "boom" }, { "state": "expansion" }],
+      "influence": 0.536364,
+      "updated_at": "2026-12-21T23:35:20.000Z",
+      "powerplay_updated_at": "2026-12-22T08:08:18.000Z",
+      "state": "stronghold",
+      "control_progress": 0.251116,
+      "reinforcement": 4296,
+      "undermining": 4780
+    }
+  ]
+}

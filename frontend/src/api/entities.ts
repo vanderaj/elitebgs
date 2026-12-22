@@ -15,7 +15,17 @@
  */
 
 import type { FactionHistory, SystemHistory } from '@charts'
-import { api, docsOf, type ExpansionTargets, type Faction, type Station, type System } from '@/api/client'
+import {
+  api,
+  docsOf,
+  type BoomAcquisitions,
+  type BoomReinforcements,
+  type ExpansionTargets,
+  type Faction,
+  type Power,
+  type Station,
+  type System,
+} from '@/api/client'
 
 /** Every fetcher takes an optional signal, so a view can abort a request a newer one overtakes */
 export interface RequestOptions {
@@ -79,6 +89,29 @@ export async function fetchExpansionTargets(
   })
   if (response.status === 404) return null
   if (!data) throw new Error(`expansion targets: ${response.status}`)
+  return data
+}
+
+// Unoccupied systems in a Boom that the power could acquire
+export async function fetchBoomAcquisitions(power: Power, { signal }: RequestOptions = {}): Promise<BoomAcquisitions> {
+  const { data, response } = await api.GET('/ebgs/v6/powerplay/boom-acquisitions', {
+    params: { query: { power } },
+    signal: signal ?? null,
+  })
+  if (!data) throw new Error(`boom acquisitions: ${response.status}`)
+  return data
+}
+
+// The power's own systems in a Boom, which are easy to reinforce
+export async function fetchBoomReinforcements(
+  power: Power,
+  { signal }: RequestOptions = {},
+): Promise<BoomReinforcements> {
+  const { data, response } = await api.GET('/ebgs/v6/powerplay/boom-reinforcements', {
+    params: { query: { power } },
+    signal: signal ?? null,
+  })
+  if (!data) throw new Error(`boom reinforcements: ${response.status}`)
   return data
 }
 

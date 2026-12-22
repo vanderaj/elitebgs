@@ -305,6 +305,8 @@ export interface UsersTable {
   factions: JsonWithDefault<MonitoredFaction[]>
   systems: JsonWithDefault<MonitoredItem<SystemId>[]>
   stations: JsonWithDefault<MonitoredItem<StationId>[]>
+  /** the PowerPlay power the user has pledged to, or null (migration 0008) */
+  power: string | null
 }
 
 export interface SessionsTable {

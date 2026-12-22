@@ -71,6 +71,7 @@ Details of these issues are deliberately left out.
 - Faction history no longer repeats each faction's whole system list, which had made up 99% of stored history. When a faction leaves a system, a `left` entry is written instead ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - Faction, system and station names and ids are unique, so messages arriving at the same time can't create duplicates ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
 - Systems store their current PowerPlay values: controlling power, powers present, PowerPlay state, control progress, reinforcement, undermining and acquisition progress. They change once a week (Thursday 07:00 UTC), so only the latest values are kept, with no history ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
+- A user's PowerPlay pledge is stored with their account ([#77](https://github.com/vanderaj/elitebgs/pull/77)).
 
 ### API
 
@@ -87,6 +88,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Chart images are drawn with ECharts, as PNG or SVG (`format=svg`) ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - A station's `type` and `distance_from_star` can be missing, for a settlement only seen on approach so far ([#59](https://github.com/vanderaj/elitebgs/pull/59)).
 - Systems carry a `powerplay` object with their PowerPlay values and when they were reported ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
+- `/powerplay/boom-acquisitions` and `/powerplay/boom-reinforcements` list, for a power, the systems in a Boom it could acquire (unoccupied, within 20 ly of one of its Fortified systems or 30 ly of a Stronghold) or should reinforce (Exploited first, then Fortified, then Stronghold) ([#77](https://github.com/vanderaj/elitebgs/pull/77)).
 - The `eddbId` parameter is removed ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
 
 ### Website (frontend)
@@ -115,6 +117,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - A monitored faction's systems can be hidden from its tables, charts, conflicts and Since the last tick, on the home page and its own page: hide all and keep a few, or hide some, and show them again for a while. Systems it expands into show until hidden ([#72](https://github.com/vanderaj/elitebgs/pull/72)).
 - Hovering over a state chip, or the State card on a system or station page, gives a short hint on how to extend or end that state, summarised from Cmdr Purrfect's BGS guide; the Guide lists every state's hints in a table ([#74](https://github.com/vanderaj/elitebgs/pull/74)).
 - A system's page has a PowerPlay card: the controlling power and its state, reinforcement and undermining, or each power's acquisition progress in an unoccupied system, with a note when the values predate this week's cycle. Every faction, system and conflict table now has its own accessible name ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
+- PowerPlay pledges: choose a power under **Pledge to Power** on the profile page, and the home page offers **Boom Acquisitions** and **Boom Reinforcements**, lists of that power's systems in a Boom (the controlling faction in Boom, with nothing else active but Expansion or Civil Liberty), where trade and mining earn the most control points. Anyone can open the lists for any power, and the Guide explains them ([#77](https://github.com/vanderaj/elitebgs/pull/77)).
 - The About and legal pages are rewritten in the third person, without personal details, and the privacy policy describes what the site actually stores ([#10](https://github.com/vanderaj/elitebgs/pull/10)).
 - Law & Disorder names: anarchy factions show as Criminal, and the new security levels and station types are named ([#11](https://github.com/vanderaj/elitebgs/pull/11), [#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - The site can be served under a path of a shared domain ([#16](https://github.com/vanderaj/elitebgs/pull/16)).

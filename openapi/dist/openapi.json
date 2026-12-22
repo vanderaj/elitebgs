@@ -43,6 +43,10 @@
       "description": "Times of the daily background simulation update."
     },
     {
+      "name": "PowerPlay",
+      "description": "Lists for PowerPlay pledges, from systems' weekly PowerPlay values."
+    },
+    {
       "name": "Reference",
       "description": "Display names for game keys."
     },
@@ -947,6 +951,100 @@
         }
       }
     },
+    "/ebgs/v6/powerplay/boom-acquisitions": {
+      "get": {
+        "operationId": "listBoomAcquisitions",
+        "summary": "Boom acquisitions",
+        "description": "Unoccupied systems in a Boom that a power could acquire: those within 20 ly of one of its Fortified systems or 30 ly of one of its Strongholds, with the nearest such system and each power's progress. Contested systems (two or more powers past the conflict threshold) are included and marked. A system counts as in a Boom when its controlling faction has Boom active and no other active state but Expansion and Civil Liberty: trade and mining there pay well, which makes it a good place to earn control points. PowerPlay values change weekly (Thursday 07:00 UTC); `cycleStart` says when the current week began.",
+        "tags": [
+          "PowerPlay"
+        ],
+        "parameters": [
+          {
+            "name": "power",
+            "in": "query",
+            "required": true,
+            "description": "The acquiring power.",
+            "schema": {
+              "$ref": "#/components/schemas/Power"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The systems, nearest supporting system first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoomAcquisitions"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/powerplay/boom-reinforcements": {
+      "get": {
+        "operationId": "listBoomReinforcements",
+        "summary": "Boom reinforcements",
+        "description": "The Exploited, Fortified and Stronghold systems a power controls that are in a Boom, which makes them easy to reinforce. Exploited systems come first, then Fortified, then Strongholds. A system counts as in a Boom when its controlling faction has Boom active and no other active state but Expansion and Civil Liberty: trade and mining there pay well, which makes it a good place to earn control points. PowerPlay values change weekly (Thursday 07:00 UTC); `cycleStart` says when the current week began.",
+        "tags": [
+          "PowerPlay"
+        ],
+        "parameters": [
+          {
+            "name": "power",
+            "in": "query",
+            "required": true,
+            "description": "The controlling power.",
+            "schema": {
+              "$ref": "#/components/schemas/Power"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The systems, Exploited first, then Fortified, then Stronghold.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoomReinforcements"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
     "/ingameids/all": {
       "get": {
         "operationId": "getInGameIds",
@@ -1263,6 +1361,273 @@
             "examples": [
               "boom"
             ]
+          }
+        }
+      },
+      "BoomAcquisition": {
+        "type": "object",
+        "description": "An unoccupied system in a Boom that the power could acquire.",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "name",
+          "controlling_faction",
+          "active_states",
+          "supporting",
+          "progress",
+          "contested",
+          "conflict_progress"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "name": {
+            "type": "string",
+            "description": "The system name."
+          },
+          "controlling_faction": {
+            "type": "object",
+            "description": "The faction that controls the system.",
+            "additionalProperties": false,
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "influence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "The controlling faction's influence in the system."
+          },
+          "active_states": {
+            "type": "array",
+            "description": "The controlling faction's active states there: Boom, and perhaps Expansion or Civil Liberty.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveState"
+            }
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime",
+            "description": "When the controlling faction's states were last reported."
+          },
+          "powerplay_updated_at": {
+            "$ref": "#/components/schemas/DateTime",
+            "description": "When the system's PowerPlay values were last reported. Before `cycleStart`, they may have changed since."
+          },
+          "supporting": {
+            "type": "object",
+            "description": "The nearest of the power's systems that supports acquiring this one.",
+            "additionalProperties": false,
+            "required": [
+              "_id",
+              "name",
+              "state",
+              "distance"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "fortified",
+                  "stronghold"
+                ]
+              },
+              "distance": {
+                "type": "number",
+                "minimum": 0,
+                "description": "In light years, to two decimal places."
+              }
+            }
+          },
+          "progress": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The power's progress towards acquiring the system, as a fraction of the control points needed (0 when it has none)."
+          },
+          "contested": {
+            "type": "boolean",
+            "description": "Whether two or more powers have reached the conflict threshold (0.3) there."
+          },
+          "conflict_progress": {
+            "type": "array",
+            "description": "Each power's progress towards acquiring the system.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "power",
+                "progress"
+              ],
+              "properties": {
+                "power": {
+                  "type": "string"
+                },
+                "progress": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "BoomAcquisitions": {
+        "type": "object",
+        "description": "Unoccupied systems in a Boom within reach of a power's supporting systems.",
+        "additionalProperties": false,
+        "required": [
+          "power",
+          "cycleStart",
+          "fortifiedRange",
+          "strongholdRange",
+          "systems"
+        ],
+        "properties": {
+          "power": {
+            "$ref": "#/components/schemas/Power"
+          },
+          "cycleStart": {
+            "$ref": "#/components/schemas/DateTime",
+            "description": "When this week's PowerPlay cycle began (the latest Thursday 07:00 UTC)."
+          },
+          "fortifiedRange": {
+            "type": "integer",
+            "description": "How far a Fortified system supports acquisitions, in light years (20)."
+          },
+          "strongholdRange": {
+            "type": "integer",
+            "description": "How far a Stronghold system supports acquisitions, in light years (30)."
+          },
+          "systems": {
+            "type": "array",
+            "description": "The systems, nearest supporting system first.",
+            "items": {
+              "$ref": "#/components/schemas/BoomAcquisition"
+            }
+          }
+        }
+      },
+      "BoomReinforcement": {
+        "type": "object",
+        "description": "A system the power controls whose controlling faction is in a Boom.",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "name",
+          "state",
+          "controlling_faction",
+          "active_states"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "name": {
+            "type": "string",
+            "description": "The system name."
+          },
+          "controlling_faction": {
+            "type": "object",
+            "description": "The faction that controls the system.",
+            "additionalProperties": false,
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "influence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "The controlling faction's influence in the system."
+          },
+          "active_states": {
+            "type": "array",
+            "description": "The controlling faction's active states there: Boom, and perhaps Expansion or Civil Liberty.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveState"
+            }
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime",
+            "description": "When the controlling faction's states were last reported."
+          },
+          "powerplay_updated_at": {
+            "$ref": "#/components/schemas/DateTime",
+            "description": "When the system's PowerPlay values were last reported. Before `cycleStart`, they may have changed since."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "exploited",
+              "fortified",
+              "stronghold"
+            ],
+            "description": "How the power controls the system."
+          },
+          "control_progress": {
+            "type": "number",
+            "description": "The power's progress through its current control state."
+          },
+          "reinforcement": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Control points from reinforcement this cycle."
+          },
+          "undermining": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Control points from undermining this cycle."
+          }
+        }
+      },
+      "BoomReinforcements": {
+        "type": "object",
+        "description": "The systems a power controls whose controlling faction is in a Boom.",
+        "additionalProperties": false,
+        "required": [
+          "power",
+          "cycleStart",
+          "systems"
+        ],
+        "properties": {
+          "power": {
+            "$ref": "#/components/schemas/Power"
+          },
+          "cycleStart": {
+            "$ref": "#/components/schemas/DateTime",
+            "description": "When this week's PowerPlay cycle began (the latest Thursday 07:00 UTC)."
+          },
+          "systems": {
+            "type": "array",
+            "description": "The systems, Exploited first, then Fortified, then Stronghold, each by name.",
+            "items": {
+              "$ref": "#/components/schemas/BoomReinforcement"
+            }
           }
         }
       },
@@ -1816,6 +2181,24 @@
             ]
           }
         }
+      },
+      "Power": {
+        "type": "string",
+        "description": "A PowerPlay power, as the game spells it.",
+        "enum": [
+          "A. Lavigny-Duval",
+          "Aisling Duval",
+          "Archon Delaine",
+          "Denton Patreus",
+          "Edmund Mahon",
+          "Felicia Winters",
+          "Jerome Archer",
+          "Li Yong-Rui",
+          "Nakato Kaine",
+          "Pranav Antal",
+          "Yuri Grom",
+          "Zemina Torval"
+        ]
       },
       "Service": {
         "type": "object",

@@ -64,6 +64,18 @@ const pages = definePages([
     props: true,
   },
   { path: 'ebgs', name: 'ebgs-api-overview', component: () => import('@/pages/ApiOverviewPage.vue') },
+  {
+    path: 'powerplay/boom-acquisitions',
+    name: 'boom-acquisitions',
+    component: () => import('@/pages/BoomListPage.vue'),
+    props: { kind: 'acquisitions' },
+  },
+  {
+    path: 'powerplay/boom-reinforcements',
+    name: 'boom-reinforcements',
+    component: () => import('@/pages/BoomListPage.vue'),
+    props: { kind: 'reinforcements' },
+  },
   { path: 'tick', name: 'tick', component: () => import('@/pages/TickPage.vue') },
   { path: 'profile', name: 'profile-data', component: () => import('@/pages/ProfilePage.vue') },
   { path: 'admin', name: 'admin-data', component: () => import('@/pages/AdminPage.vue') },

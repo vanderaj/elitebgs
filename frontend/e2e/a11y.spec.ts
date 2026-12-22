@@ -16,6 +16,8 @@
 
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import boomAcquisitions from './fixtures/boom-acquisitions.json' with { type: 'json' }
+import boomReinforcements from './fixtures/boom-reinforcements.json' with { type: 'json' }
 import factionHistory from './fixtures/faction-history.json' with { type: 'json' }
 import faction from './fixtures/faction.json' with { type: 'json' }
 import factions from './fixtures/factions-list.json' with { type: 'json' }
@@ -46,6 +48,8 @@ const ROUTES = [
   '/guide',
   '/ebgs',
   '/tick',
+  '/powerplay/boom-acquisitions?power=Aisling%20Duval',
+  '/powerplay/boom-reinforcements?power=Aisling%20Duval',
   '/no/such/page',
 ]
 
@@ -65,6 +69,7 @@ const user = {
   access: 'ADMIN',
   factions: [monitored(faction.docs[0])],
   systems: [monitored(system.docs[0])],
+  power: 'Aisling Duval',
 }
 const users = {
   docs: [
@@ -83,6 +88,12 @@ async function mockApi(page: Page, loggedIn = false) {
   await page.route('**/auth/check', (route) => route.fulfill({ json: loggedIn }))
   await page.route('**/frontend/users**', (route) => route.fulfill({ json: users }))
   await page.route('**/api/ingameids/all', (route) => route.fulfill({ json: ingameids }))
+  await page.route('**/api/ebgs/v6/powerplay/boom-acquisitions?**', (route) =>
+    route.fulfill({ json: boomAcquisitions }),
+  )
+  await page.route('**/api/ebgs/v6/powerplay/boom-reinforcements?**', (route) =>
+    route.fulfill({ json: boomReinforcements }),
+  )
   // Real responses from a seeded database, trimmed (e2e/fixtures): a request with a time window
   // gets a record with history, one with an id the detail record, any other a page of the list
   const entities = {
@@ -152,6 +163,22 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto('/')
       await page.getByRole('button', { name: 'Account' }).click()
       await expect(page.getByRole('menuitem', { name: 'Log out' })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    test('a pledged user gets the Boom buttons, and the pledge menu has no accessibility violations', async ({
+      page,
+    }) => {
+      await mockApi(page, true)
+      await page.goto('/')
+      await page.getByRole('link', { name: 'Boom Reinforcements' }).click()
+      await expect(page.getByRole('heading', { level: 1, name: 'Boom Reinforcements' })).toBeVisible()
+      await expect(page.getByRole('table', { name: 'Boom Reinforcements: Aisling Duval' })).toBeVisible()
+      await page.goto('/profile')
+      // As a keyboard user opens it
+      await page.getByRole('combobox', { name: 'Pledge to Power' }).focus()
+      await page.keyboard.press('ArrowDown')
+      await expect(page.getByRole('option', { name: 'No pledge' })).toBeVisible()
       await expectNoViolations(page)
     })
 

@@ -1,0 +1,60 @@
+{
+  "power": "Aisling Duval",
+  "cycleStart": "2026-12-17T07:00:00.000Z",
+  "fortifiedRange": 20,
+  "strongholdRange": 30,
+  "systems": [
+    {
+      "_id": "6b2740929118d6590e5a5bea",
+      "name": "Shinarui",
+      "controlling_faction": { "_id": "6b27020e864ee4e985ee3613", "name": "EG Union" },
+      "active_states": [{ "state": "boom" }],
+      "influence": 0.652959,
+      "updated_at": "2026-12-21T19:01:39.000Z",
+      "powerplay_updated_at": "2026-12-21T19:01:39.000Z",
+      "supporting": { "_id": "6b271a339118d6590e4d9726", "name": "Dinuwa", "state": "fortified", "distance": 1.8 },
+      "progress": 0.007725,
+      "contested": false,
+      "conflict_progress": [
+        { "power": "A. Lavigny-Duval", "progress": 0 },
+        { "power": "Aisling Duval", "progress": 0.007725 },
+        { "power": "Edmund Mahon", "progress": 1.014333 },
+        { "power": "Yuri Grom", "progress": 0.0028 },
+        { "power": "Zemina Torval", "progress": 0.000542 }
+      ]
+    },
+    {
+      "_id": "6b2744c59118d6590e5b71d6",
+      "name": "Col 285 Sector XJ-O b20-3",
+      "controlling_faction": { "_id": "6b2701f7864ee4e985ee35a1", "name": "Prismatic Imperium" },
+      "active_states": [{ "state": "boom" }],
+      "influence": 0.38014,
+      "updated_at": "2026-12-20T14:00:31.000Z",
+      "powerplay_updated_at": "2026-12-20T14:00:31.000Z",
+      "supporting": { "_id": "6b270fec864ee4e985ee86e5", "name": "Ehlanda", "state": "stronghold", "distance": 3.32 },
+      "progress": 0.407158,
+      "contested": false,
+      "conflict_progress": [{ "power": "Aisling Duval", "progress": 0.407158 }]
+    },
+    {
+      "_id": "6b2711e0864ee4e985ee8a84",
+      "name": "Nuakea",
+      "controlling_faction": { "_id": "6b27027e864ee4e985ee38ec", "name": "Wolf 406 Transport & Co" },
+      "active_states": [{ "state": "boom" }],
+      "influence": 0.384615,
+      "updated_at": "2026-12-22T08:19:27.000Z",
+      "powerplay_updated_at": "2026-12-22T08:19:27.000Z",
+      "supporting": { "_id": "6b27104b864ee4e985ee8792", "name": "Edenapel", "state": "stronghold", "distance": 28.22 },
+      "progress": 2.761692,
+      "contested": true,
+      "conflict_progress": [
+        { "power": "Aisling Duval", "progress": 2.761692 },
+        { "power": "Edmund Mahon", "progress": 3.390792 },
+        { "power": "Pranav Antal", "progress": 0.026467 },
+        { "power": "Yuri Grom", "progress": 3.983742 },
+        { "power": "Nakato Kaine", "progress": 1.960558 },
+        { "power": "Jerome Archer", "progress": 1.7541 }
+      ]
+    }
+  ]
+}

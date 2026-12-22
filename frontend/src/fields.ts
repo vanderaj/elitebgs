@@ -128,6 +128,35 @@ export const FIELDS = {
     'Whether expanding there would be an invasion, and whether the faction retreated from it before.',
     { guide: 'expansion' },
   ),
+  controlType: field(
+    'Control',
+    'How firmly the power holds the system: Exploited, Fortified or Stronghold. Exploited systems are the easiest to lose.',
+    { guide: 'powerplay' },
+  ),
+  supportingSystem: field(
+    'Supporting system',
+    "The nearest of the power's Fortified (within 20 ly) or Stronghold (within 30 ly) systems, which lets it acquire this one.",
+    { guide: 'powerplay' },
+  ),
+  acquisitionProgress: field(
+    'Progress',
+    "The power's progress towards acquiring the system this week. At 30% it starts a conflict for it; at 100% it acquires it.",
+    { guide: 'powerplay' },
+  ),
+  contested: field('Contested', 'Whether two or more powers have reached 30% there, and are competing for it.', {
+    guide: 'powerplay',
+  }),
+  reinforcement: field('Reinforcement', 'Control points the power has earned there this week.', {
+    guide: 'powerplay',
+  }),
+  undermining: field('Undermining', 'Control points other powers have taken from it there this week.', {
+    guide: 'powerplay',
+  }),
+  powerplayUpdated: field(
+    'PowerPlay reported',
+    'When the system’s PowerPlay values were last received. Values from before this week’s cycle began (Thursday 07:00 UTC) may have changed.',
+    { guide: 'powerplay' },
+  ),
   username: field('User name', 'The Discord user name, updated each time the user logs in.'),
   discordId: field('Discord ID', "The user's Discord account number, which never changes."),
   access: field('Access', 'Normal, administrator, or banned (can no longer change what it monitors).'),

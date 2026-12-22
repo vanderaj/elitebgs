@@ -1,0 +1,17 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: string
+description: A PowerPlay power, as the game spells it.
+enum:
+  - A. Lavigny-Duval
+  - Aisling Duval
+  - Archon Delaine
+  - Denton Patreus
+  - Edmund Mahon
+  - Felicia Winters
+  - Jerome Archer
+  - Li Yong-Rui
+  - Nakato Kaine
+  - Pranav Antal
+  - Yuri Grom
+  - Zemina Torval

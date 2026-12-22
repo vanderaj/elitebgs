@@ -15,7 +15,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { hideSystems, logout, monitor, unmonitor } from './auth'
+import { hideSystems, logout, monitor, pledge, unmonitor } from './auth'
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -56,6 +56,19 @@ describe('hiding systems', () => {
       '{"faction":"f1","systems":["s1","s2"]}',
     ])
     expect(new Headers(init!.headers).get('Content-Type')).toBe('application/json')
+  })
+})
+
+describe('pledging to a power', () => {
+  it('puts the power, or null for none, as JSON', async () => {
+    const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json(true)))
+    expect(await pledge('Aisling Duval', fetchFn)).toBe(true)
+    expect(await pledge(null, fetchFn)).toBe(true)
+    expect(fetchFn.mock.calls.map(([url, init]) => [url, init?.method, init?.body])).toEqual([
+      ['/auth/user/power', 'PUT', '{"power":"Aisling Duval"}'],
+      ['/auth/user/power', 'PUT', '{"power":null}'],
+    ])
+    expect(new Headers(fetchFn.mock.calls[0]![1]!.headers).get('Content-Type')).toBe('application/json')
   })
 })
 

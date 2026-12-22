@@ -26,6 +26,24 @@
     <login-prompt v-else-if="!user">Log in to see your profile.</login-prompt>
     <template v-else>
       <detail-list :items="details" class="mb-8" />
+      <section aria-labelledby="profile-powerplay" class="mb-8">
+        <h2 id="profile-powerplay" class="text-headline-small mb-2">PowerPlay</h2>
+        <p class="mb-3">
+          Pledge to the power you support in the game, and the home page offers lists of systems in a Boom that it could
+          acquire or should reinforce.
+        </p>
+        <v-select
+          class="pledge"
+          label="Pledge to Power"
+          :items="POWER_ITEMS"
+          :model-value="auth.power"
+          :disabled="auth.isBanned || pledging"
+          :loading="pledging"
+          :prepend-inner-icon="mdiChessQueen"
+          @update:model-value="choosePower"
+        />
+        <p role="status" class="text-body-medium">{{ pledgeMessage }}</p>
+      </section>
 
       <section v-for="list in lists" :key="list.kind" :aria-labelledby="`profile-${list.kind}`" class="mb-8">
         <h2 :id="`profile-${list.kind}`" class="text-headline-small mb-2">{{ list.field.label }}</h2>
@@ -80,14 +98,16 @@
 </template>
 
 <script setup lang="ts">
-import { mdiAccountRemove, mdiDelete } from '@mdi/js'
+import { mdiAccountRemove, mdiChessQueen, mdiDelete } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { computed, ref } from 'vue'
 import type { MonitoredEntity, MonitorKind } from '@/api/auth'
+import type { Power } from '@/api/client'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import { ACCESS_NAMES, FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
+import { POWERS } from '@/utils/powerplay'
 import type { RouteLocationRaw } from 'vue-router'
 
 useHead({ title: 'Profile' })
@@ -122,6 +142,21 @@ const lists = computed(() => [
 ])
 
 const message = ref('')
+
+const POWER_ITEMS: { title: string; value: Power | null }[] = [
+  { title: 'No pledge', value: null },
+  ...POWERS.map((power) => ({ title: power, value: power })),
+]
+const pledging = ref(false)
+const pledgeMessage = ref('')
+
+async function choosePower(power: Power | null) {
+  pledging.value = true
+  const ok = await auth.setPower(power)
+  pledging.value = false
+  if (!ok) pledgeMessage.value = 'Could not save your pledge. Try again later.'
+  else pledgeMessage.value = power ? `Saved: you are pledged to ${power}.` : 'Saved: you are not pledged to a power.'
+}
 async function remove(kind: MonitorKind, entity: MonitoredEntity) {
   const ok = await auth.setMonitored(kind, entity.id, false)
   message.value = ok
@@ -153,7 +188,8 @@ async function deleteAccount() {
   text-decoration: underline;
 }
 
-.monitored {
+.monitored,
+.pledge {
   max-width: 560px;
 }
 </style>

@@ -81,6 +81,12 @@ export async function createUser(user: NewUser): Promise<void> {
     .execute()
 }
 
+/** Set the PowerPlay power the user has pledged to, or null for none. Answers whether the user exists. */
+export async function setPower(userId: UserId, power: string | null): Promise<boolean> {
+  const result = await db.updateTable('users').set({ power }).where('_id', '=', userId).executeTakeFirst()
+  return result.numUpdatedRows > 0n
+}
+
 /** A page of users as the admin page reads it. */
 export interface UsersPage {
   docs: UserRecord[]

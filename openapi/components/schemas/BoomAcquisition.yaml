@@ -1,0 +1,65 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: An unoccupied system in a Boom that the power could acquire.
+additionalProperties: false
+required: [_id, name, controlling_faction, active_states, supporting, progress, contested, conflict_progress]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  name: { type: string, description: The system name. }
+  controlling_faction:
+    type: object
+    description: The faction that controls the system.
+    additionalProperties: false
+    required: [_id, name]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+  influence:
+    type: number
+    minimum: 0
+    maximum: 1
+    description: The controlling faction's influence in the system.
+  active_states:
+    type: array
+    description: >-
+      The controlling faction's active states there: Boom, and perhaps Expansion or Civil
+      Liberty.
+    items: { $ref: ./ActiveState.yaml }
+  updated_at:
+    $ref: ./DateTime.yaml
+    description: When the controlling faction's states were last reported.
+  powerplay_updated_at:
+    $ref: ./DateTime.yaml
+    description: >-
+      When the system's PowerPlay values were last reported. Before `cycleStart`, they may have
+      changed since.
+  supporting:
+    type: object
+    description: The nearest of the power's systems that supports acquiring this one.
+    additionalProperties: false
+    required: [_id, name, state, distance]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+      state: { type: string, enum: [fortified, stronghold] }
+      distance: { type: number, minimum: 0, description: 'In light years, to two decimal places.' }
+  progress:
+    type: number
+    minimum: 0
+    description: >-
+      The power's progress towards acquiring the system, as a fraction of the control points
+      needed (0 when it has none).
+  contested:
+    type: boolean
+    description: Whether two or more powers have reached the conflict threshold (0.3) there.
+  conflict_progress:
+    type: array
+    description: Each power's progress towards acquiring the system.
+    items:
+      type: object
+      additionalProperties: false
+      required: [power, progress]
+      properties:
+        power: { type: string }
+        progress: { type: number, minimum: 0 }

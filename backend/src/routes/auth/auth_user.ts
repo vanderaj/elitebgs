@@ -22,7 +22,15 @@ import { config } from '../../config.ts'
 import { findFactionName } from '../../data/factions.ts'
 import { endSessionsOf } from '../../data/sessions.ts'
 import { findSystemName } from '../../data/systems.ts'
-import { type MonitoredItem, addMonitored, deleteUser, removeMonitored, setHiddenSystems } from '../../data/users.ts'
+import {
+  type MonitoredItem,
+  addMonitored,
+  deleteUser,
+  removeMonitored,
+  setHiddenSystems,
+  setPower,
+} from '../../data/users.ts'
+import { isPower } from '../../modules/bgs/powerplay.ts'
 import { logger } from '../../log.ts'
 
 const bannedAccess = 'BANNED'
@@ -150,6 +158,23 @@ router.put('/monitor/factions/hidden', async (req, res) => {
       return
     }
     res.send(await setHiddenSystems(user._id, factionId, [...new Set(ids as SystemId[])]))
+  } catch (err) {
+    fail(req, res, err)
+  }
+})
+
+/** PUT handler: the PowerPlay power the user pledges to. Body `{ power: name }`, or `{ power: null }` for none. */
+router.put('/power', async (req, res) => {
+  const user = req.user
+  if (!user) return
+  try {
+    const body = req.body as Record<string, unknown> | undefined
+    const power = body?.power
+    if (power !== null && !isPower(power)) {
+      res.send(false)
+      return
+    }
+    res.send(await setPower(user._id, power))
   } catch (err) {
     fail(req, res, err)
   }
