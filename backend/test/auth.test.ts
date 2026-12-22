@@ -76,10 +76,12 @@ describe('logged-in user', () => {
     expect(res.body).toBe(true)
   })
 
-  it('is logged out by /auth/logout', async () => {
+  it('is logged out by a POST to /auth/logout, and not by a link', async () => {
     const { cookie } = await loginAs(ctx.db)
-    const out = await request(ctx.app).get('/auth/logout').set('Cookie', cookie)
-    expect(out.status).toBe(302)
+    expect((await request(ctx.app).get('/auth/logout').set('Cookie', cookie)).status).toBe(404)
+    expect((await request(ctx.app).get('/auth/check').set('Cookie', cookie)).body).toBe(true)
+    const out = await request(ctx.app).post('/auth/logout').set('Cookie', cookie)
+    expect(out.body).toBe(true)
     const check = await request(ctx.app).get('/auth/check').set('Cookie', cookie)
     expect(check.body).toBe(false)
   })
@@ -219,7 +221,7 @@ describe('logged-in user', () => {
       expect(res.status).toBe(200)
       expect(res.body).toBe(false)
     }
-    // Cross-site forms can send only form or plain-text bodies, which are never parsed (CSRF)
+    // Cross-site forms can send only form or plain-text bodies: refused (CSRF)
     for (const type of ['form', 'text']) {
       const res = await request(ctx.app)
         .put('/auth/user/monitor/factions/hidden')
@@ -230,7 +232,7 @@ describe('logged-in user', () => {
             ? `faction=${faction._id}&systems=${system._id}`
             : JSON.stringify({ faction: faction._id, systems: [system._id] }),
         )
-      expect(res.body).toBe(false)
+      expect(res.status).toBe(415)
     }
     expect((await storedUser(user._id))?.factions.at(0)).not.toHaveProperty('hidden_systems')
   })
@@ -252,7 +254,7 @@ describe('logged-in user', () => {
     const { cookie: bystander } = await loginAs(ctx.db)
     const res = await request(ctx.app).delete('/auth/user/delete').set('Cookie', cookie).query({ userid: user._id })
     expect(res.body).toBe(true)
-    expect(String(res.headers['set-cookie'])).toMatch(/EliteBGS=;/)
+    expect(String(res.headers['set-cookie'])).toMatch(/__Host-EliteBGS=;.*Secure/)
     const left = await ctx.db
       .selectFrom('sessions')
       .select('sid')

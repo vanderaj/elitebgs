@@ -31,6 +31,7 @@ import { type NewUser, type UserProfile, createUser, findUserByDiscordId, update
 import { logger } from './log.ts'
 import * as openapi from './modules/openapi/index.ts'
 import { notifyGuildBot } from './modules/utilities/guild_bot.ts'
+import { csrfProtection, jsonBodiesOnly } from './modules/security/csrf.ts'
 import { createCache, setObjCache } from './modules/utilities/rediscache.ts'
 import { router as authCheck } from './routes/auth/auth_check.ts'
 import { router as authUser } from './routes/auth/auth_user.ts'
@@ -54,17 +55,26 @@ if (bugsnagMiddleware) {
 }
 // The access log comes before every route, so each request is logged once it finishes
 app.use(accessLog(logger))
-// JSON only: the frontend never posts forms, and accepting form bodies would let a
-// cross-site HTML form drive the cookie-authenticated routes (CSRF).
+// The cookie-authenticated routes accept changes only from the site itself, and only as JSON
+// (CSRF; see modules/security/csrf.ts). They send no CORS headers, so other sites can't read them.
+app.use(['/auth', '/frontend'], csrfProtection([config.origin]), jsonBodiesOnly)
+// JSON only: the frontend never posts forms
 app.use(express.json())
 app.use(
   session({
-    name: 'EliteBGS',
+    name: config.sessionCookie.name,
     secret: config.sessionSecret,
-    // SameSite=Lax keeps the session cookie off cross-site POST/PUT/DELETE requests (CSRF).
-    // secure: 'auto' marks it Secure whenever the request came over HTTPS (through the trusted
-    // proxy, see trust proxy above), and leaves plain-HTTP development working.
-    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax', secure: 'auto' },
+    // SameSite=Lax keeps the session cookie off cross-site POST/PUT/DELETE requests (CSRF), a
+    // second layer under csrfProtection. On an https site it is always Secure: the request must
+    // reach the backend marked as HTTPS by the trusted proxy (see trust proxy above), or no cookie
+    // is set. Plain-HTTP development gets a plain cookie.
+    cookie: {
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: config.sessionCookie.secure,
+      path: '/',
+    },
     // In PostgreSQL, on the backend's own connection pool
     store: createSessionStore(),
     // Save only a changed session (the store's touch extends the expiry of the others).
@@ -99,10 +109,6 @@ app.use('/auth/discord', accountLimiter, authDiscord)
 app.use('/auth/logout', accountLimiter, authLogout)
 app.use('/auth/user', accountLimiter, authUser)
 app.use('/frontend', accountLimiter, frontEnd)
-
-if (app.get('env') === 'development') {
-  app.use(cors())
-}
 
 // The public API: any origin may read it (no cookies are involved), and each client IP
 // gets a quota. The limits and headers are documented in the OpenAPI spec.

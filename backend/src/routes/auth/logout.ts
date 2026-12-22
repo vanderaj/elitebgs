@@ -18,13 +18,15 @@ import express from 'express'
 
 export const router = express.Router()
 
-router.get('/', (req, res, next) => {
+// POST, so another site can't log a user out with a link or an image (csrfProtection refuses a
+// cross-site POST). Answers true; the website then reloads what depends on the user.
+router.post('/', (req, res, next) => {
   // Passport 0.6+ logs out asynchronously and regenerates the session
   req.logout((err) => {
     if (err) {
       next(err)
       return
     }
-    res.redirect('/')
+    res.send(true)
   })
 })

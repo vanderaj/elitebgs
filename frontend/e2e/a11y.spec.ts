@@ -351,6 +351,20 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
+test('logging out posts to the server and loads the home page afresh', async ({ page }) => {
+  await mockApi(page, true)
+  const methods: string[] = []
+  await page.route('**/auth/logout', (route) => {
+    methods.push(route.request().method())
+    return route.fulfill({ json: true })
+  })
+  await page.goto('/guide')
+  await page.getByRole('button', { name: 'Account' }).click()
+  await page.getByRole('menuitem', { name: 'Log out' }).click()
+  await expect(page).toHaveURL(/\/$/)
+  expect(methods).toEqual(['POST'])
+})
+
 test('the search pages are one click away without logging in', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'narrow', 'On narrow screens they are in the More menu (tested above)')
   await mockApi(page)

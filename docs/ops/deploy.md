@@ -189,7 +189,7 @@ What the snippet does inside someone else's server block:
 
 - Every location is a `^~` prefix location under `/elitebgs/`, so the server's own regex locations (PHP and the like) never see Elite BGS requests, and Elite BGS never sees theirs. `/elitebgs` redirects to `/elitebgs/`.
 - Each location sets all of its own headers and compression. nginx drops the server's `add_header` lines in a location that has its own, so the other site's headers neither apply to Elite BGS nor get changed by it.
-- The backend still sees `/api`, `/auth` and `/frontend`: nginx strips the prefix on the way in, and adds it back to the backend's redirects (`proxy_redirect`) and to the session cookie's path (`proxy_cookie_path`), which keeps that cookie away from the rest of the domain.
+- The backend still sees `/api`, `/auth` and `/frontend`: nginx strips the prefix on the way in, and adds it back to the backend's redirects (`proxy_redirect`) and to the session cookie's path (`proxy_cookie_path`), which keeps that cookie away from the rest of the domain. Under a path the cookie is named `__Secure-EliteBGS` rather than `__Host-EliteBGS`, since `__Host-` cookies must have `Path=/`.
 - TLS, HTTP/2 and the access and error logs are the server's. The logs land wherever that server writes them, so the host's existing logrotate rule for nginx covers them: Elite BGS needs no logrotate entry. The services log to journald (see [Day to day](#day-to-day)).
 - The rate limit zones (`elitebgs_pages`, `elitebgs_backend`) and the upstream (`elitebgs_backend`) are in `conf.d/elitebgs.conf` and named so they can't clash. The 429 status for rate-limited requests is set only in Elite BGS locations.
 

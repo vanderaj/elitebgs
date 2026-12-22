@@ -21,6 +21,7 @@ import {
   deleteAccount as deleteAccountApi,
   fetchAuthUser,
   hideSystems,
+  logout as logoutApi,
   monitor,
   type MonitorKind,
   unmonitor,
@@ -74,6 +75,13 @@ export const useAuthStore = defineStore('auth', () => {
     return ok
   }
 
+  // Logs out; the server starts a fresh session. Answers whether it worked.
+  const logout = async () => {
+    const ok = await logoutApi().catch(() => false)
+    if (ok) user.value = null
+    return ok
+  }
+
   return {
     user,
     loaded,
@@ -86,5 +94,6 @@ export const useAuthStore = defineStore('auth', () => {
     hiddenSystems,
     setHiddenSystems,
     deleteAccount,
+    logout,
   }
 })

@@ -41,6 +41,7 @@ Details of these issues are deliberately left out.
 - One-time login codes could be written to the service logs and crash reports ([#42](https://github.com/vanderaj/elitebgs/pull/42)).
 - A session could outlive its logout when another request was in progress at the same moment ([#42](https://github.com/vanderaj/elitebgs/pull/42)).
 - A crafted message on the EDDN feed could exhaust the listener's memory ([#42](https://github.com/vanderaj/elitebgs/pull/42)).
+- Cross-site request forgery protection no longer rests on the cookie alone: account and admin routes accept changes only from the site itself, as checked by the browser's own request headers, and only as JSON. Another site could log users out; logging out is now a POST. Over HTTPS the session cookie is always Secure and carries a `__Host-` or `__Secure-` prefix, and the account routes send no CORS headers ([#73](https://github.com/vanderaj/elitebgs/pull/73)).
 - Production error responses no longer include internal error messages ([#7](https://github.com/vanderaj/elitebgs/pull/7)).
 - A dependency fetched from a personal git fork is replaced by its npm release ([#1](https://github.com/vanderaj/elitebgs/pull/1)).
 - Dependencies are current, and `npm audit` reports no vulnerabilities. It blocks CI, alongside gitleaks and CodeQL ([#1](https://github.com/vanderaj/elitebgs/pull/1)–[#5](https://github.com/vanderaj/elitebgs/pull/5), [#17](https://github.com/vanderaj/elitebgs/pull/17), [#26](https://github.com/vanderaj/elitebgs/pull/26)).
