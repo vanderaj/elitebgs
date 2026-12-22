@@ -219,6 +219,19 @@ describe('logged-in user', () => {
       expect(res.status).toBe(200)
       expect(res.body).toBe(false)
     }
+    // Cross-site forms can send only form or plain-text bodies, which are never parsed (CSRF)
+    for (const type of ['form', 'text']) {
+      const res = await request(ctx.app)
+        .put('/auth/user/monitor/factions/hidden')
+        .set('Cookie', cookie)
+        .type(type)
+        .send(
+          type === 'form'
+            ? `faction=${faction._id}&systems=${system._id}`
+            : JSON.stringify({ faction: faction._id, systems: [system._id] }),
+        )
+      expect(res.body).toBe(false)
+    }
     expect((await storedUser(user._id))?.factions.at(0)).not.toHaveProperty('hidden_systems')
   })
 
