@@ -89,6 +89,8 @@
         </template>
         <template #[`item.updated`]="{ item }"><updated-at :time="item.updated" compact /></template>
       </v-data-table>
+
+      <faction-stations :id="factionId" :name="faction.name" />
     </template>
   </v-container>
 </template>
@@ -104,6 +106,7 @@ import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
 import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
+import FactionStations from '@/components/bgs/FactionStations.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import StateKey from '@/components/bgs/StateKey.vue'

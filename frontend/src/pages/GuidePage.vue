@@ -29,6 +29,11 @@
       its page. The search on the <router-link :to="{ name: 'home' }">home</router-link> page finds all three at once,
       showing the first few matches of each as you type.
     </p>
+    <p>
+      To find the stations and settlements a faction controls, choose the faction in the <code>Owned by</code> box on
+      the stations page; it combines with the name search, so <code>port</code> there finds only that faction's ports. A
+      faction's own page lists its stations too, with a link to that search.
+    </p>
 
     <h2>Reading a system or faction page</h2>
     <p>
