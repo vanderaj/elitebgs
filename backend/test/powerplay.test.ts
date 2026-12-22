@@ -219,6 +219,15 @@ describe('PUT /auth/user/power', () => {
     expect((await request(ctx.app).get('/auth/user').set('Cookie', cookie)).body.power).toBeNull()
   })
 
+  it('refuses a pledge from another site, or not as JSON (CSRF)', async () => {
+    const { cookie } = await loginAs(ctx.db)
+    const put = () => request(ctx.app).put(url).set('Cookie', cookie)
+    expect((await put().set('Sec-Fetch-Site', 'cross-site').send({ power: 'Aisling Duval' })).status).toBe(403)
+    expect((await put().set('Origin', 'https://evil.example').send({ power: 'Aisling Duval' })).status).toBe(403)
+    expect((await put().type('form').send('power=Aisling%20Duval')).status).toBe(415)
+    expect((await request(ctx.app).get('/auth/user').set('Cookie', cookie)).body.power).toBeNull()
+  })
+
   it('needs a logged-in user who is not banned', async () => {
     expect((await request(ctx.app).put(url).send({ power: 'Aisling Duval' })).status).toBe(401)
     const { cookie } = await loginAs(ctx.db, { access: 'BANNED' })
