@@ -343,17 +343,23 @@ test('the search pages are one click away without logging in', async ({ page }, 
   await expect(page.getByRole('heading', { level: 1, name: 'Factions' })).toBeVisible()
 })
 
-test('the top bar fits at the narrowest width that shows its links', async ({ page }, testInfo) => {
+test('the top bar fits at the narrowest widths that show its links, and its title', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'narrow', 'Narrow screens use the More menu')
-  await page.setViewportSize({ width: 960, height: 720 })
   await mockApi(page, true)
-  await page.goto('/')
-  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
-  const overflow = await page.evaluate(() => {
-    const bar = document.querySelector('.v-toolbar__content')!
-    return bar.scrollWidth - bar.clientWidth
-  })
-  expect(overflow).toBeLessThanOrEqual(0)
+  for (const [width, title] of [
+    [960, false],
+    [1280, true],
+  ] as const) {
+    await page.setViewportSize({ width, height: 720 })
+    await page.goto('/')
+    await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
+    await expect(page.locator('.home-title')).toHaveCount(title ? 1 : 0)
+    const overflow = await page.evaluate(() => {
+      const bar = document.querySelector('.v-toolbar__content')!
+      return bar.scrollWidth - bar.clientWidth
+    })
+    expect(overflow, `${String(width)}px`).toBeLessThanOrEqual(0)
+  }
 })
 
 test('the page reflows without horizontal scrolling', async ({ page }) => {
