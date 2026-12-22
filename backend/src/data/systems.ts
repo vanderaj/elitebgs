@@ -347,6 +347,22 @@ async function factionDetailsOf(systems: SystemRow[]): Promise<Map<string, Map<s
   return details
 }
 
+/** How many stations each faction controls in each of these systems, keyed `system|faction`. */
+async function assetCounts(systemIds: SystemRow['_id'][]): Promise<Map<string, number>> {
+  if (systemIds.length === 0) return new Map()
+  const rows = await db
+    .selectFrom('stations')
+    .select(['system_id', 'controlling_minor_faction_id', (eb) => eb.fn.countAll<string>().as('n')])
+    .where('system_id', 'in', systemIds)
+    .where('controlling_minor_faction_id', 'is not', null)
+    .groupBy(['system_id', 'controlling_minor_faction_id'])
+    .execute()
+  // Both are set: the query matched on the system and left out stations with no owner
+  return new Map(
+    rows.map((row) => [`${String(row.system_id)}|${String(row.controlling_minor_faction_id)}`, Number(row.n)]),
+  )
+}
+
 /** One page of systems, with their history and faction details when asked for. */
 export async function findSystemsPage(
   filter: SystemFilter,
@@ -367,10 +383,11 @@ export async function findSystemsPage(
     .execute()) as (SystemRow & { distanceFromReferenceSystem?: number })[]
   const ids = systems.map((system) => system._id)
 
-  const [histories, factionHistories, details] = await Promise.all([
+  const [histories, factionHistories, details, assets] = await Promise.all([
     history && ids.length > 0 ? systemHistory(ids, history) : null,
     history && factionHistory && ids.length > 0 ? factionHistoryOf(ids, history) : null,
     factionDetails && !minimal ? factionDetailsOf(systems) : null,
+    factionDetails && !minimal ? assetCounts(ids) : null,
   ])
 
   const docs = systems.map((system) => {
@@ -382,7 +399,8 @@ export async function findSystemsPage(
       const bySystem = details.get(system._id)
       doc.factions = system.factions.map((faction) => {
         const record = faction.faction_id ? bySystem?.get(faction.faction_id) : undefined
-        return record ? { ...faction, faction_details: record } : faction
+        const owned = faction.faction_id ? { assets: assets?.get(`${system._id}|${faction.faction_id}`) ?? 0 } : {}
+        return record ? { ...faction, ...owned, faction_details: record } : { ...faction, ...owned }
       })
     }
     if (histories) doc.history = histories.get(system._id) ?? []

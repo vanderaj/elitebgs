@@ -45,14 +45,23 @@ describe('influenceWarnings', () => {
   })
 
   it('warns of a conflict between factions above 7% within 2 points, not already in one', () => {
-    const rows = [row('A', 0.3), row('B', 0.29), row('C', 0.28), row('D', 0.06), row('E', 0.05)]
+    const rows = [row('A', 0.3, { assets: 1 }), row('B', 0.29), row('C', 0.28), row('D', 0.06), row('E', 0.05)]
     expect(kinds(rows)).toEqual({ A: ['conflict'], B: ['conflict'], C: ['conflict'], D: [], E: [] })
     const detail = influenceWarnings(rows, { sameSystem: true }).get('B')![0]!.detail
-    expect(detail).toMatch(/^Within 2 points of A \(30\.0%\) and C \(28\.0%\)/)
+    // B and C are close too, but neither owns an asset
+    expect(detail).toBe('Within 2 points of A (30.0%): a conflict starts if one crosses the other')
+    // Neither owns an asset: crossing doesn't start a conflict
+    expect(kinds([row('A', 0.3), row('B', 0.29)])).toEqual({ A: [], B: [] })
+    // The controlling faction owns an asset, even with no station of its seen
+    expect(kinds([row('A', 0.3, { controlling: true }), row('B', 0.29)])).toEqual({ A: ['conflict'], B: ['conflict'] })
+    expect(kinds([row('A', 0.3, { assets: 0 }), row('B', 0.29, { assets: 2 })])).toEqual({
+      A: ['conflict'],
+      B: ['conflict'],
+    })
     const atWar = [row('A', 0.3, { active: [{ state: 'war' }] }), row('B', 0.3, { active: [{ state: 'war' }] })]
     expect(kinds(atWar)).toEqual({ A: [], B: [] })
     // At war by its main state, with no active states listed
-    expect(kinds([row('A', 0.3, { stateId: 'war' }), row('B', 0.29)])).toEqual({ A: [], B: [] })
+    expect(kinds([row('A', 0.3, { stateId: 'war' }), row('B', 0.29, { assets: 1 })])).toEqual({ A: [], B: [] })
   })
 
   it('compares rows only when they are one system’s factions', () => {

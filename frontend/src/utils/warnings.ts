@@ -16,7 +16,8 @@
 
 // What a faction's influence in a system is close to setting off, from the BGS rules in the
 // Guide: Expansion over 75%, a coup over 60% (for a faction that doesn't control the system),
-// Retreat under 2.5%, and a conflict when one faction's influence crosses another's. A warning is
+// Retreat under 2.5%, and a conflict when one faction's influence crosses another's and either of
+// them owns an asset (a station, port, settlement or installation) in the system. A warning is
 // left out when the faction already has the state it warns of.
 
 import { stateCategory } from '@/utils/stateCategories'
@@ -43,6 +44,8 @@ export interface WarningRow {
   id: string
   name: string
   controlling: boolean
+  // How many of the system's stations the faction controls, when known
+  assets?: number
   influence: number
   // The main state's game id: a faction can be at war with no active states listed
   stateId?: string
@@ -57,6 +60,12 @@ function has(row: WarningRow, test: (state: string) => boolean): boolean {
 function inConflict(row: WarningRow): boolean {
   const conflict = (state: string) => stateCategory(state).key === 'conflict'
   return (row.stateId !== undefined && conflict(row.stateId)) || has(row, conflict)
+}
+
+// The controlling faction owns an asset even when no station of its has been seen: control comes
+// from assets
+function ownsAsset(row: WarningRow): boolean {
+  return row.controlling || (row.assets ?? 0) > 0
 }
 
 function percent(influence: number): string {
@@ -99,13 +108,14 @@ export function influenceWarnings(
           other.id !== row.id &&
           other.influence >= CONFLICT_MIN &&
           !inConflict(other) &&
-          Math.abs(other.influence - row.influence) <= CONFLICT_GAP,
+          Math.abs(other.influence - row.influence) <= CONFLICT_GAP &&
+          (ownsAsset(row) || ownsAsset(other)),
       )
       if (close.length) {
         warnings.push({
           kind: 'conflict',
           label: 'Conflict risk',
-          detail: `Within 2 points of ${close.map((o) => `${o.name} (${percent(o.influence)})`).join(' and ')}: a conflict starts if one crosses the other and either owns an asset`,
+          detail: `Within 2 points of ${close.map((o) => `${o.name} (${percent(o.influence)})`).join(' and ')}: a conflict starts if one crosses the other`,
         })
       }
     }

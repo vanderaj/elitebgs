@@ -209,6 +209,17 @@ for (const theme of ['light', 'dark'] as const) {
       })
     }
 
+    test('the home page summary of the last tick has no accessibility violations', async ({ page }, testInfo) => {
+      await mockApi(page, true)
+      await page.goto('/')
+      const digest = page.locator('section', { has: page.getByRole('heading', { name: 'Since the last tick' }) })
+      await expect(digest.getByRole('status')).toContainText('Since the tick at')
+      await expect(digest.getByRole('heading', { name: /^Influence moves/ })).toBeVisible()
+      await expect(digest.getByRole('heading', { name: /^Warnings/ })).toBeVisible()
+      await digest.screenshot({ path: testInfo.outputPath('digest.png') })
+      await expectNoViolations(page)
+    })
+
     test('the delete account dialogs have no accessibility violations', async ({ page }) => {
       await mockApi(page, true)
       await page.goto('/profile')

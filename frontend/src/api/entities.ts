@@ -164,3 +164,17 @@ export async function fetchTickTimes({ timeMin, timeMax, signal }: HistoryWindow
   if (!data) throw new Error(`ticks: ${response.status}`)
   return data.map((tick) => Date.parse(tick.time))
 }
+
+// A system with its factions' current records and their history in a window (for the home
+// page's summary of the last tick: the window is the time before the tick)
+export async function fetchSystemWithFactionHistory(
+  id: string,
+  { timeMin, timeMax, signal }: HistoryWindow,
+): Promise<System | null> {
+  const { data, response } = await api.GET('/ebgs/v6/systems', {
+    params: { query: { id: [id], factionDetails: true, factionHistory: true, timeMin, timeMax } },
+    signal: signal ?? null,
+  })
+  if (!data) throw new Error(`systems: ${response.status}`)
+  return docsOf<System>(data)[0] ?? null
+}

@@ -471,6 +471,8 @@ export interface components {
             faction_id: components["schemas"]["ObjectId"];
             name: string;
             name_lower: string;
+            /** @description Present when `factionDetails=true`. How many of the system's stations, ports, settlements and installations the faction controls, of those Elite BGS has seen. A conflict only starts between factions when at least one of them owns an asset in the system. */
+            assets?: number;
             /** @description Present when `factionDetails=true`. The faction's own record, with `faction_presence` narrowed to this system. */
             faction_details?: components["schemas"]["FactionInSystem"];
         };

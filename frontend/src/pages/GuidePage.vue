@@ -45,10 +45,11 @@
       A bar under each influence shows its share of the system at a glance. Warnings beside the influence mark a faction
       close to Expansion (over 75%), a coup (over 60% without control of the system) or Retreat (under 2.5%), and, on a
       system's page, two factions above 7% within 2 points of each other, which can go into conflict if one crosses the
-      other; type a warning, such as “conflict risk”, in the filter to list them. Each page shows when it was last
-      updated, and whether that was since the last tick. System pages link to the same place on EDSM, Inara and Spansh,
-      station pages to Inara and Spansh (both by the game's own id), and faction pages to Inara, for more detail such as
-      bodies and markets.
+      other and at least one of them owns a station, port, settlement or installation there (the controlling faction
+      always does); type a warning, such as “conflict risk”, in the filter to list them. Each page shows when it was
+      last updated, and whether that was since the last tick. System pages link to the same place on EDSM, Inara and
+      Spansh, station pages to Inara and Spansh (both by the game's own id), and faction pages to Inara, for more detail
+      such as bodies and markets.
     </p>
     <p>
       Open <strong>Expansion targets</strong> on a system's page to see where its controlling faction could go if it
@@ -105,6 +106,14 @@
       influence chart, open its page, or stop monitoring it. Your
       <router-link :to="{ name: 'profile-data' }">profile</router-link> lists them too, and is where you can delete your
       account. The Factions and Systems search pages link to the ones you monitor above the search box.
+    </p>
+    <p>
+      Above that list, <strong>Since the last tick</strong> shows what has changed for what you monitor since the latest
+      tick: influence moves, new pending states, wars and elections with the days each side has won, and the warnings a
+      presence table would show (close to Expansion, a coup, Retreat or a conflict). A system only shows changes once a
+      commander has visited it after the tick, so the summary says how many of your systems have been updated so far.
+      The tick takes a few hours to reach every system, so a visit soon after it can still bring back the old values.
+      Coup and conflict-risk warnings need every faction in the system, so they appear only for systems you monitor.
     </p>
 
     <h2 id="terms">BGS terms</h2>
