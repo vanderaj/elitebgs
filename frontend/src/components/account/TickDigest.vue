@@ -95,6 +95,7 @@ import { mdiAlertOutline, mdiArrowDown, mdiArrowUp, mdiChartLine, mdiClockAlertO
 import { computed, ref, shallowRef, watch } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import type { MonitoredEntity } from '@/api/auth'
+import type { Faction, System } from '@/api/client'
 import { fetchFactionHistoryEntries, fetchFactions, fetchSystemWithFactionHistory } from '@/api/entities'
 import LoadingOutline from '@/components/LoadingOutline.vue'
 import ObservationLinks from '@/components/account/ObservationLinks.vue'
@@ -115,7 +116,14 @@ const BEFORE_TICK_MS = 2 * 24 * 60 * 60 * 1000
 const CONFLICT_NAMES: Record<string, string> = { war: 'War', civilwar: 'Civil war', election: 'Election' }
 
 const ticks = useTicksStore()
-const digest = shallowRef<TickDigest | null>(null)
+// What was loaded for the latest tick; the digest is worked out from it, so hiding a system
+// changes it without loading again
+const loadedData = shallowRef<{
+  factions: Faction[]
+  historyOf: Map<string, Awaited<ReturnType<typeof fetchFactionHistoryEntries>>>
+  systems: System[]
+  tick: string
+} | null>(null)
 const loading = ref(false)
 const failed = ref(false)
 const expanded = ref(new Set<string>())
@@ -131,8 +139,10 @@ function key(o: Observation): string {
 }
 
 const requests = useLatestRequest()
+// Separate sources, each compared by value: a new list with the same ids (the user reloaded after
+// hiding systems) loads nothing again
 watch(
-  () => [factions.map((f) => f.id).join(), systems.map((s) => s.id).join(), ticks.current?.time] as const,
+  [() => factions.map((f) => f.id).join(), () => systems.map((s) => s.id).join(), () => ticks.current?.time],
   async ([factionIds, systemIds, tick]) => {
     if (!tick) return
     const signal = requests.start()
@@ -150,13 +160,12 @@ watch(
       ])
       if (signal.aborted) return
       const historyOf = new Map(fIds.map((id, i) => [id, histories[i] ?? []]))
-      digest.value = tickDigest(
-        [
-          ...found.map((f) => factionObservations(f, historyOf.get(f._id) ?? [], tick)),
-          ...foundSystems.flatMap((s) => (s ? [systemObservations(s, tick)] : [])),
-        ],
+      loadedData.value = {
+        factions: found,
+        historyOf,
+        systems: foundSystems.flatMap((s) => (s ? [s] : [])),
         tick,
-      )
+      }
       failed.value = false
     } catch {
       if (!signal.aborted) failed.value = true
@@ -166,6 +175,26 @@ watch(
   },
   { immediate: true },
 )
+
+// A monitored faction's hidden systems are left out; a system monitored on its own still counts
+const digest = computed((): TickDigest | null => {
+  const data = loadedData.value
+  if (!data) return null
+  const hiddenOf = new Map(factions.map((f) => [f.id, new Set(f.hidden_systems ?? [])]))
+  return tickDigest(
+    [
+      ...data.factions.map((f) => {
+        const hidden = hiddenOf.get(f._id)
+        const shown = hidden?.size
+          ? { ...f, faction_presence: f.faction_presence?.filter((p) => !hidden.has(p.system_id)) }
+          : f
+        return factionObservations(shown, data.historyOf.get(f._id) ?? [], data.tick)
+      }),
+      ...data.systems.map((s) => systemObservations(s, data.tick)),
+    ],
+    data.tick,
+  )
+})
 
 const status = computed(() => {
   const tick = ticks.current?.time

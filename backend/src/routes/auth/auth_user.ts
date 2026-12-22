@@ -21,7 +21,7 @@ import { toId, type FactionId, type SystemId, type UserId } from '@elitebgs/db'
 import { findFactionName } from '../../data/factions.ts'
 import { endSessionsOf } from '../../data/sessions.ts'
 import { findSystemName } from '../../data/systems.ts'
-import { type MonitoredItem, addMonitored, deleteUser, removeMonitored } from '../../data/users.ts'
+import { type MonitoredItem, addMonitored, deleteUser, removeMonitored, setHiddenSystems } from '../../data/users.ts'
 import { logger } from '../../log.ts'
 
 const bannedAccess = 'BANNED'
@@ -124,6 +124,35 @@ function unmonitor(list: 'factions' | 'systems', param: 'faction' | 'system') {
     }
   }
 }
+
+// The most systems one monitored faction may hide: the biggest factions are in about 1,500
+const MAX_HIDDEN_SYSTEMS = 3000
+
+/**
+ * PUT handler: the systems of a monitored faction to hide on the website, replacing the earlier
+ * list. Body `{ faction: id, systems: [id, ...] }`; an empty list shows them all.
+ */
+router.put('/monitor/factions/hidden', async (req, res) => {
+  const user = req.user
+  if (!user) return
+  try {
+    const body = req.body as Record<string, unknown> | undefined
+    const factionId = typeof body?.faction === 'string' ? toId<FactionId>(body.faction) : null
+    const raw = body?.systems
+    if (factionId === null || !Array.isArray(raw) || raw.length > MAX_HIDDEN_SYSTEMS) {
+      res.send(false)
+      return
+    }
+    const ids = raw.map((id) => (typeof id === 'string' ? toId<SystemId>(id) : null))
+    if (ids.some((id) => id === null)) {
+      res.send(false)
+      return
+    }
+    res.send(await setHiddenSystems(user._id, factionId, [...new Set(ids as SystemId[])]))
+  } catch (err) {
+    fail(req, res, err)
+  }
+})
 
 router.post('/monitor/factions', monitor('factions'))
 router.post('/monitor/systems', monitor('systems'))

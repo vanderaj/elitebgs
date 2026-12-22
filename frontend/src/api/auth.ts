@@ -26,6 +26,8 @@ export interface MonitoredEntity {
   id: string
   name: string
   name_lower: string
+  /** a monitored faction's systems the user chose to hide */
+  hidden_systems?: string[]
 }
 
 export interface AuthUser {
@@ -70,6 +72,17 @@ export async function unmonitor(kind: MonitorKind, id: string, fetchFn: Fetch = 
 }
 
 type Fetch = typeof fetch
+
+// The systems of a monitored faction to hide, replacing the earlier list (empty shows them all)
+export async function hideSystems(factionId: string, systemIds: string[], fetchFn: Fetch = fetch): Promise<boolean> {
+  return succeeded(
+    await fetchFn(sitePath('/auth/user/monitor/factions/hidden'), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ faction: factionId, systems: systemIds }),
+    }),
+  )
+}
 
 // Deletes an account: users may delete their own, administrators anyone's. The server ends every
 // session of that account; when it is the caller's own, the caller is logged out.

@@ -103,11 +103,14 @@ const FACTION = {
 }
 const HISTORY = SYSTEMS.map((s, i) => entry(s, 0.19 + i / 100))
 
-async function mountDigest(tick: string | null = TICK) {
+async function mountDigest(tick: string | null = TICK, hidden: string[] = []) {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/')
   const wrapper = mount(TickDigest, {
-    props: { factions: [{ id: 'f1', name: 'Alpha Union', name_lower: 'alpha union' }], systems: [] },
+    props: {
+      factions: [{ id: 'f1', name: 'Alpha Union', name_lower: 'alpha union', hidden_systems: hidden }],
+      systems: [],
+    },
     attachTo: document.body,
     global: {
       plugins: [
@@ -165,6 +168,22 @@ describe('TickDigest', () => {
     expect(movesList()).toHaveLength(10)
     const fewer = wrapper.get('button[aria-label="Show fewer influence moves"]')
     expect(fewer.attributes('aria-expanded')).toBe('true')
+  })
+
+  it('leaves out the systems the user hides, and follows changes without loading again', async () => {
+    api.fetchFactions.mockResolvedValue([FACTION])
+    api.fetchFactionHistoryEntries.mockResolvedValue(HISTORY)
+    const wrapper = await mountDigest(TICK, ['id-System 1', 'id-System 2'])
+
+    const headings = () => wrapper.findAll('h3').map((h) => h.text())
+    expect(headings()).toEqual(['Influence moves (8)', 'New pending states (0)', 'Conflicts (0)', 'Warnings (0)'])
+    expect(wrapper.text()).not.toContain('System 1:')
+
+    await wrapper.setProps({
+      factions: [{ id: 'f1', name: 'Alpha Union', name_lower: 'alpha union', hidden_systems: [] }],
+    })
+    expect(headings()).toEqual(['Influence moves (10)', 'New pending states (1)', 'Conflicts (1)', 'Warnings (0)'])
+    expect(api.fetchFactions).toHaveBeenCalledTimes(1)
   })
 
   it('says when the moves could not be loaded', async () => {

@@ -187,6 +187,25 @@ export async function removeMonitored(
     .execute()
 }
 
+/**
+ * Set the systems a user hides of a faction they monitor (replacing the earlier list; an empty
+ * list shows them all). Returns false when the user doesn't monitor that faction.
+ */
+export async function setHiddenSystems(userId: UserId, factionId: FactionId, systemIds: SystemId[]): Promise<boolean> {
+  const updated = await db
+    .updateTable('users')
+    .set({
+      factions: sql`(select jsonb_agg(case when item->>'id' = ${factionId}
+                                         then ${systemIds.length ? sql`item || jsonb_build_object('hidden_systems', ${json(systemIds)}::jsonb)` : sql`item - 'hidden_systems'`}
+                                         else item end order by n)
+                       from jsonb_array_elements(factions) with ordinality as e(item, n))`,
+    })
+    .where('_id', '=', userId)
+    .where(sql<boolean>`factions @> ${json([{ id: factionId }])}::jsonb`)
+    .executeTakeFirst()
+  return Number(updated.numUpdatedRows) > 0
+}
+
 /** Delete a user record; returns it, or null when there was none. */
 export async function deleteUser(userId: UserId): Promise<UserRecord | null> {
   return (await db.deleteFrom('users').where('_id', '=', userId).returningAll().executeTakeFirst()) ?? null
