@@ -164,7 +164,7 @@ The backend can cache API responses in Redis. It is off by default: the API answ
 docker compose -f dev/compose.yaml --env-file .env --profile redis up -d --wait
 ```
 
-Then set `REDIS_ENABLED=true` (with `REDIS_URL`); `REDIS_CACHE_TTL` is the cache lifetime in seconds. The backend's cache tests use this Redis when `.env` names one; without it they test only the cache being unavailable. If Redis goes down while the backend runs, requests carry on uncached.
+Then set `REDIS_ENABLED=true` (with `REDIS_URL`); `REDIS_CACHE_TTL` is the cache lifetime in seconds (default 300). While a response is cached, the API and the website keep showing it, so an update from EDDN can take up to that long to appear: if you're checking that the listener stored something, turn the cache off or query the database. The backend's cache tests use this Redis when `.env` names one; without it they test only the cache being unavailable. If Redis goes down while the backend runs, requests carry on uncached.
 
 ### Admin notifications with `guild_bot`
 

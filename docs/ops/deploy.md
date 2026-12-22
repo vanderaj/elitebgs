@@ -41,7 +41,7 @@ Start from a fresh Debian 13 install with SSH key login. The versions are in [ve
    ```
 
    The services then connect over the Unix socket with peer authentication, which Debian's `pg_hba.conf` allows by default (`local all all peer`): PostgreSQL checks the connecting process's user, so there is no password to keep. Leave PostgreSQL listening on localhost only (Debian's default). The tables are created at the first deploy (step 4), which applies the schema migrations.
-3. **Redis 8**, only if you want the optional response cache (the API answers without it; leave it out unless load calls for it): from Redis's apt repo or Debian's package if it is 8.x, bound to 127.0.0.1 with a password (`requirepass`), then `REDIS_ENABLED=true` and `REDIS_URL` for the backend.
+3. **Redis 8**, only if you want the optional response cache (the API answers without it; leave it out unless load calls for it): from Redis's apt repo or Debian's package if it is 8.x, bound to 127.0.0.1 with a password (`requirepass`), then `REDIS_ENABLED=true` and `REDIS_URL` for the backend. Cached responses are served for `REDIS_CACHE_TTL` seconds (default 300), so new data can take that long to show on the site and in the API.
 4. Then, from a checkout of this repository or an unpacked release, as root:
 
    ```sh
