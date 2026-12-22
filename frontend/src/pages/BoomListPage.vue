@@ -57,15 +57,19 @@
         </template>
         <template #[`item.control`]="{ item }">{{ powerplayStateName(item.control) }}</template>
         <template #[`item.name`]="{ item }">
-          <router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: item._id } }">{{
-            item.name
-          }}</router-link>
+          <copy-name :name="item.name"
+            ><router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: item._id } }">{{
+              item.name
+            }}</router-link></copy-name
+          >
         </template>
         <template #[`item.faction`]="{ item }">
-          <router-link
-            class="entity-link"
-            :to="{ name: 'faction-detail', params: { factionId: item.controlling_faction._id } }"
-            >{{ item.controlling_faction.name }}</router-link
+          <copy-name :name="item.controlling_faction.name"
+            ><router-link
+              class="entity-link"
+              :to="{ name: 'faction-detail', params: { factionId: item.controlling_faction._id } }"
+              >{{ item.controlling_faction.name }}</router-link
+            ></copy-name
           >
         </template>
         <template #[`item.states`]="{ item }"><state-chips :states="item.active_states" /></template>
@@ -74,10 +78,12 @@
         }}</template>
         <template #[`item.supporting`]="{ item }">
           <template v-if="item.supporting">
-            <router-link
-              class="entity-link"
-              :to="{ name: 'system-detail', params: { systemId: item.supporting._id } }"
-              >{{ item.supporting.name }}</router-link
+            <copy-name :name="item.supporting.name"
+              ><router-link
+                class="entity-link"
+                :to="{ name: 'system-detail', params: { systemId: item.supporting._id } }"
+                >{{ item.supporting.name }}</router-link
+              ></copy-name
             >
             <span class="detail-note"
               >{{ powerplayStateName(item.supporting.state) }}, {{ formatDistance(item.supporting.distance) }} ly</span
@@ -117,6 +123,7 @@ import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import StateChips from '@/components/bgs/StateChips.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS, type Field } from '@/fields'
 import { useAuthStore } from '@/stores/auth'

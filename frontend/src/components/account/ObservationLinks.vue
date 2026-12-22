@@ -16,16 +16,21 @@
 
 <!-- "Alpha Union in Sol": a faction and a system, each a link to its page -->
 <template>
-  <router-link class="entity-link" :to="{ name: 'faction-detail', params: { factionId: observation.factionId } }">{{
-    observation.faction
-  }}</router-link>
+  <copy-name :name="observation.faction"
+    ><router-link class="entity-link" :to="{ name: 'faction-detail', params: { factionId: observation.factionId } }">{{
+      observation.faction
+    }}</router-link></copy-name
+  >
   in
-  <router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: observation.systemId } }">{{
-    observation.system
-  }}</router-link>
+  <copy-name :name="observation.system"
+    ><router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: observation.systemId } }">{{
+      observation.system
+    }}</router-link></copy-name
+  >
 </template>
 
 <script setup lang="ts">
+import CopyName from '@/components/bgs/CopyName.vue'
 import type { Observation } from '@/utils/digest'
 
 defineProps<{ observation: Observation }>()

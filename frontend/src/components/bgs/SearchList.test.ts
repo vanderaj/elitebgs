@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { createTestingPinia } from '@pinia/testing'
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createVuetify } from 'vuetify'
@@ -57,7 +58,7 @@ async function setup(
       itemRoute: (id: string) => ({ name: 'system-detail', params: { systemId: id } }),
       ...extra,
     },
-    global: { plugins: [router, createVuetify({ components, directives })] },
+    global: { plugins: [router, createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })] },
   })
   await settle()
   return { router, wrapper }

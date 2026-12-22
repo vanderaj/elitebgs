@@ -52,7 +52,9 @@
         </p>
         <v-list v-else density="compact" class="monitored" :aria-label="list.field.label">
           <v-list-item v-for="entity in list.entities" :key="entity.id">
-            <router-link class="entity-link" :to="list.route(entity.id)">{{ entity.name }}</router-link>
+            <copy-name :name="entity.name"
+              ><router-link class="entity-link" :to="list.route(entity.id)">{{ entity.name }}</router-link></copy-name
+            >
             <template #append>
               <v-btn
                 variant="text"
@@ -105,6 +107,7 @@ import type { MonitoredEntity, MonitorKind } from '@/api/auth'
 import type { Power } from '@/api/client'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { ACCESS_NAMES, FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
 import { POWERS } from '@/utils/powerplay'
