@@ -55,6 +55,7 @@ Details of these issues are deliberately left out.
 - Logs are structured JSON (pino), one line per event, with levels and context, and secrets redacted. The backend's access log records every request; before, it missed most of them ([#36](https://github.com/vanderaj/elitebgs/pull/36)).
 - Every service has a `GET /health` endpoint for monitoring and deploys ([#3](https://github.com/vanderaj/elitebgs/pull/3)–[#5](https://github.com/vanderaj/elitebgs/pull/5), [#15](https://github.com/vanderaj/elitebgs/pull/15)).
 - Redis is optional and off by default. If it goes down, requests carry on without the cache; before, they hung ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#2](https://github.com/vanderaj/elitebgs/pull/2), [#28](https://github.com/vanderaj/elitebgs/pull/28)).
+- The docs say that, with Redis on, new data can take up to `REDIS_CACHE_TTL` seconds (default 300) to appear on the site and in the API ([#76](https://github.com/vanderaj/elitebgs/pull/76)).
 - Calls between services have timeouts ([#2](https://github.com/vanderaj/elitebgs/pull/2)).
 
 ### Configuration
