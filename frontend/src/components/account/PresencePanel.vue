@@ -26,6 +26,7 @@
     v-else-if="entity"
     :rows="rows"
     :link-to="kind === 'factions' ? 'system' : 'faction'"
+    :influence-lines="influenceLines"
     :aria-label="`${name}: ${kind === 'factions' ? 'systems' : 'factions'}`"
   />
   <history-charts
@@ -36,11 +37,12 @@
     heading-tag="h3"
     only="influence"
     class="mt-6"
+    @influence="influenceLines = $event"
   />
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent } from 'vue'
+import { computed, defineAsyncComponent, shallowRef } from 'vue'
 import type { MonitorKind } from '@/api/auth'
 import type { Faction, System } from '@/api/client'
 import { fetchFaction, fetchSystem } from '@/api/entities'
@@ -49,8 +51,13 @@ import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import { useEntity } from '@/composables/useEntity'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { factionRows, systemRows } from '@/utils/presence'
+import type { InfluenceLines } from '@/utils/sparkline'
 
 const { kind, id, name } = defineProps<{ kind: MonitorKind; id: string; name: string }>()
+
+// Each row's influence over the charts' window, for the table's sparklines
+const influenceLines = shallowRef<InfluenceLines | null>(null)
+
 const names = useGameNamesStore()
 
 // The chart loads ECharts, so it comes in its own chunk
