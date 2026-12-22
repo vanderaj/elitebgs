@@ -223,6 +223,36 @@ describe('HistoryCharts', () => {
     expect(wrapper.text()).toContain('The charts show all 30 systems.')
   })
 
+  it('leaves out the systems the user hides, and puts them back when shown', async () => {
+    const three = {
+      history: ['Asura', 'Garuda', 'Saraswati'].map((system, i) => ({
+        system,
+        updated_at: '2026-12-15T10:00:00Z',
+        influence: (i + 1) / 10,
+        state: 'none',
+      })),
+    }
+    api.answer = () => Promise.resolve(three)
+    const wrapper = mount(HistoryCharts, {
+      props: { kind: 'factions', id: 'f1', hiddenSystems: ['Garuda'] },
+      attachTo: document.body,
+      global: {
+        plugins: [createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })],
+        stubs: {
+          HistoryChart: { props: ['chart'], template: '<pre class="chart">{{ chart.option.series.length }}</pre>' },
+        },
+      },
+    })
+    await flushPromises()
+    const lines = () => (wrapper.emitted('influence')!.at(-1)![0] as { lines: { name: string }[] }).lines
+    expect(wrapper.get('.chart').text()).toBe('2')
+    expect(lines().map((l) => l.name)).not.toContain('Garuda')
+
+    await wrapper.setProps({ hiddenSystems: [] })
+    expect(wrapper.get('.chart').text()).toBe('3')
+    expect(lines().map((l) => l.name)).toContain('Garuda')
+  })
+
   it('offers no limit when there are 10 lines or fewer', async () => {
     const wrapper = mountCharts()
     await flushPromises()

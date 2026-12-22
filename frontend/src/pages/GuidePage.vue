@@ -121,6 +121,14 @@
       The tick takes a few hours to reach every system, so a visit soon after it can still bring back the old values.
       Coup and conflict-risk warnings need every faction in the system, so they appear only for systems you monitor.
     </p>
+    <p>
+      A big faction can be present in hundreds of systems, few of which matter to you. Above a monitored faction's
+      table, on the home page or the faction's page, <code>Choose systems</code> lets you hide the rest: untick the ones
+      to hide, or use <code>Hide all</code> and tick the few to keep. Hidden systems are left out of that faction's
+      tables, charts, conflicts and Since the last tick, and a system it expands into later shows until you hide it.
+      <code>Show them</code> brings them back for a while without changing your choice. A system you monitor on its own
+      still shows in full.
+    </p>
 
     <h2 id="terms">BGS terms</h2>
     <p>

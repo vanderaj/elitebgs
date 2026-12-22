@@ -121,6 +121,11 @@ export interface MonitoredItem<TId extends FactionId | SystemId | StationId = Fa
   name_lower: string
 }
 
+/** A faction a website user monitors, with the systems of it they chose to hide. */
+export interface MonitoredFaction extends MonitoredItem<FactionId> {
+  hidden_systems?: SystemId[]
+}
+
 /** A minimum accepted version of an EDDN uploader. */
 export interface SoftwareVersion {
   name: string
@@ -281,7 +286,7 @@ export interface UsersTable {
   avatar: string | null
   discriminator: string | null
   access: Generated<Access>
-  factions: JsonWithDefault<MonitoredItem<FactionId>[]>
+  factions: JsonWithDefault<MonitoredFaction[]>
   systems: JsonWithDefault<MonitoredItem<SystemId>[]>
   stations: JsonWithDefault<MonitoredItem<StationId>[]>
 }

@@ -133,6 +133,7 @@ const {
   name = undefined,
   only = undefined,
   initialDays = 10,
+  hiddenSystems = [],
 } = defineProps<{
   kind: 'systems' | 'factions'
   id: string
@@ -144,6 +145,8 @@ const {
   only?: 'influence'
   // The period shown at first; read once, when the charts open
   initialDays?: number
+  // A faction's systems to leave out (by name): those the user hides of a faction they monitor
+  hiddenSystems?: string[]
 }>()
 
 const emit = defineEmits<{
@@ -178,7 +181,19 @@ function windowOf(): { timeMin: number; timeMax: number; live: boolean } {
   return { ...range, live: range.timeMax === now }
 }
 
-const history = shallowRef<SystemHistory | FactionHistory | null>(null)
+const loaded = shallowRef<SystemHistory | FactionHistory | null>(null)
+// What the charts, tables and CSV show: the history loaded, without the systems the user hides
+const history = computed(() => {
+  const found = loaded.value
+  if (!found || kind !== 'factions' || !hiddenSystems.length) return found
+  const hidden = new Set(hiddenSystems)
+  const faction = found as FactionHistory
+  return {
+    ...faction,
+    history: faction.history?.filter((entry) => !hidden.has(entry.system)),
+    faction_presence: faction.faction_presence?.filter((p) => !hidden.has(p.system_name)),
+  }
+})
 // The ticks from a little before the window to its end: the first span starts at the tick before it
 const tickTimes = shallowRef<number[]>([])
 const loading = ref(false)
@@ -201,7 +216,7 @@ watch(
       const found = kind === 'systems' ? await fetchSystemHistory(id, window) : await fetchFactionHistory(id, window)
       const times = await ticks
       if (signal.aborted) return
-      history.value = found
+      loaded.value = found
       tickTimes.value = times
       shown.value = range
       failed.value = false

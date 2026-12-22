@@ -188,6 +188,22 @@ for (const theme of ['light', 'dark'] as const) {
       await expectNoViolations(page)
     })
 
+    test('hiding a monitored faction’s systems, and its dialog, have no accessibility violations', async ({ page }) => {
+      await mockApi(page, true)
+      const [first] = faction.docs[0].faction_presence
+      const withHidden = { ...user, factions: [{ ...user.factions[0], hidden_systems: [first.system_id] }] }
+      await page.route('**/auth/user', (route) => route.fulfill({ json: withHidden }))
+      await page.goto(`/factions/${faction.docs[0]._id}`)
+      await expect(page.getByText('1 of 5 systems hidden.')).toBeVisible()
+      const systems = page.getByRole('table').first()
+      await expect(systems).not.toContainText(first.system_name)
+      await page.getByRole('button', { name: 'Show them' }).click()
+      await expect(systems).toContainText(first.system_name)
+      await page.getByRole('button', { name: 'Choose systems' }).click()
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await expectNoViolations(page)
+    })
+
     for (const path of ['/profile', '/admin']) {
       test(`${path} logged in has no accessibility violations`, async ({ page }) => {
         await mockApi(page, true)

@@ -22,8 +22,16 @@
     <loading-outline shape="table" :rows="3" />
   </template>
   <p v-else-if="state === 'failed'" role="alert">Could not load the {{ noun }}'s details. Try again later.</p>
+  <hidden-systems
+    v-if="entity && kind === 'factions'"
+    v-model:show-hidden="showHidden"
+    :faction-id="id"
+    :faction-name="name"
+    :systems="allRows"
+    class="mb-2"
+  />
   <presence-table
-    v-else-if="entity"
+    v-if="entity"
     :rows="rows"
     :link-to="kind === 'factions' ? 'system' : 'faction'"
     :influence-lines="influenceLines"
@@ -36,19 +44,22 @@
     :heading="`${name}: influence`"
     heading-tag="h3"
     only="influence"
+    :hidden-systems="hiddenNames"
     class="mt-6"
     @influence="influenceLines = $event"
   />
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, shallowRef } from 'vue'
+import { computed, defineAsyncComponent, ref, shallowRef } from 'vue'
 import type { MonitorKind } from '@/api/auth'
 import type { Faction, System } from '@/api/client'
 import { fetchFaction, fetchSystem } from '@/api/entities'
 import LoadingOutline from '@/components/LoadingOutline.vue'
+import HiddenSystems from '@/components/account/HiddenSystems.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import { useEntity } from '@/composables/useEntity'
+import { useAuthStore } from '@/stores/auth'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { factionRows, systemRows } from '@/utils/presence'
 import type { InfluenceLines } from '@/utils/sparkline'
@@ -59,6 +70,7 @@ const { kind, id, name } = defineProps<{ kind: MonitorKind; id: string; name: st
 const influenceLines = shallowRef<InfluenceLines | null>(null)
 
 const names = useGameNamesStore()
+const auth = useAuthStore()
 
 // The chart loads ECharts, so it comes in its own chunk
 const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
@@ -72,10 +84,16 @@ const { entity, state } = useEntity<Faction | System>(
       : fetchSystem(key, { factionDetails: true, signal }),
 )
 
-const rows = computed(() => {
+const allRows = computed(() => {
   if (!entity.value) return []
   return kind === 'factions'
     ? factionRows(entity.value as Faction, names.name)
     : systemRows(entity.value as System, names.name)
 })
+
+// A monitored faction's systems the user hides, unless shown for now
+const showHidden = ref(false)
+const hidden = computed(() => new Set(kind === 'factions' && !showHidden.value ? auth.hiddenSystems(id) : []))
+const rows = computed(() => allRows.value.filter((row) => !hidden.value.has(row.id)))
+const hiddenNames = computed(() => allRows.value.filter((row) => hidden.value.has(row.id)).map((row) => row.name))
 </script>

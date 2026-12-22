@@ -20,6 +20,7 @@ import {
   type AuthUser,
   deleteAccount as deleteAccountApi,
   fetchAuthUser,
+  hideSystems,
   monitor,
   type MonitorKind,
   unmonitor,
@@ -52,6 +53,17 @@ export const useAuthStore = defineStore('auth', () => {
     return ok
   }
 
+  // The systems the user hides of a faction they monitor (none for one they don't)
+  const hiddenSystems = (factionId: string): string[] =>
+    user.value?.factions?.find((f) => f.id === factionId)?.hidden_systems ?? []
+
+  // Replace that list, then reload the user so every page sees it. Answers whether it worked.
+  const setHiddenSystems = async (factionId: string, systemIds: string[]) => {
+    const ok = await hideSystems(factionId, systemIds).catch(() => false)
+    await load()
+    return ok
+  }
+
   const isBanned = computed(() => user.value?.access === 'BANNED')
 
   // Deletes the logged-in user's account; the server logs them out. Answers whether it worked.
@@ -62,5 +74,17 @@ export const useAuthStore = defineStore('auth', () => {
     return ok
   }
 
-  return { user, loaded, authenticated, isAdmin, isBanned, load, isMonitored, setMonitored, deleteAccount }
+  return {
+    user,
+    loaded,
+    authenticated,
+    isAdmin,
+    isBanned,
+    load,
+    isMonitored,
+    setMonitored,
+    hiddenSystems,
+    setHiddenSystems,
+    deleteAccount,
+  }
 })

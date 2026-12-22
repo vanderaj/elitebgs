@@ -25,6 +25,13 @@
       <external-links :links="factionLinks(faction.name)" :name="faction.name" />
 
       <h2 class="text-headline-small mt-8 mb-4">Systems</h2>
+      <hidden-systems
+        v-model:show-hidden="showHidden"
+        :faction-id="faction._id"
+        :faction-name="faction.name"
+        :systems="allRows"
+        class="mb-2"
+      />
       <v-row>
         <v-col cols="12" sm="8" md="6">
           <v-text-field
@@ -54,6 +61,7 @@
         :id="factionId"
         kind="factions"
         :name="faction.name"
+        :hidden-systems="hiddenNames"
         class="mt-8"
         @influence="influenceLines = $event"
       />
@@ -101,6 +109,7 @@ import { useHead } from '@unhead/vue'
 import { computed, defineAsyncComponent, ref, shallowRef, watch } from 'vue'
 import type { Faction } from '@/api/client'
 import { fetchFaction, fetchFactionHistoryEntries } from '@/api/entities'
+import HiddenSystems from '@/components/account/HiddenSystems.vue'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
@@ -114,6 +123,7 @@ import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { useEntity } from '@/composables/useEntity'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
+import { useAuthStore } from '@/stores/auth'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
 import { useTicksStore } from '@/stores/ticks'
 import { formatCount } from '@/utils/bgs'
@@ -182,11 +192,18 @@ watch(
 )
 const changes = computed(() => tickChanges(presence.value, historyBeforeTick.value, ticks.current?.time))
 
-const rows = computed(() =>
+const allRows = computed(() =>
   faction.value
     ? factionRows(faction.value, names.name).map((row) => ({ ...row, tickChange: changes.value.get(row.id) }))
     : [],
 )
+
+// The systems the signed-in user hides of this faction, when they monitor it, unless shown for now
+const auth = useAuthStore()
+const showHidden = ref(false)
+const hidden = computed(() => new Set(showHidden.value ? [] : auth.hiddenSystems(factionId)))
+const rows = computed(() => allRows.value.filter((row) => !hidden.value.has(row.id)))
+const hiddenNames = computed(() => allRows.value.filter((row) => hidden.value.has(row.id)).map((row) => row.name))
 
 const CONFLICT_HEADERS = [
   { title: FIELDS.system.label, field: FIELDS.system, key: 'system' },
@@ -199,20 +216,22 @@ const CONFLICT_HEADERS = [
 ]
 
 const conflicts = computed(() =>
-  presence.value.flatMap((p) =>
-    p.conflicts.map((c) => ({
-      system: p.system_name,
-      systemId: p.system_id,
-      type: titleCase(c.type),
-      status: c.status ? titleCase(c.status) : '—',
-      opponent: c.opponent_name,
-      opponentId: c.opponent_faction_id,
-      stake: c.stake || 'Nothing',
-      daysWon: c.days_won ?? 0,
-      // Conflicts come with the faction's presence in the system (upstream #181)
-      updated: p.updated_at,
-    })),
-  ),
+  presence.value
+    .filter((p) => !hidden.value.has(p.system_id))
+    .flatMap((p) =>
+      p.conflicts.map((c) => ({
+        system: p.system_name,
+        systemId: p.system_id,
+        type: titleCase(c.type),
+        status: c.status ? titleCase(c.status) : '—',
+        opponent: c.opponent_name,
+        opponentId: c.opponent_faction_id,
+        stake: c.stake || 'Nothing',
+        daysWon: c.days_won ?? 0,
+        // Conflicts come with the faction's presence in the system (upstream #181)
+        updated: p.updated_at,
+      })),
+    ),
 )
 </script>
 

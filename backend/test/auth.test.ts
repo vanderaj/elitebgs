@@ -165,6 +165,63 @@ describe('logged-in user', () => {
     expect([after?.factions, after?.systems]).toEqual([[], []])
   })
 
+  it('hides systems of a monitored faction, lists them on the user, and shows them again', async () => {
+    const { cookie, user } = await loginAs(ctx.db)
+    const factions = ctx.db.selectFrom('factions').select(['_id', 'name']).orderBy('_id')
+    const faction = await factions.limit(1).executeTakeFirstOrThrow()
+    const other = await factions.offset(1).limit(1).executeTakeFirstOrThrow()
+    const ids = (await ctx.db.selectFrom('systems').select('_id').orderBy('_id').limit(2).execute()).map((s) => s._id)
+    const put = (body: object) =>
+      request(ctx.app).put('/auth/user/monitor/factions/hidden').set('Cookie', cookie).send(body)
+    for (const f of [faction, other]) {
+      await request(ctx.app).post('/auth/user/monitor/factions').set('Cookie', cookie).send({ factions: f._id })
+    }
+
+    // The same id twice is kept once; the other faction is left alone
+    expect((await put({ faction: faction._id, systems: [...ids, ...ids.slice(0, 1)] })).body).toBe(true)
+    let stored = await storedUser(user._id)
+    expect(stored?.factions.map((f) => [f.name, f.hidden_systems])).toEqual([
+      [faction.name, ids],
+      [other.name, undefined],
+    ])
+    const me = await request(ctx.app).get('/auth/user').set('Cookie', cookie)
+    expect((me.body as { factions: { hidden_systems?: string[] }[] }).factions.at(0)?.hidden_systems).toEqual(ids)
+
+    // Monitoring the faction again keeps the choice
+    await request(ctx.app).post('/auth/user/monitor/factions').set('Cookie', cookie).send({ factions: faction._id })
+    expect((await storedUser(user._id))?.factions.map((f) => f.hidden_systems)).toEqual([ids, undefined])
+
+    // An empty list shows them all again
+    expect((await put({ faction: faction._id, systems: [] })).body).toBe(true)
+    stored = await storedUser(user._id)
+    expect(stored?.factions.at(0)).not.toHaveProperty('hidden_systems')
+  })
+
+  it('refuses to hide systems of a faction it does not monitor, or with a malformed body', async () => {
+    const { cookie, user } = await loginAs(ctx.db)
+    const faction = await ctx.db.selectFrom('factions').select('_id').limit(1).executeTakeFirstOrThrow()
+    const system = await ctx.db.selectFrom('systems').select('_id').limit(1).executeTakeFirstOrThrow()
+    const put = (body: object) =>
+      request(ctx.app).put('/auth/user/monitor/factions/hidden').set('Cookie', cookie).send(body)
+    expect((await put({ faction: faction._id, systems: [system._id] })).body).toBe(false)
+    await request(ctx.app).post('/auth/user/monitor/factions').set('Cookie', cookie).send({ factions: faction._id })
+    const tooMany = Array.from({ length: 3001 }, () => system._id)
+    for (const body of [
+      {},
+      { faction: faction._id },
+      { faction: faction._id, systems: system._id },
+      { faction: faction._id, systems: ['not-an-id'] },
+      { faction: faction._id, systems: [42] },
+      { faction: 'not-an-id', systems: [] },
+      { faction: faction._id, systems: tooMany },
+    ]) {
+      const res = await put(body)
+      expect(res.status).toBe(200)
+      expect(res.body).toBe(false)
+    }
+    expect((await storedUser(user._id))?.factions.at(0)).not.toHaveProperty('hidden_systems')
+  })
+
   it('can delete its own account but not another', async () => {
     const { user: other } = await loginAs(ctx.db)
     const { cookie, user } = await loginAs(ctx.db)

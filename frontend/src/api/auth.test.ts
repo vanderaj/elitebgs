@@ -15,7 +15,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { monitor, unmonitor } from './auth'
+import { hideSystems, monitor, unmonitor } from './auth'
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -42,5 +42,19 @@ describe('monitoring', () => {
     const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json(true)))
     expect(await unmonitor('systems', 's1', fetchFn)).toBe(true)
     expect(fetchFn.mock.calls[0]![0]).toBe('/auth/user/monitor/systems?system=s1')
+  })
+})
+
+describe('hiding systems', () => {
+  it('replaces the hidden list of a monitored faction, as JSON', async () => {
+    const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json(true)))
+    expect(await hideSystems('f1', ['s1', 's2'], fetchFn)).toBe(true)
+    const [url, init] = fetchFn.mock.calls[0]!
+    expect([url, init?.method, init?.body]).toEqual([
+      '/auth/user/monitor/factions/hidden',
+      'PUT',
+      '{"faction":"f1","systems":["s1","s2"]}',
+    ])
+    expect(new Headers(init!.headers).get('Content-Type')).toBe('application/json')
   })
 })
