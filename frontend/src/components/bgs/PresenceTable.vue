@@ -45,7 +45,9 @@
         </template>
       </template>
       <template #[`item.name`]="{ item }">
-        <router-link class="entity-link" :to="route(item.id)">{{ item.name }}</router-link>
+        <copy-name :name="item.name"
+          ><router-link class="entity-link" :to="route(item.id)">{{ item.name }}</router-link></copy-name
+        >
       </template>
       <template #[`item.influence`]="{ item }">
         {{ formatInfluence(item.influence) }}
@@ -101,6 +103,7 @@ import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import InfluenceSparkline from '@/components/bgs/InfluenceSparkline.vue'
 import StateChips from '@/components/bgs/StateChips.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { FIELDS } from '@/fields'
 import { formatCount, formatInfluence } from '@/utils/bgs'
 import type { InfluenceLines } from '@/utils/sparkline'

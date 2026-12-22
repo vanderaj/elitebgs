@@ -49,16 +49,22 @@
             <template v-else-if="part.key === 'conflicts'">
               <li v-for="c in shown(part.key, digest.conflicts)" :key="`${c.systemId}:${c.sides[0].name}`">
                 {{ CONFLICT_NAMES[c.type] ?? c.type }}{{ c.status === 'pending' ? ' (pending)' : '' }} in
-                <router-link class="entity-link" :to="systemRoute(c.systemId)">{{ c.system }}</router-link>:
+                <copy-name :name="c.system"
+                  ><router-link class="entity-link" :to="systemRoute(c.systemId)">{{
+                    c.system
+                  }}</router-link></copy-name
+                >:
                 <template v-for="(side, i) in c.sides" :key="side.name">
                   <template v-if="i > 0"> v </template>
-                  <router-link v-if="side.id" class="entity-link" :to="factionRoute(side.id)">{{
-                    side.name
-                  }}</router-link>
-                  <template v-else>{{ side.name }}</template>
+                  <copy-name :name="side.name"
+                    ><router-link v-if="side.id" class="entity-link" :to="factionRoute(side.id)">{{
+                      side.name
+                    }}</router-link
+                    ><template v-else>{{ side.name }}</template></copy-name
+                  >
                   <template v-if="side.daysWon !== undefined"> ({{ countOf(side.daysWon, 'day') }} won)</template>
                 </template>
-                <template v-if="c.stake">, over {{ c.stake }}</template>
+                <template v-if="c.stake">, over <copy-name :name="c.stake" /></template>
               </li>
             </template>
             <!-- Warnings -->
@@ -100,6 +106,7 @@ import { fetchFactionHistoryEntries, fetchFactions, fetchSystemWithFactionHistor
 import LoadingOutline from '@/components/LoadingOutline.vue'
 import ObservationLinks from '@/components/account/ObservationLinks.vue'
 import StateChips from '@/components/bgs/StateChips.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { useTicksStore } from '@/stores/ticks'
 import { countOf, formatCount, formatInfluence } from '@/utils/bgs'

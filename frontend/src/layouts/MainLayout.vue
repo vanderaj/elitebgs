@@ -22,6 +22,7 @@
       <router-view />
     </v-main>
     <cookie-notice />
+    <v-snackbar v-model="clipboard.shown" :timeout="4000">{{ clipboard.message }}</v-snackbar>
   </v-app>
 </template>
 
@@ -31,10 +32,12 @@ import { useRoute } from 'vue-router'
 import AppBar from '@/components/AppBar.vue'
 import CookieNotice from '@/components/CookieNotice.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useClipboardStore } from '@/stores/clipboard'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { useTicksStore } from '@/stores/ticks'
 
 const auth = useAuthStore()
+const clipboard = useClipboardStore()
 const ticks = useTicksStore()
 const names = useGameNamesStore()
 

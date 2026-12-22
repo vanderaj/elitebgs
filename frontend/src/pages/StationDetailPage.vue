@@ -18,7 +18,9 @@
   <v-container>
     <entity-status :state="state" noun="station" back="stations" />
     <template v-if="station">
-      <h1 class="text-headline-large mb-4">{{ station.name }}</h1>
+      <copy-name :name="station.name" tag="div" class="mb-4"
+        ><h1 class="text-headline-large">{{ station.name }}</h1></copy-name
+      >
 
       <detail-list :items="details" :updated="station.updated_at" />
       <external-links :links="stationLinks(station.market_id)" :name="station.name" />
@@ -50,6 +52,7 @@ import { fetchStation } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
 import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS, serviceName } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
@@ -71,13 +74,19 @@ const details = computed((): DetailItem[] => {
   const s = station.value as Station
   return [
     { field: FIELDS.stationType, value: s.type ? names.name('station', s.type) : NOT_KNOWN },
-    { field: FIELDS.system, value: s.system, to: { name: 'system-detail', params: { systemId: s.system_id } } },
+    {
+      field: FIELDS.system,
+      value: s.system,
+      to: { name: 'system-detail', params: { systemId: s.system_id } },
+      copy: true,
+    },
     {
       field: FIELDS.controllingFaction,
       value: s.controlling_minor_faction_cased,
       to: s.controlling_minor_faction_id
         ? { name: 'faction-detail', params: { factionId: s.controlling_minor_faction_id } }
         : undefined,
+      copy: true,
     },
     { field: FIELDS.government, value: names.name('government', s.government) },
     { field: FIELDS.allegiance, value: names.name('superpower', s.allegiance) },

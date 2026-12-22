@@ -18,7 +18,9 @@
   <v-container fluid class="page-wide">
     <entity-status :state="state" noun="system" back="systems" />
     <template v-if="system">
-      <h1 class="text-headline-large mb-4">{{ system.name }}</h1>
+      <copy-name :name="system.name" tag="div" class="mb-4"
+        ><h1 class="text-headline-large">{{ system.name }}</h1></copy-name
+      >
       <monitor-button :id="system._id" class="mb-6" kind="systems" :name="system.name" />
 
       <detail-list :items="details" :updated="system.updated_at" />
@@ -89,15 +91,16 @@
               <tbody>
                 <tr v-for="side in [conflict.faction1, conflict.faction2]" :key="side.name">
                   <th scope="row">
-                    <router-link
-                      v-if="side.faction_id"
-                      class="entity-link"
-                      :to="{ name: 'faction-detail', params: { factionId: side.faction_id } }"
-                      >{{ side.name }}</router-link
+                    <copy-name :name="side.name"
+                      ><router-link
+                        v-if="side.faction_id"
+                        class="entity-link"
+                        :to="{ name: 'faction-detail', params: { factionId: side.faction_id } }"
+                        >{{ side.name }}</router-link
+                      ><template v-else>{{ side.name }}</template></copy-name
                     >
-                    <template v-else>{{ side.name }}</template>
                   </th>
-                  <td>{{ side.stake || 'Nothing' }}</td>
+                  <td><copy-name v-if="side.stake" :name="side.stake" /><template v-else>Nothing</template></td>
                   <td>{{ side.days_won }}</td>
                 </tr>
               </tbody>
@@ -123,6 +126,7 @@ import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import StateKey from '@/components/bgs/StateKey.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS } from '@/fields'
 import { fallbackName as titleCase, useGameNamesStore } from '@/stores/gameNames'
@@ -170,6 +174,7 @@ const details = computed((): DetailItem[] => {
       to: s.controlling_minor_faction_id
         ? { name: 'faction-detail', params: { factionId: s.controlling_minor_faction_id } }
         : undefined,
+      copy: true,
     },
     { field: FIELDS.powerplay, value: powerplaySummary(s.powerplay), note: powerplayDetails(s.powerplay) },
   ]

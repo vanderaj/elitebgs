@@ -50,19 +50,24 @@
                 <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
               </template>
               <template #[`item.name`]="{ item }">
-                <router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: item._id } }">{{
-                  item.name
-                }}</router-link>
+                <copy-name :name="item.name"
+                  ><router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: item._id } }">{{
+                    item.name
+                  }}</router-link></copy-name
+                >
               </template>
               <template #[`item.distance`]="{ item }">{{
                 item.distance.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
               }}</template>
               <template #[`item.controlling_minor_faction`]="{ item }">
-                <router-link
-                  v-if="item.controlling_minor_faction_id"
-                  class="entity-link"
-                  :to="{ name: 'faction-detail', params: { factionId: item.controlling_minor_faction_id } }"
-                  >{{ item.controlling_minor_faction }}</router-link
+                <copy-name
+                  v-if="item.controlling_minor_faction_id && item.controlling_minor_faction"
+                  :name="item.controlling_minor_faction"
+                  ><router-link
+                    class="entity-link"
+                    :to="{ name: 'faction-detail', params: { factionId: item.controlling_minor_faction_id } }"
+                    >{{ item.controlling_minor_faction }}</router-link
+                  ></copy-name
                 >
               </template>
               <template #[`item.notes`]="{ item }">{{ targetNotes(item) }}</template>
@@ -80,6 +85,7 @@ import type { ExpansionTargets } from '@/api/client'
 import { fetchExpansionTargets } from '@/api/entities'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
 import { likelySummary, targetNotes } from '@/utils/expansion'

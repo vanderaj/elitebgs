@@ -41,18 +41,21 @@
           <column-header :field="h.field" />
         </template>
         <template #[`item.name`]="{ item }">
-          <router-link class="entity-link" :to="{ name: 'station-detail', params: { stationId: item.id } }">{{
-            item.name
-          }}</router-link>
+          <copy-name :name="item.name"
+            ><router-link class="entity-link" :to="{ name: 'station-detail', params: { stationId: item.id } }">{{
+              item.name
+            }}</router-link></copy-name
+          >
         </template>
         <template #[`item.system`]="{ item }">
-          <router-link
-            v-if="item.systemId"
-            class="entity-link"
-            :to="{ name: 'system-detail', params: { systemId: item.systemId } }"
-            >{{ item.system }}</router-link
+          <copy-name v-if="item.system" :name="item.system"
+            ><router-link
+              v-if="item.systemId"
+              class="entity-link"
+              :to="{ name: 'system-detail', params: { systemId: item.systemId } }"
+              >{{ item.system }}</router-link
+            ><template v-else>{{ item.system }}</template></copy-name
           >
-          <template v-else>{{ item.system }}</template>
         </template>
       </v-data-table-server>
       <v-btn variant="text" color="primary" class="mt-2" :to="{ name: 'stations', query: { faction: name } }"
@@ -68,6 +71,7 @@ import { api, docsOf, type Station } from '@/api/client'
 import LoadingOutline from '@/components/LoadingOutline.vue'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'

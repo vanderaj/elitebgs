@@ -34,6 +34,11 @@
       the stations page; it combines with the name search, so <code>port</code> there finds only that faction's ports. A
       faction's own page lists its stations too, with a link to that search.
     </p>
+    <p>
+      To copy a faction, system or station name, for the game's galaxy map or another site, point at the name (or move
+      to it with the keyboard) and select the copy button that appears beside it. On a touch screen the button is always
+      shown. The home page's monitored factions and systems have a <code>Copy name</code> button when opened.
+    </p>
 
     <h2>Reading a system or faction page</h2>
     <p>

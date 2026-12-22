@@ -21,13 +21,16 @@
     <span class="text-body-large me-2">You monitor:</span>
     <ul class="monitored-links">
       <li v-for="entity in entities" :key="entity.id">
-        <router-link class="entity-link" :to="routeOf(entity.id)">{{ entity.name }}</router-link>
+        <copy-name :name="entity.name"
+          ><router-link class="entity-link" :to="routeOf(entity.id)">{{ entity.name }}</router-link></copy-name
+        >
       </li>
     </ul>
   </nav>
 </template>
 
 <script setup lang="ts">
+import CopyName from '@/components/bgs/CopyName.vue'
 import { computed } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import type { MonitorKind } from '@/api/auth'

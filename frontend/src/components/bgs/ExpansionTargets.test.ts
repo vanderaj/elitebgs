@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { createTestingPinia } from '@pinia/testing'
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRouter, createMemoryHistory } from 'vue-router'
@@ -71,7 +72,7 @@ async function setup() {
   await router.push('/')
   const wrapper = mount(ExpansionTargets, {
     props: { systemId: 's0' },
-    global: { plugins: [router, createVuetify({ components, directives })] },
+    global: { plugins: [router, createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })] },
   })
   return wrapper
 }

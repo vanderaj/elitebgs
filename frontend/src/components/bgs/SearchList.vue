@@ -63,7 +63,9 @@
         <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
       </template>
       <template #[`item.name`]="{ item }">
-        <router-link class="entity-link" :to="itemRoute(item.id)">{{ item.name }}</router-link>
+        <copy-name :name="item.name"
+          ><router-link class="entity-link" :to="itemRoute(item.id)">{{ item.name }}</router-link></copy-name
+        >
       </template>
     </v-data-table-server>
   </v-container>
@@ -76,6 +78,7 @@ import { type RouteLocationRaw, useRoute, useRouter } from 'vue-router'
 import LoadingOutline from '@/components/LoadingOutline.vue'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { useDebounce } from '@/composables/useDebounce'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import type { Field } from '@/fields'

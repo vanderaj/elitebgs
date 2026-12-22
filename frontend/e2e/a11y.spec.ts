@@ -182,6 +182,21 @@ for (const theme of ['light', 'dark'] as const) {
       await expectNoViolations(page)
     })
 
+    test('a name’s copy button shows on keyboard focus and copies the name', async ({ page, context }) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+      await mockApi(page)
+      await page.goto(`/systems/${system.docs[0]._id}`)
+      const name = system.docs[0].name
+      const button = page.getByRole('button', { name: `Copy ${name}`, exact: true })
+      await expect(button).toHaveCSS('opacity', '0')
+      await button.focus()
+      await expect(button).toHaveCSS('opacity', '1')
+      await page.keyboard.press('Enter')
+      await expect(page.getByRole('status').filter({ hasText: `Copied “${name}”` })).toBeVisible()
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(name)
+      await expectNoViolations(page)
+    })
+
     test('conflicts say when they were last updated (#181)', async ({ page }) => {
       await mockApi(page)
       await page.goto(`/systems/${system.docs[0]._id}`)
@@ -209,7 +224,9 @@ for (const theme of ['light', 'dark'] as const) {
     test('the home page with a monitored faction open has no accessibility violations', async ({ page }) => {
       await mockApi(page, true)
       await page.goto('/')
-      await page.getByRole('button', { name: new RegExp(faction.docs[0].name) }).click()
+      // The panel's own button, which starts with the name (its copy button starts with "Copy")
+      const escaped = faction.docs[0].name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      await page.getByRole('button', { name: new RegExp(`^${escaped}`) }).click()
       await expect(page.getByRole('button', { name: 'Stop monitoring' })).toBeVisible()
       await expect(page.getByRole('table')).toBeVisible()
       await expectNoViolations(page)

@@ -24,7 +24,10 @@
       <v-icon v-if="fieldIcon(item.field)" :icon="fieldIcon(item.field)" class="detail-icon" aria-hidden="true" />
       <dt>{{ item.field.label }}<field-help :field="item.field" /></dt>
       <dd>
-        <router-link v-if="item.to && item.value" :to="item.to">{{ item.value }}</router-link>
+        <copy-name v-if="item.to && item.value && item.copy" :name="item.value"
+          ><router-link :to="item.to">{{ item.value }}</router-link></copy-name
+        >
+        <router-link v-else-if="item.to && item.value" :to="item.to">{{ item.value }}</router-link>
         <template v-else>{{ item.value || '—' }}</template>
         <span v-if="item.note" class="detail-note">{{ item.note }}</span>
       </dd>
@@ -41,6 +44,7 @@
 import type { RouteLocationRaw } from 'vue-router'
 import FieldHelp from '@/components/bgs/FieldHelp.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { type Field, FIELDS, fieldIcon } from '@/fields'
 
 export interface DetailItem {
@@ -51,6 +55,8 @@ export interface DetailItem {
   hint?: string | undefined
   /** Smaller text under the value, a line per line */
   note?: string | undefined
+  /** The value is a faction, system or station name: offer to copy it */
+  copy?: boolean
 }
 
 defineProps<{ items: DetailItem[]; updated?: string }>()

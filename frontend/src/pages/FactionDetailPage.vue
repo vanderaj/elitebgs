@@ -18,7 +18,9 @@
   <v-container fluid class="page-wide">
     <entity-status :state="state" noun="faction" back="factions" />
     <template v-if="faction">
-      <h1 class="text-headline-large mb-4">{{ faction.name }}</h1>
+      <copy-name :name="faction.name" tag="div" class="mb-4"
+        ><h1 class="text-headline-large">{{ faction.name }}</h1></copy-name
+      >
       <monitor-button :id="faction._id" class="mb-6" kind="factions" :name="faction.name" />
 
       <detail-list :items="details" :updated="faction.updated_at" />
@@ -84,18 +86,24 @@
           <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
         </template>
         <template #[`item.system`]="{ item }">
-          <router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: item.systemId } }">{{
-            item.system
-          }}</router-link>
+          <copy-name :name="item.system"
+            ><router-link class="entity-link" :to="{ name: 'system-detail', params: { systemId: item.systemId } }">{{
+              item.system
+            }}</router-link></copy-name
+          >
         </template>
         <template #[`item.opponent`]="{ item }">
-          <router-link
-            v-if="item.opponentId"
-            class="entity-link"
-            :to="{ name: 'faction-detail', params: { factionId: item.opponentId } }"
-            >{{ item.opponent }}</router-link
+          <copy-name :name="item.opponent"
+            ><router-link
+              v-if="item.opponentId"
+              class="entity-link"
+              :to="{ name: 'faction-detail', params: { factionId: item.opponentId } }"
+              >{{ item.opponent }}</router-link
+            ><template v-else>{{ item.opponent }}</template></copy-name
           >
-          <template v-else>{{ item.opponent }}</template>
+        </template>
+        <template #[`item.stake`]="{ item }">
+          <copy-name v-if="item.stake !== 'Nothing'" :name="item.stake" /><template v-else>Nothing</template>
         </template>
         <template #[`item.updated`]="{ item }"><updated-at :time="item.updated" compact /></template>
       </v-data-table>
@@ -122,6 +130,7 @@ import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import StateKey from '@/components/bgs/StateKey.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
 import { useEntity } from '@/composables/useEntity'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'

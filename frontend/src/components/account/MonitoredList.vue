@@ -38,6 +38,13 @@
         <v-expansion-panel-text>
           <div class="d-flex flex-wrap ga-3 mb-3">
             <v-btn v-if="item.found" variant="outlined" color="primary" :to="item.to">Open {{ noun }} page</v-btn>
+            <v-btn
+              variant="text"
+              :prepend-icon="mdiContentCopy"
+              :aria-label="`Copy name: ${item.name}`"
+              @click="clipboard.copy(item.name)"
+              >Copy name</v-btn
+            >
             <v-btn variant="text" :prepend-icon="mdiEyeOff" @click="remove(item)">Stop monitoring</v-btn>
           </div>
           <presence-panel v-if="item.found" :id="item.id" :kind="kind" :name="item.name" />
@@ -50,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { mdiEyeOff } from '@mdi/js'
+import { mdiContentCopy, mdiEyeOff } from '@mdi/js'
 import { computed, ref, shallowRef, watch } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import type { MonitoredEntity, MonitorKind } from '@/api/auth'
@@ -61,6 +68,7 @@ import PresencePanel from '@/components/account/PresencePanel.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
+import { useClipboardStore } from '@/stores/clipboard'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { countOf, formatCount } from '@/utils/bgs'
 
@@ -74,6 +82,7 @@ interface Item {
 
 const { kind, entities } = defineProps<{ kind: MonitorKind; entities: MonitoredEntity[] }>()
 const auth = useAuthStore()
+const clipboard = useClipboardStore()
 const names = useGameNamesStore()
 
 const noun = computed(() => (kind === 'factions' ? 'faction' : 'system'))
