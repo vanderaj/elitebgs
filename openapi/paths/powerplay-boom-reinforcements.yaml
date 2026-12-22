@@ -1,0 +1,30 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listBoomReinforcements
+  summary: Boom reinforcements
+  description: >-
+    The Exploited, Fortified and Stronghold systems a power controls that are in a Boom,
+    which makes them easy to reinforce. Exploited systems come first, then Fortified, then
+    Strongholds. A system counts as in a Boom when its controlling faction has Boom active and no
+    other active state but Expansion and Civil Liberty: trade and mining there pay well, which
+    makes it a good place to earn control points. PowerPlay values change weekly (Thursday 07:00 UTC);
+    `cycleStart` says when the current week began.
+  tags: [PowerPlay]
+  parameters:
+    - name: power
+      in: query
+      required: true
+      description: The controlling power.
+      schema: { $ref: ../components/schemas/Power.yaml }
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The systems, Exploited first, then Fortified, then Stronghold.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/BoomReinforcements.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

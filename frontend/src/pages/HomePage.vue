@@ -37,6 +37,26 @@
       <router-link class="entity-link" :to="{ name: 'profile-data' }">profile</router-link>.
     </v-alert>
     <template v-else>
+      <section v-if="auth.power" aria-labelledby="home-powerplay" class="mb-6">
+        <h2 id="home-powerplay" class="text-headline-small mb-2">PowerPlay: {{ auth.power }}</h2>
+        <p class="mb-3">Systems in a Boom, where trade and mining earn the most control points.</p>
+        <div class="d-flex flex-wrap ga-3">
+          <v-btn
+            color="primary"
+            variant="flat"
+            :prepend-icon="mdiFlagPlusOutline"
+            :to="{ name: 'boom-acquisitions', query: { power: auth.power } }"
+            >Boom Acquisitions</v-btn
+          >
+          <v-btn
+            color="primary"
+            variant="flat"
+            :prepend-icon="mdiShieldPlusOutline"
+            :to="{ name: 'boom-reinforcements', query: { power: auth.power } }"
+            >Boom Reinforcements</v-btn
+          >
+        </div>
+      </section>
       <tick-digest
         v-if="auth.user?.factions?.length || auth.user?.systems?.length"
         :factions="auth.user.factions ?? []"
@@ -49,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+import { mdiFlagPlusOutline, mdiShieldPlusOutline } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { computed, defineAsyncComponent } from 'vue'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'

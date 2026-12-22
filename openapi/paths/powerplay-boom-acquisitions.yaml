@@ -1,0 +1,31 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listBoomAcquisitions
+  summary: Boom acquisitions
+  description: >-
+    Unoccupied systems in a Boom that a power could acquire: those within 20 ly of one of
+    its Fortified systems or 30 ly of one of its Strongholds, with the nearest such system
+    and each power's progress. Contested systems (two or more powers past the conflict
+    threshold) are included and marked. A system counts as in a Boom when its controlling faction has Boom active and no
+    other active state but Expansion and Civil Liberty: trade and mining there pay well, which
+    makes it a good place to earn control points. PowerPlay values change weekly
+    (Thursday 07:00 UTC); `cycleStart` says when the current week began.
+  tags: [PowerPlay]
+  parameters:
+    - name: power
+      in: query
+      required: true
+      description: The acquiring power.
+      schema: { $ref: ../components/schemas/Power.yaml }
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The systems, nearest supporting system first.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/BoomAcquisitions.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

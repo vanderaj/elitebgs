@@ -16,6 +16,7 @@
 
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
+import type { Power } from '@/api/client'
 import {
   type AuthUser,
   deleteAccount as deleteAccountApi,
@@ -24,6 +25,7 @@ import {
   logout as logoutApi,
   monitor,
   type MonitorKind,
+  pledge,
   unmonitor,
 } from '@/api/auth'
 
@@ -65,6 +67,16 @@ export const useAuthStore = defineStore('auth', () => {
     return ok
   }
 
+  // The power the user has pledged to, or null
+  const power = computed(() => user.value?.power ?? null)
+
+  // Pledge to a power (or to none), then reload the user. Answers whether it worked.
+  const setPower = async (next: Power | null) => {
+    const ok = await pledge(next).catch(() => false)
+    await load()
+    return ok
+  }
+
   const isBanned = computed(() => user.value?.access === 'BANNED')
 
   // Deletes the logged-in user's account; the server logs them out. Answers whether it worked.
@@ -93,6 +105,8 @@ export const useAuthStore = defineStore('auth', () => {
     setMonitored,
     hiddenSystems,
     setHiddenSystems,
+    power,
+    setPower,
     deleteAccount,
     logout,
   }

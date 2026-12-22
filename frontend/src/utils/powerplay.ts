@@ -16,8 +16,31 @@
 
 // PowerPlay: the weekly cycle, and a system's PowerPlay values in words
 
-import type { SystemPowerplay } from '@/api/client'
+import type { Power, SystemPowerplay } from '@/api/client'
 import { formatCount, formatInfluence } from '@/utils/bgs'
+
+// Every power, as a record so the compiler insists on each one the API knows, and no others
+const POWER_KEYS: Record<Power, true> = {
+  'A. Lavigny-Duval': true,
+  'Aisling Duval': true,
+  'Archon Delaine': true,
+  'Denton Patreus': true,
+  'Edmund Mahon': true,
+  'Felicia Winters': true,
+  'Jerome Archer': true,
+  'Li Yong-Rui': true,
+  'Nakato Kaine': true,
+  'Pranav Antal': true,
+  'Yuri Grom': true,
+  'Zemina Torval': true,
+}
+
+/** The PowerPlay powers, by name */
+export const POWERS = (Object.keys(POWER_KEYS) as Power[]).sort((a, b) => a.localeCompare(b))
+
+export function isPower(value: unknown): value is Power {
+  return typeof value === 'string' && Object.hasOwn(POWER_KEYS, value)
+}
 
 /** The progress that starts an acquisition conflict (36,000 of the 120,000 control points) */
 export const CONFLICT_THRESHOLD = 0.3
@@ -79,4 +102,16 @@ export function powerplayDetails(powerplay: SystemPowerplay | undefined, now: nu
   }
   if (beforeThisCycle(powerplay, now)) lines.push('Reported before this week’s cycle began (Thursday 07:00 UTC)')
   return lines.length ? lines.join('\n') : undefined
+}
+
+/** Whether a time (ISO) is before the cycle that began at `cycleStart` (ISO); false when unknown */
+export function beforeCycle(time: string | undefined, cycleStart: string): boolean {
+  return time !== undefined && Date.parse(time) < Date.parse(cycleStart)
+}
+
+/** The order of control types on the reinforcement list: the easiest to lose first */
+export const CONTROL_ORDER: Record<'exploited' | 'fortified' | 'stronghold', number> = {
+  exploited: 0,
+  fortified: 1,
+  stronghold: 2,
 }

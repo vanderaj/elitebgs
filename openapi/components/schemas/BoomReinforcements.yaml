@@ -1,0 +1,15 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: The systems a power controls whose controlling faction is in a Boom.
+additionalProperties: false
+required: [power, cycleStart, systems]
+properties:
+  power: { $ref: ./Power.yaml }
+  cycleStart:
+    $ref: ./DateTime.yaml
+    description: When this week's PowerPlay cycle began (the latest Thursday 07:00 UTC).
+  systems:
+    type: array
+    description: The systems, Exploited first, then Fortified, then Stronghold, each by name.
+    items: { $ref: ./BoomReinforcement.yaml }

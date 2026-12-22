@@ -1,0 +1,21 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: Unoccupied systems in a Boom within reach of a power's supporting systems.
+additionalProperties: false
+required: [power, cycleStart, fortifiedRange, strongholdRange, systems]
+properties:
+  power: { $ref: ./Power.yaml }
+  cycleStart:
+    $ref: ./DateTime.yaml
+    description: When this week's PowerPlay cycle began (the latest Thursday 07:00 UTC).
+  fortifiedRange:
+    type: integer
+    description: How far a Fortified system supports acquisitions, in light years (20).
+  strongholdRange:
+    type: integer
+    description: How far a Stronghold system supports acquisitions, in light years (30).
+  systems:
+    type: array
+    description: The systems, nearest supporting system first.
+    items: { $ref: ./BoomAcquisition.yaml }

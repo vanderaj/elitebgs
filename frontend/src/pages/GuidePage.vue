@@ -132,6 +132,24 @@
       still shows in full.
     </p>
 
+    <h2>PowerPlay lists</h2>
+    <p>
+      Choose the power you are pledged to in the game under <strong>Pledge to Power</strong> on your
+      <router-link :to="{ name: 'profile-data' }">profile</router-link>, and the home page shows two buttons for it.
+      <strong>Boom Acquisitions</strong> lists unoccupied systems the power could acquire: within 20 light years of one
+      of its Fortified systems or 30 of one of its Strongholds, with the nearest of those, how far the power has got
+      this week, and whether the system is contested. <strong>Boom Reinforcements</strong> lists the systems it
+      controls, Exploited first, as they are the easiest to lose, then Fortified, then Strongholds, with this week's
+      reinforcement and undermining.
+    </p>
+    <p>
+      Both list only systems in a Boom: the controlling faction has Boom active and nothing else but Expansion or Civil
+      Liberty. Trade and mining pay well there, which makes them good places to earn control points. Anyone can open the
+      lists and choose another power at the top; the address keeps the power, so a list can be shared. PowerPlay changes
+      every Thursday at 07:00 UTC and faction states at each tick, so each row says when both were last reported: check
+      the system before you travel. Good markets for trading and mining aren't part of the lists yet.
+    </p>
+
     <h2 id="terms">BGS terms</h2>
     <p>
       What the background simulation's terms mean on Elite BGS. Each field and column on the site has an information

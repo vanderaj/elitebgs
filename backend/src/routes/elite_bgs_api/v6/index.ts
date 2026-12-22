@@ -20,6 +20,7 @@
 import express, { type RequestHandler } from 'express'
 
 import { listExpansionTargets } from '../../../api/expansion.ts'
+import { listBoomAcquisitions, listBoomReinforcements } from '../../../api/powerplay.ts'
 import { listFactions } from '../../../api/factions.ts'
 import type { ApiQuery } from '../../../api/query.ts'
 import { listStations } from '../../../api/stations.ts'
@@ -42,3 +43,15 @@ router.get('/systems', validateQuery('listSystems'), cacheResponses, answer(list
 router.get('/stations', validateQuery('listStations'), cacheResponses, answer(listStations))
 router.get('/ticks', validateQuery('listTicks'), cacheResponses, answer(listTicks))
 router.get('/expansion-targets', validateQuery('listExpansionTargets'), cacheResponses, answer(listExpansionTargets))
+router.get(
+  '/powerplay/boom-acquisitions',
+  validateQuery('listBoomAcquisitions'),
+  cacheResponses,
+  answer(listBoomAcquisitions),
+)
+router.get(
+  '/powerplay/boom-reinforcements',
+  validateQuery('listBoomReinforcements'),
+  cacheResponses,
+  answer(listBoomReinforcements),
+)

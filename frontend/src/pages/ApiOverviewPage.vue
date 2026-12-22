@@ -95,6 +95,8 @@ const ENDPOINTS = [
   { title: 'Stations', path: '/api/ebgs/v6/stations?<params>' },
   { title: 'Ticks', path: '/api/ebgs/v6/ticks?<params>' },
   { title: 'Expansion targets', path: '/api/ebgs/v6/expansion-targets?system=<system>' },
+  { title: 'PowerPlay Boom acquisitions', path: '/api/ebgs/v6/powerplay/boom-acquisitions?power=<power>' },
+  { title: 'PowerPlay Boom reinforcements', path: '/api/ebgs/v6/powerplay/boom-reinforcements?power=<power>' },
   { title: 'Display names for game values', path: '/api/ingameids/all' },
   {
     title: 'Chart images (PNG, or SVG with format=svg)',

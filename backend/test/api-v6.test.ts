@@ -505,6 +505,8 @@ describe('API docs', () => {
     expect(operations.sort()).toEqual([
       'getInGameIds',
       'getInGameIdsFor',
+      'listBoomAcquisitions',
+      'listBoomReinforcements',
       'listExpansionTargets',
       'listFactions',
       'listStations',

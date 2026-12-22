@@ -15,6 +15,7 @@
  */
 
 import { sitePath } from '@/api/base'
+import type { Power } from '@/api/client'
 
 // The site's own login endpoints (/auth/*). They are not part of the public API, so they are
 // not in the OpenAPI spec.
@@ -40,6 +41,8 @@ export interface AuthUser {
   factions?: MonitoredEntity[]
   systems?: MonitoredEntity[]
   stations?: MonitoredEntity[]
+  /** the PowerPlay power the user has pledged to; null or missing for none */
+  power?: Power | null
 }
 
 export type MonitorKind = 'factions' | 'systems'
@@ -80,6 +83,17 @@ export async function hideSystems(factionId: string, systemIds: string[], fetchF
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ faction: factionId, systems: systemIds }),
+    }),
+  )
+}
+
+// The PowerPlay power the user pledges to, or null for none
+export async function pledge(power: Power | null, fetchFn: Fetch = fetch): Promise<boolean> {
+  return succeeded(
+    await fetchFn(sitePath('/auth/user/power'), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ power }),
     }),
   )
 }

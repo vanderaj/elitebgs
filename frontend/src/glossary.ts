@@ -59,7 +59,7 @@ export const GLOSSARY = {
   powerplay: term(
     'PowerPlay',
     'Twelve powers compete for control of systems. A power holds each of its systems as Exploited, Fortified or Stronghold, from weakest to strongest, and commanders pledged to it reinforce them. It can acquire unoccupied systems within 20 light years of its Fortified systems or 30 light years of its Strongholds: a power that reaches 30% of the points needed starts an acquisition conflict, and two or more powers past that mark contest the system.',
-    'PowerPlay states and control change weekly, on Thursdays at 07:00 UTC. Elite BGS shows the latest values reported, with no history, and marks values reported before the current week began.',
+    'PowerPlay states and control change weekly, on Thursdays at 07:00 UTC. Elite BGS shows the latest values reported, with no history, and marks values reported before the current week began. Pledge to a power on your profile for lists of its systems in a Boom to acquire or reinforce.',
   ),
   security: term(
     'Security',

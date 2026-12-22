@@ -79,6 +79,8 @@ tags:
     description: Stations, outposts and settlements.
   - name: Ticks
     description: Times of the daily background simulation update.
+  - name: PowerPlay
+    description: Lists for PowerPlay pledges, from systems' weekly PowerPlay values.
   - name: Reference
     description: Display names for game keys.
   - name: Charts
@@ -96,6 +98,10 @@ paths:
     $ref: paths/ticks.yaml
   /ebgs/v6/expansion-targets:
     $ref: paths/expansion-targets.yaml
+  /ebgs/v6/powerplay/boom-acquisitions:
+    $ref: paths/powerplay-boom-acquisitions.yaml
+  /ebgs/v6/powerplay/boom-reinforcements:
+    $ref: paths/powerplay-boom-reinforcements.yaml
   /ingameids/all:
     $ref: paths/ingameids-all.yaml
   /ingameids/{entity}:
@@ -110,6 +116,14 @@ components:
   schemas:
     ActiveState:
       $ref: components/schemas/ActiveState.yaml
+    BoomAcquisition:
+      $ref: components/schemas/BoomAcquisition.yaml
+    BoomAcquisitions:
+      $ref: components/schemas/BoomAcquisitions.yaml
+    BoomReinforcement:
+      $ref: components/schemas/BoomReinforcement.yaml
+    BoomReinforcements:
+      $ref: components/schemas/BoomReinforcements.yaml
     DateTime:
       $ref: components/schemas/DateTime.yaml
     Economy:
@@ -146,6 +160,8 @@ components:
       $ref: components/schemas/ObjectId.yaml
     Page:
       $ref: components/schemas/Page.yaml
+    Power:
+      $ref: components/schemas/Power.yaml
     Service:
       $ref: components/schemas/Service.yaml
     StationHistory:

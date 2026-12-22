@@ -104,6 +104,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ebgs/v6/powerplay/boom-acquisitions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Boom acquisitions
+         * @description Unoccupied systems in a Boom that a power could acquire: those within 20 ly of one of its Fortified systems or 30 ly of one of its Strongholds, with the nearest such system and each power's progress. Contested systems (two or more powers past the conflict threshold) are included and marked. A system counts as in a Boom when its controlling faction has Boom active and no other active state but Expansion and Civil Liberty: trade and mining there pay well, which makes it a good place to earn control points. PowerPlay values change weekly (Thursday 07:00 UTC); `cycleStart` says when the current week began.
+         */
+        get: operations["listBoomAcquisitions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/powerplay/boom-reinforcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Boom reinforcements
+         * @description The Exploited, Fortified and Stronghold systems a power controls that are in a Boom, which makes them easy to reinforce. Exploited systems come first, then Fortified, then Strongholds. A system counts as in a Boom when its controlling faction has Boom active and no other active state but Expansion and Civil Liberty: trade and mining there pay well, which makes it a good place to earn control points. PowerPlay values change weekly (Thursday 07:00 UTC); `cycleStart` says when the current week began.
+         */
+        get: operations["listBoomReinforcements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/ingameids/all": {
         parameters: {
             query?: never;
@@ -211,6 +251,93 @@ export interface components {
              * @example boom
              */
             state: string;
+        };
+        /** @description An unoccupied system in a Boom that the power could acquire. */
+        BoomAcquisition: {
+            _id: components["schemas"]["ObjectId"];
+            /** @description The system name. */
+            name: string;
+            /** @description The faction that controls the system. */
+            controlling_faction: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description The controlling faction's influence in the system. */
+            influence?: number;
+            /** @description The controlling faction's active states there: Boom, and perhaps Expansion or Civil Liberty. */
+            active_states: components["schemas"]["ActiveState"][];
+            /** @description When the controlling faction's states were last reported. */
+            updated_at?: components["schemas"]["DateTime"];
+            /** @description When the system's PowerPlay values were last reported. Before `cycleStart`, they may have changed since. */
+            powerplay_updated_at?: components["schemas"]["DateTime"];
+            /** @description The nearest of the power's systems that supports acquiring this one. */
+            supporting: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+                /** @enum {string} */
+                state: "fortified" | "stronghold";
+                /** @description In light years, to two decimal places. */
+                distance: number;
+            };
+            /** @description The power's progress towards acquiring the system, as a fraction of the control points needed (0 when it has none). */
+            progress: number;
+            /** @description Whether two or more powers have reached the conflict threshold (0.3) there. */
+            contested: boolean;
+            /** @description Each power's progress towards acquiring the system. */
+            conflict_progress: {
+                power: string;
+                progress: number;
+            }[];
+        };
+        /** @description Unoccupied systems in a Boom within reach of a power's supporting systems. */
+        BoomAcquisitions: {
+            power: components["schemas"]["Power"];
+            /** @description When this week's PowerPlay cycle began (the latest Thursday 07:00 UTC). */
+            cycleStart: components["schemas"]["DateTime"];
+            /** @description How far a Fortified system supports acquisitions, in light years (20). */
+            fortifiedRange: number;
+            /** @description How far a Stronghold system supports acquisitions, in light years (30). */
+            strongholdRange: number;
+            /** @description The systems, nearest supporting system first. */
+            systems: components["schemas"]["BoomAcquisition"][];
+        };
+        /** @description A system the power controls whose controlling faction is in a Boom. */
+        BoomReinforcement: {
+            _id: components["schemas"]["ObjectId"];
+            /** @description The system name. */
+            name: string;
+            /** @description The faction that controls the system. */
+            controlling_faction: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description The controlling faction's influence in the system. */
+            influence?: number;
+            /** @description The controlling faction's active states there: Boom, and perhaps Expansion or Civil Liberty. */
+            active_states: components["schemas"]["ActiveState"][];
+            /** @description When the controlling faction's states were last reported. */
+            updated_at?: components["schemas"]["DateTime"];
+            /** @description When the system's PowerPlay values were last reported. Before `cycleStart`, they may have changed since. */
+            powerplay_updated_at?: components["schemas"]["DateTime"];
+            /**
+             * @description How the power controls the system.
+             * @enum {string}
+             */
+            state: "exploited" | "fortified" | "stronghold";
+            /** @description The power's progress through its current control state. */
+            control_progress?: number;
+            /** @description Control points from reinforcement this cycle. */
+            reinforcement?: number;
+            /** @description Control points from undermining this cycle. */
+            undermining?: number;
+        };
+        /** @description The systems a power controls whose controlling faction is in a Boom. */
+        BoomReinforcements: {
+            power: components["schemas"]["Power"];
+            /** @description When this week's PowerPlay cycle began (the latest Thursday 07:00 UTC). */
+            cycleStart: components["schemas"]["DateTime"];
+            /** @description The systems, Exploited first, then Fortified, then Stronghold, each by name. */
+            systems: components["schemas"]["BoomReinforcement"][];
         };
         /**
          * Format: date-time
@@ -388,6 +515,11 @@ export interface components {
             prevPage: number | null;
             nextPage: number | null;
         };
+        /**
+         * @description A PowerPlay power, as the game spells it.
+         * @enum {string}
+         */
+        Power: "A. Lavigny-Duval" | "Aisling Duval" | "Archon Delaine" | "Denton Patreus" | "Edmund Mahon" | "Felicia Winters" | "Jerome Archer" | "Li Yong-Rui" | "Nakato Kaine" | "Pranav Antal" | "Yuri Grom" | "Zemina Torval";
         Service: {
             /** @example shipyard */
             name: string;
@@ -1019,6 +1151,60 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listBoomAcquisitions: {
+        parameters: {
+            query: {
+                /** @description The acquiring power. */
+                power: components["schemas"]["Power"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The systems, nearest supporting system first. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoomAcquisitions"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listBoomReinforcements: {
+        parameters: {
+            query: {
+                /** @description The controlling power. */
+                power: components["schemas"]["Power"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The systems, Exploited first, then Fortified, then Stronghold. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoomReinforcements"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
         };

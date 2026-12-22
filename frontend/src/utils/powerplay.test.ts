@@ -16,7 +16,17 @@
 
 import { describe, expect, it } from 'vitest'
 import type { SystemPowerplay } from '@/api/client'
-import { beforeThisCycle, cycleStart, powerplayDetails, powerplayStateName, powerplaySummary } from './powerplay'
+import {
+  beforeCycle,
+  beforeThisCycle,
+  CONTROL_ORDER,
+  cycleStart,
+  isPower,
+  POWERS,
+  powerplayDetails,
+  powerplayStateName,
+  powerplaySummary,
+} from './powerplay'
 
 function at(iso: string): number {
   return Date.parse(iso)
@@ -86,5 +96,30 @@ describe('a system’s PowerPlay in words', () => {
     expect(powerplayDetails(STRONGHOLD, at('2026-12-24T08:00:00Z'))).toBe(
       'Reinforcement 1,849, undermining 75,656\nReported before this week’s cycle began (Thursday 07:00 UTC)',
     )
+  })
+})
+
+describe('the powers and the Boom lists', () => {
+  it('knows the twelve powers, by name', () => {
+    expect(POWERS).toHaveLength(12)
+    expect(POWERS[0]).toBe('A. Lavigny-Duval')
+    expect(isPower('Edmund Mahon')).toBe(true)
+    expect(isPower('edmund mahon')).toBe(false)
+    expect(isPower('toString')).toBe(false)
+    expect(isPower(undefined)).toBe(false)
+  })
+
+  it('flags values from before the cycle', () => {
+    const start = '2026-12-17T07:00:00.000Z'
+    expect(beforeCycle('2026-12-17T06:59:59.000Z', start)).toBe(true)
+    expect(beforeCycle('2026-12-17T07:00:00.000Z', start)).toBe(false)
+    expect(beforeCycle(undefined, start)).toBe(false)
+  })
+
+  it('puts the easiest control to lose first', () => {
+    const order = [...(['stronghold', 'exploited', 'fortified'] as const)].sort(
+      (a, b) => CONTROL_ORDER[a] - CONTROL_ORDER[b],
+    )
+    expect(order).toEqual(['exploited', 'fortified', 'stronghold'])
   })
 })

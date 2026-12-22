@@ -1,0 +1,45 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A system the power controls whose controlling faction is in a Boom.
+additionalProperties: false
+required: [_id, name, state, controlling_faction, active_states]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  name: { type: string, description: The system name. }
+  controlling_faction:
+    type: object
+    description: The faction that controls the system.
+    additionalProperties: false
+    required: [_id, name]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+  influence:
+    type: number
+    minimum: 0
+    maximum: 1
+    description: The controlling faction's influence in the system.
+  active_states:
+    type: array
+    description: >-
+      The controlling faction's active states there: Boom, and perhaps Expansion or Civil
+      Liberty.
+    items: { $ref: ./ActiveState.yaml }
+  updated_at:
+    $ref: ./DateTime.yaml
+    description: When the controlling faction's states were last reported.
+  powerplay_updated_at:
+    $ref: ./DateTime.yaml
+    description: >-
+      When the system's PowerPlay values were last reported. Before `cycleStart`, they may have
+      changed since.
+  state:
+    type: string
+    enum: [exploited, fortified, stronghold]
+    description: How the power controls the system.
+  control_progress:
+    type: number
+    description: The power's progress through its current control state.
+  reinforcement: { type: integer, minimum: 0, description: Control points from reinforcement this cycle. }
+  undermining: { type: integer, minimum: 0, description: Control points from undermining this cycle. }
