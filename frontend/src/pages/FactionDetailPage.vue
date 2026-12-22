@@ -40,9 +40,23 @@
         </v-col>
       </v-row>
       <state-key v-model="kinds" class="mt-4" />
-      <presence-table :rows="rows" :filter="filter" :kinds="kinds" link-to="system" show-tick-change class="mt-2" />
+      <presence-table
+        :rows="rows"
+        :filter="filter"
+        :kinds="kinds"
+        :influence-lines="influenceLines"
+        link-to="system"
+        show-tick-change
+        class="mt-2"
+      />
 
-      <history-charts :id="factionId" kind="factions" :name="faction.name" class="mt-8" />
+      <history-charts
+        :id="factionId"
+        kind="factions"
+        :name="faction.name"
+        class="mt-8"
+        @influence="influenceLines = $event"
+      />
 
       <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
       <p v-if="!conflicts.length">Not in a conflict anywhere.</p>
@@ -104,8 +118,13 @@ import { factionLinks } from '@/utils/external'
 import { factionRows } from '@/utils/presence'
 import { tickChanges } from '@/utils/trend'
 import type { StateCategoryKey } from '@/utils/stateCategories'
+import type { InfluenceLines } from '@/utils/sparkline'
 
 const { factionId } = defineProps<{ factionId: string }>()
+
+// Each row's influence over the charts' window, for the table's sparklines
+const influenceLines = shallowRef<InfluenceLines | null>(null)
+
 // The charts load ECharts, so they come in their own chunk
 const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
 const names = useGameNamesStore()

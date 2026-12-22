@@ -40,9 +40,22 @@
         </v-col>
       </v-row>
       <state-key v-model="kinds" class="mt-4" />
-      <presence-table :rows="rows" :filter="filter" :kinds="kinds" link-to="faction" class="mt-2" />
+      <presence-table
+        :rows="rows"
+        :filter="filter"
+        :kinds="kinds"
+        :influence-lines="influenceLines"
+        link-to="faction"
+        class="mt-2"
+      />
 
-      <history-charts :id="systemId" kind="systems" :name="system.name" class="mt-8" />
+      <history-charts
+        :id="systemId"
+        kind="systems"
+        :name="system.name"
+        class="mt-8"
+        @influence="influenceLines = $event"
+      />
 
       <expansion-targets :system-id="systemId" class="mt-8" />
 
@@ -98,7 +111,7 @@
 <script setup lang="ts">
 import { mdiFilterVariant } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import { computed, defineAsyncComponent, ref } from 'vue'
+import { computed, defineAsyncComponent, ref, shallowRef } from 'vue'
 import type { System } from '@/api/client'
 import { fetchSystem } from '@/api/entities'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
@@ -116,8 +129,13 @@ import { formatCount } from '@/utils/bgs'
 import { systemRows } from '@/utils/presence'
 import { systemLinks } from '@/utils/external'
 import type { StateCategoryKey } from '@/utils/stateCategories'
+import type { InfluenceLines } from '@/utils/sparkline'
 
 const { systemId } = defineProps<{ systemId: string }>()
+
+// Each row's influence over the charts' window, for the table's sparklines
+const influenceLines = shallowRef<InfluenceLines | null>(null)
+
 // The charts load ECharts, so they come in their own chunk
 const HistoryCharts = defineAsyncComponent(() => import('@/components/charts/HistoryCharts.vue'))
 const names = useGameNamesStore()

@@ -122,6 +122,7 @@ import InfluenceTables from '@/components/charts/InfluenceTables.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatInfluence } from '@/utils/bgs'
+import type { InfluenceLines } from '@/utils/sparkline'
 import { toDateInput, utcDayRange } from '@/utils/time'
 
 const {
@@ -143,6 +144,11 @@ const {
   only?: 'influence'
   // The period shown at first; read once, when the charts open
   initialDays?: number
+}>()
+
+const emit = defineEmits<{
+  /** every row's influence line in the window shown, for the table's sparklines; null when none */
+  influence: [lines: InfluenceLines | null]
 }>()
 
 const DAY_OPTIONS = [7, 10, 30]
@@ -207,6 +213,13 @@ watch(
   },
   { immediate: true },
 )
+
+// The table beside the charts draws each row's line from the same history: no second request
+watch([history, failed], ([found, fail]) => {
+  if (fail || !found) return emit('influence', null)
+  const lines = kind === 'systems' ? systemInfluence(found) : factionInfluence(found as FactionHistory)
+  emit('influence', { lines, timeMin: shown.value.timeMin, timeMax: shown.value.timeMax, period: periodText.value })
+})
 
 /** "over the last 10 days" or "from <date> to <date>", for the status and chart descriptions */
 const periodText = computed(() =>
