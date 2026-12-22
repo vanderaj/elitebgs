@@ -56,6 +56,11 @@ export const GLOSSARY = {
     'Expansion',
     'A faction with more than 75% influence in a system can go into Expansion and move into another populated system nearby. The expansion targets on a system’s page show where it could go and the most likely target.',
   ),
+  powerplay: term(
+    'PowerPlay',
+    'Twelve powers compete for control of systems. A power holds each of its systems as Exploited, Fortified or Stronghold, from weakest to strongest, and commanders pledged to it reinforce them. It can acquire unoccupied systems within 20 light years of its Fortified systems or 30 light years of its Strongholds: a power that reaches 30% of the points needed starts an acquisition conflict, and two or more powers past that mark contest the system.',
+    'PowerPlay states and control change weekly, on Thursdays at 07:00 UTC. Elite BGS shows the latest values reported, with no history, and marks values reported before the current week began.',
+  ),
   security: term(
     'Security',
     'How safe a system is: low, medium or high, or Criminal for a system run by a Criminal faction (called Anarchy before the Law & Disorder update). Handing in bounties for wanted ships raises it. Murdering a faction’s clean ships or people lowers the system’s security and that faction’s influence. Security states such as Lockdown, Civil Unrest and Civil Liberty follow from it.',

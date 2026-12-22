@@ -50,6 +50,7 @@ import type {
   StationHistoryEntry,
   StoredStationHistoryEntry,
   StoredSystemHistoryEntry,
+  PowerplayValues,
   StationRecord,
   SystemConflict,
   SystemFactionRef,
@@ -156,6 +157,14 @@ const SYSTEM_COLUMNS = [
   'factions',
   'conflicts',
   'updated_at',
+  'controlling_power',
+  'powers',
+  'powerplay_state',
+  'powerplay_control_progress',
+  'powerplay_reinforcement',
+  'powerplay_undermining',
+  'powerplay_conflict_progress',
+  'powerplay_updated_at',
 ] as const
 
 function systemValues(system: RecordUpdate<SystemRecord> & { reserve_type?: string }): Updateable<Database['systems']> {
@@ -174,6 +183,8 @@ function systemValues(system: RecordUpdate<SystemRecord> & { reserve_type?: stri
       name_aliases: system.name_aliases && json(system.name_aliases),
       factions: system.factions && json(lowerFactionRefs(system.factions)),
       conflicts: system.conflicts && json(lowerSystemConflicts(system.conflicts)),
+      powerplay_state: system.powerplay_state === null ? null : lower(system.powerplay_state),
+      powerplay_conflict_progress: system.powerplay_conflict_progress && json(system.powerplay_conflict_progress),
     },
     SYSTEM_COLUMNS,
   )
@@ -335,6 +346,23 @@ async function saveSystem(systemAddress: string, system: RecordUpdate<SystemReco
     .returningAll()
     .executeTakeFirstOrThrow()
   return toSystem(inserted)
+}
+
+/**
+ * Set a system's PowerPlay columns, unless it has newer PowerPlay values (Spansh importer's
+ * --powerplay-only). Answers whether the system was updated; false also for an unknown system.
+ */
+async function fillPowerplay(systemAddress: string, values: PowerplayValues): Promise<boolean> {
+  const { powerplay_updated_at: time } = values
+  const result = await q()
+    .updateTable('systems')
+    .set(systemValues(values))
+    .where('system_address', '=', systemAddress)
+    .where((eb) =>
+      eb.or([eb('powerplay_updated_at', 'is', null), ...(time ? [eb('powerplay_updated_at', '<', time)] : [])]),
+    )
+    .executeTakeFirst()
+  return result.numUpdatedRows > 0n
 }
 
 /** The system's history entries recorded between from and to, newest first. */
@@ -620,6 +648,7 @@ export const listenerData = Object.freeze({
   findSystemByAddress,
   systemUpdatedAt,
   saveSystem,
+  fillPowerplay,
   systemHistoryBetween,
   insertSystemHistory,
   findFactionByName,

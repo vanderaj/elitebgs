@@ -43,7 +43,15 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T21:01:03.000Z"
+  "updated_at": "2026-12-19T21:01:03.000Z",
+  "controlling_power": null,
+  "powers": [],
+  "powerplay_state": null,
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:01:03.000Z"
  },
  {
   "_id": "6b26f233864ee4e985ee2660",
@@ -104,7 +112,17 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:57:25.000Z"
+  "updated_at": "2026-12-19T20:57:25.000Z",
+  "controlling_power": "Edmund Mahon",
+  "powers": [
+   "Edmund Mahon"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.539193,
+  "powerplay_reinforcement": 1849,
+  "powerplay_undermining": 75656,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:57:25.000Z"
  },
  {
   "_id": "6b26f233864ee4e985ee2668",
@@ -165,7 +183,17 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:57:26.000Z"
+  "updated_at": "2026-12-19T20:57:26.000Z",
+  "controlling_power": "Aisling Duval",
+  "powers": [
+   "Aisling Duval"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.300311,
+  "powerplay_reinforcement": 2699,
+  "powerplay_undermining": 12588,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:57:26.000Z"
  },
  {
   "_id": "6b26f233864ee4e985ee2670",
@@ -221,7 +249,22 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T21:01:49.000Z"
+  "updated_at": "2026-12-19T21:01:49.000Z",
+  "controlling_power": "Jerome Archer",
+  "powers": [
+   "Aisling Duval",
+   "Edmund Mahon",
+   "Li Yong-Rui",
+   "Yuri Grom",
+   "Zemina Torval",
+   "Jerome Archer"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.361569,
+  "powerplay_reinforcement": 57872,
+  "powerplay_undermining": 114703,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:01:49.000Z"
  },
  {
   "_id": "6b26f233864ee4e985ee2677",
@@ -267,7 +310,15 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T21:02:04.000Z"
+  "updated_at": "2026-12-19T21:02:04.000Z",
+  "controlling_power": null,
+  "powers": [],
+  "powerplay_state": null,
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:02:04.000Z"
  },
  {
   "_id": "6b26f233864ee4e985ee267c",
@@ -336,7 +387,15 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T21:00:10.000Z"
+  "updated_at": "2026-12-19T21:00:10.000Z",
+  "controlling_power": null,
+  "powers": [],
+  "powerplay_state": null,
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:00:10.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee2681",
@@ -392,7 +451,19 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T21:01:58.000Z"
+  "updated_at": "2026-12-19T21:01:58.000Z",
+  "controlling_power": "Zemina Torval",
+  "powers": [
+   "Denton Patreus",
+   "Yuri Grom",
+   "Zemina Torval"
+  ],
+  "powerplay_state": "exploited",
+  "powerplay_control_progress": 0.458247,
+  "powerplay_reinforcement": 0,
+  "powerplay_undermining": 9013,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:01:58.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee2688",
@@ -498,7 +569,18 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T21:02:37.000Z"
+  "updated_at": "2026-12-19T21:02:37.000Z",
+  "controlling_power": "Edmund Mahon",
+  "powers": [
+   "Edmund Mahon",
+   "Felicia Winters"
+  ],
+  "powerplay_state": "fortified",
+  "powerplay_control_progress": 0.291917,
+  "powerplay_reinforcement": 387,
+  "powerplay_undermining": 20841,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:02:37.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee2690",
@@ -559,7 +641,19 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:56:13.000Z"
+  "updated_at": "2026-12-19T20:56:13.000Z",
+  "controlling_power": "Aisling Duval",
+  "powers": [
+   "Aisling Duval",
+   "Archon Delaine",
+   "Denton Patreus"
+  ],
+  "powerplay_state": "fortified",
+  "powerplay_control_progress": 0.255137,
+  "powerplay_reinforcement": 6054,
+  "powerplay_undermining": 215,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:56:13.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee2698",
@@ -620,7 +714,17 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:57:50.000Z"
+  "updated_at": "2026-12-19T20:57:50.000Z",
+  "controlling_power": "Edmund Mahon",
+  "powers": [
+   "Edmund Mahon"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.057235,
+  "powerplay_reinforcement": 195,
+  "powerplay_undermining": 560,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:57:50.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee26a0",
@@ -661,7 +765,20 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T21:02:45.000Z"
+  "updated_at": "2026-12-19T21:02:45.000Z",
+  "controlling_power": "Edmund Mahon",
+  "powers": [
+   "Edmund Mahon",
+   "Yuri Grom",
+   "Nakato Kaine",
+   "Jerome Archer"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.280346,
+  "powerplay_reinforcement": 4281,
+  "powerplay_undermining": 13135,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:02:45.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee26a4",
@@ -789,7 +906,19 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:57:53.000Z"
+  "updated_at": "2026-12-19T20:57:53.000Z",
+  "controlling_power": "Edmund Mahon",
+  "powers": [
+   "Edmund Mahon",
+   "Felicia Winters",
+   "Nakato Kaine"
+  ],
+  "powerplay_state": "fortified",
+  "powerplay_control_progress": 0.150417,
+  "powerplay_reinforcement": 30476,
+  "powerplay_undermining": 4905,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:57:53.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee26ac",
@@ -868,7 +997,22 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:45:48.000Z"
+  "updated_at": "2026-12-19T20:45:48.000Z",
+  "controlling_power": null,
+  "powers": [
+   "Denton Patreus"
+  ],
+  "powerplay_state": "unoccupied",
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [
+   {
+    "power": "Denton Patreus",
+    "progress": 0.021058
+   }
+  ],
+  "powerplay_updated_at": "2026-12-19T20:45:48.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee26b4",
@@ -929,7 +1073,19 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T21:00:17.000Z"
+  "updated_at": "2026-12-19T21:00:17.000Z",
+  "controlling_power": "Yuri Grom",
+  "powers": [
+   "Edmund Mahon",
+   "Yuri Grom",
+   "Zemina Torval"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.242629,
+  "powerplay_reinforcement": 4211,
+  "powerplay_undermining": 11582,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:00:17.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee26bc",
@@ -990,7 +1146,15 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T21:01:46.000Z"
+  "updated_at": "2026-12-19T21:01:46.000Z",
+  "controlling_power": null,
+  "powers": [],
+  "powerplay_state": null,
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:01:46.000Z"
  },
  {
   "_id": "6b26f234864ee4e985ee26c3",
@@ -1074,7 +1238,18 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:57:32.000Z"
+  "updated_at": "2026-12-19T20:57:32.000Z",
+  "controlling_power": "Li Yong-Rui",
+  "powers": [
+   "Li Yong-Rui",
+   "Pranav Antal"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.836127,
+  "powerplay_reinforcement": 16710,
+  "powerplay_undermining": 180583,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:57:32.000Z"
  },
  {
   "_id": "6b26f235864ee4e985ee26cb",
@@ -1158,7 +1333,23 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:55:17.000Z"
+  "updated_at": "2026-12-19T20:55:17.000Z",
+  "controlling_power": "Jerome Archer",
+  "powers": [
+   "Aisling Duval",
+   "Edmund Mahon",
+   "Li Yong-Rui",
+   "Yuri Grom",
+   "Zemina Torval",
+   "Nakato Kaine",
+   "Jerome Archer"
+  ],
+  "powerplay_state": "exploited",
+  "powerplay_control_progress": 0.261209,
+  "powerplay_reinforcement": 349,
+  "powerplay_undermining": 325,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:55:17.000Z"
  },
  {
   "_id": "6b26f235864ee4e985ee26d2",
@@ -1259,7 +1450,18 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T21:01:59.000Z"
+  "updated_at": "2026-12-19T21:01:59.000Z",
+  "controlling_power": "Felicia Winters",
+  "powers": [
+   "Edmund Mahon",
+   "Felicia Winters"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.308872,
+  "powerplay_reinforcement": 21973,
+  "powerplay_undermining": 21701,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:01:59.000Z"
  },
  {
   "_id": "6b26f235864ee4e985ee26d9",
@@ -1365,7 +1567,19 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:51:13.000Z"
+  "updated_at": "2026-12-19T20:51:13.000Z",
+  "controlling_power": "Archon Delaine",
+  "powers": [
+   "A. Lavigny-Duval",
+   "Archon Delaine",
+   "Denton Patreus"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.242025,
+  "powerplay_reinforcement": 224,
+  "powerplay_undermining": 1399,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:51:13.000Z"
  },
  {
   "_id": "6b26f235864ee4e985ee26e3",
@@ -1396,7 +1610,15 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:37:54.000Z"
+  "updated_at": "2026-12-19T20:37:54.000Z",
+  "controlling_power": null,
+  "powers": [],
+  "powerplay_state": null,
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:37:54.000Z"
  },
  {
   "_id": "6b26f235864ee4e985ee26e7",
@@ -1452,7 +1674,42 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:58:47.000Z"
+  "updated_at": "2026-12-19T20:58:47.000Z",
+  "controlling_power": null,
+  "powers": [
+   "Aisling Duval",
+   "Edmund Mahon",
+   "Yuri Grom",
+   "Nakato Kaine",
+   "Jerome Archer"
+  ],
+  "powerplay_state": "unoccupied",
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [
+   {
+    "power": "Aisling Duval",
+    "progress": 0.023183
+   },
+   {
+    "power": "Edmund Mahon",
+    "progress": 0.005792
+   },
+   {
+    "power": "Yuri Grom",
+    "progress": 0.002308
+   },
+   {
+    "power": "Nakato Kaine",
+    "progress": 0.004733
+   },
+   {
+    "power": "Jerome Archer",
+    "progress": 0.027925
+   }
+  ],
+  "powerplay_updated_at": "2026-12-19T20:58:47.000Z"
  },
  {
   "_id": "6b26f236864ee4e985ee26ee",
@@ -1493,7 +1750,15 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:39:55.000Z"
+  "updated_at": "2026-12-19T20:39:55.000Z",
+  "controlling_power": null,
+  "powers": [],
+  "powerplay_state": null,
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:39:55.000Z"
  },
  {
   "_id": "6b26f236864ee4e985ee26f2",
@@ -1534,7 +1799,20 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T21:00:18.000Z"
+  "updated_at": "2026-12-19T21:00:18.000Z",
+  "controlling_power": "Yuri Grom",
+  "powers": [
+   "Aisling Duval",
+   "Yuri Grom",
+   "Nakato Kaine",
+   "Jerome Archer"
+  ],
+  "powerplay_state": "exploited",
+  "powerplay_control_progress": 0.228552,
+  "powerplay_reinforcement": 0,
+  "powerplay_undermining": 6,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:00:18.000Z"
  },
  {
   "_id": "6b26f236864ee4e985ee26f6",
@@ -1595,7 +1873,37 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:40:09.000Z"
+  "updated_at": "2026-12-19T20:40:09.000Z",
+  "controlling_power": null,
+  "powers": [
+   "Denton Patreus",
+   "Li Yong-Rui",
+   "Pranav Antal",
+   "Zemina Torval"
+  ],
+  "powerplay_state": "unoccupied",
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [
+   {
+    "power": "Denton Patreus",
+    "progress": 0.195633
+   },
+   {
+    "power": "Li Yong-Rui",
+    "progress": 0.133917
+   },
+   {
+    "power": "Pranav Antal",
+    "progress": 0.018158
+   },
+   {
+    "power": "Zemina Torval",
+    "progress": 0
+   }
+  ],
+  "powerplay_updated_at": "2026-12-19T20:40:09.000Z"
  },
  {
   "_id": "6b26f236864ee4e985ee26ff",
@@ -1701,7 +2009,18 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T21:02:18.000Z"
+  "updated_at": "2026-12-19T21:02:18.000Z",
+  "controlling_power": "A. Lavigny-Duval",
+  "powers": [
+   "A. Lavigny-Duval",
+   "Zemina Torval"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.577259,
+  "powerplay_reinforcement": 33490,
+  "powerplay_undermining": 95031,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:02:18.000Z"
  },
  {
   "_id": "6b26f236864ee4e985ee2708",
@@ -1785,7 +2104,21 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T21:02:40.000Z"
+  "updated_at": "2026-12-19T21:02:40.000Z",
+  "controlling_power": "A. Lavigny-Duval",
+  "powers": [
+   "A. Lavigny-Duval",
+   "Denton Patreus",
+   "Li Yong-Rui",
+   "Zemina Torval",
+   "Jerome Archer"
+  ],
+  "powerplay_state": "exploited",
+  "powerplay_control_progress": 0.058754,
+  "powerplay_reinforcement": 56361,
+  "powerplay_undermining": 35996,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:02:40.000Z"
  },
  {
   "_id": "6b26f237864ee4e985ee2710",
@@ -1846,7 +2179,17 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:52:21.000Z"
+  "updated_at": "2026-12-19T20:52:21.000Z",
+  "controlling_power": "Aisling Duval",
+  "powers": [
+   "Aisling Duval"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.250634,
+  "powerplay_reinforcement": 0,
+  "powerplay_undermining": 166,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:58:06.000Z"
  },
  {
   "_id": "6b26f237864ee4e985ee271e",
@@ -1952,7 +2295,17 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:45:00.000Z"
+  "updated_at": "2026-12-19T20:45:00.000Z",
+  "controlling_power": "A. Lavigny-Duval",
+  "powers": [
+   "A. Lavigny-Duval"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.273242,
+  "powerplay_reinforcement": 125,
+  "powerplay_undermining": 6083,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:45:00.000Z"
  },
  {
   "_id": "6b26f238864ee4e985ee2726",
@@ -1998,7 +2351,15 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:45:30.000Z"
+  "updated_at": "2026-12-19T20:45:30.000Z",
+  "controlling_power": null,
+  "powers": [],
+  "powerplay_state": null,
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:45:30.000Z"
  },
  {
   "_id": "6b26f238864ee4e985ee272d",
@@ -2044,7 +2405,15 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:46:33.000Z"
+  "updated_at": "2026-12-19T20:46:33.000Z",
+  "controlling_power": null,
+  "powers": [],
+  "powerplay_state": null,
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:46:33.000Z"
  },
  {
   "_id": "6b26f238864ee4e985ee2731",
@@ -2150,7 +2519,19 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T21:02:34.000Z"
+  "updated_at": "2026-12-19T21:02:34.000Z",
+  "controlling_power": "Edmund Mahon",
+  "powers": [
+   "Edmund Mahon",
+   "Yuri Grom",
+   "Jerome Archer"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.141428,
+  "powerplay_reinforcement": 4173,
+  "powerplay_undermining": 12745,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T21:02:34.000Z"
  },
  {
   "_id": "6b26f23a864ee4e985ee273c",
@@ -2251,7 +2632,19 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:59:59.000Z"
+  "updated_at": "2026-12-19T20:59:59.000Z",
+  "controlling_power": "Yuri Grom",
+  "powers": [
+   "Edmund Mahon",
+   "Yuri Grom",
+   "Jerome Archer"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.220071,
+  "powerplay_reinforcement": 5,
+  "powerplay_undermining": 1534,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:59:59.000Z"
  },
  {
   "_id": "6b26f23a864ee4e985ee2745",
@@ -2307,7 +2700,20 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:09:56.000Z"
+  "updated_at": "2026-12-19T20:09:56.000Z",
+  "controlling_power": "Aisling Duval",
+  "powers": [
+   "Aisling Duval",
+   "Edmund Mahon",
+   "Zemina Torval",
+   "Nakato Kaine"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.281618,
+  "powerplay_reinforcement": 4226,
+  "powerplay_undermining": 7208,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:09:56.000Z"
  },
  {
   "_id": "6b26f23a864ee4e985ee274c",
@@ -2408,7 +2814,19 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:54:19.000Z"
+  "updated_at": "2026-12-19T20:54:19.000Z",
+  "controlling_power": "Nakato Kaine",
+  "powers": [
+   "Edmund Mahon",
+   "Felicia Winters",
+   "Nakato Kaine"
+  ],
+  "powerplay_state": "fortified",
+  "powerplay_control_progress": 0.132314,
+  "powerplay_reinforcement": 71,
+  "powerplay_undermining": 1467,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:54:19.000Z"
  },
  {
   "_id": "6b26f23b864ee4e985ee2755",
@@ -2492,7 +2910,19 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:58:12.000Z"
+  "updated_at": "2026-12-19T20:58:12.000Z",
+  "controlling_power": "A. Lavigny-Duval",
+  "powers": [
+   "A. Lavigny-Duval",
+   "Felicia Winters",
+   "Zemina Torval"
+  ],
+  "powerplay_state": "fortified",
+  "powerplay_control_progress": 0.253398,
+  "powerplay_reinforcement": 33573,
+  "powerplay_undermining": 664,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:58:12.000Z"
  },
  {
   "_id": "6b26f23c864ee4e985ee2761",
@@ -2566,7 +2996,22 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:56:39.000Z"
+  "updated_at": "2026-12-19T20:56:39.000Z",
+  "controlling_power": null,
+  "powers": [
+   "Zemina Torval"
+  ],
+  "powerplay_state": "unoccupied",
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [
+   {
+    "power": "Zemina Torval",
+    "progress": 0.007958
+   }
+  ],
+  "powerplay_updated_at": "2026-12-19T20:56:39.000Z"
  },
  {
   "_id": "6b26f23c864ee4e985ee2767",
@@ -2607,7 +3052,15 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:56:05.000Z"
+  "updated_at": "2026-12-19T20:56:05.000Z",
+  "controlling_power": null,
+  "powers": [],
+  "powerplay_state": null,
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:56:05.000Z"
  },
  {
   "_id": "6b26f23d864ee4e985ee276b",
@@ -2713,7 +3166,19 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:57:16.000Z"
+  "updated_at": "2026-12-19T20:57:16.000Z",
+  "controlling_power": "Aisling Duval",
+  "powers": [
+   "A. Lavigny-Duval",
+   "Aisling Duval",
+   "Zemina Torval"
+  ],
+  "powerplay_state": "fortified",
+  "powerplay_control_progress": 0.800226,
+  "powerplay_reinforcement": 25897,
+  "powerplay_undermining": 68350,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:57:16.000Z"
  },
  {
   "_id": "6b26f23d864ee4e985ee2774",
@@ -2769,7 +3234,32 @@
    }
   ],
   "conflicts": [],
-  "updated_at": "2026-12-19T20:58:21.000Z"
+  "updated_at": "2026-12-19T20:58:21.000Z",
+  "controlling_power": null,
+  "powers": [
+   "Edmund Mahon",
+   "Yuri Grom",
+   "Jerome Archer"
+  ],
+  "powerplay_state": "unoccupied",
+  "powerplay_control_progress": null,
+  "powerplay_reinforcement": null,
+  "powerplay_undermining": null,
+  "powerplay_conflict_progress": [
+   {
+    "power": "Edmund Mahon",
+    "progress": 0.047883
+   },
+   {
+    "power": "Yuri Grom",
+    "progress": 0.045267
+   },
+   {
+    "power": "Jerome Archer",
+    "progress": 0.031325
+   }
+  ],
+  "powerplay_updated_at": "2026-12-19T20:58:21.000Z"
  },
  {
   "_id": "6b26f23d864ee4e985ee277a",
@@ -2853,6 +3343,18 @@
     }
    }
   ],
-  "updated_at": "2026-12-19T20:59:19.000Z"
+  "updated_at": "2026-12-19T20:59:19.000Z",
+  "controlling_power": "Aisling Duval",
+  "powers": [
+   "A. Lavigny-Duval",
+   "Aisling Duval",
+   "Zemina Torval"
+  ],
+  "powerplay_state": "stronghold",
+  "powerplay_control_progress": 0.287765,
+  "powerplay_reinforcement": 6256,
+  "powerplay_undermining": 8291,
+  "powerplay_conflict_progress": [],
+  "powerplay_updated_at": "2026-12-19T20:59:19.000Z"
  }
 ]

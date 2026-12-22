@@ -22,6 +22,7 @@
     <columns-help :fields="headerFields" />
     <v-data-table
       mobile-breakpoint="sm"
+      :aria-label="label"
       :headers="headers"
       :items="shownRows"
       :search="filter ?? ''"
@@ -138,6 +139,7 @@ const {
   linkTo,
   showTickChange,
   influenceLines = null,
+  label,
 } = defineProps<{
   rows: PresenceRow[]
   filter?: string | null
@@ -147,6 +149,8 @@ const {
   showTickChange?: boolean
   /** each row's influence over the history charts' window, by name: drawn as sparklines */
   influenceLines?: InfluenceLines | null
+  /** The table's accessible name, such as "Canonn: systems" */
+  label: string
 }>()
 
 const lineByName = computed(() => new Map((influenceLines?.lines ?? []).map((line) => [line.name, line])))

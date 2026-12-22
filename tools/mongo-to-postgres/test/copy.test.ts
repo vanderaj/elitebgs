@@ -29,10 +29,29 @@ import { copyFixtures, scratchMongo, scratchPostgres, tableFixturesDir } from '.
 
 const quiet = { log: () => undefined }
 
+const POWERPLAY_COLUMNS = new Set([
+  'controlling_power',
+  'powers',
+  'powerplay_state',
+  'powerplay_control_progress',
+  'powerplay_reinforcement',
+  'powerplay_undermining',
+  'powerplay_conflict_progress',
+  'powerplay_updated_at',
+])
+
+function withoutPowerplay(row: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(row).filter(([key]) => !POWERPLAY_COLUMNS.has(key)))
+}
+
 describe('copying the old MongoDB fixtures', () => {
   it('reproduces the committed table fixtures, ids included', async () => {
     const { rows, report } = await copyFixtures()
     const expected = readFixtureRows(tableFixturesDir)
+    // The old MongoDB sites never stored PowerPlay: those columns come from replaying the EDDN
+    // sample (eddn_listener's replay test), so they are left out of this comparison
+    rows.systems = rows.systems.map(withoutPowerplay)
+    expected.systems = expected.systems.map(withoutPowerplay)
     for (const table of Object.keys(expected) as (keyof typeof expected)[]) {
       expect(rows[table], table).toEqual(expected[table])
     }

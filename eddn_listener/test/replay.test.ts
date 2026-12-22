@@ -665,3 +665,38 @@ describe('stations from ApproachSettlement, and construction sites', () => {
     info.mockRestore()
   })
 })
+
+describe('topping up PowerPlay from Spansh (--powerplay-only)', () => {
+  it('sets a system’s PowerPlay values only when they are newer than the stored ones', async () => {
+    const { listenerData } = await import('../src/data/listener.ts')
+    const { powerplayOf } = await import('../src/journal/systems.ts')
+    const stored = await db
+      .selectFrom('systems')
+      .select(['system_address', 'powerplay_updated_at'])
+      .where('powerplay_updated_at', 'is not', null)
+      .orderBy('_id')
+      .executeTakeFirstOrThrow()
+    const address = stored.system_address
+    const storedAt = stored.powerplay_updated_at ?? new Date(0)
+    const fields = { ControllingPower: 'Yuri Grom', Powers: ['Yuri Grom'], PowerplayState: 'Exploited' }
+
+    const older = powerplayOf(fields, new Date(storedAt.getTime() - 1000))
+    expect(await listenerData.fillPowerplay(address, older)).toBe(false)
+
+    const newer = powerplayOf(fields, new Date(storedAt.getTime() + 1000))
+    expect(await listenerData.fillPowerplay(address, newer)).toBe(true)
+    const after = await db
+      .selectFrom('systems')
+      .select(['controlling_power', 'powers', 'powerplay_state', 'powerplay_reinforcement'])
+      .where('system_address', '=', address)
+      .executeTakeFirstOrThrow()
+    expect(after).toEqual({
+      controlling_power: 'Yuri Grom',
+      powers: ['Yuri Grom'],
+      powerplay_state: 'exploited',
+      powerplay_reinforcement: null,
+    })
+
+    expect(await listenerData.fillPowerplay('1', newer)).toBe(false)
+  })
+})

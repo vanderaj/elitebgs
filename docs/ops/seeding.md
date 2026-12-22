@@ -58,6 +58,20 @@ Measured with the December 2026 dump on a 16-thread desktop under WSL, with 8 sh
 
 The import is safe to repeat with a newer dump: a system or station is only written when the dump is newer than what the database has. It doesn't delete anything, so systems that have since lost their population stay as they were.
 
+## Adding PowerPlay values to a seeded database
+
+A database seeded before PowerPlay values were stored (migration `0007_systems_powerplay`) has them only for systems visited since. Fill in the rest from a dump without re-importing everything:
+
+```sh
+cd eddn_listener
+for k in 1 2 3 4; do
+  npm run import:spansh -- --file ~/spansh/galaxy_populated.json.gz --powerplay-only --shard $k/4 > powerplay-$k.log 2>&1 &
+done
+wait
+```
+
+It updates only the PowerPlay columns of systems already in the database, and only where the dump's PowerPlay timestamp is newer than what is stored. It writes no history. With the December 2026 dump it took about 9 minutes with 4 shards and filled in about 157,000 systems. PowerPlay changes every Thursday at 07:00 UTC, so use a dump taken since the last cycle.
+
 ## Existing databases
 
 A site that still runs on MongoDB moves its data across with the migration tool instead: see [migrate-from-mongodb.md](migrate-from-mongodb.md). Seed after moving, not before: the tool copies only into an empty database.

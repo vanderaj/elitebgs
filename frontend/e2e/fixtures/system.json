@@ -208,7 +208,22 @@
       "population": 6048556,
       "security": "$galaxy_map_security_medium_criminal;",
       "state": "boom",
-      "updated_at": "2026-12-20T07:00:36.000Z"
+      "updated_at": "2026-12-20T07:00:36.000Z",
+      "powerplay": {
+        "powers": ["Li Yong-Rui", "Pranav Antal"],
+        "state": "unoccupied",
+        "conflict_progress": [
+          {
+            "power": "Li Yong-Rui",
+            "progress": 0.352
+          },
+          {
+            "power": "Pranav Antal",
+            "progress": 0.31
+          }
+        ],
+        "updated_at": "2026-12-19T14:20:00.000Z"
+      }
     }
   ],
   "total": 1,

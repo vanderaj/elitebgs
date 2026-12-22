@@ -21,6 +21,7 @@
 import {
   mdiAccountGroupOutline,
   mdiBankOutline,
+  mdiChessQueen,
   mdiClockOutline,
   mdiCrownOutline,
   mdiEarth,
@@ -68,6 +69,11 @@ export const FIELDS = {
   controllingFaction: field('Controlling faction', 'The faction that controls the system or station.', {
     guide: 'controlling-faction',
   }),
+  powerplay: field(
+    'PowerPlay',
+    'The power that controls the system and how firmly (Exploited, Fortified or Stronghold), or Unoccupied for a system powers can acquire. Changes weekly.',
+    { guide: 'powerplay' },
+  ),
   controlling: field('Controlling', 'Whether this faction controls the system.', { guide: 'controlling-faction' }),
   influence: field(
     'Influence',
@@ -194,6 +200,7 @@ const ICONS: Partial<Record<keyof typeof FIELDS, string>> = {
   population: mdiAccountGroupOutline,
   state: mdiPulse,
   controllingFaction: mdiCrownOutline,
+  powerplay: mdiChessQueen,
   systemsPresent: mdiEarth,
   systemsControlled: mdiCrownOutline,
   stationType: mdiSpaceStation,

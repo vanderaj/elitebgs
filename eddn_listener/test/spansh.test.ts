@@ -25,6 +25,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   parseLine,
+  powerplayTime,
   toDockMessages,
   toJumpMessage,
   type JumpResult,
@@ -127,6 +128,50 @@ describe('Spansh system records', () => {
     const unknown: UnknownValues = {}
     expect(toJumpMessage(prison, unknown)).toEqual({ skip: 'prison megaship' })
     expect(unknown).toEqual({})
+  })
+})
+
+describe('Spansh PowerPlay values', () => {
+  it('go into the jump message as the journal names them, with their own time', () => {
+    const powered = {
+      ...structuredClone(record),
+      timestamps: { factions: '2026-12-18T07:16:02Z', powerState: '2026-12-18T20:07:25Z' },
+      controllingPower: 'Edmund Mahon',
+      powers: ['Edmund Mahon', 'Yuri Grom'],
+      powerState: 'Fortified',
+      powerStateControlProgress: 0.42,
+      powerStateReinforcement: 1200,
+      powerStateUndermining: 300,
+    }
+    expect(jumpOf(toJumpMessage(powered)).message).toMatchObject({
+      ControllingPower: 'Edmund Mahon',
+      Powers: ['Edmund Mahon', 'Yuri Grom'],
+      PowerplayState: 'Fortified',
+      PowerplayStateControlProgress: 0.42,
+      PowerplayStateReinforcement: 1200,
+      PowerplayStateUndermining: 300,
+    })
+    expect(powerplayTime(powered)).toBe('2026-12-18T20:07:25Z')
+
+    const contested = {
+      ...structuredClone(record),
+      powers: ['Li Yong-Rui', 'Pranav Antal'],
+      powerState: 'Unoccupied',
+      powerConflictProgress: [
+        { power: 'Li Yong-Rui', progress: 0.35 },
+        { power: 'Pranav Antal', progress: 0.31 },
+      ],
+    }
+    expect(jumpOf(toJumpMessage(contested)).message.PowerplayConflictProgress).toEqual([
+      { Power: 'Li Yong-Rui', ConflictProgress: 0.35 },
+      { Power: 'Pranav Antal', ConflictProgress: 0.31 },
+    ])
+  })
+
+  it('are absent outside PowerPlay, timed by the faction data', () => {
+    const { message } = jumpOf(toJumpMessage(record))
+    expect(Object.keys(message).filter((key) => key.includes('ower'))).toEqual([])
+    expect(powerplayTime(record)).toBe('2026-12-18T07:16:02Z')
   })
 })
 

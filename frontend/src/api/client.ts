@@ -34,6 +34,7 @@ export const api = createApiClient()
 export type Schemas = components['schemas']
 export type Tick = Schemas['Tick']
 export type System = Schemas['System']
+export type SystemPowerplay = Schemas['SystemPowerplay']
 export type SystemFaction = Schemas['SystemFactionRef']
 export type SystemConflict = Schemas['SystemConflict']
 export type Faction = Schemas['Faction']

@@ -69,6 +69,7 @@ Details of these issues are deliberately left out.
 - Filtered queries run in under a second without a cache; one example went from 7.5 s to 0.3 s ([#25](https://github.com/vanderaj/elitebgs/pull/25)).
 - Faction history no longer repeats each faction's whole system list, which had made up 99% of stored history. When a faction leaves a system, a `left` entry is written instead ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - Faction, system and station names and ids are unique, so messages arriving at the same time can't create duplicates ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
+- Systems store their current PowerPlay values: controlling power, powers present, PowerPlay state, control progress, reinforcement, undermining and acquisition progress. They change once a week (Thursday 07:00 UTC), so only the latest values are kept, with no history ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
 
 ### API
 
@@ -84,6 +85,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - History lists are capped at 10,000 entries, come oldest first, and no longer carry faction system lists or the internal `__v` field ([#14](https://github.com/vanderaj/elitebgs/pull/14), [#23](https://github.com/vanderaj/elitebgs/pull/23), [#25](https://github.com/vanderaj/elitebgs/pull/25)).
 - Chart images are drawn with ECharts, as PNG or SVG (`format=svg`) ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - A station's `type` and `distance_from_star` can be missing, for a settlement only seen on approach so far ([#59](https://github.com/vanderaj/elitebgs/pull/59)).
+- Systems carry a `powerplay` object with their PowerPlay values and when they were reported ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
 - The `eddbId` parameter is removed ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
 
 ### Website (frontend)
@@ -111,6 +113,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - The stations page has an `Owned by` box to list the stations and settlements a faction controls, combined with the name search and kept in the address. A faction's page lists its stations, a page at a time, with a link to that search ([#71](https://github.com/vanderaj/elitebgs/pull/71)).
 - A monitored faction's systems can be hidden from its tables, charts, conflicts and Since the last tick, on the home page and its own page: hide all and keep a few, or hide some, and show them again for a while. Systems it expands into show until hidden ([#72](https://github.com/vanderaj/elitebgs/pull/72)).
 - Hovering over a state chip, or the State card on a system or station page, gives a short hint on how to extend or end that state, summarised from Cmdr Purrfect's BGS guide; the Guide lists every state's hints in a table ([#74](https://github.com/vanderaj/elitebgs/pull/74)).
+- A system's page has a PowerPlay card: the controlling power and its state, reinforcement and undermining, or each power's acquisition progress in an unoccupied system, with a note when the values predate this week's cycle. Every faction, system and conflict table now has its own accessible name ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
 - The About and legal pages are rewritten in the third person, without personal details, and the privacy policy describes what the site actually stores ([#10](https://github.com/vanderaj/elitebgs/pull/10)).
 - Law & Disorder names: anarchy factions show as Criminal, and the new security levels and station types are named ([#11](https://github.com/vanderaj/elitebgs/pull/11), [#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - The site can be served under a path of a shared domain ([#16](https://github.com/vanderaj/elitebgs/pull/16)).
@@ -158,6 +161,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Messages are processed through a bounded queue: a set number at once, a set number waiting, and the rest dropped and counted, so a burst can't exhaust memory or the database pool ([#37](https://github.com/vanderaj/elitebgs/pull/37)).
 - Colonisation: surface settlements and ports are also stored from approach messages (EDDN's `approachsettlement` schema), so new colony settlements appear without anyone docking. Construction sites (depots and the colonisation ship), which disappear once a station is built, are rejected by name as `construction-site`, and each one's market id is logged for a trial: does the finished station keep it? ([#59](https://github.com/vanderaj/elitebgs/pull/59)).
 - `npm run import:spansh` seeds a database from Spansh's galaxy dump through the same code path as live messages ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
+- PowerPlay values are read from FSDJump, Location and CarrierJump messages (an unusable value is dropped, not the message), and cleared when a system is outside PowerPlay. `npm run import:spansh -- --powerplay-only` fills them in from a Spansh dump without touching anything else ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
 
 ### tick_listener
 
