@@ -58,12 +58,14 @@
       change in that time. Warnings beside the influence mark a faction close to Expansion (over 75%), a coup (over 60%
       without control of the system) or Retreat (under 2.5%), and, on a system's page, two factions above 7% within 2
       points of each other, which can go into conflict if one crosses the other and at least one of them owns a station,
-      port, settlement or installation there (the controlling faction always does); type a warning, such as “conflict
-      risk”, in the filter to list them. Each page shows when it was last updated, and whether that was since the last
-      tick. A system's PowerPlay card shows the power that controls it and how (Exploited, Fortified or Stronghold),
-      with its reinforcement and undermining this week, or, for an unoccupied system, how far each power is towards
-      acquiring it. System pages link to the same place on EDSM, Inara and Spansh, station pages to Inara and Spansh
-      (both by the game's own id), and faction pages to Inara, for more detail such as bodies and markets.
+      port, settlement or installation there (the controlling faction always does). The conflict warning says whether a
+      war or an election is likely, from the two governments' ethos. Each conflict card shows the asset each side owns
+      and would lose, and what kind it is; a side with nothing at stake risks only influence. Type a warning, such as
+      “conflict risk”, in the filter to list them. Each page shows when it was last updated, and whether that was since
+      the last tick. A system's PowerPlay card shows the power that controls it and how (Exploited, Fortified or
+      Stronghold), with its reinforcement and undermining this week, or, for an unoccupied system, how far each power is
+      towards acquiring it. System pages link to the same place on EDSM, Inara and Spansh, station pages to Inara and
+      Spansh (both by the game's own id), and faction pages to Inara, for more detail such as bodies and markets.
     </p>
     <p>
       Open <strong>Expansion targets</strong> on a system's page to see where its controlling faction could go if it

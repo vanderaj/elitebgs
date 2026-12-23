@@ -233,7 +233,7 @@ const conflicts = computed(() =>
       p.conflicts.map((c) => ({
         system: p.system_name,
         systemId: p.system_id,
-        type: titleCase(c.type),
+        type: names.name('state', c.type),
         status: c.status ? titleCase(c.status) : '—',
         opponent: c.opponent_name,
         opponentId: c.opponent_faction_id,

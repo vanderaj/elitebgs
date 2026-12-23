@@ -53,6 +53,7 @@ export function systemRows(system: System, name: NameOf): PresenceRow[] {
         ...(f.assets === undefined ? {} : { assets: f.assets }),
         // Each faction's own government and allegiance (upstream #65)
         government: name('government', details.government),
+        governmentId: details.government,
         allegiance: name('superpower', details.allegiance),
         influence: p.influence,
         state: name('state', p.state),

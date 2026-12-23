@@ -18527,7 +18527,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
         "controlling_minor_faction_id": "6b26f234864ee4e985ee26ab",
         "factions": [
           {
-            "assets": 0,
+            "assets": 1,
             "faction_details": {
               "_id": "6b26f234864ee4e985ee26a5",
               "allegiance": "alliance",
@@ -18582,7 +18582,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
             "name_lower": "arque commodities",
           },
           {
-            "assets": 0,
+            "assets": 1,
             "faction_details": {
               "_id": "6b26f234864ee4e985ee26a6",
               "allegiance": "alliance",
@@ -18679,7 +18679,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
             "name_lower": "the dark wheel",
           },
           {
-            "assets": 0,
+            "assets": 1,
             "faction_details": {
               "_id": "6b26f234864ee4e985ee26a9",
               "allegiance": "independent",
@@ -18726,7 +18726,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
             "name_lower": "arque blue posse",
           },
           {
-            "assets": 0,
+            "assets": 1,
             "faction_details": {
               "_id": "6b26f234864ee4e985ee26a8",
               "allegiance": "independent",

@@ -17,9 +17,11 @@
 // What a faction's influence in a system is close to setting off, from the BGS rules in the
 // Guide: Expansion over 75%, a coup over 60% (for a faction that doesn't control the system),
 // Retreat under 2.5%, and a conflict when one faction's influence crosses another's and either of
-// them owns an asset (a station, port, settlement or installation) in the system. A warning is
-// left out when the faction already has the state it warns of.
+// them owns an asset (a station, port, settlement or installation) in the system, with the kind
+// of conflict their governments' ethos makes likely. A warning is left out when the faction
+// already has the state it warns of.
 
+import { likelyConflict } from '@/utils/ethos'
 import { stateCategory } from '@/utils/stateCategories'
 
 export const EXPANSION_AT = 0.75
@@ -47,6 +49,8 @@ export interface WarningRow {
   // How many of the system's stations the faction controls, when known
   assets?: number
   influence: number
+  // The government's game id ("democracy"), for the likely kind of conflict
+  governmentId?: string
   // The main state's game id: a faction can be at war with no active states listed
   stateId?: string
   active: { state: string }[]
@@ -70,6 +74,24 @@ function ownsAsset(row: WarningRow): boolean {
 
 function percent(influence: number): string {
   return `${(influence * 100).toFixed(1)}%`
+}
+
+// What a conflict with the other faction would be, from their ethos, the other's named first as
+// the warning names it ("likely a war: Corporate against Autocrat"), or nothing when a government
+// isn't known
+function conflictKind(row: WarningRow, other: WarningRow): string {
+  const likely = likelyConflict(other.governmentId, row.governmentId)
+  switch (likely.kind) {
+    case 'unknown':
+      return ''
+    case 'either':
+      return `, an election or a war: ${likely.reason}`
+    case 'war':
+      // Certain for a Criminal faction, likely otherwise (a few player factions have two ethoses)
+      return likely.reason.startsWith('Criminal') ? `, a war: ${likely.reason}` : `, likely a war: ${likely.reason}`
+    case 'election':
+      return `, likely an election: ${likely.reason}`
+  }
 }
 
 // Warnings for each row, by id. sameSystem: the rows are the factions of one system, so they can
@@ -115,7 +137,7 @@ export function influenceWarnings(
         warnings.push({
           kind: 'conflict',
           label: 'Conflict risk',
-          detail: `Within 2 points of ${close.map((o) => `${o.name} (${percent(o.influence)})`).join(' and ')}: a conflict starts if one crosses the other`,
+          detail: `Within 2 points of ${close.map((o) => `${o.name} (${percent(o.influence)}${conflictKind(row, o)})`).join(' and ')}: a conflict starts if one crosses the other`,
         })
       }
     }

@@ -64,6 +64,23 @@ describe('influenceWarnings', () => {
     expect(kinds([row('A', 0.3, { stateId: 'war' }), row('B', 0.29, { assets: 1 })])).toEqual({ A: [], B: [] })
   })
 
+  it('says which kind of conflict the factions’ ethos makes likely', () => {
+    function detail(a: string | undefined, b: string | undefined): string {
+      const rows = [
+        row('A', 0.3, { assets: 1, ...(a ? { governmentId: a } : {}) }),
+        row('B', 0.29, { ...(b ? { governmentId: b } : {}) }),
+      ]
+      return influenceWarnings(rows, { sameSystem: true }).get('B')![0]!.detail
+    }
+    expect(detail('democracy', 'cooperative')).toBe(
+      'Within 2 points of A (30.0%, likely an election: both Social): a conflict starts if one crosses the other',
+    )
+    expect(detail('corporate', 'feudal')).toContain('(30.0%, likely a war: Corporate against Autocrat)')
+    expect(detail('anarchy', 'democracy')).toContain('(30.0%, a war: Criminal factions always go to war)')
+    expect(detail('theocracy', 'democracy')).toContain(', an election or a war: a Theocracy can be')
+    expect(detail(undefined, 'democracy')).toContain('(30.0%):')
+  })
+
   it('compares rows only when they are one system’s factions', () => {
     expect(kinds([row('Sol', 0.3), row('Lave', 0.3)], false)).toEqual({ Sol: [], Lave: [] })
   })
