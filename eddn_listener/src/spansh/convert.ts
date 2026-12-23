@@ -20,7 +20,7 @@
 // them to what the game writes in the journal. Anything not in a table is reported by the
 // caller instead of guessed.
 
-import type { DockMessageInput, JumpMessageInput, MessageHeader } from '../eddn/messages.ts'
+import type { ApproachSettlementInput, DockMessageInput, JumpMessageInput, MessageHeader } from '../eddn/messages.ts'
 import { nonBGSFactions, nonBGSStationOwners } from '../non-bgs-factions.ts'
 
 // The parts of a dump record used here. The dump isn't validated against this: lookups
@@ -54,6 +54,8 @@ export interface SpanshStation {
   controllingFaction?: string
   controllingFactionState?: string
   distanceToArrival?: number
+  /** Set by stationsOf for a station listed under a body (a surface port or settlement) */
+  onBody?: boolean
 }
 
 export interface SpanshRecord {
@@ -126,7 +128,7 @@ export type UnknownValues = Record<string, number>
 export type JumpResult = { message: JumpMessageInput; header: MessageHeader } | { skip: string }
 
 export interface DockResult {
-  messages: { message: DockMessageInput; header: MessageHeader }[]
+  messages: { message: DockMessageInput | ApproachSettlementInput; header: MessageHeader }[]
   skipped: Record<string, number>
 }
 
@@ -212,6 +214,9 @@ const STATE: Readonly<Record<string, string>> = {
   'Terrorist Attack': 'Terrorism',
   War: 'War',
 }
+
+// Colonisation sites Spansh lists by name, some with a plain government
+const CONSTRUCTION_SITE = /^(Planetary|Orbital) Construction Site:/
 
 // Station types the BGS tracks; null means skip (carriers, colonisation depots)
 const STATION_TYPE: Readonly<Record<string, string | null>> = {
@@ -391,13 +396,17 @@ export function stationsOf(record: SpanshRecord): SpanshStation[] {
       stations.push({
         ...(body.distanceToArrival === undefined ? {} : { distanceToArrival: body.distanceToArrival }),
         ...station,
+        onBody: true,
       })
     }
   }
   return stations
 }
 
-/** Docked-like messages for a system's stations, and the stations left out by reason. */
+/**
+ * Docked-like messages for a system's stations (ApproachSettlement-like for surface settlements
+ * without a type), and the stations left out by reason.
+ */
 export function toDockMessages(record: SpanshRecord, unknown: UnknownValues = {}): DockResult {
   const messages: DockResult['messages'] = []
   const skipped: Record<string, number> = {}
@@ -410,17 +419,23 @@ export function toDockMessages(record: SpanshRecord, unknown: UnknownValues = {}
   )
 
   for (const s of stationsOf(record)) {
-    if (!s.type) {
+    // A surface settlement Spansh lists without a type (most Odyssey settlements): imported as
+    // the game's approach message has it, without a type or distance, which the listener
+    // stores as for EDDN's ApproachSettlement until someone docks there
+    const settlement = !s.type && s.onBody === true
+    let type: string | null | undefined
+    if (s.type) {
+      type = lookup(STATION_TYPE, 'station type', s.type, unknown)
+      if (type === null) {
+        skip(`type ${s.type}`)
+        continue
+      }
+      if (!type) {
+        skip('unknown-type')
+        continue
+      }
+    } else if (!settlement) {
       skip('no-type')
-      continue
-    }
-    const type = lookup(STATION_TYPE, 'station type', s.type, unknown)
-    if (type === null) {
-      skip(`type ${s.type}`)
-      continue
-    }
-    if (!type) {
-      skip('unknown-type')
       continue
     }
     // Megaships count only when a faction of the system owns them (as the listener decides)
@@ -433,14 +448,20 @@ export function toDockMessages(record: SpanshRecord, unknown: UnknownValues = {}
       skip('megaship not owned by a system faction')
       continue
     }
-    // Colonisation builds, not yet part of the BGS
-    if (s.government === 'Megaconstruction') {
+    // Colonisation builds, not yet part of the BGS (some sites keep a plain government)
+    if (s.government === 'Megaconstruction' || CONSTRUCTION_SITE.test(s.name)) {
       skip('under construction')
       continue
     }
-    // The listener needs a distance; 0 would read as missing
-    if (!s.controllingFaction || !s.updateTime || !s.government || !s.primaryEconomy || !s.distanceToArrival) {
-      skip('incomplete')
+    // A docked station needs a distance (0 would read as missing); a settlement has none
+    if (
+      !s.controllingFaction ||
+      !s.updateTime ||
+      !s.government ||
+      !s.primaryEconomy ||
+      (!settlement && !s.distanceToArrival)
+    ) {
+      skip(settlement ? 'settlement incomplete' : 'incomplete')
       continue
     }
     const government = lookup(GOVERNMENT, 'station government', s.government, unknown)
@@ -471,25 +492,31 @@ export function toDockMessages(record: SpanshRecord, unknown: UnknownValues = {}
       ),
     ]
 
+    const station = {
+      timestamp: s.updateTime,
+      StarSystem: record.name,
+      SystemAddress: record.id64,
+      StarPos: [record.coords.x, record.coords.y, record.coords.z] as [number, number, number],
+      MarketID: s.id,
+      StationFaction: { Name: s.controllingFaction, FactionState: state },
+      StationGovernment: `$government_${government};`,
+      StationAllegiance: allegiance,
+      StationEconomy: `$economy_${economy};`,
+      StationEconomies: economies,
+      StationServices: services,
+    }
     messages.push({
       header: SOFTWARE,
-      message: {
-        event: 'Docked',
-        timestamp: s.updateTime,
-        StarSystem: record.name,
-        SystemAddress: record.id64,
-        StarPos: [record.coords.x, record.coords.y, record.coords.z],
-        MarketID: s.id,
-        StationName: s.name,
-        StationType: type,
-        DistFromStarLS: s.distanceToArrival,
-        StationFaction: { Name: s.controllingFaction, FactionState: state },
-        StationGovernment: `$government_${government};`,
-        StationAllegiance: allegiance,
-        StationEconomy: `$economy_${economy};`,
-        StationEconomies: economies,
-        StationServices: services,
-      },
+      message:
+        type && s.distanceToArrival
+          ? {
+              ...station,
+              event: 'Docked',
+              StationName: s.name,
+              StationType: type,
+              DistFromStarLS: s.distanceToArrival,
+            }
+          : { ...station, event: 'ApproachSettlement', Name: s.name },
     })
   }
   return { messages, skipped }

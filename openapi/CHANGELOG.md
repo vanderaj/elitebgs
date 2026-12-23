@@ -24,6 +24,8 @@ The full version is `info.version` in the [OpenAPI document](dist/openapi.json),
 
 ### Additions
 
+- `/installations` (`id`, `name`, `system`, `systemId`, `faction`, `factionId`) lists installations: orbital assets you can't dock at, which factions fight wars and elections over like stations. Elite BGS learns them from signal scans and conflict stakes reported to EDDN. Each says whether a signal scan has confirmed it (`identified`), and its owner when a conflict has named one.
+- A conflict side (`conflicts` on systems, and each faction's `conflicts` in a system) carries `installation_id` when its stake is a known installation rather than a station.
 - `/stations` takes `faction` (name, ignoring case) and `factionId` to find the stations a faction controls. `factionId` takes the place of `faction` when both are given (upstream issue #375).
 - `/factions`, `/systems` and `/stations` take `contains` (at least 3 characters) to find names with that text anywhere in them, ignoring case: `hive` finds "The Hive". It combines with `name`, `beginsWith` and the other filters (upstream issue #239).
 - `/expansion-targets` (`system` or `systemId`, optional `faction` or `factionId`, defaulting to the controlling faction) lists the populated systems a faction could expand to from a system, nearest first, within a 20 ly cube and then a 30 ly cube after a misfire, and picks the most likely target. Each target says how many factions it has, whether expanding there is an invasion, and whether the faction retreated from it before (upstream issue #109).

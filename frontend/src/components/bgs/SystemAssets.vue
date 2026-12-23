@@ -1,0 +1,204 @@
+<!--
+  Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<!-- What factions in a system can fight over, on its page: its stations and settlements, and
+     its installations (orbital assets you can't dock at, which are easy to forget) -->
+<template>
+  <section aria-labelledby="system-assets">
+    <h2 id="system-assets" class="text-headline-small mt-8 mb-2">Stations and installations</h2>
+    <p class="text-body-medium mb-4">
+      A faction can only go into conflict over an asset it owns: a station, settlement or installation.
+    </p>
+
+    <h3 class="text-title-large mb-2">Stations</h3>
+    <p role="status" class="text-body-medium mb-2">{{ stationStatus }}</p>
+    <template v-if="stations.total.value">
+      <columns-help :fields="STATION_HEADERS.map((h) => h.field)" />
+      <!-- Two tables on one page: each pagination landmark needs its own name -->
+      <v-defaults-provider :defaults="{ VPagination: { ariaLabel: `${name}: stations pages` } }">
+        <v-data-table-server
+          mobile-breakpoint="sm"
+          :headers="STATION_HEADERS"
+          :items="stationRows"
+          :items-length="stations.total.value"
+          :page="stations.page.value"
+          :items-per-page="10"
+          :items-per-page-options="[10]"
+          :loading="stations.loading.value"
+          density="comfortable"
+          item-value="id"
+          :aria-label="`${name}: stations`"
+          @update:page="(next: number) => (stations.page.value = next)"
+        >
+          <template #loading><loading-outline shape="table" /></template>
+          <template v-for="h in STATION_HEADERS" :key="h.key" #[`header.${h.key}`]>
+            <column-header :field="h.field" />
+          </template>
+          <template #[`item.name`]="{ item }">
+            <copy-name :name="item.name"
+              ><router-link class="entity-link" :to="{ name: 'station-detail', params: { stationId: item.id } }">{{
+                item.name
+              }}</router-link></copy-name
+            >
+          </template>
+          <template #[`item.owner`]="{ item }">
+            <copy-name :name="item.owner"
+              ><router-link
+                v-if="item.ownerId"
+                class="entity-link"
+                :to="{ name: 'faction-detail', params: { factionId: item.ownerId } }"
+                >{{ item.owner }}</router-link
+              ><template v-else>{{ item.owner }}</template></copy-name
+            >
+          </template>
+        </v-data-table-server>
+      </v-defaults-provider>
+    </template>
+
+    <h3 class="text-title-large mt-6 mb-2">Installations</h3>
+    <p role="status" class="text-body-medium mb-2">{{ installationStatus }}</p>
+    <template v-if="installations.total.value">
+      <columns-help :fields="INSTALLATION_HEADERS.map((h) => h.field)" />
+      <!-- Two tables on one page: each pagination landmark needs its own name -->
+      <v-defaults-provider :defaults="{ VPagination: { ariaLabel: `${name}: installations pages` } }">
+        <v-data-table-server
+          mobile-breakpoint="sm"
+          :headers="INSTALLATION_HEADERS"
+          :items="installationRows"
+          :items-length="installations.total.value"
+          :page="installations.page.value"
+          :items-per-page="10"
+          :items-per-page-options="[10]"
+          :loading="installations.loading.value"
+          density="comfortable"
+          item-value="id"
+          :aria-label="`${name}: installations`"
+          @update:page="(next: number) => (installations.page.value = next)"
+        >
+          <template #loading><loading-outline shape="table" /></template>
+          <template v-for="h in INSTALLATION_HEADERS" :key="h.key" #[`header.${h.key}`]>
+            <column-header :field="h.field" />
+          </template>
+          <template #[`item.name`]="{ item }"><copy-name :name="item.name" /></template>
+          <template #[`item.owner`]="{ item }">
+            <template v-if="item.owner"
+              ><copy-name :name="item.owner"
+                ><router-link
+                  v-if="item.ownerId"
+                  class="entity-link"
+                  :to="{ name: 'faction-detail', params: { factionId: item.ownerId } }"
+                  >{{ item.owner }}</router-link
+                ><template v-else>{{ item.owner }}</template></copy-name
+              ></template
+            ><template v-else>Unknown</template>
+          </template>
+          <template #[`item.lastSeen`]="{ item }"><updated-at :time="item.lastSeen" compact /></template>
+        </v-data-table-server>
+      </v-defaults-provider>
+    </template>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { api, type Installation, type Station } from '@/api/client'
+import LoadingOutline from '@/components/LoadingOutline.vue'
+import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
+import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
+import CopyName from '@/components/bgs/CopyName.vue'
+import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
+import { usePagedList } from '@/composables/usePagedList'
+import { FIELDS } from '@/fields'
+import { useGameNamesStore } from '@/stores/gameNames'
+import { formatCount, formatDistance } from '@/utils/bgs'
+
+const { systemId, name } = defineProps<{ systemId: string; name: string }>()
+
+const STATION_HEADERS = [
+  { title: FIELDS.station.label, field: FIELDS.station, key: 'name', sortable: false },
+  { title: FIELDS.stationType.label, field: FIELDS.stationType, key: 'type', sortable: false },
+  { title: FIELDS.controllingFaction.label, field: FIELDS.controllingFaction, key: 'owner', sortable: false },
+  { title: FIELDS.distance.label, field: FIELDS.distance, key: 'distance', sortable: false },
+]
+const INSTALLATION_HEADERS = [
+  { title: FIELDS.installation.label, field: FIELDS.installation, key: 'name', sortable: false },
+  { title: FIELDS.installationKind.label, field: FIELDS.installationKind, key: 'identified', sortable: false },
+  { title: FIELDS.owner.label, field: FIELDS.owner, key: 'owner', sortable: false },
+  { title: FIELDS.lastSeen.label, field: FIELDS.lastSeen, key: 'lastSeen', sortable: false },
+]
+
+const names = useGameNamesStore()
+
+const stations = usePagedList<Station>(
+  () => systemId,
+  async (id, page, signal) =>
+    (await api.GET('/ebgs/v6/stations', { params: { query: { systemId: [id], page } }, signal })).data,
+)
+const installations = usePagedList<Installation>(
+  () => systemId,
+  async (id, page, signal) =>
+    (await api.GET('/ebgs/v6/installations', { params: { query: { systemId: [id], page } }, signal })).data,
+)
+
+const stationRows = computed(() =>
+  stations.items.value.map((s) => ({
+    id: s._id,
+    name: s.name,
+    type: s.type ? names.name('station', s.type) : 'Not known yet',
+    owner: s.controlling_minor_faction_cased,
+    ownerId: s.controlling_minor_faction_id ?? undefined,
+    distance: s.distance_from_star === undefined ? 'Not known yet' : formatDistance(s.distance_from_star),
+  })),
+)
+const installationRows = computed(() =>
+  installations.items.value.map((i) => ({
+    id: i._id,
+    name: i.name,
+    identified: i.identified ? 'Yes, by a signal scan' : 'Not yet: named as a conflict stake',
+    owner: i.controlling_minor_faction_cased,
+    ownerId: i.controlling_minor_faction_id,
+    lastSeen: i.last_seen,
+  })),
+)
+
+function countStatus(list: typeof stations | typeof installations, noun: [string, string], none: string): string {
+  if (list.loading.value && !list.total.value) return `Loading the ${noun[1]}…`
+  if (list.failed.value) return `Could not load the ${noun[1]}. Try again later.`
+  if (!list.total.value) return none
+  const first = (list.page.value - 1) * 10 + 1
+  const last = first + list.items.value.length - 1
+  const kind = list.total.value === 1 ? noun[0] : noun[1]
+  return `${formatCount(list.total.value)} ${kind} that Elite BGS has seen: ${first} to ${last}.`
+}
+
+const stationStatus = computed(() =>
+  countStatus(stations, ['station or settlement', 'stations and settlements'], 'Elite BGS has seen no stations here.'),
+)
+const installationStatus = computed(() =>
+  countStatus(
+    installations,
+    ['installation', 'installations'],
+    'No installations seen here yet. They are listed once a commander’s signal scan or a conflict names them.',
+  ),
+)
+</script>
+
+<style scoped>
+.entity-link {
+  color: rgb(var(--v-theme-secondary));
+  text-decoration: underline;
+}
+</style>

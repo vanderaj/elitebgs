@@ -94,7 +94,22 @@ Run these on the host as root, with the new release unpacked but not yet live. T
 
    The systemd units in the new release order the services after `postgresql.service`; run `deploy/scripts/install.sh` from the release again (with the options you first used) to install them.
 
-8. **Afterwards**: everyone signs in to the website again (sessions are not copied). Keep the MongoDB backup until you are sure. When you are, stop and disable MongoDB (`systemctl disable --now mongod`) and remove it and its data.
+8. **Backfill from a Spansh dump.** No old Elite BGS site has followed the game for a long time, so its data stops when its listener stopped: no systems colonised since, no new stations or settlements, and station types from before Odyssey. Import a current Spansh dump into the moved database as a new site would, with the EDDN listener running (newer data always wins, so nothing the site recorded is overwritten by older data, and the copied history stays):
+
+   ```sh
+   cd /opt/elitebgs/current/eddn_listener
+   for k in 0 1 2 3; do
+     sudo -u elitebgs env ELITEBGS_SKIP_DOTENV=true POSTGRES_URL='postgresql:///elite_bgs?host=/run/postgresql' \
+       node src/spansh/import.ts --file /var/tmp/galaxy_populated.json.gz --shard $k/4 > /var/tmp/import-$k.log 2>&1 &
+   done
+   wait
+   ```
+
+   Run it twice, as [seeding.md](seeding.md#steps) explains, and download the dump as in its step 2 (into a directory `elitebgs` can read, such as `/var/tmp`; delete it afterwards). The import needs a lot of CPU for a few hours: on a small VPS use fewer shards and expect it to take longer, or run the copy and the import on a development machine and move the result across as in [deploy.md](deploy.md#seeding-the-database). `eddn_listener/test/replay.test.ts` ("backfilling a moved site from a Spansh dump") checks that an older dump leaves a record alone and a newer one updates its type and adds the missing stations and settlements.
+
+   Installations aren't in the dump; EDDN brings them in as players fly ([seeding.md](seeding.md#installations)).
+
+9. **Afterwards**: everyone signs in to the website again (sessions are not copied). Keep the MongoDB backup until you are sure. When you are, stop and disable MongoDB (`systemctl disable --now mongod`) and remove it and its data.
 
 To go back before step 7, start the listeners again: the old release still runs on MongoDB, which hasn't changed. After step 7, roll back with `rollback.sh`, restore the old `MONGO_*` settings, and start the listeners; data the PostgreSQL release recorded in the meantime is not carried back.
 

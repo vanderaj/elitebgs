@@ -25,13 +25,14 @@ import path from 'node:path'
 import type { Kysely } from 'kysely'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
-import { databaseSettings, postgresEnv, type Database } from '@elitebgs/db'
+import { databaseSettings, postgresEnv, type Database, type FactionId } from '@elitebgs/db'
 import { dumpRows, freshSchema, loadRows, readFixtureRows, type TableName, type TableRows } from '@elitebgs/db/testing'
 import { z } from 'zod'
 
 import { loadEnv } from '@elitebgs/service/env'
 import type * as DbModule from '../src/db.ts'
 import type * as JournalModule from '../src/journal/index.ts'
+import type { SpanshRecord, SpanshStation } from '../src/spansh/convert.ts'
 
 interface SampleMessage {
   header: Record<string, unknown> & { gameversion?: string }
@@ -63,6 +64,7 @@ const listenerTables = [
   'factions',
   'faction_presence',
   'stations',
+  'installations',
   'system_history',
   'faction_history',
   'station_history',
@@ -111,6 +113,9 @@ function normalize(tables: Partial<Record<TableName, Row[]>>): Record<string, un
   for (const f of tables.factions ?? []) labels.set(String(f._id), `faction:${String(f.name_lower)}`)
   for (const s of tables.stations ?? []) {
     labels.set(String(s._id), `station:${String(s.name_lower)}@${String(s.system_lower)}`)
+  }
+  for (const i of tables.installations ?? []) {
+    labels.set(String(i._id), `installation:${String(i.name_lower)}@${labels.get(String(i.system_id)) ?? ''}`)
   }
   const relabel = (value: unknown, key?: string): unknown => {
     if (Array.isArray(value)) return value.map((v) => relabel(v))
@@ -624,6 +629,102 @@ describe('message filter', () => {
   }
 })
 
+describe('installations', () => {
+  const storedMarkets = new Set(fixtures.stations.map((s) => String(s.market_id)))
+  const docked = sample.find((m) => m.message.event === 'Docked' && storedMarkets.has(String(m.message.MarketID)))
+  if (!docked) throw new Error('The sample has no Docked message for a stored station')
+  const dockedSample: SampleMessage = docked
+  const system = { StarSystem: dockedSample.message.StarSystem, SystemAddress: dockedSample.message.SystemAddress }
+  const stationName = String(dockedSample.message.StationName)
+  let journal: JournalModule.Journal
+
+  beforeAll(async () => {
+    journal = new journalModule.Journal()
+    await setConfig({
+      time_offset: 60000,
+      blacklisted_software: [],
+      version_software: [],
+      whitelisted_software: ['.*'],
+    })
+  })
+
+  const installation = (name: string) =>
+    db
+      .selectFrom('installations as i')
+      .innerJoin('systems as s', 's._id', 'i.system_id')
+      .select(['i.name', 'i.seen_in', 'i.controlling_minor_faction_id', 'i.first_seen', 'i.last_seen'])
+      .where('s.system_address', '=', String(system.SystemAddress))
+      .where('i.name_lower', '=', name.toLowerCase())
+      .executeTakeFirst()
+
+  function signals(timestamp: string, list: { SignalName: string; SignalType?: string }[], where = system) {
+    return {
+      event: 'FSSSignalDiscovered',
+      timestamp,
+      ...where,
+      StarPos: [0, 0, 0],
+      signals: list.map((signal) => ({ timestamp, ...signal })),
+    }
+  }
+
+  it('records installations from signals, and nothing else they list', async () => {
+    const time = new Date(Date.now() - 60_000).toISOString()
+    await journal.trackSystem(
+      signals(time, [
+        { SignalName: 'Test Transmittal Hub', SignalType: 'Installation' },
+        { SignalName: '$MULTIPLAYER_SCENARIO42_TITLE;', SignalType: 'Installation' },
+        { SignalName: stationName, SignalType: 'Installation' }, // a settlement signalled as one
+        { SignalName: 'Some Carrier ABC-123', SignalType: 'FleetCarrier' },
+      ]),
+      dockedSample.header,
+    )
+    expect(await installation('Test Transmittal Hub')).toMatchObject({
+      name: 'Test Transmittal Hub',
+      seen_in: ['signal'],
+      controlling_minor_faction_id: null,
+    })
+    expect(await installation(stationName)).toBeUndefined()
+    expect(await installation('$MULTIPLAYER_SCENARIO42_TITLE;')).toBeUndefined()
+  })
+
+  it('counts installations in systems the database does not know', async () => {
+    const { rejections } = journalModule
+    const before = rejections['installation-system-unknown'] ?? 0
+    await journal.trackSystem(
+      signals(new Date().toISOString(), [{ SignalName: 'Nowhere Hub', SignalType: 'Installation' }], {
+        StarSystem: 'Installation Test Unknown System',
+        SystemAddress: 104,
+      }),
+      dockedSample.header,
+    )
+    expect(rejections['installation-system-unknown']).toBe(before + 1)
+  })
+
+  it('takes an owner from a conflict stake, which an older message never replaces', async () => {
+    const { listenerData } = await import('../src/data/listener.ts')
+    const systemRow = await systemNamed(String(system.StarSystem).toLowerCase())
+    // Factions as the replay stored them (its own ids)
+    const [owner, other] = await db.selectFrom('factions').select('_id').orderBy('_id').limit(2).execute()
+    if (!systemRow || !owner || !other) throw new Error('Run the whole file: the replay stores the data')
+    const sight = (time: string, faction: FactionId) =>
+      listenerData.sightInstallation({
+        systemId: systemRow._id,
+        name: 'Test Transmittal Hub',
+        seenIn: 'conflict',
+        time,
+        owner: faction,
+      })
+    await sight('2026-12-20T00:00:00Z', owner._id)
+    await sight('2026-12-19T00:00:00Z', other._id) // older: ignored
+    const row = await installation('Test Transmittal Hub')
+    expect(row?.controlling_minor_faction_id).toBe(owner._id)
+    expect(row?.seen_in).toEqual(['conflict', 'signal'])
+    expect(row?.first_seen.toISOString()).toBe('2026-12-19T00:00:00.000Z')
+    await sight('2026-12-21T00:00:00Z', other._id) // newer: the new owner
+    expect((await installation('Test Transmittal Hub'))?.controlling_minor_faction_id).toBe(other._id)
+  })
+})
+
 describe('stations from ApproachSettlement, and construction sites', () => {
   const storedMarkets = new Set(fixtures.stations.map((s) => String(s.market_id)))
   const docked = sample.find((m) => m.message.event === 'Docked' && storedMarkets.has(String(m.message.MarketID)))
@@ -802,5 +903,81 @@ describe('topping up PowerPlay from Spansh (--powerplay-only)', () => {
     })
 
     expect(await listenerData.fillPowerplay('1', newer)).toBe(false)
+  })
+})
+
+// A site moved from MongoDB has old data only: the migration tool's copy of the old fixtures is
+// exactly what the replay stored (tools/mongo-to-postgres copy.test.ts). Its operators run the
+// Spansh import over it (docs/ops/migrate-from-mongodb.md) to fill in what changed since.
+describe('backfilling a moved site from a Spansh dump', () => {
+  it('adds missing stations and settlements, updates stale ones, and keeps newer data', async () => {
+    const { toDockMessages } = await import('../src/spansh/convert.ts')
+    const journal = new journalModule.Journal({ source: 'Spansh', trustedSource: true })
+    const stored = await db
+      .selectFrom('stations')
+      .selectAll()
+      .where('type', '=', 'orbis')
+      .where('controlling_minor_faction_cased', 'is not', null)
+      .orderBy('_id')
+      .executeTakeFirstOrThrow()
+    if (!stored.system_id) throw new Error('The station has no system')
+    const system = await db
+      .selectFrom('systems')
+      .selectAll()
+      .where('_id', '=', stored.system_id)
+      .executeTakeFirstOrThrow()
+    const storedAt = stored.updated_at ?? new Date(0)
+    const at = (ms: number) => new Date(storedAt.getTime() + ms).toISOString()
+    const owner = String(stored.controlling_minor_faction_cased)
+    // type null: a settlement Spansh lists without one
+    const station = (id: number, name: string, updateTime: string, type: string | null = 'Outpost'): SpanshStation => ({
+      id,
+      name,
+      ...(type === null ? {} : { type }),
+      updateTime,
+      government: 'Corporate',
+      primaryEconomy: 'Industrial',
+      allegiance: 'Independent',
+      controllingFaction: owner,
+      distanceToArrival: 500,
+    })
+    const importRecord = async (stations: SpanshStation[], bodies: NonNullable<SpanshRecord['bodies']> = []) => {
+      const record: SpanshRecord = {
+        id64: Number(system.system_address),
+        name: system.name,
+        coords: { x: system.x ?? 0, y: system.y ?? 0, z: system.z ?? 0 },
+        stations,
+        bodies,
+      }
+      for (const { message, header } of toDockMessages(record).messages) await journal.trackSystem(message, header)
+    }
+    const byMarket = (marketId: number | string) =>
+      db
+        .selectFrom('stations')
+        .select(['name', 'type', 'government', 'updated_at'])
+        .where('market_id', '=', String(marketId))
+        .executeTakeFirst()
+
+    // An older dump changes nothing the site has
+    await importRecord([station(Number(stored.market_id), stored.name, at(-86_400_000))])
+    expect((await byMarket(stored.market_id))?.type).toBe('orbis')
+    // A newer one updates it, and adds a station and a settlement the site never saw
+    await importRecord(
+      [station(Number(stored.market_id), stored.name, at(86_400_000), 'Coriolis Starport')],
+      [
+        {
+          distanceToArrival: 800,
+          stations: [station(3_900_000_001, 'Backfill Test Settlement', at(1000), null)],
+        },
+        { stations: [station(3_900_000_002, 'Backfill Test Outpost', at(1000))] },
+      ],
+    )
+    expect((await byMarket(stored.market_id))?.type).toBe('coriolis')
+    expect(await byMarket(3_900_000_002)).toMatchObject({ name: 'Backfill Test Outpost', type: 'outpost' })
+    expect(await byMarket(3_900_000_001)).toMatchObject({
+      name: 'Backfill Test Settlement',
+      type: null,
+      government: '$government_corporate;',
+    })
   })
 })

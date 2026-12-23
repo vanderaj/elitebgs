@@ -64,6 +64,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ebgs/v6/installations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find installations
+         * @description Returns installations that match every filter given, 10 per page, sorted by system and name. At least one filter is required. Name filters ignore case. Installations are learned from signal scans and conflict stakes reported to EDDN, so a system's list fills in as players visit; one with the name of a known station in its system is left out.
+         */
+        get: operations["listInstallations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/ebgs/v6/ticks": {
         parameters: {
             query?: never;
@@ -376,6 +396,8 @@ export interface components {
             opponent_faction_id: components["schemas"]["NullableObjectId"];
             /** @description The station at stake, when Elite BGS knows it. */
             station_id: components["schemas"]["NullableObjectId"];
+            /** @description The installation at stake (see `/installations`), when the stake isn't a known station. Missing otherwise. */
+            installation_id?: components["schemas"]["ObjectId"];
             /** @description Name of the asset at stake, or an empty string. */
             stake: string;
             stake_lower: string;
@@ -525,6 +547,31 @@ export interface components {
             name: string;
             name_lower: string;
         };
+        /** @description An installation: an orbital asset you can't dock at, such as a communications or research installation. Factions fight wars and elections over installations as over stations. */
+        Installation: {
+            _id: components["schemas"]["ObjectId"];
+            /** @example Phoenix Park */
+            name: string;
+            name_lower: string;
+            system: string;
+            system_lower: string;
+            system_id: components["schemas"]["ObjectId"];
+            /** @description Whether a signal scan has confirmed it is an installation. One only seen as a conflict's stake could also be a station or settlement nobody has visited yet. */
+            identified: boolean;
+            /** @description How Elite BGS has seen it: `signal` (a signal scan, EDDN's `fsssignaldiscovered`) and `conflict` (a conflict's stake). */
+            seen_in: ("signal" | "conflict")[];
+            /** @description The owner, in lower case, as the latest conflict over it named it (the side whose stake it is). Missing when unknown: signal scans don't name the owner. */
+            controlling_minor_faction?: string;
+            controlling_minor_faction_cased?: string;
+            controlling_minor_faction_id?: components["schemas"]["ObjectId"];
+            /** @description When the conflict that named the owner was reported. */
+            controlling_minor_faction_updated_at?: components["schemas"]["DateTime"];
+            first_seen: components["schemas"]["DateTime"];
+            last_seen: components["schemas"]["DateTime"];
+        };
+        InstallationPage: {
+            docs?: components["schemas"]["Installation"][];
+        } & components["schemas"]["Page"];
         StationHistory: {
             _id: components["schemas"]["ObjectId"];
             updated_at: components["schemas"]["DateTime"];
@@ -578,6 +625,8 @@ export interface components {
             name_lower: string;
             /** @description The station at stake, when Elite BGS knows it. */
             station_id: components["schemas"]["NullableObjectId"];
+            /** @description The installation at stake (see `/installations`), when the stake isn't a known station. Missing otherwise. */
+            installation_id?: components["schemas"]["ObjectId"];
             /** @description Name of the asset at stake, or an empty string. */
             stake: string;
             stake_lower: string;
@@ -1085,6 +1134,45 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StationPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listInstallations: {
+        parameters: {
+            query?: {
+                /** @description Record ID. Repeat the parameter to match any of several. */
+                id?: components["parameters"]["id"];
+                /** @description Exact name, ignoring case. Repeat the parameter to match any of several. */
+                name?: components["parameters"]["name"];
+                /** @description Installations in this system (name, ignoring case). */
+                system?: string[];
+                /** @description Installations in the system with this ID. */
+                systemId?: components["schemas"]["ObjectId"][];
+                /** @description Installations owned by this faction (name, ignoring case), as far as conflicts have shown. */
+                faction?: string[];
+                /** @description Installations owned by the faction with this ID. Takes the place of `faction` when both are given. */
+                factionId?: components["schemas"]["ObjectId"][];
+                /** @description Page number, from 1. Each page holds 10 results. */
+                page?: components["parameters"]["page"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of installations. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallationPage"];
                 };
             };
             400: components["responses"]["BadRequest"];

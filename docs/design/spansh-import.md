@@ -98,9 +98,12 @@ Spansh `stations[].state` (`Construction`, `DamagedHuman`, `UnderRepairs`) is th
 | Space Construction Depot | `SpaceConstructionDepot`: skipped until colonisation is tracked | yes |
 | Planetary Construction Depot | `PlanetaryConstructionDepot`: skipped | no |
 | Drake-Class Carrier | `FleetCarrier`: skipped | yes |
-| (missing, 906 stations) | unknown: skipped | — |
+| (missing, on a body: about 112,000 in the December 2026 dump) | no type: imported as an `ApproachSettlement` message (no type or distance, as EDDN's approach messages), so the station is stored until someone docks | yes: surface settlements with a latitude and longitude, about 74,000 with an owner |
+| (missing, in orbit) | skipped as `no-type` | — |
 
-`Planetary Outpost` loses information. The importer stores `crateroutpost`, and the next EDDN `Docked` message corrects it. Stations whose government is `Megaconstruction` (colonisation builds) are skipped too.
+`Planetary Outpost` loses information. The importer stores `crateroutpost`, and the next EDDN `Docked` message corrects it. Stations whose government is `Megaconstruction` (colonisation builds) are skipped too, as are stations named `Planetary Construction Site: …` or `Orbital Construction Site: …`, some of which keep a plain government.
+
+Spansh has no installations (listening posts, relay stations and other orbital installations) and no stronghold carriers. Only 2 of 665 installations seen in EDDN signal scans matched any Spansh station, so the typeless body stations above aren't installations. The listener records installations from EDDN alone (`docs/ops/seeding.md`).
 
 ### Station services
 

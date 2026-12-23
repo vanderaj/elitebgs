@@ -161,6 +161,8 @@ export const approachSettlementSchema = z.object({
   StationServices: z.array(z.string()),
 })
 
+export type ApproachSettlementInput = z.infer<typeof approachSettlementSchema>
+
 /**
  * What the station handler reads, from a Docked or an ApproachSettlement message. The type
  * and distance are null when the message doesn't say (ApproachSettlement): stored values are
@@ -181,3 +183,25 @@ export interface StationMessage {
   StationEconomies: { Name: string; Proportion: number }[]
   StationServices: string[]
 }
+
+/**
+ * An FSSSignalDiscovered message (schema fsssignaldiscovered/1): signals found in a system,
+ * reported as they come within range. Only installations are kept; the rest (fleet carriers,
+ * stations, resource sites, combat zones) is checked loosely and ignored.
+ */
+export const signalMessageSchema = z.object({
+  event: z.literal('FSSSignalDiscovered'),
+  timestamp,
+  StarSystem: text,
+  SystemAddress: z.number(),
+  signals: z
+    .array(
+      z.object({
+        timestamp,
+        SignalName: z.string().max(200),
+        SignalType: z.string().optional(),
+      }),
+    )
+    .max(1000),
+})
+export type SignalMessage = z.infer<typeof signalMessageSchema>

@@ -62,6 +62,8 @@
 
       <expansion-targets :system-id="systemId" class="mt-8" />
 
+      <system-assets :system-id="systemId" :name="system.name" />
+
       <h2 class="text-headline-small mt-8 mb-4">Conflicts</h2>
       <p v-if="!system.conflicts?.length">No conflicts in this system.</p>
       <v-row v-else>
@@ -100,7 +102,18 @@
                       ><template v-else>{{ side.name }}</template></copy-name
                     >
                   </th>
-                  <td><copy-name v-if="side.stake" :name="side.stake" /><template v-else>Nothing</template></td>
+                  <td>
+                    <template v-if="side.stake"
+                      ><copy-name :name="side.stake"
+                        ><router-link
+                          v-if="side.station_id"
+                          class="entity-link"
+                          :to="{ name: 'station-detail', params: { stationId: side.station_id } }"
+                          >{{ side.stake }}</router-link
+                        ><template v-else>{{ side.stake }}</template></copy-name
+                      ><span v-if="side.installation_id" class="text-medium-emphasis"> (installation)</span></template
+                    ><template v-else>Nothing</template>
+                  </td>
                   <td>{{ side.days_won }}</td>
                 </tr>
               </tbody>
@@ -125,6 +138,7 @@ import ExpansionTargets from '@/components/bgs/ExpansionTargets.vue'
 import MonitorButton from '@/components/bgs/MonitorButton.vue'
 import PresenceTable from '@/components/bgs/PresenceTable.vue'
 import StateKey from '@/components/bgs/StateKey.vue'
+import SystemAssets from '@/components/bgs/SystemAssets.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import CopyName from '@/components/bgs/CopyName.vue'
 import { useEntity } from '@/composables/useEntity'

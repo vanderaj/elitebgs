@@ -39,6 +39,10 @@
       "description": "Stations, outposts and settlements."
     },
     {
+      "name": "Installations",
+      "description": "Orbital assets you can't dock at, which factions also fight over."
+    },
+    {
       "name": "Ticks",
       "description": "Times of the daily background simulation update."
     },
@@ -799,6 +803,113 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/StationPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/installations": {
+      "get": {
+        "operationId": "listInstallations",
+        "summary": "Find installations",
+        "description": "Returns installations that match every filter given, 10 per page, sorted by system and name. At least one filter is required. Name filters ignore case. Installations are learned from signal scans and conflict stakes reported to EDDN, so a system's list fills in as players visit; one with the name of a known station in its system is left out.",
+        "tags": [
+          "Installations"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/name"
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "description": "Installations in this system (name, ignoring case).",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          },
+          {
+            "name": "systemId",
+            "in": "query",
+            "description": "Installations in the system with this ID.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "$ref": "#/components/schemas/ObjectId"
+              }
+            }
+          },
+          {
+            "name": "faction",
+            "in": "query",
+            "description": "Installations owned by this faction (name, ignoring case), as far as conflicts have shown.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          },
+          {
+            "name": "factionId",
+            "in": "query",
+            "description": "Installations owned by the faction with this ID. Takes the place of `faction` when both are given.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "$ref": "#/components/schemas/ObjectId"
+              }
+            }
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "A page of installations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstallationPage"
                 }
               }
             }
@@ -1721,6 +1832,10 @@
             "$ref": "#/components/schemas/NullableObjectId",
             "description": "The station at stake, when Elite BGS knows it."
           },
+          "installation_id": {
+            "$ref": "#/components/schemas/ObjectId",
+            "description": "The installation at stake (see `/installations`), when the stake isn't a known station. Missing otherwise."
+          },
           "stake": {
             "type": "string",
             "description": "Name of the asset at stake, or an empty string."
@@ -2219,6 +2334,97 @@
           }
         }
       },
+      "Installation": {
+        "type": "object",
+        "description": "An installation: an orbital asset you can't dock at, such as a communications or research installation. Factions fight wars and elections over installations as over stations.",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "name",
+          "name_lower",
+          "system",
+          "system_lower",
+          "system_id",
+          "identified",
+          "seen_in",
+          "first_seen",
+          "last_seen"
+        ],
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Phoenix Park"
+            ]
+          },
+          "name_lower": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "system_lower": {
+            "type": "string"
+          },
+          "system_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "identified": {
+            "type": "boolean",
+            "description": "Whether a signal scan has confirmed it is an installation. One only seen as a conflict's stake could also be a station or settlement nobody has visited yet."
+          },
+          "seen_in": {
+            "type": "array",
+            "description": "How Elite BGS has seen it: `signal` (a signal scan, EDDN's `fsssignaldiscovered`) and `conflict` (a conflict's stake).",
+            "items": {
+              "type": "string",
+              "enum": [
+                "signal",
+                "conflict"
+              ]
+            }
+          },
+          "controlling_minor_faction": {
+            "type": "string",
+            "description": "The owner, in lower case, as the latest conflict over it named it (the side whose stake it is). Missing when unknown: signal scans don't name the owner."
+          },
+          "controlling_minor_faction_cased": {
+            "type": "string"
+          },
+          "controlling_minor_faction_id": {
+            "$ref": "#/components/schemas/ObjectId"
+          },
+          "controlling_minor_faction_updated_at": {
+            "$ref": "#/components/schemas/DateTime",
+            "description": "When the conflict that named the owner was reported."
+          },
+          "first_seen": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "last_seen": {
+            "$ref": "#/components/schemas/DateTime"
+          }
+        }
+      },
+      "InstallationPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          }
+        ],
+        "properties": {
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Installation"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
       "StationHistory": {
         "type": "object",
         "additionalProperties": false,
@@ -2426,6 +2632,10 @@
           "station_id": {
             "$ref": "#/components/schemas/NullableObjectId",
             "description": "The station at stake, when Elite BGS knows it."
+          },
+          "installation_id": {
+            "$ref": "#/components/schemas/ObjectId",
+            "description": "The installation at stake (see `/installations`), when the stake isn't a known station. Missing otherwise."
           },
           "stake": {
             "type": "string",

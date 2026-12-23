@@ -49,10 +49,11 @@ export type Brand<T, TName extends string> = T & { readonly [brand]: TName }
 export type FactionId = Brand<string, 'FactionId'>
 export type SystemId = Brand<string, 'SystemId'>
 export type StationId = Brand<string, 'StationId'>
+export type InstallationId = Brand<string, 'InstallationId'>
 /** A website user's record id (users._id), not their Discord id (users.id). */
 export type UserId = Brand<string, 'UserId'>
 /** Any of the branded record ids. */
-export type RecordId = FactionId | SystemId | StationId | UserId
+export type RecordId = FactionId | SystemId | StationId | InstallationId | UserId
 
 // --- The shapes inside jsonb columns, as the API returns them
 
@@ -75,6 +76,8 @@ export interface SystemConflictSide {
   name: string
   name_lower: string
   station_id: StationId | null
+  /** Set only when the stake is a known installation (not a station): see migration 0009 */
+  installation_id?: InstallationId
   stake: string
   stake_lower: string
   days_won: number
@@ -104,6 +107,8 @@ export interface FactionConflict {
   opponent_name_lower: string
   opponent_faction_id: FactionId | null
   station_id: StationId | null
+  /** Set only when the stake is a known installation (not a station) */
+  installation_id?: InstallationId
   stake: string
   stake_lower: string
   days_won: number
@@ -258,6 +263,20 @@ export interface StationsTable {
   updated_at: Timestamp | null
 }
 
+/** An installation: an orbital BGS asset without a market (migration 0009). */
+export interface InstallationsTable {
+  _id: Generated<InstallationId>
+  name: string
+  name_lower: string
+  system_id: SystemId
+  controlling_minor_faction_id: FactionId | null
+  controlling_minor_faction_updated_at: Timestamp | null
+  /** 'signal' and 'conflict': how the listener has seen it */
+  seen_in: Generated<string[]>
+  first_seen: Timestamp
+  last_seen: Timestamp
+}
+
 export interface StationHistoryTable {
   _id: Id
   station_id: StationId
@@ -328,6 +347,7 @@ export interface Database {
   faction_history: FactionHistoryTable
   stations: StationsTable
   station_history: StationHistoryTable
+  installations: InstallationsTable
   ticks: TicksTable
   configs: ConfigsTable
   users: UsersTable
@@ -345,6 +365,7 @@ export type FactionPresenceRow = Selectable<FactionPresenceTable>
 export type FactionHistoryRow = Selectable<FactionHistoryTable>
 export type StationRow = Selectable<StationsTable>
 export type StationHistoryRow = Selectable<StationHistoryTable>
+export type InstallationRow = Selectable<InstallationsTable>
 export type TickRow = Selectable<TicksTable>
 export type ConfigRow = Selectable<ConfigsTable>
 export type UserRow = Selectable<UsersTable>

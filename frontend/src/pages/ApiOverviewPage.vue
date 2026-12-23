@@ -93,6 +93,7 @@ const ENDPOINTS = [
   { title: 'Factions', path: '/api/ebgs/v6/factions?<params>' },
   { title: 'Systems', path: '/api/ebgs/v6/systems?<params>' },
   { title: 'Stations', path: '/api/ebgs/v6/stations?<params>' },
+  { title: 'Installations', path: '/api/ebgs/v6/installations?system=<system>' },
   { title: 'Ticks', path: '/api/ebgs/v6/ticks?<params>' },
   { title: 'Expansion targets', path: '/api/ebgs/v6/expansion-targets?system=<system>' },
   { title: 'PowerPlay Boom acquisitions', path: '/api/ebgs/v6/powerplay/boom-acquisitions?power=<power>' },
