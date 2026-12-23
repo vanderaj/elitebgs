@@ -177,22 +177,56 @@ describe('Spansh PowerPlay values', () => {
 
 describe('Spansh station records', () => {
   const { messages, skipped } = toDockMessages(record)
+  // Docked-like messages for stations; ApproachSettlement-like ones for settlements without a type
+  const docked = messages.flatMap((m) => ('StationType' in m.message ? [m.message] : []))
+  const settlements = messages.flatMap((m) => ('StationType' in m.message ? [] : [m.message]))
   function byName(name: string) {
-    const found = messages.find((m) => m.message.StationName === name)
+    const found = docked.find((m) => m.StationName === name)
     if (!found) throw new Error(`No station ${name}`)
-    return found.message
+    return found
   }
 
-  it('skip carriers, colonisation depots and stations without a type', () => {
+  it('skip carriers and colonisation depots', () => {
     expect(skipped).toEqual({
       'type Drake-Class Carrier': 8,
       'type Space Construction Depot': 3,
       'type Planetary Construction Depot': 2,
       'under construction': 1,
-      'no-type': 4,
     })
-    expect(messages).toHaveLength(18)
-    expect(messages.every((m) => m.message.event === 'Docked')).toBe(true)
+    expect(docked).toHaveLength(18)
+    expect(docked.every((m) => m.event === 'Docked')).toBe(true)
+  })
+
+  it('import surface settlements without a type as approach messages, with no type or distance', () => {
+    expect(settlements.map((m) => m.Name).sort()).toEqual([
+      'Dornier Sanctuary',
+      'Garden Horizons',
+      'Hasse Depot',
+      'Lerner Enterprise',
+    ])
+    const garden = settlements.find((m) => m.Name === 'Garden Horizons')
+    expect(garden).toMatchObject({
+      event: 'ApproachSettlement',
+      StationFaction: { Name: 'Explorers of Nabudis' },
+      StationGovernment: '$government_Democracy;',
+      StationEconomy: '$economy_Refinery;',
+    })
+    expect(garden).not.toHaveProperty('StationType')
+    expect(garden).not.toHaveProperty('DistFromStarLS')
+  })
+
+  it('skip colonisation sites listed by name, whatever their government', () => {
+    const forge = record.stations?.find((s) => s.name === 'Bhujerba Forge')
+    if (!forge) throw new Error('No station Bhujerba Forge')
+    const site = {
+      ...forge,
+      id: 9,
+      name: 'Planetary Construction Site: Bockarie Constructions',
+      government: 'Corporate',
+    }
+    const result = toDockMessages({ ...record, bodies: [], stations: [site] })
+    expect(result.messages).toEqual([])
+    expect(result.skipped).toEqual({ 'under construction': 1 })
   })
 
   it('turn economy percentages into journal proportions, keeping every economy', () => {
@@ -228,7 +262,7 @@ describe('Spansh station records', () => {
     if (withoutDistance) {
       expect(byName(withoutDistance.s.name).DistFromStarLS).toBe(withoutDistance.body.distanceToArrival)
     }
-    expect(messages.every((m) => m.message.DistFromStarLS > 0)).toBe(true)
+    expect(docked.every((m) => m.DistFromStarLS > 0)).toBe(true)
   })
 
   it('keep megaships only when a faction of the system owns them', () => {
@@ -256,9 +290,9 @@ describe('Spansh station records', () => {
       ],
     }
     const result = toDockMessages(withMegaships)
-    expect(result.messages.map((m) => [m.message.StationName, m.message.StationType])).toEqual([
-      ['Megaship 1', 'MegaShip'],
-    ])
+    expect(
+      result.messages.map((m) => ('StationType' in m.message ? [m.message.StationName, m.message.StationType] : [])),
+    ).toEqual([['Megaship 1', 'MegaShip']])
     expect(result.skipped).toEqual({ 'megaship not owned by a system faction': 3 })
   })
 })

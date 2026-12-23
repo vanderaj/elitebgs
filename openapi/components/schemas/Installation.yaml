@@ -1,0 +1,41 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: >-
+  An installation: an orbital asset you can't dock at, such as a
+  communications or research installation. Factions fight wars and elections
+  over installations as over stations.
+additionalProperties: false
+required: [_id, name, name_lower, system, system_lower, system_id, identified, seen_in, first_seen, last_seen]
+properties:
+  _id: { $ref: ./ObjectId.yaml }
+  name: { type: string, examples: [Phoenix Park] }
+  name_lower: { type: string }
+  system: { type: string }
+  system_lower: { type: string }
+  system_id: { $ref: ./ObjectId.yaml }
+  identified:
+    type: boolean
+    description: >-
+      Whether a signal scan has confirmed it is an installation. One only seen as
+      a conflict's stake could also be a station or settlement nobody has
+      visited yet.
+  seen_in:
+    type: array
+    description: >-
+      How Elite BGS has seen it: `signal` (a signal scan, EDDN's
+      `fsssignaldiscovered`) and `conflict` (a conflict's stake).
+    items: { type: string, enum: [signal, conflict] }
+  controlling_minor_faction:
+    type: string
+    description: >-
+      The owner, in lower case, as the latest conflict over it named it (the
+      side whose stake it is). Missing when unknown: signal scans don't name
+      the owner.
+  controlling_minor_faction_cased: { type: string }
+  controlling_minor_faction_id: { $ref: ./ObjectId.yaml }
+  controlling_minor_faction_updated_at:
+    $ref: ./DateTime.yaml
+    description: When the conflict that named the owner was reported.
+  first_seen: { $ref: ./DateTime.yaml }
+  last_seen: { $ref: ./DateTime.yaml }

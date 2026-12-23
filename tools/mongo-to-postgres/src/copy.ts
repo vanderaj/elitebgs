@@ -102,8 +102,8 @@ export interface CopyOptions {
 }
 
 const DATA_TABLES = [
-  'ticks', 'users', 'systems', 'factions', 'faction_presence', 'stations', 'system_history', 'faction_history',
-  'station_history',
+  'ticks', 'users', 'systems', 'factions', 'faction_presence', 'stations', 'installations', 'system_history',
+  'faction_history', 'station_history',
 ] as const // prettier-ignore
 
 /** Throw unless every data table is empty: the copy never merges into existing data. */

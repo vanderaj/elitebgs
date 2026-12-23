@@ -203,6 +203,49 @@ describe('GET /api/ebgs/v6/systems', () => {
   }
 })
 
+describe('GET /api/ebgs/v6/installations', () => {
+  const url = '/api/ebgs/v6/installations'
+  const installation = () => {
+    const first = ctx.fixtures.installations[0]
+    if (!first) throw new Error('The fixtures have no installations')
+    return first as { _id: string; name: string; system_id: string; controlling_minor_faction_id: string }
+  }
+  const cases = {
+    'no parameters': () => ({}),
+    'by name': () => ({ name: installation().name }),
+    'by id': () => ({ id: installation()._id }),
+    'by systemId': () => ({ systemId: installation().system_id }),
+    'by factionId': () => ({ factionId: installation().controlling_minor_faction_id }),
+    'no match': () => ({ name: 'No Such Installation' }),
+    'invalid id': () => ({ id: 'nope' }),
+  }
+  for (const [label, query] of Object.entries(cases)) {
+    it(label, async () => {
+      expect(await get(url, query())).toMatchSnapshot()
+    })
+  }
+
+  it('finds a system by name in any case, and gives each conflict owner', async () => {
+    const system = ctx.fixtures.systems.find((s) => s._id === installation().system_id)
+    const res = await get(url, { system: String(system?.name).toUpperCase() })
+    expect(res.status).toBe(200)
+    expect(res.body.total).toBeGreaterThan(0)
+    const docs = res.body.docs as { system_id: string; identified: boolean; controlling_minor_faction?: string }[]
+    expect(docs.every((d) => d.system_id === installation().system_id)).toBe(true)
+    // Learned from conflict stakes only, in the fixtures: owned, but not confirmed by a signal
+    expect(docs.every((d) => !d.identified && d.controlling_minor_faction !== undefined)).toBe(true)
+  })
+
+  it('leaves out an installation that turned out to be a station of its system', async () => {
+    // Kolmogorov City was a conflict stake in Kali before anyone docked there
+    const stake = ctx.fixtures.installations.find((i) => i.name_lower === 'kolmogorov city')
+    expect(stake).toBeDefined()
+    expect(ctx.fixtures.stations.some((s) => s.name_lower === 'kolmogorov city')).toBe(true)
+    const res = await get(url, { id: stake?._id })
+    expect(res.body.total).toBe(0)
+  })
+})
+
 describe('GET /api/ebgs/v6/stations', () => {
   const url = '/api/ebgs/v6/stations'
   const cases = {
@@ -509,6 +552,7 @@ describe('API docs', () => {
       'listBoomReinforcements',
       'listExpansionTargets',
       'listFactions',
+      'listInstallations',
       'listStations',
       'listSystems',
       'listTicks',

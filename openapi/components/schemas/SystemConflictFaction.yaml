@@ -10,6 +10,11 @@ properties:
   station_id:
     $ref: ./NullableObjectId.yaml
     description: The station at stake, when Elite BGS knows it.
+  installation_id:
+    $ref: ./ObjectId.yaml
+    description: >-
+      The installation at stake (see `/installations`), when the stake isn't a
+      known station. Missing otherwise.
   stake:
     type: string
     description: Name of the asset at stake, or an empty string.

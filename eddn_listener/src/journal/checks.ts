@@ -26,9 +26,11 @@ import {
   dockMessageSchema,
   headerSchema,
   jumpMessageSchema,
+  signalMessageSchema,
   type DockMessage,
   type JumpMessage,
   type MessageHeader,
+  type SignalMessage,
   type StationMessage,
 } from '../eddn/messages.ts'
 import { nonBGSFactions, nonBGSStationOwners } from '../non-bgs-factions.ts'
@@ -188,6 +190,19 @@ export async function checkApproachSettlement(
   }
   await checkSoftwareAndTimestamp(message.timestamp, header.data, options)
   return message
+}
+
+/** Check an FSSSignalDiscovered message (the software and timestamp checks too). */
+export async function checkSignalMessage(
+  raw: unknown,
+  rawHeader: unknown,
+  options: CheckOptions,
+): Promise<SignalMessage> {
+  const parsed = signalMessageSchema.safeParse(raw)
+  const header = headerSchema.safeParse(rawHeader)
+  if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')
+  await checkSoftwareAndTimestamp(parsed.data.timestamp, header.data, options)
+  return parsed.data
 }
 
 /**

@@ -107,7 +107,23 @@ export const FIELDS = {
   conflictType: field('Type', 'War, civil war or election.', { guide: 'conflicts' }),
   conflictStatus: field('Status', 'Pending, active or ended.', { guide: 'conflicts' }),
   opponent: field('Opponent', 'The faction on the other side.', { guide: 'conflicts' }),
-  stake: field('At stake', 'The station or settlement the winner gains from the loser.', { guide: 'conflicts' }),
+  stake: field('At stake', 'The station, settlement or installation the winner gains from the loser.', {
+    guide: 'conflicts',
+  }),
+  installation: field('Installation', 'An orbital asset you can’t dock at, which factions fight over like stations.', {
+    guide: 'installations',
+  }),
+  installationKind: field(
+    'Identified',
+    'Whether a signal scan has confirmed it is an installation. One only named as a conflict’s stake could also be a station nobody has visited yet.',
+    { guide: 'installations' },
+  ),
+  owner: field(
+    'Owner',
+    'The faction that owns it, as the latest conflict over it showed. Unknown until a conflict names it: signal scans don’t say.',
+    { guide: 'installations' },
+  ),
+  lastSeen: field('Last seen', 'When a player’s scan or a conflict last reported it.', { guide: 'installations' }),
   daysWon: field(
     'Days won',
     'Days won so far. The first faction to win four days wins; otherwise the one with more days after seven, and an equal count is a draw.',

@@ -72,6 +72,7 @@ Details of these issues are deliberately left out.
 - Faction, system and station names and ids are unique, so messages arriving at the same time can't create duplicates ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
 - Systems store their current PowerPlay values: controlling power, powers present, PowerPlay state, control progress, reinforcement, undermining and acquisition progress. They change once a week (Thursday 07:00 UTC), so only the latest values are kept, with no history ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
 - A user's PowerPlay pledge is stored with their account ([#77](https://github.com/vanderaj/elitebgs/pull/77)).
+- Installations (orbital installations such as listening posts and relay stations) have a table of their own. They can be the stake in a war or election, and nothing else records them. Conflict sides link the installation at stake when it is known ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
 
 ### API
 
@@ -90,6 +91,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Systems carry a `powerplay` object with their PowerPlay values and when they were reported ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
 - `/powerplay/boom-acquisitions` and `/powerplay/boom-reinforcements` list, for a power, the systems in a Boom it could acquire (unoccupied, within 20 ly of one of its Fortified systems or 30 ly of a Stronghold) or should reinforce (Exploited first, then Fortified, then Stronghold) ([#77](https://github.com/vanderaj/elitebgs/pull/77)).
 - The `eddbId` parameter is removed ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
+- `/installations` lists the installations in a system or owned by a faction, and conflict sides carry an `installation_id` when the stake is a known installation ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
 
 ### Website (frontend)
 
@@ -133,6 +135,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - A system's factions table shows each faction's government and allegiance, and its filter matches them (upstream #65, [#55](https://github.com/vanderaj/elitebgs/pull/55)).
 - A search overtaken by a newer one, or by leaving the page, is cancelled rather than left running; the account page's add box no longer shows an old search's results after it is cleared. The code uses Vue 3.5's props destructuring, function declarations and stricter lint rules ([#57](https://github.com/vanderaj/elitebgs/pull/57)).
 - Route names and params are checked when the site is built (typed routes from Vue Router 5) ([#58](https://github.com/vanderaj/elitebgs/pull/58)).
+- A system's page lists its stations and installations, each with its owner, and a conflict's stake says when it is an installation ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend
@@ -169,6 +172,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - PowerPlay values are read from FSDJump, Location and CarrierJump messages (an unusable value is dropped, not the message), and cleared when a system is outside PowerPlay. `npm run import:spansh -- --powerplay-only` fills them in from a Spansh dump without touching anything else ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
 - Rejection counts say why: jumps into systems with no factions, nearly all of the old `invalid-message` count, are counted as `unpopulated`, and fleet carriers that give no distance from the star as `fleet-carrier`. A system message with an empty allegiance, which some new colonies send, is no longer rejected: it takes the controlling faction's allegiance ([#80](https://github.com/vanderaj/elitebgs/pull/80)).
 - Megaships owned by a faction of their own system, such as Dove Enigma, Dionysus and the Colonia bridge ships, are now stored as stations: they don't move and count as BGS assets. Stronghold carriers, detention and rescue ships and The Gnosis are still turned away, from EDDN and from the Spansh import ([#81](https://github.com/vanderaj/elitebgs/pull/81)).
+- Installations are recorded from FSS signal scans (EDDN's `fsssignaldiscovered` schema) and from conflict stakes, which also give their owner. The Spansh import now brings in the surface settlements Spansh lists without a type (most Odyssey settlements), and skips construction sites listed by name. A site moved from MongoDB is brought up to date with a Spansh import after the copy ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
 
 ### tick_listener
 

@@ -4,11 +4,20 @@ A new Elite BGS database starts empty. EDDN only reports systems and stations th
 
 ## What you get
 
-- Every populated system (about 160,000) with its factions, influence and states, and every BGS station (starports, outposts, planetary ports, settlements, and megaships owned by a faction of their system, such as Dove Enigma).
+- Every populated system (about 160,000) with its factions, influence and states, and every BGS station: starports, outposts, planetary ports, settlements, and megaships owned by a faction of their system, such as Dove Enigma. Spansh lists most Odyssey surface settlements without a type. They are imported as an approach message would record them, with no type or distance from the star, until someone docks there.
 - One history entry per system, faction presence and station, marked `updated_by: "Spansh"` and dated from Spansh's own timestamps, so charts start from the dump date.
 - Tick history comes separately: `tick_listener` loads every tick since 2018 when it first connects.
 
-Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fills them in as players visit), history before the dump, fleet carriers, other megaships (stronghold carriers, detention and rescue ships, The Gnosis, and prison megaship systems, which have no BGS) and colonisation construction sites. Details are in [docs/design/spansh-import.md](../design/spansh-import.md).
+Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fills them in as players visit), installations (see below), history before the dump, fleet carriers, other megaships (stronghold carriers, detention and rescue ships, The Gnosis, and prison megaship systems, which have no BGS) and colonisation construction sites. Details are in [docs/design/spansh-import.md](../design/spansh-import.md).
+
+### Installations
+
+Installations (listening posts, relay stations and the other orbital installations without docking) aren't in any Spansh dump. Spansh's typeless body stations are surface settlements, not installations. The EDDN listener records them as players fly:
+
+- from **FSS signal scans** (EDDN's `fsssignaldiscovered` schema), which name every installation in the system. Signals come in a few at a time as they come into range, so a system fills in over several visits;
+- from **conflicts**, whose stakes name an installation and the faction that owns it. An installation seen only as a stake is listed as not identified, since the stake could also be a settlement Elite BGS doesn't know yet.
+
+Neither source gives an installation's owner except a conflict, so most installations show no owner until a war or election is fought over them. A freshly seeded database has none; expect thousands within a few days of EDDN traffic.
 
 ## Steps
 
@@ -71,6 +80,10 @@ wait
 ```
 
 It updates only the PowerPlay columns of systems already in the database, and only where the dump's PowerPlay timestamp is newer than what is stored. It writes no history. With the December 2026 dump it took about 9 minutes with 4 shards and filled in about 157,000 systems. PowerPlay changes every Thursday at 07:00 UTC, so use a dump taken since the last cycle.
+
+## Adding settlements to a database seeded earlier
+
+A database seeded before settlements without a type were imported (application version 9.0.0 development builds before [#82](https://github.com/vanderaj/elitebgs/pull/82)) lacks about 110,000 surface settlements that no player has visited since. Run the import again, with both passes, as in steps 4 and 5. Systems and stations already stored are skipped, since the dump isn't newer than they are, so only the missing settlements are written.
 
 ## Existing databases
 

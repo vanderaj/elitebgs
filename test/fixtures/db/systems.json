@@ -374,6 +374,7 @@
      "faction_id": "6b26f233864ee4e985ee267f",
      "name_lower": "pioneers and explorers",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2819",
      "stake_lower": "deshpande mining station"
     },
     "faction2": {
@@ -383,6 +384,7 @@
      "faction_id": "6b26f233864ee4e985ee267e",
      "name_lower": "luchtaine forge",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2818",
      "stake_lower": "colley drilling hub"
     }
    }
@@ -534,6 +536,7 @@
      "faction_id": "6b26f234864ee4e985ee268b",
      "name_lower": "89 leonis republic party",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2827",
      "stake_lower": "gibson prospect"
     },
     "faction2": {
@@ -556,6 +559,7 @@
      "faction_id": "6b26f234864ee4e985ee268a",
      "name_lower": "wolf 397 independents",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2826",
      "stake_lower": "asire legacy"
     },
     "faction2": {
@@ -849,6 +853,7 @@
      "faction_id": "6b26f234864ee4e985ee26a5",
      "name_lower": "arque commodities",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2801",
      "stake_lower": "nightingale astrophysics lab"
     },
     "faction2": {
@@ -858,6 +863,7 @@
      "faction_id": "6b26f234864ee4e985ee26a9",
      "name_lower": "arque blue posse",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2802",
      "stake_lower": "rosewell hydroponics holding"
     }
    },
@@ -871,6 +877,7 @@
      "faction_id": "6b26f234864ee4e985ee26a6",
      "name_lower": "uniting arque",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2800",
      "stake_lower": "fujimoto extraction hub"
     },
     "faction2": {
@@ -902,6 +909,7 @@
      "faction_id": "6b26f234864ee4e985ee26a8",
      "name_lower": "the silverbacks",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2803",
      "stake_lower": "zoungrana prospecting"
     }
    }
@@ -984,6 +992,7 @@
      "faction_id": "6b26f234864ee4e985ee26ae",
      "name_lower": "nut services",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee281e",
      "stake_lower": "serre platform"
     },
     "faction2": {
@@ -993,6 +1002,7 @@
      "faction_id": "6b26f234864ee4e985ee26af",
      "name_lower": "green party of nut",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee281f",
      "stake_lower": "shavyrin station"
     }
    }
@@ -1234,6 +1244,7 @@
      "faction_id": "6b26f234864ee4e985ee26c5",
      "name_lower": "revolutionary party of diaguandri",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee280b",
      "stake_lower": "emeagwali's rest"
     }
    }
@@ -1320,6 +1331,7 @@
      "faction_id": "6b26f235864ee4e985ee26cf",
      "name_lower": "workers of wolf 629 alliance",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2828",
      "stake_lower": "grunsfeld plant"
     },
     "faction2": {
@@ -1415,6 +1427,7 @@
      "faction_id": "6b26f235864ee4e985ee26d3",
      "name_lower": "blue netcoms ltd",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2814",
      "stake_lower": "hoffman station"
     },
     "faction2": {
@@ -1437,6 +1450,7 @@
      "faction_id": "6b26f235864ee4e985ee26d7",
      "name_lower": "kali purple organisation",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2813",
      "stake_lower": "golden loch health club"
     },
     "faction2": {
@@ -1532,6 +1546,7 @@
      "faction_id": "6b26f235864ee4e985ee26dd",
      "name_lower": "new muang defence force",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee281d",
      "stake_lower": "morgan terminal"
     },
     "faction2": {
@@ -1541,6 +1556,7 @@
      "faction_id": "6b26f235864ee4e985ee26db",
      "name_lower": "amsitia holdings",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee281c",
      "stake_lower": "hyakutake settlement"
     }
    },
@@ -1554,6 +1570,7 @@
      "faction_id": "6b26f235864ee4e985ee26da",
      "name_lower": "muang blue creative corporation",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee281b",
      "stake_lower": "fuentes horticultural collection"
     },
     "faction2": {
@@ -1974,6 +1991,7 @@
      "faction_id": "6b26f236864ee4e985ee2700",
      "name_lower": "independent deciat green party",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2809",
      "stake_lower": "carson hub"
     },
     "faction2": {
@@ -1983,6 +2001,7 @@
      "faction_id": "6b26f236864ee4e985ee2703",
      "name_lower": "windri & co",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2808",
      "stake_lower": "alonso cultivation estate"
     }
    },
@@ -2005,6 +2024,7 @@
      "faction_id": "6b26f236864ee4e985ee2701",
      "name_lower": "deciat corp.",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee280a",
      "stake_lower": "gibbs military complex"
     }
    }
@@ -2091,6 +2111,7 @@
      "faction_id": "6b26f236864ee4e985ee270a",
      "name_lower": "eurybia empire consulate",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee280f",
      "stake_lower": "sahni defence hub"
     },
     "faction2": {
@@ -2260,6 +2281,7 @@
      "faction_id": "6b26f237864ee4e985ee2722",
      "name_lower": "hip 22006 guardians of tradition",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2811",
      "stake_lower": "gluschenko astrophysics forum"
     },
     "faction2": {
@@ -2282,6 +2304,7 @@
      "faction_id": "6b26f237864ee4e985ee2723",
      "name_lower": "hip 22006 transport network",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2812",
      "stake_lower": "jawara dredging enterprise"
     },
     "faction2": {
@@ -2291,6 +2314,7 @@
      "faction_id": "6b26f237864ee4e985ee271f",
      "name_lower": "imperial concilium",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2810",
      "stake_lower": "anvil beacon"
     }
    }
@@ -2493,6 +2517,7 @@
      "faction_id": "6b26f238864ee4e985ee2737",
      "name_lower": "legacy corp",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2829",
      "stake_lower": "almeida mining exploration"
     }
    },
@@ -2506,6 +2531,7 @@
      "faction_id": "6b26f238864ee4e985ee2734",
      "name_lower": "traditional wyrd justice party",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee282a",
      "stake_lower": "flewitt industrial workshop"
     },
     "faction2": {
@@ -2515,6 +2541,7 @@
      "faction_id": "6b26f238864ee4e985ee2736",
      "name_lower": "wyrd jet power industries",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee282b",
      "stake_lower": "shepherd engineering hub"
     }
    }
@@ -2597,6 +2624,7 @@
      "faction_id": "6b26f23a864ee4e985ee2740",
      "name_lower": "shou xing labour",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2822",
      "stake_lower": "kryyst leisure district"
     },
     "faction2": {
@@ -2606,6 +2634,7 @@
      "faction_id": "6b26f23a864ee4e985ee273d",
      "name_lower": "shou xing law party",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2820",
      "stake_lower": "card holdings"
     }
    },
@@ -2619,6 +2648,7 @@
      "faction_id": "6b26f23a864ee4e985ee2741",
      "name_lower": "brotherhood of shou xing",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2823",
      "stake_lower": "nakagawa mineralogic reserve"
     },
     "faction2": {
@@ -2628,6 +2658,7 @@
      "faction_id": "6b26f23a864ee4e985ee273f",
      "name_lower": "shou xing creative group",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2821",
      "stake_lower": "kim mining site"
     }
    }
@@ -2779,6 +2810,7 @@
      "faction_id": "6b26f23a864ee4e985ee274e",
      "name_lower": "independent wolf 1060 future",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2825",
      "stake_lower": "uniyal's venture"
     },
     "faction2": {
@@ -2801,6 +2833,7 @@
      "faction_id": "6b26f23a864ee4e985ee274f",
      "name_lower": "wolf 1060 co",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2824",
      "stake_lower": "hitchen engineering silo"
     },
     "faction2": {
@@ -2897,6 +2930,7 @@
      "faction_id": "6b26f23b864ee4e985ee275c",
      "name_lower": "independent hip 29241 green party",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee281a",
      "stake_lower": "weber dock"
     },
     "faction2": {
@@ -2983,6 +3017,7 @@
      "faction_id": "6b26f23c864ee4e985ee2764",
      "name_lower": "steel wolves aegis tactical",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2806",
      "stake_lower": "adelman camp"
     },
     "faction2": {
@@ -2992,6 +3027,7 @@
      "faction_id": "6b26f23c864ee4e985ee2766",
      "name_lower": "praetorian alliance",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2807",
      "stake_lower": "bisson reach"
     }
    }
@@ -3140,6 +3176,7 @@
      "faction_id": "6b26f23d864ee4e985ee2770",
      "name_lower": "epsilon hydri coordinated",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee280e",
      "stake_lower": "torrens interstellar trading outpost"
     }
    },
@@ -3153,6 +3190,7 @@
      "faction_id": "6b26f23d864ee4e985ee2772",
      "name_lower": "nobles of epsilon hydri",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee280d",
      "stake_lower": "kryyst analysis lab"
     },
     "faction2": {
@@ -3162,6 +3200,7 @@
      "faction_id": "6b26f23d864ee4e985ee2771",
      "name_lower": "corvos",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee280c",
      "stake_lower": "jordan legacy"
     }
    }
@@ -3330,6 +3369,7 @@
      "faction_id": "6b26f23d864ee4e985ee277b",
      "name_lower": "beta-1 tucanae empire consulate",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2805",
      "stake_lower": "rocklynne camp"
     },
     "faction2": {
@@ -3339,6 +3379,7 @@
      "faction_id": "6b26f23d864ee4e985ee277e",
      "name_lower": "beta-1 tucanae power network",
      "station_id": null,
+     "installation_id": "6b26f23e864ee4e985ee2804",
      "stake_lower": "humphreys oasis"
     }
    }

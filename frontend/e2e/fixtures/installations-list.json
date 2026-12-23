@@ -1,0 +1,41 @@
+{
+  "docs": [
+    {
+      "_id": "6b2b27940000000000030001",
+      "name": "Phoenix Park",
+      "name_lower": "phoenix park",
+      "system": "Carcosa",
+      "system_lower": "carcosa",
+      "system_id": "6b270317864ee4e985ee3ba6",
+      "seen_in": ["signal"],
+      "first_seen": "2026-12-22T10:00:00.000Z",
+      "last_seen": "2026-12-23T01:00:00.000Z",
+      "identified": true
+    },
+    {
+      "_id": "6b2b27940000000000030002",
+      "name": "Empyrean Transmittal Hub",
+      "name_lower": "empyrean transmittal hub",
+      "system": "Carcosa",
+      "system_lower": "carcosa",
+      "system_id": "6b270317864ee4e985ee3ba6",
+      "seen_in": ["conflict"],
+      "controlling_minor_faction": "ukraine colonist alliance",
+      "controlling_minor_faction_cased": "Ukraine Colonist Alliance",
+      "controlling_minor_faction_id": "6b2701f1864ee4e985ee358c",
+      "controlling_minor_faction_updated_at": "2026-12-22T12:00:00.000Z",
+      "first_seen": "2026-12-22T12:00:00.000Z",
+      "last_seen": "2026-12-22T12:00:00.000Z",
+      "identified": false
+    }
+  ],
+  "total": 2,
+  "limit": 10,
+  "page": 1,
+  "pages": 1,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": false,
+  "prevPage": null,
+  "nextPage": null
+}

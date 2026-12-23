@@ -48,7 +48,7 @@ export const GLOSSARY = {
   ),
   conflicts: term(
     'Conflicts',
-    'Factions fight over a system’s assets in conflicts. A conflict starts when one faction’s influence crosses another’s and at least one of them owns an asset (a station or settlement); only factions above about 7% influence can go into conflict. The two factions’ influence is then locked until the conflict ends. A faction that doesn’t control the system and passes 60% starts a coup against the controlling faction.',
+    'Factions fight over a system’s assets in conflicts. A conflict starts when one faction’s influence crosses another’s and at least one of them owns an asset (a station, settlement or installation); only factions above about 7% influence can go into conflict. The two factions’ influence is then locked until the conflict ends. A faction that doesn’t control the system and passes 60% starts a coup against the controlling faction.',
     'Factions with the same ethos, such as two corporate factions, hold an election, won by peaceful work: missions, trade and exploration data. Other pairs go to war, won by combat, and Criminal factions always go to war. A civil war is a war between factions that share a home system, and works the same way.',
     'A conflict lasts four to seven days. At each tick one side, or neither, wins the day. The first to win four days wins the conflict; otherwise the side with more days after the seventh wins, and an equal count is a draw. The winner takes the asset at stake from the loser, with about 1.5% of its influence; in a draw both keep their assets. If the controlling faction loses its main asset, it loses control of the system. After a war, each Odyssey settlement goes to the faction that fought most there, whoever won. A day’s cool-down follows before the two can fight again.',
   ),
@@ -76,6 +76,11 @@ export const GLOSSARY = {
   stations: term(
     'Stations',
     'Starports, outposts, planetary ports and settlements, with their type, owner, economy and services. A settlement can be seen as a commander approaches it, before anyone docks there: its type and distance from the star are then not known yet, and fill in once someone docks.',
+  ),
+  installations: term(
+    'Installations',
+    'Orbital assets you can’t dock at, such as communications, research and military installations, and those colonies build. Factions fight wars and elections over them like stations, so a faction whose only asset in a system is an installation can still go into conflict there. They are easy to forget for that reason.',
+    'Elite BGS learns installations two ways. A commander’s signal scan names the installations in range, which confirms them, but not their owner. A conflict’s stake names the asset each side holds: a stake that isn’t a known station is listed as an installation owned by that side, marked as not identified until a scan confirms it, since it could be a station nobody has docked at yet. Owners change only through conflicts.',
   ),
   updates: term(
     'Last updated',

@@ -44,6 +44,22 @@ function withoutPowerplay(row: Record<string, unknown>): Record<string, unknown>
   return Object.fromEntries(Object.entries(row).filter(([key]) => !POWERPLAY_COLUMNS.has(key)))
 }
 
+/** A row whose conflicts (and their sides) leave out installation_id. */
+function withoutInstallationLinks(row: Record<string, unknown>): Record<string, unknown> {
+  const strip = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(strip)
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(
+        Object.entries(value)
+          .filter(([key]) => key !== 'installation_id')
+          .map(([key, inner]) => [key, strip(inner)]),
+      )
+    }
+    return value
+  }
+  return Array.isArray(row.conflicts) ? { ...row, conflicts: strip(row.conflicts) } : row
+}
+
 describe('copying the old MongoDB fixtures', () => {
   it('reproduces the committed table fixtures, ids included', async () => {
     const { rows, report } = await copyFixtures()
@@ -56,6 +72,11 @@ describe('copying the old MongoDB fixtures', () => {
     const megaships = new Set(expected.stations.filter((s) => s.type === 'megaship').map((s) => s._id))
     expected.stations = expected.stations.filter((s) => !megaships.has(s._id))
     expected.station_history = expected.station_history.filter((h) => !megaships.has(h.station_id))
+    // Nor installations, or the links conflicts have to them (migration 0009)
+    expected.installations = []
+    for (const table of ['systems', 'system_history', 'faction_presence', 'faction_history'] as const) {
+      expected[table] = expected[table].map(withoutInstallationLinks)
+    }
     for (const table of Object.keys(expected) as (keyof typeof expected)[]) {
       expect(rows[table], table).toEqual(expected[table])
     }

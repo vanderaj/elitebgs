@@ -189,6 +189,7 @@ exports[`GET /api/ebgs/v6/factions > by activeState 1`] = `
             "conflicts": [
               {
                 "days_won": 3,
+                "installation_id": "6b26f23e864ee4e985ee2827",
                 "opponent_faction_id": "6b26f234864ee4e985ee268e",
                 "opponent_name": "Wolf 397 Dominion",
                 "opponent_name_lower": "wolf 397 dominion",
@@ -1463,6 +1464,7 @@ exports[`GET /api/ebgs/v6/factions > by recoveringState 1`] = `
             "conflicts": [
               {
                 "days_won": 1,
+                "installation_id": "6b26f23e864ee4e985ee2819",
                 "opponent_faction_id": "6b26f233864ee4e985ee267e",
                 "opponent_name": "Luchtaine Forge",
                 "opponent_name_lower": "luchtaine forge",
@@ -1510,6 +1512,7 @@ exports[`GET /api/ebgs/v6/factions > by recoveringState 1`] = `
             "conflicts": [
               {
                 "days_won": 3,
+                "installation_id": "6b26f23e864ee4e985ee2827",
                 "opponent_faction_id": "6b26f234864ee4e985ee268e",
                 "opponent_name": "Wolf 397 Dominion",
                 "opponent_name_lower": "wolf 397 dominion",
@@ -1560,6 +1563,7 @@ exports[`GET /api/ebgs/v6/factions > by recoveringState 1`] = `
             "conflicts": [
               {
                 "days_won": 1,
+                "installation_id": "6b26f23e864ee4e985ee2801",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a9",
                 "opponent_name": "Arque Blue Posse",
                 "opponent_name_lower": "arque blue posse",
@@ -1685,6 +1689,7 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
             "conflicts": [
               {
                 "days_won": 1,
+                "installation_id": "6b26f23e864ee4e985ee2801",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a9",
                 "opponent_name": "Arque Blue Posse",
                 "opponent_name_lower": "arque blue posse",
@@ -1729,6 +1734,7 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
             "conflicts": [
               {
                 "days_won": 0,
+                "installation_id": "6b26f23e864ee4e985ee2800",
                 "opponent_faction_id": "6b26f234864ee4e985ee26aa",
                 "opponent_name": "Federal Reclamation Co",
                 "opponent_name_lower": "federal reclamation co",
@@ -1843,6 +1849,7 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
             "conflicts": [
               {
                 "days_won": 4,
+                "installation_id": "6b26f23e864ee4e985ee2803",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a7",
                 "opponent_name": "The Dark Wheel",
                 "opponent_name_lower": "the dark wheel",
@@ -1894,6 +1901,7 @@ exports[`GET /api/ebgs/v6/factions > by system 1`] = `
             "conflicts": [
               {
                 "days_won": 3,
+                "installation_id": "6b26f23e864ee4e985ee2802",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a5",
                 "opponent_name": "Arque Commodities",
                 "opponent_name_lower": "arque commodities",
@@ -2048,6 +2056,7 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
             "conflicts": [
               {
                 "days_won": 1,
+                "installation_id": "6b26f23e864ee4e985ee2801",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a9",
                 "opponent_name": "Arque Blue Posse",
                 "opponent_name_lower": "arque blue posse",
@@ -2092,6 +2101,7 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
             "conflicts": [
               {
                 "days_won": 0,
+                "installation_id": "6b26f23e864ee4e985ee2800",
                 "opponent_faction_id": "6b26f234864ee4e985ee26aa",
                 "opponent_name": "Federal Reclamation Co",
                 "opponent_name_lower": "federal reclamation co",
@@ -2206,6 +2216,7 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
             "conflicts": [
               {
                 "days_won": 4,
+                "installation_id": "6b26f23e864ee4e985ee2803",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a7",
                 "opponent_name": "The Dark Wheel",
                 "opponent_name_lower": "the dark wheel",
@@ -2257,6 +2268,7 @@ exports[`GET /api/ebgs/v6/factions > by systemId 1`] = `
             "conflicts": [
               {
                 "days_won": 3,
+                "installation_id": "6b26f23e864ee4e985ee2802",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a5",
                 "opponent_name": "Arque Commodities",
                 "opponent_name_lower": "arque commodities",
@@ -2603,6 +2615,7 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "conflicts": [
               {
                 "days_won": 1,
+                "installation_id": "6b26f23e864ee4e985ee2801",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a9",
                 "opponent_name": "Arque Blue Posse",
                 "opponent_name_lower": "arque blue posse",
@@ -2647,6 +2660,7 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "conflicts": [
               {
                 "days_won": 1,
+                "installation_id": "6b26f23e864ee4e985ee2801",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a9",
                 "opponent_name": "Arque Blue Posse",
                 "opponent_name_lower": "arque blue posse",
@@ -2691,6 +2705,7 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "conflicts": [
               {
                 "days_won": 0,
+                "installation_id": "6b26f23e864ee4e985ee2800",
                 "opponent_faction_id": "6b26f234864ee4e985ee26aa",
                 "opponent_name": "Federal Reclamation Co",
                 "opponent_name_lower": "federal reclamation co",
@@ -2724,6 +2739,7 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "conflicts": [
               {
                 "days_won": 0,
+                "installation_id": "6b26f23e864ee4e985ee2800",
                 "opponent_faction_id": "6b26f234864ee4e985ee26aa",
                 "opponent_name": "Federal Reclamation Co",
                 "opponent_name_lower": "federal reclamation co",
@@ -2881,6 +2897,7 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "conflicts": [
               {
                 "days_won": 4,
+                "installation_id": "6b26f23e864ee4e985ee2803",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a7",
                 "opponent_name": "The Dark Wheel",
                 "opponent_name_lower": "the dark wheel",
@@ -2923,6 +2940,7 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "conflicts": [
               {
                 "days_won": 4,
+                "installation_id": "6b26f23e864ee4e985ee2803",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a7",
                 "opponent_name": "The Dark Wheel",
                 "opponent_name_lower": "the dark wheel",
@@ -2974,6 +2992,7 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "conflicts": [
               {
                 "days_won": 3,
+                "installation_id": "6b26f23e864ee4e985ee2802",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a5",
                 "opponent_name": "Arque Commodities",
                 "opponent_name_lower": "arque commodities",
@@ -3010,6 +3029,7 @@ exports[`GET /api/ebgs/v6/factions > history for one system only 1`] = `
             "conflicts": [
               {
                 "days_won": 3,
+                "installation_id": "6b26f23e864ee4e985ee2802",
                 "opponent_faction_id": "6b26f234864ee4e985ee26a5",
                 "opponent_name": "Arque Commodities",
                 "opponent_name_lower": "arque commodities",
@@ -4140,6 +4160,7 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
             "conflicts": [
               {
                 "days_won": 2,
+                "installation_id": "6b26f23e864ee4e985ee2818",
                 "opponent_faction_id": "6b26f233864ee4e985ee267f",
                 "opponent_name": "Pioneers and eXplorers",
                 "opponent_name_lower": "pioneers and explorers",
@@ -4179,6 +4200,7 @@ exports[`GET /api/ebgs/v6/factions > page 2 1`] = `
             "conflicts": [
               {
                 "days_won": 1,
+                "installation_id": "6b26f23e864ee4e985ee2819",
                 "opponent_faction_id": "6b26f233864ee4e985ee267e",
                 "opponent_name": "Luchtaine Forge",
                 "opponent_name_lower": "luchtaine forge",
@@ -4336,6 +4358,7 @@ exports[`GET /api/ebgs/v6/factions > state and influence in the same system 1`] 
             "conflicts": [
               {
                 "days_won": 3,
+                "installation_id": "6b26f23e864ee4e985ee2827",
                 "opponent_faction_id": "6b26f234864ee4e985ee268e",
                 "opponent_name": "Wolf 397 Dominion",
                 "opponent_name_lower": "wolf 397 dominion",
@@ -4536,6 +4559,7 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
                   "faction1": {
                     "days_won": 1,
                     "faction_id": "6b26f234864ee4e985ee26a5",
+                    "installation_id": "6b26f23e864ee4e985ee2801",
                     "name": "Arque Commodities",
                     "name_lower": "arque commodities",
                     "stake": "Nightingale Astrophysics Lab",
@@ -4545,6 +4569,7 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
                   "faction2": {
                     "days_won": 3,
                     "faction_id": "6b26f234864ee4e985ee26a9",
+                    "installation_id": "6b26f23e864ee4e985ee2802",
                     "name": "Arque Blue Posse",
                     "name_lower": "arque blue posse",
                     "stake": "Rosewell Hydroponics Holding",
@@ -4558,6 +4583,7 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
                   "faction1": {
                     "days_won": 0,
                     "faction_id": "6b26f234864ee4e985ee26a6",
+                    "installation_id": "6b26f23e864ee4e985ee2800",
                     "name": "Uniting Arque",
                     "name_lower": "uniting arque",
                     "stake": "Fujimoto Extraction Hub",
@@ -4589,6 +4615,7 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
                   "faction2": {
                     "days_won": 4,
                     "faction_id": "6b26f234864ee4e985ee26a8",
+                    "installation_id": "6b26f23e864ee4e985ee2803",
                     "name": "The Silverbacks",
                     "name_lower": "the silverbacks",
                     "stake": "Zoungrana Prospecting",
@@ -4766,6 +4793,7 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
                   "faction1": {
                     "days_won": 0,
                     "faction_id": "6b26f235864ee4e985ee26cf",
+                    "installation_id": "6b26f23e864ee4e985ee2828",
                     "name": "Workers of Wolf 629 Alliance",
                     "name_lower": "workers of wolf 629 alliance",
                     "stake": "Grunsfeld Plant",
@@ -4881,6 +4909,246 @@ exports[`GET /api/ebgs/v6/factions > systemDetails 1`] = `
     "total": 1,
   },
   "status": 200,
+}
+`;
+
+exports[`GET /api/ebgs/v6/installations > by factionId 1`] = `
+{
+  "body": {
+    "docs": [
+      {
+        "_id": "6b26f23e864ee4e985ee2800",
+        "controlling_minor_faction": "uniting arque",
+        "controlling_minor_faction_cased": "Uniting Arque",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee26a6",
+        "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+        "first_seen": "2026-12-19T20:35:26.000Z",
+        "identified": false,
+        "last_seen": "2026-12-19T20:57:53.000Z",
+        "name": "Fujimoto Extraction Hub",
+        "name_lower": "fujimoto extraction hub",
+        "seen_in": [
+          "conflict",
+        ],
+        "system": "Arque",
+        "system_id": "6b26f234864ee4e985ee26a4",
+        "system_lower": "arque",
+      },
+    ],
+    "hasNextPage": false,
+    "hasPrevPage": false,
+    "limit": 10,
+    "nextPage": null,
+    "page": 1,
+    "pages": 1,
+    "pagingCounter": 1,
+    "prevPage": null,
+    "total": 1,
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ebgs/v6/installations > by id 1`] = `
+{
+  "body": {
+    "docs": [
+      {
+        "_id": "6b26f23e864ee4e985ee2800",
+        "controlling_minor_faction": "uniting arque",
+        "controlling_minor_faction_cased": "Uniting Arque",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee26a6",
+        "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+        "first_seen": "2026-12-19T20:35:26.000Z",
+        "identified": false,
+        "last_seen": "2026-12-19T20:57:53.000Z",
+        "name": "Fujimoto Extraction Hub",
+        "name_lower": "fujimoto extraction hub",
+        "seen_in": [
+          "conflict",
+        ],
+        "system": "Arque",
+        "system_id": "6b26f234864ee4e985ee26a4",
+        "system_lower": "arque",
+      },
+    ],
+    "hasNextPage": false,
+    "hasPrevPage": false,
+    "limit": 10,
+    "nextPage": null,
+    "page": 1,
+    "pages": 1,
+    "pagingCounter": 1,
+    "prevPage": null,
+    "total": 1,
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ebgs/v6/installations > by name 1`] = `
+{
+  "body": {
+    "docs": [
+      {
+        "_id": "6b26f23e864ee4e985ee2800",
+        "controlling_minor_faction": "uniting arque",
+        "controlling_minor_faction_cased": "Uniting Arque",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee26a6",
+        "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+        "first_seen": "2026-12-19T20:35:26.000Z",
+        "identified": false,
+        "last_seen": "2026-12-19T20:57:53.000Z",
+        "name": "Fujimoto Extraction Hub",
+        "name_lower": "fujimoto extraction hub",
+        "seen_in": [
+          "conflict",
+        ],
+        "system": "Arque",
+        "system_id": "6b26f234864ee4e985ee26a4",
+        "system_lower": "arque",
+      },
+    ],
+    "hasNextPage": false,
+    "hasPrevPage": false,
+    "limit": 10,
+    "nextPage": null,
+    "page": 1,
+    "pages": 1,
+    "pagingCounter": 1,
+    "prevPage": null,
+    "total": 1,
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ebgs/v6/installations > by systemId 1`] = `
+{
+  "body": {
+    "docs": [
+      {
+        "_id": "6b26f23e864ee4e985ee2800",
+        "controlling_minor_faction": "uniting arque",
+        "controlling_minor_faction_cased": "Uniting Arque",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee26a6",
+        "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+        "first_seen": "2026-12-19T20:35:26.000Z",
+        "identified": false,
+        "last_seen": "2026-12-19T20:57:53.000Z",
+        "name": "Fujimoto Extraction Hub",
+        "name_lower": "fujimoto extraction hub",
+        "seen_in": [
+          "conflict",
+        ],
+        "system": "Arque",
+        "system_id": "6b26f234864ee4e985ee26a4",
+        "system_lower": "arque",
+      },
+      {
+        "_id": "6b26f23e864ee4e985ee2801",
+        "controlling_minor_faction": "arque commodities",
+        "controlling_minor_faction_cased": "Arque Commodities",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee26a5",
+        "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+        "first_seen": "2026-12-19T20:35:26.000Z",
+        "identified": false,
+        "last_seen": "2026-12-19T20:57:53.000Z",
+        "name": "Nightingale Astrophysics Lab",
+        "name_lower": "nightingale astrophysics lab",
+        "seen_in": [
+          "conflict",
+        ],
+        "system": "Arque",
+        "system_id": "6b26f234864ee4e985ee26a4",
+        "system_lower": "arque",
+      },
+      {
+        "_id": "6b26f23e864ee4e985ee2802",
+        "controlling_minor_faction": "arque blue posse",
+        "controlling_minor_faction_cased": "Arque Blue Posse",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee26a9",
+        "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+        "first_seen": "2026-12-19T20:35:26.000Z",
+        "identified": false,
+        "last_seen": "2026-12-19T20:57:53.000Z",
+        "name": "Rosewell Hydroponics Holding",
+        "name_lower": "rosewell hydroponics holding",
+        "seen_in": [
+          "conflict",
+        ],
+        "system": "Arque",
+        "system_id": "6b26f234864ee4e985ee26a4",
+        "system_lower": "arque",
+      },
+      {
+        "_id": "6b26f23e864ee4e985ee2803",
+        "controlling_minor_faction": "the silverbacks",
+        "controlling_minor_faction_cased": "The Silverbacks",
+        "controlling_minor_faction_id": "6b26f234864ee4e985ee26a8",
+        "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+        "first_seen": "2026-12-19T20:35:26.000Z",
+        "identified": false,
+        "last_seen": "2026-12-19T20:57:53.000Z",
+        "name": "Zoungrana Prospecting",
+        "name_lower": "zoungrana prospecting",
+        "seen_in": [
+          "conflict",
+        ],
+        "system": "Arque",
+        "system_id": "6b26f234864ee4e985ee26a4",
+        "system_lower": "arque",
+      },
+    ],
+    "hasNextPage": false,
+    "hasPrevPage": false,
+    "limit": 10,
+    "nextPage": null,
+    "page": 1,
+    "pages": 1,
+    "pagingCounter": 1,
+    "prevPage": null,
+    "total": 4,
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ebgs/v6/installations > invalid id 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "query parameter "id" must match pattern "^[0-9a-fA-F]{24}$"",
+  },
+  "status": 400,
+}
+`;
+
+exports[`GET /api/ebgs/v6/installations > no match 1`] = `
+{
+  "body": {
+    "docs": [],
+    "hasNextPage": false,
+    "hasPrevPage": false,
+    "limit": 10,
+    "nextPage": null,
+    "page": 1,
+    "pages": 1,
+    "pagingCounter": 1,
+    "prevPage": null,
+    "total": 0,
+  },
+  "status": 200,
+}
+`;
+
+exports[`GET /api/ebgs/v6/installations > no parameters 1`] = `
+{
+  "body": {
+    "error": {},
+    "message": "Add at least 1 query parameter to limit traffic",
+  },
+  "status": 400,
 }
 `;
 
@@ -10651,6 +10919,7 @@ exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
             "faction1": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee268b",
+              "installation_id": "6b26f23e864ee4e985ee2827",
               "name": "89 Leonis Republic Party",
               "name_lower": "89 leonis republic party",
               "stake": "Gibson Prospect",
@@ -10673,6 +10942,7 @@ exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee268a",
+              "installation_id": "6b26f23e864ee4e985ee2826",
               "name": "Wolf 397 Independents",
               "name_lower": "wolf 397 independents",
               "stake": "Asire Legacy",
@@ -10768,6 +11038,7 @@ exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f235864ee4e985ee26dd",
+              "installation_id": "6b26f23e864ee4e985ee281d",
               "name": "New Muang Defence Force",
               "name_lower": "new muang defence force",
               "stake": "Morgan Terminal",
@@ -10777,6 +11048,7 @@ exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
             "faction2": {
               "days_won": 2,
               "faction_id": "6b26f235864ee4e985ee26db",
+              "installation_id": "6b26f23e864ee4e985ee281c",
               "name": "Amsitia Holdings",
               "name_lower": "amsitia holdings",
               "stake": "Hyakutake Settlement",
@@ -10790,6 +11062,7 @@ exports[`GET /api/ebgs/v6/systems > by activeState 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f235864ee4e985ee26da",
+              "installation_id": "6b26f23e864ee4e985ee281b",
               "name": "Muang Blue Creative Corporation",
               "name_lower": "muang blue creative corporation",
               "stake": "Fuentes Horticultural Collection",
@@ -11010,6 +11283,7 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
             "faction1": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee268b",
+              "installation_id": "6b26f23e864ee4e985ee2827",
               "name": "89 Leonis Republic Party",
               "name_lower": "89 leonis republic party",
               "stake": "Gibson Prospect",
@@ -11032,6 +11306,7 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee268a",
+              "installation_id": "6b26f23e864ee4e985ee2826",
               "name": "Wolf 397 Independents",
               "name_lower": "wolf 397 independents",
               "stake": "Asire Legacy",
@@ -11198,6 +11473,7 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f234864ee4e985ee26a5",
+              "installation_id": "6b26f23e864ee4e985ee2801",
               "name": "Arque Commodities",
               "name_lower": "arque commodities",
               "stake": "Nightingale Astrophysics Lab",
@@ -11207,6 +11483,7 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26a9",
+              "installation_id": "6b26f23e864ee4e985ee2802",
               "name": "Arque Blue Posse",
               "name_lower": "arque blue posse",
               "stake": "Rosewell Hydroponics Holding",
@@ -11220,6 +11497,7 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee26a6",
+              "installation_id": "6b26f23e864ee4e985ee2800",
               "name": "Uniting Arque",
               "name_lower": "uniting arque",
               "stake": "Fujimoto Extraction Hub",
@@ -11251,6 +11529,7 @@ exports[`GET /api/ebgs/v6/systems > by allegiance 1`] = `
             "faction2": {
               "days_won": 4,
               "faction_id": "6b26f234864ee4e985ee26a8",
+              "installation_id": "6b26f23e864ee4e985ee2803",
               "name": "The Silverbacks",
               "name_lower": "the silverbacks",
               "stake": "Zoungrana Prospecting",
@@ -12025,6 +12304,7 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f233864ee4e985ee267f",
+              "installation_id": "6b26f23e864ee4e985ee2819",
               "name": "Pioneers and eXplorers",
               "name_lower": "pioneers and explorers",
               "stake": "Deshpande Mining Station",
@@ -12034,6 +12314,7 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
             "faction2": {
               "days_won": 2,
               "faction_id": "6b26f233864ee4e985ee267e",
+              "installation_id": "6b26f23e864ee4e985ee2818",
               "name": "Luchtaine Forge",
               "name_lower": "luchtaine forge",
               "stake": "Colley Drilling Hub",
@@ -12165,6 +12446,7 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
             "faction1": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee268b",
+              "installation_id": "6b26f23e864ee4e985ee2827",
               "name": "89 Leonis Republic Party",
               "name_lower": "89 leonis republic party",
               "stake": "Gibson Prospect",
@@ -12187,6 +12469,7 @@ exports[`GET /api/ebgs/v6/systems > by factionAllegiance 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee268a",
+              "installation_id": "6b26f23e864ee4e985ee2826",
               "name": "Wolf 397 Independents",
               "name_lower": "wolf 397 independents",
               "stake": "Asire Legacy",
@@ -12685,6 +12968,7 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f233864ee4e985ee267f",
+              "installation_id": "6b26f23e864ee4e985ee2819",
               "name": "Pioneers and eXplorers",
               "name_lower": "pioneers and explorers",
               "stake": "Deshpande Mining Station",
@@ -12694,6 +12978,7 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
             "faction2": {
               "days_won": 2,
               "faction_id": "6b26f233864ee4e985ee267e",
+              "installation_id": "6b26f23e864ee4e985ee2818",
               "name": "Luchtaine Forge",
               "name_lower": "luchtaine forge",
               "stake": "Colley Drilling Hub",
@@ -12825,6 +13110,7 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
             "faction1": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee268b",
+              "installation_id": "6b26f23e864ee4e985ee2827",
               "name": "89 Leonis Republic Party",
               "name_lower": "89 leonis republic party",
               "stake": "Gibson Prospect",
@@ -12847,6 +13133,7 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee268a",
+              "installation_id": "6b26f23e864ee4e985ee2826",
               "name": "Wolf 397 Independents",
               "name_lower": "wolf 397 independents",
               "stake": "Asire Legacy",
@@ -13086,6 +13373,7 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f234864ee4e985ee26a5",
+              "installation_id": "6b26f23e864ee4e985ee2801",
               "name": "Arque Commodities",
               "name_lower": "arque commodities",
               "stake": "Nightingale Astrophysics Lab",
@@ -13095,6 +13383,7 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26a9",
+              "installation_id": "6b26f23e864ee4e985ee2802",
               "name": "Arque Blue Posse",
               "name_lower": "arque blue posse",
               "stake": "Rosewell Hydroponics Holding",
@@ -13108,6 +13397,7 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee26a6",
+              "installation_id": "6b26f23e864ee4e985ee2800",
               "name": "Uniting Arque",
               "name_lower": "uniting arque",
               "stake": "Fujimoto Extraction Hub",
@@ -13139,6 +13429,7 @@ exports[`GET /api/ebgs/v6/systems > by factionGovernment 1`] = `
             "faction2": {
               "days_won": 4,
               "faction_id": "6b26f234864ee4e985ee26a8",
+              "installation_id": "6b26f23e864ee4e985ee2803",
               "name": "The Silverbacks",
               "name_lower": "the silverbacks",
               "stake": "Zoungrana Prospecting",
@@ -13582,6 +13873,7 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26c5",
+              "installation_id": "6b26f23e864ee4e985ee280b",
               "name": "Revolutionary Party of Diaguandri",
               "name_lower": "revolutionary party of diaguandri",
               "stake": "Emeagwali's Rest",
@@ -13668,6 +13960,7 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f235864ee4e985ee26cf",
+              "installation_id": "6b26f23e864ee4e985ee2828",
               "name": "Workers of Wolf 629 Alliance",
               "name_lower": "workers of wolf 629 alliance",
               "stake": "Grunsfeld Plant",
@@ -13768,6 +14061,7 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
             "faction1": {
               "days_won": 2,
               "faction_id": "6b26f23a864ee4e985ee274e",
+              "installation_id": "6b26f23e864ee4e985ee2825",
               "name": "Independent Wolf 1060 Future",
               "name_lower": "independent wolf 1060 future",
               "stake": "Uniyal's Venture",
@@ -13790,6 +14084,7 @@ exports[`GET /api/ebgs/v6/systems > by government 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f23a864ee4e985ee274f",
+              "installation_id": "6b26f23e864ee4e985ee2824",
               "name": "Wolf 1060 Co",
               "name_lower": "wolf 1060 co",
               "stake": "Hitchen Engineering Silo",
@@ -14380,6 +14675,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f234864ee4e985ee26a5",
+              "installation_id": "6b26f23e864ee4e985ee2801",
               "name": "Arque Commodities",
               "name_lower": "arque commodities",
               "stake": "Nightingale Astrophysics Lab",
@@ -14389,6 +14685,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26a9",
+              "installation_id": "6b26f23e864ee4e985ee2802",
               "name": "Arque Blue Posse",
               "name_lower": "arque blue posse",
               "stake": "Rosewell Hydroponics Holding",
@@ -14402,6 +14699,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee26a6",
+              "installation_id": "6b26f23e864ee4e985ee2800",
               "name": "Uniting Arque",
               "name_lower": "uniting arque",
               "stake": "Fujimoto Extraction Hub",
@@ -14433,6 +14731,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction2": {
               "days_won": 4,
               "faction_id": "6b26f234864ee4e985ee26a8",
+              "installation_id": "6b26f23e864ee4e985ee2803",
               "name": "The Silverbacks",
               "name_lower": "the silverbacks",
               "stake": "Zoungrana Prospecting",
@@ -14593,6 +14892,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26c5",
+              "installation_id": "6b26f23e864ee4e985ee280b",
               "name": "Revolutionary Party of Diaguandri",
               "name_lower": "revolutionary party of diaguandri",
               "stake": "Emeagwali's Rest",
@@ -14679,6 +14979,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f235864ee4e985ee26cf",
+              "installation_id": "6b26f23e864ee4e985ee2828",
               "name": "Workers of Wolf 629 Alliance",
               "name_lower": "workers of wolf 629 alliance",
               "stake": "Grunsfeld Plant",
@@ -14850,6 +15151,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f23c864ee4e985ee2764",
+              "installation_id": "6b26f23e864ee4e985ee2806",
               "name": "Steel Wolves Aegis Tactical",
               "name_lower": "steel wolves aegis tactical",
               "stake": "Adelman Camp",
@@ -14859,6 +15161,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f23c864ee4e985ee2766",
+              "installation_id": "6b26f23e864ee4e985ee2807",
               "name": "Praetorian Alliance",
               "name_lower": "praetorian alliance",
               "stake": "Bisson Reach",
@@ -14935,6 +15238,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction1": {
               "days_won": 2,
               "faction_id": "6b26f23d864ee4e985ee277b",
+              "installation_id": "6b26f23e864ee4e985ee2805",
               "name": "Beta-1 Tucanae Empire Consulate",
               "name_lower": "beta-1 tucanae empire consulate",
               "stake": "Rocklynne Camp",
@@ -14944,6 +15248,7 @@ exports[`GET /api/ebgs/v6/systems > by pendingState 1`] = `
             "faction2": {
               "days_won": 0,
               "faction_id": "6b26f23d864ee4e985ee277e",
+              "installation_id": "6b26f23e864ee4e985ee2804",
               "name": "Beta-1 Tucanae Power Network",
               "name_lower": "beta-1 tucanae power network",
               "stake": "Humphreys Oasis",
@@ -15121,6 +15426,7 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f234864ee4e985ee26ae",
+              "installation_id": "6b26f23e864ee4e985ee281e",
               "name": "Nut Services",
               "name_lower": "nut services",
               "stake": "Serre Platform",
@@ -15130,6 +15436,7 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
             "faction2": {
               "days_won": 2,
               "faction_id": "6b26f234864ee4e985ee26af",
+              "installation_id": "6b26f23e864ee4e985ee281f",
               "name": "Green Party of Nut",
               "name_lower": "green party of nut",
               "stake": "Shavyrin Station",
@@ -15284,6 +15591,7 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26c5",
+              "installation_id": "6b26f23e864ee4e985ee280b",
               "name": "Revolutionary Party of Diaguandri",
               "name_lower": "revolutionary party of diaguandri",
               "stake": "Emeagwali's Rest",
@@ -15414,6 +15722,7 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f23c864ee4e985ee2764",
+              "installation_id": "6b26f23e864ee4e985ee2806",
               "name": "Steel Wolves Aegis Tactical",
               "name_lower": "steel wolves aegis tactical",
               "stake": "Adelman Camp",
@@ -15423,6 +15732,7 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f23c864ee4e985ee2766",
+              "installation_id": "6b26f23e864ee4e985ee2807",
               "name": "Praetorian Alliance",
               "name_lower": "praetorian alliance",
               "stake": "Bisson Reach",
@@ -15576,6 +15886,7 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
             "faction1": {
               "days_won": 2,
               "faction_id": "6b26f23d864ee4e985ee277b",
+              "installation_id": "6b26f23e864ee4e985ee2805",
               "name": "Beta-1 Tucanae Empire Consulate",
               "name_lower": "beta-1 tucanae empire consulate",
               "stake": "Rocklynne Camp",
@@ -15585,6 +15896,7 @@ exports[`GET /api/ebgs/v6/systems > by primaryEconomy 1`] = `
             "faction2": {
               "days_won": 0,
               "faction_id": "6b26f23d864ee4e985ee277e",
+              "installation_id": "6b26f23e864ee4e985ee2804",
               "name": "Beta-1 Tucanae Power Network",
               "name_lower": "beta-1 tucanae power network",
               "stake": "Humphreys Oasis",
@@ -15691,6 +16003,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f233864ee4e985ee267f",
+              "installation_id": "6b26f23e864ee4e985ee2819",
               "name": "Pioneers and eXplorers",
               "name_lower": "pioneers and explorers",
               "stake": "Deshpande Mining Station",
@@ -15700,6 +16013,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction2": {
               "days_won": 2,
               "faction_id": "6b26f233864ee4e985ee267e",
+              "installation_id": "6b26f23e864ee4e985ee2818",
               "name": "Luchtaine Forge",
               "name_lower": "luchtaine forge",
               "stake": "Colley Drilling Hub",
@@ -15763,6 +16077,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction1": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee268b",
+              "installation_id": "6b26f23e864ee4e985ee2827",
               "name": "89 Leonis Republic Party",
               "name_lower": "89 leonis republic party",
               "stake": "Gibson Prospect",
@@ -15785,6 +16100,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee268a",
+              "installation_id": "6b26f23e864ee4e985ee2826",
               "name": "Wolf 397 Independents",
               "name_lower": "wolf 397 independents",
               "stake": "Asire Legacy",
@@ -15880,6 +16196,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f234864ee4e985ee26a5",
+              "installation_id": "6b26f23e864ee4e985ee2801",
               "name": "Arque Commodities",
               "name_lower": "arque commodities",
               "stake": "Nightingale Astrophysics Lab",
@@ -15889,6 +16206,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26a9",
+              "installation_id": "6b26f23e864ee4e985ee2802",
               "name": "Arque Blue Posse",
               "name_lower": "arque blue posse",
               "stake": "Rosewell Hydroponics Holding",
@@ -15902,6 +16220,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee26a6",
+              "installation_id": "6b26f23e864ee4e985ee2800",
               "name": "Uniting Arque",
               "name_lower": "uniting arque",
               "stake": "Fujimoto Extraction Hub",
@@ -15933,6 +16252,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction2": {
               "days_won": 4,
               "faction_id": "6b26f234864ee4e985ee26a8",
+              "installation_id": "6b26f23e864ee4e985ee2803",
               "name": "The Silverbacks",
               "name_lower": "the silverbacks",
               "stake": "Zoungrana Prospecting",
@@ -16020,6 +16340,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction1": {
               "days_won": 2,
               "faction_id": "6b26f236864ee4e985ee270a",
+              "installation_id": "6b26f23e864ee4e985ee280f",
               "name": "Eurybia Empire Consulate",
               "name_lower": "eurybia empire consulate",
               "stake": "Sahni Defence Hub",
@@ -16127,6 +16448,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction2": {
               "days_won": 0,
               "faction_id": "6b26f23d864ee4e985ee2770",
+              "installation_id": "6b26f23e864ee4e985ee280e",
               "name": "Epsilon Hydri Coordinated",
               "name_lower": "epsilon hydri coordinated",
               "stake": "Torrens Interstellar Trading Outpost",
@@ -16140,6 +16462,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction1": {
               "days_won": 3,
               "faction_id": "6b26f23d864ee4e985ee2772",
+              "installation_id": "6b26f23e864ee4e985ee280d",
               "name": "Nobles of Epsilon Hydri",
               "name_lower": "nobles of epsilon hydri",
               "stake": "Kryyst Analysis Lab",
@@ -16149,6 +16472,7 @@ exports[`GET /api/ebgs/v6/systems > by recoveringState 1`] = `
             "faction2": {
               "days_won": 1,
               "faction_id": "6b26f23d864ee4e985ee2771",
+              "installation_id": "6b26f23e864ee4e985ee280c",
               "name": "Corvos",
               "name_lower": "corvos",
               "stake": "Jordan Legacy",
@@ -16800,6 +17124,7 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f234864ee4e985ee26ae",
+              "installation_id": "6b26f23e864ee4e985ee281e",
               "name": "Nut Services",
               "name_lower": "nut services",
               "stake": "Serre Platform",
@@ -16809,6 +17134,7 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
             "faction2": {
               "days_won": 2,
               "faction_id": "6b26f234864ee4e985ee26af",
+              "installation_id": "6b26f23e864ee4e985ee281f",
               "name": "Green Party of Nut",
               "name_lower": "green party of nut",
               "stake": "Shavyrin Station",
@@ -17027,6 +17353,7 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f235864ee4e985ee26d3",
+              "installation_id": "6b26f23e864ee4e985ee2814",
               "name": "Blue Netcoms Ltd",
               "name_lower": "blue netcoms ltd",
               "stake": "Hoffman Station",
@@ -17049,6 +17376,7 @@ exports[`GET /api/ebgs/v6/systems > by security 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f235864ee4e985ee26d7",
+              "installation_id": "6b26f23e864ee4e985ee2813",
               "name": "Kali Purple Organisation",
               "name_lower": "kali purple organisation",
               "stake": "Golden Loch Health Club",
@@ -17420,6 +17748,7 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f233864ee4e985ee267f",
+              "installation_id": "6b26f23e864ee4e985ee2819",
               "name": "Pioneers and eXplorers",
               "name_lower": "pioneers and explorers",
               "stake": "Deshpande Mining Station",
@@ -17429,6 +17758,7 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
             "faction2": {
               "days_won": 2,
               "faction_id": "6b26f233864ee4e985ee267e",
+              "installation_id": "6b26f23e864ee4e985ee2818",
               "name": "Luchtaine Forge",
               "name_lower": "luchtaine forge",
               "stake": "Colley Drilling Hub",
@@ -17492,6 +17822,7 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
             "faction1": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee268b",
+              "installation_id": "6b26f23e864ee4e985ee2827",
               "name": "89 Leonis Republic Party",
               "name_lower": "89 leonis republic party",
               "stake": "Gibson Prospect",
@@ -17514,6 +17845,7 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee268a",
+              "installation_id": "6b26f23e864ee4e985ee2826",
               "name": "Wolf 397 Independents",
               "name_lower": "wolf 397 independents",
               "stake": "Asire Legacy",
@@ -17753,6 +18085,7 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f235864ee4e985ee26dd",
+              "installation_id": "6b26f23e864ee4e985ee281d",
               "name": "New Muang Defence Force",
               "name_lower": "new muang defence force",
               "stake": "Morgan Terminal",
@@ -17762,6 +18095,7 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
             "faction2": {
               "days_won": 2,
               "faction_id": "6b26f235864ee4e985ee26db",
+              "installation_id": "6b26f23e864ee4e985ee281c",
               "name": "Amsitia Holdings",
               "name_lower": "amsitia holdings",
               "stake": "Hyakutake Settlement",
@@ -17775,6 +18109,7 @@ exports[`GET /api/ebgs/v6/systems > by state 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f235864ee4e985ee26da",
+              "installation_id": "6b26f23e864ee4e985ee281b",
               "name": "Muang Blue Creative Corporation",
               "name_lower": "muang blue creative corporation",
               "stake": "Fuentes Horticultural Collection",
@@ -18120,6 +18455,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f234864ee4e985ee26a5",
+              "installation_id": "6b26f23e864ee4e985ee2801",
               "name": "Arque Commodities",
               "name_lower": "arque commodities",
               "stake": "Nightingale Astrophysics Lab",
@@ -18129,6 +18465,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26a9",
+              "installation_id": "6b26f23e864ee4e985ee2802",
               "name": "Arque Blue Posse",
               "name_lower": "arque blue posse",
               "stake": "Rosewell Hydroponics Holding",
@@ -18142,6 +18479,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee26a6",
+              "installation_id": "6b26f23e864ee4e985ee2800",
               "name": "Uniting Arque",
               "name_lower": "uniting arque",
               "stake": "Fujimoto Extraction Hub",
@@ -18173,6 +18511,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
             "faction2": {
               "days_won": 4,
               "faction_id": "6b26f234864ee4e985ee26a8",
+              "installation_id": "6b26f23e864ee4e985ee2803",
               "name": "The Silverbacks",
               "name_lower": "the silverbacks",
               "stake": "Zoungrana Prospecting",
@@ -18207,6 +18546,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
                 "conflicts": [
                   {
                     "days_won": 1,
+                    "installation_id": "6b26f23e864ee4e985ee2801",
                     "opponent_faction_id": "6b26f234864ee4e985ee26a9",
                     "opponent_name": "Arque Blue Posse",
                     "opponent_name_lower": "arque blue posse",
@@ -18255,6 +18595,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
                 "conflicts": [
                   {
                     "days_won": 0,
+                    "installation_id": "6b26f23e864ee4e985ee2800",
                     "opponent_faction_id": "6b26f234864ee4e985ee26aa",
                     "opponent_name": "Federal Reclamation Co",
                     "opponent_name_lower": "federal reclamation co",
@@ -18354,6 +18695,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
                 "conflicts": [
                   {
                     "days_won": 3,
+                    "installation_id": "6b26f23e864ee4e985ee2802",
                     "opponent_faction_id": "6b26f234864ee4e985ee26a5",
                     "opponent_name": "Arque Commodities",
                     "opponent_name_lower": "arque commodities",
@@ -18397,6 +18739,7 @@ exports[`GET /api/ebgs/v6/systems > factionDetails 1`] = `
                 "conflicts": [
                   {
                     "days_won": 4,
+                    "installation_id": "6b26f23e864ee4e985ee2803",
                     "opponent_faction_id": "6b26f234864ee4e985ee26a7",
                     "opponent_name": "The Dark Wheel",
                     "opponent_name_lower": "the dark wheel",
@@ -19117,6 +19460,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f233864ee4e985ee267f",
+              "installation_id": "6b26f23e864ee4e985ee2819",
               "name": "Pioneers and eXplorers",
               "name_lower": "pioneers and explorers",
               "stake": "Deshpande Mining Station",
@@ -19126,6 +19470,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction2": {
               "days_won": 2,
               "faction_id": "6b26f233864ee4e985ee267e",
+              "installation_id": "6b26f23e864ee4e985ee2818",
               "name": "Luchtaine Forge",
               "name_lower": "luchtaine forge",
               "stake": "Colley Drilling Hub",
@@ -19257,6 +19602,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction1": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee268b",
+              "installation_id": "6b26f23e864ee4e985ee2827",
               "name": "89 Leonis Republic Party",
               "name_lower": "89 leonis republic party",
               "stake": "Gibson Prospect",
@@ -19279,6 +19625,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee268a",
+              "installation_id": "6b26f23e864ee4e985ee2826",
               "name": "Wolf 397 Independents",
               "name_lower": "wolf 397 independents",
               "stake": "Asire Legacy",
@@ -19445,6 +19792,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f234864ee4e985ee26a5",
+              "installation_id": "6b26f23e864ee4e985ee2801",
               "name": "Arque Commodities",
               "name_lower": "arque commodities",
               "stake": "Nightingale Astrophysics Lab",
@@ -19454,6 +19802,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26a9",
+              "installation_id": "6b26f23e864ee4e985ee2802",
               "name": "Arque Blue Posse",
               "name_lower": "arque blue posse",
               "stake": "Rosewell Hydroponics Holding",
@@ -19467,6 +19816,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee26a6",
+              "installation_id": "6b26f23e864ee4e985ee2800",
               "name": "Uniting Arque",
               "name_lower": "uniting arque",
               "stake": "Fujimoto Extraction Hub",
@@ -19498,6 +19848,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction2": {
               "days_won": 4,
               "faction_id": "6b26f234864ee4e985ee26a8",
+              "installation_id": "6b26f23e864ee4e985ee2803",
               "name": "The Silverbacks",
               "name_lower": "the silverbacks",
               "stake": "Zoungrana Prospecting",
@@ -19667,6 +20018,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26c5",
+              "installation_id": "6b26f23e864ee4e985ee280b",
               "name": "Revolutionary Party of Diaguandri",
               "name_lower": "revolutionary party of diaguandri",
               "stake": "Emeagwali's Rest",
@@ -19753,6 +20105,7 @@ exports[`GET /api/ebgs/v6/systems > influence range 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f235864ee4e985ee26cf",
+              "installation_id": "6b26f23e864ee4e985ee2828",
               "name": "Workers of Wolf 629 Alliance",
               "name_lower": "workers of wolf 629 alliance",
               "stake": "Grunsfeld Plant",
@@ -20592,6 +20945,7 @@ exports[`GET /api/ebgs/v6/systems > with conflict 1`] = `
             "faction1": {
               "days_won": 1,
               "faction_id": "6b26f234864ee4e985ee26a5",
+              "installation_id": "6b26f23e864ee4e985ee2801",
               "name": "Arque Commodities",
               "name_lower": "arque commodities",
               "stake": "Nightingale Astrophysics Lab",
@@ -20601,6 +20955,7 @@ exports[`GET /api/ebgs/v6/systems > with conflict 1`] = `
             "faction2": {
               "days_won": 3,
               "faction_id": "6b26f234864ee4e985ee26a9",
+              "installation_id": "6b26f23e864ee4e985ee2802",
               "name": "Arque Blue Posse",
               "name_lower": "arque blue posse",
               "stake": "Rosewell Hydroponics Holding",
@@ -20614,6 +20969,7 @@ exports[`GET /api/ebgs/v6/systems > with conflict 1`] = `
             "faction1": {
               "days_won": 0,
               "faction_id": "6b26f234864ee4e985ee26a6",
+              "installation_id": "6b26f23e864ee4e985ee2800",
               "name": "Uniting Arque",
               "name_lower": "uniting arque",
               "stake": "Fujimoto Extraction Hub",
@@ -20645,6 +21001,7 @@ exports[`GET /api/ebgs/v6/systems > with conflict 1`] = `
             "faction2": {
               "days_won": 4,
               "faction_id": "6b26f234864ee4e985ee26a8",
+              "installation_id": "6b26f23e864ee4e985ee2803",
               "name": "The Silverbacks",
               "name_lower": "the silverbacks",
               "stake": "Zoungrana Prospecting",

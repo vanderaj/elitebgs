@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-// Stores EDDN journal messages: systems and their factions (FSDJump, Location, CarrierJump)
-// and stations (Docked, and approachsettlement's ApproachSettlement). Each message updates
+// Stores EDDN journal messages: systems and their factions (FSDJump, Location, CarrierJump),
+// stations (Docked, and approachsettlement's ApproachSettlement) and installations
+// (fsssignaldiscovered's FSSSignalDiscovered, and conflict stakes). Each message updates
 // the current-state records and, when something changed, appends history entries, in one
 // transaction. The parts live in this folder:
 // checks (shape, software, timestamp), systems, factions, conflicts, stations, and the
@@ -23,11 +24,11 @@
 
 import { reportError } from '../bugsnag.ts'
 import { listenerData, type ListenerData } from '../data/listener.ts'
-import type { DockMessage, JumpMessage, StationMessage } from '../eddn/messages.ts'
+import type { DockMessage, JumpMessage, SignalMessage, StationMessage } from '../eddn/messages.ts'
 import { logger } from '../log.ts'
 import { nonBGSFactions } from '../non-bgs-factions.ts'
-import { checkApproachSettlement, checkDockMessage, checkJumpMessage } from './checks.ts'
-import { findStationsAtStake, systemConflicts } from './conflicts.ts'
+import { checkApproachSettlement, checkDockMessage, checkJumpMessage, checkSignalMessage } from './checks.ts'
+import { findAssetsAtStake, systemConflicts } from './conflicts.ts'
 import type { JournalContext } from './context.ts'
 import { findOrCreateFactions, saveFactions, systemFactionRefs } from './factions.ts'
 import {
@@ -47,12 +48,14 @@ export { correctCoordinates } from './systems.ts'
 export const JOURNAL_SCHEMAS: readonly string[] = [
   'https://eddn.edcd.io/schemas/journal/1',
   'https://eddn.edcd.io/schemas/approachsettlement/1',
+  'https://eddn.edcd.io/schemas/fsssignaldiscovered/1',
 ]
 
 // Construction sites already logged (the MarketID trial), so each is logged once per run
 const SITES_REMEMBERED = 100_000
 
 const JUMP_EVENTS = new Set(['FSDJump', 'Location', 'CarrierJump'])
+const INSTALLATION = 'Installation'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -107,6 +110,9 @@ export class Journal {
     if (message.event === 'ApproachSettlement') {
       await this.#handle(message, () => this.#trackApproach(message, header))
     }
+    if (message.event === 'FSSSignalDiscovered') {
+      await this.#handle(message, () => this.#trackSignals(message, header))
+    }
   }
 
   async #handle(message: unknown, track: () => Promise<void>): Promise<void> {
@@ -142,6 +148,11 @@ export class Journal {
   /** Check a Docked (or docked Location) message, and fill in its defaults. */
   checkMessageDock(raw: unknown, rawHeader: unknown): Promise<DockMessage> {
     return checkDockMessage(raw, rawHeader, this.#checkOptions())
+  }
+
+  /** Check an FSSSignalDiscovered message. */
+  checkMessageSignals(raw: unknown, rawHeader: unknown): Promise<SignalMessage> {
+    return checkSignalMessage(raw, rawHeader, this.#checkOptions())
   }
 
   /** Check an ApproachSettlement message, and turn it into a station message. */
@@ -182,13 +193,13 @@ export class Journal {
       const system = await findOrCreateSystem(context, message)
       const factions = await findOrCreateFactions(context, message, system._id)
       const factionArray = systemFactionRefs(message, factions)
-      const stations = await findStationsAtStake(context, message, system._id)
-      const conflictsArray = systemConflicts(message, factions, stations, system._id)
+      const assets = await findAssetsAtStake(context, message, system._id, factions)
+      const conflictsArray = systemConflicts(message, factions, assets, system._id)
       const updatedSystem = await saveSystem(context, message, system, factionArray, conflictsArray)
       // Undefined when the system already has newer data. Then the message's factions are
       // stale too: updating them from it would remove factions that have arrived since, or
       // add back ones that have left.
-      if (updatedSystem) await saveFactions(context, message, factions, stations, updatedSystem)
+      if (updatedSystem) await saveFactions(context, message, factions, assets, updatedSystem)
     })
   }
 
@@ -198,6 +209,37 @@ export class Journal {
 
   async #trackApproach(raw: Record<string, unknown>, header: unknown): Promise<void> {
     await this.#trackStation(await this.checkMessageApproach(raw, header))
+  }
+
+  /**
+   * Record the installations among a system's signals. Names that are a station of the
+   * system are left out: some surface settlements are signalled as installations too.
+   */
+  async #trackSignals(raw: Record<string, unknown>, header: unknown): Promise<void> {
+    const message = await this.checkMessageSignals(raw, header)
+    const signals = new Map<string, { name: string; time: string }>()
+    for (const signal of message.signals) {
+      const name = signal.SignalName.trim()
+      // Names still in the game's $key; form weren't localised: nothing to show
+      if (signal.SignalType !== INSTALLATION || name === '' || name.startsWith('$')) continue
+      signals.set(name.toLowerCase(), { name, time: signal.timestamp })
+    }
+    if (signals.size === 0) return
+    const data = this.#data
+    await data.inTransaction(async () => {
+      const system = await data.findSystemByAddress(String(message.SystemAddress))
+      if (!system) {
+        throw new MessageRejected(
+          'installation-system-unknown',
+          `System for installation not present: ${message.StarSystem}`,
+        )
+      }
+      const stations = await data.findStationsInSystem(system._id, [...signals.keys()])
+      for (const [nameLower, signal] of signals) {
+        if (stations.some((station) => station.name_lower === nameLower)) continue
+        await data.sightInstallation({ systemId: system._id, name: signal.name, seenIn: 'signal', time: signal.time })
+      }
+    })
   }
 
   async #trackStation(message: StationMessage): Promise<void> {

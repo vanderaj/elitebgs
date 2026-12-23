@@ -34,6 +34,7 @@ export const api = createApiClient()
 export type Schemas = components['schemas']
 export type Tick = Schemas['Tick']
 export type System = Schemas['System']
+export type Installation = Schemas['Installation']
 export type SystemPowerplay = Schemas['SystemPowerplay']
 export type Power = Schemas['Power']
 export type BoomAcquisitions = Schemas['BoomAcquisitions']

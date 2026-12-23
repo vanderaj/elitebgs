@@ -77,6 +77,8 @@ tags:
     description: Star systems.
   - name: Stations
     description: Stations, outposts and settlements.
+  - name: Installations
+    description: Orbital assets you can't dock at, which factions also fight over.
   - name: Ticks
     description: Times of the daily background simulation update.
   - name: PowerPlay
@@ -94,6 +96,8 @@ paths:
     $ref: paths/systems.yaml
   /ebgs/v6/stations:
     $ref: paths/stations.yaml
+  /ebgs/v6/installations:
+    $ref: paths/installations.yaml
   /ebgs/v6/ticks:
     $ref: paths/ticks.yaml
   /ebgs/v6/expansion-targets:
@@ -164,6 +168,10 @@ components:
       $ref: components/schemas/Power.yaml
     Service:
       $ref: components/schemas/Service.yaml
+    Installation:
+      $ref: components/schemas/Installation.yaml
+    InstallationPage:
+      $ref: components/schemas/InstallationPage.yaml
     StationHistory:
       $ref: components/schemas/StationHistory.yaml
     StationPage:

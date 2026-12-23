@@ -43,26 +43,27 @@
     <h2>Reading a system or faction page</h2>
     <p>
       A system's page shows its details, the factions present with their government, allegiance, influence and states,
-      and any conflicts. A faction's page shows every system it is present in and the conflicts it is fighting. Its
-      systems table says what the last tick did to the faction's influence in each system (<strong
-        >Change at last tick</strong
-      >, in percentage points); sort by it to see where the faction is rising or falling. A system nobody has visited
-      since the tick says so. Select a column header to sort a table, and type in the filter box above it to narrow it
-      down. The controlling faction of a system is marked with a crown. State chips show their kind by colour and icon
-      (conflict, influence, economic, security, events and other), with a key above each table: select kinds in the key
-      to show only the rows with states of each selected kind, such as Economic and Security together. Sort a state
-      column to group the rows with the same states. An arrow shows whether a pending or recovering state is trending up
-      or down. A line under each influence draws its course over the period chosen for the history charts below the
-      table, ending with a dot at today's value; a flat line means no change in that time. Warnings beside the influence
-      mark a faction close to Expansion (over 75%), a coup (over 60% without control of the system) or Retreat (under
-      2.5%), and, on a system's page, two factions above 7% within 2 points of each other, which can go into conflict if
-      one crosses the other and at least one of them owns a station, port, settlement or installation there (the
-      controlling faction always does); type a warning, such as “conflict risk”, in the filter to list them. Each page
-      shows when it was last updated, and whether that was since the last tick. A system's PowerPlay card shows the
-      power that controls it and how (Exploited, Fortified or Stronghold), with its reinforcement and undermining this
-      week, or, for an unoccupied system, how far each power is towards acquiring it. System pages link to the same
-      place on EDSM, Inara and Spansh, station pages to Inara and Spansh (both by the game's own id), and faction pages
-      to Inara, for more detail such as bodies and markets.
+      its stations and installations with their owners, and any conflicts. Installations (listening posts, relay
+      stations and the like, which have no docking) are listed as they are seen in players' FSS scans or fought over in
+      a conflict; only a conflict tells us who owns one, so many show no owner yet. A faction's page shows every system
+      it is present in and the conflicts it is fighting. Its systems table says what the last tick did to the faction's
+      influence in each system (<strong>Change at last tick</strong>, in percentage points); sort by it to see where the
+      faction is rising or falling. A system nobody has visited since the tick says so. Select a column header to sort a
+      table, and type in the filter box above it to narrow it down. The controlling faction of a system is marked with a
+      crown. State chips show their kind by colour and icon (conflict, influence, economic, security, events and other),
+      with a key above each table: select kinds in the key to show only the rows with states of each selected kind, such
+      as Economic and Security together. Sort a state column to group the rows with the same states. An arrow shows
+      whether a pending or recovering state is trending up or down. A line under each influence draws its course over
+      the period chosen for the history charts below the table, ending with a dot at today's value; a flat line means no
+      change in that time. Warnings beside the influence mark a faction close to Expansion (over 75%), a coup (over 60%
+      without control of the system) or Retreat (under 2.5%), and, on a system's page, two factions above 7% within 2
+      points of each other, which can go into conflict if one crosses the other and at least one of them owns a station,
+      port, settlement or installation there (the controlling faction always does); type a warning, such as “conflict
+      risk”, in the filter to list them. Each page shows when it was last updated, and whether that was since the last
+      tick. A system's PowerPlay card shows the power that controls it and how (Exploited, Fortified or Stronghold),
+      with its reinforcement and undermining this week, or, for an unoccupied system, how far each power is towards
+      acquiring it. System pages link to the same place on EDSM, Inara and Spansh, station pages to Inara and Spansh
+      (both by the game's own id), and faction pages to Inara, for more detail such as bodies and markets.
     </p>
     <p>
       Open <strong>Expansion targets</strong> on a system's page to see where its controlling faction could go if it

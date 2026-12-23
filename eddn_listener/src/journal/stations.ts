@@ -62,23 +62,23 @@ export async function findOrCreateStation(
       `System or faction for station not present: ${message.StarSystem}`,
     )
   }
-  const station =
-    (await data.findStationByMarketId(marketId)) ??
-    // A station seen for the first time starts as a basic record
-    (await data.saveStation(marketId, {
-      name: message.StationName,
-      name_lower: message.StationName.toLowerCase(),
-      market_id: marketId,
-      system: message.StarSystem,
-      system_lower: message.StarSystem.toLowerCase(),
-      system_id: system._id,
-      economy: message.StationEconomy,
-      all_economies: message.StationEconomies.map((economy) => ({
-        name: economy.Name,
-        proportion: economy.Proportion,
-      })),
-      distance_from_star: message.DistFromStarLS ?? undefined,
-    }))
+  const known = await data.findStationByMarketId(marketId)
+  if (known) return { station: known, faction }
+  // A station seen for the first time starts as a basic record
+  const station = await data.saveStation(marketId, {
+    name: message.StationName,
+    name_lower: message.StationName.toLowerCase(),
+    market_id: marketId,
+    system: message.StarSystem,
+    system_lower: message.StarSystem.toLowerCase(),
+    system_id: system._id,
+    economy: message.StationEconomy,
+    all_economies: message.StationEconomies.map((economy) => ({
+      name: economy.Name,
+      proportion: economy.Proportion,
+    })),
+    distance_from_star: message.DistFromStarLS ?? undefined,
+  })
   return { station, faction }
 }
 

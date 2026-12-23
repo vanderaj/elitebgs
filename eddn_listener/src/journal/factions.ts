@@ -19,16 +19,10 @@
 
 import type { SystemId } from '@elitebgs/db'
 
-import type {
-  FactionHistoryEntry,
-  FactionRecord,
-  StationRecord,
-  SystemFactionRef,
-  SystemRecord,
-} from '../data/records.ts'
+import type { FactionHistoryEntry, FactionRecord, SystemFactionRef, SystemRecord } from '../data/records.ts'
 import type { JumpMessage, MessageFaction } from '../eddn/messages.ts'
 import { recentWindow, sameFactionStates, type FactionStates } from './compare.ts'
-import { factionConflicts, factionIdFor } from './conflicts.ts'
+import { factionConflicts, factionIdFor, type StakeAssets } from './conflicts.ts'
 import type { JournalContext } from './context.ts'
 
 /** The faction's states in one system, as a message gives them, and whether to store them. */
@@ -78,7 +72,7 @@ export async function saveFactions(
   context: JournalContext,
   message: JumpMessage,
   factions: FactionRecord[],
-  stations: StationRecord[],
+  assets: StakeAssets,
   system: SystemRecord,
 ): Promise<void> {
   const { data, source } = context
@@ -121,7 +115,7 @@ export async function saveFactions(
     const messageFaction = message.Factions.find((f) => f.Name.toLowerCase() === faction.name_lower)
     if (!messageFaction) throw new Error(`Faction ${faction.name} is not in the message`)
     await updateAffiliation(context, faction, messageFaction, messageTime)
-    const update = await factionUpdate(context, messageFaction, faction, message, factions, stations, system)
+    const update = await factionUpdate(context, messageFaction, faction, message, factions, assets, system)
 
     if (update.doUpdate || update.doUpdateTime) {
       // Write only this system's presence: large factions are present in over a thousand
@@ -218,7 +212,7 @@ async function factionUpdate(
   dbFaction: FactionRecord,
   message: JumpMessage,
   factions: readonly FactionRecord[],
-  stations: readonly StationRecord[],
+  assets: StakeAssets,
   system: SystemRecord,
 ): Promise<FactionUpdate> {
   const happiness =
@@ -239,7 +233,7 @@ async function factionUpdate(
     activeStates,
     pendingStates,
     recoveringStates,
-    conflicts: factionConflicts(message, dbFaction.name_lower, factions, stations),
+    conflicts: factionConflicts(message, dbFaction.name_lower, factions, assets),
     happiness,
     doUpdate: true,
     // A newer faction time means a newer message from another system has updated it

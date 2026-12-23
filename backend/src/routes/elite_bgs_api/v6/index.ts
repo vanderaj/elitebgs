@@ -23,6 +23,7 @@ import { listExpansionTargets } from '../../../api/expansion.ts'
 import { listBoomAcquisitions, listBoomReinforcements } from '../../../api/powerplay.ts'
 import { listFactions } from '../../../api/factions.ts'
 import type { ApiQuery } from '../../../api/query.ts'
+import { listInstallations } from '../../../api/installations.ts'
 import { listStations } from '../../../api/stations.ts'
 import { listSystems } from '../../../api/systems.ts'
 import { listTicks } from '../../../api/ticks.ts'
@@ -41,6 +42,7 @@ export const router = express.Router()
 router.get('/factions', validateQuery('listFactions'), cacheResponses, answer(listFactions))
 router.get('/systems', validateQuery('listSystems'), cacheResponses, answer(listSystems))
 router.get('/stations', validateQuery('listStations'), cacheResponses, answer(listStations))
+router.get('/installations', validateQuery('listInstallations'), cacheResponses, answer(listInstallations))
 router.get('/ticks', validateQuery('listTicks'), cacheResponses, answer(listTicks))
 router.get('/expansion-targets', validateQuery('listExpansionTargets'), cacheResponses, answer(listExpansionTargets))
 router.get(

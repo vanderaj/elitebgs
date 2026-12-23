@@ -1,0 +1,574 @@
+[
+ {
+  "_id": "6b26f23e864ee4e985ee2800",
+  "name": "Fujimoto Extraction Hub",
+  "name_lower": "fujimoto extraction hub",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee26a6",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:35:26.000Z",
+  "last_seen": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2801",
+  "name": "Nightingale Astrophysics Lab",
+  "name_lower": "nightingale astrophysics lab",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee26a5",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:35:26.000Z",
+  "last_seen": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2802",
+  "name": "Rosewell Hydroponics Holding",
+  "name_lower": "rosewell hydroponics holding",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee26a9",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:35:26.000Z",
+  "last_seen": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2803",
+  "name": "Zoungrana Prospecting",
+  "name_lower": "zoungrana prospecting",
+  "system_id": "6b26f234864ee4e985ee26a4",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee26a8",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:35:26.000Z",
+  "last_seen": "2026-12-19T20:57:53.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2804",
+  "name": "Humphreys Oasis",
+  "name_lower": "humphreys oasis",
+  "system_id": "6b26f23d864ee4e985ee277a",
+  "controlling_minor_faction_id": "6b26f23d864ee4e985ee277e",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:59:19.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:59:19.000Z",
+  "last_seen": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2805",
+  "name": "Rocklynne Camp",
+  "name_lower": "rocklynne camp",
+  "system_id": "6b26f23d864ee4e985ee277a",
+  "controlling_minor_faction_id": "6b26f23d864ee4e985ee277b",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:59:19.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:59:19.000Z",
+  "last_seen": "2026-12-19T20:59:19.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2806",
+  "name": "Adelman Camp",
+  "name_lower": "adelman camp",
+  "system_id": "6b26f23c864ee4e985ee2761",
+  "controlling_minor_faction_id": "6b26f23c864ee4e985ee2764",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:56:39.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:56:03.000Z",
+  "last_seen": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2807",
+  "name": "Bisson Reach",
+  "name_lower": "bisson reach",
+  "system_id": "6b26f23c864ee4e985ee2761",
+  "controlling_minor_faction_id": "6b26f23c864ee4e985ee2766",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:56:39.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:56:03.000Z",
+  "last_seen": "2026-12-19T20:56:39.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2808",
+  "name": "Alonso Cultivation Estate",
+  "name_lower": "alonso cultivation estate",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "controlling_minor_faction_id": "6b26f236864ee4e985ee2703",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:02:18.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:40:19.000Z",
+  "last_seen": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2809",
+  "name": "Carson Hub",
+  "name_lower": "carson hub",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "controlling_minor_faction_id": "6b26f236864ee4e985ee2700",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:02:18.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:40:19.000Z",
+  "last_seen": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee280a",
+  "name": "Gibbs Military Complex",
+  "name_lower": "gibbs military complex",
+  "system_id": "6b26f236864ee4e985ee26ff",
+  "controlling_minor_faction_id": "6b26f236864ee4e985ee2701",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:02:18.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:40:19.000Z",
+  "last_seen": "2026-12-19T21:02:18.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee280b",
+  "name": "Emeagwali's Rest",
+  "name_lower": "emeagwali's rest",
+  "system_id": "6b26f234864ee4e985ee26c3",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee26c5",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:57:32.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:35:57.000Z",
+  "last_seen": "2026-12-19T20:57:32.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee280c",
+  "name": "Jordan Legacy",
+  "name_lower": "jordan legacy",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "controlling_minor_faction_id": "6b26f23d864ee4e985ee2771",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:57:16.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:57:16.000Z",
+  "last_seen": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee280d",
+  "name": "Kryyst Analysis Lab",
+  "name_lower": "kryyst analysis lab",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "controlling_minor_faction_id": "6b26f23d864ee4e985ee2772",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:57:16.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:57:16.000Z",
+  "last_seen": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee280e",
+  "name": "Torrens Interstellar Trading Outpost",
+  "name_lower": "torrens interstellar trading outpost",
+  "system_id": "6b26f23d864ee4e985ee276b",
+  "controlling_minor_faction_id": "6b26f23d864ee4e985ee2770",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:57:16.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:57:16.000Z",
+  "last_seen": "2026-12-19T20:57:16.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee280f",
+  "name": "Sahni Defence Hub",
+  "name_lower": "sahni defence hub",
+  "system_id": "6b26f236864ee4e985ee2708",
+  "controlling_minor_faction_id": "6b26f236864ee4e985ee270a",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:02:40.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:41:20.000Z",
+  "last_seen": "2026-12-19T21:02:40.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2810",
+  "name": "Anvil Beacon",
+  "name_lower": "anvil beacon",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "controlling_minor_faction_id": "6b26f237864ee4e985ee271f",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:45:00.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:45:00.000Z",
+  "last_seen": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2811",
+  "name": "Gluschenko Astrophysics Forum",
+  "name_lower": "gluschenko astrophysics forum",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "controlling_minor_faction_id": "6b26f237864ee4e985ee2722",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:45:00.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:45:00.000Z",
+  "last_seen": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2812",
+  "name": "Jawara Dredging Enterprise",
+  "name_lower": "jawara dredging enterprise",
+  "system_id": "6b26f237864ee4e985ee271e",
+  "controlling_minor_faction_id": "6b26f237864ee4e985ee2723",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:45:00.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:45:00.000Z",
+  "last_seen": "2026-12-19T20:45:00.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2813",
+  "name": "Golden Loch Health Club",
+  "name_lower": "golden loch health club",
+  "system_id": "6b26f235864ee4e985ee26d2",
+  "controlling_minor_faction_id": "6b26f235864ee4e985ee26d7",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:01:59.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:36:24.000Z",
+  "last_seen": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2814",
+  "name": "Hoffman Station",
+  "name_lower": "hoffman station",
+  "system_id": "6b26f235864ee4e985ee26d2",
+  "controlling_minor_faction_id": "6b26f235864ee4e985ee26d3",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:01:59.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-15T20:07:41.000Z",
+  "last_seen": "2026-12-19T21:01:59.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2815",
+  "name": "Kolmogorov City",
+  "name_lower": "kolmogorov city",
+  "system_id": "6b26f235864ee4e985ee26d2",
+  "controlling_minor_faction_id": "6b26f235864ee4e985ee26d8",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:36:50.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:36:24.000Z",
+  "last_seen": "2026-12-19T20:36:50.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2816",
+  "name": "Alonso Hospitality Resort",
+  "name_lower": "alonso hospitality resort",
+  "system_id": "6b26f234864ee4e985ee26b4",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee26b9",
+  "controlling_minor_faction_updated_at": "2026-12-19T16:32:21.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T15:32:35.000Z",
+  "last_seen": "2026-12-19T16:32:21.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2817",
+  "name": "Okusanya Agricultural Collection",
+  "name_lower": "okusanya agricultural collection",
+  "system_id": "6b26f234864ee4e985ee26b4",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee26b8",
+  "controlling_minor_faction_updated_at": "2026-12-19T16:32:21.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T15:32:35.000Z",
+  "last_seen": "2026-12-19T16:32:21.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2818",
+  "name": "Colley Drilling Hub",
+  "name_lower": "colley drilling hub",
+  "system_id": "6b26f233864ee4e985ee267c",
+  "controlling_minor_faction_id": "6b26f233864ee4e985ee267e",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:00:10.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:15:00.000Z",
+  "last_seen": "2026-12-19T21:00:10.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2819",
+  "name": "Deshpande Mining Station",
+  "name_lower": "deshpande mining station",
+  "system_id": "6b26f233864ee4e985ee267c",
+  "controlling_minor_faction_id": "6b26f233864ee4e985ee267f",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:00:10.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:15:00.000Z",
+  "last_seen": "2026-12-19T21:00:10.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee281a",
+  "name": "Weber Dock",
+  "name_lower": "weber dock",
+  "system_id": "6b26f23b864ee4e985ee2755",
+  "controlling_minor_faction_id": "6b26f23b864ee4e985ee275c",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:58:12.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:53:22.000Z",
+  "last_seen": "2026-12-19T20:58:12.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee281b",
+  "name": "Fuentes Horticultural Collection",
+  "name_lower": "fuentes horticultural collection",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "controlling_minor_faction_id": "6b26f235864ee4e985ee26da",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:51:13.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:22:53.000Z",
+  "last_seen": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee281c",
+  "name": "Hyakutake Settlement",
+  "name_lower": "hyakutake settlement",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "controlling_minor_faction_id": "6b26f235864ee4e985ee26db",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:51:13.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:22:53.000Z",
+  "last_seen": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee281d",
+  "name": "Morgan Terminal",
+  "name_lower": "morgan terminal",
+  "system_id": "6b26f235864ee4e985ee26d9",
+  "controlling_minor_faction_id": "6b26f235864ee4e985ee26dd",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:51:13.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:22:53.000Z",
+  "last_seen": "2026-12-19T20:51:13.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee281e",
+  "name": "Serre Platform",
+  "name_lower": "serre platform",
+  "system_id": "6b26f234864ee4e985ee26ac",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee26ae",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:45:48.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:35:28.000Z",
+  "last_seen": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee281f",
+  "name": "Shavyrin Station",
+  "name_lower": "shavyrin station",
+  "system_id": "6b26f234864ee4e985ee26ac",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee26af",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:45:48.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:35:28.000Z",
+  "last_seen": "2026-12-19T20:45:48.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2820",
+  "name": "Card Holdings",
+  "name_lower": "card holdings",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "controlling_minor_faction_id": "6b26f23a864ee4e985ee273d",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:59:59.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:51:03.000Z",
+  "last_seen": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2821",
+  "name": "Kim Mining Site",
+  "name_lower": "kim mining site",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "controlling_minor_faction_id": "6b26f23a864ee4e985ee273f",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:59:59.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:51:03.000Z",
+  "last_seen": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2822",
+  "name": "Kryyst Leisure District",
+  "name_lower": "kryyst leisure district",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "controlling_minor_faction_id": "6b26f23a864ee4e985ee2740",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:59:59.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:51:03.000Z",
+  "last_seen": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2823",
+  "name": "Nakagawa Mineralogic Reserve",
+  "name_lower": "nakagawa mineralogic reserve",
+  "system_id": "6b26f23a864ee4e985ee273c",
+  "controlling_minor_faction_id": "6b26f23a864ee4e985ee2741",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:59:59.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:51:03.000Z",
+  "last_seen": "2026-12-19T20:59:59.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2824",
+  "name": "Hitchen Engineering Silo",
+  "name_lower": "hitchen engineering silo",
+  "system_id": "6b26f23a864ee4e985ee274c",
+  "controlling_minor_faction_id": "6b26f23a864ee4e985ee274f",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:54:19.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:52:46.000Z",
+  "last_seen": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2825",
+  "name": "Uniyal's Venture",
+  "name_lower": "uniyal's venture",
+  "system_id": "6b26f23a864ee4e985ee274c",
+  "controlling_minor_faction_id": "6b26f23a864ee4e985ee274e",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:54:19.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:52:46.000Z",
+  "last_seen": "2026-12-19T20:54:19.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2826",
+  "name": "Asire Legacy",
+  "name_lower": "asire legacy",
+  "system_id": "6b26f234864ee4e985ee2688",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee268a",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:02:37.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:34:57.000Z",
+  "last_seen": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2827",
+  "name": "Gibson Prospect",
+  "name_lower": "gibson prospect",
+  "system_id": "6b26f234864ee4e985ee2688",
+  "controlling_minor_faction_id": "6b26f234864ee4e985ee268b",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:02:37.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:34:57.000Z",
+  "last_seen": "2026-12-19T21:02:37.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2828",
+  "name": "Grunsfeld Plant",
+  "name_lower": "grunsfeld plant",
+  "system_id": "6b26f235864ee4e985ee26cb",
+  "controlling_minor_faction_id": "6b26f235864ee4e985ee26cf",
+  "controlling_minor_faction_updated_at": "2026-12-19T20:55:17.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T20:36:22.000Z",
+  "last_seen": "2026-12-19T20:55:17.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2829",
+  "name": "Almeida Mining Exploration",
+  "name_lower": "almeida mining exploration",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "controlling_minor_faction_id": "6b26f238864ee4e985ee2737",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:02:34.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T17:21:06.000Z",
+  "last_seen": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee282a",
+  "name": "Flewitt Industrial Workshop",
+  "name_lower": "flewitt industrial workshop",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "controlling_minor_faction_id": "6b26f238864ee4e985ee2734",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:02:34.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T17:21:06.000Z",
+  "last_seen": "2026-12-19T21:02:34.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee282b",
+  "name": "Shepherd Engineering Hub",
+  "name_lower": "shepherd engineering hub",
+  "system_id": "6b26f238864ee4e985ee2731",
+  "controlling_minor_faction_id": "6b26f238864ee4e985ee2736",
+  "controlling_minor_faction_updated_at": "2026-12-19T21:02:34.000Z",
+  "seen_in": [
+   "conflict"
+  ],
+  "first_seen": "2026-12-19T17:21:06.000Z",
+  "last_seen": "2026-12-19T21:02:34.000Z"
+ }
+]

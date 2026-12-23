@@ -24,9 +24,9 @@
 // have. Every query runs through queryRunner(), so inside inTransaction() it joins the open
 // transaction: a message's master records and history commit together or not at all.
 
-import type { Insertable, Updateable } from 'kysely'
+import { sql, type Insertable, type Updateable } from 'kysely'
 
-import type { FactionId, StationId, SystemId } from '@elitebgs/db'
+import type { FactionId, InstallationRow, StationId, SystemId } from '@elitebgs/db'
 
 import {
   getConfig,
@@ -585,6 +585,68 @@ async function findStationsInSystem(systemId: SystemId, namesLower: string[]): P
   return rows.map(toStation)
 }
 
+/** The installations of this system with these names. */
+async function findInstallationsInSystem(systemId: SystemId, namesLower: string[]): Promise<InstallationRow[]> {
+  if (namesLower.length === 0) return []
+  return q()
+    .selectFrom('installations')
+    .selectAll()
+    .where('system_id', '=', systemId)
+    .where(
+      'name_lower',
+      'in',
+      namesLower.map((name) => name.toLowerCase()),
+    )
+    .execute()
+}
+
+/** One sighting of an installation: from a signal, or as a conflict's stake (with its side as owner). */
+export interface InstallationSighting {
+  systemId: SystemId
+  name: string
+  seenIn: 'signal' | 'conflict'
+  /** The message's time */
+  time: string
+  owner?: FactionId
+}
+
+/**
+ * Record a sighting: create the installation, or add to how it has been seen and widen the
+ * first and last seen times. An owner replaces the stored one only when the message is newer
+ * than the one that set it, so an old conflict never undoes a newer owner.
+ */
+async function sightInstallation(sighting: InstallationSighting): Promise<InstallationRow> {
+  const owner = sighting.owner ?? null
+  return q()
+    .insertInto('installations')
+    .values({
+      name: sighting.name,
+      name_lower: sighting.name.toLowerCase(),
+      system_id: sighting.systemId,
+      controlling_minor_faction_id: owner,
+      controlling_minor_faction_updated_at: owner ? sighting.time : null,
+      seen_in: [sighting.seenIn],
+      first_seen: sighting.time,
+      last_seen: sighting.time,
+    })
+    .onConflict((oc) =>
+      oc.columns(['system_id', 'name_lower']).doUpdateSet((eb) => {
+        const newerOwner = sql<boolean>`${eb.ref('excluded.controlling_minor_faction_id')} IS NOT NULL AND (installations.controlling_minor_faction_updated_at IS NULL OR ${eb.ref('excluded.controlling_minor_faction_updated_at')} > installations.controlling_minor_faction_updated_at)`
+        return {
+          seen_in: sql<
+            string[]
+          >`ARRAY(SELECT DISTINCT unnest(installations.seen_in || ${eb.ref('excluded.seen_in')}) ORDER BY 1)`,
+          first_seen: sql<Date>`least(installations.first_seen, ${eb.ref('excluded.first_seen')})`,
+          last_seen: sql<Date>`greatest(installations.last_seen, ${eb.ref('excluded.last_seen')})`,
+          controlling_minor_faction_id: sql<FactionId | null>`CASE WHEN ${newerOwner} THEN ${eb.ref('excluded.controlling_minor_faction_id')} ELSE installations.controlling_minor_faction_id END`,
+          controlling_minor_faction_updated_at: sql<Date | null>`CASE WHEN ${newerOwner} THEN ${eb.ref('excluded.controlling_minor_faction_updated_at')} ELSE installations.controlling_minor_faction_updated_at END`,
+        }
+      }),
+    )
+    .returningAll()
+    .executeTakeFirstOrThrow()
+}
+
 /** Create or update the station with this market id, and return it as stored. */
 async function saveStation(marketId: string, station: RecordUpdate<StationRecord>): Promise<StationRecord> {
   const values = { ...stationValues(station), market_id: marketId }
@@ -662,6 +724,8 @@ export const listenerData = Object.freeze({
   findStationByMarketId,
   stationUpdatedAt,
   findStationsInSystem,
+  findInstallationsInSystem,
+  sightInstallation,
   saveStation,
   stationHistoryBetween,
   insertStationHistory,

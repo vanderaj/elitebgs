@@ -22,6 +22,7 @@ import factionHistory from './fixtures/faction-history.json' with { type: 'json'
 import faction from './fixtures/faction.json' with { type: 'json' }
 import factions from './fixtures/factions-list.json' with { type: 'json' }
 import ingameids from './fixtures/ingameids.json' with { type: 'json' }
+import installations from './fixtures/installations-list.json' with { type: 'json' }
 import station from './fixtures/station.json' with { type: 'json' }
 import systemHistory from './fixtures/system-history.json' with { type: 'json' }
 import stations from './fixtures/stations-list.json' with { type: 'json' }
@@ -88,6 +89,7 @@ async function mockApi(page: Page, loggedIn = false) {
   await page.route('**/auth/check', (route) => route.fulfill({ json: loggedIn }))
   await page.route('**/frontend/users**', (route) => route.fulfill({ json: users }))
   await page.route('**/api/ingameids/all', (route) => route.fulfill({ json: ingameids }))
+  await page.route('**/api/ebgs/v6/installations?**', (route) => route.fulfill({ json: installations }))
   await page.route('**/api/ebgs/v6/powerplay/boom-acquisitions?**', (route) =>
     route.fulfill({ json: boomAcquisitions }),
   )

@@ -1,0 +1,55 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listInstallations
+  summary: Find installations
+  description: >-
+    Returns installations that match every filter given, 10 per page, sorted
+    by system and name. At least one filter is required. Name filters ignore
+    case. Installations are learned from signal scans and conflict stakes
+    reported to EDDN, so a system's list fills in as players visit; one with
+    the name of a known station in its system is left out.
+  tags: [Installations]
+  parameters:
+    - $ref: ../components/parameters/id.yaml
+    - $ref: ../components/parameters/name.yaml
+    - name: system
+      in: query
+      description: Installations in this system (name, ignoring case).
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 100, items: { type: string, minLength: 1, maxLength: 200 } }
+    - name: systemId
+      in: query
+      description: Installations in the system with this ID.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 100, items: { $ref: ../components/schemas/ObjectId.yaml } }
+    - name: faction
+      in: query
+      description: >-
+        Installations owned by this faction (name, ignoring case), as far as
+        conflicts have shown.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 100, items: { type: string, minLength: 1, maxLength: 200 } }
+    - name: factionId
+      in: query
+      description: >-
+        Installations owned by the faction with this ID. Takes the place of
+        `faction` when both are given.
+      style: form
+      explode: true
+      schema: { type: array, maxItems: 100, items: { $ref: ../components/schemas/ObjectId.yaml } }
+    - $ref: ../components/parameters/page.yaml
+  responses:
+    '200':
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: A page of installations.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/InstallationPage.yaml }
+    '400': { $ref: ../components/responses/BadRequest.yaml }
+    '429': { $ref: ../components/responses/TooManyRequests.yaml }
+    '500': { $ref: ../components/responses/ServerError.yaml }
