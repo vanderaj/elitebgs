@@ -474,6 +474,51 @@ describe('message filter', () => {
     expect(rejections['invalid-message'] ?? 0).toBe(invalidBefore)
   })
 
+  it('keeps megaships only when a faction of their own system owns them', async () => {
+    const { rejections } = journalModule
+    await setConfig(baseConfig)
+    const before = rejections.megaship ?? 0
+    const message: Record<string, unknown> = structuredClone(dockedSample.message)
+    const systemLower = String(message.StarSystem).toLowerCase()
+    const stationsAt = (marketId: number) =>
+      db.selectFrom('stations').select('_id').where('market_id', '=', String(marketId)).execute()
+    // The owner of the docked station is present in its system: a megaship it owns is kept
+    await journal.trackSystem({ ...message, StationType: 'MegaShip', MarketID: 3_800_000_001 }, dockedSample.header)
+    expect(await stationsAt(3_800_000_001)).toHaveLength(1)
+
+    // A faction stored elsewhere but not in this system, and a power's stronghold carrier
+    const elsewhere = fixtures.factions.find(
+      (f) =>
+        !fixtures.faction_presence.some((p) => p.faction_id === f._id && String(p.system_name_lower) === systemLower),
+    )
+    if (!elsewhere) throw new Error('The fixtures have no faction outside the docked system')
+    for (const [marketId, owner] of [
+      [3_800_000_002, String(elsewhere.name)],
+      [3_800_000_003, 'Pranav Antal'],
+    ] as const) {
+      await journal.trackSystem(
+        { ...message, StationType: 'MegaShip', MarketID: marketId, StationFaction: { Name: owner } },
+        dockedSample.header,
+      )
+      expect(await stationsAt(marketId)).toHaveLength(0)
+    }
+    expect(rejections.megaship).toBe(before + 2)
+  })
+
+  it("turns away the Independent Rescue Coalition's stations", async () => {
+    const { rejections } = journalModule
+    await setConfig(baseConfig)
+    const before = rejections['non-bgs-faction-station'] ?? 0
+    const rescue = {
+      ...structuredClone(dockedSample.message),
+      StationType: 'MegaShip',
+      MarketID: 3_800_000_004,
+      StationFaction: { Name: 'Independent Rescue Coalition' },
+    }
+    await journal.trackSystem(rescue, dockedSample.header)
+    expect(rejections['non-bgs-faction-station']).toBe(before + 1)
+  })
+
   it("takes an empty system allegiance from the controlling faction's", async () => {
     await setConfig(baseConfig)
     const message = structuredClone(jump.message)

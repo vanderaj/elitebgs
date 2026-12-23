@@ -21,7 +21,7 @@
 // caller instead of guessed.
 
 import type { DockMessageInput, JumpMessageInput, MessageHeader } from '../eddn/messages.ts'
-import { nonBGSFactions } from '../non-bgs-factions.ts'
+import { nonBGSFactions, nonBGSStationOwners } from '../non-bgs-factions.ts'
 
 // The parts of a dump record used here. The dump isn't validated against this: lookups
 // tolerate missing values, and the messages built from it pass the journal's own checks.
@@ -213,7 +213,7 @@ const STATE: Readonly<Record<string, string>> = {
   War: 'War',
 }
 
-// Station types the BGS tracks; null means skip (carriers, megaships, colonisation depots)
+// Station types the BGS tracks; null means skip (carriers, colonisation depots)
 const STATION_TYPE: Readonly<Record<string, string | null>> = {
   'Coriolis Starport': 'Coriolis',
   'Orbis Starport': 'Orbis',
@@ -227,7 +227,7 @@ const STATION_TYPE: Readonly<Record<string, string | null>> = {
   Settlement: 'OnFootSettlement',
   'Surface Settlement': 'OnFootSettlement',
   'Drake-Class Carrier': null,
-  'Mega ship': null,
+  'Mega ship': 'MegaShip',
   'Space Construction Depot': null,
   'Planetary Construction Depot': null,
 }
@@ -405,6 +405,9 @@ export function toDockMessages(record: SpanshRecord, unknown: UnknownValues = {}
     skipped[reason] = (skipped[reason] ?? 0) + 1
   }
   const factionAllegiance = new Map((record.factions ?? []).map((f) => [f.name, f.allegiance]))
+  const bgsFactions = new Set(
+    (record.factions ?? []).map((f) => f.name).filter((name) => !nonBGSFactions.includes(name)),
+  )
 
   for (const s of stationsOf(record)) {
     if (!s.type) {
@@ -418,6 +421,16 @@ export function toDockMessages(record: SpanshRecord, unknown: UnknownValues = {}
     }
     if (!type) {
       skip('unknown-type')
+      continue
+    }
+    // Megaships count only when a faction of the system owns them (as the listener decides)
+    if (
+      type === 'MegaShip' &&
+      (!s.controllingFaction ||
+        !bgsFactions.has(s.controllingFaction) ||
+        nonBGSStationOwners.includes(s.controllingFaction))
+    ) {
+      skip('megaship not owned by a system faction')
       continue
     }
     // Colonisation builds, not yet part of the BGS

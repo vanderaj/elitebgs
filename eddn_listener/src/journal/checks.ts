@@ -31,7 +31,7 @@ import {
   type MessageHeader,
   type StationMessage,
 } from '../eddn/messages.ts'
-import { nonBGSFactions } from '../non-bgs-factions.ts'
+import { nonBGSFactions, nonBGSStationOwners } from '../non-bgs-factions.ts'
 import { ConstructionSiteRejected, MessageRejected } from './rejections.ts'
 
 const OLDEST_TIMESTAMP = new Date('2017-10-07T00:00:00Z')
@@ -75,18 +75,19 @@ function rejectConstructionSite(raw: unknown): void {
 }
 
 /**
- * Reject a fleet carrier or megaship before its shape is checked: carriers say they are 0 ls
- * from the star, or leave the distance out, which the schema turns away as invalid.
+ * Reject a fleet carrier before its shape is checked: carriers say they are 0 ls from the
+ * star, or leave the distance out, which the schema turns away as invalid. Megaships go on:
+ * the station handler keeps those a faction of their system owns.
  */
-function rejectMobileStation(raw: unknown): void {
-  if (!isRecord(raw)) return
-  if (raw.StationType === 'FleetCarrier') throw new MessageRejected('fleet-carrier', 'Message from Fleet Carrier')
-  if (raw.StationType === 'MegaShip') throw new MessageRejected('megaship', 'Message from Mega Ship')
+function rejectFleetCarrier(raw: unknown): void {
+  if (isRecord(raw) && raw.StationType === 'FleetCarrier') {
+    throw new MessageRejected('fleet-carrier', 'Message from Fleet Carrier')
+  }
 }
 
 function rejectNonBGSOwner(owner: string): void {
   const ownerLower = owner.toLowerCase()
-  if (nonBGSFactions.some((name) => name.toLowerCase() === ownerLower)) {
+  if ([...nonBGSFactions, ...nonBGSStationOwners].some((name) => name.toLowerCase() === ownerLower)) {
     throw new MessageRejected('non-bgs-faction-station', 'Station owned by Non BGS Faction')
   }
 }
@@ -130,7 +131,7 @@ export async function checkJumpMessage(raw: unknown, rawHeader: unknown, options
 /** Check a Docked (or docked Location) message, and fill in its defaults. */
 export async function checkDockMessage(raw: unknown, rawHeader: unknown, options: CheckOptions): Promise<DockMessage> {
   rejectConstructionSite(raw)
-  rejectMobileStation(raw)
+  rejectFleetCarrier(raw)
   const parsed = dockMessageSchema.safeParse(raw)
   const header = headerSchema.safeParse(rawHeader)
   if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')

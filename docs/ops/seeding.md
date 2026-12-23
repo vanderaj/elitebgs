@@ -4,11 +4,11 @@ A new Elite BGS database starts empty. EDDN only reports systems and stations th
 
 ## What you get
 
-- Every populated system (about 160,000) with its factions, influence and states, and every BGS station (starports, outposts, planetary ports and settlements).
+- Every populated system (about 160,000) with its factions, influence and states, and every BGS station (starports, outposts, planetary ports, settlements, and megaships owned by a faction of their system, such as Dove Enigma).
 - One history entry per system, faction presence and station, marked `updated_by: "Spansh"` and dated from Spansh's own timestamps, so charts start from the dump date.
 - Tick history comes separately: `tick_listener` loads every tick since 2018 when it first connects.
 
-Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fills them in as players visit), history before the dump, fleet carriers, megaships (including prison megaship systems, which have no BGS) and colonisation construction sites. Details are in [docs/design/spansh-import.md](../design/spansh-import.md).
+Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fills them in as players visit), history before the dump, fleet carriers, other megaships (stronghold carriers, detention and rescue ships, The Gnosis, and prison megaship systems, which have no BGS) and colonisation construction sites. Details are in [docs/design/spansh-import.md](../design/spansh-import.md).
 
 ## Steps
 

@@ -94,7 +94,7 @@ Spansh `stations[].state` (`Construction`, `DamagedHuman`, `UnderRepairs`) is th
 | Planetary Port | `CraterPort` | no |
 | **Planetary Outpost** | **`CraterOutpost` or `SurfaceStation`**: Spansh merges the two | yes, both seen |
 | Settlement, Surface Settlement | `OnFootSettlement` | no |
-| Mega ship | `MegaShip`: skipped | no |
+| Mega ship | `MegaShip`, when a faction of the system owns it (others skipped as `megaship not owned by a system faction`) | no |
 | Space Construction Depot | `SpaceConstructionDepot`: skipped until colonisation is tracked | yes |
 | Planetary Construction Depot | `PlanetaryConstructionDepot`: skipped | no |
 | Drake-Class Carrier | `FleetCarrier`: skipped | yes |

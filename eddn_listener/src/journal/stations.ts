@@ -25,6 +25,8 @@ import { differsFromStationHistory, recentWindow, sameEntries } from './compare.
 import type { JournalContext } from './context.ts'
 import { MessageRejected } from './rejections.ts'
 
+const MEGASHIP = 'MegaShip'
+
 /** The station's services as stored. */
 export function stationServices(message: StationMessage): StationService[] {
   return message.StationServices.map((service) => ({
@@ -43,7 +45,17 @@ export async function findOrCreateStation(
 ): Promise<{ station: StationRecord; faction: FactionRecord }> {
   const marketId = String(message.MarketID)
   const system = await data.findSystemByAddress(String(message.SystemAddress))
-  const faction = await data.findFactionByName(message.StationFaction.Name.toLowerCase())
+  const ownerLower = message.StationFaction.Name.toLowerCase()
+  if (system && message.StationType === MEGASHIP) {
+    // A megaship is a BGS asset only when a faction of its own system owns it: those don't
+    // move (Dionysus, Dove Enigma, the Colonia bridge ships). Stronghold carriers (a power's),
+    // detention ships and The Gnosis (Canonn Gnosis Division, never in its system's list) aren't.
+    const owner = await data.findFactionForSystem(ownerLower, system._id)
+    if (!owner?.faction_presence?.length) {
+      throw new MessageRejected('megaship', `Megaship not owned by a faction of its system: ${message.StarSystem}`)
+    }
+  }
+  const faction = await data.findFactionByName(ownerLower)
   if (!system || !faction) {
     throw new MessageRejected(
       'station-system-or-faction-unknown',

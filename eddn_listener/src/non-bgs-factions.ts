@@ -60,3 +60,8 @@ export const nonBGSFactions: readonly string[] = [
   'Domino Green',
   'Hero Ferrari',
 ]
+
+// Factions the game lists in systems (at a fixed influence of about 1%), so they stay in the
+// factions lists, but whose stations are not BGS assets: the Independent Rescue Coalition's
+// rescue megaships, which can move and are often left abandoned.
+export const nonBGSStationOwners: readonly string[] = ['Independent Rescue Coalition']
