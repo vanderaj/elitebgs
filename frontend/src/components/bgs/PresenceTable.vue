@@ -116,6 +116,8 @@ export interface PresenceRow {
   id: string
   name: string
   controlling: boolean
+  /** named after the system, so Retreat can't force it out */
+  native?: boolean
   /** how many of the system's stations and installations the faction owns, in a system's factions table */
   assets?: number
   influence: number

@@ -42,6 +42,8 @@ describe('influenceWarnings', () => {
     expect(kinds([row('A', 0.02, { active: [{ state: 'retreat' }] })], false)).toEqual({ A: [] })
     // 0 means it has gone, and 2.5% exactly is safe
     expect(kinds([row('A', 0), row('B', 0.025)], false)).toEqual({ A: [], B: [] })
+    // A native faction can't be forced out
+    expect(kinds([row('A', 0.01, { native: true })], false)).toEqual({ A: [] })
   })
 
   it('warns of a conflict between factions above 7% within 2 points, not already in one', () => {

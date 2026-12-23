@@ -35,7 +35,7 @@ export const GLOSSARY = {
   influence: term(
     'Influence',
     'Each faction’s share of influence in a system, as a percentage. The factions in a system add up to 100%. Commanders raise a faction’s influence by working for it and lower it by working against it, and the change shows at the next tick.',
-    'A faction above 75% can go into Expansion. One below 2.5% in a system it is not native to goes into Retreat and can leave the system. When one faction’s influence crosses another’s, the two can go into conflict.',
+    'A faction above 75% can go into Expansion. One below 2.5% in a system it is not native to goes into Retreat and can leave the system. No game data says where a faction is native, so Elite BGS counts a faction named after the system (Uniting Arque in Arque) as native there, plus a few known exceptions such as The Nameless in Carcosa. When one faction’s influence crosses another’s, the two can go into conflict.',
   ),
   'controlling-faction': term(
     'Controlling faction',

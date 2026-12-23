@@ -16,7 +16,7 @@
 
 // What a faction's influence in a system is close to setting off, from the BGS rules in the
 // Guide: Expansion over 75%, a coup over 60% (for a faction that doesn't control the system),
-// Retreat under 2.5%, and a conflict when one faction's influence crosses another's and either of
+// Retreat under 2.5% (for a faction not native to the system), and a conflict when one faction's influence crosses another's and either of
 // them owns an asset (a station, port, settlement or installation) in the system, with the kind
 // of conflict their governments' ethos makes likely. A warning is left out when the faction
 // already has the state it warns of.
@@ -49,6 +49,8 @@ export interface WarningRow {
   // How many of the system's stations the faction controls, when known
   assets?: number
   influence: number
+  // Native to the system (named after it): Retreat can't force it out
+  native?: boolean
   // The government's game id ("democracy"), for the likely kind of conflict
   governmentId?: string
   // The main state's game id: a faction can be at war with no active states listed
@@ -117,7 +119,7 @@ export function influenceWarnings(
         detail: `Over 60% influence (${percent(row.influence)}) without control: starts a coup against the controlling faction`,
       })
     }
-    if (row.influence > 0 && row.influence < RETREAT_BELOW && !has(row, (s) => s === 'retreat')) {
+    if (!row.native && row.influence > 0 && row.influence < RETREAT_BELOW && !has(row, (s) => s === 'retreat')) {
       warnings.push({
         kind: 'retreat',
         label: 'Retreat risk',

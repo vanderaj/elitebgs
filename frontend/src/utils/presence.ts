@@ -17,6 +17,7 @@
 import type { Faction, System } from '@/api/client'
 import type { PresenceRow } from '@/components/bgs/PresenceTable.vue'
 import type { NameKind } from '@/stores/gameNames'
+import { isNativeFaction } from '@/utils/native'
 
 type NameOf = (kind: NameKind, value: string | null | undefined) => string
 
@@ -27,6 +28,7 @@ export function factionRows(faction: Faction, name: NameOf): PresenceRow[] {
     id: p.system_id,
     name: p.system_name,
     controlling: p.system_details?.controlling_minor_faction_id === faction._id,
+    native: isNativeFaction(faction.name, p.system_name),
     influence: p.influence,
     state: name('state', p.state),
     stateId: p.state ?? undefined,
@@ -50,6 +52,7 @@ export function systemRows(system: System, name: NameOf): PresenceRow[] {
         id: f.faction_id,
         name: f.name,
         controlling: f.faction_id === system.controlling_minor_faction_id,
+        native: isNativeFaction(f.name, system.name),
         ...(f.assets === undefined ? {} : { assets: f.assets }),
         // Each faction's own government and allegiance (upstream #65)
         government: name('government', details.government),
