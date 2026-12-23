@@ -78,6 +78,10 @@ const schema = z
       z.string().min(32, 'must be at least 32 characters (openssl rand -hex 32)').optional(),
     ),
 
+    // Where the admin page's health check finds the other services' /health (on this host)
+    EDDN_LISTENER_URL: z.url().default('http://127.0.0.1:3013'),
+    TICK_LISTENER_URL: z.url().default('http://127.0.0.1:3014'),
+
     REDIS_ENABLED: bool.prefault('false'),
     REDIS_URL: z.url().optional(),
     REDIS_CACHE_TTL: z.coerce.number().int().positive().default(300),
@@ -107,6 +111,8 @@ export const config = Object.freeze({
   apiRateLimit: env.API_RATE_LIMIT,
   discord: { clientId: env.DISCORD_CLIENT_ID, clientSecret: env.DISCORD_CLIENT_SECRET },
   guildBot: { enabled: env.GUILD_BOT_ENABLED, url: env.GUILD_BOT_URL, secret: env.GUILD_BOT_SECRET },
+  /** Base URLs of the services whose /health the admin page shows (the guild bot's is guildBot.url) */
+  services: { eddnListener: env.EDDN_LISTENER_URL, tickListener: env.TICK_LISTENER_URL },
   redis: { enabled: env.REDIS_ENABLED, url: env.REDIS_URL, ttl: env.REDIS_CACHE_TTL },
   bugsnag: { enabled: env.BUGSNAG_ENABLED, apiKey: env.BUGSNAG_API_KEY },
   log: { level: env.LOG_LEVEL },

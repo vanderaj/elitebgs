@@ -87,7 +87,7 @@ Nobody is an administrator on a new installation, and the website can't create o
 
 4. They reload the site. An Administration button appears in the top bar (and in the account menu on narrow screens).
 
-From then on, give and take away access on the Admin page instead of in the database. Keep at least two administrators, so one can fix the other's account. If every administrator is locked out, repeat the steps above.
+From then on, give and take away access on the Admin page instead of in the database. Its Health tab shows whether each service is up, with the EDDN listener's queue and the messages it has turned away. Keep at least two administrators, so one can fix the other's account. If every administrator is locked out, repeat the steps above.
 
 On the development stack, connect as the superuser from `.env`:
 

@@ -138,6 +138,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Route names and params are checked when the site is built (typed routes from Vue Router 5) ([#58](https://github.com/vanderaj/elitebgs/pull/58)).
 - A system's page lists its stations and installations, each with its owner, and a conflict's stake says when it is an installation ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
 - The conflict risk warning says whether a war or an election is likely, from the two factions' ethos (an Ethos entry in the Guide explains it, after Cmdr Purrfect's BGS guide). Conflict cards show the asset each side would lose and what kind it is: a station type, settlement or installation, and conflict types read Civil War rather than Civilwar. Factions named after their system count as native there and get no Retreat warning, since no game data says where a faction is native ([#83](https://github.com/vanderaj/elitebgs/pull/83)).
+- The Admin page has a Health tab for administrators: whether the backend, the EDDN and tick listeners and the guild bot are up, how many people are signed in, the EDDN listener's queue, message rate and messages turned away by reason, refreshed every 30 seconds ([#84](https://github.com/vanderaj/elitebgs/pull/84)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend
@@ -149,6 +150,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - One error handler, with shared error types for bad requests, missing data and busy resources ([#36](https://github.com/vanderaj/elitebgs/pull/36)).
 - Users can delete their own accounts again; deleting an account signs it out everywhere ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#12](https://github.com/vanderaj/elitebgs/pull/12)).
 - Discord login setup is documented, including making the first administrator ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
+- `GET /frontend/health` (administrators only) gathers every service's `/health` from this host, at addresses from the configuration (`EDDN_LISTENER_URL`, `TICK_LISTENER_URL`, `GUILD_BOT_URL`), with a short timeout, passing on only the fields each service is known to report ([#84](https://github.com/vanderaj/elitebgs/pull/84)).
 
 ### eddn_listener
 

@@ -92,6 +92,12 @@ describe('logged-in user', () => {
     expect(res.status).toBe(403)
   })
 
+  it('cannot see the services’ health without admin access', async () => {
+    const { cookie } = await loginAs(ctx.db)
+    expect((await request(ctx.app).get('/frontend/health').set('Cookie', cookie)).status).toBe(403)
+    expect((await request(ctx.app).get('/frontend/health')).status).toBe(401)
+  })
+
   it('cannot grant itself admin access', async () => {
     const { cookie, user } = await loginAs(ctx.db)
     await request(ctx.app)
@@ -357,6 +363,23 @@ describe('admin user', () => {
     }
     const found = await request(ctx.app).get('/frontend/users?beginsWith=test&page=1').set('Cookie', cookie)
     expect(found.status).toBe(200)
+  })
+
+  it('sees every service’s health, with the backend’s own and how many are signed in', async () => {
+    const { cookie } = await loginAs(ctx.db, { access: 'ADMIN' })
+    const res = await request(ctx.app).get('/frontend/health').set('Cookie', cookie)
+    expect(res.status).toBe(200)
+    expect(res.headers['cache-control']).toBe('no-store')
+    const services = res.body.services as { name: string; status: string; details?: Record<string, unknown> }[]
+    expect(services.map((s) => [s.name, s.status])).toEqual([
+      ['Backend', 'up'],
+      // Nothing listens where the tests point them
+      ['EDDN listener', 'unreachable'],
+      ['Tick listener', 'unreachable'],
+      ['Guild bot', 'unreachable'],
+    ])
+    expect(services[0]?.details).toMatchObject({ database: 'up', redis: 'disabled', version: '9.0.0' })
+    expect(services[0]?.details?.signedInSessions).toBeGreaterThanOrEqual(1)
   })
 })
 

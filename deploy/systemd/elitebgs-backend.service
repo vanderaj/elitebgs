@@ -21,6 +21,8 @@ Group=elitebgs
 WorkingDirectory=/opt/elitebgs/current/backend
 ExecStart=/usr/bin/node src/index.ts
 Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4011 ELITEBGS_SKIP_DOTENV=true
+# The other services' production ports, for the admin page's health check
+Environment=EDDN_LISTENER_URL=http://127.0.0.1:4013 TICK_LISTENER_URL=http://127.0.0.1:4014
 EnvironmentFile=-/etc/elitebgs/backend.env
 LoadCredential=secrets.env:/etc/elitebgs/credentials/backend.env
 Restart=on-failure

@@ -14,16 +14,24 @@
   limitations under the License.
 -->
 
-<!-- Administration: find users, change their access, delete accounts. The server checks
-     administrator access on every request; this page only hides what can't be used. -->
+<!-- Administration: find users, change their access, delete accounts, and see the services'
+     health. The server checks administrator access on every request; this page only hides
+     what can't be used. -->
 <template>
   <v-container>
-    <h1 class="text-headline-large mb-4">Users</h1>
+    <h1 class="text-headline-large mb-4">Administration</h1>
 
     <template v-if="!auth.loaded" />
-    <login-prompt v-else-if="!auth.authenticated">Log in as an administrator to manage users.</login-prompt>
+    <login-prompt v-else-if="!auth.authenticated">Log in as an administrator to manage Elite BGS.</login-prompt>
     <p v-else-if="!auth.isAdmin" class="text-body-large">This page needs administrator access.</p>
     <template v-else>
+      <v-tabs v-model="tab" class="mb-6" color="primary">
+        <v-tab value="users">Users</v-tab>
+        <v-tab value="health">Health</v-tab>
+      </v-tabs>
+      <services-health v-if="tab === 'health'" />
+    </template>
+    <template v-if="auth.isAdmin && tab === 'users'">
       <v-row>
         <v-col cols="12" sm="8" md="6">
           <v-text-field
@@ -108,10 +116,12 @@
 import { mdiAccountRemove, mdiMagnify } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { computed, ref, shallowRef, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { type AdminUser, fetchUsers, setAccess } from '@/api/admin'
 import { type Access, deleteAccount } from '@/api/auth'
 import LoadingOutline from '@/components/LoadingOutline.vue'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
+import ServicesHealth from '@/components/admin/ServicesHealth.vue'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import { useDebounce } from '@/composables/useDebounce'
@@ -120,8 +130,18 @@ import { ACCESS_NAMES, FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
 import { countOf, formatCount } from '@/utils/bgs'
 
-useHead({ title: 'Users' })
+useHead({ title: 'Administration' })
 const auth = useAuthStore()
+const route = useRoute()
+const router = useRouter()
+
+// The tab is in the URL, so a refresh or a shared link opens the same one
+const tab = computed({
+  get: () => (route.query.tab === 'health' ? 'health' : 'users'),
+  set: (value: string) => {
+    void router.replace({ query: { ...route.query, tab: value === 'health' ? 'health' : undefined } })
+  },
+})
 
 // The columns that show a field, with its help (Monitoring and Delete are the admin's tools)
 const FIELD_HEADERS = [

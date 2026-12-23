@@ -46,6 +46,17 @@ export async function endSessionsOf(discordId: string): Promise<void> {
     .execute()
 }
 
+/** How many sessions are signed in now (unexpired and holding a login). */
+export async function countSignedInSessions(): Promise<number> {
+  const row = await db
+    .selectFrom('sessions')
+    .select((eb) => eb.fn.countAll<string>().as('n'))
+    .where('expire', '>', new Date())
+    .where(sql<SqlBool>`sess -> 'passport' ->> 'user' is not null`)
+    .executeTakeFirst()
+  return Number(row?.n ?? 0)
+}
+
 /** Whether the database answers a trivial query within two seconds. */
 export async function databaseIsUp(): Promise<boolean> {
   return poolIsUp(pool)
