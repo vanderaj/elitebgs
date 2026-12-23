@@ -1528,5 +1528,47 @@
    "vistagenomics",
    "registeringcolonisation"
   ]
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2786",
+  "station_id": "6b26f23e864ee4e985ee2785",
+  "updated_at": "2026-12-19T20:37:38.000Z",
+  "updated_by": "EDDN",
+  "type": "megaship",
+  "government": "$government_cooperative;",
+  "allegiance": "independent",
+  "state": "expansion",
+  "controlling_minor_faction_cased": "Colonia Council",
+  "controlling_minor_faction": "colonia council",
+  "controlling_minor_faction_id": "6b26f232864ee4e985ee265c",
+  "services": [
+   "dock",
+   "autodock",
+   "blackmarket",
+   "commodities",
+   "contacts",
+   "exploration",
+   "missions",
+   "outfitting",
+   "crewlounge",
+   "rearm",
+   "refuel",
+   "repair",
+   "tuning",
+   "engineer",
+   "missionsgenerated",
+   "flightcontroller",
+   "stationoperations",
+   "searchrescue",
+   "stationMenu",
+   "shop",
+   "livery",
+   "socialspace",
+   "bartender",
+   "vistagenomics",
+   "pioneersupplies",
+   "apexinterstellar",
+   "frontlinesolutions"
+  ]
  }
 ]

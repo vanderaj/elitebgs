@@ -52,6 +52,10 @@ describe('copying the old MongoDB fixtures', () => {
     // sample (eddn_listener's replay test), so they are left out of this comparison
     rows.systems = rows.systems.map(withoutPowerplay)
     expected.systems = expected.systems.map(withoutPowerplay)
+    // Nor megaships (stored since faction-owned ones count as BGS assets)
+    const megaships = new Set(expected.stations.filter((s) => s.type === 'megaship').map((s) => s._id))
+    expected.stations = expected.stations.filter((s) => !megaships.has(s._id))
+    expected.station_history = expected.station_history.filter((h) => !megaships.has(h.station_id))
     for (const table of Object.keys(expected) as (keyof typeof expected)[]) {
       expect(rows[table], table).toEqual(expected[table])
     }

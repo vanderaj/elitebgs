@@ -168,6 +168,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - `npm run import:spansh` seeds a database from Spansh's galaxy dump through the same code path as live messages ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
 - PowerPlay values are read from FSDJump, Location and CarrierJump messages (an unusable value is dropped, not the message), and cleared when a system is outside PowerPlay. `npm run import:spansh -- --powerplay-only` fills them in from a Spansh dump without touching anything else ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
 - Rejection counts say why: jumps into systems with no factions, nearly all of the old `invalid-message` count, are counted as `unpopulated`, and fleet carriers that give no distance from the star as `fleet-carrier`. A system message with an empty allegiance, which some new colonies send, is no longer rejected: it takes the controlling faction's allegiance ([#80](https://github.com/vanderaj/elitebgs/pull/80)).
+- Megaships owned by a faction of their own system, such as Dove Enigma, Dionysus and the Colonia bridge ships, are now stored as stations: they don't move and count as BGS assets. Stronghold carriers, detention and rescue ships and The Gnosis are still turned away, from EDDN and from the Spansh import ([#81](https://github.com/vanderaj/elitebgs/pull/81)).
 
 ### tick_listener
 

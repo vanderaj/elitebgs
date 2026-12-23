@@ -6324,7 +6324,7 @@ exports[`GET /api/ebgs/v6/stations > by allegiance 1`] = `
     "pages": 2,
     "pagingCounter": 1,
     "prevPage": null,
-    "total": 19,
+    "total": 20,
   },
   "status": 200,
 }
@@ -9709,7 +9709,7 @@ exports[`GET /api/ebgs/v6/stations > by state 1`] = `
     "pages": 2,
     "pagingCounter": 1,
     "prevPage": null,
-    "total": 15,
+    "total": 16,
   },
   "status": 200,
 }

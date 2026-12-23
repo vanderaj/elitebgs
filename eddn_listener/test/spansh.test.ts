@@ -230,6 +230,37 @@ describe('Spansh station records', () => {
     }
     expect(messages.every((m) => m.message.DistFromStarLS > 0)).toBe(true)
   })
+
+  it('keep megaships only when a faction of the system owns them', () => {
+    const forge = record.stations?.find((s) => s.name === 'Bhujerba Forge')
+    if (!forge) throw new Error('No station Bhujerba Forge')
+    const megaship = (id: number, owner: string) => ({
+      ...forge,
+      id,
+      name: `Megaship ${String(id)}`,
+      type: 'Mega ship',
+      controllingFaction: owner,
+    })
+    const first = record.factions[0]
+    if (!first) throw new Error('The record has no factions')
+    const owner = first.name
+    const withMegaships: SpanshRecord = {
+      ...record,
+      bodies: [],
+      factions: [...record.factions, { ...first, name: 'Independent Rescue Coalition' }],
+      stations: [
+        megaship(1, owner),
+        megaship(2, 'Pranav Antal'), // a power's stronghold carrier
+        megaship(3, 'Independent Rescue Coalition'), // listed in the system, but not a BGS owner
+        megaship(4, 'Canonn Gnosis Division'),
+      ],
+    }
+    const result = toDockMessages(withMegaships)
+    expect(result.messages.map((m) => [m.message.StationName, m.message.StationType])).toEqual([
+      ['Megaship 1', 'MegaShip'],
+    ])
+    expect(result.skipped).toEqual({ 'megaship not owned by a system faction': 3 })
+  })
 })
 
 describe('Spansh dump lines', () => {

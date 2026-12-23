@@ -2053,5 +2053,64 @@
    "registeringcolonisation"
   ],
   "updated_at": "2026-12-19T21:02:48.000Z"
+ },
+ {
+  "_id": "6b26f23e864ee4e985ee2785",
+  "name": "Dove Enigma",
+  "name_lower": "dove enigma",
+  "name_aliases": [],
+  "market_id": "128844088",
+  "type": "megaship",
+  "system": "Colonia",
+  "system_lower": "colonia",
+  "system_id": "6b26f232864ee4e985ee265a",
+  "government": "$government_cooperative;",
+  "economy": "$economy_extraction;",
+  "all_economies": [
+   {
+    "name": "$economy_extraction;",
+    "proportion": 0.75
+   },
+   {
+    "name": "$economy_industrial;",
+    "proportion": 0.25
+   }
+  ],
+  "allegiance": "independent",
+  "state": "expansion",
+  "distance_from_star": 1492.120774,
+  "controlling_minor_faction_cased": "Colonia Council",
+  "controlling_minor_faction": "colonia council",
+  "controlling_minor_faction_id": "6b26f232864ee4e985ee265c",
+  "services": [
+   "dock",
+   "autodock",
+   "blackmarket",
+   "commodities",
+   "contacts",
+   "exploration",
+   "missions",
+   "outfitting",
+   "crewlounge",
+   "rearm",
+   "refuel",
+   "repair",
+   "tuning",
+   "engineer",
+   "missionsgenerated",
+   "flightcontroller",
+   "stationoperations",
+   "searchrescue",
+   "stationMenu",
+   "shop",
+   "livery",
+   "socialspace",
+   "bartender",
+   "vistagenomics",
+   "pioneersupplies",
+   "apexinterstellar",
+   "frontlinesolutions"
+  ],
+  "updated_at": "2026-12-19T21:02:34.000Z"
  }
 ]
