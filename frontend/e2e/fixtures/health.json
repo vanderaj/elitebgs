@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-12-23T04:00:00.000Z",
+  "services": [
+    {
+      "name": "Backend",
+      "status": "up",
+      "details": {
+        "database": "up",
+        "redis": "disabled",
+        "version": "9.0.0",
+        "uptimeSeconds": 7500,
+        "signedInSessions": 3
+      }
+    },
+    {
+      "name": "EDDN listener",
+      "status": "up",
+      "responseMs": 4,
+      "details": {
+        "healthy": true,
+        "database": "up",
+        "lastMessageAt": "2026-12-23T03:59:58.000Z",
+        "messages": 37382,
+        "reconnects": 0,
+        "queue": { "running": 1, "waiting": 0, "done": 22979, "failed": 0, "dropped": 0 },
+        "rejections": { "unpopulated": 1393, "fleet-carrier": 478, "construction-site": 430 }
+      }
+    },
+    {
+      "name": "Tick listener",
+      "status": "unreachable",
+      "responseMs": 2000
+    },
+    { "name": "Guild bot", "status": "not-configured" }
+  ]
+}

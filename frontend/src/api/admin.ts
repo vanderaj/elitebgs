@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-// The administrators' user endpoints (/frontend/users). Like /auth/*, they are the site's own and
+// The administrators' endpoints (/frontend/users, /frontend/health). Like /auth/*, they are the site's own and
 // not part of the public API.
 
 import type { Access, AuthUser } from '@/api/auth'
@@ -54,4 +54,29 @@ export async function setAccess(user: AdminUser, access: Access, fetchFn: Fetch 
     body: JSON.stringify({ _id: user._id, username: user.username, discriminator: user.discriminator ?? '', access }),
   })
   return response.ok && (await response.json()) === true
+}
+
+export type ServiceStatus = 'up' | 'unhealthy' | 'unreachable' | 'not-configured'
+
+/** One service, as the backend's health check found it; details are what its /health reports */
+export interface ServiceHealth {
+  name: string
+  status: ServiceStatus
+  responseMs?: number
+  details?: Record<string, unknown>
+}
+
+export interface HealthReport {
+  checkedAt: string
+  services: ServiceHealth[]
+}
+
+export async function fetchHealth(
+  { signal }: { signal?: AbortSignal } = {},
+  fetchFn: Fetch = fetch,
+): Promise<HealthReport> {
+  const response = await fetchFn(sitePath('/frontend/health'), { signal: signal ?? null })
+  if (!response.ok) throw new Error(`health: ${response.status}`)
+  const body = (await response.json()) as Partial<HealthReport>
+  return { checkedAt: body.checkedAt ?? new Date().toISOString(), services: body.services ?? [] }
 }

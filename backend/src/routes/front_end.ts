@@ -19,7 +19,12 @@ import lodash from 'lodash'
 
 import { isObjectId, toId, type UserId } from '@elitebgs/db'
 
+import { config } from '../config.ts'
+import { countSignedInSessions, databaseIsUp } from '../data/sessions.ts'
 import { ACCESS, listUsersPage, updateUserFields, type UserFields } from '../data/users.ts'
+import { checkService, type ServiceHealth } from '../modules/health/services.ts'
+import { objCache } from '../modules/utilities/rediscache.ts'
+import { version } from '../version.ts'
 
 const adminAccess = 'ADMIN'
 
@@ -63,6 +68,36 @@ router.get('/users', requireAdmin, async (req, res, next) => {
       page ? Number(page) : 1,
     )
     res.status(200).json(result)
+  } catch (err) {
+    next(err)
+  }
+})
+
+// The health of every service, for the admin page. The other services are asked on this host,
+// at the addresses in the configuration.
+router.get('/health', requireAdmin, async (_req, res, next) => {
+  try {
+    const [database, ...services] = await Promise.all([
+      databaseIsUp(),
+      checkService({ name: 'EDDN listener', kind: 'eddnListener', base: config.services.eddnListener }),
+      checkService({ name: 'Tick listener', kind: 'tickListener', base: config.services.tickListener }),
+      checkService({ name: 'Guild bot', kind: 'guildBot', base: config.guildBot.url }),
+    ])
+    // Only asked of a database that answers, so a down one doesn't hold the page up
+    const sessions = database ? await countSignedInSessions().catch(() => null) : null
+    const backend: ServiceHealth = {
+      name: 'Backend',
+      status: database ? 'up' : 'unhealthy',
+      details: {
+        database: database ? 'up' : 'down',
+        redis: objCache().status(),
+        version,
+        uptimeSeconds: Math.round(process.uptime()),
+        signedInSessions: sessions,
+      },
+    }
+    res.set('Cache-Control', 'no-store')
+    res.status(200).json({ checkedAt: new Date().toISOString(), services: [backend, ...services] })
   } catch (err) {
     next(err)
   }

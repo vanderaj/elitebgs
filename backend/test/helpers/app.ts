@@ -64,6 +64,11 @@ function configureEnv(): void {
   process.env.BUGSNAG_ENABLED = 'false'
   process.env.GUILD_BOT_ENABLED = 'false'
   process.env.PUBLIC_URL = 'https://bgs.example.test'
+  // The admin health page asks the other services: nothing listens on port 1, so they're
+  // unreachable rather than whatever a developer has running
+  process.env.EDDN_LISTENER_URL = 'http://127.0.0.1:1'
+  process.env.TICK_LISTENER_URL = 'http://127.0.0.1:1'
+  process.env.GUILD_BOT_URL = 'http://127.0.0.1:1'
   // Defaults for what a developer's .env may leave out (or empty)
   const defaults = {
     SESSION_SECRET: crypto.randomBytes(32).toString('hex'),
