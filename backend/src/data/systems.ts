@@ -379,20 +379,47 @@ async function factionDetailsOf(systems: SystemRow[]): Promise<Map<string, Map<s
   return details
 }
 
-/** How many stations each faction controls in each of these systems, keyed `system|faction`. */
+/**
+ * How many stations and installations each faction owns in each of these systems, keyed
+ * `system|faction`. An installation named like a station of its system is the station (as the
+ * installations list has it), so it isn't counted twice.
+ */
 async function assetCounts(systemIds: SystemRow['_id'][]): Promise<Map<string, number>> {
   if (systemIds.length === 0) return new Map()
-  const rows = await db
-    .selectFrom('stations')
-    .select(['system_id', 'controlling_minor_faction_id', (eb) => eb.fn.countAll<string>().as('n')])
-    .where('system_id', 'in', systemIds)
-    .where('controlling_minor_faction_id', 'is not', null)
-    .groupBy(['system_id', 'controlling_minor_faction_id'])
-    .execute()
-  // Both are set: the query matched on the system and left out stations with no owner
-  return new Map(
-    rows.map((row) => [`${String(row.system_id)}|${String(row.controlling_minor_faction_id)}`, Number(row.n)]),
-  )
+  const [stations, installations] = await Promise.all([
+    db
+      .selectFrom('stations')
+      .select(['system_id', 'controlling_minor_faction_id', (eb) => eb.fn.countAll<string>().as('n')])
+      .where('system_id', 'in', systemIds)
+      .where('controlling_minor_faction_id', 'is not', null)
+      .groupBy(['system_id', 'controlling_minor_faction_id'])
+      .execute(),
+    db
+      .selectFrom('installations as i')
+      .select(['i.system_id', 'i.controlling_minor_faction_id', (eb) => eb.fn.countAll<string>().as('n')])
+      .where('i.system_id', 'in', systemIds)
+      .where('i.controlling_minor_faction_id', 'is not', null)
+      .where((eb) =>
+        eb.not(
+          eb.exists(
+            eb
+              .selectFrom('stations as st')
+              .select('st._id')
+              .whereRef('st.system_id', '=', 'i.system_id')
+              .whereRef('st.name_lower', '=', 'i.name_lower'),
+          ),
+        ),
+      )
+      .groupBy(['i.system_id', 'i.controlling_minor_faction_id'])
+      .execute(),
+  ])
+  const counts = new Map<string, number>()
+  // Both are set: the queries matched on the system and left out assets with no owner
+  for (const row of [...stations, ...installations]) {
+    const key = `${String(row.system_id)}|${String(row.controlling_minor_faction_id)}`
+    counts.set(key, (counts.get(key) ?? 0) + Number(row.n))
+  }
+  return counts
 }
 
 /** One page of systems, with their history and faction details when asked for. */

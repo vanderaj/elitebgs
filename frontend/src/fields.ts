@@ -107,9 +107,16 @@ export const FIELDS = {
   conflictType: field('Type', 'War, civil war or election.', { guide: 'conflicts' }),
   conflictStatus: field('Status', 'Pending, active or ended.', { guide: 'conflicts' }),
   opponent: field('Opponent', 'The faction on the other side.', { guide: 'conflicts' }),
-  stake: field('At stake', 'The station, settlement or installation the winner gains from the loser.', {
-    guide: 'conflicts',
-  }),
+  stake: field(
+    'At stake',
+    'The station, settlement or installation this faction owns and would lose to the other if it loses the conflict. A faction with nothing at stake risks only influence.',
+    { guide: 'conflicts' },
+  ),
+  stakeKind: field(
+    'Kind',
+    'What the asset at stake is: a station or port type, a settlement, or an installation. Not seen yet when nobody has reported it to Elite BGS.',
+    { guide: 'conflicts' },
+  ),
   installation: field('Installation', 'An orbital asset you can’t dock at, which factions fight over like stations.', {
     guide: 'installations',
   }),

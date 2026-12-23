@@ -150,6 +150,20 @@ export async function fetchFactions(ids: string[], { signal }: RequestOptions = 
   return pages.flat()
 }
 
+export async function fetchStations(ids: string[], { signal }: RequestOptions = {}): Promise<Station[]> {
+  const pages = await Promise.all(
+    chunk(ids).map(async (part) => {
+      const { data, response } = await api.GET('/ebgs/v6/stations', {
+        params: { query: { id: part } },
+        signal: signal ?? null,
+      })
+      if (!data) throw new Error(`stations: ${response.status}`)
+      return docsOf<Station>(data)
+    }),
+  )
+  return pages.flat()
+}
+
 // History for the charts: a system with its factions' history, or a faction with its history
 export async function fetchSystemHistory(
   id: string,

@@ -92,6 +92,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - `/powerplay/boom-acquisitions` and `/powerplay/boom-reinforcements` list, for a power, the systems in a Boom it could acquire (unoccupied, within 20 ly of one of its Fortified systems or 30 ly of a Stronghold) or should reinforce (Exploited first, then Fortified, then Stronghold) ([#77](https://github.com/vanderaj/elitebgs/pull/77)).
 - The `eddbId` parameter is removed ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
 - `/installations` lists the installations in a system or owned by a faction, and conflict sides carry an `installation_id` when the stake is a known installation ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
+- A system's factions count the installations they are known to own among their `assets`, which decide whether a conflict can start ([#83](https://github.com/vanderaj/elitebgs/pull/83)).
 
 ### Website (frontend)
 
@@ -136,6 +137,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - A search overtaken by a newer one, or by leaving the page, is cancelled rather than left running; the account page's add box no longer shows an old search's results after it is cleared. The code uses Vue 3.5's props destructuring, function declarations and stricter lint rules ([#57](https://github.com/vanderaj/elitebgs/pull/57)).
 - Route names and params are checked when the site is built (typed routes from Vue Router 5) ([#58](https://github.com/vanderaj/elitebgs/pull/58)).
 - A system's page lists its stations and installations, each with its owner, and a conflict's stake says when it is an installation ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
+- The conflict risk warning says whether a war or an election is likely, from the two factions' ethos (an Ethos entry in the Guide explains it, after Cmdr Purrfect's BGS guide). Conflict cards show the asset each side would lose and what kind it is: a station type, settlement or installation, and conflict types read Civil War rather than Civilwar. Factions named after their system count as native there and get no Retreat warning, since no game data says where a faction is native ([#83](https://github.com/vanderaj/elitebgs/pull/83)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend

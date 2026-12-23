@@ -35,7 +35,7 @@ export const GLOSSARY = {
   influence: term(
     'Influence',
     'Each faction’s share of influence in a system, as a percentage. The factions in a system add up to 100%. Commanders raise a faction’s influence by working for it and lower it by working against it, and the change shows at the next tick.',
-    'A faction above 75% can go into Expansion. One below 2.5% in a system it is not native to goes into Retreat and can leave the system. When one faction’s influence crosses another’s, the two can go into conflict.',
+    'A faction above 75% can go into Expansion. One below 2.5% in a system it is not native to goes into Retreat and can leave the system. No game data says where a faction is native, so Elite BGS counts a faction named after the system (Uniting Arque in Arque) as native there, plus a few known exceptions such as The Nameless in Carcosa. When one faction’s influence crosses another’s, the two can go into conflict.',
   ),
   'controlling-faction': term(
     'Controlling faction',
@@ -49,8 +49,13 @@ export const GLOSSARY = {
   conflicts: term(
     'Conflicts',
     'Factions fight over a system’s assets in conflicts. A conflict starts when one faction’s influence crosses another’s and at least one of them owns an asset (a station, settlement or installation); only factions above about 7% influence can go into conflict. The two factions’ influence is then locked until the conflict ends. A faction that doesn’t control the system and passes 60% starts a coup against the controlling faction.',
-    'Factions with the same ethos, such as two corporate factions, hold an election, won by peaceful work: missions, trade and exploration data. Other pairs go to war, won by combat, and Criminal factions always go to war. A civil war is a war between factions that share a home system, and works the same way.',
+    'Factions with the same ethos (see Ethos), such as two corporate factions, hold an election, won by peaceful work: missions, trade and exploration data. Other pairs go to war, won by combat, and Criminal factions always go to war. A civil war is a war between factions that share a home system, and works the same way.',
     'A conflict lasts four to seven days. At each tick one side, or neither, wins the day. The first to win four days wins the conflict; otherwise the side with more days after the seventh wins, and an equal count is a draw. The winner takes the asset at stake from the loser, with about 1.5% of its influence; in a draw both keep their assets. If the controlling faction loses its main asset, it loses control of the system. After a war, each Odyssey settlement goes to the faction that fought most there, whoever won. A day’s cool-down follows before the two can fight again.',
+  ),
+  ethos: term(
+    'Ethos',
+    'Every government has an ethos, and the ethos of two factions decides what kind of conflict they fight. Anarchy (shown as Criminal since Law & Disorder) is Criminal. Dictatorship, Feudal, Patronage and Prison Colony are Autocrat. Corporate is Corporate. Communism, Confederacy, Cooperative and Democracy are Social. A Theocracy can be either Autocrat or Social, and the game’s data doesn’t say which.',
+    'Two factions of one ethos hold an election; any other pair goes to war, and a Criminal faction always goes to war, even against another Criminal faction. A few early player factions have more than one ethos and hold elections with factions of each, which the game’s data doesn’t show either. So the conflict risk warning on a system’s page names the kind of conflict that is likely, not certain. It can’t point out a coming civil war, because EDDN doesn’t report factions’ home systems.',
   ),
   expansion: term(
     'Expansion',

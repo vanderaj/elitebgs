@@ -19,6 +19,7 @@
 // observations (one faction in one system, now and before the tick) and summed up together.
 
 import type { ActiveState, Faction, System, TrendingState } from '@/api/client'
+import { isNativeFaction } from '@/utils/native'
 import { type InfluenceWarning, influenceWarnings } from '@/utils/warnings'
 
 type HistoryEntry = NonNullable<Faction['history']>[number]
@@ -234,6 +235,7 @@ export function tickDigest(
       // Not known: treat as controlling, so a faction's own records never raise a false coup
       controlling: o.controlling ?? true,
       ...(o.assets === undefined ? {} : { assets: o.assets }),
+      native: isNativeFaction(o.faction, o.system),
       influence: o.influence,
       stateId: o.state,
       active: o.active,

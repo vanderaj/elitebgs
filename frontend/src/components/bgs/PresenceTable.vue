@@ -116,7 +116,9 @@ export interface PresenceRow {
   id: string
   name: string
   controlling: boolean
-  /** how many of the system's stations the faction controls, in a system's factions table */
+  /** named after the system, so Retreat can't force it out */
+  native?: boolean
+  /** how many of the system's stations and installations the faction owns, in a system's factions table */
   assets?: number
   influence: number
   state: string
@@ -129,6 +131,8 @@ export interface PresenceRow {
   population?: number
   /** a faction's government and allegiance, in a system's factions table (linkTo="faction") */
   government?: string
+  /** the government's game id, for the likely kind of conflict */
+  governmentId?: string
   allegiance?: string
   updated: string
   /** what the last tick did to the influence (upstream #145); only shown with showTickChange */

@@ -42,6 +42,8 @@ describe('influenceWarnings', () => {
     expect(kinds([row('A', 0.02, { active: [{ state: 'retreat' }] })], false)).toEqual({ A: [] })
     // 0 means it has gone, and 2.5% exactly is safe
     expect(kinds([row('A', 0), row('B', 0.025)], false)).toEqual({ A: [], B: [] })
+    // A native faction can't be forced out
+    expect(kinds([row('A', 0.01, { native: true })], false)).toEqual({ A: [] })
   })
 
   it('warns of a conflict between factions above 7% within 2 points, not already in one', () => {
@@ -62,6 +64,23 @@ describe('influenceWarnings', () => {
     expect(kinds(atWar)).toEqual({ A: [], B: [] })
     // At war by its main state, with no active states listed
     expect(kinds([row('A', 0.3, { stateId: 'war' }), row('B', 0.29, { assets: 1 })])).toEqual({ A: [], B: [] })
+  })
+
+  it('says which kind of conflict the factions’ ethos makes likely', () => {
+    function detail(a: string | undefined, b: string | undefined): string {
+      const rows = [
+        row('A', 0.3, { assets: 1, ...(a ? { governmentId: a } : {}) }),
+        row('B', 0.29, { ...(b ? { governmentId: b } : {}) }),
+      ]
+      return influenceWarnings(rows, { sameSystem: true }).get('B')![0]!.detail
+    }
+    expect(detail('democracy', 'cooperative')).toBe(
+      'Within 2 points of A (30.0%, likely an election: both Social): a conflict starts if one crosses the other',
+    )
+    expect(detail('corporate', 'feudal')).toContain('(30.0%, likely a war: Corporate against Autocrat)')
+    expect(detail('anarchy', 'democracy')).toContain('(30.0%, a war: Criminal factions always go to war)')
+    expect(detail('theocracy', 'democracy')).toContain(', an election or a war: a Theocracy can be')
+    expect(detail(undefined, 'democracy')).toContain('(30.0%):')
   })
 
   it('compares rows only when they are one system’s factions', () => {
