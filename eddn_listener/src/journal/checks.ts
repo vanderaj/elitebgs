@@ -74,6 +74,16 @@ function rejectConstructionSite(raw: unknown): void {
   }
 }
 
+/**
+ * Reject a fleet carrier or megaship before its shape is checked: carriers say they are 0 ls
+ * from the star, or leave the distance out, which the schema turns away as invalid.
+ */
+function rejectMobileStation(raw: unknown): void {
+  if (!isRecord(raw)) return
+  if (raw.StationType === 'FleetCarrier') throw new MessageRejected('fleet-carrier', 'Message from Fleet Carrier')
+  if (raw.StationType === 'MegaShip') throw new MessageRejected('megaship', 'Message from Mega Ship')
+}
+
 function rejectNonBGSOwner(owner: string): void {
   const ownerLower = owner.toLowerCase()
   if (nonBGSFactions.some((name) => name.toLowerCase() === ownerLower)) {
@@ -85,13 +95,27 @@ function orDefault(value: string | undefined, fallback: string): string {
   return value === undefined || value === '' ? fallback : value
 }
 
+/**
+ * Reject a jump into a system with no factions before its shape is checked: unpopulated
+ * systems leave out the controlling faction and the factions list and send an empty
+ * allegiance. They are most jumps, and nothing for the BGS, not broken messages.
+ */
+function rejectUnpopulated(raw: unknown): void {
+  if (isRecord(raw) && (!Array.isArray(raw.Factions) || raw.Factions.length === 0)) {
+    throw new MessageRejected('unpopulated', 'System has no factions')
+  }
+}
+
 /** Check an FSDJump, Location or CarrierJump message, and fill in its defaults. */
 export async function checkJumpMessage(raw: unknown, rawHeader: unknown, options: CheckOptions): Promise<JumpMessage> {
+  rejectUnpopulated(raw)
   const parsed = jumpMessageSchema.safeParse(raw)
   const header = headerSchema.safeParse(rawHeader)
   if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')
+  const controller = parsed.data.Factions.find((faction) => faction.Name === parsed.data.SystemFaction.Name)
   const message: JumpMessage = {
     ...parsed.data,
+    SystemAllegiance: orDefault(parsed.data.SystemAllegiance, orDefault(controller?.Allegiance, 'Independent')),
     SystemFaction: {
       Name: parsed.data.SystemFaction.Name,
       FactionState: orDefault(parsed.data.SystemFaction.FactionState, 'None'),
@@ -106,12 +130,11 @@ export async function checkJumpMessage(raw: unknown, rawHeader: unknown, options
 /** Check a Docked (or docked Location) message, and fill in its defaults. */
 export async function checkDockMessage(raw: unknown, rawHeader: unknown, options: CheckOptions): Promise<DockMessage> {
   rejectConstructionSite(raw)
+  rejectMobileStation(raw)
   const parsed = dockMessageSchema.safeParse(raw)
   const header = headerSchema.safeParse(rawHeader)
   if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')
   const input = parsed.data
-  if (input.StationType === 'FleetCarrier') throw new MessageRejected('fleet-carrier', 'Message from Fleet Carrier')
-  if (input.StationType === 'MegaShip') throw new MessageRejected('megaship', 'Message from Mega Ship')
   rejectNonBGSOwner(input.StationFaction.Name)
   const message: DockMessage = {
     ...input,

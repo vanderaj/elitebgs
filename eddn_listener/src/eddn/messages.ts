@@ -89,7 +89,9 @@ export const jumpMessageSchema = z.object({
   StarPos: starPos,
   SystemFaction: z.object({ Name: z.string(), FactionState: z.string().optional() }),
   SystemSecurity: text,
-  SystemAllegiance: text,
+  // Empty in some jumps into colonies and other systems with factions: filled in from the
+  // controlling faction by the check
+  SystemAllegiance: z.string().optional(),
   SystemEconomy: text,
   SystemSecondEconomy: z.string().optional(),
   SystemGovernment: text,
@@ -101,8 +103,12 @@ export const jumpMessageSchema = z.object({
 export type JumpMessageInput = z.infer<typeof jumpMessageSchema>
 
 /** A jump message with the listener's defaults filled in. */
-export interface JumpMessage extends Omit<JumpMessageInput, 'SystemFaction' | 'Population' | 'Conflicts'> {
+export interface JumpMessage extends Omit<
+  JumpMessageInput,
+  'SystemFaction' | 'SystemAllegiance' | 'Population' | 'Conflicts'
+> {
   SystemFaction: { Name: string; FactionState: string }
+  SystemAllegiance: string
   Population: number
   Conflicts: MessageConflict[]
 }

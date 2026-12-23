@@ -433,6 +433,65 @@ describe('message filter', () => {
     expect(await systemNamed('prison megaship test system')).toBeUndefined()
   })
 
+  it('counts jumps into unpopulated systems as unpopulated, not invalid', async () => {
+    const { rejections } = journalModule
+    await setConfig(baseConfig)
+    const before = rejections.unpopulated ?? 0
+    const invalidBefore = rejections['invalid-message'] ?? 0
+    // What the game sends for a system with no factions
+    const unpopulated: Record<string, unknown> = {
+      ...structuredClone(jump.message),
+      StarSystem: 'Unpopulated Test System',
+      SystemAddress: 101,
+      SystemAllegiance: '',
+      Population: 0,
+    }
+    delete unpopulated.SystemFaction
+    delete unpopulated.Factions
+    delete unpopulated.Conflicts
+    await journal.trackSystem(unpopulated, jump.header)
+    await journal.trackSystem({ ...unpopulated, SystemAddress: 102, Factions: [] }, jump.header)
+    expect(rejections.unpopulated).toBe(before + 2)
+    expect(rejections['invalid-message'] ?? 0).toBe(invalidBefore)
+    expect(await systemNamed('unpopulated test system')).toBeUndefined()
+  })
+
+  it('counts fleet carriers as fleet carriers, whatever distance they give', async () => {
+    const { rejections } = journalModule
+    await setConfig(baseConfig)
+    const before = rejections['fleet-carrier'] ?? 0
+    const invalidBefore = rejections['invalid-message'] ?? 0
+    const carrier: Record<string, unknown> = {
+      ...structuredClone(dockedSample.message),
+      StationType: 'FleetCarrier',
+      MarketID: 3_700_000_001,
+      DistFromStarLS: 0,
+    }
+    await journal.trackSystem(carrier, dockedSample.header)
+    delete carrier.DistFromStarLS
+    await journal.trackSystem(carrier, dockedSample.header)
+    expect(rejections['fleet-carrier']).toBe(before + 2)
+    expect(rejections['invalid-message'] ?? 0).toBe(invalidBefore)
+  })
+
+  it("takes an empty system allegiance from the controlling faction's", async () => {
+    await setConfig(baseConfig)
+    const message = structuredClone(jump.message)
+    message.StarSystem = 'Empty Allegiance Test System'
+    message.SystemAddress = 103
+    message.SystemAllegiance = ''
+    message.Factions = message.Factions.map((faction) =>
+      faction.Name === message.SystemFaction.Name ? { ...faction, Allegiance: 'Empire' } : faction,
+    )
+    await journal.trackSystem(message, jump.header)
+    const system = await db
+      .selectFrom('systems')
+      .select('allegiance')
+      .where('name_lower', '=', 'empty allegiance test system')
+      .executeTakeFirst()
+    expect(system?.allegiance).toBe('empire')
+  })
+
   it('creates one record when concurrent messages bring the same new faction', async () => {
     await setConfig(baseConfig)
     const messages = [3, 4, 5].map((address) => {

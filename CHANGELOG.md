@@ -167,6 +167,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Colonisation: surface settlements and ports are also stored from approach messages (EDDN's `approachsettlement` schema), so new colony settlements appear without anyone docking. Construction sites (depots and the colonisation ship), which disappear once a station is built, are rejected by name as `construction-site`, and each one's market id is logged for a trial: does the finished station keep it? ([#59](https://github.com/vanderaj/elitebgs/pull/59)).
 - `npm run import:spansh` seeds a database from Spansh's galaxy dump through the same code path as live messages ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
 - PowerPlay values are read from FSDJump, Location and CarrierJump messages (an unusable value is dropped, not the message), and cleared when a system is outside PowerPlay. `npm run import:spansh -- --powerplay-only` fills them in from a Spansh dump without touching anything else ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
+- Rejection counts say why: jumps into systems with no factions, nearly all of the old `invalid-message` count, are counted as `unpopulated`, and fleet carriers that give no distance from the star as `fleet-carrier`. A system message with an empty allegiance, which some new colonies send, is no longer rejected: it takes the controlling faction's allegiance ([#80](https://github.com/vanderaj/elitebgs/pull/80)).
 
 ### tick_listener
 
