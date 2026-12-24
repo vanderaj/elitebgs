@@ -1,6 +1,6 @@
 # Deploying Elite BGS
 
-How to set up a production host and ship releases to it. This is the guide for a new installation; a site that still runs on MongoDB moves across with [migrate-from-mongodb.md](migrate-from-mongodb.md). The target is Debian 13 (trixie) on a VPS. Every service runs under systemd as the `elitebgs` user, and nginx terminates TLS, serves the built website and proxies the backend. There is no Node server for the website: it is static files.
+How to set up a production host and ship releases to it. This is the guide for a new installation (to start from a seeded development database, follow the steps in order in [first-deploy.md](first-deploy.md)); a site that still runs on MongoDB moves across with [migrate-from-mongodb.md](migrate-from-mongodb.md). The target is Debian 13 (trixie) on a VPS. Every service runs under systemd as the `elitebgs` user, and nginx terminates TLS, serves the built website and proxies the backend. There is no Node server for the website: it is static files.
 
 The site can have a domain of its own (`https://elitebgs.example/`), or share a domain that already has a site, under a path (`https://example.org/elitebgs/`). The steps below cover both; [Sharing a domain](#sharing-a-domain) has what differs. The host can also share its PostgreSQL server with other applications: see [Sharing a PostgreSQL server](#sharing-a-postgresql-server).
 
@@ -132,15 +132,17 @@ This doesn't undo schema migrations. Migrations add to the schema in a way the p
 A new database is empty until players visit systems. Seed it from a Spansh dump as in [seeding.md](seeding.md), but on a development machine, not the VPS. The import needs the 4.8 GB dump and a lot of CPU; the result is small. Then move it across:
 
 ```sh
-# on the development machine (the compose PostgreSQL, or any with the seeded database)
-pg_dump -Fc --no-owner --no-privileges -h 127.0.0.1 -U elitebgs elite_bgs > elite_bgs.dump
+# on the development machine (the compose PostgreSQL, or any with the seeded database);
+# leave out the test suites' schemas and the development logins
+pg_dump -Fc --no-owner --no-privileges --exclude-schema='test_*' --exclude-table-data=public.sessions \
+  -h 127.0.0.1 -U elitebgs elite_bgs > elite_bgs.dump
 
 # copy elite_bgs.dump to the host, then there, before the first deploy (or with the
 # services stopped), into the new, empty database:
 sudo -u elitebgs pg_restore --no-owner --no-privileges --exit-on-error -d elite_bgs elite_bgs.dump
 ```
 
-The dump carries the schema, its migration records and the `configs` row. Check the row afterwards (`sudo -u elitebgs psql elite_bgs -c 'TABLE configs'`), since the development settings come with it. Then deploy as usual: `deploy.sh` applies any migrations the release has that the dump doesn't.
+The dump carries the schema, its migration records and the `configs` row. Check the row afterwards (`sudo -u elitebgs psql elite_bgs -c 'TABLE configs'`), since the development settings come with it. Then deploy as usual: `deploy.sh` applies any migrations the release has that the dump doesn't. [first-deploy.md](first-deploy.md) puts the whole move, from the dump to a running site, in order.
 
 ## Disk space
 

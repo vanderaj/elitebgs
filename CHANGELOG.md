@@ -199,6 +199,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Scripts to install a host, build a release, deploy with a health check and automatic rollback, and roll back by hand ([#15](https://github.com/vanderaj/elitebgs/pull/15)).
 - Serving under a path of another site's domain, and rules for ModSecurity with the OWASP Core Rule Set ([#16](https://github.com/vanderaj/elitebgs/pull/16)).
 - Docs cover install, PostgreSQL setup and sharing a server, backups, disk space, seeding and migrating from MongoDB ([#15](https://github.com/vanderaj/elitebgs/pull/15), [#16](https://github.com/vanderaj/elitebgs/pull/16), [#25](https://github.com/vanderaj/elitebgs/pull/25)).
+- `install.sh` no longer removes nginx's default site when it sets up a domain of its own, which another site on the host may use. A new page, `docs/ops/first-deploy.md`, takes a seeded development database to a running production site in order, and the seeding dump command leaves out the test schemas and development logins ([#86](https://github.com/vanderaj/elitebgs/pull/86)).
 
 ### Architecture
 
