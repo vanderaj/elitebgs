@@ -12,7 +12,7 @@ The API is read-only, free to use and needs no key. It is described by an [OpenA
 
 ## Running your own
 
-Elite BGS runs on Node.js, PostgreSQL and (optionally) Redis, behind nginx. [CONTRIBUTING.md](CONTRIBUTING.md) sets up a development copy; [docs/ops/deploy.md](docs/ops/deploy.md) covers a production host, on its own or sharing a domain or a PostgreSQL server with other sites. A site that still stores its data in MongoDB moves to PostgreSQL with [docs/ops/migrate-from-mongodb.md](docs/ops/migrate-from-mongodb.md).
+Elite BGS runs on Node.js, PostgreSQL and (optionally) Redis, behind nginx. [CONTRIBUTING.md](CONTRIBUTING.md) sets up a development copy; [docs/ops/deploy.md](docs/ops/deploy.md) covers a production host, on its own or sharing a domain or a PostgreSQL server with other sites. [docs/ops/first-deploy.md](docs/ops/first-deploy.md) takes a seeded development database to a running production site, step by step. A site that still stores its data in MongoDB moves to PostgreSQL with [docs/ops/migrate-from-mongodb.md](docs/ops/migrate-from-mongodb.md).
 
 ## Contributing
 

@@ -142,7 +142,12 @@ else
     install -d -m 0755 /var/www/letsencrypt
     fill "$src/nginx/elitebgs-http.conf" > /etc/nginx/sites-available/elitebgs-http.conf
     ln -sfn ../sites-available/elitebgs-http.conf /etc/nginx/sites-enabled/elitebgs-http.conf
-    rm -f /etc/nginx/sites-enabled/default
+    # Debian's default site is left alone: it may serve another site, and ours match by
+    # server_name, so the two don't clash
+    if [ -e /etc/nginx/sites-enabled/default ]; then
+        echo "nginx: the default site is still enabled; it answers for other host names." \
+            "Remove /etc/nginx/sites-enabled/default if nothing else uses it."
+    fi
     nginx -t
     systemctl reload nginx
 
