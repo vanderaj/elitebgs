@@ -34,7 +34,7 @@ import {
   type StationMessage,
 } from '../eddn/messages.ts'
 import { nonBGSFactions, nonBGSStationOwners } from '../non-bgs-factions.ts'
-import { ConstructionSiteRejected, MessageRejected } from './rejections.ts'
+import { MessageRejected } from './rejections.ts'
 
 const OLDEST_TIMESTAMP = new Date('2017-10-07T00:00:00Z')
 
@@ -55,8 +55,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 /**
  * Reject a colonisation construction site before its shape is checked: depots often say
- * they are 0 ls from the star, which the schema turns away as missing, and the trial wants
- * every one. Sites are the depot station types, the Megaconstruction government (depots,
+ * they are 0 ls from the star, which the schema would turn away as missing, and sites
+ * should be counted as what they are. A site is gone once its station is built, so it is
+ * never stored. Sites are the depot station types, the Megaconstruction government (depots,
  * "Construction Site" settlements) and the colonisation ship.
  */
 function rejectConstructionSite(raw: unknown): void {
@@ -68,11 +69,7 @@ function rejectConstructionSite(raw: unknown): void {
     government === CONSTRUCTION_GOVERNMENT ||
     (typeof name === 'string' && name.startsWith(COLONISATION_SHIP))
   ) {
-    throw new ConstructionSiteRejected({
-      marketId: typeof raw.MarketID === 'number' ? raw.MarketID : undefined,
-      systemAddress: typeof raw.SystemAddress === 'number' ? raw.SystemAddress : undefined,
-      name: typeof name === 'string' ? name.slice(0, 100) : undefined,
-    })
+    throw new MessageRejected('construction-site', 'Message from a colonisation construction site')
   }
 }
 

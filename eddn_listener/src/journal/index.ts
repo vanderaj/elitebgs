@@ -25,19 +25,12 @@
 import { reportError } from '../bugsnag.ts'
 import { listenerData, type ListenerData } from '../data/listener.ts'
 import type { DockMessage, JumpMessage, SignalMessage, StationMessage } from '../eddn/messages.ts'
-import { logger } from '../log.ts'
 import { nonBGSFactions } from '../non-bgs-factions.ts'
 import { checkApproachSettlement, checkDockMessage, checkJumpMessage, checkSignalMessage } from './checks.ts'
 import { findAssetsAtStake, systemConflicts } from './conflicts.ts'
 import type { JournalContext } from './context.ts'
 import { findOrCreateFactions, saveFactions, systemFactionRefs } from './factions.ts'
-import {
-  ConstructionSiteRejected,
-  countRejection,
-  failures,
-  MessageRejected,
-  type ConstructionSite,
-} from './rejections.ts'
+import { countRejection, failures, MessageRejected } from './rejections.ts'
 import { findOrCreateStation, saveStation, stationServices } from './stations.ts'
 import { findOrCreateSystem, saveSystem } from './systems.ts'
 
@@ -50,9 +43,6 @@ export const JOURNAL_SCHEMAS: readonly string[] = [
   'https://eddn.edcd.io/schemas/approachsettlement/1',
   'https://eddn.edcd.io/schemas/fsssignaldiscovered/1',
 ]
-
-// Construction sites already logged (the MarketID trial), so each is logged once per run
-const SITES_REMEMBERED = 100_000
 
 const JUMP_EVENTS = new Set(['FSDJump', 'Location', 'CarrierJump'])
 const INSTALLATION = 'Installation'
@@ -78,7 +68,6 @@ export class Journal {
   readonly trustedSource: boolean
   readonly #data: ListenerData
   readonly #context: JournalContext
-  readonly #sitesLogged = new Set<number>()
 
   constructor(options: JournalOptions = {}) {
     this.now = options.now ?? (() => Date.now())
@@ -121,23 +110,11 @@ export class Journal {
     } catch (err) {
       if (err instanceof MessageRejected) {
         countRejection(err.reason)
-        if (err instanceof ConstructionSiteRejected) this.#logConstructionSite(err.site)
       } else {
         failures.count++
         reportError(err, { metaData: { message } })
       }
     }
-  }
-
-  /**
-   * The MarketID trial: log each construction site once, so that after the weekly tick the
-   * finished stations can be checked for the same market ids. Not stored or shown anywhere.
-   */
-  #logConstructionSite(site: ConstructionSite): void {
-    if (site.marketId === undefined || this.#sitesLogged.has(site.marketId)) return
-    if (this.#sitesLogged.size >= SITES_REMEMBERED) this.#sitesLogged.clear()
-    this.#sitesLogged.add(site.marketId)
-    logger.info({ constructionSite: site }, 'construction site seen')
   }
 
   /** Check an FSDJump, Location or CarrierJump message, and fill in its defaults. */

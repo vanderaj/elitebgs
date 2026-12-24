@@ -177,6 +177,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Rejection counts say why: jumps into systems with no factions, nearly all of the old `invalid-message` count, are counted as `unpopulated`, and fleet carriers that give no distance from the star as `fleet-carrier`. A system message with an empty allegiance, which some new colonies send, is no longer rejected: it takes the controlling faction's allegiance ([#80](https://github.com/vanderaj/elitebgs/pull/80)).
 - Megaships owned by a faction of their own system, such as Dove Enigma, Dionysus and the Colonia bridge ships, are now stored as stations: they don't move and count as BGS assets. Stronghold carriers, detention and rescue ships and The Gnosis are still turned away, from EDDN and from the Spansh import ([#81](https://github.com/vanderaj/elitebgs/pull/81)).
 - Installations are recorded from FSS signal scans (EDDN's `fsssignaldiscovered` schema) and from conflict stakes, which also give their owner. The Spansh import now brings in the surface settlements Spansh lists without a type (most Odyssey settlements), and skips construction sites listed by name. A site moved from MongoDB is brought up to date with a Spansh import after the copy ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
+- The construction-site market id trial is over: a finished surface settlement or port keeps its site's market id, an orbital station gets a new one. Sites are no longer logged, only counted as `construction-site` ([#85](https://github.com/vanderaj/elitebgs/pull/85)).
 
 ### tick_listener
 

@@ -23,7 +23,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import type { Kysely } from 'kysely'
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { databaseSettings, postgresEnv, type Database, type FactionId } from '@elitebgs/db'
 import { dumpRows, freshSchema, loadRows, readFixtureRows, type TableName, type TableRows } from '@elitebgs/db/testing'
@@ -827,9 +827,7 @@ describe('stations from ApproachSettlement, and construction sites', () => {
     expect(await stationByMarket(3_999_999_002)).toBeUndefined()
   })
 
-  it('rejects construction sites without storing them, logging each market id once', async () => {
-    const { logger } = await import('../src/log.ts')
-    const info = vi.spyOn(logger, 'info')
+  it('rejects construction sites without storing them', async () => {
     const depot = {
       ...dockedSample.message,
       timestamp: at(30),
@@ -860,14 +858,6 @@ describe('stations from ApproachSettlement, and construction sites', () => {
     for (const marketId of [3_999_999_101, 3_999_999_102, 3_999_999_103]) {
       expect(await stationByMarket(marketId)).toBeUndefined()
     }
-    const logged = info.mock.calls.filter(([, msg]) => msg === 'construction site seen').map(([fields]) => fields)
-    const systemAddress = dockedSample.message.SystemAddress
-    expect(logged).toEqual([
-      { constructionSite: { marketId: 3_999_999_101, systemAddress, name: 'Orbital Construction Site: Test Relay' } },
-      { constructionSite: { marketId: 3_999_999_102, systemAddress, name: '$EXT_PANEL_ColonisationShip; Test Claim' } },
-      { constructionSite: { marketId: 3_999_999_103, systemAddress, name: 'Planetary Construction Site: Test Works' } },
-    ])
-    info.mockRestore()
   })
 })
 
