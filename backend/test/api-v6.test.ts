@@ -503,6 +503,106 @@ describe('GET /health', () => {
   })
 })
 
+describe('carryForward', () => {
+  type Row = FixtureRow
+  const time = (r: Row) => Date.parse(r.updated_at as string)
+  const later = (a: Row, b: Row) => time(a) - time(b) || String(a._id).localeCompare(String(b._id))
+
+  /** The last entry before `from` in each group, leaving out one marked left */
+  function lastBefore(rows: Row[], from: number, groupOf: (r: Row) => string, keys: Set<string>): string[] {
+    const last = new Map<string, Row>()
+    for (const r of rows) {
+      if (time(r) >= from || !keys.has(groupOf(r))) continue
+      const known = last.get(groupOf(r))
+      if (!known || later(r, known) > 0) last.set(groupOf(r), r)
+    }
+    return [...last.values()].filter((r) => !r.left).map((r) => String(r._id))
+  }
+
+  /** A window that starts between the first and last entries of a faction in one system */
+  function factionWindow() {
+    const byPair = Map.groupBy(ctx.fixtures.faction_history, (r) => `${String(r.faction_id)}:${String(r.system_id)}`)
+    const pair = [...byPair.values()].find((rows) => new Set(rows.map(time)).size > 1)
+    if (!pair) throw new Error('the fixtures need a faction with two entries in one system')
+    const times = pair.map(time).sort((a, b) => a - b)
+    return { factionId: String(pair[0]?.faction_id), from: Math.floor(((times[0] ?? 0) + (times.at(-1) ?? 0)) / 2) }
+  }
+
+  it('starts a faction’s history with its last entry before the window in each system', async () => {
+    const { factionId, from } = factionWindow()
+    const query = { id: factionId, timeMin: from, timeMax: pick.timeMax }
+    const plain = (await get('/api/ebgs/v6/factions', query)).body.docs[0].history as Row[]
+    const carried = (await get('/api/ebgs/v6/factions', { ...query, carryForward: true })).body.docs[0].history as Row[]
+
+    const own = ctx.fixtures.faction_history.filter((r) => r.faction_id === factionId)
+    const systems = new Set([
+      ...ctx.fixtures.faction_presence.filter((p) => p.faction_id === factionId).map((p) => String(p.system_id)),
+      ...own.filter((r) => time(r) >= from).map((r) => String(r.system_id)),
+    ])
+    const expected = lastBefore(own, from, (r) => String(r.system_id), systems)
+    expect(expected.length).toBeGreaterThan(0)
+
+    const before = carried.filter((r) => Date.parse(r.updated_at as string) < from)
+    expect(before.map((r) => r._id).sort()).toEqual(expected.sort())
+    // Carried entries first, oldest first; then exactly the window
+    expect(carried.slice(0, before.length)).toEqual(before)
+    expect(carried.slice(before.length)).toEqual(plain)
+    expect(plain.every((r) => Date.parse(r.updated_at as string) >= from)).toBe(true)
+  })
+
+  it('starts a system’s history and its factions’ history with their last entries before the window', async () => {
+    const byPair = Map.groupBy(ctx.fixtures.faction_history, (r) => `${String(r.faction_id)}:${String(r.system_id)}`)
+    const pair = [...byPair.values()].find((rows) => new Set(rows.map(time)).size > 1)
+    if (!pair) throw new Error('the fixtures need a faction with two entries in one system')
+    const systemId = String(pair[0]?.system_id)
+    const times = pair.map(time).sort((a, b) => a - b)
+    const from = Math.floor(((times[0] ?? 0) + (times.at(-1) ?? 0)) / 2)
+    const query = { id: systemId, timeMin: from, timeMax: pick.timeMax, factionHistory: true }
+    const plain = (await get('/api/ebgs/v6/systems', query)).body.docs[0]
+    const carried = (await get('/api/ebgs/v6/systems', { ...query, carryForward: true })).body.docs[0]
+
+    const ownSystem = ctx.fixtures.system_history.filter((r) => r.system_id === systemId)
+    const systemExpected = lastBefore(ownSystem, from, () => 'system', new Set(['system']))
+    const factions = ctx.fixtures.faction_history.filter((r) => r.system_id === systemId)
+    const keys = new Set([
+      ...ctx.fixtures.faction_presence.filter((p) => p.system_id === systemId).map((p) => String(p.faction_id)),
+      ...factions.filter((r) => time(r) >= from).map((r) => String(r.faction_id)),
+    ])
+    const factionExpected = lastBefore(factions, from, (r) => String(r.faction_id), keys)
+    expect(factionExpected.length).toBeGreaterThan(0)
+
+    for (const [field, expected] of [
+      ['history', systemExpected],
+      ['faction_history', factionExpected],
+    ] as const) {
+      const list = carried[field] as Row[]
+      const before = list.filter((r) => Date.parse(r.updated_at as string) < from)
+      expect(before.map((r) => r._id).sort(), field).toEqual([...expected].sort())
+      expect(list.slice(before.length), field).toEqual(plain[field])
+    }
+    // Carried faction entries name their faction, as the window's do
+    expect((carried.faction_history as Row[])[0]?.faction_name).toEqual(expect.any(String))
+  })
+
+  it('changes nothing with count, or when false', async () => {
+    const { factionId, from } = factionWindow()
+    const counted = { id: factionId, count: 2 }
+    expect((await get('/api/ebgs/v6/factions', { ...counted, carryForward: true })).body).toEqual(
+      (await get('/api/ebgs/v6/factions', counted)).body,
+    )
+    const windowed = { id: factionId, timeMin: from, timeMax: pick.timeMax }
+    expect((await get('/api/ebgs/v6/factions', { ...windowed, carryForward: false })).body).toEqual(
+      (await get('/api/ebgs/v6/factions', windowed)).body,
+    )
+  })
+
+  it('refuses a value that is not true or false', async () => {
+    expect(
+      (await get('/api/ebgs/v6/factions', { name: pick.faction.name, timeMin: 1, carryForward: 'yes' })).status,
+    ).toBe(400)
+  })
+})
+
 describe('API docs', () => {
   it('serves the OpenAPI document', async () => {
     const res = await request(ctx.app).get('/api/ebgs/v6/openapi.json')

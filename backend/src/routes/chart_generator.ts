@@ -61,6 +61,7 @@ interface ChartQuery {
   name?: string
   timeMin?: string
   timeMax?: string
+  carryForward?: string
   theme?: string
   format?: string
 }
@@ -139,7 +140,7 @@ async function send(
 
 /** A faction's or system's history from the API, or 404 when there is none. */
 async function history(kind: 'factions' | 'systems', query: ChartQuery): Promise<Entity> {
-  const qs = { name: query.name, timeMin: query.timeMin, timeMax: query.timeMax }
+  const qs = { name: query.name, timeMin: query.timeMin, timeMax: query.timeMax, carryForward: query.carryForward }
   const page = (
     kind === 'factions'
       ? await fromApi(listFactions, qs)

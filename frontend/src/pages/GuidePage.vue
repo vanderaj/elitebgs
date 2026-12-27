@@ -92,12 +92,13 @@
       the influence chart, select a name in the legend to hide or show its line. Under each chart, open the table to
       read the same data as text. With more than 10 systems or factions, the charts show the 10 with the highest
       influence at first; choose Top 25 or All to see more, and the tables always list every one. The time axis always
-      spans the whole period, and the status line says when the records start if that is well into it. Influence changes
-      once a day, at the tick, so its table goes tick by tick: on a system's page, a row per tick with each faction's
-      influence and its change (a tick with no update from the system is marked <strong>Not visited</strong>); on a
-      faction's page, a row per system with its influence at the start, lowest, highest and latest, which opens to show
-      that system's ticks. <strong>Download every change (CSV)</strong> saves every recorded change in the period for a
-      spreadsheet. The tick page charts the time of day of each tick.
+      spans the whole period. Each line starts with the last value recorded before the period, so a quiet system still
+      shows where it stood (the status line says so); where there is none, it says when the records start if that is
+      well into the period. Influence changes once a day, at the tick, so its table goes tick by tick: on a system's
+      page, a row per tick with each faction's influence and its change (a tick with no update from the system is marked
+      <strong>Not visited</strong>); on a faction's page, a row per system with its influence at the start, lowest,
+      highest and latest, which opens to show that system's ticks. <strong>Download every change (CSV)</strong> saves
+      every recorded change in the period for a spreadsheet. The tick page charts the time of day of each tick.
     </p>
     <p>
       Elite BGS records a faction only when its data changes, so a line runs on at the last value until the next change.

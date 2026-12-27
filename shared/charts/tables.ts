@@ -145,8 +145,13 @@ export function factionTickSummary(faction: FactionHistory, spans: TickSpan[]): 
   const systems = [...new Set(records.map((r) => r.system))]
   return systems.map((system) => {
     const own = records.filter((r) => r.system === system)
+    // A record from before the window (the API's carryForward) is the value at its start
+    const windowStart = spans[0]?.start
+    const carriedRecord =
+      windowStart === undefined ? undefined : own.filter((r) => Date.parse(r.updated_at) < windowStart).at(-1)
+    const carried = carriedRecord && !carriedRecord.left ? percent(carriedRecord.influence) : undefined
     const series: FactionTick[] = []
-    let before: number | undefined
+    let before: number | undefined = carried
     for (const span of spans) {
       const record = own
         .filter((r) => Date.parse(r.updated_at) >= span.start && Date.parse(r.updated_at) < span.end)
@@ -161,9 +166,12 @@ export function factionTickSummary(faction: FactionHistory, spans: TickSpan[]): 
       series.push({ tick: span.tick, influence, change: change(influence, before), state: record.state })
       before = influence
     }
-    const values = series.flatMap((s) => (s.influence === null ? [] : [s.influence]))
+    const values = [
+      ...(carried === undefined ? [] : [carried]),
+      ...series.flatMap((s) => (s.influence === null ? [] : [s.influence])),
+    ]
     const start = values[0] ?? null
-    const latest = series.at(-1)?.influence ?? null
+    const latest = series.length ? (series.at(-1)?.influence ?? null) : (carried ?? null)
     return {
       system,
       start,

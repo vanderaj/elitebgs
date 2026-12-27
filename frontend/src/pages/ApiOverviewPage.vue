@@ -49,7 +49,8 @@
       <li>Name filters ignore case. Repeat a filter (<code>name=a&amp;name=b</code>) to match any of its values.</li>
       <li>
         Add <code>timeMin</code> and <code>timeMax</code> (milliseconds since 1970) to get a history of changes, or
-        <code>count</code> for the latest few entries.
+        <code>count</code> for the latest few entries. Add <code>carryForward=true</code> to a time window to start each
+        history with the last entry recorded before it, so the value at the window's start is known.
       </li>
       <li>A parameter with an invalid value gets a 400 response that names it.</li>
     </ul>
@@ -64,7 +65,7 @@
 
     <h2>Versions</h2>
     <p>
-      This is version 6 of the API. Its full version, such as <code>6.0.0</code>, is in the
+      This is version 6 of the API. Its full version, such as <code>6.1.0</code>, is in the
       <code>API-Version</code> header of every response. Fixes and additions (new endpoints, parameters or fields) keep
       the <code>/v6</code>
       path, so ignore fields you don't know. A change that would break existing clients gets a new path. Version 5, the

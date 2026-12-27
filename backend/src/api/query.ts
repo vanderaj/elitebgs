@@ -59,14 +59,16 @@ export function beginsWith(query: ApiQuery): string | undefined {
  */
 export function historyWindow(query: ApiQuery): HistoryWindow | null {
   if (query.count) return { count: +query.count }
+  // carryForward has no effect on `count`, which already ends with each system's latest entries
+  const carry = query.carryForward === 'true' ? { carryForward: true } : {}
   if (query.timeMin && query.timeMax) {
-    return { from: new Date(Number(query.timeMin)), to: new Date(Number(query.timeMax)) }
+    return { from: new Date(Number(query.timeMin)), to: new Date(Number(query.timeMax)), ...carry }
   }
   if (query.timeMin) {
-    return { from: new Date(Number(query.timeMin)), to: new Date(+query.timeMin + WEEK) }
+    return { from: new Date(Number(query.timeMin)), to: new Date(+query.timeMin + WEEK), ...carry }
   }
   if (query.timeMax) {
-    return { from: new Date(+query.timeMax - WEEK), to: new Date(Number(query.timeMax)) }
+    return { from: new Date(+query.timeMax - WEEK), to: new Date(Number(query.timeMax)), ...carry }
   }
   return null
 }

@@ -106,6 +106,20 @@ describe('GET /api/chartgenerator', () => {
     }
   })
 
+  it('draws a window with no changes in it from the values carried into it with carryForward', async () => {
+    // After every recorded change: nothing in the window itself
+    const last = Math.max(...ctx.fixtures.faction_history.map((r) => Date.parse(r.updated_at as string)))
+    const name = nameFor('factions')
+    const faction = ctx.fixtures.factions.find((f) => f.name === name)
+    const system = ctx.fixtures.faction_presence.find((p) => p.faction_id === faction?._id)?.system_name as string
+    const quiet = { name, timeMin: last + 1000, timeMax: ctx.now.getTime(), format: 'svg' }
+    const plain = await get('factions/influence', quiet)
+    expect(plain.body.toString('utf8')).not.toContain(system)
+    const res = await get('factions/influence', { ...quiet, carryForward: true })
+    expect(res.status).toBe(200)
+    expect(res.body.toString('utf8')).toContain(system)
+  })
+
   it('tick', async () => {
     const res = await get('tick', { theme: 'dark' })
     expect(res.status).toBe(200)

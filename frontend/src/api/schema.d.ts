@@ -904,6 +904,8 @@ export interface components {
         timeMin: number;
         /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
         timeMax: number;
+        /** @description With a time window (`timeMin`, `timeMax`), start each history list with the last entry recorded before the window, so the value at the window's start is known even when nothing changed early in it. For factions, that is one entry per system the faction was in at the start (systems it is in now or has entries in the window, narrowed by `filterSystemInHistory`); for systems, one for the system itself and one per faction there. A carried entry keeps its own `updated_at`, which is before `timeMin`. An entry saying the faction had left the system is not carried. Has no effect with `count`. */
+        carryForward: boolean;
         /** @description Return the latest `count` history entries instead of a time window (for factions, per system). Takes precedence over `timeMin` and `timeMax`. */
         count: number;
         /** @description Page number, from 1. Each page holds 10 results. */
@@ -967,6 +969,8 @@ export interface operations {
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
+                /** @description With a time window (`timeMin`, `timeMax`), start each history list with the last entry recorded before the window, so the value at the window's start is known even when nothing changed early in it. For factions, that is one entry per system the faction was in at the start (systems it is in now or has entries in the window, narrowed by `filterSystemInHistory`); for systems, one for the system itself and one per faction there. A carried entry keeps its own `updated_at`, which is before `timeMin`. An entry saying the faction had left the system is not carried. Has no effect with `count`. */
+                carryForward?: components["parameters"]["carryForward"];
                 /** @description Return the latest `count` history entries instead of a time window (for factions, per system). Takes precedence over `timeMin` and `timeMax`. */
                 count?: components["parameters"]["count"];
                 /** @description Page number, from 1. Each page holds 10 results. */
@@ -1056,6 +1060,8 @@ export interface operations {
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
+                /** @description With a time window (`timeMin`, `timeMax`), start each history list with the last entry recorded before the window, so the value at the window's start is known even when nothing changed early in it. For factions, that is one entry per system the faction was in at the start (systems it is in now or has entries in the window, narrowed by `filterSystemInHistory`); for systems, one for the system itself and one per faction there. A carried entry keeps its own `updated_at`, which is before `timeMin`. An entry saying the faction had left the system is not carried. Has no effect with `count`. */
+                carryForward?: components["parameters"]["carryForward"];
                 /** @description Return the latest `count` history entries instead of a time window (for factions, per system). Takes precedence over `timeMin` and `timeMax`. */
                 count?: components["parameters"]["count"];
                 /** @description Page number, from 1. Each page holds 10 results. */
@@ -1353,6 +1359,8 @@ export interface operations {
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
+                /** @description With a time window (`timeMin`, `timeMax`), start each history list with the last entry recorded before the window, so the value at the window's start is known even when nothing changed early in it. For factions, that is one entry per system the faction was in at the start (systems it is in now or has entries in the window, narrowed by `filterSystemInHistory`); for systems, one for the system itself and one per faction there. A carried entry keeps its own `updated_at`, which is before `timeMin`. An entry saying the faction had left the system is not carried. Has no effect with `count`. */
+                carryForward?: components["parameters"]["carryForward"];
                 /** @description Colours for a light or a dark background, as on the website. */
                 theme?: components["parameters"]["chartTheme"];
                 /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
@@ -1391,6 +1399,8 @@ export interface operations {
                 timeMin?: components["parameters"]["timeMin"];
                 /** @description End of the history window, in milliseconds since the Unix epoch. See `timeMin`. */
                 timeMax?: components["parameters"]["timeMax"];
+                /** @description With a time window (`timeMin`, `timeMax`), start each history list with the last entry recorded before the window, so the value at the window's start is known even when nothing changed early in it. For factions, that is one entry per system the faction was in at the start (systems it is in now or has entries in the window, narrowed by `filterSystemInHistory`); for systems, one for the system itself and one per faction there. A carried entry keeps its own `updated_at`, which is before `timeMin`. An entry saying the faction had left the system is not carried. Has no effect with `count`. */
+                carryForward?: components["parameters"]["carryForward"];
                 /** @description Colours for a light or a dark background, as on the website. */
                 theme?: components["parameters"]["chartTheme"];
                 /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
