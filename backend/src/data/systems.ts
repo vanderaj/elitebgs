@@ -270,13 +270,36 @@ async function systemHistory(systemIds: SystemId[], history: HistoryWindow): Pro
     'count' in history
       ? numbered
       : numbered.where('updated_at', '>=', history.from).where('updated_at', '<=', history.to)
-  const rows = await db
+  const windowRows = await db
     .selectFrom(windowed.as('h'))
     .selectAll()
     .where('h.n', '<=', 'count' in history ? history.count : HISTORY_CAP)
     .orderBy('h.system_id')
     .orderBy('h.n')
     .execute()
+  // With carryForward, each system's last entry before the window comes first
+  const carried =
+    !('count' in history) && history.carryForward
+      ? await db
+          .selectFrom('systems as s')
+          .innerJoinLateral(
+            (eb) =>
+              eb
+                .selectFrom('system_history as sh')
+                .selectAll('sh')
+                .whereRef('sh.system_id', '=', 's._id')
+                .where('sh.updated_at', '<', history.from)
+                .orderBy('sh.updated_at', 'desc')
+                .orderBy('sh._id', 'desc')
+                .limit(1)
+                .as('c'),
+            (join) => join.onTrue(),
+          )
+          .selectAll('c')
+          .where('s._id', 'in', systemIds)
+          .execute()
+      : []
+  const rows = [...carried, ...windowRows]
   return new Map(
     [...groupBy(rows, (row) => row.system_id)].map(([id, list]) => [
       id,
@@ -287,6 +310,54 @@ async function systemHistory(systemIds: SystemId[], history: HistoryWindow): Pro
       }),
     ]),
   )
+}
+
+/**
+ * The last entry before `from` of each faction that was in these systems when the window started
+ * (in them now, or with entries in the window), naming the faction. An entry saying it had left is
+ * skipped. Oldest first, like the window.
+ */
+async function carriedFactionHistoryOf(
+  systemIds: SystemId[],
+  from: Date,
+  to: Date,
+): Promise<(Record<string, unknown> & { system_id: string })[]> {
+  const keys = db
+    .selectFrom('faction_presence as p')
+    .select(['p.faction_id', 'p.system_id'])
+    .where('p.system_id', 'in', systemIds)
+    .union(
+      db
+        .selectFrom('faction_history as w')
+        .select(['w.faction_id', 'w.system_id'])
+        .where('w.system_id', 'in', systemIds)
+        .where('w.updated_at', '>=', from)
+        .where('w.updated_at', '<=', to),
+    )
+  return db
+    .selectFrom(keys.as('k'))
+    .innerJoinLateral(
+      (eb) =>
+        eb
+          .selectFrom('faction_history as fh')
+          .selectAll('fh')
+          .whereRef('fh.faction_id', '=', 'k.faction_id')
+          .whereRef('fh.system_id', '=', 'k.system_id')
+          .where('fh.updated_at', '<', from)
+          .orderBy('fh.updated_at', 'desc')
+          .orderBy('fh._id', 'desc')
+          .limit(1)
+          .as('c'),
+      (join) => join.onTrue(),
+    )
+    .innerJoin('factions as fa', 'fa._id', 'c.faction_id')
+    .selectAll('c')
+    .select(['fa.name as faction_name', 'fa.name_lower as faction_name_lower'])
+    .where((eb) => eb.or([eb('c.left', 'is', null), eb('c.left', '=', false)]))
+    .orderBy('c.system_id')
+    .orderBy('c.updated_at')
+    .orderBy('c._id')
+    .execute()
 }
 
 /** The history of the factions in these systems, naming the faction, by system. */
@@ -327,13 +398,16 @@ async function factionHistoryOf(systemIds: SystemId[], history: HistoryWindow): 
       .select(sql<number>`row_number() over (partition by h.system_id order by h.updated_at, h._id)`.as('n'))
       .where('h.updated_at', '>=', history.from)
       .where('h.updated_at', '<=', history.to)
-    rows = await db
+    const windowRows = await db
       .selectFrom(inWindow.as('w'))
       .selectAll()
       .where('w.n', '<=', HISTORY_CAP)
       .orderBy('w.system_id')
       .orderBy('w.n')
       .execute()
+    rows = history.carryForward
+      ? [...(await carriedFactionHistoryOf(systemIds, history.from, history.to)), ...windowRows]
+      : windowRows
   }
   return new Map(
     [...groupBy(rows, (row) => row.system_id)].map(([id, list]) => [

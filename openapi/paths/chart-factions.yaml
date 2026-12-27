@@ -24,16 +24,17 @@ get:
       schema: { type: string, minLength: 1, maxLength: 200 }
     - $ref: ../components/parameters/timeMin.yaml
     - $ref: ../components/parameters/timeMax.yaml
+    - $ref: ../components/parameters/carryForward.yaml
     - $ref: ../components/parameters/chartTheme.yaml
     - $ref: ../components/parameters/chartFormat.yaml
   responses:
-    "200": { $ref: ../components/responses/ChartImage.yaml }
-    "404": { $ref: ../components/responses/NotFound.yaml }
-    "400": { $ref: ../components/responses/BadRequest.yaml }
-    "429": { $ref: ../components/responses/TooManyRequests.yaml }
-    "503":
+    '200': { $ref: ../components/responses/ChartImage.yaml }
+    '404': { $ref: ../components/responses/NotFound.yaml }
+    '400': { $ref: ../components/responses/BadRequest.yaml }
+    '429': { $ref: ../components/responses/TooManyRequests.yaml }
+    '503':
       description: Too many chart images are being drawn at once. Try again shortly.
       content:
         application/json:
           schema: { $ref: ../components/schemas/Error.yaml }
-    "500": { $ref: ../components/responses/ServerError.yaml }
+    '500': { $ref: ../components/responses/ServerError.yaml }

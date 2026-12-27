@@ -170,7 +170,8 @@ export async function fetchSystemHistory(
   { timeMin, timeMax, signal }: HistoryWindow,
 ): Promise<SystemHistory | null> {
   const { data, response } = await api.GET('/ebgs/v6/systems', {
-    params: { query: { id: [id], factionDetails: true, factionHistory: true, timeMin, timeMax } },
+    // carryForward: each line starts at the window's start with the value recorded before it
+    params: { query: { id: [id], factionDetails: true, factionHistory: true, timeMin, timeMax, carryForward: true } },
     signal: signal ?? null,
   })
   if (!data) throw new Error(`systems: ${response.status}`)
@@ -195,7 +196,7 @@ export async function fetchFactionHistory(
   { timeMin, timeMax, signal }: HistoryWindow,
 ): Promise<FactionHistory | null> {
   const { data, response } = await api.GET('/ebgs/v6/factions', {
-    params: { query: { id: [id], timeMin, timeMax } },
+    params: { query: { id: [id], timeMin, timeMax, carryForward: true } },
     signal: signal ?? null,
   })
   if (!data) throw new Error(`factions: ${response.status}`)

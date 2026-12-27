@@ -41,7 +41,12 @@ export interface ApiPage {
 }
 
 /** History in a request: the latest `count` entries, or those in a time window. */
-export type HistoryWindow = { count: number } | { from: Date; to: Date }
+/**
+ * The history asked for: the latest `count` entries, or a time window. With carryForward, a window
+ * also starts with the last entry recorded before it, for each faction in each system (and each
+ * system), so a chart's line starts at the window's start instead of at the first change in it.
+ */
+export type HistoryWindow = { count: number } | { from: Date; to: Date; carryForward?: boolean }
 
 /** Results per page, on every list endpoint. */
 export const PAGE_SIZE = 10

@@ -258,4 +258,19 @@ describe('HistoryCharts', () => {
     await flushPromises()
     expect(wrapper.findAll('button').some((b) => b.text() === 'Top 10')).toBe(false)
   })
+
+  it('says when lines start from a value recorded before the period (carried in)', async () => {
+    api.answer = () =>
+      Promise.resolve({
+        faction_history: [
+          { faction_name: 'Mother Gaia', updated_at: '2026-12-05T10:00:00Z', influence: 0.48, state: 'none' },
+          ...HISTORY.faction_history,
+        ],
+      })
+    const wrapper = mountCharts()
+    await flushPromises()
+    expect(wrapper.get('[role="status"]').text()).toBe(
+      'The last 10 days, to 21 Dec 2026, 12:00 UTC. Lines start with the last value recorded before the period.',
+    )
+  })
 })

@@ -252,8 +252,12 @@ const status = computed(() => {
     period.value === 'custom'
       ? `From ${formatUtc(shown.value.timeMin)} to ${formatUtc(shown.value.timeMax)}.`
       : `The last ${String(period.value)} days, to ${formatUtc(shown.value.timeMax)}.`
-  // Say so when the records start well into the period, so a short line isn't read as all there is
+  // Say so when the records start well into the period, so a short line isn't read as all there is.
+  // A record from before the period (carried in) gives the value at its start.
   const first = firstRecord.value
+  if (first !== undefined && first < shown.value.timeMin) {
+    return `${window} Lines start with the last value recorded before the period.`
+  }
   return first !== undefined && first - shown.value.timeMin > DAY / 2
     ? `${window} The first record in this period is from ${formatUtc(first)}.`
     : window

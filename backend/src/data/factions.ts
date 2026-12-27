@@ -114,6 +114,60 @@ function factionConditions(filter: FactionFilter) {
   }
 }
 
+/**
+ * The last entry before `from` of each faction in each system it was in when the window started:
+ * the systems it is in now or has entries in the window, for the systems asked for. An entry
+ * saying it had left is skipped. Oldest first, like the window.
+ */
+async function carriedFactionHistory(
+  factionIds: FactionId[],
+  from: Date,
+  to: Date,
+  historySystems: FactionPageOptions['historySystems'],
+): Promise<(Record<string, unknown> & { faction_id: string })[]> {
+  const names = historySystems && 'names' in historySystems ? historySystems.names : null
+  const systemIds = historySystems && 'ids' in historySystems ? validIds<SystemId>(historySystems.ids) : null
+  if (systemIds?.length === 0) return []
+  const keys = db
+    .selectFrom('faction_presence as p')
+    .select(['p.faction_id', 'p.system_id'])
+    .where('p.faction_id', 'in', factionIds)
+    .$if(names !== null, (q) => q.where('p.system_name_lower', 'in', names ?? []))
+    .$if(systemIds !== null, (q) => q.where('p.system_id', 'in', systemIds ?? []))
+    .union(
+      db
+        .selectFrom('faction_history as w')
+        .select(['w.faction_id', 'w.system_id'])
+        .where('w.faction_id', 'in', factionIds)
+        .where('w.updated_at', '>=', from)
+        .where('w.updated_at', '<=', to)
+        .$if(names !== null, (q) => q.where('w.system_lower', 'in', names ?? []))
+        .$if(systemIds !== null, (q) => q.where('w.system_id', 'in', systemIds ?? [])),
+    )
+  return db
+    .selectFrom(keys.as('k'))
+    .innerJoinLateral(
+      (eb) =>
+        eb
+          .selectFrom('faction_history as fh')
+          .selectAll('fh')
+          .whereRef('fh.faction_id', '=', 'k.faction_id')
+          .whereRef('fh.system_id', '=', 'k.system_id')
+          .where('fh.updated_at', '<', from)
+          .orderBy('fh.updated_at', 'desc')
+          .orderBy('fh._id', 'desc')
+          .limit(1)
+          .as('c'),
+      (join) => join.onTrue(),
+    )
+    .selectAll('c')
+    .where((eb) => eb.or([eb('c.left', 'is', null), eb('c.left', '=', false)]))
+    .orderBy('c.faction_id')
+    .orderBy('c.updated_at')
+    .orderBy('c._id')
+    .execute()
+}
+
 /** History rows for these factions, as the API returns them (without faction_id), by faction. */
 async function factionHistory(
   factionIds: FactionId[],
@@ -181,7 +235,7 @@ async function factionHistory(
       .where('faction_history.updated_at', '>=', history.from)
       .where('faction_history.updated_at', '<=', history.to)
       .where(systemCondition)
-    rows = await db
+    const windowRows = await db
       .selectFrom(inWindow.as('h'))
       .selectAll('h')
       .where('h.n', '<=', HISTORY_CAP)
@@ -189,6 +243,10 @@ async function factionHistory(
       .orderBy('h.updated_at')
       .orderBy('h._id')
       .execute()
+    // The carried entries are older than the window, so they come first
+    rows = history.carryForward
+      ? [...(await carriedFactionHistory(factionIds, history.from, history.to, historySystems)), ...windowRows]
+      : windowRows
   }
   const docs = rows.map((row) => ({
     factionId: row.faction_id,

@@ -108,6 +108,24 @@ describe('systemTickTable', () => {
     const day1 = table.rows.find((r) => r.tick === t(1, 14))!
     expect(day1.cells).toEqual({ Alpha: { influence: 60, change: null }, Beta: 'unknown' })
   })
+
+  it('fills such a faction from a record carried in from before the window (carryForward)', () => {
+    const table = systemTickTable(
+      {
+        history: [{ updated_at: iso(1, 16), factions: [{ name_lower: 'alpha' }, { name_lower: 'beta' }] }],
+        faction_history: [
+          { faction_name: 'Beta', updated_at: iso(-2, 9), influence: 0.38, state: 'none' },
+          { faction_name: 'Alpha', updated_at: iso(1, 16), influence: 0.6, state: 'none' },
+          { faction_name: 'Beta', updated_at: iso(2, 16), influence: 0.4, state: 'none' },
+        ],
+      },
+      spans,
+    )
+    const day1 = table.rows.find((r) => r.tick === t(1, 14))!
+    expect(day1.cells).toEqual({ Alpha: { influence: 60, change: null }, Beta: { influence: 38, change: null } })
+    const day2 = table.rows.find((r) => r.tick === t(2, 14))!
+    expect(day2.cells.Beta).toEqual({ influence: 40, change: 2 })
+  })
 })
 
 describe('factionTickSummary', () => {
@@ -141,6 +159,24 @@ describe('factionTickSummary', () => {
     })
     expect(lave).toMatchObject({ system: 'Lave', start: 10, latest: null, change: null, ticks: 2 })
     expect(lave!.series[0]).toEqual({ tick: t(2, 14), influence: null, change: null, state: 'none' })
+  })
+
+  it('starts from a record carried in from before the window (carryForward)', () => {
+    const carried: FactionHistory = {
+      history: [
+        // Before the window: the value at its start
+        { system: 'Mars', updated_at: iso(-3, 10), influence: 0.3, state: 'none' },
+        { system: 'Mars', updated_at: iso(2, 16), influence: 0.35, state: 'boom' },
+        // No change in the window at all
+        { system: 'Vega', updated_at: iso(-5, 10), influence: 0.4, state: 'none' },
+      ],
+    }
+    const rows = factionTickSummary(carried, spans)
+    const mars = rows.find((r) => r.system === 'Mars')
+    const vega = rows.find((r) => r.system === 'Vega')
+    expect(mars).toMatchObject({ start: 30, lowest: 30, highest: 35, latest: 35, change: 5, ticks: 1 })
+    expect(mars!.series).toEqual([{ tick: t(2, 14), influence: 35, change: 5, state: 'boom' }])
+    expect(vega).toMatchObject({ start: 40, lowest: 40, highest: 40, latest: 40, change: null, ticks: 0, series: [] })
   })
 })
 
