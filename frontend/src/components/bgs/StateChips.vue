@@ -20,7 +20,7 @@
      The tooltip adds how to extend or end the state; the Guide lists the same hints. -->
 <template>
   <span v-if="!states.length" class="text-medium-emphasis">None</span>
-  <ul v-else class="state-chips">
+  <ul v-else class="state-chips" :class="{ 'state-chips--inline': inline }">
     <li v-for="item in items" :key="item.state">
       <v-chip size="small" :color="item.color" variant="tonal" :title="item.title">
         <v-icon :icon="item.kindIcon" start aria-hidden="true" />{{ item.name
@@ -41,7 +41,11 @@ import { TREND_LABEL, type Trend, trendOf } from '@/utils/bgs'
 import { categoryOrder, stateCategory } from '@/utils/stateCategories'
 import { stateHintText } from '@/utils/stateHints'
 
-const { states } = defineProps<{ states: Array<ActiveState | TrendingState> }>()
+const { states, inline = false } = defineProps<{
+  states: Array<ActiveState | TrendingState>
+  /** in a line of text, after other words, rather than a block of its own */
+  inline?: boolean
+}>()
 const names = useGameNamesStore()
 
 const ICON: Record<Trend, string> = { up: mdiArrowUp, down: mdiArrowDown, steady: mdiMinus }
@@ -80,5 +84,10 @@ const items = computed(() =>
   gap: 4px;
   padding: 0;
   list-style: none;
+}
+
+.state-chips--inline {
+  display: inline-flex;
+  vertical-align: middle;
 }
 </style>

@@ -14,8 +14,9 @@
   limitations under the License.
 -->
 
-<!-- Squadron planning: for each faction the logged-in user's squadron supports, what helps it in
-     each of its systems; for each faction it works against, what brings it down or locks it -->
+<!-- Squadron planning: the logged-in user chooses the factions their squadron supports and works
+     against, then gets, for each supported faction, what helps it in each of its systems, and for
+     each enemy, what brings it down or locks it -->
 <template>
   <v-container>
     <h1 class="text-headline-large mb-4">Squadron</h1>
@@ -26,10 +27,8 @@
     >
     <template v-else>
       <p class="mb-2 intro">
-        Suggestions for each system of the factions you chose on your
-        <router-link class="entity-link" :to="{ name: 'profile-data' }">profile</router-link>: how to help the factions
-        you support, and how to bring down or lock the influence of your enemies. They follow the rules in Cmdr
-        Purrfect's
+        Suggestions for each system of the factions you choose below: how to help the factions you support, and how to
+        bring down or lock the influence of your enemies. They follow the rules in Cmdr Purrfect's
         <a class="entity-link" href="https://sinc.science/bgsguide.pdf" target="_blank" rel="noopener noreferrer"
           >Complete BGS Guide</a
         >, summarised in our own words.
@@ -39,10 +38,7 @@
         daily tick, so check what changed after each one. Crimes carry fines, bounties and notoriety in the game.
       </p>
 
-      <p v-if="!supported.length && !enemies.length" class="text-body-large">
-        You haven't chosen any factions yet. Choose them on your
-        <router-link class="entity-link" :to="{ name: 'profile-data' }">profile</router-link>.
-      </p>
+      <squadron-lists />
 
       <template v-for="group in groups" :key="group.side">
         <section v-if="group.factions.length" :aria-labelledby="`squadron-${group.side}`" class="mb-8">
@@ -79,6 +75,7 @@ import { computed } from 'vue'
 import type { SupportedEntity } from '@/api/auth'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
 import SquadronFactionPlan from '@/components/account/SquadronFactionPlan.vue'
+import SquadronLists from '@/components/account/SquadronLists.vue'
 import { useAuthStore } from '@/stores/auth'
 import { type Side, sidesOf } from '@/utils/squadron'
 
@@ -93,8 +90,8 @@ const enemies = computed(() => auth.squadron.enemies)
 const sides = computed(() => sidesOf(supported.value, enemies.value))
 
 const groups = computed((): { side: Side; heading: string; factions: SupportedEntity[] }[] => [
-  { side: 'supported', heading: 'Factions you support', factions: supported.value },
-  { side: 'enemy', heading: 'Enemy factions', factions: enemies.value },
+  { side: 'supported', heading: 'Plans for the factions you support', factions: supported.value },
+  { side: 'enemy', heading: 'Plans against your enemies', factions: enemies.value },
 ])
 </script>
 

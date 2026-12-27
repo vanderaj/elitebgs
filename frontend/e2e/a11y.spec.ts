@@ -261,7 +261,7 @@ for (const theme of ['light', 'dark'] as const) {
         await page.goto(path)
         await expect(
           path === '/squadron'
-            ? page.getByRole('heading', { name: 'Factions you support' })
+            ? page.getByRole('heading', { name: 'Plans for the factions you support' })
             : page.getByText('Cmdr Test').first(),
         ).toBeVisible()
         await expectNoViolations(page)
@@ -295,7 +295,8 @@ for (const theme of ['light', 'dark'] as const) {
     test('the squadron plans have no accessibility violations', async ({ page }) => {
       await mockApi(page, true)
       await page.goto('/squadron')
-      await page.getByRole('button', { name: faction.docs[0].name }).click()
+      // The panel's own button: the lists above have Remove buttons that name the faction too
+      await page.locator('.v-expansion-panel-title', { hasText: faction.docs[0].name }).click()
       await expect(page.getByRole('status').filter({ hasText: /systems?;/ })).toBeVisible()
       await page.getByRole('button', { name: 'Factions close to it here' }).first().click()
       await expect(page.getByRole('table', { name: /^Factions in / })).toBeVisible()

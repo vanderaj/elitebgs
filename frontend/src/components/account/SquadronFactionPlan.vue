@@ -24,6 +24,13 @@
   <p v-else-if="state === 'failed'" role="alert">Could not load {{ name }}'s systems. Try again later.</p>
   <p v-else-if="state === 'not-found'">This faction is no longer in the database.</p>
   <template v-else>
+    <hidden-systems
+      v-model:show-hidden="showHidden"
+      :faction-id="id"
+      :faction-name="name"
+      :systems="systems"
+      class="mb-2"
+    />
     <p role="status" class="mb-4">{{ summary }}</p>
     <section :aria-labelledby="generalId" class="general mb-6 pa-4">
       <h3 :id="generalId" class="text-title-large mb-1">{{ general.title }}</h3>
@@ -82,9 +89,11 @@ import { computed, ref, shallowRef, useId } from 'vue'
 import type { Faction } from '@/api/client'
 import { fetchFaction } from '@/api/entities'
 import LoadingOutline from '@/components/LoadingOutline.vue'
+import HiddenSystems from '@/components/account/HiddenSystems.vue'
 import SquadronSystemPlan from '@/components/account/SquadronSystemPlan.vue'
 import StateChips from '@/components/bgs/StateChips.vue'
 import { useEntity } from '@/composables/useEntity'
+import { useAuthStore } from '@/stores/auth'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { countOf, formatInfluence } from '@/utils/bgs'
 import { factionPlans, generalAdvice, type Side, type SquadronSides, type Urgency } from '@/utils/squadron'
@@ -109,7 +118,21 @@ const names = useGameNamesStore()
 function stateName(state: string) {
   return names.name('state', state)
 }
-const plans = computed(() => (entity.value ? factionPlans(entity.value, side, sides, { stateName }) : []))
+const allPlans = computed(() => (entity.value ? factionPlans(entity.value, side, sides, { stateName }) : []))
+
+// The systems the user hides of this faction elsewhere on the site (only when they monitor it),
+// left out here too unless shown for now
+const auth = useAuthStore()
+const showHidden = ref(false)
+const systems = computed(() =>
+  (entity.value?.faction_presence ?? []).map((p) => ({ id: p.system_id, name: p.system_name, influence: p.influence })),
+)
+const hidden = computed(() => new Set(showHidden.value ? [] : auth.hiddenSystems(id)))
+const plans = computed(() => allPlans.value.filter((p) => !hidden.value.has(p.systemId)))
+// A hidden system that needs action now is still mentioned, so hiding it never hides an emergency
+const hiddenUrgent = computed(
+  () => allPlans.value.filter((p) => p.urgency === 'urgent' && hidden.value.has(p.systemId)).length,
+)
 const general = computed(() => generalAdvice(side, entity.value?.government))
 const generalId = useId()
 const showAll = ref(false)
@@ -117,8 +140,12 @@ const shown = computed(() => (showAll.value ? plans.value : plans.value.slice(0,
 
 const summary = computed(() => {
   const urgent = plans.value.filter((p) => p.urgency === 'urgent').length
-  const systems = countOf(plans.value.length, 'system')
-  return urgent ? `${systems}; ${urgent} ${urgent === 1 ? 'needs' : 'need'} action now.` : `${systems}; nothing urgent.`
+  const count = countOf(plans.value.length, 'system')
+  const line = urgent
+    ? `${count}; ${urgent} ${urgent === 1 ? 'needs' : 'need'} action now.`
+    : `${count}; nothing urgent.`
+  const n = hiddenUrgent.value
+  return n ? `${line} ${countOf(n, 'hidden system')} ${n === 1 ? 'needs' : 'need'} action now.` : line
 })
 
 function states(systemId: string) {

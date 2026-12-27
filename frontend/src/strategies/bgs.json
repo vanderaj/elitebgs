@@ -13,6 +13,7 @@
   },
   "thresholds": {
     "retreatWatch": 0.05,
+    "expansionWatch": 0.65,
     "lockRange": 0.05
   },
   "conflictNames": {
@@ -45,15 +46,18 @@
       "title": "What brings it down anywhere (Law & Disorder)",
       "actions": [
         "Destroy its clean ships: murder hits influence hardest, but it is a crime, with bounties and notoriety.",
-        "Fail or abandon its missions, and take other factions’ missions that work against it: these work even where it owns no station.",
-        "Sell goods at a loss, or more than its stations want, at its markets.",
+        "Fail missions or take many passenger missions and deliberately destroy your ship with them aboard. Take missions against the faction. Deliberately failing and completing negative missions work even where a faction owns no station.",
+        "Sell goods at a loss at stations, settlements, or planetary ports owned by the faction.",
         "Attack its installations, megaships and surface vehicles, or clear its settlements on foot.",
-        { "text": "Sell illegal goods at the black markets of its stations.", "unless": ["criminal"] },
+        {
+          "text": "Sell illegal and stolen goods at the black markets of its stations. Illegal drugs and weapons also lower the system’s security.",
+          "unless": ["criminal"]
+        },
         {
           "text": "Don’t trade at its black markets: illegal goods help a Criminal faction. Buying illegal goods from it helps it too.",
           "if": ["criminal"]
         },
-        "Crimes lower the system’s security. Too much and it falls into Lockdown, where only bounties count: then switch to trade at a loss and failed missions."
+        "Crimes lower the system’s security. Too much and the faction will go into Lockdown, which can help a faction as the range of actions you can do is extremely limited and influence drops will become harder, not easier. If you want to continue to reduce their influence, do not go into lockdown. If you do accidentally go into lockdown, drop a small number of bounties each day until they leave lockdown, then switch to trade at a loss and failed missions, which will reduce their economy slider and influence without entering lockdown."
       ]
     }
   },
@@ -286,7 +290,7 @@
         "urgency": "routine",
         "title": "Use its state: {state}",
         "actions": [
-          "Lockdown: trade does nothing now. Murders and missions against it keep it locked down; don’t hand in bounties."
+          "Lockdown shields it: few actions work now and its influence is harder to bring down. Hand in a small number of bounties each day until it leaves Lockdown, then switch to trade at a loss and failed missions, which lower its economy and influence without another Lockdown."
         ]
       },
       "civilunrest": {

@@ -103,13 +103,14 @@ const FACTION = {
 }
 const HISTORY = SYSTEMS.map((s, i) => entry(s, 0.19 + i / 100))
 
-async function mountDigest(tick: string | null = TICK, hidden: string[] = []) {
+async function mountDigest(tick: string | null = TICK, hidden: string[] = [], squadron: object[] = []) {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/')
   const wrapper = mount(TickDigest, {
     props: {
       factions: [{ id: 'f1', name: 'Alpha Union', name_lower: 'alpha union', hidden_systems: hidden }],
       systems: [],
+      squadron: squadron as never,
     },
     attachTo: document.body,
     global: {
@@ -198,5 +199,100 @@ describe('TickDigest', () => {
     const wrapper = await mountDigest(null)
     expect(wrapper.get('[role="status"]').text()).toBe('No tick known yet.')
     expect(api.fetchFactions).not.toHaveBeenCalled()
+  })
+
+  it('sorts moves from the biggest fall to the biggest rise, and the other way on request', async () => {
+    // System 3 fell 2 points, System 5 fell 1; the rest rose 1
+    const history = HISTORY.map((h, i) => (i === 2 ? entry(h.system, 0.24) : i === 4 ? entry(h.system, 0.25) : h))
+    api.fetchFactions.mockResolvedValue([FACTION])
+    api.fetchFactionHistoryEntries.mockResolvedValue(history)
+    const wrapper = await mountDigest()
+
+    const first = () =>
+      wrapper
+        .findAll('ul')[0]!
+        .findAll('li')
+        .map((li) => li.text().replace(/\s+/g, ' '))
+    expect(first()[0]).toMatch(/^Alpha Union in System 3: down 2.00 points/)
+    expect(first()[1]).toMatch(/^Alpha Union in System 5: down 1.00 points/)
+    const sort = wrapper.findAll('button').find((b) => b.text() === 'Biggest fall first')!
+    expect(sort.attributes('aria-label')).toBe('Biggest fall first. Select to put the biggest rise first.')
+    await sort.trigger('click')
+    expect(first()[0]).toMatch(/: up 1.00 points/)
+    expect(wrapper.findAll('button').some((b) => b.text() === 'Biggest rise first')).toBe(true)
+  })
+
+  it('warns of squadron factions near or in Retreat, with how long it has lasted, and of enemies near Expansion', async () => {
+    vi.useFakeTimers({ now: Date.parse('2026-12-22T12:00:00.000Z'), toFake: ['Date'] })
+    const enemy = {
+      _id: 'e1',
+      name: 'Their League',
+      faction_presence: [
+        presence('Going', 0.02, { active_states: [{ state: 'retreat' }] }),
+        presence('Soon', 0.06, { pending_states: [{ state: 'retreat', trend: 0 }] }),
+        presence('Safe', 0.3),
+        presence('Big', 0.7),
+      ],
+    }
+    const primary = { _id: 'p1', name: 'Our Union', faction_presence: [presence('Low', 0.04)] }
+    api.fetchFactions.mockImplementation((ids: string[]) =>
+      Promise.resolve(ids.includes('f1') ? [FACTION] : [primary, enemy]),
+    )
+    api.fetchFactionHistoryEntries.mockResolvedValue(HISTORY)
+    api.fetchSystemWithFactionHistory.mockResolvedValue({
+      _id: 'id-Going',
+      faction_history: [
+        { faction_id: 'e1', updated_at: '2026-12-17T10:00:00.000Z', active_states: [] },
+        { faction_id: 'e1', updated_at: '2026-12-19T10:00:00.000Z', active_states: [{ state: 'retreat' }] },
+        { faction_id: 'e1', updated_at: '2026-12-21T10:00:00.000Z', active_states: [{ state: 'retreat' }] },
+      ],
+    })
+    const wrapper = await mountDigest(
+      TICK,
+      [],
+      [
+        { id: 'p1', name: 'Our Union', name_lower: 'our union', primary: true, role: 'primary' },
+        { id: 'e1', name: 'Their League', name_lower: 'their league', role: 'enemy' },
+      ],
+    )
+    await flushPromises()
+    vi.useRealTimers()
+
+    expect(wrapper.findAll('h3').map((h) => h.text())).toContain('Warnings (4)')
+    const card = wrapper.findAll('.v-card').find((c) => c.text().includes('Warnings ('))!
+    const items = card.findAll('li').map((li) => li.text().replace(/\s+/g, ' '))
+    expect(items).toEqual([
+      'Enemy faction Their League in Going: In Retreat. 2.0% influence; in Retreat for 3 days, since 19 Dec 2026, 10:00 UTC',
+      'Enemy faction Their League in Soon: Retreat pending. 6.0% influence; Retreat is pending',
+      'Primary faction Our Union in Low: Retreat risk. Under 5% influence (4.0%); Retreat starts below 2.5%',
+      'Enemy faction Their League in Big: Expansion watch. Over 65% influence (70.0%); Expansion can start above 75%',
+    ])
+    expect(api.fetchSystemWithFactionHistory).toHaveBeenCalledTimes(1)
+    await expectNoAxeViolations(wrapper.element)
+  })
+
+  it('groups a faction’s systems that share a warning into one line, linking to its page', async () => {
+    const enemy = {
+      _id: 'e1',
+      name: 'Their League',
+      faction_presence: [0.1, 0.11, 0.12, 0.13].map((influence, i) =>
+        presence(`Wide ${i + 1}`, influence, { active_states: [{ state: 'expansion' }] }),
+      ),
+    }
+    api.fetchFactions.mockImplementation((ids: string[]) => Promise.resolve(ids.includes('f1') ? [FACTION] : [enemy]))
+    api.fetchFactionHistoryEntries.mockResolvedValue(HISTORY)
+    const wrapper = await mountDigest(
+      TICK,
+      [],
+      [{ id: 'e1', name: 'Their League', name_lower: 'their league', role: 'enemy' }],
+    )
+
+    const card = wrapper.findAll('.v-card').find((c) => c.text().includes('Warnings ('))!
+    const items = card.findAll('li')
+    expect(items.map((li) => li.text().replace(/\s+/g, ' '))).toEqual([
+      'Enemy faction Their League: In Expansion in 4 systems. 10.0% to 13.0% influence; its page lists them',
+    ])
+    expect(items[0]!.get('a').attributes('href')).toBe('/factions/e1')
+    expect(api.fetchSystemWithFactionHistory).not.toHaveBeenCalled()
   })
 })

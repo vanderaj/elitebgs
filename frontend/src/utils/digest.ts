@@ -59,7 +59,7 @@ export interface ConflictItem {
 }
 
 export interface TickDigest {
-  // Since the tick, biggest first
+  // Since the tick, never 0, from the biggest fall to the biggest rise
   moves: { observation: Observation; points: number }[]
   newPending: { observation: Observation; states: TrendingState[] }[]
   conflicts: ConflictItem[]
@@ -200,7 +200,7 @@ export function tickDigest(
   const moves = fresh
     .flatMap((o) => (o.before ? [{ observation: o, points: points(o.influence, o.before.influence) }] : []))
     .filter((m) => m.points !== 0)
-    .sort((a, b) => Math.abs(b.points) - Math.abs(a.points) || a.observation.system.localeCompare(b.observation.system))
+    .sort((a, b) => a.points - b.points || a.observation.system.localeCompare(b.observation.system))
 
   const newPending = fresh.flatMap((o) => {
     if (!o.before) return []

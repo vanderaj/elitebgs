@@ -14,14 +14,13 @@
   limitations under the License.
 -->
 
-<!-- The Profile page's squadron section: the primary faction, up to ten more supported factions,
-     and up to ten enemy factions, which the Squadron page plans for -->
+<!-- The Squadron page's choice of factions: the primary faction, up to ten more supported factions,
+     and up to ten enemy factions, which the plans below it are for -->
 <template>
-  <section aria-labelledby="profile-squadron" class="mb-8">
-    <h2 id="profile-squadron" class="text-headline-small mb-2">Squadron</h2>
-    <p class="mb-2">
-      Choose the factions your squadron supports, and the factions it works against. The
-      <router-link class="entity-link" :to="{ name: 'squadron' }">Squadron page</router-link> then suggests what to do
+  <section aria-labelledby="squadron-factions" class="mb-8">
+    <h2 id="squadron-factions" class="text-headline-small mb-2">Your squadron's factions</h2>
+    <p class="mb-2 intro">
+      Choose the factions your squadron supports, and the factions it works against; the plans below suggest what to do
       in each of their systems. A squadron isn't a faction: only factions have influence in a system, so pick the
       in-game factions you back. A faction can only be on one side.
     </p>
@@ -167,6 +166,10 @@ async function remove(side: ListSide, faction: MonitoredEntity) {
 .entity-link {
   color: rgb(var(--v-theme-secondary));
   text-decoration: underline;
+}
+
+.intro {
+  max-width: 860px;
 }
 
 .squadron-list {
