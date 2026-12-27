@@ -51,11 +51,14 @@ const HISTORY = {
 }
 
 function mountCharts() {
+  // The game names store is stubbed: name each value as itself, so labels can be sorted
+  const pinia = createTestingPinia({ createSpy: vi.fn })
+  vi.mocked(useGameNamesStore(pinia).name).mockImplementation((_kind, value) => value ?? '')
   return mount(HistoryCharts, {
     props: { kind: 'systems', id: 's1' },
     attachTo: document.body,
     global: {
-      plugins: [createTestingPinia({ createSpy: vi.fn }), createVuetify({ components, directives })],
+      plugins: [pinia, createVuetify({ components, directives })],
       // The chart itself (ECharts) isn't under test: show the table rows it would get
       stubs: {
         HistoryChart: { props: ['chart'], template: '<pre class="rows">{{ JSON.stringify(chart.rows) }}</pre>' },
