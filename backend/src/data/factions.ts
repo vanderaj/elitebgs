@@ -272,3 +272,9 @@ export async function findFactionName(id: string): Promise<NamedRecord<FactionId
     .executeTakeFirst()
   return faction ?? null
 }
+
+/** The names of the factions with these ids, in no particular order; unknown ids are left out. */
+export async function findFactionNames(ids: FactionId[]): Promise<NamedRecord<FactionId>[]> {
+  if (ids.length === 0) return []
+  return db.selectFrom('factions').select(['_id', 'name', 'name_lower']).where('_id', 'in', ids).execute()
+}

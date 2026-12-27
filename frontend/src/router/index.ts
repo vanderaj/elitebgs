@@ -78,6 +78,7 @@ const pages = definePages([
   },
   { path: 'tick', name: 'tick', component: () => import('@/pages/TickPage.vue') },
   { path: 'profile', name: 'profile-data', component: () => import('@/pages/ProfilePage.vue') },
+  { path: 'squadron', name: 'squadron', component: () => import('@/pages/SquadronPage.vue') },
   { path: 'admin', name: 'admin-data', component: () => import('@/pages/AdminPage.vue') },
   // The old site's user list had its own address; it is the whole admin page now
   { path: 'admin/users', name: 'admin-users', redirect: { name: 'admin-data' } },

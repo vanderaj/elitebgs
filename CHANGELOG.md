@@ -73,6 +73,7 @@ Details of these issues are deliberately left out.
 - Systems store their current PowerPlay values: controlling power, powers present, PowerPlay state, control progress, reinforcement, undermining and acquisition progress. They change once a week (Thursday 07:00 UTC), so only the latest values are kept, with no history ([#75](https://github.com/vanderaj/elitebgs/pull/75)).
 - A user's PowerPlay pledge is stored with their account ([#77](https://github.com/vanderaj/elitebgs/pull/77)).
 - Installations (orbital installations such as listening posts and relay stations) have a table of their own. They can be the stake in a war or election, and nothing else records them. Conflict sides link the installation at stake when it is known ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
+- A user's squadron factions (a primary faction and up to ten more supported, up to ten enemies) are stored with their account ([#87](https://github.com/vanderaj/elitebgs/pull/87)).
 
 ### API
 
@@ -139,6 +140,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - A system's page lists its stations and installations, each with its owner, and a conflict's stake says when it is an installation ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
 - The conflict risk warning says whether a war or an election is likely, from the two factions' ethos (an Ethos entry in the Guide explains it, after Cmdr Purrfect's BGS guide). Conflict cards show the asset each side would lose and what kind it is: a station type, settlement or installation, and conflict types read Civil War rather than Civilwar. Factions named after their system count as native there and get no Retreat warning, since no game data says where a faction is native ([#83](https://github.com/vanderaj/elitebgs/pull/83)).
 - The Admin page has a Health tab for administrators: whether the backend, the EDDN and tick listeners and the guild bot are up, how many people are signed in, the EDDN listener's queue, message rate and messages turned away by reason, refreshed every 30 seconds ([#84](https://github.com/vanderaj/elitebgs/pull/84)).
+- Squadron planning: on their profile, a logged-in user chooses a primary faction and up to ten more that their squadron supports, and up to ten enemy factions. The new Squadron page lists each faction's systems, most urgent first, with what to do there: how to win a conflict, avoid Retreat or use a state for a supported faction; for an enemy, the Law & Disorder actions that lower its influence, how to push it out when it is near or in Retreat, and which nearby factions could be steered into a conflict with it to lock its influence. A supported faction is never given harmful suggestions. The rules are summarised from Cmdr Purrfect's BGS guide (version 4). The strategies are data, in one catalogue file (`frontend/src/strategies/bgs.json`), checked when the site loads and by the tests, so they can be added to or changed without code changes ([#87](https://github.com/vanderaj/elitebgs/pull/87)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend
@@ -151,6 +153,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Users can delete their own accounts again; deleting an account signs it out everywhere ([#1](https://github.com/vanderaj/elitebgs/pull/1), [#12](https://github.com/vanderaj/elitebgs/pull/12)).
 - Discord login setup is documented, including making the first administrator ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - `GET /frontend/health` (administrators only) gathers every service's `/health` from this host, at addresses from the configuration (`EDDN_LISTENER_URL`, `TICK_LISTENER_URL`, `GUILD_BOT_URL`), with a short timeout, passing on only the fields each service is known to report ([#84](https://github.com/vanderaj/elitebgs/pull/84)).
+- `PUT /auth/user/squadron` sets the logged-in user's squadron factions, checking the limits, that each faction exists and that none is on both sides ([#87](https://github.com/vanderaj/elitebgs/pull/87)).
 
 ### eddn_listener
 

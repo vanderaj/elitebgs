@@ -24,6 +24,7 @@ import {
   type FactionId,
   type MonitoredItem,
   type StationId,
+  type SupportedFaction,
   type SystemId,
   type UserId,
   type UserRow,
@@ -32,7 +33,7 @@ import {
 import { db } from '../db.ts'
 import { startsWith } from './pg.ts'
 
-export { ACCESS, type Access, type MonitoredItem } from '@elitebgs/db'
+export { ACCESS, type Access, type MonitoredItem, type SupportedFaction } from '@elitebgs/db'
 
 /** A website account, signed in with Discord. */
 export type UserRecord = UserRow
@@ -84,6 +85,23 @@ export async function createUser(user: NewUser): Promise<void> {
 /** Set the PowerPlay power the user has pledged to, or null for none. Answers whether the user exists. */
 export async function setPower(userId: UserId, power: string | null): Promise<boolean> {
   const result = await db.updateTable('users').set({ power }).where('_id', '=', userId).executeTakeFirst()
+  return result.numUpdatedRows > 0n
+}
+
+/**
+ * Replace the factions a user's squadron supports and works against. The caller checks the
+ * limits and that no faction is on both lists. Answers whether the user exists.
+ */
+export async function setSquadron(
+  userId: UserId,
+  supported: SupportedFaction[],
+  enemies: MonitoredItem<FactionId>[],
+): Promise<boolean> {
+  const result = await db
+    .updateTable('users')
+    .set({ supported_factions: json(supported), enemy_factions: json(enemies) })
+    .where('_id', '=', userId)
+    .executeTakeFirst()
   return result.numUpdatedRows > 0n
 }
 

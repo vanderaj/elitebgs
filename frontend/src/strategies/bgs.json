@@ -1,0 +1,317 @@
+{
+  "$comment": [
+    "Squadron strategies: what the Squadron page suggests for each faction a user supports or works against.",
+    "Edit this file to add or change strategies; no code change is needed. src/strategies/README.md explains every part.",
+    "Text is summarised in our own words from the source below (CC BY-NC-SA): paraphrase it, never copy it.",
+    "npm test checks the file: every key, urgency, condition and {placeholder} must be one the engine knows."
+  ],
+  "source": {
+    "title": "The Complete BGS Guide",
+    "author": "Cmdr Purrfect",
+    "version": "4.0 (Law & Disorder)",
+    "url": "https://sinc.science/bgsguide.pdf"
+  },
+  "thresholds": {
+    "retreatWatch": 0.05,
+    "lockRange": 0.05
+  },
+  "conflictNames": {
+    "war": "war",
+    "civilwar": "civil war",
+    "election": "election"
+  },
+  "conflictActions": {
+    "war": [
+      "Fight for it in conflict zones and hand in the combat bonds at its stations: low intensity space zones give the most for the time spent.",
+      "Only combat counts until the war ends: trade and missions won’t move its influence."
+    ],
+    "election": [
+      "Run its missions: election work wins days. Trade, exploration data and economic missions help break a tie.",
+      "Combat does nothing in an election."
+    ]
+  },
+  "general": {
+    "supported": {
+      "urgency": "routine",
+      "title": "What helps it anywhere",
+      "actions": [
+        "Spread the work over missions for it, profitable trade and exploration data sold at its stations, and bounties it pays: each kind gives less the more of it is done in one day.",
+        "Big populations need more work for the same change in influence.",
+        "Exobiology data restores its reputation with you without moving influence."
+      ]
+    },
+    "enemy": {
+      "urgency": "routine",
+      "title": "What brings it down anywhere (Law & Disorder)",
+      "actions": [
+        "Destroy its clean ships: murder hits influence hardest, but it is a crime, with bounties and notoriety.",
+        "Fail or abandon its missions, and take other factions’ missions that work against it: these work even where it owns no station.",
+        "Sell goods at a loss, or more than its stations want, at its markets.",
+        "Attack its installations, megaships and surface vehicles, or clear its settlements on foot.",
+        { "text": "Sell illegal goods at the black markets of its stations.", "unless": ["criminal"] },
+        {
+          "text": "Don’t trade at its black markets: illegal goods help a Criminal faction. Buying illegal goods from it helps it too.",
+          "if": ["criminal"]
+        },
+        "Crimes lower the system’s security. Too much and it falls into Lockdown, where only bounties count: then switch to trade at a loss and failed missions."
+      ]
+    }
+  },
+  "situations": {
+    "supported": {
+      "conflict-active": {
+        "urgency": "urgent",
+        "title": "Win the {conflict} against {opponent} ({score})",
+        "actions": [
+          {
+            "text": "{opponent} is a faction you support too: decide which of them should win.",
+            "if": ["opponentSupported"]
+          },
+          { "text": "{opponent} is on your enemy list: winning costs it influence here.", "if": ["opponentEnemy"] },
+          "{conflictActions}",
+          "{stake}",
+          "First to win 4 days takes it (7 days at most); the winner gains about 1.5% and may take the asset at stake."
+        ]
+      },
+      "conflict-pending": {
+        "urgency": "soon",
+        "title": "Get ready: a {conflict} against {opponent} is pending",
+        "actions": [
+          {
+            "text": "{opponent} is a faction you support too: decide which of them should win.",
+            "if": ["opponentSupported"]
+          },
+          { "text": "{opponent} is on your enemy list: winning costs it influence here.", "if": ["opponentEnemy"] },
+          "{conflictActions}",
+          "{stake}",
+          "First to win 4 days takes it (7 days at most); the winner gains about 1.5% and may take the asset at stake."
+        ]
+      },
+      "retreat-active": {
+        "urgency": "urgent",
+        "title": "Keep it here: in Retreat at {influence}",
+        "actions": [
+          "Lift it above 2.5% and hold it there: the reading on its sixth active day decides, so work hardest on the fifth.",
+          "Use the ways to help it listed above."
+        ]
+      },
+      "retreat-risk": {
+        "urgency": "urgent",
+        "title": "Lift it away from Retreat ({influence})",
+        "actions": [
+          "Under 2.5% it goes into Retreat and can be forced out of the system.",
+          "Use the ways to help it listed above."
+        ]
+      },
+      "retreat-near": {
+        "urgency": "soon",
+        "title": "Lift it away from Retreat ({influence})",
+        "actions": [
+          "Under 2.5% it goes into Retreat and can be forced out of the system.",
+          "Use the ways to help it listed above."
+        ]
+      },
+      "expansion-ready": {
+        "urgency": "routine",
+        "title": "Over 75% ({influence}): ready to expand",
+        "actions": [
+          "It can go into Expansion and spread to a nearby system. Extra influence here mostly feeds that.",
+          "Spend effort where it is weaker instead, unless you want it to expand from here."
+        ]
+      },
+      "build": {
+        "urgency": "routine",
+        "title": "Build its influence",
+        "actions": [
+          { "text": "It controls the system: keeping it ahead keeps the controlling station.", "if": ["controls"] },
+          {
+            "text": "To take control it must overtake the controlling faction and win the conflict that follows.",
+            "unless": ["controls"]
+          }
+        ]
+      }
+    },
+    "enemy": {
+      "conflict-active": {
+        "urgency": "urgent",
+        "title": "Help {opponentLabel} win the {conflict} ({score})",
+        "actions": [
+          {
+            "text": "Both sides are your enemies: whichever loses drops about 1.5%, and both are locked in place until it ends.",
+            "if": ["opponentEnemy"]
+          },
+          { "text": "Work for {opponent}:", "unless": ["opponentEnemy"] },
+          { "text": "{conflictActions}", "unless": ["opponentEnemy"] },
+          "{faction}’s influence is locked while the conflict lasts, so nothing else moves it here now.",
+          "{stake}",
+          "First to win 4 days takes it (7 days at most); the winner gains about 1.5% and may take the asset at stake."
+        ]
+      },
+      "conflict-pending": {
+        "urgency": "soon",
+        "title": "A {conflict} against {opponentLabel} is pending",
+        "actions": [
+          {
+            "text": "Both sides are your enemies: whichever loses drops about 1.5%, and both are locked in place until it ends.",
+            "if": ["opponentEnemy"]
+          },
+          { "text": "Work for {opponent}:", "unless": ["opponentEnemy"] },
+          { "text": "{conflictActions}", "unless": ["opponentEnemy"] },
+          "{stake}",
+          "First to win 4 days takes it (7 days at most); the winner gains about 1.5% and may take the asset at stake."
+        ]
+      },
+      "retreat-active": {
+        "urgency": "urgent",
+        "title": "Push it out: in Retreat at {influence}",
+        "actions": [
+          "Keep it under 2.5% to the end: the reading on its sixth active day decides, so hit it hardest on the fifth.",
+          "Use the Law & Disorder actions listed above."
+        ]
+      },
+      "retreat-near": {
+        "urgency": "soon",
+        "title": "Close to Retreat ({influence}): drive it under 2.5%",
+        "actions": [
+          "Under 2.5% it goes into Retreat; kept there, it leaves the system.",
+          "Use the Law & Disorder actions listed above."
+        ]
+      },
+      "native-low": {
+        "urgency": "routine",
+        "title": "Native here: it can’t be retreated",
+        "actions": ["Its home system: Retreat never forces it out. Take its influence and assets instead."]
+      },
+      "reduce": {
+        "urgency": "routine",
+        "title": "Bring its influence down",
+        "actions": [
+          {
+            "text": "It controls the system: a faction that overtakes it and wins the conflict takes the controlling station.",
+            "if": ["controls"]
+          },
+          {
+            "text": "Open the system plan to find a faction to steer into it and lock its influence.",
+            "unless": ["controls"]
+          }
+        ]
+      }
+    }
+  },
+  "states": {
+    "supported": {
+      "boom": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Trade at a profit, sell exploration data and run donation missions at its stations."]
+      },
+      "investment": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Trade at a profit, sell exploration data and run donation missions at its stations."]
+      },
+      "bust": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Trade at a profit, sell exploration data and run economic missions for it."]
+      },
+      "famine": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Deliver food (trade or donations) to its stations."]
+      },
+      "lockdown": {
+        "urgency": "soon",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Only bounties count while it lasts: hand in bounty vouchers at its stations."]
+      },
+      "civilunrest": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Hand in bounties and clear hostile signal sources to calm it."]
+      },
+      "civilliberty": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Bounties and combat missions for it keep it going."]
+      },
+      "pirateattack": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Hand in bounties and clear pirate signal sources."]
+      },
+      "terrorism": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Hand in bounties and clear terrorist signal sources."]
+      },
+      "infrastructurefailure": {
+        "urgency": "soon",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Hand in bounties and run power restore missions; machinery trade helps too."]
+      },
+      "outbreak": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Run its outbreak missions (medicines and data); bounties won’t help."]
+      },
+      "blight": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Deliver agronomic treatment to stop it turning into Famine."]
+      },
+      "drought": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Deliver water and emergency supplies."]
+      },
+      "naturaldisaster": {
+        "urgency": "routine",
+        "title": "Make the most of its state: {state}",
+        "actions": ["Missions, trade, exploration data and bounties all help it recover."]
+      }
+    },
+    "enemy": {
+      "boom": {
+        "urgency": "routine",
+        "title": "Use its state: {state}",
+        "actions": ["End its Boom: trade at a loss and missions against it."]
+      },
+      "investment": {
+        "urgency": "routine",
+        "title": "Use its state: {state}",
+        "actions": ["End it: trade at a loss and missions against it."]
+      },
+      "lockdown": {
+        "urgency": "routine",
+        "title": "Use its state: {state}",
+        "actions": [
+          "Lockdown: trade does nothing now. Murders and missions against it keep it locked down; don’t hand in bounties."
+        ]
+      },
+      "civilunrest": {
+        "urgency": "routine",
+        "title": "Use its state: {state}",
+        "actions": ["Murders, violent crime and combat missions against it make the unrest last."]
+      },
+      "civilliberty": {
+        "urgency": "routine",
+        "title": "Use its state: {state}",
+        "actions": ["Murders and combat missions against it end it."]
+      },
+      "expansion": {
+        "urgency": "routine",
+        "title": "Use its state: {state}",
+        "actions": ["Its Expansion can’t be stopped once pending; keep its influence down so it can’t expand again."]
+      }
+    }
+  },
+  "system": {
+    "lock": "With{partnerLabel} {partner}: {moves} until they meet. {Kind} between them locks {faction}’s influence for 4 to 7 days, and the loser drops about 1.5%.",
+    "lockNone": "No faction can be steered into it now: a partner must be within {lockRange} points, both over 7% and out of conflict, and one of them must own a station or installation here.",
+    "rivalEnemy": "{rival} ({rivalInfluence} against {influence}) is on your enemy list: if one crosses the other, {kind} starts. Win it and {faction} gains about 1.5% and may take an asset.",
+    "rivalSupported": "{rival} ({rivalInfluence} against {influence}) is a faction you support too: if one crosses the other they fight {kind}. Lift one clear of the other to avoid it.",
+    "rivalOther": "{rival} ({rivalInfluence} against {influence}): if one crosses the other, {kind} starts. Be ready to win it, or keep {faction} clear.",
+    "rivalNone": "No faction is within 2 points and able to start a conflict with it."
+  }
+}

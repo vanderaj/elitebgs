@@ -131,6 +131,11 @@ export interface MonitoredFaction extends MonitoredItem<FactionId> {
   hidden_systems?: SystemId[]
 }
 
+/** A faction a website user's squadron supports; one of them may be its primary faction. */
+export interface SupportedFaction extends MonitoredItem<FactionId> {
+  primary?: true
+}
+
 /** One power's progress towards acquiring an unoccupied system: 0.3 starts a conflict, 1 acquires it. */
 export interface PowerplayConflictProgress {
   power: string
@@ -326,6 +331,10 @@ export interface UsersTable {
   stations: JsonWithDefault<MonitoredItem<StationId>[]>
   /** the PowerPlay power the user has pledged to, or null (migration 0008) */
   power: string | null
+  /** the factions the user's squadron supports, at most one primary (migration 0010) */
+  supported_factions: JsonWithDefault<SupportedFaction[]>
+  /** the factions the user's squadron works against (migration 0010) */
+  enemy_factions: JsonWithDefault<MonitoredItem<FactionId>[]>
 }
 
 export interface SessionsTable {

@@ -19,7 +19,7 @@ import express, { type Request, type Response } from 'express'
 import { toId, type FactionId, type SystemId, type UserId } from '@elitebgs/db'
 
 import { config } from '../../config.ts'
-import { findFactionName } from '../../data/factions.ts'
+import { findFactionName, findFactionNames } from '../../data/factions.ts'
 import { endSessionsOf } from '../../data/sessions.ts'
 import { findSystemName } from '../../data/systems.ts'
 import {
@@ -29,6 +29,8 @@ import {
   removeMonitored,
   setHiddenSystems,
   setPower,
+  setSquadron,
+  type SupportedFaction,
 } from '../../data/users.ts'
 import { isPower } from '../../modules/bgs/powerplay.ts'
 import { logger } from '../../log.ts'
@@ -175,6 +177,62 @@ router.put('/power', async (req, res) => {
       return
     }
     res.send(await setPower(user._id, power))
+  } catch (err) {
+    fail(req, res, err)
+  }
+})
+
+// Squadron planning: a primary faction and this many more supported, and this many worked against
+export const MAX_SUPPORTED = 10
+export const MAX_ENEMIES = 10
+
+/** A list of faction ids from a request body, deduplicated; null when it isn't one or is too long. */
+function factionIds(raw: unknown, max: number): FactionId[] | null {
+  if (!Array.isArray(raw) || raw.length > max) return null
+  const ids = raw.map((id) => (typeof id === 'string' ? toId<FactionId>(id) : null))
+  if (ids.some((id) => id === null)) return null
+  return [...new Set(ids as FactionId[])]
+}
+
+/**
+ * PUT handler: the factions the user's squadron supports and works against, replacing the
+ * earlier lists. Body `{ primary: id | null, supported: [id, ...], enemies: [id, ...] }`. A
+ * faction can't be on both sides, so a supported faction is never given harmful suggestions.
+ */
+router.put('/squadron', async (req, res) => {
+  const user = req.user
+  if (!user) return
+  try {
+    const body = req.body as Record<string, unknown> | undefined
+    const rawPrimary = body?.primary
+    const primary = typeof rawPrimary === 'string' ? toId<FactionId>(rawPrimary) : null
+    const supported = factionIds(body?.supported, MAX_SUPPORTED)
+    const enemies = factionIds(body?.enemies, MAX_ENEMIES)
+    if ((rawPrimary !== null && primary === null) || supported === null || enemies === null) {
+      res.send(false)
+      return
+    }
+    // The primary faction is listed once, ahead of the others
+    const allSupported = primary === null ? supported : [primary, ...supported.filter((id) => id !== primary)]
+    if (allSupported.length > MAX_SUPPORTED + 1 || enemies.some((id) => allSupported.includes(id))) {
+      res.send(false)
+      return
+    }
+    const found = new Map((await findFactionNames([...allSupported, ...enemies])).map((f) => [f._id, f]))
+    const item = (id: FactionId) => {
+      const faction = found.get(id)
+      return faction ? { id: faction._id, name: faction.name, name_lower: faction.name_lower } : null
+    }
+    const supportedItems = allSupported.map(item)
+    const enemyItems = enemies.map(item)
+    if (supportedItems.includes(null) || enemyItems.includes(null)) {
+      res.send(false)
+      return
+    }
+    const withPrimary = (supportedItems as SupportedFaction[]).map((f) =>
+      f.id === primary ? { ...f, primary: true as const } : f,
+    )
+    res.send(await setSquadron(user._id, withPrimary, enemyItems as MonitoredItem<FactionId>[]))
   } catch (err) {
     fail(req, res, err)
   }
