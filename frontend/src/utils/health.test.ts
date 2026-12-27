@@ -76,6 +76,22 @@ describe('health', () => {
   it('reads the queue and the rejections, most first', () => {
     expect(queueOf(LISTENER)).toEqual({ running: 1, waiting: 2, done: 22979, failed: 0, dropped: 5 })
     expect(queueOf({ name: 'EDDN listener', status: 'unreachable' })).toBeUndefined()
+    const withPeak: ServiceHealth = {
+      ...LISTENER,
+      details: {
+        ...LISTENER.details,
+        queue: {
+          running: 1,
+          waiting: 2,
+          done: 3,
+          failed: 0,
+          dropped: 0,
+          maxWaiting: 41,
+          maxWaitingAt: '2026-12-23T01:12:03Z',
+        },
+      },
+    }
+    expect(queueOf(withPeak)).toMatchObject({ maxWaiting: 41, maxWaitingAt: '2026-12-23T01:12:03Z' })
     expect(rejectionsOf(LISTENER)).toEqual([
       { reason: 'unpopulated', count: 1393 },
       { reason: 'construction-site', count: 478 },

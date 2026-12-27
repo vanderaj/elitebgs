@@ -68,6 +68,14 @@
                   <th scope="row" class="font-weight-regular">{{ label }}</th>
                   <td class="text-end">{{ formatCount(queue[key]) }}</td>
                 </tr>
+                <tr v-if="queue.maxWaiting !== undefined">
+                  <th scope="row" class="font-weight-regular">
+                    Most waiting at once<template v-if="queue.maxWaitingAt">
+                      (at {{ formatUtcDateTime(queue.maxWaitingAt) }} UTC)</template
+                    >
+                  </th>
+                  <td class="text-end">{{ formatCount(queue.maxWaiting) }}</td>
+                </tr>
               </tbody>
             </v-table>
             <v-table v-if="rejections.length" density="compact">
@@ -102,20 +110,12 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { type HealthReport, type ServiceStatus, fetchHealth } from '@/api/admin'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { formatCount } from '@/utils/bgs'
-import {
-  type QueueStats,
-  STATUS_TEXT,
-  factsOf,
-  messageCount,
-  messagesPerMinute,
-  queueOf,
-  rejectionsOf,
-} from '@/utils/health'
-import { formatUtcTime } from '@/utils/time'
+import { STATUS_TEXT, factsOf, messageCount, messagesPerMinute, queueOf, rejectionsOf } from '@/utils/health'
+import { formatUtcDateTime, formatUtcTime } from '@/utils/time'
 
 const REFRESH_MS = 30_000
 
-const QUEUE_ROWS: readonly (readonly [string, keyof QueueStats])[] = [
+const QUEUE_ROWS: readonly (readonly [string, 'running' | 'waiting' | 'done' | 'failed' | 'dropped'])[] = [
   ['Being processed', 'running'],
   ['Waiting', 'waiting'],
   ['Done since start', 'done'],

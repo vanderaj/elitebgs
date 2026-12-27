@@ -128,6 +128,9 @@ export interface QueueStats {
   done: number
   failed: number
   dropped: number
+  /** The most that have waited at once since start, and when; absent from a listener too old to report it */
+  maxWaiting?: number
+  maxWaitingAt?: string
 }
 
 /** The EDDN listener's queue, or undefined when it didn't report one */
@@ -136,7 +139,17 @@ export function queueOf(service: ServiceHealth): QueueStats | undefined {
   const [running, waiting, done, failed, dropped] = [q.running, q.waiting, q.done, q.failed, q.dropped].map(num)
   if (running === undefined || waiting === undefined || done === undefined) return undefined
   if (failed === undefined || dropped === undefined) return undefined
-  return { running, waiting, done, failed, dropped }
+  const maxWaiting = num(q.maxWaiting)
+  const maxWaitingAt = typeof q.maxWaitingAt === 'string' ? q.maxWaitingAt : undefined
+  return {
+    running,
+    waiting,
+    done,
+    failed,
+    dropped,
+    ...(maxWaiting === undefined ? {} : { maxWaiting }),
+    ...(maxWaitingAt === undefined ? {} : { maxWaitingAt }),
+  }
 }
 
 /** The EDDN listener's rejections by reason, most first */
