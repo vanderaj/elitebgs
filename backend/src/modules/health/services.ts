@@ -44,8 +44,16 @@ const eddnListener = z.object({
   messages: count,
   reconnects: count,
   queue: z
-    .object({ running: count, waiting: count, done: count, failed: count, dropped: count })
-    .catch({ running: 0, waiting: 0, done: 0, failed: 0, dropped: 0 }),
+    .object({
+      running: count,
+      waiting: count,
+      done: count,
+      failed: count,
+      dropped: count,
+      maxWaiting: count,
+      maxWaitingAt: time,
+    })
+    .catch({ running: 0, waiting: 0, done: 0, failed: 0, dropped: 0, maxWaiting: 0, maxWaitingAt: null }),
   rejections: z
     .record(z.string().max(64), count)
     .refine((r) => Object.keys(r).length <= 100)

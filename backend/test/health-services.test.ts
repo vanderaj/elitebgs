@@ -50,7 +50,15 @@ const LISTENER = {
   lastMessageAt: '2026-12-23T03:30:40.329Z',
   messages: 37382,
   reconnects: 0,
-  queue: { running: 1, waiting: 2, done: 22979, failed: 0, dropped: 0 },
+  queue: {
+    running: 1,
+    waiting: 2,
+    done: 22979,
+    failed: 0,
+    dropped: 0,
+    maxWaiting: 41,
+    maxWaitingAt: '2026-12-23T01:12:03.000Z',
+  },
   rejections: { unpopulated: 1393, 'fleet-carrier': 478 },
 }
 
@@ -62,6 +70,13 @@ describe('checkService', () => {
     expect(health.responseMs).toBeGreaterThanOrEqual(0)
     // Fields it doesn't know are left out
     expect(health.details).toEqual(LISTENER)
+  })
+
+  it('fills in the high-water mark for a listener too old to report it, keeping the rest of its queue', async () => {
+    const { maxWaiting: _max, maxWaitingAt: _at, ...older } = LISTENER.queue
+    answer = { status: 200, body: JSON.stringify({ ...LISTENER, queue: older }) }
+    const health = await checkService({ name: 'EDDN listener', kind: 'eddnListener', base })
+    expect(health.details?.queue).toEqual({ ...older, maxWaiting: 0, maxWaitingAt: null })
   })
 
   it('reports an unhealthy one from its 503 and still shows its details', async () => {

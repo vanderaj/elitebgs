@@ -54,7 +54,7 @@ describe('WorkQueue', () => {
     d.open()
     await queue.drained()
     expect(started).toEqual(['a', 'b', 'c', 'd'])
-    expect(queue.stats).toEqual({ running: 0, waiting: 0, done: 4, failed: 0, dropped: 0 })
+    expect(queue.stats).toMatchObject({ running: 0, waiting: 0, done: 4, failed: 0, dropped: 0 })
   })
 
   it('drops and counts tasks once `limit` are waiting', async () => {
@@ -73,7 +73,25 @@ describe('WorkQueue', () => {
     // Room again
     expect(queue.push(() => Promise.resolve())).toBe(true)
     await queue.drained()
-    expect(queue.stats).toEqual({ running: 0, waiting: 0, done: 3, failed: 0, dropped: 2 })
+    expect(queue.stats).toMatchObject({ running: 0, waiting: 0, done: 3, failed: 0, dropped: 2 })
+  })
+
+  it('keeps the most that waited at once (the high-water mark), and when it was reached', async () => {
+    const started: string[] = []
+    const queue = new WorkQueue({ concurrency: 1, limit: 5, onError: () => undefined })
+    expect(queue.stats).toMatchObject({ maxWaiting: 0, maxWaitingAt: null })
+    const gates = ['a', 'b', 'c', 'd'].map((name) => gate(started, name))
+    for (const g of gates) queue.push(g.task)
+    const { maxWaiting, maxWaitingAt } = queue.stats
+    expect(maxWaiting).toBe(3)
+    expect(Date.parse(maxWaitingAt ?? '')).toBeLessThanOrEqual(Date.now())
+    for (const g of gates) g.open()
+    await queue.drained()
+    // Lower backlogs later don't move it
+    queue.push(() => Promise.resolve())
+    queue.push(() => Promise.resolve())
+    await queue.drained()
+    expect(queue.stats).toMatchObject({ waiting: 0, maxWaiting: 3, maxWaitingAt })
   })
 
   it('reports failures, counts them, and carries on', async () => {

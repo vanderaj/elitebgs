@@ -46,7 +46,15 @@ function report(checkedAt: string, messages: number, eddn: 'up' | 'unreachable' 
               lastMessageAt: checkedAt,
               messages,
               reconnects: 0,
-              queue: { running: 1, waiting: 0, done: 900, failed: 0, dropped: 0 },
+              queue: {
+                running: 1,
+                waiting: 0,
+                done: 900,
+                failed: 0,
+                dropped: 0,
+                maxWaiting: 41,
+                maxWaitingAt: '2026-12-23T01:12:03.000Z',
+              },
               rejections: { unpopulated: 40, 'fleet-carrier': 12 },
             },
           }
@@ -87,7 +95,8 @@ describe('ServicesHealth', () => {
     expect(cards[2]?.text()).toContain('Not configured')
     const [queue, rejections] = cards[1]?.findAll('table') ?? []
     expect(queue?.get('caption').text()).toBe('EDDN queue')
-    expect(queue?.findAll('tbody td').map((td) => td.text())).toEqual(['1', '0', '900', '0', '0'])
+    expect(queue?.findAll('tbody td').map((td) => td.text())).toEqual(['1', '0', '900', '0', '0', '41'])
+    expect(queue?.findAll('tbody th').at(-1)?.text()).toBe('Most waiting at once (at 23 Dec 2026, 01:12 UTC)')
     expect(queue?.get('tbody th').text()).toBe('Being processed')
     expect(rejections?.findAll('tbody tr').map((tr) => tr.text())).toEqual(['unpopulated40', 'fleet-carrier12'])
     await expectNoAxeViolations(wrapper.element)

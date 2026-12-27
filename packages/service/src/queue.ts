@@ -34,6 +34,9 @@ export interface WorkQueueStats {
   done: number
   failed: number
   dropped: number
+  /** The most that have waited at once since start (the high-water mark), and when it was first reached */
+  maxWaiting: number
+  maxWaitingAt: string | null
 }
 
 type Task = () => Promise<unknown>
@@ -47,6 +50,8 @@ export class WorkQueue {
   #done = 0
   #failed = 0
   #dropped = 0
+  #maxWaiting = 0
+  #maxWaitingAt: string | null = null
   #idle: (() => void)[] = []
 
   constructor({ concurrency, limit, onError }: WorkQueueOptions) {
@@ -68,6 +73,10 @@ export class WorkQueue {
       return false
     }
     this.#waiting.push(task)
+    if (this.#waiting.length > this.#maxWaiting) {
+      this.#maxWaiting = this.#waiting.length
+      this.#maxWaitingAt = new Date().toISOString()
+    }
     return true
   }
 
@@ -78,6 +87,8 @@ export class WorkQueue {
       done: this.#done,
       failed: this.#failed,
       dropped: this.#dropped,
+      maxWaiting: this.#maxWaiting,
+      maxWaitingAt: this.#maxWaitingAt,
     }
   }
 

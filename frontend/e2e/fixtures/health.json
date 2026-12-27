@@ -22,7 +22,15 @@
         "lastMessageAt": "2026-12-23T03:59:58.000Z",
         "messages": 37382,
         "reconnects": 0,
-        "queue": { "running": 1, "waiting": 0, "done": 22979, "failed": 0, "dropped": 0 },
+        "queue": {
+          "running": 1,
+          "waiting": 0,
+          "done": 22979,
+          "failed": 0,
+          "dropped": 0,
+          "maxWaiting": 41,
+          "maxWaitingAt": "2026-12-23T01:12:03.000Z"
+        },
         "rejections": { "unpopulated": 1393, "fleet-carrier": 478, "construction-site": 430 }
       }
     },
