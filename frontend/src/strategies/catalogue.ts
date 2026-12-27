@@ -88,7 +88,7 @@ const SYSTEM_VARS = [
 
 export interface Catalogue {
   source: { title: string; author: string; version: string; url: string }
-  thresholds: { retreatWatch: number; lockRange: number }
+  thresholds: { retreatWatch: number; expansionWatch: number; lockRange: number }
   conflictNames: Record<'war' | 'civilwar' | 'election', string>
   conflictActions: Record<'war' | 'election', string[]>
   general: Record<Side, Strategy>
@@ -177,6 +177,7 @@ export function catalogueProblems(value: unknown): string[] {
   }
   const thresholds = isObject(value.thresholds) ? value.thresholds : {}
   checkNumber(thresholds.retreatWatch, 'thresholds.retreatWatch', problems)
+  checkNumber(thresholds.expansionWatch, 'thresholds.expansionWatch', problems)
   checkNumber(thresholds.lockRange, 'thresholds.lockRange', problems)
   const names = isObject(value.conflictNames) ? value.conflictNames : {}
   for (const key of ['war', 'civilwar', 'election']) checkText(names[key], `conflictNames.${key}`, [], problems)

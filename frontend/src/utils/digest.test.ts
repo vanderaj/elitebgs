@@ -103,10 +103,10 @@ const HISTORY = [
 describe('tickDigest from a monitored faction', () => {
   const digest = tickDigest([factionObservations(FACTION, HISTORY, TICK)], TICK)
 
-  it('lists influence moves since the tick, biggest first, leaving out systems not updated since', () => {
+  it('lists influence moves since the tick, biggest fall first, leaving out unchanged systems (Leesti) and those not updated since', () => {
     expect(digest.moves.map((m) => [m.observation.system, m.points])).toEqual([
-      ['Sol', 2],
       ['Lave', -1],
+      ['Sol', 2],
     ])
     expect([digest.updated, digest.total]).toEqual([3, 4])
   })

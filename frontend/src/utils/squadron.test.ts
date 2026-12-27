@@ -166,10 +166,10 @@ describe('factionPlans for a supported faction', () => {
 describe('generalAdvice', () => {
   it('lists the Law & Disorder actions once, and warns against black markets for a Criminal faction', () => {
     const lawful = generalAdvice('enemy', '$government_democracy;').actions
-    expect(lawful).toContain('Sell illegal goods at the black markets of its stations.')
+    expect(lawful).toContainEqual(expect.stringMatching(/^Sell illegal and stolen goods at the black markets/))
     const criminal = generalAdvice('enemy', '$government_anarchy;').actions
     expect(criminal.join(' ')).toMatch(/illegal goods help a Criminal faction/)
-    expect(criminal).not.toContain('Sell illegal goods at the black markets of its stations.')
+    expect(criminal).not.toContainEqual(expect.stringMatching(/^Sell illegal and stolen goods at the black markets/))
   })
 
   it('never suggests harm for a supported faction', () => {

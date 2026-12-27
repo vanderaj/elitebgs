@@ -33,7 +33,7 @@
 import CopyName from '@/components/bgs/CopyName.vue'
 import type { Observation } from '@/utils/digest'
 
-defineProps<{ observation: Observation }>()
+defineProps<{ observation: Pick<Observation, 'factionId' | 'faction' | 'systemId' | 'system'> }>()
 </script>
 
 <style scoped>

@@ -58,9 +58,10 @@
         </div>
       </section>
       <tick-digest
-        v-if="auth.user?.factions?.length || auth.user?.systems?.length"
-        :factions="auth.user.factions ?? []"
-        :systems="auth.user.systems ?? []"
+        v-if="auth.user?.factions?.length || auth.user?.systems?.length || squadron.length"
+        :factions="auth.user?.factions ?? []"
+        :systems="auth.user?.systems ?? []"
+        :squadron="squadron"
       />
       <monitored-list kind="factions" :entities="auth.user?.factions ?? []" />
       <monitored-list kind="systems" :entities="auth.user?.systems ?? []" />
@@ -84,6 +85,15 @@ const TickDigest = defineAsyncComponent(() => import('@/components/account/TickD
 const auth = useAuthStore()
 
 const monitoring = computed(() => auth.authenticated && !auth.isBanned)
+// The squadron's factions, each with its role, for the summary's Retreat warnings
+const squadron = computed(() => {
+  const { primary, supported, enemies } = auth.squadron
+  return [
+    ...(primary ? [{ ...primary, role: 'primary' as const }] : []),
+    ...supported.map((f) => ({ ...f, role: 'supported' as const })),
+    ...enemies.map((f) => ({ ...f, role: 'enemy' as const })),
+  ]
+})
 </script>
 
 <style scoped>
