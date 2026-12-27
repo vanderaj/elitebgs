@@ -119,6 +119,7 @@ A planned overhaul is under way. Respect these decisions when changing code:
 - Secrets move from `secrets.js` to validated environment config. A gitignored `.env` is acceptable for local dev for now. The target is **SOPS** (age keys) for dev, CI and the VPS.
 - **EDDB is dead.** Delete EDDB API code, docs and references rather than preserving them.
 - The API is to be made publicly usable, with an **OpenAPI 3.1** spec covering every endpoint (replacing Swagger 2) and an **MCP server** built on top of it.
+- Squadron strategies (the Squadron page's advice for supported and enemy factions) are data in `frontend/src/strategies/bgs.json` (format in the `README.md` beside it), paraphrased from the user's BGS guide: add or change strategies there, not in code. `src/utils/squadron.ts` only decides which situation applies.
 - Every change should look for and fix security issues, and keep the end-user docs (the About, Guide and API pages in `frontend/src/pages`) and the README matching what the site does.
 
 Project skills for these workflows live in `.claude/skills/`: dev-stack, secrets-config, deploy-vps, dep-upgrade, db-migrations, api-tests, openapi, vue-frontend, accessibility, typescript, node-architecture, mcp-server, bgs-eddn, security-sweep, user-docs, plus vendored skills that are not to be edited: `supabase-postgres-best-practices` (from Supabase, MIT; exceptions in db-migrations), and `vue-best-practices` and `create-adaptable-composable` (from vuejs-ai, MIT; exceptions in vue-frontend).

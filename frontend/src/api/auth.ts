@@ -31,6 +31,11 @@ export interface MonitoredEntity {
   hidden_systems?: string[]
 }
 
+// A faction the user's squadron supports; one may be its primary faction
+export interface SupportedEntity extends MonitoredEntity {
+  primary?: true
+}
+
 export interface AuthUser {
   _id: string
   id: string
@@ -43,6 +48,10 @@ export interface AuthUser {
   stations?: MonitoredEntity[]
   /** the PowerPlay power the user has pledged to; null or missing for none */
   power?: Power | null
+  /** the factions the user's squadron supports, the primary one first */
+  supported_factions?: SupportedEntity[]
+  /** the factions the user's squadron works against */
+  enemy_factions?: MonitoredEntity[]
 }
 
 export type MonitorKind = 'factions' | 'systems'
@@ -94,6 +103,24 @@ export async function pledge(power: Power | null, fetchFn: Fetch = fetch): Promi
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ power }),
+    }),
+  )
+}
+
+// The squadron's factions by id, replacing the earlier lists: a primary (or null) and up to ten
+// more supported, up to ten worked against, none on both sides
+export interface SquadronChoice {
+  primary: string | null
+  supported: string[]
+  enemies: string[]
+}
+
+export async function saveSquadron(choice: SquadronChoice, fetchFn: Fetch = fetch): Promise<boolean> {
+  return succeeded(
+    await fetchFn(sitePath('/auth/user/squadron'), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(choice),
     }),
   )
 }

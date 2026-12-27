@@ -26,6 +26,8 @@ import {
   monitor,
   type MonitorKind,
   pledge,
+  saveSquadron,
+  type SquadronChoice,
   unmonitor,
 } from '@/api/auth'
 
@@ -77,6 +79,31 @@ export const useAuthStore = defineStore('auth', () => {
     return ok
   }
 
+  // The squadron's factions: the primary one (or null), the other supported ones, and enemies
+  const squadron = computed(() => {
+    const supported = user.value?.supported_factions ?? []
+    return {
+      primary: supported.find((f) => f.primary) ?? null,
+      supported: supported.filter((f) => !f.primary),
+      enemies: user.value?.enemy_factions ?? [],
+    }
+  })
+
+  // Which side of the squadron a faction is on, if either
+  const squadronSide = (id: string): 'primary' | 'supported' | 'enemy' | null => {
+    if (squadron.value.primary?.id === id) return 'primary'
+    if (squadron.value.supported.some((f) => f.id === id)) return 'supported'
+    if (squadron.value.enemies.some((f) => f.id === id)) return 'enemy'
+    return null
+  }
+
+  // Replace the squadron's lists, then reload the user. Answers whether it worked.
+  const setSquadron = async (choice: SquadronChoice) => {
+    const ok = await saveSquadron(choice).catch(() => false)
+    await load()
+    return ok
+  }
+
   const isBanned = computed(() => user.value?.access === 'BANNED')
 
   // Deletes the logged-in user's account; the server logs them out. Answers whether it worked.
@@ -107,6 +134,9 @@ export const useAuthStore = defineStore('auth', () => {
     setHiddenSystems,
     power,
     setPower,
+    squadron,
+    squadronSide,
+    setSquadron,
     deleteAccount,
     logout,
   }

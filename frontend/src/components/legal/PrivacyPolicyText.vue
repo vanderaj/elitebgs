@@ -19,8 +19,8 @@
     <p>
       This policy explains what personal information Elite BGS collects, why, and what you can do about it. In short:
       you can use the whole website without an account, and an account holds only what Discord tells Elite BGS about you
-      and the factions and systems you choose to monitor. Elite BGS has no advertising and no analytics, does not track
-      you, and never sells or shares your information.
+      and the factions, systems and power you choose to follow. Elite BGS has no advertising and no analytics, does not
+      track you, and never sells or shares your information.
     </p>
 
     <h3>Using the website without an account</h3>
@@ -49,7 +49,8 @@
     <ul>
       <li>your Discord user ID, user name, discriminator and avatar;</li>
       <li>your access level on Elite BGS (normal user or administrator);</li>
-      <li>the factions, systems and stations you choose to monitor.</li>
+      <li>the factions, systems and stations you choose to monitor;</li>
+      <li>the PowerPlay power you pledge to, and the factions your squadron supports or works against.</li>
     </ul>
     <p>
       While you are logged in, your browser holds one cookie, which keeps you logged in for up to 7 days. The cookie

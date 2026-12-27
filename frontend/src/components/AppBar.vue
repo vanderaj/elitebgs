@@ -67,6 +67,7 @@
         </template>
         <v-list density="compact" role="menu">
           <v-list-item :to="{ name: 'profile-data' }" :prepend-icon="mdiAccount" title="Profile" role="menuitem" />
+          <v-list-item :to="{ name: 'squadron' }" :prepend-icon="mdiAccountGroup" title="Squadron" role="menuitem" />
           <v-list-item :prepend-icon="mdiLogout" title="Log out" role="menuitem" @click="logOut" />
         </v-list>
       </v-menu>
@@ -100,6 +101,7 @@
 <script setup lang="ts">
 import {
   mdiAccount,
+  mdiAccountGroup,
   mdiAlarm,
   mdiAlertCircleOutline,
   mdiDotsVertical,

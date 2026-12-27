@@ -44,6 +44,7 @@
         />
         <p role="status" class="text-body-medium">{{ pledgeMessage }}</p>
       </section>
+      <squadron-lists />
 
       <section v-for="list in lists" :key="list.kind" :aria-labelledby="`profile-${list.kind}`" class="mb-8">
         <h2 :id="`profile-${list.kind}`" class="text-headline-small mb-2">{{ list.field.label }}</h2>
@@ -74,8 +75,8 @@
       <section aria-labelledby="delete-account" class="mb-8">
         <h2 id="delete-account" class="text-headline-small mb-2">Delete your account</h2>
         <p class="mb-3">
-          Deleting your account removes its record, including what you monitor, and logs you out on every device. You
-          can log in again later, which starts a new account.
+          Deleting your account removes its record, including what you monitor and your squadron's factions, and logs
+          you out on every device. You can log in again later, which starts a new account.
         </p>
         <v-btn color="error" variant="outlined" :prepend-icon="mdiAccountRemove" @click="confirming = true">
           Delete account
@@ -106,6 +107,7 @@ import { computed, ref } from 'vue'
 import type { MonitoredEntity, MonitorKind } from '@/api/auth'
 import type { Power } from '@/api/client'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
+import SquadronLists from '@/components/account/SquadronLists.vue'
 import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import CopyName from '@/components/bgs/CopyName.vue'
 import { ACCESS_NAMES, FIELDS } from '@/fields'

@@ -141,6 +141,27 @@
       still shows in full.
     </p>
 
+    <h2>Squadron planning</h2>
+    <p>
+      A squadron isn't a faction: only the game's factions have influence in a system, so under
+      <strong>Squadron</strong> on your <router-link :to="{ name: 'profile-data' }">profile</router-link> choose the
+      factions you back. Pick a primary faction and up to ten more that your squadron supports, and up to ten enemy
+      factions it works against. A faction can only be on one side, and the factions you support are never given harmful
+      suggestions.
+    </p>
+    <p>
+      The <router-link :to="{ name: 'squadron' }">Squadron page</router-link> (in the account menu) has a panel for each
+      faction. It starts with what works in any system, then lists the faction's systems, most urgent first: a conflict
+      to win, a Retreat to stop or to force, or a state to make use of. For an enemy faction, the advice uses the Law
+      &amp; Disorder actions that lower influence, such as murder, failed missions, missions against it and trade at a
+      loss, and warns when crime would push a system into Lockdown. A faction that owns no station can still be hurt by
+      missions against it. Under each system, a button loads every faction there: for an enemy, it lists factions within
+      5 points that could be brought into a war or election with it, which locks its influence for the conflict; for a
+      faction you support, those within 2 points that could start one. The advice follows the rules in the
+      <a href="https://sinc.science/bgsguide.pdf" target="_blank" rel="noopener noreferrer">Complete BGS Guide</a>, in
+      our own words, and is a guide rather than a promise: check what changed after each tick.
+    </p>
+
     <h2>PowerPlay lists</h2>
     <p>
       Choose the power you are pledged to in the game under <strong>Pledge to Power</strong> on your

@@ -243,6 +243,71 @@ describe('logged-in user', () => {
     expect((await storedUser(user._id))?.factions.at(0)).not.toHaveProperty('hidden_systems')
   })
 
+  it('sets the factions its squadron supports and works against, primary first, and lists them on the user', async () => {
+    const { cookie, user } = await loginAs(ctx.db)
+    const factions = await ctx.db.selectFrom('factions').select(['_id', 'name']).orderBy('_id').limit(4).execute()
+    const [primary, ally, enemy, other] = factions.map((f) => f._id)
+    const put = (body: object) => request(ctx.app).put('/auth/user/squadron').set('Cookie', cookie).send(body)
+
+    // The primary listed among the others too is kept once, ahead of them; repeats are dropped
+    expect((await put({ primary, supported: [ally, primary, ally], enemies: [enemy, enemy] })).body).toBe(true)
+    let stored = await storedUser(user._id)
+    expect(stored?.supported_factions).toEqual([
+      { id: primary, name: factions[0]?.name, name_lower: factions[0]?.name.toLowerCase(), primary: true },
+      { id: ally, name: factions[1]?.name, name_lower: factions[1]?.name.toLowerCase() },
+    ])
+    expect(stored?.enemy_factions.map((f) => f.id)).toEqual([enemy])
+    const me = await request(ctx.app).get('/auth/user').set('Cookie', cookie)
+    expect((me.body as { enemy_factions: { id: string }[] }).enemy_factions.map((f) => f.id)).toEqual([enemy])
+
+    // Replacing the lists: no primary, one faction moved to the other side
+    expect((await put({ primary: null, supported: [other], enemies: [primary] })).body).toBe(true)
+    stored = await storedUser(user._id)
+    expect(stored?.supported_factions.map((f) => [f.id, f.primary])).toEqual([[other, undefined]])
+    expect(stored?.enemy_factions.map((f) => f.id)).toEqual([primary])
+
+    // And cleared
+    expect((await put({ primary: null, supported: [], enemies: [] })).body).toBe(true)
+    stored = await storedUser(user._id)
+    expect([stored?.supported_factions, stored?.enemy_factions]).toEqual([[], []])
+  })
+
+  it('refuses a squadron with a faction on both sides, too many factions, unknown ids or a malformed body', async () => {
+    const { cookie, user } = await loginAs(ctx.db)
+    const ids = (await ctx.db.selectFrom('factions').select('_id').orderBy('_id').limit(12).execute()).map((f) => f._id)
+    const [first, second] = ids
+    const unknown = 'ffffffffffffffffffffffff'
+    const put = (body: object) => request(ctx.app).put('/auth/user/squadron').set('Cookie', cookie).send(body)
+    for (const body of [
+      {},
+      { primary: null, supported: [] },
+      { primary: first, supported: [], enemies: [first] },
+      { primary: null, supported: [first], enemies: [first] },
+      { primary: null, supported: ids.slice(0, 11), enemies: [] },
+      { primary: null, supported: [], enemies: ids.slice(0, 11) },
+      { primary: null, supported: [unknown], enemies: [] },
+      { primary: unknown, supported: [], enemies: [] },
+      { primary: 'not-an-id', supported: [], enemies: [] },
+      { primary: 42, supported: [], enemies: [] },
+      { primary: null, supported: first, enemies: [] },
+      { primary: null, supported: [42], enemies: [] },
+    ]) {
+      const res = await put(body)
+      expect(res.status).toBe(200)
+      expect(res.body).toBe(false)
+    }
+    // A primary and ten more is the most
+    expect((await put({ primary: ids[11], supported: ids.slice(0, 10), enemies: [] })).body).toBe(true)
+    expect((await storedUser(user._id))?.supported_factions).toHaveLength(11)
+    // Cross-site forms can send only form or plain-text bodies: refused (CSRF)
+    const form = await request(ctx.app)
+      .put('/auth/user/squadron')
+      .set('Cookie', cookie)
+      .type('form')
+      .send(`primary=${second ?? ''}`)
+    expect(form.status).toBe(415)
+  })
+
   it('can delete its own account but not another', async () => {
     const { user: other } = await loginAs(ctx.db)
     const { cookie, user } = await loginAs(ctx.db)
@@ -285,6 +350,11 @@ describe('logged-in user', () => {
       .set('Cookie', cookie)
       .query({ system: '0123456789abcdef01234567' })
     expect(unmonitor.status).toBe(403)
+    const squadron = await request(ctx.app)
+      .put('/auth/user/squadron')
+      .set('Cookie', cookie)
+      .send({ primary: null, supported: [], enemies: [] })
+    expect(squadron.status).toBe(403)
     const deleted = await request(ctx.app).delete('/auth/user/delete').set('Cookie', cookie).query({ userid: user._id })
     expect(deleted.body).toBe(true)
   })

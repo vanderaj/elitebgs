@@ -42,6 +42,7 @@ const ROUTES = [
   '/stations?faction=Mother%20Gaia',
   `/stations/${station.docs[0]._id}`,
   '/profile',
+  '/squadron',
   '/admin',
   '/about',
   '/about/termsandconditions',
@@ -72,6 +73,8 @@ const user = {
   factions: [monitored(faction.docs[0])],
   systems: [monitored(system.docs[0])],
   power: 'Aisling Duval',
+  supported_factions: [{ ...monitored(faction.docs[0]), primary: true }],
+  enemy_factions: [monitored(factions.docs[1])],
 }
 const users = {
   docs: [
@@ -252,11 +255,15 @@ for (const theme of ['light', 'dark'] as const) {
       await expectNoViolations(page)
     })
 
-    for (const path of ['/profile', '/admin']) {
+    for (const path of ['/profile', '/admin', '/squadron']) {
       test(`${path} logged in has no accessibility violations`, async ({ page }) => {
         await mockApi(page, true)
         await page.goto(path)
-        await expect(page.getByText('Cmdr Test').first()).toBeVisible()
+        await expect(
+          path === '/squadron'
+            ? page.getByRole('heading', { name: 'Factions you support' })
+            : page.getByText('Cmdr Test').first(),
+        ).toBeVisible()
         await expectNoViolations(page)
       })
     }
@@ -282,6 +289,16 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(digest.getByRole('heading', { name: /^Influence moves/ })).toBeVisible()
       await expect(digest.getByRole('heading', { name: /^Warnings/ })).toBeVisible()
       await digest.screenshot({ path: testInfo.outputPath('digest.png') })
+      await expectNoViolations(page)
+    })
+
+    test('the squadron plans have no accessibility violations', async ({ page }) => {
+      await mockApi(page, true)
+      await page.goto('/squadron')
+      await page.getByRole('button', { name: faction.docs[0].name }).click()
+      await expect(page.getByRole('status').filter({ hasText: /systems?;/ })).toBeVisible()
+      await page.getByRole('button', { name: 'Factions close to it here' }).first().click()
+      await expect(page.getByRole('table', { name: /^Factions in / })).toBeVisible()
       await expectNoViolations(page)
     })
 
