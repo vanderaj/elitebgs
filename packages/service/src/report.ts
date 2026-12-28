@@ -44,6 +44,29 @@ export interface Reporter {
   reportError(err: unknown, metadata?: Record<string, unknown>): Promise<void>
 }
 
+/**
+ * Whether an error is the client's mistake (an HTTP status from 400 to 499): an operational
+ * error such as BadRequestError, or a body parser's error for JSON that doesn't parse. Express
+ * hands these to the error handlers too, but they are answered and in the access log, not faults.
+ */
+export function isClientError(err: unknown): boolean {
+  if (typeof err !== 'object' || err === null) return false
+  const { status, statusCode } = err as { status?: unknown; statusCode?: unknown }
+  const code = typeof status === 'number' ? status : statusCode
+  return typeof code === 'number' && code >= 400 && code < 500
+}
+
+/**
+ * Bugsnag's onError: drop client errors, which its Express plugin would otherwise report for
+ * every bad request (noise, and a way for anyone to use up the quota), and take secret query
+ * values out of the request URL.
+ */
+export function prepareReport(event: { originalError: unknown; request: { url?: string } }): boolean {
+  if (isClientError(event.originalError)) return false
+  if (event.request.url) event.request.url = loggableUrl(event.request.url)
+  return true
+}
+
 /** Start Bugsnag (once per process) when it is enabled, and return the reporter. */
 export function createReporter({ enabled, apiKey, version, logger }: ReporterSettings): Reporter {
   const client = enabled
@@ -83,9 +106,7 @@ export function createReporter({ enabled, apiKey, version, logger }: ReporterSet
         },
         appVersion: version,
         // The request URL goes with each report: leave out secret query values (an OAuth code)
-        onError: (event) => {
-          if (event.request.url) event.request.url = loggableUrl(event.request.url)
-        },
+        onError: prepareReport,
       })
     : null
   return {

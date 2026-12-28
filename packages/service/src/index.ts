@@ -30,4 +30,4 @@ export { closeHttp, listenHttp, parsePort, type HttpSettings, type ListenOptions
 export { InFlight, Lifecycle, type LifecycleOptions } from './lifecycle.ts'
 export { accessLog, createLogger, loggableUrl, logEnv, redactPaths, type Logger, type LoggerSettings } from './log.ts'
 export { WorkQueue, type WorkQueueOptions, type WorkQueueStats } from './queue.ts'
-export { createReporter, type Reporter, type ReporterSettings } from './report.ts'
+export { createReporter, isClientError, prepareReport, type Reporter, type ReporterSettings } from './report.ts'
