@@ -233,6 +233,28 @@ describe('the other tools', () => {
     expect([...(api.requests.at(-1)?.query.keys() ?? [])]).toEqual(['timeMin', 'timeMax'])
   })
 
+  it('get_service_health says which services are down, and when data last arrived', async () => {
+    const health = {
+      checkedAt: '2026-12-28T10:00:00.000Z',
+      status: 'degraded',
+      services: [
+        { name: 'Backend', status: 'up' },
+        { name: 'EDDN listener', status: 'unhealthy' },
+        { name: 'Guild bot', status: 'not-configured' },
+      ],
+      lastEddnMessageAt: '2026-12-28T09:00:00.000Z',
+      lastTickAt: '2026-12-27T16:23:07.000Z',
+    }
+    const client = await connect(fakeApi({ '/ebgs/v6/health': () => health }))
+    const answer = await call(client, 'get_service_health', {})
+    expect(answer.summary).toBe('Not all services are up: EDDN listener is unhealthy.')
+    expect(answer.data).toEqual(health)
+    const upClient = await connect(fakeApi({ '/ebgs/v6/health': () => ({ ...health, status: 'up' }) }))
+    expect((await call(upClient, 'get_service_health', {})).summary).toBe(
+      'All services are up. Last EDDN message: 2026-12-28T09:00:00.000Z; last tick: 2026-12-27T16:23:07.000Z.',
+    )
+  })
+
   it("get_powerplay_booms only accepts the spec's powers", async () => {
     const client = await connect(fakeApi({}))
     const { isError } = await call(client, 'get_powerplay_booms', { power: 'Nobody', kind: 'acquisitions' })

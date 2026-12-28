@@ -110,7 +110,7 @@ export function registerPlaceTools(server: McpServer, context: ToolContext): voi
       name: 'list_installations',
       title: 'List installations',
       description:
-        "Installations in a system, or those a faction controls: orbital structures that cannot be docked at (such as satellites and communication relays), often the asset at stake in a conflict. Only those players' ships have reported are known.",
+        "Installations in a system, or those a faction controls: orbital structures that cannot be docked at (such as satellites and communication relays), often the asset at stake in a conflict. Only those players' ships have reported are known. An owner comes from a conflict over it or from a commander on the Elite BGS website (owner_reported_by), whichever reported last.",
       input: z
         .object({
           system: nameInput.optional().describe('Installations in this system (exact name).'),
@@ -130,6 +130,29 @@ export function registerPlaceTools(server: McpServer, context: ToolContext): voi
       return {
         summary: `${String(total)} installations; page ${String(args.page)} of ${String(pages)}.`,
         data: { ...paging(page), installations },
+      }
+    },
+  )
+
+  addTool(
+    server,
+    context,
+    {
+      name: 'get_service_health',
+      title: 'Elite BGS service status',
+      description:
+        'Whether the Elite BGS services are up (the API, the EDDN listener that records game data, the tick listener, the Discord bot and this MCP server), and when the last EDDN message and tick arrived. Use it to tell whether the data is current: if no EDDN message has arrived for a while, recent changes in the game may be missing.',
+      input: z.object({}),
+    },
+    async (_args, { api }) => {
+      const health = await api.getHealth()
+      const down = health.services.filter((s) => s.status !== 'up' && s.status !== 'not-configured')
+      return {
+        summary:
+          health.status === 'up'
+            ? `All services are up. Last EDDN message: ${health.lastEddnMessageAt ?? 'none'}; last tick: ${health.lastTickAt ?? 'none'}.`
+            : `Not all services are up: ${down.map((s) => `${s.name} is ${s.status}`).join(', ')}.`,
+        data: health,
       }
     },
   )

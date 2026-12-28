@@ -52,8 +52,10 @@ export type StationId = Brand<string, 'StationId'>
 export type InstallationId = Brand<string, 'InstallationId'>
 /** A website user's record id (users._id), not their Discord id (users.id). */
 export type UserId = Brand<string, 'UserId'>
+/** A commander's change of an installation's owner (installation_owner_changes._id). */
+export type OwnerChangeId = Brand<string, 'OwnerChangeId'>
 /** Any of the branded record ids. */
-export type RecordId = FactionId | SystemId | StationId | InstallationId | UserId
+export type RecordId = FactionId | SystemId | StationId | InstallationId | UserId | OwnerChangeId
 
 // --- The shapes inside jsonb columns, as the API returns them
 
@@ -276,10 +278,31 @@ export interface InstallationsTable {
   system_id: SystemId
   controlling_minor_faction_id: FactionId | null
   controlling_minor_faction_updated_at: Timestamp | null
+  /** what reported the owner; null while there is none */
+  controlling_minor_faction_source: OwnerSource | null
   /** 'signal' and 'conflict': how the listener has seen it */
   seen_in: Generated<string[]>
   first_seen: Timestamp
   last_seen: Timestamp
+}
+
+/** What reported an installation's owner: a conflict's stake (EDDN) or a logged-in commander. */
+export type OwnerSource = 'conflict' | 'commander'
+
+/** A commander's change of an installation's owner, kept so an administrator can revert it. */
+export interface InstallationOwnerChangesTable {
+  _id: Generated<OwnerChangeId>
+  installation_id: InstallationId
+  /** null once the account is deleted */
+  user_id: UserId | null
+  faction_id: FactionId
+  previous_faction_id: FactionId | null
+  previous_updated_at: Timestamp | null
+  previous_source: OwnerSource | null
+  /** set by the database (now()) when left out */
+  changed_at: ColumnType<Date, Date | string | undefined, Date | string>
+  reverted_at: Timestamp | null
+  reverted_by: UserId | null
 }
 
 export interface StationHistoryTable {
@@ -357,6 +380,7 @@ export interface Database {
   stations: StationsTable
   station_history: StationHistoryTable
   installations: InstallationsTable
+  installation_owner_changes: InstallationOwnerChangesTable
   ticks: TicksTable
   configs: ConfigsTable
   users: UsersTable
@@ -375,6 +399,7 @@ export type FactionHistoryRow = Selectable<FactionHistoryTable>
 export type StationRow = Selectable<StationsTable>
 export type StationHistoryRow = Selectable<StationHistoryTable>
 export type InstallationRow = Selectable<InstallationsTable>
+export type InstallationOwnerChangeRow = Selectable<InstallationOwnerChangesTable>
 export type TickRow = Selectable<TicksTable>
 export type ConfigRow = Selectable<ConfigsTable>
 export type UserRow = Selectable<UsersTable>

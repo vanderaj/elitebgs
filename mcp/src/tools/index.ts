@@ -37,6 +37,7 @@ export const TOOL_OPERATIONS: Record<string, string[]> = {
   get_ticks: ['listTicks'],
   get_expansion_targets: ['listExpansionTargets'],
   get_powerplay_booms: ['listBoomAcquisitions', 'listBoomReinforcements'],
+  get_service_health: ['getHealth'],
 }
 
 /** API operations no tool offers, and why. */

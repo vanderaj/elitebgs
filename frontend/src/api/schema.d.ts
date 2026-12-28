@@ -164,6 +164,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ebgs/v6/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Service status
+         * @description Whether each Elite BGS service is up, and when the last EDDN message and the last tick arrived, so you can tell whether the data is current. The services are checked at most every 30 seconds.
+         */
+        get: operations["getHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/ingameids/all": {
         parameters: {
             query?: never;
@@ -560,12 +580,17 @@ export interface components {
             identified: boolean;
             /** @description How Elite BGS has seen it: `signal` (a signal scan, EDDN's `fsssignaldiscovered`) and `conflict` (a conflict's stake). */
             seen_in: ("signal" | "conflict")[];
-            /** @description The owner, in lower case, as the latest conflict over it named it (the side whose stake it is). Missing when unknown: signal scans don't name the owner. */
+            /** @description The owner, in lower case, from the newest report: a conflict over it (the side whose stake it is) or a logged-in commander on the website. Missing when unknown: signal scans don't name the owner. */
             controlling_minor_faction?: string;
             controlling_minor_faction_cased?: string;
             controlling_minor_faction_id?: components["schemas"]["ObjectId"];
-            /** @description When the conflict that named the owner was reported. */
+            /** @description When the owner was reported: the time of the conflict message, or when a commander set it. Only a newer report replaces it. */
             controlling_minor_faction_updated_at?: components["schemas"]["DateTime"];
+            /**
+             * @description What reported the owner: `conflict`, a conflict's stake reported to EDDN, or `commander`, a logged-in commander on the website, who can choose one of the factions in the system. Never who.
+             * @enum {string}
+             */
+            controlling_minor_faction_source?: "conflict" | "commander";
             first_seen: components["schemas"]["DateTime"];
             last_seen: components["schemas"]["DateTime"];
         };
@@ -817,6 +842,27 @@ export interface components {
             likely: components["schemas"]["ExpansionTarget"] | null;
             /** @description Every target within the extended range, nearest first. */
             targets: components["schemas"]["ExpansionTarget"][];
+        };
+        Health: {
+            checkedAt: components["schemas"]["DateTime"];
+            /**
+             * @description `up` when every service that is set up is up.
+             * @enum {string}
+             */
+            status: "up" | "degraded";
+            services: {
+                /** @example EDDN listener */
+                name: string;
+                /**
+                 * @description `unhealthy`: running but not working (for example, no EDDN message for a while). `unreachable`: not answering. `not-configured`: not part of this installation.
+                 * @enum {string}
+                 */
+                status: "up" | "unhealthy" | "unreachable" | "not-configured";
+            }[];
+            /** @description When the last EDDN message reached the listener; null when none has or it can't be asked. */
+            lastEddnMessageAt: components["schemas"]["DateTime"] | null;
+            /** @description When the last background simulation tick arrived; null when none has or it can't be asked. */
+            lastTickAt: components["schemas"]["DateTime"] | null;
         };
     };
     responses: {
@@ -1317,6 +1363,29 @@ export interface operations {
             500: components["responses"]["ServerError"];
         };
     };
+    getHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The status of each service. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Health"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
     getInGameIds: {
         parameters: {
             query?: never;
@@ -1337,6 +1406,7 @@ export interface operations {
                 };
             };
             429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
         };
     };
     getInGameIdsFor: {
@@ -1362,6 +1432,7 @@ export interface operations {
             };
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
         };
     };
     renderFactionChart: {

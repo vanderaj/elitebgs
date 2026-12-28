@@ -24,6 +24,7 @@ import factions from './fixtures/factions-list.json' with { type: 'json' }
 import ingameids from './fixtures/ingameids.json' with { type: 'json' }
 import installations from './fixtures/installations-list.json' with { type: 'json' }
 import health from './fixtures/health.json' with { type: 'json' }
+import ownerChanges from './fixtures/owner-changes.json' with { type: 'json' }
 import station from './fixtures/station.json' with { type: 'json' }
 import systemHistory from './fixtures/system-history.json' with { type: 'json' }
 import stations from './fixtures/stations-list.json' with { type: 'json' }
@@ -93,6 +94,7 @@ async function mockApi(page: Page, loggedIn = false) {
   await page.route('**/auth/check', (route) => route.fulfill({ json: loggedIn }))
   await page.route('**/frontend/users**', (route) => route.fulfill({ json: users }))
   await page.route('**/frontend/health', (route) => route.fulfill({ json: health }))
+  await page.route('**/frontend/installation-owner-changes**', (route) => route.fulfill({ json: ownerChanges }))
   await page.route('**/api/ingameids/all', (route) => route.fulfill({ json: ingameids }))
   await page.route('**/api/ebgs/v6/installations?**', (route) => route.fulfill({ json: installations }))
   await page.route('**/api/ebgs/v6/powerplay/boom-acquisitions?**', (route) =>
@@ -310,6 +312,26 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(page).toHaveURL(/tab=health/)
       await expect(page.getByRole('status').filter({ hasText: 'Needs attention' })).toBeVisible()
       await expect(page.getByRole('table', { name: 'EDDN queue' })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    test('the admin page’s Owner changes tab has no accessibility violations', async ({ page }) => {
+      await mockApi(page, true)
+      await page.goto('/admin?tab=owners')
+      await expect(page.getByRole('table', { name: 'Installation owner changes' })).toBeVisible()
+      await expect(page.getByRole('button', { name: /^Revert / })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    test('the installation owner dialog has no accessibility violations', async ({ page }) => {
+      await mockApi(page, true)
+      await page.goto(`/systems/${system.docs[0]._id}`)
+      await page.getByRole('button', { name: 'Got it' }).click()
+      await page
+        .getByRole('button', { name: /^Set the owner of / })
+        .first()
+        .click()
+      await expect(page.getByRole('dialog')).toBeVisible()
       await expectNoViolations(page)
     })
 

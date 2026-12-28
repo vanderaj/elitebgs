@@ -6,6 +6,7 @@
   "system_id": "6b26f234864ee4e985ee26a4",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee26a6",
   "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -19,6 +20,7 @@
   "system_id": "6b26f234864ee4e985ee26a4",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee26a5",
   "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -32,6 +34,7 @@
   "system_id": "6b26f234864ee4e985ee26a4",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee26a9",
   "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -45,6 +48,7 @@
   "system_id": "6b26f234864ee4e985ee26a4",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee26a8",
   "controlling_minor_faction_updated_at": "2026-12-19T20:57:53.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -58,6 +62,7 @@
   "system_id": "6b26f23d864ee4e985ee277a",
   "controlling_minor_faction_id": "6b26f23d864ee4e985ee277e",
   "controlling_minor_faction_updated_at": "2026-12-19T20:59:19.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -71,6 +76,7 @@
   "system_id": "6b26f23d864ee4e985ee277a",
   "controlling_minor_faction_id": "6b26f23d864ee4e985ee277b",
   "controlling_minor_faction_updated_at": "2026-12-19T20:59:19.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -84,6 +90,7 @@
   "system_id": "6b26f23c864ee4e985ee2761",
   "controlling_minor_faction_id": "6b26f23c864ee4e985ee2764",
   "controlling_minor_faction_updated_at": "2026-12-19T20:56:39.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -97,6 +104,7 @@
   "system_id": "6b26f23c864ee4e985ee2761",
   "controlling_minor_faction_id": "6b26f23c864ee4e985ee2766",
   "controlling_minor_faction_updated_at": "2026-12-19T20:56:39.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -110,6 +118,7 @@
   "system_id": "6b26f236864ee4e985ee26ff",
   "controlling_minor_faction_id": "6b26f236864ee4e985ee2703",
   "controlling_minor_faction_updated_at": "2026-12-19T21:02:18.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -123,6 +132,7 @@
   "system_id": "6b26f236864ee4e985ee26ff",
   "controlling_minor_faction_id": "6b26f236864ee4e985ee2700",
   "controlling_minor_faction_updated_at": "2026-12-19T21:02:18.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -136,6 +146,7 @@
   "system_id": "6b26f236864ee4e985ee26ff",
   "controlling_minor_faction_id": "6b26f236864ee4e985ee2701",
   "controlling_minor_faction_updated_at": "2026-12-19T21:02:18.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -149,6 +160,7 @@
   "system_id": "6b26f234864ee4e985ee26c3",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee26c5",
   "controlling_minor_faction_updated_at": "2026-12-19T20:57:32.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -162,6 +174,7 @@
   "system_id": "6b26f23d864ee4e985ee276b",
   "controlling_minor_faction_id": "6b26f23d864ee4e985ee2771",
   "controlling_minor_faction_updated_at": "2026-12-19T20:57:16.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -175,6 +188,7 @@
   "system_id": "6b26f23d864ee4e985ee276b",
   "controlling_minor_faction_id": "6b26f23d864ee4e985ee2772",
   "controlling_minor_faction_updated_at": "2026-12-19T20:57:16.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -188,6 +202,7 @@
   "system_id": "6b26f23d864ee4e985ee276b",
   "controlling_minor_faction_id": "6b26f23d864ee4e985ee2770",
   "controlling_minor_faction_updated_at": "2026-12-19T20:57:16.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -201,6 +216,7 @@
   "system_id": "6b26f236864ee4e985ee2708",
   "controlling_minor_faction_id": "6b26f236864ee4e985ee270a",
   "controlling_minor_faction_updated_at": "2026-12-19T21:02:40.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -214,6 +230,7 @@
   "system_id": "6b26f237864ee4e985ee271e",
   "controlling_minor_faction_id": "6b26f237864ee4e985ee271f",
   "controlling_minor_faction_updated_at": "2026-12-19T20:45:00.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -227,6 +244,7 @@
   "system_id": "6b26f237864ee4e985ee271e",
   "controlling_minor_faction_id": "6b26f237864ee4e985ee2722",
   "controlling_minor_faction_updated_at": "2026-12-19T20:45:00.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -240,6 +258,7 @@
   "system_id": "6b26f237864ee4e985ee271e",
   "controlling_minor_faction_id": "6b26f237864ee4e985ee2723",
   "controlling_minor_faction_updated_at": "2026-12-19T20:45:00.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -253,6 +272,7 @@
   "system_id": "6b26f235864ee4e985ee26d2",
   "controlling_minor_faction_id": "6b26f235864ee4e985ee26d7",
   "controlling_minor_faction_updated_at": "2026-12-19T21:01:59.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -266,6 +286,7 @@
   "system_id": "6b26f235864ee4e985ee26d2",
   "controlling_minor_faction_id": "6b26f235864ee4e985ee26d3",
   "controlling_minor_faction_updated_at": "2026-12-19T21:01:59.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -279,6 +300,7 @@
   "system_id": "6b26f235864ee4e985ee26d2",
   "controlling_minor_faction_id": "6b26f235864ee4e985ee26d8",
   "controlling_minor_faction_updated_at": "2026-12-19T20:36:50.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -292,6 +314,7 @@
   "system_id": "6b26f234864ee4e985ee26b4",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee26b9",
   "controlling_minor_faction_updated_at": "2026-12-19T16:32:21.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -305,6 +328,7 @@
   "system_id": "6b26f234864ee4e985ee26b4",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee26b8",
   "controlling_minor_faction_updated_at": "2026-12-19T16:32:21.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -318,6 +342,7 @@
   "system_id": "6b26f233864ee4e985ee267c",
   "controlling_minor_faction_id": "6b26f233864ee4e985ee267e",
   "controlling_minor_faction_updated_at": "2026-12-19T21:00:10.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -331,6 +356,7 @@
   "system_id": "6b26f233864ee4e985ee267c",
   "controlling_minor_faction_id": "6b26f233864ee4e985ee267f",
   "controlling_minor_faction_updated_at": "2026-12-19T21:00:10.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -344,6 +370,7 @@
   "system_id": "6b26f23b864ee4e985ee2755",
   "controlling_minor_faction_id": "6b26f23b864ee4e985ee275c",
   "controlling_minor_faction_updated_at": "2026-12-19T20:58:12.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -357,6 +384,7 @@
   "system_id": "6b26f235864ee4e985ee26d9",
   "controlling_minor_faction_id": "6b26f235864ee4e985ee26da",
   "controlling_minor_faction_updated_at": "2026-12-19T20:51:13.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -370,6 +398,7 @@
   "system_id": "6b26f235864ee4e985ee26d9",
   "controlling_minor_faction_id": "6b26f235864ee4e985ee26db",
   "controlling_minor_faction_updated_at": "2026-12-19T20:51:13.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -383,6 +412,7 @@
   "system_id": "6b26f235864ee4e985ee26d9",
   "controlling_minor_faction_id": "6b26f235864ee4e985ee26dd",
   "controlling_minor_faction_updated_at": "2026-12-19T20:51:13.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -396,6 +426,7 @@
   "system_id": "6b26f234864ee4e985ee26ac",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee26ae",
   "controlling_minor_faction_updated_at": "2026-12-19T20:45:48.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -409,6 +440,7 @@
   "system_id": "6b26f234864ee4e985ee26ac",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee26af",
   "controlling_minor_faction_updated_at": "2026-12-19T20:45:48.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -422,6 +454,7 @@
   "system_id": "6b26f23a864ee4e985ee273c",
   "controlling_minor_faction_id": "6b26f23a864ee4e985ee273d",
   "controlling_minor_faction_updated_at": "2026-12-19T20:59:59.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -435,6 +468,7 @@
   "system_id": "6b26f23a864ee4e985ee273c",
   "controlling_minor_faction_id": "6b26f23a864ee4e985ee273f",
   "controlling_minor_faction_updated_at": "2026-12-19T20:59:59.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -448,6 +482,7 @@
   "system_id": "6b26f23a864ee4e985ee273c",
   "controlling_minor_faction_id": "6b26f23a864ee4e985ee2740",
   "controlling_minor_faction_updated_at": "2026-12-19T20:59:59.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -461,6 +496,7 @@
   "system_id": "6b26f23a864ee4e985ee273c",
   "controlling_minor_faction_id": "6b26f23a864ee4e985ee2741",
   "controlling_minor_faction_updated_at": "2026-12-19T20:59:59.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -474,6 +510,7 @@
   "system_id": "6b26f23a864ee4e985ee274c",
   "controlling_minor_faction_id": "6b26f23a864ee4e985ee274f",
   "controlling_minor_faction_updated_at": "2026-12-19T20:54:19.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -487,6 +524,7 @@
   "system_id": "6b26f23a864ee4e985ee274c",
   "controlling_minor_faction_id": "6b26f23a864ee4e985ee274e",
   "controlling_minor_faction_updated_at": "2026-12-19T20:54:19.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -500,6 +538,7 @@
   "system_id": "6b26f234864ee4e985ee2688",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee268a",
   "controlling_minor_faction_updated_at": "2026-12-19T21:02:37.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -513,6 +552,7 @@
   "system_id": "6b26f234864ee4e985ee2688",
   "controlling_minor_faction_id": "6b26f234864ee4e985ee268b",
   "controlling_minor_faction_updated_at": "2026-12-19T21:02:37.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -526,6 +566,7 @@
   "system_id": "6b26f235864ee4e985ee26cb",
   "controlling_minor_faction_id": "6b26f235864ee4e985ee26cf",
   "controlling_minor_faction_updated_at": "2026-12-19T20:55:17.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -539,6 +580,7 @@
   "system_id": "6b26f238864ee4e985ee2731",
   "controlling_minor_faction_id": "6b26f238864ee4e985ee2737",
   "controlling_minor_faction_updated_at": "2026-12-19T21:02:34.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -552,6 +594,7 @@
   "system_id": "6b26f238864ee4e985ee2731",
   "controlling_minor_faction_id": "6b26f238864ee4e985ee2734",
   "controlling_minor_faction_updated_at": "2026-12-19T21:02:34.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],
@@ -565,6 +608,7 @@
   "system_id": "6b26f238864ee4e985ee2731",
   "controlling_minor_faction_id": "6b26f238864ee4e985ee2736",
   "controlling_minor_faction_updated_at": "2026-12-19T21:02:34.000Z",
+  "controlling_minor_faction_source": "conflict",
   "seen_in": [
    "conflict"
   ],

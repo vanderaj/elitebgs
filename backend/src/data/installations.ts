@@ -96,6 +96,7 @@ export async function findInstallationsPage(
       'f.name as controlling_minor_faction_cased',
       'i.controlling_minor_faction_id',
       'i.controlling_minor_faction_updated_at',
+      'i.controlling_minor_faction_source',
       'i.first_seen',
       'i.last_seen',
     ])
@@ -112,6 +113,7 @@ export async function findInstallationsPage(
         'controlling_minor_faction_cased',
         'controlling_minor_faction_id',
         'controlling_minor_faction_updated_at',
+        'controlling_minor_faction_source',
       ],
     }),
     identified: row.seen_in.includes('signal'),

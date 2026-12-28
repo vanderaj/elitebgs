@@ -1,0 +1,32 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+additionalProperties: false
+required: [checkedAt, status, services, lastEddnMessageAt, lastTickAt]
+properties:
+  checkedAt: { $ref: ./DateTime.yaml }
+  status:
+    type: string
+    enum: [up, degraded]
+    description: '`up` when every service that is set up is up.'
+  services:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, status]
+      properties:
+        name: { type: string, examples: [EDDN listener] }
+        status:
+          type: string
+          enum: [up, unhealthy, unreachable, not-configured]
+          description: >-
+            `unhealthy`: running but not working (for example, no EDDN message
+            for a while). `unreachable`: not answering. `not-configured`: not
+            part of this installation.
+  lastEddnMessageAt:
+    description: When the last EDDN message reached the listener; null when none has or it can't be asked.
+    oneOf: [{ $ref: ./DateTime.yaml }, { type: 'null' }]
+  lastTickAt:
+    description: When the last background simulation tick arrived; null when none has or it can't be asked.
+    oneOf: [{ $ref: ./DateTime.yaml }, { type: 'null' }]

@@ -99,38 +99,72 @@
           </template>
           <template #[`item.name`]="{ item }"><copy-name :name="item.name" /></template>
           <template #[`item.owner`]="{ item }">
-            <template v-if="item.owner"
-              ><copy-name :name="item.owner"
-                ><router-link
-                  v-if="item.ownerId"
-                  class="entity-link"
-                  :to="{ name: 'faction-detail', params: { factionId: item.ownerId } }"
-                  >{{ item.owner }}</router-link
-                ><template v-else>{{ item.owner }}</template></copy-name
-              ></template
-            ><template v-else>Unknown</template>
+            <div class="owner">
+              <span>
+                <template v-if="item.owner"
+                  ><copy-name :name="item.owner"
+                    ><router-link
+                      v-if="item.ownerId"
+                      class="entity-link"
+                      :to="{ name: 'faction-detail', params: { factionId: item.ownerId } }"
+                      >{{ item.owner }}</router-link
+                    ><template v-else>{{ item.owner }}</template></copy-name
+                  ></template
+                ><template v-else>Unknown</template>
+                <span v-if="item.ownerSource" class="d-block text-body-small text-medium-emphasis">{{
+                  item.ownerSource
+                }}</span>
+              </span>
+              <v-btn
+                v-if="canSetOwner"
+                :icon="mdiPencil"
+                variant="text"
+                size="small"
+                :aria-label="`Set the owner of ${item.name}`"
+                :title="`Set the owner of ${item.name}`"
+                @click="editing = item"
+              />
+            </div>
           </template>
           <template #[`item.lastSeen`]="{ item }"><updated-at :time="item.lastSeen" compact /></template>
         </v-data-table-server>
       </v-defaults-provider>
     </template>
+    <p v-if="installations.total.value && !auth.authenticated" class="text-body-medium mt-2">
+      Know who owns an installation? Log in to set its owner.
+    </p>
+
+    <installation-owner-dialog
+      :installation="editing"
+      :factions="factions"
+      @close="editing = null"
+      @saved="ownerSaved"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { mdiPencil } from '@mdi/js'
+import { computed, shallowRef } from 'vue'
 import { api, type Installation, type Station } from '@/api/client'
 import LoadingOutline from '@/components/LoadingOutline.vue'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import CopyName from '@/components/bgs/CopyName.vue'
+import InstallationOwnerDialog from '@/components/bgs/InstallationOwnerDialog.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
 import { pageSizeOptions, type SortItem, toPageSize, usePagedList } from '@/composables/usePagedList'
 import { FIELDS } from '@/fields'
+import { useAuthStore } from '@/stores/auth'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatCount, formatDistance } from '@/utils/bgs'
 
-const { systemId, name } = defineProps<{ systemId: string; name: string }>()
+/** factions: those now in the system, which a logged-in commander can choose as an installation's owner */
+const {
+  systemId,
+  name,
+  factions = [],
+} = defineProps<{ systemId: string; name: string; factions?: { id: string; name: string }[] }>()
 
 // Sorted by the server: each key is one of the API's `sort` values
 const STATION_HEADERS = [
@@ -147,6 +181,15 @@ const INSTALLATION_HEADERS = [
 ]
 
 const names = useGameNamesStore()
+const auth = useAuthStore()
+// The server checks this too: any logged-in commander who isn't banned
+const canSetOwner = computed(() => auth.authenticated && !auth.isBanned && factions.length > 0)
+const editing = shallowRef<{ id: string; name: string; ownerId?: string | undefined } | null>(null)
+
+function ownerSaved() {
+  editing.value = null
+  installations.reload()
+}
 
 // Before the lists: their first load runs as they are set up
 const STATION_SORTS = ['name', 'type', 'owner', 'distance'] as const
@@ -183,6 +226,9 @@ const stationRows = computed(() =>
     distance: s.distance_from_star === undefined ? 'Not known yet' : formatDistance(s.distance_from_star),
   })),
 )
+// What reported an installation's owner, in words
+const OWNER_SOURCES = { conflict: 'From a conflict', commander: 'Set by a commander', none: '' } as const
+
 const installationRows = computed(() =>
   installations.items.value.map((i) => ({
     id: i._id,
@@ -190,6 +236,7 @@ const installationRows = computed(() =>
     identified: i.identified ? 'Yes, by a signal scan' : 'Not yet: named as a conflict stake',
     owner: i.controlling_minor_faction_cased,
     ownerId: i.controlling_minor_faction_id,
+    ownerSource: OWNER_SOURCES[i.controlling_minor_faction_source ?? 'none'],
     lastSeen: i.last_seen,
   })),
 )
@@ -217,6 +264,11 @@ const installationStatus = computed(() =>
 </script>
 
 <style scoped>
+.owner {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
 .entity-link {
   color: rgb(var(--v-theme-secondary));
   text-decoration: underline;

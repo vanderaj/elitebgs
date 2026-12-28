@@ -47,6 +47,7 @@ Details of these issues are deliberately left out.
 - A dependency fetched from a personal git fork is replaced by its npm release ([#1](https://github.com/vanderaj/elitebgs/pull/1)).
 - Dependencies are current, and `npm audit` reports no vulnerabilities. It blocks CI, alongside gitleaks and CodeQL ([#1](https://github.com/vanderaj/elitebgs/pull/1)–[#5](https://github.com/vanderaj/elitebgs/pull/5), [#17](https://github.com/vanderaj/elitebgs/pull/17), [#26](https://github.com/vanderaj/elitebgs/pull/26)).
 - A `SECURITY.md` describes supported versions and private vulnerability reporting ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
+- Tests check who may use every account and admin route: a new route fails them until it says who may use it. Account data stays with its owner, admin data with administrators, and the public API and MCP server carry none ([#94](https://github.com/vanderaj/elitebgs/pull/94)).
 
 ### Resilience and operations
 
@@ -98,6 +99,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - A system's factions count the installations they are known to own among their `assets`, which decide whether a conflict can start ([#83](https://github.com/vanderaj/elitebgs/pull/83)).
 - `/factions`, `/systems` and chart images take `carryForward=true`, which starts a time window's history with the last entry recorded before it, so lines and tables begin at the window's start. API 6.1.0 ([#90](https://github.com/vanderaj/elitebgs/pull/90)).
 - `/factions`, `/systems`, `/stations` and `/installations` take `limit` (10, 25 or 50 results a page; above 10 not together with history or details), and `/stations` takes `sort` (name, type, owner or distance) and `order` ([#93](https://github.com/vanderaj/elitebgs/pull/93)).
+- `/health` says whether each service is up and when the last EDDN message and tick arrived, without the admin page's details; installations carry `controlling_minor_faction_source` (`conflict` or `commander`). The spec now lists exactly the routes the server serves, checked by a test, and documents the `500` of the in-game name lists ([#94](https://github.com/vanderaj/elitebgs/pull/94)).
 
 ### Website (frontend)
 
@@ -150,6 +152,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - The Squadron page leaves out the systems hidden on a monitored faction's page, with the same Show them / Hide them button and system chooser. A hidden system that needs action now is still mentioned in the faction's summary ([#88](https://github.com/vanderaj/elitebgs/pull/88)).
 - The API page explains how to add the MCP server to an AI assistant, lists its tools and gives example questions; the Guide links to it ([#91](https://github.com/vanderaj/elitebgs/pull/91)).
 - Tables paged by the server (searches, a system's stations and installations, a faction's stations, the admin users list) offer 25 and 50 rows a page as well as 10 when there is more than one page; a search keeps the choice in its address. A system's stations come orbital first, then planetary ports, then settlements, each by name; the table sorts by station, type, owner or distance either way, and its owner column, like the station page, says Station owner ([#93](https://github.com/vanderaj/elitebgs/pull/93)).
+- Logged-in commanders can set an installation's owner, from the factions in its system, with the pencil button on the system page: the game reports owners only in conflicts. The newest report wins, so a later conflict replaces a commander's choice. Each change is kept with who made it, and the Admin page's new Owner changes tab lists them and reverts a wrong one. The Guide, the privacy policy and the API page describe this ([#94](https://github.com/vanderaj/elitebgs/pull/94)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend
@@ -209,6 +212,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 ### mcp
 
 - New service: a Model Context Protocol server (MCP 2026-07-28, with 2025 clients served too) at `/mcp` over Streamable HTTP, and over stdio for local use. Its eleven read-only tools search and summarise factions, systems, stations, installations, ticks, expansion targets and PowerPlay Boom systems, with history windows that start from the last value before the period. They accept and show the game's display names ("Boom", "Democracy"), trim long lists and say what they left out, and tell the model that names in results are data. It reads only the public API, passing each client's IP on so the API's per-IP limit applies to it, and adds its own per-IP limit, a cap on requests at once, small request bodies and Host and Origin checks. A test fails when an API operation has neither a tool nor a stated reason ([#91](https://github.com/vanderaj/elitebgs/pull/91)).
+- A twelfth tool, `get_service_health`, says whether the services are up and when data last arrived, and installations say whether a conflict or a commander reported their owner ([#94](https://github.com/vanderaj/elitebgs/pull/94)).
 
 ### Deployment
 

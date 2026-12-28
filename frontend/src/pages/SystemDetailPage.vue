@@ -62,7 +62,7 @@
 
       <expansion-targets :system-id="systemId" class="mt-8" />
 
-      <system-assets :system-id="systemId" :name="system.name" />
+      <system-assets :system-id="systemId" :name="system.name" :factions="assetFactions" />
 
       <system-conflicts :conflicts="system.conflicts ?? []" :updated-at="system.updated_at" />
     </template>
@@ -139,4 +139,8 @@ const details = computed((): DetailItem[] => {
 })
 
 const rows = computed(() => (system.value ? systemRows(system.value, names.name) : []))
+// The factions now in the system, which a logged-in commander can choose as an installation's owner
+const assetFactions = computed(() =>
+  (system.value?.factions ?? []).flatMap((f) => (f.faction_id ? [{ id: f.faction_id, name: f.name }] : [])),
+)
 </script>

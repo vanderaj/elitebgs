@@ -753,23 +753,35 @@ describe('API docs', () => {
     expect(res.status).toBe(200)
     expect(res.text).toContain('swagger-ui')
   })
-  it('documents every public route', () => {
-    const operations = Object.values(spec.paths).flatMap((item) => Object.values(item).map((op) => op.operationId))
-    expect(operations.sort()).toEqual([
-      'getInGameIds',
-      'getInGameIdsFor',
-      'listBoomAcquisitions',
-      'listBoomReinforcements',
-      'listExpansionTargets',
-      'listFactions',
-      'listInstallations',
-      'listStations',
-      'listSystems',
-      'listTicks',
-      'renderFactionChart',
-      'renderSystemChart',
-      'renderTickChart',
+  it('documents exactly the public routes the server serves', async () => {
+    // Imported here, once the app has started with the test environment
+    const [{ router: v6 }, { router: charts }, { router: ingameIds }] = await Promise.all([
+      import('../src/routes/elite_bgs_api/v6/index.ts'),
+      import('../src/routes/chart_generator.ts'),
+      import('../src/routes/ingame_ids.ts'),
     ])
+    interface Layer {
+      route?: { path: string; methods: Record<string, boolean> }
+    }
+    const served = (
+      [
+        ['/ebgs/v6', v6],
+        ['/chartgenerator', charts],
+        ['/ingameids', ingameIds],
+      ] as const
+    ).flatMap(([prefix, router]) =>
+      (router as unknown as { stack: Layer[] }).stack.flatMap((layer) =>
+        layer.route
+          ? Object.keys(layer.route.methods).map(
+              (method) => `${method} ${prefix}${layer.route?.path.replace(/:(\w+)/g, '{$1}') ?? ''}`,
+            )
+          : [],
+      ),
+    )
+    const documented = Object.entries(spec.paths).flatMap(([path, item]) =>
+      Object.keys(item).map((method) => `${method} ${path}`),
+    )
+    expect(documented.sort()).toEqual(served.sort())
   })
 })
 

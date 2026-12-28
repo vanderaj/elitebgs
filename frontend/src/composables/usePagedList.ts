@@ -49,6 +49,8 @@ export interface PagedList<T> {
   total: Ref<number>
   loading: Ref<boolean>
   failed: Ref<boolean>
+  /** load the current page again (after a change to what it lists) */
+  reload: () => void
 }
 
 /** The page size Vuetify's footer chose, as one the API serves (the first, for anything else). */
@@ -79,13 +81,15 @@ export function usePagedList<T>(
   const loading = ref(false)
   const failed = ref(false)
   const requests = useLatestRequest()
+  // Bumped to load the same page again
+  const version = ref(0)
 
   watch(
     () => [toValue(key), limit.value, JSON.stringify(sortBy.value)],
     () => (page.value = 1),
   )
   watch(
-    () => [toValue(key), page.value, limit.value, JSON.stringify(sortBy.value)] as const,
+    () => [toValue(key), page.value, limit.value, JSON.stringify(sortBy.value), version.value] as const,
     async ([id, p, size]) => {
       const signal = requests.start()
       loading.value = true
@@ -98,5 +102,5 @@ export function usePagedList<T>(
     },
     { immediate: true },
   )
-  return { page, limit, sortBy, items, total, loading, failed }
+  return { page, limit, sortBy, items, total, loading, failed, reload: () => version.value++ }
 }

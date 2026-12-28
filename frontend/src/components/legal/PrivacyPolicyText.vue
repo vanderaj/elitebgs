@@ -50,8 +50,15 @@
       <li>your Discord user ID, user name, discriminator and avatar;</li>
       <li>your access level on Elite BGS (normal user or administrator);</li>
       <li>the factions, systems and stations you choose to monitor;</li>
-      <li>the PowerPlay power you pledge to, and the factions your squadron supports or works against.</li>
+      <li>the PowerPlay power you pledge to, and the factions your squadron supports or works against;</li>
+      <li>
+        the installation owners you set, with when you set them, so that administrators can find and undo a wrong one.
+      </li>
     </ul>
+    <p>
+      Only you can see what you monitor and your squadron's factions; administrators can see your account to manage it.
+      Others see the owners you set, but not that you set them: the site says only that a commander did.
+    </p>
     <p>
       While you are logged in, your browser holds one cookie, which keeps you logged in for up to 7 days. The cookie
       can't be read by scripts on the page, is sent only over HTTPS, and it identifies a session record on the server

@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-// The administrators' endpoints (/frontend/users, /frontend/health). Like /auth/*, they are the site's own and
-// not part of the public API.
+// The administrators' endpoints (/frontend/users, /frontend/health, /frontend/installation-owner-changes). Like
+// /auth/*, they are the site's own and not part of the public API.
 
 import type { Access, AuthUser } from '@/api/auth'
 import { sitePath } from '@/api/base'
@@ -29,8 +29,7 @@ export interface UserPage {
 
 type Fetch = typeof fetch
 
-// One page (10 users) whose user name or Discord id starts with beginsWith
-/** A page of users whose names begin with `beginsWith` ('' for everyone) */
+/** A page of users whose user name or Discord id begins with `beginsWith` ('' for everyone) */
 export interface UserQuery {
   page: number
   /** users per page: 10 (the server's default, left out of the URL), 25 or 50 */
@@ -85,4 +84,59 @@ export async function fetchHealth(
   if (!response.ok) throw new Error(`health: ${response.status}`)
   const body = (await response.json()) as Partial<HealthReport>
   return { checkedAt: body.checkedAt ?? new Date().toISOString(), services: body.services ?? [] }
+}
+
+/** A commander's change of an installation's owner, as the admin page lists it */
+export interface OwnerChange {
+  _id: string
+  installation_id: string
+  installation: string
+  system_id: string
+  system: string
+  faction_id: string
+  faction: string
+  previous_faction_id: string | null
+  previous_faction: string | null
+  previous_source: 'conflict' | 'commander' | null
+  /** null once the account is deleted */
+  user_id: string | null
+  username: string | null
+  changed_at: string
+  reverted_at: string | null
+  reverted_by_username: string | null
+  /** whether the installation still has this change's owner, so it can be reverted */
+  current: boolean
+}
+
+export interface OwnerChangePage {
+  docs: OwnerChange[]
+  total: number
+}
+
+/** A page of commanders' owner changes, newest first */
+export async function fetchOwnerChanges(
+  { page, limit, signal }: { page: number; limit?: number; signal?: AbortSignal },
+  fetchFn: Fetch = fetch,
+): Promise<OwnerChangePage> {
+  const query = new URLSearchParams({ page: String(page) })
+  if (limit !== undefined && limit !== 10) query.set('limit', String(limit))
+  const response = await fetchFn(sitePath(`/frontend/installation-owner-changes?${query}`), { signal: signal ?? null })
+  if (!response.ok) throw new Error(`owner changes: ${response.status}`)
+  const body = (await response.json()) as Partial<OwnerChangePage>
+  return { docs: body.docs ?? [], total: body.total ?? 0 }
+}
+
+/** Put back what a change replaced: 'reverted', or why it couldn't be (a newer report, already reverted) */
+export async function revertOwnerChange(
+  id: string,
+  fetchFn: Fetch = fetch,
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  const response = await fetchFn(sitePath(`/frontend/installation-owner-changes/${encodeURIComponent(id)}/revert`), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+  })
+  if (response.ok) return { ok: true }
+  const body = (await response.json().catch(() => ({}))) as { message?: unknown }
+  return { ok: false, message: typeof body.message === 'string' ? body.message : 'The change could not be reverted.' }
 }

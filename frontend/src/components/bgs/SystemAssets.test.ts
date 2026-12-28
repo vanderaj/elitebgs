@@ -15,17 +15,38 @@
  */
 import { createTestingPinia } from '@pinia/testing'
 import { flushPromises, mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { routes } from '@/router'
 import { expectNoAxeViolations } from '@/test/axe'
+import InstallationOwnerDialog from './InstallationOwnerDialog.vue'
 import SystemAssets from './SystemAssets.vue'
 
 const api = vi.hoisted(() => ({ GET: vi.fn() }))
 vi.mock('@/api/client', async (original) => ({ ...(await original<object>()), api }))
+const owners = vi.hoisted(() => ({ setInstallationOwner: vi.fn() }))
+vi.mock('@/api/installations', () => owners)
+
+// Vuetify positions dialogs against the visual viewport, which happy-dom lacks
+beforeAll(() => {
+  vi.stubGlobal('visualViewport', {
+    width: 1024,
+    height: 768,
+    scale: 1,
+    offsetLeft: 0,
+    offsetTop: 0,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  })
+})
+
+const FACTIONS = [
+  { id: 'f1', name: 'Colonia Council' },
+  { id: 'f2', name: 'Jaques' },
+]
 
 const STATION = {
   _id: 's1',
@@ -48,7 +69,10 @@ const INSTALLATIONS = [
   },
 ]
 
-function answers({ stations = STATIONS, installations = INSTALLATIONS } = {}) {
+function answers({
+  stations = STATIONS,
+  installations = INSTALLATIONS,
+}: { stations?: object[]; installations?: object[] } = {}) {
   api.GET.mockImplementation((path: string) =>
     Promise.resolve({
       data:
@@ -59,16 +83,17 @@ function answers({ stations = STATIONS, installations = INSTALLATIONS } = {}) {
   )
 }
 
-async function mountAssets() {
+async function mountAssets({ access }: { access?: 'NORMAL' | 'BANNED' } = {}) {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/')
+  const user = access ? { _id: 'u1', id: '1', username: 'Cmdr', access, factions: [], systems: [] } : null
   const wrapper = mount(SystemAssets, {
-    props: { systemId: 'sys1', name: 'Colonia' },
+    props: { systemId: 'sys1', name: 'Colonia', factions: FACTIONS },
     attachTo: document.body,
     global: {
       plugins: [
         router,
-        createTestingPinia({ createSpy: vi.fn, stubActions: false }),
+        createTestingPinia({ createSpy: vi.fn, stubActions: false, initialState: { auth: { user, loaded: true } } }),
         createVuetify({ components, directives }),
       ],
     },
@@ -147,6 +172,76 @@ describe('SystemAssets', () => {
     expect(stationQueries().at(-1)).toMatchObject({ limit: 25, page: 1, sort: 'distance' })
     // The installations, one page of them, offer no other size
     expect(wrapper.findAllComponents({ name: 'VDataTableServer' })[1]?.props('itemsPerPageOptions')).toEqual([10])
+  })
+
+  it('says what reported each owner, and asks anonymous visitors to log in to set one', async () => {
+    answers({
+      installations: [
+        {
+          ...INSTALLATIONS[1],
+          _id: 'i2',
+          name: 'Empyrean Transmittal Hub',
+          controlling_minor_faction_source: 'commander',
+        },
+      ],
+    })
+    const wrapper = await mountAssets()
+    const installations = wrapper.findAll('table')[1]
+    expect(installations?.text()).toContain('Set by a commander')
+    expect(wrapper.find('button[aria-label^="Set the owner"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('Know who owns an installation? Log in to set its owner.')
+  })
+
+  it('lets a logged-in commander set an owner from the system’s factions, then shows the new one', async () => {
+    answers()
+    owners.setInstallationOwner.mockResolvedValue({ ok: true, changed: true })
+    const wrapper = await mountAssets({ access: 'NORMAL' })
+    expect(wrapper.text()).not.toContain('Log in to set its owner')
+    const calls = () => api.GET.mock.calls.filter(([path]) => path === '/ebgs/v6/installations').length
+    const before = calls()
+    await wrapper.get('button[aria-label="Set the owner of Phoenix Park"]').trigger('click')
+    await flushPromises()
+    const dialog = document.querySelector('.v-overlay-container .v-dialog')
+    expect(dialog?.textContent).toContain('Who owns Phoenix Park?')
+    // Choose the second faction from the select's list
+    const select = wrapper.findComponent(InstallationOwnerDialog).findComponent({ name: 'VSelect' })
+    expect(select.props('items')).toEqual(FACTIONS)
+    select.vm.$emit('update:modelValue', 'f2')
+    await flushPromises()
+    const save = [...document.querySelectorAll<HTMLButtonElement>('.v-overlay-container button')].find((b) =>
+      b.textContent.includes('Save owner'),
+    )
+    save?.click()
+    await flushPromises()
+    expect(owners.setInstallationOwner).toHaveBeenCalledWith('i1', 'f2')
+    expect(calls()).toBe(before + 1)
+  })
+
+  it('shows why the owner could not be set, and offers no editing to a banned account', async () => {
+    answers()
+    owners.setInstallationOwner.mockResolvedValue({
+      ok: false,
+      message: 'That faction is not in the installation’s system',
+    })
+    const wrapper = await mountAssets({ access: 'NORMAL' })
+    await wrapper.get('button[aria-label="Set the owner of Phoenix Park"]').trigger('click')
+    await flushPromises()
+    wrapper
+      .findComponent(InstallationOwnerDialog)
+      .findComponent({ name: 'VSelect' })
+      .vm.$emit('update:modelValue', 'f1')
+    await flushPromises()
+    ;[...document.querySelectorAll<HTMLButtonElement>('.v-overlay-container button')]
+      .find((b) => b.textContent.includes('Save owner'))
+      ?.click()
+    await flushPromises()
+    expect(document.querySelector('.v-overlay-container')?.textContent).toContain(
+      'That faction is not in the installation’s system',
+    )
+    wrapper.unmount()
+    document.body.innerHTML = ''
+    const banned = await mountAssets({ access: 'BANNED' })
+    expect(banned.find('button[aria-label^="Set the owner"]').exists()).toBe(false)
   })
 
   it('says when no installation has been seen yet', async () => {

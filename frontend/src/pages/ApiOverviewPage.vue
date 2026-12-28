@@ -54,6 +54,10 @@
         history with the last entry recorded before it, so the value at the window's start is known.
       </li>
       <li>A parameter with an invalid value gets a 400 response that names it.</li>
+      <li>
+        <code>/api/ebgs/v6/health</code> says whether each service is up, and when the last EDDN message and tick
+        arrived, so you can tell whether the data is current.
+      </li>
     </ul>
     <p>
       Every endpoint, parameter and field is described in the
@@ -146,6 +150,7 @@ const MCP_TOOLS = [
   { name: 'get_ticks', text: 'When the latest background simulation tick happened, or the ticks in a period.' },
   { name: 'get_expansion_targets', text: 'Where a faction in Expansion could go from a system, and the likeliest.' },
   { name: 'get_powerplay_booms', text: 'Systems in a Boom a power could acquire, or its own it could reinforce.' },
+  { name: 'get_service_health', text: 'Whether the Elite BGS services are up, and when data last arrived.' },
 ]
 
 const ENDPOINTS = [
