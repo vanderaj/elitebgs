@@ -72,7 +72,7 @@ describe('FactionStations', () => {
     const wrapper = await mountStations()
     expect(api.GET).toHaveBeenCalledWith(
       '/ebgs/v6/stations',
-      expect.objectContaining({ params: { query: { factionId: ['f1'], page: 1 } } }),
+      expect.objectContaining({ params: { query: { factionId: ['f1'], page: 1, limit: 10 } } }),
     )
     expect(wrapper.get('[role="status"]').text()).toBe(
       'Alpha Union controls 12 stations and settlements that Elite BGS has seen: 1 to 10.',

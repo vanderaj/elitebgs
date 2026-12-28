@@ -21,7 +21,7 @@ import { BadRequestError } from '@elitebgs/service'
 import { findInstallationsPage } from '../data/installations.ts'
 import type { ApiPage } from '../data/pg.ts'
 
-import { type ApiQuery, hasFilter, lowerList, optionalList, pageOf } from './query.ts'
+import { type ApiQuery, hasFilter, lowerList, optionalList, pageLimit, pageOf } from './query.ts'
 
 /** The installations matching `q`; throws BadRequestError for a query the API refuses. */
 export async function listInstallations(q: ApiQuery): Promise<ApiPage> {
@@ -36,5 +36,5 @@ export async function listInstallations(q: ApiQuery): Promise<ApiPage> {
   if (!hasFilter(filter)) {
     throw new BadRequestError('Add at least 1 query parameter to limit traffic')
   }
-  return findInstallationsPage(filter, { page: pageOf(q) })
+  return findInstallationsPage(filter, { page: pageOf(q), limit: pageLimit(q, { heavy: false }) })
 }

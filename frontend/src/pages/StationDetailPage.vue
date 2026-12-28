@@ -81,7 +81,7 @@ const details = computed((): DetailItem[] => {
       copy: true,
     },
     {
-      field: FIELDS.controllingFaction,
+      field: FIELDS.stationOwner,
       value: s.controlling_minor_faction_cased,
       to: s.controlling_minor_faction_id
         ? { name: 'faction-detail', params: { factionId: s.controlling_minor_faction_id } }

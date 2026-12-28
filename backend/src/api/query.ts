@@ -17,9 +17,10 @@
 // Reading the public API's query strings into the plain filters the data modules take.
 // The OpenAPI validator has already checked each parameter's type and format.
 
+import { BadRequestError } from '@elitebgs/service'
 import lodash from 'lodash'
 
-import type { HistoryWindow } from '../data/pg.ts'
+import { type HistoryWindow, PAGE_SIZE, pageSize } from '../data/pg.ts'
 
 const WEEK = 604800000
 
@@ -76,6 +77,18 @@ export function historyWindow(query: ApiQuery): HistoryWindow | null {
 /** The page asked for: the first when there is none (an empty value counts as none). */
 export function pageOf(query: ApiQuery): number | string {
   return query.page === undefined || query.page === '' ? 1 : query.page
+}
+
+/**
+ * The page size asked for (`limit`: 10, 25 or 50; the validator refuses others). A page larger
+ * than 10 can't come with history or details, which would multiply what one request costs.
+ */
+export function pageLimit(query: ApiQuery, { heavy }: { heavy: boolean }): number {
+  const limit = pageSize(query.limit)
+  if (limit > PAGE_SIZE && heavy) {
+    throw new BadRequestError(`limit above ${String(PAGE_SIZE)} cannot work with history or details`)
+  }
+  return limit
 }
 
 /** Whether any filter in the object is set: a list query must have at least one. */

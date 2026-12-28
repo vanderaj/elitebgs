@@ -76,6 +76,30 @@ describe('SearchList', () => {
     expect(wrapper.get('a[href="/systems/abc"]').text()).toBe('Sol')
   })
 
+  it('keeps the page size in the URL, offering 25 and 50 only when there is more than one page', async () => {
+    const search = vi.fn(() => Promise.resolve({ docs: [{ _id: 'abc', name: 'Sol' }], total: 60 }))
+    const { router, wrapper } = await setup('/systems?q=so&page=2&limit=25', search)
+    expect(search).toHaveBeenCalledWith(expect.objectContaining({ page: 2, limit: 25 }))
+    expect(wrapper.get('[role="status"]').text()).toBe('Systems matching “so”: 26 to 26 of 60.')
+    const table = wrapper.findComponent({ name: 'VDataTableServer' })
+    expect(table.props('itemsPerPageOptions')).toEqual([10, 25, 50])
+    // Another size starts again at page 1; the default stays out of the URL
+    table.vm.$emit('update:itemsPerPage', 50)
+    await settle()
+    expect(router.currentRoute.value.query).toEqual({ q: 'so', limit: '50' })
+    expect(search).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, limit: 50 }))
+    table.vm.$emit('update:itemsPerPage', 10)
+    await settle()
+    expect(router.currentRoute.value.query).toEqual({ q: 'so' })
+  })
+
+  it('treats a page size the API does not serve as 10, and offers no choice for one page', async () => {
+    const search = vi.fn(() => Promise.resolve({ docs: [{ _id: 'abc', name: 'Sol' }], total: 3 }))
+    const { wrapper } = await setup('/systems?limit=1000', search)
+    expect(search).toHaveBeenCalledWith(expect.objectContaining({ limit: 10 }))
+    expect(wrapper.findComponent({ name: 'VDataTableServer' }).props('itemsPerPageOptions')).toEqual([10])
+  })
+
   it('puts a new search in the URL after a pause, back on page 1', async () => {
     const search = vi.fn(() => Promise.resolve({ docs: [], total: 0 }))
     const { router, wrapper } = await setup('/systems?page=3', search)

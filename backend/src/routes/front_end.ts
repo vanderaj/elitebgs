@@ -20,6 +20,7 @@ import lodash from 'lodash'
 import { isObjectId, toId, type UserId } from '@elitebgs/db'
 
 import { config } from '../config.ts'
+import { PAGE_SIZES, pageSize } from '../data/pg.ts'
 import { countSignedInSessions, databaseIsUp } from '../data/sessions.ts'
 import { ACCESS, listUsersPage, updateUserFields, type UserFields } from '../data/users.ts'
 import { checkService, type ServiceHealth } from '../modules/health/services.ts'
@@ -63,9 +64,14 @@ router.get('/users', requireAdmin, async (req, res, next) => {
       res.status(400).json({ message: 'page must be a positive whole number' })
       return
     }
+    const limit = req.query.limit
+    if (limit !== undefined && (typeof limit !== 'string' || !PAGE_SIZES.some((size) => String(size) === limit))) {
+      res.status(400).json({ message: `limit must be one of ${PAGE_SIZES.join(', ')}` })
+      return
+    }
     const result = await listUsersPage(
       { ...(userId === null ? {} : { id: userId }), ...(beginsWith === undefined ? {} : { beginsWith }) },
-      page ? Number(page) : 1,
+      { page: page ? Number(page) : 1, limit: pageSize(limit) },
     )
     res.status(200).json(result)
   } catch (err) {

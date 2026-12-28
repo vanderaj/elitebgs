@@ -43,8 +43,9 @@
     <h2>How to use it</h2>
     <ul>
       <li>
-        Factions, systems and stations need at least one filter, such as <code>name</code>. Results come 10 per page;
-        ask for more with <code>page</code>.
+        Factions, systems and stations need at least one filter, such as <code>name</code>. Results come 10 per page, or
+        25 or 50 with <code>limit</code>; ask for more with <code>page</code>. Stations can be sorted with
+        <code>sort</code> (name, type, owner or distance) and <code>order</code>.
       </li>
       <li>Name filters ignore case. Repeat a filter (<code>name=a&amp;name=b</code>) to match any of its values.</li>
       <li>

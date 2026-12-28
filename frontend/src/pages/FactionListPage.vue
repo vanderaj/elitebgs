@@ -47,9 +47,9 @@ const HEADERS = [
   { title: FIELDS.allegiance.label, field: FIELDS.allegiance, key: 'allegiance', sortable: false },
 ]
 
-async function search({ page, text, signal }: SearchRequest) {
+async function search({ page, limit, text, signal }: SearchRequest) {
   const { data } = await api.GET('/ebgs/v6/factions', {
-    params: { query: { page, ...nameSearch(text), minimal: true } },
+    params: { query: { page, limit, ...nameSearch(text), minimal: true } },
     signal,
   })
   return data ? { docs: docsOf<Faction>(data), total: data.total } : null

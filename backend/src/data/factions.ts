@@ -67,6 +67,8 @@ export interface FactionPageOptions {
   /** without the presences */
   minimal: boolean
   page: number | string
+  /** results per page (PAGE_SIZE when absent) */
+  limit?: number
 }
 
 /** A jsonb list of { state } objects has an entry with one of these states. */
@@ -258,7 +260,7 @@ async function factionHistory(
 /** One page of factions, with their history and system details when asked for. */
 export async function findFactionsPage(
   filter: FactionFilter,
-  { history, historySystems, systemDetails, minimal, page: requestedPage }: FactionPageOptions,
+  { history, historySystems, systemDetails, minimal, page: requestedPage, limit = PAGE_SIZE }: FactionPageOptions,
 ): Promise<ApiPage> {
   const page = pageNumber(requestedPage)
   const where = factionConditions(filter)
@@ -273,8 +275,8 @@ export async function findFactionsPage(
     .selectAll()
     .where(where)
     .orderBy('_id')
-    .limit(PAGE_SIZE)
-    .offset((page - 1) * PAGE_SIZE)
+    .limit(limit)
+    .offset((page - 1) * limit)
     .execute()
   const ids = factions.map((faction) => faction._id)
 
@@ -309,7 +311,7 @@ export async function findFactionsPage(
     if (histories) doc.history = histories.get(faction._id) ?? []
     return doc
   })
-  return pageOf(docs, total, page)
+  return pageOf(docs, total, page, limit)
 }
 
 /** A faction's or system's id and name. */

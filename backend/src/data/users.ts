@@ -31,7 +31,7 @@ import {
 } from '@elitebgs/db'
 
 import { db } from '../db.ts'
-import { startsWith } from './pg.ts'
+import { PAGE_SIZE, startsWith } from './pg.ts'
 
 export { ACCESS, type Access, type MonitoredItem, type SupportedFaction } from '@elitebgs/db'
 
@@ -114,13 +114,14 @@ export interface UsersPage {
   pages: number
 }
 
-const USERS_PER_PAGE = 10
-
 /**
  * One page of users for the admin page: by record id, or by a prefix of the username or
  * Discord id (case-insensitive).
  */
-export async function listUsersPage(filter: { id?: UserId; beginsWith?: string }, page: number): Promise<UsersPage> {
+export async function listUsersPage(
+  filter: { id?: UserId; beginsWith?: string },
+  { page, limit = PAGE_SIZE }: { page: number; limit?: number },
+): Promise<UsersPage> {
   let query = db.selectFrom('users')
   if (filter.id) query = query.where('_id', '=', filter.id)
   if (filter.beginsWith) {
@@ -132,10 +133,10 @@ export async function listUsersPage(filter: { id?: UserId; beginsWith?: string }
   const docs = await query
     .selectAll()
     .orderBy('_id')
-    .limit(USERS_PER_PAGE)
-    .offset((page - 1) * USERS_PER_PAGE)
+    .limit(limit)
+    .offset((page - 1) * limit)
     .execute()
-  return { docs, total, limit: USERS_PER_PAGE, page, pages: Math.ceil(total / USERS_PER_PAGE) || 1 }
+  return { docs, total, limit, page, pages: Math.ceil(total / limit) || 1 }
 }
 
 /** The fields the admin page may set on a user. */

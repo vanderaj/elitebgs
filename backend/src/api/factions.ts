@@ -23,7 +23,16 @@ import { findFactionsPage } from '../data/factions.ts'
 import type { ApiPage } from '../data/pg.ts'
 import { checkHistoryLimit } from '../modules/utilities/history_limit.ts'
 
-import { type ApiQuery, beginsWith, hasFilter, historyWindow, lowerList, optionalList, pageOf } from './query.ts'
+import {
+  type ApiQuery,
+  beginsWith,
+  hasFilter,
+  historyWindow,
+  lowerList,
+  optionalList,
+  pageLimit,
+  pageOf,
+} from './query.ts'
 
 /** The factions matching `q`; throws BadRequestError for a query the API refuses. */
 export async function listFactions(q: ApiQuery): Promise<ApiPage> {
@@ -58,13 +67,16 @@ export async function listFactions(q: ApiQuery): Promise<ApiPage> {
     if (names) historySystems = { names }
     else if (ids) historySystems = { ids }
   }
+  const systemDetails = q.systemDetails === 'true'
+  const limit = pageLimit(q, { heavy: history !== null || systemDetails })
   return checkHistoryLimit(
     await findFactionsPage(filter, {
       history,
       historySystems,
-      systemDetails: q.systemDetails === 'true',
+      systemDetails,
       minimal,
       page: pageOf(q),
+      limit,
     }),
     ['history'],
   )

@@ -13,7 +13,7 @@ export interface paths {
         };
         /**
          * Find factions
-         * @description Returns minor factions that match every filter given, 10 per page, sorted by nothing in particular. At least one filter is required. Name filters ignore case. The state and influence filters must all hold in the same system. Add `timeMin`, `timeMax` or `count` to get each faction's history.
+         * @description Returns minor factions that match every filter given, 10 per page unless `limit` says otherwise, sorted by nothing in particular. At least one filter is required. Name filters ignore case. The state and influence filters must all hold in the same system. Add `timeMin`, `timeMax` or `count` to get each faction's history.
          */
         get: operations["listFactions"];
         put?: never;
@@ -33,7 +33,7 @@ export interface paths {
         };
         /**
          * Find systems
-         * @description Returns star systems that match every filter given, 10 per page. At least one filter is required. Name filters ignore case. Economy, government and security filters take the FDev symbol (see `/ingameids/all`). With `referenceSystem` or `referenceSystemId`, results are sorted by distance from it. Add `timeMin`, `timeMax` or `count` to get each system's history.
+         * @description Returns star systems that match every filter given, 10 per page unless `limit` says otherwise. At least one filter is required. Name filters ignore case. Economy, government and security filters take the FDev symbol (see `/ingameids/all`). With `referenceSystem` or `referenceSystemId`, results are sorted by distance from it. Add `timeMin`, `timeMax` or `count` to get each system's history.
          */
         get: operations["listSystems"];
         put?: never;
@@ -53,7 +53,7 @@ export interface paths {
         };
         /**
          * Find stations
-         * @description Returns stations and settlements that match every filter given, 10 per page. At least one filter is required. Name filters ignore case. Add `timeMin`, `timeMax` or `count` to get each station's history.
+         * @description Returns stations and settlements that match every filter given, 10 per page unless `limit` says otherwise. At least one filter is required. Name filters ignore case. Add `timeMin`, `timeMax` or `count` to get each station's history. Without `sort`, stations come in record order.
          */
         get: operations["listStations"];
         put?: never;
@@ -73,7 +73,7 @@ export interface paths {
         };
         /**
          * Find installations
-         * @description Returns installations that match every filter given, 10 per page, sorted by system and name. At least one filter is required. Name filters ignore case. Installations are learned from signal scans and conflict stakes reported to EDDN, so a system's list fills in as players visit; one with the name of a known station in its system is left out.
+         * @description Returns installations that match every filter given, 10 per page unless `limit` says otherwise, sorted by system and name. At least one filter is required. Name filters ignore case. Installations are learned from signal scans and conflict stakes reported to EDDN, so a system's list fills in as players visit; one with the name of a known station in its system is left out.
          */
         get: operations["listInstallations"];
         put?: never;
@@ -523,10 +523,10 @@ export interface components {
             /** @description Total number of matching records. */
             total: number;
             /**
-             * @description Results per page.
-             * @constant
+             * @description Results per page: 10, or the `limit` asked for.
+             * @enum {integer}
              */
-            limit: 10;
+            limit: 10 | 25 | 50;
             page: number;
             /** @description Total number of pages. */
             pages: number;
@@ -908,8 +908,10 @@ export interface components {
         carryForward: boolean;
         /** @description Return the latest `count` history entries instead of a time window (for factions, per system). Takes precedence over `timeMin` and `timeMax`. */
         count: number;
-        /** @description Page number, from 1. Each page holds 10 results. */
+        /** @description Page number, from 1. Each page holds 10 results, or as many as `limit` says. */
         page: number;
+        /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
+        limit: 10 | 25 | 50;
         /** @description Colours for a light or a dark background, as on the website. */
         chartTheme: "light" | "dark";
         /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
@@ -973,8 +975,10 @@ export interface operations {
                 carryForward?: components["parameters"]["carryForward"];
                 /** @description Return the latest `count` history entries instead of a time window (for factions, per system). Takes precedence over `timeMin` and `timeMax`. */
                 count?: components["parameters"]["count"];
-                /** @description Page number, from 1. Each page holds 10 results. */
+                /** @description Page number, from 1. Each page holds 10 results, or as many as `limit` says. */
                 page?: components["parameters"]["page"];
+                /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
+                limit?: components["parameters"]["limit"];
             };
             header?: never;
             path?: never;
@@ -1064,8 +1068,10 @@ export interface operations {
                 carryForward?: components["parameters"]["carryForward"];
                 /** @description Return the latest `count` history entries instead of a time window (for factions, per system). Takes precedence over `timeMin` and `timeMax`. */
                 count?: components["parameters"]["count"];
-                /** @description Page number, from 1. Each page holds 10 results. */
+                /** @description Page number, from 1. Each page holds 10 results, or as many as `limit` says. */
                 page?: components["parameters"]["page"];
+                /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
+                limit?: components["parameters"]["limit"];
             };
             header?: never;
             path?: never;
@@ -1123,8 +1129,14 @@ export interface operations {
                 timeMax?: components["parameters"]["timeMax"];
                 /** @description Return the latest `count` history entries instead of a time window (for factions, per system). Takes precedence over `timeMin` and `timeMax`. */
                 count?: components["parameters"]["count"];
-                /** @description Page number, from 1. Each page holds 10 results. */
+                /** @description Page number, from 1. Each page holds 10 results, or as many as `limit` says. */
                 page?: components["parameters"]["page"];
+                /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
+                limit?: components["parameters"]["limit"];
+                /** @description The order of the results. `type` puts orbital stations first, then planetary ports, then settlements, then stations whose type isn't known yet. `owner` is the controlling faction's name, and `distance` the distance from the system's arrival star. Stations with the same value come by name; missing owners and distances come last. */
+                sort?: "name" | "type" | "owner" | "distance";
+                /** @description The direction of `sort`. */
+                order?: "asc" | "desc";
             };
             header?: never;
             path?: never;
@@ -1162,8 +1174,10 @@ export interface operations {
                 faction?: string[];
                 /** @description Installations owned by the faction with this ID. Takes the place of `faction` when both are given. */
                 factionId?: components["schemas"]["ObjectId"][];
-                /** @description Page number, from 1. Each page holds 10 results. */
+                /** @description Page number, from 1. Each page holds 10 results, or as many as `limit` says. */
                 page?: components["parameters"]["page"];
+                /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
+                limit?: components["parameters"]["limit"];
             };
             header?: never;
             path?: never;

@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: limit
+in: query
+description: >-
+  Results per page: 10, 25 or 50. Above 10 can't be combined with history
+  (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`.
+schema: { type: integer, enum: [10, 25, 50], default: 10 }

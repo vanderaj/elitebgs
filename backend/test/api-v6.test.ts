@@ -298,6 +298,116 @@ describe('GET /api/ebgs/v6/stations', () => {
   })
 })
 
+describe('limit: results per page', () => {
+  it('pages by 10, 25 or 50 on every list', async () => {
+    for (const url of ['/api/ebgs/v6/factions', '/api/ebgs/v6/systems', '/api/ebgs/v6/stations']) {
+      for (const limit of [10, 25, 50]) {
+        const res = await get(url, { beginsWith: '', page: 1, limit })
+        expect(res.status, `${url} limit=${String(limit)}`).toBe(200)
+        expect(res.body.limit).toBe(limit)
+        expect(res.body.docs).toHaveLength(Math.min(limit, res.body.total))
+        expect(res.body.pages).toBe(Math.ceil(res.body.total / limit) || 1)
+      }
+      // The second page of 25 starts where the first ended
+      const second = await get(url, { beginsWith: '', page: 2, limit: 25 })
+      expect(second.body.pagingCounter).toBe(26)
+    }
+    const installations = await get('/api/ebgs/v6/installations', { systemId: pick.system._id, limit: 50 })
+    expect(installations.body.limit).toBe(50)
+  })
+
+  it('refuses other sizes, and a large page with history or details', async () => {
+    const url = '/api/ebgs/v6/factions'
+    expect((await get(url, { name: pick.faction.name, limit: 20 })).status).toBe(400)
+    expect((await get(url, { name: pick.faction.name, limit: 25, count: 2 })).status).toBe(400)
+    expect((await get(url, { name: pick.faction.name, limit: 25, systemDetails: true })).status).toBe(400)
+    expect((await get(url, { name: pick.faction.name, limit: 10, count: 2 })).status).toBe(200)
+    expect(
+      (await get('/api/ebgs/v6/systems', { name: pick.system.name, limit: 50, factionDetails: true })).status,
+    ).toBe(400)
+    expect(
+      (await get('/api/ebgs/v6/stations', { name: pick.station.name, limit: 50, timeMin: pick.timeMin })).status,
+    ).toBe(400)
+  })
+})
+
+describe('GET /api/ebgs/v6/stations sort', () => {
+  const url = '/api/ebgs/v6/stations'
+  const GROUPS: Record<string, number> = {
+    coriolis: 1,
+    orbis: 1,
+    ocellus: 1,
+    outpost: 1,
+    dodec: 1,
+    asteroidbase: 1,
+    bernal: 1,
+    megaship: 1,
+    crateroutpost: 2,
+    craterport: 2,
+    surfacestation: 2,
+    onfootsettlement: 3,
+  }
+  // Text compares as the database orders it (its collation), not as JavaScript would
+  async function textRanks(column: 'name_lower' | 'controlling_minor_faction'): Promise<Map<string, number>> {
+    const rows = await ctx.db.selectFrom('stations').select(['_id', column]).orderBy(column).orderBy('_id').execute()
+    const ranks = new Map<string, number>()
+    let rank = 0
+    let previous: unknown = Symbol('none')
+    for (const row of rows) {
+      if (row[column] !== previous) rank++
+      previous = row[column]
+      ranks.set(row._id, row[column] === null ? Number.POSITIVE_INFINITY : rank)
+    }
+    return ranks
+  }
+  async function all(sort: string, order: string): Promise<string[]> {
+    const res = await get(url, { beginsWith: '', page: 1, limit: 50, sort, order })
+    expect(res.status).toBe(200)
+    expect(res.body.total).toBeLessThanOrEqual(50)
+    return (res.body.docs as { _id: string }[]).map((d) => d._id)
+  }
+
+  it('sorts by name, type, owner or distance, either way, by name within each', async () => {
+    const name = await textRanks('name_lower')
+    const owner = await textRanks('controlling_minor_faction')
+    const stations = ctx.fixtures.stations
+    const byName = (s: FixtureRow): number => name.get(s._id) ?? 0
+    const keys: Record<'name' | 'type' | 'owner' | 'distance', (s: FixtureRow) => number> = {
+      name: byName,
+      type: (s) => GROUPS[s.type ?? ''] ?? 4,
+      owner: (s) => owner.get(s._id) ?? 0,
+      distance: (s) => s.distance_from_star ?? Number.POSITIVE_INFINITY,
+    }
+    expect(
+      new Set(stations.map((s) => keys.type(s))).size,
+      'the fixtures have several kinds of station',
+    ).toBeGreaterThan(1)
+    for (const [sort, key] of Object.entries(keys)) {
+      for (const order of ['asc', 'desc']) {
+        const sign = order === 'desc' ? -1 : 1
+        // Missing values (infinite keys) last either way; then by name, ascending unless sorting by name
+        const expected = [...stations]
+          .sort((a, b) => {
+            const [ka, kb] = [key(a), key(b)]
+            if (ka !== kb) {
+              if (ka === Number.POSITIVE_INFINITY) return 1
+              if (kb === Number.POSITIVE_INFINITY) return -1
+              return sign * (ka - kb)
+            }
+            return byName(a) - byName(b) || String(a._id).localeCompare(String(b._id))
+          })
+          .map((s) => s._id as string)
+        expect(await all(sort, order), `${sort} ${order}`).toEqual(expected)
+      }
+    }
+  })
+
+  it('refuses an unknown order', async () => {
+    expect((await get(url, { systemId: pick.station.system_id, sort: 'economy' })).status).toBe(400)
+    expect((await get(url, { systemId: pick.station.system_id, sort: 'name', order: 'up' })).status).toBe(400)
+  })
+})
+
 describe('contains: a name search anywhere in the name (#239)', () => {
   const kinds = [
     ['factions', () => ctx.fixtures.factions],

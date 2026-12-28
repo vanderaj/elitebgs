@@ -15,8 +15,8 @@
 -->
 
 <!-- The search page for systems, factions or stations: a name search and a page of results
-     from the server. The search, the page and any of the page's own filters live in the URL
-     (?q=&page=&faction=), so links, reloads and the back button keep them. -->
+     from the server. The search, the page, its size and any of the page's own filters live in
+     the URL (?q=&page=&limit=&faction=), so links, reloads and the back button keep them. -->
 <template>
   <v-container>
     <h1 class="text-headline-large mb-4">{{ title }}</h1>
@@ -50,13 +50,14 @@
       :items="rows"
       :items-length="total"
       :page="page"
-      :items-per-page="10"
-      :items-per-page-options="[10]"
+      :items-per-page="limit"
+      :items-per-page-options="pageSizeOptions(total)"
       :loading="loading"
       :no-data-text="loading ? 'Loading…' : 'No results'"
       density="comfortable"
       item-value="id"
       @update:page="setPage"
+      @update:items-per-page="setLimit"
     >
       <template #loading><loading-outline shape="table" /></template>
       <template v-for="h in headers" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
@@ -81,11 +82,14 @@ import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import CopyName from '@/components/bgs/CopyName.vue'
 import { useDebounce } from '@/composables/useDebounce'
 import { useLatestRequest } from '@/composables/useLatestRequest'
+import { PAGE_SIZES, type PageSize, pageSizeOptions, toPageSize } from '@/composables/usePagedList'
 import type { Field } from '@/fields'
 
 /** One search: a page of names matching `text`; abort it when `signal` says so */
 export interface SearchRequest {
   page: number
+  /** results per page, for the API's `limit` */
+  limit: PageSize
   text: string
   /** the page's own filters from the URL (`filters` prop), when set */
   filters: Record<string, string>
@@ -118,7 +122,7 @@ const {
   search: (request: SearchRequest) => Promise<{ docs: T[]; total: number } | null>
   toRow: (item: T) => SearchRow
   itemRoute: (id: string) => RouteLocationRaw
-  /** URL query keys of the page's own filters, besides q and page: a change searches again */
+  /** URL query keys of the page's own filters, besides q, page and limit: a change searches again */
   filters?: string[]
   /** the filters in words for the status, such as " owned by Alpha Union" */
   filterText?: string
@@ -130,6 +134,7 @@ const router = useRouter()
 
 const query = computed(() => (typeof route.query.q === 'string' ? route.query.q : ''))
 const page = computed(() => Math.max(1, Number(route.query.page) || 1))
+const limit = computed(() => toPageSize(Number(route.query.limit)))
 const filterValues = computed(() =>
   Object.fromEntries(
     filters.flatMap((key) => {
@@ -170,13 +175,21 @@ function setPage(next: number) {
   void router.replace({ query: { ...route.query, page: next > 1 ? String(next) : undefined } })
 }
 
+// Another page size starts again at the first page; the default stays out of the URL
+function setLimit(next: number) {
+  const size = toPageSize(next)
+  if (size === limit.value) return
+  void router.replace({
+    query: { ...route.query, page: undefined, limit: size === PAGE_SIZES[0] ? undefined : String(size) },
+  })
+}
+
 const requests = useLatestRequest()
 async function load() {
   const signal = requests.start()
   loading.value = true
-  const result = await search({ page: page.value, text: query.value, filters: filterValues.value, signal }).catch(
-    () => null,
-  )
+  const request = { page: page.value, limit: limit.value, text: query.value, filters: filterValues.value, signal }
+  const result = await search(request).catch(() => null)
   if (signal.aborted) return
   failed.value = result === null
   items.value = result?.docs ?? []
@@ -184,14 +197,14 @@ async function load() {
   loading.value = false
 }
 
-watch([query, page, filterKey], load, { immediate: true })
+watch([query, page, limit, filterKey], load, { immediate: true })
 
 const status = computed(() => {
   if (loading.value) return 'Searching…'
   if (failed.value) return 'The search failed. Try again later.'
   if (!total.value)
     return query.value ? `No ${noun}${filterText} match “${query.value}”.` : `No ${noun}${filterText} found.`
-  const first = (page.value - 1) * 10 + 1
+  const first = (page.value - 1) * limit.value + 1
   const last = first + items.value.length - 1
   const matching = query.value ? ` matching “${query.value}”` : ''
   return `${noun.charAt(0).toUpperCase() + noun.slice(1)}${filterText}${matching}: ${first} to ${last} of ${total.value.toLocaleString('en-GB')}.`

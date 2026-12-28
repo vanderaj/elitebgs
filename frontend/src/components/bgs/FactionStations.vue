@@ -28,13 +28,14 @@
         :items="rows"
         :items-length="total"
         :page="page"
-        :items-per-page="10"
-        :items-per-page-options="[10]"
+        :items-per-page="limit"
+        :items-per-page-options="pageSizeOptions(total)"
         :loading="loading"
         density="comfortable"
         item-value="id"
         aria-label="Stations"
         @update:page="(next: number) => (page = next)"
+        @update:items-per-page="(size: number) => (limit = toPageSize(size))"
       >
         <template #loading><loading-outline shape="table" /></template>
         <template v-for="h in HEADERS" :key="h.key" #[`header.${h.key}`]>
@@ -73,6 +74,7 @@ import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import CopyName from '@/components/bgs/CopyName.vue'
 import { useLatestRequest } from '@/composables/useLatestRequest'
+import { PAGE_SIZES, type PageSize, pageSizeOptions, toPageSize } from '@/composables/usePagedList'
 import { FIELDS } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatCount } from '@/utils/bgs'
@@ -88,6 +90,7 @@ const HEADERS = [
 
 const names = useGameNamesStore()
 const page = ref(1)
+const limit = ref<PageSize>(PAGE_SIZES[0])
 const stations = shallowRef<Station[]>([])
 const total = ref(0)
 const loading = ref(false)
@@ -106,12 +109,12 @@ const rows = computed(() =>
 
 const requests = useLatestRequest()
 watch(
-  () => [id, page.value] as const,
-  async ([factionId, p]) => {
+  () => [id, page.value, limit.value] as const,
+  async ([factionId, p, size]) => {
     const signal = requests.start()
     loading.value = true
     const { data } = await api
-      .GET('/ebgs/v6/stations', { params: { query: { factionId: [factionId], page: p } }, signal })
+      .GET('/ebgs/v6/stations', { params: { query: { factionId: [factionId], page: p, limit: size } }, signal })
       .catch(() => ({ data: undefined }))
     if (signal.aborted) return
     failed.value = !data
@@ -121,9 +124,9 @@ watch(
   },
   { immediate: true },
 )
-// Another faction's page starts at its first page of stations
+// Another faction's page, or another page size, starts at the first page of stations
 watch(
-  () => id,
+  () => [id, limit.value],
   () => (page.value = 1),
 )
 
@@ -131,7 +134,7 @@ const status = computed(() => {
   if (loading.value && !total.value) return 'Loading the stations…'
   if (failed.value) return 'Could not load the stations. Try again later.'
   if (!total.value) return `${name} controls no station or settlement that Elite BGS has seen.`
-  const first = (page.value - 1) * 10 + 1
+  const first = (page.value - 1) * limit.value + 1
   const last = first + stations.value.length - 1
   const kinds = total.value === 1 ? 'station or settlement' : 'stations and settlements'
   return `${name} controls ${formatCount(total.value)} ${kinds} that Elite BGS has seen: ${first} to ${last}.`

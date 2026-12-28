@@ -4,7 +4,7 @@ get:
   operationId: listInstallations
   summary: Find installations
   description: >-
-    Returns installations that match every filter given, 10 per page, sorted
+    Returns installations that match every filter given, 10 per page unless `limit` says otherwise, sorted
     by system and name. At least one filter is required. Name filters ignore
     case. Installations are learned from signal scans and conflict stakes
     reported to EDDN, so a system's list fills in as players visit; one with
@@ -42,6 +42,7 @@ get:
       explode: true
       schema: { type: array, maxItems: 100, items: { $ref: ../components/schemas/ObjectId.yaml } }
     - $ref: ../components/parameters/page.yaml
+    - $ref: ../components/parameters/limit.yaml
   responses:
     '200':
       headers:
