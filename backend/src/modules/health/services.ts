@@ -73,7 +73,16 @@ const guildBot = z.object({
   user: z.string().max(64).nullable().catch(null),
 })
 
-export const SERVICES = { eddnListener, tickListener, guildBot } as const
+const mcp = z.object({
+  healthy: z.boolean().catch(false),
+  api: z.enum(['up', 'down']).catch('down'),
+  inFlight: count,
+  requests: count,
+  busy: count,
+  limited: count,
+})
+
+export const SERVICES = { eddnListener, tickListener, guildBot, mcp } as const
 export type ServiceKind = keyof typeof SERVICES
 
 export interface ServiceCheck {

@@ -1,0 +1,64 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+#
+# MCP server: the public API as Model Context Protocol tools, at /mcp
+# Installed by deploy/scripts/install.sh. Non-secret settings: /etc/elitebgs/mcp.env, which
+# needs PUBLIC_URL (the site's address, as the backend's). Secrets (none are required; a
+# Bugsnag key if crash reporting is on): /etc/elitebgs/credentials/mcp.env (root:root 0600,
+# may be empty), passed in as a systemd credential, never as environment. It reads only the
+# backend's public API, over HTTP on localhost: no database.
+
+[Unit]
+Description=Elite BGS MCP server: the public API as Model Context Protocol tools
+Documentation=https://github.com/vanderaj/elitebgs/blob/master/docs/ops/deploy.md
+Wants=network-online.target
+After=network-online.target elitebgs-backend.service
+PartOf=elitebgs.target
+
+[Service]
+Type=simple
+User=elitebgs
+Group=elitebgs
+WorkingDirectory=/opt/elitebgs/current/mcp
+ExecStart=/usr/bin/node src/index.ts
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4016 MCP_API_URL=http://127.0.0.1:4011 ELITEBGS_SKIP_DOTENV=true
+EnvironmentFile=-/etc/elitebgs/mcp.env
+LoadCredential=secrets.env:/etc/elitebgs/credentials/mcp.env
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+# Logs go to journald: journalctl -u elitebgs-mcp
+
+# Hardening (check with: systemd-analyze security elitebgs-mcp)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+DevicePolicy=closed
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RemoveIPC=yes
+LockPersonality=yes
+# V8's JIT needs writable and executable memory
+MemoryDenyWriteExecute=no
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+
+[Install]
+WantedBy=elitebgs.target

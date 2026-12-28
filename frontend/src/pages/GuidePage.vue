@@ -243,7 +243,8 @@
     </p>
     <p>
       The data is also available to your own tools through the
-      <router-link :to="{ name: 'ebgs-api-overview' }">Elite BGS API</router-link>.
+      <router-link :to="{ name: 'ebgs-api-overview' }">Elite BGS API</router-link>, and to AI assistants through its
+      <router-link :to="{ name: 'ebgs-api-overview', hash: '#mcp' }">MCP server</router-link>.
     </p>
   </v-container>
 </template>

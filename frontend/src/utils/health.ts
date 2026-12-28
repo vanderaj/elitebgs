@@ -117,6 +117,16 @@ export function factsOf(service: ServiceHealth, now = Date.now()): Fact[] {
     case 'Guild bot':
       add('Discord user', str(d.user) ?? 'not logged in')
       break
+    case 'MCP server': {
+      add('Elite BGS API', str(d.api))
+      const requests = num(d.requests)
+      add('Requests since start', requests === undefined ? undefined : formatCount(requests))
+      const limited = num(d.limited)
+      add('Refused, over the rate limit', limited === undefined ? undefined : formatCount(limited))
+      const busy = num(d.busy)
+      add('Refused, too busy', busy === undefined ? undefined : formatCount(busy))
+      break
+    }
   }
   if (service.responseMs !== undefined && service.name !== 'Backend') add('Answered in', `${service.responseMs} ms`)
   return facts

@@ -8,16 +8,17 @@ Elite BGS tracks the Elite Dangerous background simulation (factions, systems, s
 
 ## Repository layout
 
-npm workspaces with one root lockfile (`npm ci` at the root; run a package's scripts with `-w <package>`): six services, `packages/db` (`@elitebgs/db`: the PostgreSQL schema, migrations, connection, transactions and test helpers every service uses), `packages/service` (`@elitebgs/service`: config loading, logging, operational errors, error reporting, HTTP start and close, and the start-up and shutdown lifecycle every service uses), `tools/mongo-to-postgres` (copies an old MongoDB site into PostgreSQL, keeping ids) and `tools/eddn-capture`, plus `openapi/` (the API spec and its Redocly tooling; the backend reads its bundle at runtime) and `shared/` (`shared/charts/`: chart data and ECharts options in dependency-free TypeScript with `.ts` import extensions, imported by the frontend as `@charts` and imported as-is by the backend on Node 26; the frontend's lint, format, typecheck and Vitest runs cover it). The root `.node-version` pins Node 26 (CI reads it with `node-version-file`). `@elitebgs/db` is linked into `node_modules` and run from source (Node strips its types too, because its real path is outside `node_modules`).
+npm workspaces with one root lockfile (`npm ci` at the root; run a package's scripts with `-w <package>`): seven services, `packages/db` (`@elitebgs/db`: the PostgreSQL schema, migrations, connection, transactions and test helpers every service uses), `packages/service` (`@elitebgs/service`: config loading, logging, operational errors, error reporting, HTTP start and close, and the start-up and shutdown lifecycle every service uses), `tools/mongo-to-postgres` (copies an old MongoDB site into PostgreSQL, keeping ids) and `tools/eddn-capture`, plus `openapi/` (the API spec and its Redocly tooling; the backend reads its bundle at runtime) and `shared/` (`shared/charts/`: chart data and ECharts options in dependency-free TypeScript with `.ts` import extensions, imported by the frontend as `@charts` and imported as-is by the backend on Node 26; the frontend's lint, format, typecheck and Vitest runs cover it). The root `.node-version` pins Node 26 (CI reads it with `node-version-file`). `@elitebgs/db` is linked into `node_modules` and run from source (Node strips its types too, because its real path is outside `node_modules`).
 
 | Package | Role | Dev port | Prod port |
 |---|---|---|---|
-| `dev_proxy` | Dev only. Single entry point at `localhost:3010`: `/api`, `/auth`, `/frontend` → backend, everything else → frontend | 3010 | — |
+| `dev_proxy` | Dev only. Single entry point at `localhost:3010`: `/api`, `/auth`, `/frontend` → backend, `/mcp` → mcp, everything else → frontend | 3010 | — |
 | `backend` | Express REST API, Discord OAuth login, sessions, optional Redis cache | 3011 | 4011 |
 | `frontend` | Vue 3 + Vuetify 4 + Pinia SPA in strict TypeScript, built with Vite (dev server on 3012). No Node server in production: nginx serves `dist/`. Every page of the old Vue 2 site has been ported | 3012 | — |
 | `eddn_listener` | ZeroMQ subscriber to EDDN (`tcp://eddn.edcd.io:9500`). The **only writer** of system/faction/station data | 3013 | 4013 |
 | `tick_listener` | socket.io 4 client to `https://tick.edcd.io/` (the only tick source), stores ticks in the `ticks` table (unique on `time`, through `saveTicks` in `@elitebgs/db`); backfills from `/api/ticks` after every (re)connect | 3014 | 4014 |
 | `guild_bot` | discord.js 14 bot. Backend POSTs `/new-member` to it (bearer `GUILD_BOT_SECRET`, body `{ id }`) when a new user signs up and `GUILD_BOT_ENABLED` is set; it also gives joining members the user role | 3015 | 4015 |
+| `mcp` | MCP server (`@modelcontextprotocol/server` v2, spec 2026-07-28; 2025 clients served statelessly): Streamable HTTP at `/mcp` (`src/index.ts`) and stdio (`src/stdio.ts`). Reads only the public API over HTTP (`MCP_API_URL`, typed client in `src/api/client.ts` from its own generated `schema.d.ts`), passing each client's IP in `X-Forwarded-For` so the API's per-IP limit applies per client. Tools in `src/tools/` (`TOOL_OPERATIONS`/`EXCLUDED` in `index.ts`; `test/coverage.test.ts` fails when a spec operation has neither) | 3016 | 4016 |
 
 ### Data flow
 
@@ -69,8 +70,8 @@ docker compose -f dev/compose.yaml --env-file .env up -d --wait
 npm ci                            # all workspaces, from the root
 npm run db:migrate                # apply packages/db/migrations (db:status lists pending ones)
 
-npm run start:dev                 # backend, eddn_listener, frontend, guild_bot, tick_listener (node --watch)
-npm run start:dev:backend         # one service; likewise :frontend, :eddn_listener, :guild_bot, :tick_listener
+npm run start:dev                 # backend, eddn_listener, frontend, guild_bot, mcp, tick_listener (node --watch)
+npm run start:dev:backend         # one service; likewise :frontend, :eddn_listener, :guild_bot, :mcp, :tick_listener
 npm start -w dev_proxy            # then browse http://localhost:3010
 npm run lint                      # eslint in every workspace (or -w <package>); ESLint 10 flat config
 npm run format:check              # Prettier 3, run separately from ESLint; npm run typecheck likewise
@@ -91,6 +92,9 @@ cd eddn_listener && npm test
 cd tick_listener && npm test
 # guild_bot tests: Discord is stubbed
 cd guild_bot && npm test
+# mcp tests: tools against a fake API, the HTTP app on a real port, coverage of the spec
+cd mcp && npm test
+npm run api:generate -w mcp   # after an OpenAPI change (CI runs api:check), as for the frontend
 # migration tool tests: also need the compose MongoDB (--profile migrate up -d)
 npm test -w tools/mongo-to-postgres
 npm run fixtures -w tools/mongo-to-postgres   # rewrite test/fixtures/db from the old MongoDB fixtures (ids kept)
@@ -118,7 +122,7 @@ A planned overhaul is under way. Respect these decisions when changing code:
 - **systemd replaces pm2** (done: pm2 and the frontend's Express server are gone). Production is a Debian 13 VPS; dev runs the services with `npm run start:dev`.
 - Secrets move from `secrets.js` to validated environment config. A gitignored `.env` is acceptable for local dev for now. The target is **SOPS** (age keys) for dev, CI and the VPS.
 - **EDDB is dead.** Delete EDDB API code, docs and references rather than preserving them.
-- The API is to be made publicly usable, with an **OpenAPI 3.1** spec covering every endpoint (replacing Swagger 2) and an **MCP server** built on top of it.
+- The API is to be made publicly usable, with an **OpenAPI 3.1** spec covering every endpoint (replacing Swagger 2) and an **MCP server** built on top of it (done: `mcp/`; a new or changed API operation needs a tool or an `EXCLUDED` reason there).
 - Squadron strategies (the Squadron page's advice for supported and enemy factions) are data in `frontend/src/strategies/bgs.json` (format in the `README.md` beside it), paraphrased from the user's BGS guide: add or change strategies there, not in code. `src/utils/squadron.ts` only decides which situation applies.
 - Every change should look for and fix security issues, and keep the end-user docs (the About, Guide and API pages in `frontend/src/pages`) and the README matching what the site does.
 

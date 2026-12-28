@@ -19,6 +19,7 @@ The first release from [vanderaj/elitebgs](https://github.com/vanderaj/elitebgs)
 - **Seeding from Spansh:** a new installation can be filled from Spansh's galaxy dump ([#8](https://github.com/vanderaj/elitebgs/pull/8)).
 - **systemd and nginx** replace pm2 ([#15](https://github.com/vanderaj/elitebgs/pull/15), [#16](https://github.com/vanderaj/elitebgs/pull/16)).
 - **EDDB support is removed**, because EDDB has shut down ([#3](https://github.com/vanderaj/elitebgs/pull/3)).
+- **An MCP server** gives AI assistants the public API as read-only tools, at `/mcp` ([#91](https://github.com/vanderaj/elitebgs/pull/91)).
 
 ### Security
 
@@ -145,6 +146,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Squadron planning: on the new Squadron page, a logged-in user chooses a primary faction and up to ten more that their squadron supports, and up to ten enemy factions (first on the Profile page, moved in [#88](https://github.com/vanderaj/elitebgs/pull/88)). Below the choices, the page lists each faction's systems, most urgent first, with what to do there: how to win a conflict, avoid Retreat or use a state for a supported faction; for an enemy, the Law & Disorder actions that lower its influence, how to push it out when it is near or in Retreat, and which nearby factions could be steered into a conflict with it to lock its influence. A supported faction is never given harmful suggestions. The rules are summarised from Cmdr Purrfect's BGS guide (version 4). The strategies are data, in one catalogue file (`frontend/src/strategies/bgs.json`), checked when the site loads and by the tests, so they can be added to or changed without code changes ([#87](https://github.com/vanderaj/elitebgs/pull/87)).
 - The home page's summary of the last tick lists influence moves from the biggest fall to the biggest rise, with a button to reverse the order, and warns when a squadron faction (primary, supported or enemy) is under 5% influence, has a Retreat pending or is in Retreat, saying how many days the Retreat has lasted, and when an enemy faction is over 65% influence (an editable catalogue threshold), has an Expansion pending or is expanding. Four or more of a faction's systems with the same warning share one line, except Retreats under way and systems over 65%. New pending states sit on the same line as the faction and system again ([#88](https://github.com/vanderaj/elitebgs/pull/88)).
 - The Squadron page leaves out the systems hidden on a monitored faction's page, with the same Show them / Hide them button and system chooser. A hidden system that needs action now is still mentioned in the faction's summary ([#88](https://github.com/vanderaj/elitebgs/pull/88)).
+- The API page explains how to add the MCP server to an AI assistant, lists its tools and gives example questions; the Guide links to it ([#91](https://github.com/vanderaj/elitebgs/pull/91)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend
@@ -158,6 +160,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Discord login setup is documented, including making the first administrator ([#14](https://github.com/vanderaj/elitebgs/pull/14)).
 - `GET /frontend/health` (administrators only) gathers every service's `/health` from this host, at addresses from the configuration (`EDDN_LISTENER_URL`, `TICK_LISTENER_URL`, `GUILD_BOT_URL`), with a short timeout, passing on only the fields each service is known to report ([#84](https://github.com/vanderaj/elitebgs/pull/84)).
 - `PUT /auth/user/squadron` sets the logged-in user's squadron factions, checking the limits, that each faction exists and that none is on both sides ([#87](https://github.com/vanderaj/elitebgs/pull/87)).
+- The Admin page's Health tab includes the MCP server (`MCP_URL`): whether it can reach the API, and how many requests it has handled and refused ([#91](https://github.com/vanderaj/elitebgs/pull/91)).
 
 ### eddn_listener
 
@@ -200,6 +203,10 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Acts only in the configured server, and survives missing settings or channels ([#5](https://github.com/vanderaj/elitebgs/pull/5)).
 - Finishes handling a member who is joining before it shuts down ([#34](https://github.com/vanderaj/elitebgs/pull/34)).
 
+### mcp
+
+- New service: a Model Context Protocol server (MCP 2026-07-28, with 2025 clients served too) at `/mcp` over Streamable HTTP, and over stdio for local use. Its eleven read-only tools search and summarise factions, systems, stations, installations, ticks, expansion targets and PowerPlay Boom systems, with history windows that start from the last value before the period. They accept and show the game's display names ("Boom", "Democracy"), trim long lists and say what they left out, and tell the model that names in results are data. It reads only the public API, passing each client's IP on so the API's per-IP limit applies to it, and adds its own per-IP limit, a cap on requests at once, small request bodies and Host and Origin checks. A test fails when an API operation has neither a tool nor a stated reason ([#91](https://github.com/vanderaj/elitebgs/pull/91)).
+
 ### Deployment
 
 - systemd units for each service, hardened and given secrets through systemd credentials; pm2 is removed ([#15](https://github.com/vanderaj/elitebgs/pull/15)).
@@ -207,6 +214,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Scripts to install a host, build a release, deploy with a health check and automatic rollback, and roll back by hand ([#15](https://github.com/vanderaj/elitebgs/pull/15)).
 - Serving under a path of another site's domain, and rules for ModSecurity with the OWASP Core Rule Set ([#16](https://github.com/vanderaj/elitebgs/pull/16)).
 - Docs cover install, PostgreSQL setup and sharing a server, backups, disk space, seeding and migrating from MongoDB ([#15](https://github.com/vanderaj/elitebgs/pull/15), [#16](https://github.com/vanderaj/elitebgs/pull/16), [#25](https://github.com/vanderaj/elitebgs/pull/25)).
+- The MCP server has its own hardened unit, `elitebgs-mcp`, behind nginx at `/mcp`, and is part of releases, deploys and health checks ([#91](https://github.com/vanderaj/elitebgs/pull/91)).
 - `install.sh` no longer removes nginx's default site when it sets up a domain of its own, which another site on the host may use. A new page, `docs/ops/first-deploy.md`, takes a seeded development database to a running production site in order, and the seeding dump command leaves out the test schemas and development logins ([#86](https://github.com/vanderaj/elitebgs/pull/86)).
 
 ### Architecture

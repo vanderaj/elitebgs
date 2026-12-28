@@ -6,6 +6,7 @@ The site can have a domain of its own (`https://elitebgs.example/`), or share a 
 
 ```
 internet ──443──> nginx ─┬─ /, /assets/...          -> /opt/elitebgs/current/frontend/dist
+                         ├─ /mcp                    -> mcp 127.0.0.1:4016 (reads the backend's API)
                          └─ /api, /auth, /frontend  -> backend 127.0.0.1:4011
                                                        eddn-listener 127.0.0.1:4013
                                                        tick-listener 127.0.0.1:4014
@@ -19,7 +20,7 @@ The files are in `deploy/`:
 | --- | --- |
 | `systemd/elitebgs-*.service`, `elitebgs.target` | One unit per service, hardened (`systemd-analyze security` rates them 1.2, "OK") |
 | `nginx/elitebgs-locations.conf`, `nginx/snippets/` | The site inside a server block: static files, the proxy, rate limits, security headers and the Content Security Policy |
-| `nginx/elitebgs-http-context.conf` | Rate limit zones and the backend upstream (installed in `conf.d/`) |
+| `nginx/elitebgs-http-context.conf` | Rate limit zones and the backend and MCP upstreams (installed in `conf.d/`) |
 | `nginx/elitebgs-http.conf`, `nginx/elitebgs-https.conf` | Server blocks for a domain of its own: port 80 (Let's Encrypt challenges, redirect) and 443 (TLS) |
 | `modsecurity/elitebgs-before-crs.conf` | ModSecurity rules to load before the OWASP Core Rule Set, if the host runs it |
 | `scripts/install.sh` | First-time host setup, safe to run again |
@@ -64,7 +65,7 @@ Start from a fresh Debian 13 install with SSH key login. The versions are in [ve
 
 Each service reads its settings from the environment, as listed in [`.env.example`](../../.env.example). On the host they come from two places:
 
-- **Secrets** go in `/etc/elitebgs/credentials/<service>.env` (`backend`, `eddn-listener`, `tick-listener`, `guild-bot`), in `KEY=value` form. systemd hands the file to the service as `$CREDENTIALS_DIRECTORY/secrets.env`, so secrets never appear in the process environment or `systemctl show`. Put `SESSION_SECRET`, the Redis URL with its password (if you use the cache), the Discord client secret, `GUILD_BOT_SECRET`, the bot token and Bugsnag keys here.
+- **Secrets** go in `/etc/elitebgs/credentials/<service>.env` (`backend`, `eddn-listener`, `tick-listener`, `guild-bot`, `mcp`; the MCP server's may stay empty), in `KEY=value` form. systemd hands the file to the service as `$CREDENTIALS_DIRECTORY/secrets.env`, so secrets never appear in the process environment or `systemctl show`. Put `SESSION_SECRET`, the Redis URL with its password (if you use the cache), the Discord client secret, `GUILD_BOT_SECRET`, the bot token and Bugsnag keys here.
 - **Everything else** can go in `/etc/elitebgs/<service>.env`. Each of the backend, listeners and bot needs the database:
 
   ```sh
@@ -76,12 +77,15 @@ Each service reads its settings from the environment, as listed in [`.env.exampl
 
 The backend needs `PUBLIC_URL=https://elitebgs.example` (with the path when sharing a domain: `https://example.org/elitebgs`), and the Discord application's redirect URL must match it: see [discord-auth.md](discord-auth.md), which also covers making the first administrator. Leave `TRUST_PROXY` at its default, `loopback`, because nginx is on the same host.
 
+The MCP server (`elitebgs-mcp`) has no database: its tools read the backend's public API on localhost (its unit sets `MCP_API_URL=http://127.0.0.1:4011`), passing each client's address on so the API's per-IP limit applies to every MCP client separately. Put the same `PUBLIC_URL` in `/etc/elitebgs/mcp.env`: requests may name only its host (or localhost) in `Host` and `Origin`. `MCP_RATE_LIMIT` (requests per client IP per minute, default 120) and `MCP_CONCURRENCY` (requests handled at once, default 32; more get 503) can go there too.
+
 A service that is missing a setting fails at startup and names the missing keys (never their values) in `journalctl -u elitebgs-<service>`.
 
 Enable the services you run. The guild bot is optional:
 
 ```sh
 systemctl enable elitebgs-backend elitebgs-eddn-listener elitebgs-tick-listener
+systemctl enable elitebgs-mcp          # the MCP server for AI assistants, at /mcp
 systemctl enable elitebgs-guild-bot    # only with a Discord server for admin notices
 ```
 
@@ -231,7 +235,7 @@ Elite BGS can use a PostgreSQL server that other applications use too. It needs 
 ## Day to day
 
 - Status and logs: `systemctl status 'elitebgs-*'`, `journalctl -u elitebgs-backend -f`. Logs go only to journald, one JSON object per line (`level`, `time`, `service`, `msg`, plus context such as `err` with its stack, or `req`/`res`/`responseTime` for a request). To read them: `journalctl -u elitebgs-backend -o cat | jq -c 'select(.level == "error" or .level == "fatal")'`, or pipe through `npx pino-pretty`. `LOG_LEVEL` (default `info`) sets how much is written; `GET /health` is not logged. Secrets, cookies, sessions and the EDDN uploader id are redacted. To keep about four weeks, set `MaxRetentionSec=4week` in `/etc/systemd/journald.conf`.
-- Health: `/opt/elitebgs/bin/healthcheck.sh`. Each service answers `GET /health` on localhost only: the backend checks PostgreSQL and reports Redis, the eddn-listener reports its last EDDN message, PostgreSQL and its work queue (`queue.dropped` above 0 means messages arrived faster than they could be stored: raise `EDDN_QUEUE_LIMIT`, or `EDDN_CONCURRENCY` with `POSTGRES_MAX_CONNECTIONS`; `queue.maxWaiting` and `queue.maxWaitingAt` give the deepest backlog since start-up and when, so a peak close to `EDDN_QUEUE_LIMIT` warns before anything is dropped), the tick-listener its last tick, and the bot whether it is logged in. nginx doesn't pass `/health` on, so it isn't public. Administrators see all of them on the website's Admin page, Health tab (refreshed every 30 seconds): the backend asks each service's `/health` on localhost, at `EDDN_LISTENER_URL` and `TICK_LISTENER_URL` (the backend's unit sets them to ports 4013 and 4014; set them in `/etc/elitebgs/backend.env` if you change those ports) and `GUILD_BOT_URL`, with a 2-second timeout.
+- Health: `/opt/elitebgs/bin/healthcheck.sh`. Each service answers `GET /health` on localhost only: the backend checks PostgreSQL and reports Redis, the eddn-listener reports its last EDDN message, PostgreSQL and its work queue (`queue.dropped` above 0 means messages arrived faster than they could be stored: raise `EDDN_QUEUE_LIMIT`, or `EDDN_CONCURRENCY` with `POSTGRES_MAX_CONNECTIONS`; `queue.maxWaiting` and `queue.maxWaitingAt` give the deepest backlog since start-up and when, so a peak close to `EDDN_QUEUE_LIMIT` warns before anything is dropped), the tick-listener its last tick, the bot whether it is logged in, and the MCP server whether the API answers it and how many requests it has handled and refused. nginx doesn't pass `/health` on, so it isn't public. Administrators see all of them on the website's Admin page, Health tab (refreshed every 30 seconds): the backend asks each service's `/health` on localhost, at `EDDN_LISTENER_URL`, `TICK_LISTENER_URL` and `MCP_URL` (the backend's unit sets them to ports 4013, 4014 and 4016; set them in `/etc/elitebgs/backend.env` if you change those ports) and `GUILD_BOT_URL`, with a 2-second timeout.
 - Restart everything: `systemctl restart elitebgs.target`.
 - Certificates renew through certbot's timer, which reloads nginx.
 - Hardening check: `systemd-analyze security elitebgs-backend`.
@@ -239,10 +243,10 @@ Elite BGS can use a PostgreSQL server that other applications use too. It needs 
 ## What nginx does
 
 - Serves `frontend/dist` (under the path, when sharing a domain). Unknown paths get `index.html` (the website does its own routing), limited to 120 page loads a minute per client IP (burst 60), as the old frontend server did. `/assets/` files carry content hashes and are cached for a year. `index.html` is never cached.
-- Proxies `/api`, `/auth` and `/frontend` to the backend over a keep-alive connection, replacing `X-Forwarded-For` with the client's address. A coarse limit of 20 requests a second per IP (burst 100) sits in front of the backend's own limits (`API_RATE_LIMIT`, `ACCOUNT_RATE_LIMIT`).
+- Proxies `/api`, `/auth` and `/frontend` to the backend, and `/mcp` to the MCP server, over keep-alive connections, replacing `X-Forwarded-For` with the client's address and passing the `Host` on. A coarse limit of 20 requests a second per IP (burst 100) sits in front of the services' own limits (`API_RATE_LIMIT`, `ACCOUNT_RATE_LIMIT`, `MCP_RATE_LIMIT`).
 - Adds HSTS, `nosniff`, `X-Frame-Options: DENY`, a referrer policy, a permissions policy and `Cross-Origin-Opener-Policy` to every response, and hides `X-Powered-By`. The website gets a Content Security Policy that allows scripts only from the site itself. Styles may be inline because Vuetify and ECharts need it. Connections are allowed to the site itself and Bugsnag. Proxied responses get no CSP from nginx: the backend sets its own where it serves anything a browser renders (chart SVGs).
 - On a domain of its own: TLS 1.2 and 1.3 only and HTTP/2. If the host has TLS settings of its own (certbot's `options-ssl-nginx.conf`, a choice of key exchange groups), use those in `elitebgs-https.conf` instead. When sharing a domain, TLS is the server's.
-- A 64 KB request body limit on the backend's routes.
+- A 64 KB request body limit on the backend's and the MCP server's routes.
 
 Run `deploy/check.sh` after changing anything in `deploy/`. It runs `nginx -t` on both layouts: a domain of its own, and under `/elitebgs` in another site's server block. It needs shellcheck, systemd-analyze, openssl and Docker or Podman.
 

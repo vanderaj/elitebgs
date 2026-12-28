@@ -107,6 +107,27 @@ describe('checkService', () => {
     )
   })
 
+  it("reads the MCP server's API status and request counts", async () => {
+    answer = {
+      status: 503,
+      body: JSON.stringify({
+        healthy: false,
+        api: 'down',
+        inFlight: 0,
+        requests: 12,
+        busy: 1,
+        limited: 'x',
+        path: '/x',
+      }),
+    }
+    const health = await checkService({ name: 'MCP server', kind: 'mcp', base })
+    expect(health).toMatchObject({
+      status: 'unhealthy',
+      details: { healthy: false, api: 'down', inFlight: 0, requests: 12, busy: 1, limited: 0 },
+    })
+    expect(health.details).not.toHaveProperty('path')
+  })
+
   it('says when a service is not configured, without asking anything', async () => {
     expect(await checkService({ name: 'Guild bot', kind: 'guildBot', base: undefined })).toEqual({
       name: 'Guild bot',

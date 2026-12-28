@@ -27,7 +27,8 @@ done
 services='elitebgs-backend 4011
 elitebgs-eddn-listener 4013
 elitebgs-tick-listener 4014
-elitebgs-guild-bot 4015'
+elitebgs-guild-bot 4015
+elitebgs-mcp 4016'
 
 deadline=$(($(date +%s) + timeout))
 failed=0

@@ -447,6 +447,7 @@ describe('admin user', () => {
       ['EDDN listener', 'unreachable'],
       ['Tick listener', 'unreachable'],
       ['Guild bot', 'unreachable'],
+      ['MCP server', 'unreachable'],
     ])
     expect(services[0]?.details).toMatchObject({ database: 'up', redis: 'disabled', version: '9.0.0' })
     expect(services[0]?.details?.signedInSessions).toBeGreaterThanOrEqual(1)

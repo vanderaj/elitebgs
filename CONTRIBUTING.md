@@ -6,14 +6,15 @@ Thank you for contributing to this project. All contributions are welcome. Pleas
 
 | Service | What it does | Dev port | Prod port |
 | -- | -- | -- | -- |
-| `dev_proxy` | Development only: one address (`http://localhost:3010`) for the whole site. Sends `/api`, `/auth` and `/frontend` to the backend, everything else to the frontend | 3010 | — |
+| `dev_proxy` | Development only: one address (`http://localhost:3010`) for the whole site. Sends `/api`, `/auth` and `/frontend` to the backend, `/mcp` to the MCP server, everything else to the frontend | 3010 | — |
 | `backend` | The Elite BGS REST API, Discord login and sessions. Read-only over the BGS data | 3011 | 4011 |
 | `frontend` | The website (Vue 3, Vuetify, TypeScript, built with Vite). In development Vite serves it; in production nginx serves the build | 3012 | — |
 | `eddn_listener` | Listens to the [EDDN](https://github.com/EDCD/EDDN) feed and stores systems, factions and stations, with history | 3013 | 4013 |
 | `tick_listener` | Records the daily BGS tick from [tick.edcd.io](https://tick.edcd.io/) | 3014 | 4014 |
 | `guild_bot` | Optional: posts admin notifications to a Discord server you run. This is not BGS Bot | 3015 | 4015 |
+| `mcp` | The MCP server: the public API as tools for AI assistants, at `/mcp`. Reads the backend's API, so start the backend too. Try it with `npx @modelcontextprotocol/inspector` at `http://localhost:3010/mcp` | 3016 | 4016 |
 
-Debug ports (Node inspector, dev mode only): backend 9129, eddn_listener 9329, tick_listener 9429, guild_bot 9529.
+Debug ports (Node inspector, dev mode only): backend 9129, eddn_listener 9329, tick_listener 9429, guild_bot 9529, mcp 9629.
 
 ## Requirements
 

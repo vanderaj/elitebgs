@@ -35,7 +35,7 @@ mkdir -p "$stage"
 # (via a file, not a pipe: sh has no pipefail, and a failed archive must stop the build)
 git -C "$repo" archive --format=tar --output="$work/source.tar" HEAD \
     LICENSE package.json package-lock.json .node-version packages \
-    backend eddn_listener tick_listener guild_bot frontend shared openapi deploy \
+    backend eddn_listener tick_listener guild_bot mcp frontend shared openapi deploy \
     dev_proxy tools/eddn-capture tools/mongo-to-postgres
 tar -x -C "$stage" -f "$work/source.tar"
 rm "$work/source.tar"
@@ -50,8 +50,9 @@ find "$stage/frontend" -mindepth 1 -maxdepth 1 ! -name dist -exec rm -rf {} +
 echo "build-release: services"
 rm -rf "$stage/node_modules" "$stage"/*/node_modules "$stage"/packages/*/node_modules
 (cd "$stage" && npm ci --omit=dev --no-audit --no-fund \
-    -w packages/db -w packages/service -w backend -w eddn_listener -w tick_listener -w guild_bot -w tools/mongo-to-postgres)
-for service in packages/db packages/service backend eddn_listener tick_listener guild_bot tools/mongo-to-postgres; do
+    -w packages/db -w packages/service -w backend -w eddn_listener -w tick_listener -w guild_bot -w mcp \
+    -w tools/mongo-to-postgres)
+for service in packages/db packages/service backend eddn_listener tick_listener guild_bot mcp tools/mongo-to-postgres; do
     rm -rf "${stage:?}/$service/test"
 done
 # Development-only workspaces: in the archive only so npm ci sees the whole lockfile

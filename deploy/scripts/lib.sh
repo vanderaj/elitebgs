@@ -7,7 +7,7 @@
 ROOT=${ELITEBGS_ROOT:-/opt/elitebgs}
 RELEASES="$ROOT/releases"
 CURRENT="$ROOT/current"
-UNITS='elitebgs-backend elitebgs-eddn-listener elitebgs-tick-listener elitebgs-guild-bot'
+UNITS='elitebgs-backend elitebgs-eddn-listener elitebgs-tick-listener elitebgs-guild-bot elitebgs-mcp'
 
 require_root() {
     if [ "$(id -u)" -ne 0 ]; then

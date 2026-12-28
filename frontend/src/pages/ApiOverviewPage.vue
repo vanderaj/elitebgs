@@ -63,6 +63,43 @@
       >. Download the specification to generate a client in your language.
     </p>
 
+    <h2 id="mcp">Use it from an AI assistant (MCP)</h2>
+    <p>
+      The same data is available to AI assistants through a
+      <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">Model Context Protocol</a>
+      (MCP) server, so you can ask questions about the BGS in plain language. It is read-only, needs no key or account,
+      and reads the API above, so the same per-IP limit applies, plus a limit of its own on requests per minute. Add it
+      to any assistant that supports remote MCP servers (Streamable HTTP) with this address:
+    </p>
+    <p>
+      <code>{{ siteUrl }}/mcp</code>
+    </p>
+    <p>
+      In Claude, add it as a custom connector. In Claude Code, run
+      <code>claude mcp add --transport http elitebgs {{ siteUrl }}/mcp</code>.
+    </p>
+    <p>Its tools:</p>
+    <dl>
+      <template v-for="tool in MCP_TOOLS" :key="tool.name">
+        <dt>
+          <code>{{ tool.name }}</code>
+        </dt>
+        <dd class="mb-2">{{ tool.text }}</dd>
+      </template>
+    </dl>
+    <p>Questions it can answer, for example:</p>
+    <ul>
+      <li>How is Mother Gaia doing? Is it close to retreating anywhere?</li>
+      <li>Which factions in Sol gained the most influence this week?</li>
+      <li>Is anyone at war with my faction, and what's at stake?</li>
+      <li>Where would my faction expand to from its home system?</li>
+      <li>Which systems in a Boom could my power acquire this week?</li>
+    </ul>
+    <p>
+      The assistant only knows what players have reported through EDDN, and it has no access to your account, so tell it
+      which factions you support.
+    </p>
+
     <h2>Versions</h2>
     <p>
       This is version 6 of the API. Its full version, such as <code>6.1.0</code>, is in the
@@ -89,6 +126,26 @@ useHead({ title: 'Elite BGS API' })
 
 // The API is served by the same site as this page, under the same base path
 const siteUrl = `${globalThis.location?.origin ?? ''}${sitePath('')}`
+
+const MCP_TOOLS = [
+  { name: 'search_factions', text: 'Find factions by name, allegiance, government, system, state or influence.' },
+  {
+    name: 'get_faction',
+    text: "One faction's influence, states and conflicts in each of its systems, with its states counted across them.",
+  },
+  { name: 'get_faction_history', text: "How a faction's influence and states changed, system by system." },
+  {
+    name: 'search_systems',
+    text: 'Find systems by name, allegiance, government, security, economy, factions, states or distance from another.',
+  },
+  { name: 'get_system', text: "One system's factions, conflicts and PowerPlay values." },
+  { name: 'get_system_history', text: "How the factions' influence and states in a system changed." },
+  { name: 'search_stations', text: 'Find stations by name, system, faction, type or economy, with their services.' },
+  { name: 'list_installations', text: 'Installations in a system or controlled by a faction.' },
+  { name: 'get_ticks', text: 'When the latest background simulation tick happened, or the ticks in a period.' },
+  { name: 'get_expansion_targets', text: 'Where a faction in Expansion could go from a system, and the likeliest.' },
+  { name: 'get_powerplay_booms', text: 'Systems in a Boom a power could acquire, or its own it could reinforce.' },
+]
 
 const ENDPOINTS = [
   { title: 'Factions', path: '/api/ebgs/v6/factions?<params>' },

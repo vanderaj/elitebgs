@@ -30,4 +30,5 @@ app.use(accessLog(logger))
 
 // Bodies pass through untouched: parsing them here would consume them before they're proxied
 app.use(createProxyMiddleware({ target: config.targets.backend, pathFilter: ['/api', '/auth', '/frontend'] }))
+app.use(createProxyMiddleware({ target: config.targets.mcp, pathFilter: ['/mcp'] }))
 app.use(createProxyMiddleware({ target: config.targets.frontend }))

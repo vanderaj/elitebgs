@@ -55,6 +55,23 @@ describe('health', () => {
       value: 'never',
     })
     expect(factsOf({ name: 'Guild bot', status: 'not-configured' }, NOW)).toEqual([])
+    expect(
+      factsOf(
+        {
+          name: 'MCP server',
+          status: 'up',
+          responseMs: 3,
+          details: { api: 'up', requests: 1200, limited: 2, busy: 0 },
+        },
+        NOW,
+      ).map((f) => [f.label, f.value]),
+    ).toEqual([
+      ['Elite BGS API', 'up'],
+      ['Requests since start', '1,200'],
+      ['Refused, over the rate limit', '2'],
+      ['Refused, too busy', '0'],
+      ['Answered in', '3 ms'],
+    ])
     // Not answering: no facts it didn't report
     expect(factsOf({ name: 'Tick listener', status: 'unreachable', responseMs: 2000 }, NOW)).toEqual([
       { label: 'No answer after', value: '2000 ms' },

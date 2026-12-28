@@ -162,6 +162,11 @@ const POWERED_BY = [
   { name: 'PostgreSQL', url: 'https://www.postgresql.org/', role: 'stores every record and its history' },
   { name: 'Redis', url: 'https://redis.io/', role: 'an optional cache for the API' },
   { name: 'Express', url: 'https://expressjs.com/', role: 'serves the API' },
+  {
+    name: 'Model Context Protocol',
+    url: 'https://modelcontextprotocol.io/',
+    role: 'the MCP server that gives AI assistants the API',
+  },
   { name: 'Discord', url: 'https://discord.com/developers', role: 'logging in' },
   { name: 'Vue.js', url: 'https://vuejs.org/', role: 'the website' },
   { name: 'Vuetify', url: 'https://vuetifyjs.com/', role: 'the website’s components' },

@@ -32,6 +32,6 @@ const env = loadConfig({
 export const config = Object.freeze({
   http: { host: env.HOST, port: env.PORT },
   log: { level: env.LOG_LEVEL },
-  // The dev servers' fixed ports (npm run start:dev): backend 3011, Vite 3012
-  targets: { backend: 'http://127.0.0.1:3011', frontend: 'http://127.0.0.1:3012' },
+  // The dev servers' fixed ports (npm run start:dev): backend 3011, Vite 3012, MCP server 3016
+  targets: { backend: 'http://127.0.0.1:3011', frontend: 'http://127.0.0.1:3012', mcp: 'http://127.0.0.1:3016' },
 })
