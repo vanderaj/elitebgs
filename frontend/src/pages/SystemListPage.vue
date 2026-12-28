@@ -50,9 +50,9 @@ const HEADERS = [
   { title: FIELDS.state.label, field: FIELDS.state, key: 'state', sortable: false },
 ]
 
-async function search({ page, text, signal }: SearchRequest) {
+async function search({ page, limit, text, signal }: SearchRequest) {
   const { data } = await api.GET('/ebgs/v6/systems', {
-    params: { query: { page, ...nameSearch(text), minimal: true } },
+    params: { query: { page, limit, ...nameSearch(text), minimal: true } },
     signal,
   })
   return data ? { docs: docsOf<System>(data), total: data.total } : null

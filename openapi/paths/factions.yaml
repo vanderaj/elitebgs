@@ -4,7 +4,7 @@ get:
   operationId: listFactions
   summary: Find factions
   description: >-
-    Returns minor factions that match every filter given, 10 per page, sorted by
+    Returns minor factions that match every filter given, 10 per page unless `limit` says otherwise, sorted by
     nothing in particular. At least one filter is required. Name filters ignore
     case. The state and influence filters must all hold in the same system. Add
     `timeMin`, `timeMax` or `count` to get each faction's history.
@@ -78,6 +78,7 @@ get:
     - $ref: ../components/parameters/carryForward.yaml
     - $ref: ../components/parameters/count.yaml
     - $ref: ../components/parameters/page.yaml
+    - $ref: ../components/parameters/limit.yaml
   responses:
     '200':
       headers:

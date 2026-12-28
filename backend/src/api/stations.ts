@@ -19,9 +19,22 @@
 import { BadRequestError } from '@elitebgs/service'
 
 import type { ApiPage } from '../data/pg.ts'
-import { findStationsPage } from '../data/stations.ts'
+import { findStationsPage, STATION_SORTS, type StationSort } from '../data/stations.ts'
 
-import { type ApiQuery, beginsWith, hasFilter, historyWindow, lowerList, optionalList, pageOf } from './query.ts'
+import {
+  type ApiQuery,
+  beginsWith,
+  hasFilter,
+  historyWindow,
+  lowerList,
+  optionalList,
+  pageLimit,
+  pageOf,
+} from './query.ts'
+
+function isStationSort(value: string | undefined): value is StationSort {
+  return (STATION_SORTS as readonly (string | undefined)[]).includes(value)
+}
 
 /** The stations matching `q`; throws BadRequestError for a query the API refuses. */
 export async function listStations(q: ApiQuery): Promise<ApiPage> {
@@ -43,5 +56,13 @@ export async function listStations(q: ApiQuery): Promise<ApiPage> {
   if (!hasFilter(filter)) {
     throw new BadRequestError('Add at least 1 query parameter to limit traffic')
   }
-  return findStationsPage(filter, { history: historyWindow(q), page: pageOf(q) })
+  const history = historyWindow(q)
+  // The validator has checked sort and order against their lists
+  const sort = isStationSort(q.sort) ? { by: q.sort, descending: q.order === 'desc' } : undefined
+  return findStationsPage(filter, {
+    history,
+    page: pageOf(q),
+    limit: pageLimit(q, { heavy: history !== null }),
+    sort,
+  })
 }

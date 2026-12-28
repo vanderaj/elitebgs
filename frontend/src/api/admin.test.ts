@@ -26,9 +26,13 @@ describe('admin users API', () => {
     const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json({ docs: [], total: 0 })))
     await fetchUsers({ page: 2, beginsWith: '' }, fetchFn)
     await fetchUsers({ page: 1, beginsWith: 'cmdr' }, fetchFn)
+    await fetchUsers({ page: 1, limit: 10, beginsWith: '' }, fetchFn)
+    await fetchUsers({ page: 3, limit: 25, beginsWith: '' }, fetchFn)
     expect(fetchFn.mock.calls.map(([url]) => url)).toEqual([
       '/frontend/users?page=2',
       '/frontend/users?page=1&beginsWith=cmdr',
+      '/frontend/users?page=1',
+      '/frontend/users?page=3&limit=25',
     ])
   })
 

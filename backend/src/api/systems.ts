@@ -23,7 +23,16 @@ import type { ApiPage } from '../data/pg.ts'
 import { type SystemFilter, findSystemsPage } from '../data/systems.ts'
 import { checkHistoryLimit } from '../modules/utilities/history_limit.ts'
 
-import { type ApiQuery, beginsWith, hasFilter, historyWindow, lowerList, optionalList, pageOf } from './query.ts'
+import {
+  type ApiQuery,
+  beginsWith,
+  hasFilter,
+  historyWindow,
+  lowerList,
+  optionalList,
+  pageLimit,
+  pageOf,
+} from './query.ts'
 
 /** The reference-system filter, after checking the distances asked for. */
 function referenceOf(q: ApiQuery): SystemFilter['reference'] {
@@ -87,13 +96,16 @@ export async function listSystems(q: ApiQuery): Promise<ApiPage> {
   }
   // Only with a faction filter: it narrows which factions count, it isn't a filter itself
   filter.factionControl = q.factionControl === 'true'
+  const factionDetails = q.factionDetails === 'true'
+  const limit = pageLimit(q, { heavy: history !== null || factionDetails })
   return checkHistoryLimit(
     await findSystemsPage(filter, {
       history,
       factionHistory: q.factionHistory === 'true',
-      factionDetails: q.factionDetails === 'true',
+      factionDetails,
       minimal,
       page: pageOf(q),
+      limit,
     }),
     ['history', 'faction_history'],
   )

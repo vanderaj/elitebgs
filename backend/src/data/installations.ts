@@ -77,7 +77,7 @@ function filtered(filter: InstallationFilter) {
 /** One page of installations, by system and name. */
 export async function findInstallationsPage(
   filter: InstallationFilter,
-  { page: requestedPage }: { page: number | string },
+  { page: requestedPage, limit = PAGE_SIZE }: { page: number | string; limit?: number },
 ): Promise<ApiPage> {
   const page = pageNumber(requestedPage)
   const counted = await filtered(filter)
@@ -102,8 +102,8 @@ export async function findInstallationsPage(
     .orderBy('s.name_lower')
     .orderBy('i.name_lower')
     .orderBy('i._id')
-    .limit(PAGE_SIZE)
-    .offset((page - 1) * PAGE_SIZE)
+    .limit(limit)
+    .offset((page - 1) * limit)
     .execute()
   const docs = rows.map((row) => ({
     ...toDoc(row, {
@@ -116,5 +116,5 @@ export async function findInstallationsPage(
     }),
     identified: row.seen_in.includes('signal'),
   }))
-  return pageOf(docs, Number(counted?.total ?? 0), page)
+  return pageOf(docs, Number(counted?.total ?? 0), page, limit)
 }

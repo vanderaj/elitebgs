@@ -33,12 +33,18 @@ type Fetch = typeof fetch
 /** A page of users whose names begin with `beginsWith` ('' for everyone) */
 export interface UserQuery {
   page: number
+  /** users per page: 10 (the server's default, left out of the URL), 25 or 50 */
+  limit?: number
   beginsWith: string
   signal?: AbortSignal
 }
 
-export async function fetchUsers({ page, beginsWith, signal }: UserQuery, fetchFn: Fetch = fetch): Promise<UserPage> {
+export async function fetchUsers(
+  { page, limit, beginsWith, signal }: UserQuery,
+  fetchFn: Fetch = fetch,
+): Promise<UserPage> {
   const query = new URLSearchParams({ page: String(page) })
+  if (limit !== undefined && limit !== 10) query.set('limit', String(limit))
   if (beginsWith) query.set('beginsWith', beginsWith)
   const response = await fetchFn(sitePath(`/frontend/users?${query}`), { signal: signal ?? null })
   if (!response.ok) throw new Error(`users: ${response.status}`)

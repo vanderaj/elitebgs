@@ -427,12 +427,15 @@ describe('admin user', () => {
 
   it('rejects a malformed user list query', async () => {
     const { cookie } = await loginAs(ctx.db, { access: 'ADMIN' })
-    for (const query of ['id=nope', 'beginsWith=a&beginsWith=b', 'page=0', 'page=x']) {
+    for (const query of ['id=nope', 'beginsWith=a&beginsWith=b', 'page=0', 'page=x', 'limit=20', 'limit=10&limit=25']) {
       const res = await request(ctx.app).get(`/frontend/users?${query}`).set('Cookie', cookie)
       expect(res.status, query).toBe(400)
     }
     const found = await request(ctx.app).get('/frontend/users?beginsWith=test&page=1').set('Cookie', cookie)
     expect(found.status).toBe(200)
+    const larger = await request(ctx.app).get('/frontend/users?limit=25').set('Cookie', cookie)
+    expect(larger.status).toBe(200)
+    expect(larger.body.limit).toBe(25)
   })
 
   it('sees every service’s health, with the backend’s own and how many are signed in', async () => {

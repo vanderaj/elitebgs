@@ -35,17 +35,21 @@
           :items="stationRows"
           :items-length="stations.total.value"
           :page="stations.page.value"
-          :items-per-page="10"
-          :items-per-page-options="[10]"
+          :items-per-page="stations.limit.value"
+          :items-per-page-options="pageSizeOptions(stations.total.value)"
+          :sort-by="stations.sortBy.value"
+          must-sort
           :loading="stations.loading.value"
           density="comfortable"
           item-value="id"
           :aria-label="`${name}: stations`"
           @update:page="(next: number) => (stations.page.value = next)"
+          @update:items-per-page="(size: number) => (stations.limit.value = toPageSize(size))"
+          @update:sort-by="(sortBy: SortItem[]) => (stations.sortBy.value = sortBy)"
         >
           <template #loading><loading-outline shape="table" /></template>
-          <template v-for="h in STATION_HEADERS" :key="h.key" #[`header.${h.key}`]>
-            <column-header :field="h.field" />
+          <template v-for="h in STATION_HEADERS" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
+            <column-header :field="h.field" :sort-icon="column.sortable ? getSortIcon(column) : undefined" />
           </template>
           <template #[`item.name`]="{ item }">
             <copy-name :name="item.name"
@@ -80,13 +84,14 @@
           :items="installationRows"
           :items-length="installations.total.value"
           :page="installations.page.value"
-          :items-per-page="10"
-          :items-per-page-options="[10]"
+          :items-per-page="installations.limit.value"
+          :items-per-page-options="pageSizeOptions(installations.total.value)"
           :loading="installations.loading.value"
           density="comfortable"
           item-value="id"
           :aria-label="`${name}: installations`"
           @update:page="(next: number) => (installations.page.value = next)"
+          @update:items-per-page="(size: number) => (installations.limit.value = toPageSize(size))"
         >
           <template #loading><loading-outline shape="table" /></template>
           <template v-for="h in INSTALLATION_HEADERS" :key="h.key" #[`header.${h.key}`]>
@@ -120,18 +125,19 @@ import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import CopyName from '@/components/bgs/CopyName.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
-import { usePagedList } from '@/composables/usePagedList'
+import { pageSizeOptions, type SortItem, toPageSize, usePagedList } from '@/composables/usePagedList'
 import { FIELDS } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'
 import { formatCount, formatDistance } from '@/utils/bgs'
 
 const { systemId, name } = defineProps<{ systemId: string; name: string }>()
 
+// Sorted by the server: each key is one of the API's `sort` values
 const STATION_HEADERS = [
-  { title: FIELDS.station.label, field: FIELDS.station, key: 'name', sortable: false },
-  { title: FIELDS.stationType.label, field: FIELDS.stationType, key: 'type', sortable: false },
-  { title: FIELDS.controllingFaction.label, field: FIELDS.controllingFaction, key: 'owner', sortable: false },
-  { title: FIELDS.distance.label, field: FIELDS.distance, key: 'distance', sortable: false },
+  { title: FIELDS.station.label, field: FIELDS.station, key: 'name', sortable: true },
+  { title: FIELDS.stationType.label, field: FIELDS.stationType, key: 'type', sortable: true },
+  { title: FIELDS.stationOwner.label, field: FIELDS.stationOwner, key: 'owner', sortable: true },
+  { title: FIELDS.distance.label, field: FIELDS.distance, key: 'distance', sortable: true },
 ]
 const INSTALLATION_HEADERS = [
   { title: FIELDS.installation.label, field: FIELDS.installation, key: 'name', sortable: false },
@@ -142,15 +148,29 @@ const INSTALLATION_HEADERS = [
 
 const names = useGameNamesStore()
 
+// Before the lists: their first load runs as they are set up
+const STATION_SORTS = ['name', 'type', 'owner', 'distance'] as const
+
+/** The API's sort parameters for the table's order (by type when there is none). */
+function stationSort(sortBy: SortItem[]): { sort: (typeof STATION_SORTS)[number]; order: 'asc' | 'desc' } {
+  const [first] = sortBy
+  const sort = STATION_SORTS.find((key) => key === first?.key) ?? 'type'
+  return { sort, order: first?.order === 'desc' ? 'desc' : 'asc' }
+}
+
+// Orbital stations first, then planetary ports, then settlements, each by name
 const stations = usePagedList<Station>(
   () => systemId,
-  async (id, page, signal) =>
-    (await api.GET('/ebgs/v6/stations', { params: { query: { systemId: [id], page } }, signal })).data,
+  async (id, { page, limit, sortBy }, signal) => {
+    const query = { systemId: [id], page, limit, ...stationSort(sortBy) }
+    return (await api.GET('/ebgs/v6/stations', { params: { query }, signal })).data
+  },
+  { sortBy: [{ key: 'type', order: 'asc' }] },
 )
 const installations = usePagedList<Installation>(
   () => systemId,
-  async (id, page, signal) =>
-    (await api.GET('/ebgs/v6/installations', { params: { query: { systemId: [id], page } }, signal })).data,
+  async (id, { page, limit }, signal) =>
+    (await api.GET('/ebgs/v6/installations', { params: { query: { systemId: [id], page, limit } }, signal })).data,
 )
 
 const stationRows = computed(() =>
@@ -178,7 +198,7 @@ function countStatus(list: typeof stations | typeof installations, noun: [string
   if (list.loading.value && !list.total.value) return `Loading the ${noun[1]}…`
   if (list.failed.value) return `Could not load the ${noun[1]}. Try again later.`
   if (!list.total.value) return none
-  const first = (list.page.value - 1) * 10 + 1
+  const first = (list.page.value - 1) * list.limit.value + 1
   const last = first + list.items.value.length - 1
   const kind = list.total.value === 1 ? noun[0] : noun[1]
   return `${formatCount(list.total.value)} ${kind} that Elite BGS has seen: ${first} to ${last}.`

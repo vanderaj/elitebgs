@@ -64,7 +64,7 @@
       "get": {
         "operationId": "listFactions",
         "summary": "Find factions",
-        "description": "Returns minor factions that match every filter given, 10 per page, sorted by nothing in particular. At least one filter is required. Name filters ignore case. The state and influence filters must all hold in the same system. Add `timeMin`, `timeMax` or `count` to get each faction's history.",
+        "description": "Returns minor factions that match every filter given, 10 per page unless `limit` says otherwise, sorted by nothing in particular. At least one filter is required. Name filters ignore case. The state and influence filters must all hold in the same system. Add `timeMin`, `timeMax` or `count` to get each faction's history.",
         "tags": [
           "Factions"
         ],
@@ -241,6 +241,9 @@
           },
           {
             "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
           }
         ],
         "responses": {
@@ -275,7 +278,7 @@
       "get": {
         "operationId": "listSystems",
         "summary": "Find systems",
-        "description": "Returns star systems that match every filter given, 10 per page. At least one filter is required. Name filters ignore case. Economy, government and security filters take the FDev symbol (see `/ingameids/all`). With `referenceSystem` or `referenceSystemId`, results are sorted by distance from it. Add `timeMin`, `timeMax` or `count` to get each system's history.",
+        "description": "Returns star systems that match every filter given, 10 per page unless `limit` says otherwise. At least one filter is required. Name filters ignore case. Economy, government and security filters take the FDev symbol (see `/ingameids/all`). With `referenceSystem` or `referenceSystemId`, results are sorted by distance from it. Add `timeMin`, `timeMax` or `count` to get each system's history.",
         "tags": [
           "Systems"
         ],
@@ -598,6 +601,9 @@
           },
           {
             "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
           }
         ],
         "responses": {
@@ -632,7 +638,7 @@
       "get": {
         "operationId": "listStations",
         "summary": "Find stations",
-        "description": "Returns stations and settlements that match every filter given, 10 per page. At least one filter is required. Name filters ignore case. Add `timeMin`, `timeMax` or `count` to get each station's history.",
+        "description": "Returns stations and settlements that match every filter given, 10 per page unless `limit` says otherwise. At least one filter is required. Name filters ignore case. Add `timeMin`, `timeMax` or `count` to get each station's history. Without `sort`, stations come in record order.",
         "tags": [
           "Stations"
         ],
@@ -795,6 +801,36 @@
           },
           {
             "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "The order of the results. `type` puts orbital stations first, then planetary ports, then settlements, then stations whose type isn't known yet. `owner` is the controlling faction's name, and `distance` the distance from the system's arrival star. Stations with the same value come by name; missing owners and distances come last.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "name",
+                "type",
+                "owner",
+                "distance"
+              ]
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "The direction of `sort`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "asc"
+            }
           }
         ],
         "responses": {
@@ -829,7 +865,7 @@
       "get": {
         "operationId": "listInstallations",
         "summary": "Find installations",
-        "description": "Returns installations that match every filter given, 10 per page, sorted by system and name. At least one filter is required. Name filters ignore case. Installations are learned from signal scans and conflict stakes reported to EDDN, so a system's list fills in as players visit; one with the name of a known station in its system is left out.",
+        "description": "Returns installations that match every filter given, 10 per page unless `limit` says otherwise, sorted by system and name. At least one filter is required. Name filters ignore case. Installations are learned from signal scans and conflict stakes reported to EDDN, so a system's list fills in as players visit; one with the name of a known station in its system is left out.",
         "tags": [
           "Installations"
         ],
@@ -902,6 +938,9 @@
           },
           {
             "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
           }
         ],
         "responses": {
@@ -2272,8 +2311,12 @@
           },
           "limit": {
             "type": "integer",
-            "const": 10,
-            "description": "Results per page."
+            "enum": [
+              10,
+              25,
+              50
+            ],
+            "description": "Results per page: 10, or the `limit` asked for."
           },
           "page": {
             "type": "integer",
@@ -3347,11 +3390,25 @@
       "page": {
         "name": "page",
         "in": "query",
-        "description": "Page number, from 1. Each page holds 10 results.",
+        "description": "Page number, from 1. Each page holds 10 results, or as many as `limit` says.",
         "schema": {
           "type": "integer",
           "minimum": 1,
           "default": 1
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`.",
+        "schema": {
+          "type": "integer",
+          "enum": [
+            10,
+            25,
+            50
+          ],
+          "default": 10
         }
       },
       "chartTheme": {

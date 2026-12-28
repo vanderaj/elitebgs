@@ -48,8 +48,17 @@ export interface ApiPage {
  */
 export type HistoryWindow = { count: number } | { from: Date; to: Date; carryForward?: boolean }
 
-/** Results per page, on every list endpoint. */
+/** Results per page on every list endpoint, unless the request asks for another of PAGE_SIZES. */
 export const PAGE_SIZE = 10
+
+/** The page sizes a request may ask for (`limit`). */
+export const PAGE_SIZES = [10, 25, 50] as const
+
+/** The page size asked for, PAGE_SIZE when absent or not one of PAGE_SIZES. */
+export function pageSize(limit: number | string | undefined): number {
+  const n = typeof limit === 'number' ? limit : Number(limit)
+  return (PAGE_SIZES as readonly number[]).includes(n) ? n : PAGE_SIZE
+}
 
 /** Stop a history query one entry past the API's limit: enough to know it was exceeded. */
 export const HISTORY_CAP = MAX_HISTORY + 1
@@ -60,16 +69,16 @@ export function pageNumber(page: number | string): number {
   return Number.isInteger(n) && n >= 1 ? n : 1
 }
 
-/** The envelope for one page of `total` results. */
-export function pageOf(docs: ApiDoc[], total: number, page: number): ApiPage {
-  const pages = Math.ceil(total / PAGE_SIZE) || 1
+/** The envelope for one page of `total` results, `limit` to a page. */
+export function pageOf(docs: ApiDoc[], total: number, page: number, limit = PAGE_SIZE): ApiPage {
+  const pages = Math.ceil(total / limit) || 1
   return {
     docs,
     total,
-    limit: PAGE_SIZE,
+    limit,
     page,
     pages,
-    pagingCounter: (page - 1) * PAGE_SIZE + 1,
+    pagingCounter: (page - 1) * limit + 1,
     hasPrevPage: page > 1,
     hasNextPage: page < pages,
     prevPage: page > 1 ? page - 1 : null,

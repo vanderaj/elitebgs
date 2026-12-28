@@ -66,11 +66,14 @@ const HEADERS = [
   { title: FIELDS.state.label, field: FIELDS.state, key: 'state', sortable: false },
 ]
 
-async function search({ page, text, filters, signal }: SearchRequest) {
+async function search({ page, limit, text, filters, signal }: SearchRequest) {
   // The API needs a filter: with only a faction, every station it owns
   const name = text || !filters.faction ? nameSearch(text) : {}
   const faction = filters.faction ? { faction: [filters.faction] } : {}
-  const { data } = await api.GET('/ebgs/v6/stations', { params: { query: { page, ...name, ...faction } }, signal })
+  const { data } = await api.GET('/ebgs/v6/stations', {
+    params: { query: { page, limit, ...name, ...faction } },
+    signal,
+  })
   return data ? { docs: docsOf<Station>(data), total: data.total } : null
 }
 

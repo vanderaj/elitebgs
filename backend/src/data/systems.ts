@@ -99,6 +99,8 @@ export interface SystemPageOptions {
   /** without factions and conflicts */
   minimal: boolean
   page: number | string
+  /** results per page (PAGE_SIZE when absent) */
+  limit?: number
 }
 
 const POWERPLAY_COLUMNS = [
@@ -499,7 +501,7 @@ async function assetCounts(systemIds: SystemRow['_id'][]): Promise<Map<string, n
 /** One page of systems, with their history and faction details when asked for. */
 export async function findSystemsPage(
   filter: SystemFilter,
-  { history, factionHistory, factionDetails, minimal, page: requestedPage }: SystemPageOptions,
+  { history, factionHistory, factionDetails, minimal, page: requestedPage, limit = PAGE_SIZE }: SystemPageOptions,
 ): Promise<ApiPage> {
   const page = pageNumber(requestedPage)
   const { query, distance } = systemsQuery(filter)
@@ -511,8 +513,8 @@ export async function findSystemsPage(
     ? pageQuery.select(distance.as('distanceFromReferenceSystem')).orderBy(distance).orderBy('s._id')
     : pageQuery.orderBy('s._id')
   const systems = (await pageQuery
-    .limit(PAGE_SIZE)
-    .offset((page - 1) * PAGE_SIZE)
+    .limit(limit)
+    .offset((page - 1) * limit)
     .execute()) as (SystemRow & { distanceFromReferenceSystem?: number })[]
   const ids = systems.map((system) => system._id)
 
@@ -540,7 +542,7 @@ export async function findSystemsPage(
     if (factionHistories) doc.faction_history = factionHistories.get(system._id) ?? []
     return doc
   })
-  return pageOf(docs, total, page)
+  return pageOf(docs, total, page, limit)
 }
 
 /** A system's id and name, or null when there is none with that id. */

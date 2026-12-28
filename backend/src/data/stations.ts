@@ -116,10 +116,42 @@ async function stationHistory(stationIds: StationId[], history: HistoryWindow): 
   )
 }
 
+/** The orders a page of stations can come in (`sort`); without one, by record id. */
+export const STATION_SORTS = ['name', 'type', 'owner', 'distance'] as const
+export type StationSort = (typeof STATION_SORTS)[number]
+
+/** Station types by where they are: orbital, then planetary, then settlements. */
+const ORBITAL = ['coriolis', 'orbis', 'ocellus', 'outpost', 'dodec', 'asteroidbase', 'bernal', 'megaship']
+const PLANETARY = ['crateroutpost', 'craterport', 'surfacestation']
+const SETTLEMENT = ['onfootsettlement']
+
+/** 1 orbital, 2 planetary, 3 settlement, 4 a type not known yet (or none). */
+function typeGroup(eb: ExpressionBuilder<Database, 'stations'>) {
+  return eb
+    .case()
+    .when('type', 'in', ORBITAL)
+    .then(1)
+    .when('type', 'in', PLANETARY)
+    .then(2)
+    .when('type', 'in', SETTLEMENT)
+    .then(3)
+    .else(4)
+    .end()
+}
+
+export interface StationPageOptions {
+  history: HistoryWindow | null
+  page: number | string
+  /** results per page (PAGE_SIZE when absent) */
+  limit?: number
+  /** the order; by name within it, then record id. Missing values come last either way. */
+  sort?: { by: StationSort; descending: boolean } | undefined
+}
+
 /** One page of stations, with their history when asked for. */
 export async function findStationsPage(
   filter: StationFilter,
-  { history, page: requestedPage }: { history: HistoryWindow | null; page: number | string },
+  { history, page: requestedPage, limit = PAGE_SIZE, sort }: StationPageOptions,
 ): Promise<ApiPage> {
   const page = pageNumber(requestedPage)
   const where = conditions(filter)
@@ -128,13 +160,21 @@ export async function findStationsPage(
     .select((eb) => eb.fn.countAll<string>().as('total'))
     .where(where)
     .executeTakeFirst()
-  const stations = await db
-    .selectFrom('stations')
-    .selectAll()
-    .where(where)
+  let query = db.selectFrom('stations').selectAll().where(where)
+  if (sort) {
+    const direction = sort.descending ? 'desc' : 'asc'
+    if (sort.by === 'type') query = query.orderBy(typeGroup, direction)
+    else if (sort.by === 'owner')
+      query = query.orderBy('controlling_minor_faction', (o) => (sort.descending ? o.desc() : o.asc()).nullsLast())
+    else if (sort.by === 'distance')
+      query = query.orderBy('distance_from_star', (o) => (sort.descending ? o.desc() : o.asc()).nullsLast())
+    // Name breaks ties in every order, in the direction asked for when it is the order
+    query = query.orderBy('name_lower', sort.by === 'name' ? direction : 'asc')
+  }
+  const stations = await query
     .orderBy('_id')
-    .limit(PAGE_SIZE)
-    .offset((page - 1) * PAGE_SIZE)
+    .limit(limit)
+    .offset((page - 1) * limit)
     .execute()
   const histories =
     history && stations.length > 0
@@ -148,5 +188,5 @@ export async function findStationsPage(
     if (histories) doc.history = histories.get(station._id) ?? []
     return doc
   })
-  return pageOf(docs, Number(counted?.total ?? 0), page)
+  return pageOf(docs, Number(counted?.total ?? 0), page, limit)
 }

@@ -6,7 +6,7 @@ required: [docs, total, limit, page, pages, pagingCounter, hasPrevPage, hasNextP
 properties:
   docs: { type: array }
   total: { type: integer, minimum: 0, description: Total number of matching records. }
-  limit: { type: integer, const: 10, description: Results per page. }
+  limit: { type: integer, enum: [10, 25, 50], description: 'Results per page: 10, or the `limit` asked for.' }
   page: { type: integer, minimum: 1 }
   pages: { type: integer, minimum: 0, description: Total number of pages. }
   pagingCounter: { type: integer, minimum: 1, description: 'Position of the first result on this page among all results, counting from 1.' }

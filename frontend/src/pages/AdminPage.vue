@@ -53,12 +53,13 @@
         :items="users"
         :items-length="total"
         :page="page"
-        :items-per-page="10"
-        :items-per-page-options="[10]"
+        :items-per-page="limit"
+        :items-per-page-options="pageSizeOptions(total)"
         :loading="loading"
         :no-data-text="loading ? 'Loading…' : 'No users'"
         item-value="_id"
         @update:page="setPage"
+        @update:items-per-page="setLimit"
       >
         <template #loading><loading-outline shape="table" /></template>
         <template v-for="h in FIELD_HEADERS" :key="h.key" #[`header.${h.key}`]="{ column, getSortIcon }">
@@ -126,6 +127,7 @@ import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import { useDebounce } from '@/composables/useDebounce'
 import { useLatestRequest } from '@/composables/useLatestRequest'
+import { PAGE_SIZES, type PageSize, pageSizeOptions, toPageSize } from '@/composables/usePagedList'
 import { ACCESS_NAMES, FIELDS } from '@/fields'
 import { useAuthStore } from '@/stores/auth'
 import { countOf, formatCount } from '@/utils/bgs'
@@ -166,6 +168,7 @@ function isSelf(user: AdminUser) {
 const text = ref('')
 const query = ref('')
 const page = ref(1)
+const limit = ref<PageSize>(PAGE_SIZES[0])
 const users = shallowRef<AdminUser[]>([])
 const total = ref(0)
 const loading = ref(false)
@@ -180,7 +183,7 @@ async function load() {
   const signal = requests.start()
   loading.value = true
   try {
-    const result = await fetchUsers({ page: page.value, beginsWith: query.value, signal })
+    const result = await fetchUsers({ page: page.value, limit: limit.value, beginsWith: query.value, signal })
     if (signal.aborted) return
     users.value = result.docs
     total.value = result.total
@@ -205,6 +208,15 @@ watch(() => auth.isAdmin, load, { immediate: true })
 
 function setPage(value: number) {
   page.value = value
+  void load()
+}
+
+// Another page size starts again at the first page
+function setLimit(value: number) {
+  const size = toPageSize(value)
+  if (size === limit.value) return
+  limit.value = size
+  page.value = 1
   void load()
 }
 

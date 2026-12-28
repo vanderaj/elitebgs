@@ -66,9 +66,14 @@ export const FIELDS = {
   ),
   population: field('Population', 'How many people live in the system.'),
   state: field('State', "The controlling faction's main state in the system.", { guide: 'states' }),
-  controllingFaction: field('Controlling faction', 'The faction that controls the system or station.', {
+  controllingFaction: field('Controlling faction', 'The faction that controls the system.', {
     guide: 'controlling-faction',
   }),
+  stationOwner: field(
+    'Station owner',
+    'The faction that controls the station or settlement. A faction can only go into conflict over the assets it owns.',
+    { guide: 'controlling-faction' },
+  ),
   powerplay: field(
     'PowerPlay',
     'The power that controls the system and how firmly (Exploited, Fortified or Stronghold), or Unoccupied for a system powers can acquire. Changes weekly.',
@@ -252,6 +257,7 @@ const ICONS: Partial<Record<keyof typeof FIELDS, string>> = {
   population: mdiAccountGroupOutline,
   state: mdiPulse,
   controllingFaction: mdiCrownOutline,
+  stationOwner: mdiCrownOutline,
   powerplay: mdiChessQueen,
   systemsPresent: mdiEarth,
   systemsControlled: mdiCrownOutline,

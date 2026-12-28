@@ -97,6 +97,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - `/installations` lists the installations in a system or owned by a faction, and conflict sides carry an `installation_id` when the stake is a known installation ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
 - A system's factions count the installations they are known to own among their `assets`, which decide whether a conflict can start ([#83](https://github.com/vanderaj/elitebgs/pull/83)).
 - `/factions`, `/systems` and chart images take `carryForward=true`, which starts a time window's history with the last entry recorded before it, so lines and tables begin at the window's start. API 6.1.0 ([#90](https://github.com/vanderaj/elitebgs/pull/90)).
+- `/factions`, `/systems`, `/stations` and `/installations` take `limit` (10, 25 or 50 results a page; above 10 not together with history or details), and `/stations` takes `sort` (name, type, owner or distance) and `order` ([#93](https://github.com/vanderaj/elitebgs/pull/93)).
 
 ### Website (frontend)
 
@@ -148,6 +149,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - The home page's summary of the last tick lists influence moves from the biggest fall to the biggest rise, with a button to reverse the order, and warns when a squadron faction (primary, supported or enemy) is under 5% influence, has a Retreat pending or is in Retreat, saying how many days the Retreat has lasted, and when an enemy faction is over 65% influence (an editable catalogue threshold), has an Expansion pending or is expanding. Four or more of a faction's systems with the same warning share one line, except Retreats under way and systems over 65%. New pending states sit on the same line as the faction and system again ([#88](https://github.com/vanderaj/elitebgs/pull/88)).
 - The Squadron page leaves out the systems hidden on a monitored faction's page, with the same Show them / Hide them button and system chooser. A hidden system that needs action now is still mentioned in the faction's summary ([#88](https://github.com/vanderaj/elitebgs/pull/88)).
 - The API page explains how to add the MCP server to an AI assistant, lists its tools and gives example questions; the Guide links to it ([#91](https://github.com/vanderaj/elitebgs/pull/91)).
+- Tables paged by the server (searches, a system's stations and installations, a faction's stations, the admin users list) offer 25 and 50 rows a page as well as 10 when there is more than one page; a search keeps the choice in its address. A system's stations come orbital first, then planetary ports, then settlements, each by name; the table sorts by station, type, owner or distance either way, and its owner column, like the station page, says Station owner ([#93](https://github.com/vanderaj/elitebgs/pull/93)).
 - Removed: the donation page, BGSBot pages, EDDB links and the old Vue 2 site ([#3](https://github.com/vanderaj/elitebgs/pull/3), [#10](https://github.com/vanderaj/elitebgs/pull/10), [#17](https://github.com/vanderaj/elitebgs/pull/17)).
 
 ### backend

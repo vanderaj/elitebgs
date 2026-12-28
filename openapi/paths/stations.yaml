@@ -5,8 +5,9 @@ get:
   summary: Find stations
   description: >-
     Returns stations and settlements that match every filter given, 10 per
-    page. At least one filter is required. Name filters ignore case. Add
-    `timeMin`, `timeMax` or `count` to get each station's history.
+    page unless `limit` says otherwise. At least one filter is required.
+    Name filters ignore case. Add `timeMin`, `timeMax` or `count` to get
+    each station's history. Without `sort`, stations come in record order.
   tags: [Stations]
   parameters:
     - $ref: ../components/parameters/id.yaml
@@ -75,14 +76,28 @@ get:
     - $ref: ../components/parameters/timeMax.yaml
     - $ref: ../components/parameters/count.yaml
     - $ref: ../components/parameters/page.yaml
+    - $ref: ../components/parameters/limit.yaml
+    - name: sort
+      in: query
+      description: >-
+        The order of the results. `type` puts orbital stations first, then
+        planetary ports, then settlements, then stations whose type isn't
+        known yet. `owner` is the controlling faction's name, and `distance`
+        the distance from the system's arrival star. Stations with the same
+        value come by name; missing owners and distances come last.
+      schema: { type: string, enum: [name, type, owner, distance] }
+    - name: order
+      in: query
+      description: The direction of `sort`.
+      schema: { type: string, enum: [asc, desc], default: asc }
   responses:
-    "200":
+    '200':
       headers:
         API-Version: { $ref: ../components/headers/API-Version.yaml }
       description: A page of stations.
       content:
         application/json:
           schema: { $ref: ../components/schemas/StationPage.yaml }
-    "400": { $ref: ../components/responses/BadRequest.yaml }
-    "429": { $ref: ../components/responses/TooManyRequests.yaml }
-    "500": { $ref: ../components/responses/ServerError.yaml }
+    '400': { $ref: ../components/responses/BadRequest.yaml }
+    '429': { $ref: ../components/responses/TooManyRequests.yaml }
+    '500': { $ref: ../components/responses/ServerError.yaml }

@@ -25,6 +25,8 @@ The full version is `info.version` in the [OpenAPI document](dist/openapi.json),
 
 ### Additions
 
+- `/factions`, `/systems`, `/stations` and `/installations` take `limit` (10, 25 or 50; default 10) for the number of results per page. A page larger than 10 can't be combined with history (`timeMin`, `timeMax`, `count`), `systemDetails` or `factionDetails`, and gets `400`.
+- `/stations` takes `sort` (`name`, `type`, `owner` or `distance`) and `order` (`asc` or `desc`). `type` puts orbital stations first, then planetary ports, then settlements; stations with the same value come by name, and missing owners and distances come last.
 - `/factions`, `/systems` and the faction and system chart images take `carryForward=true`: with a time window, each history list starts with the last entry recorded before it, one per faction in each system (and one for the system itself), so the value at the window's start is known even when nothing changed early in it. A carried entry keeps its own `updated_at`, before `timeMin`. It has no effect with `count`.
 - `/installations` (`id`, `name`, `system`, `systemId`, `faction`, `factionId`) lists installations: orbital assets you can't dock at, which factions fight wars and elections over like stations. Elite BGS learns them from signal scans and conflict stakes reported to EDDN. Each says whether a signal scan has confirmed it (`identified`), and its owner when a conflict has named one.
 - A conflict side (`conflicts` on systems, and each faction's `conflicts` in a system) carries `installation_id` when its stake is a known installation rather than a station.
