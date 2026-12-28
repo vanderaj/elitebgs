@@ -34,6 +34,7 @@ export type ExpansionTargets = Schemas['ExpansionTargets']
 export type BoomAcquisitions = Schemas['BoomAcquisitions']
 export type BoomReinforcements = Schemas['BoomReinforcements']
 export type Power = Schemas['Power']
+export type Health = Schemas['Health']
 
 // An operation's query parameters; tools may leave any of them undefined, and those are dropped
 type Query<TOperation extends keyof operations> = {
@@ -123,6 +124,9 @@ export function createApi({ baseUrl, clientIp, timeoutMs = 15_000, fetch = globa
     },
     async listBoomReinforcements(query: { power: Power }) {
       return unwrap(await client.GET('/ebgs/v6/powerplay/boom-reinforcements', { params: { query } }))
+    },
+    async getHealth() {
+      return unwrap(await client.GET('/ebgs/v6/health'))
     },
     async getInGameIds() {
       return unwrap(await client.GET('/ingameids/all'))

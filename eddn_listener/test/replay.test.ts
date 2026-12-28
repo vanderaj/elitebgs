@@ -652,7 +652,14 @@ describe('installations', () => {
     db
       .selectFrom('installations as i')
       .innerJoin('systems as s', 's._id', 'i.system_id')
-      .select(['i.name', 'i.seen_in', 'i.controlling_minor_faction_id', 'i.first_seen', 'i.last_seen'])
+      .select([
+        'i.name',
+        'i.seen_in',
+        'i.controlling_minor_faction_id',
+        'i.controlling_minor_faction_source',
+        'i.first_seen',
+        'i.last_seen',
+      ])
       .where('s.system_address', '=', String(system.SystemAddress))
       .where('i.name_lower', '=', name.toLowerCase())
       .executeTakeFirst()
@@ -721,7 +728,33 @@ describe('installations', () => {
     expect(row?.seen_in).toEqual(['conflict', 'signal'])
     expect(row?.first_seen.toISOString()).toBe('2026-12-19T00:00:00.000Z')
     await sight('2026-12-21T00:00:00Z', other._id) // newer: the new owner
-    expect((await installation('Test Transmittal Hub'))?.controlling_minor_faction_id).toBe(other._id)
+    const newer = await installation('Test Transmittal Hub')
+    expect(newer?.controlling_minor_faction_id).toBe(other._id)
+    expect(newer?.controlling_minor_faction_source).toBe('conflict')
+
+    // A commander's report on the website (as the backend writes it): an older conflict leaves
+    // it, a newer one replaces it and says a conflict reported the owner again
+    await db
+      .updateTable('installations')
+      .set({
+        controlling_minor_faction_id: owner._id,
+        controlling_minor_faction_updated_at: '2026-12-22T00:00:00Z',
+        controlling_minor_faction_source: 'commander',
+      })
+      .where('name_lower', '=', 'test transmittal hub')
+      .execute()
+    await sight('2026-12-21T12:00:00Z', other._id)
+    const kept = await installation('Test Transmittal Hub')
+    expect([kept?.controlling_minor_faction_id, kept?.controlling_minor_faction_source]).toEqual([
+      owner._id,
+      'commander',
+    ])
+    await sight('2026-12-23T00:00:00Z', other._id)
+    const replaced = await installation('Test Transmittal Hub')
+    expect([replaced?.controlling_minor_faction_id, replaced?.controlling_minor_faction_source]).toEqual([
+      other._id,
+      'conflict',
+    ])
   })
 })
 

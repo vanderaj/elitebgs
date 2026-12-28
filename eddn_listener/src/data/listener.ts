@@ -26,7 +26,7 @@
 
 import { sql, type Insertable, type Updateable } from 'kysely'
 
-import type { FactionId, InstallationRow, StationId, SystemId } from '@elitebgs/db'
+import type { FactionId, InstallationRow, OwnerSource, StationId, SystemId } from '@elitebgs/db'
 
 import {
   getConfig,
@@ -613,7 +613,8 @@ export interface InstallationSighting {
 /**
  * Record a sighting: create the installation, or add to how it has been seen and widen the
  * first and last seen times. An owner replaces the stored one only when the message is newer
- * than the one that set it, so an old conflict never undoes a newer owner.
+ * than the one that set it, so an old conflict never undoes a newer owner, whether a conflict
+ * or a commander on the website reported that one.
  */
 async function sightInstallation(sighting: InstallationSighting): Promise<InstallationRow> {
   const owner = sighting.owner ?? null
@@ -625,6 +626,7 @@ async function sightInstallation(sighting: InstallationSighting): Promise<Instal
       system_id: sighting.systemId,
       controlling_minor_faction_id: owner,
       controlling_minor_faction_updated_at: owner ? sighting.time : null,
+      controlling_minor_faction_source: owner ? 'conflict' : null,
       seen_in: [sighting.seenIn],
       first_seen: sighting.time,
       last_seen: sighting.time,
@@ -640,6 +642,8 @@ async function sightInstallation(sighting: InstallationSighting): Promise<Instal
           last_seen: sql<Date>`greatest(installations.last_seen, ${eb.ref('excluded.last_seen')})`,
           controlling_minor_faction_id: sql<FactionId | null>`CASE WHEN ${newerOwner} THEN ${eb.ref('excluded.controlling_minor_faction_id')} ELSE installations.controlling_minor_faction_id END`,
           controlling_minor_faction_updated_at: sql<Date | null>`CASE WHEN ${newerOwner} THEN ${eb.ref('excluded.controlling_minor_faction_updated_at')} ELSE installations.controlling_minor_faction_updated_at END`,
+          // A newer conflict replaces a commander's report as well as an older conflict's
+          controlling_minor_faction_source: sql<OwnerSource | null>`CASE WHEN ${newerOwner} THEN 'conflict' ELSE installations.controlling_minor_faction_source END`,
         }
       }),
     )

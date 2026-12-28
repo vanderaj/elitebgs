@@ -149,6 +149,8 @@ export function installation(i: Installation) {
     name: i.name,
     system: i.system,
     controlling_faction: i.controlling_minor_faction_cased,
+    // conflict: a conflict's stake named it; commander: a commander set it on the website
+    owner_reported_by: i.controlling_minor_faction_source,
     identified: i.identified,
     last_seen: i.last_seen,
   }

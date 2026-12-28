@@ -14,6 +14,7 @@ The full version is `info.version` in the [OpenAPI document](dist/openapi.json),
 
 6.x has not been released, so this removal doesn't take a new major version.
 
+- The in-game name lists (`/ingameids/all`, `/ingameids/{entity}`) document the `500` any request can get on a server fault.
 - Faction history entries (`history` on factions, `faction_history` on systems) no longer carry `systems`, the list of every system the faction was in at the time. It made up 99% of the stored history, and made history for large factions too big to return: a 10-day window for The Dukes of Mikunn came to 1.5 GB and failed with a 500.
 - A history list longer than 10,000 entries gets `400` asking for a shorter time window, instead of failing.
 - A chart image whose data the list endpoints would refuse (more than 10,000 history entries, for example) gets the same `400`, as documented, instead of a `500`. Chart images also stop sharing one rate-limit quota between every client: each image counts once, against the client's own limit.
@@ -25,6 +26,8 @@ The full version is `info.version` in the [OpenAPI document](dist/openapi.json),
 
 ### Additions
 
+- `/health` says whether each service is up (`up`, `unhealthy`, `unreachable` or `not-configured`), with an overall `status`, and when the last EDDN message and tick arrived. The services are checked at most every 30 seconds. Versions, signed-in counts and queue figures stay on the website's admin page.
+- Installations carry `controlling_minor_faction_source`: `conflict` when a conflict's stake reported the owner, or `commander` when a logged-in commander set it on the website, choosing one of the factions in the system. The newest report wins, whichever kind it is. Who set it is never shown.
 - `/factions`, `/systems`, `/stations` and `/installations` take `limit` (10, 25 or 50; default 10) for the number of results per page. A page larger than 10 can't be combined with history (`timeMin`, `timeMax`, `count`), `systemDetails` or `factionDetails`, and gets `400`.
 - `/stations` takes `sort` (`name`, `type`, `owner` or `distance`) and `order` (`asc` or `desc`). `type` puts orbital stations first, then planetary ports, then settlements; stations with the same value come by name, and missing owners and distances come last.
 - `/factions`, `/systems` and the faction and system chart images take `carryForward=true`: with a time window, each history list starts with the last entry recorded before it, one per faction in each system (and one for the system itself), so the value at the window's start is known even when nothing changed early in it. A carried entry keeps its own `updated_at`, before `timeMin`. It has no effect with `count`.

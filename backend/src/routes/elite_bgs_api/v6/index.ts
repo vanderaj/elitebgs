@@ -27,6 +27,7 @@ import { listInstallations } from '../../../api/installations.ts'
 import { listStations } from '../../../api/stations.ts'
 import { listSystems } from '../../../api/systems.ts'
 import { listTicks } from '../../../api/ticks.ts'
+import { cachedPublicHealth } from '../../../modules/health/overview.ts'
 import { validateQuery } from '../../../modules/openapi/index.ts'
 import { cacheResponses } from '../../../modules/utilities/rediscache.ts'
 
@@ -57,3 +58,11 @@ router.get(
   cacheResponses,
   answer(listBoomReinforcements),
 )
+
+// Whether each service is up, and when the last EDDN message and tick arrived: the admin page's
+// health without its details. The services are asked at most every 30 seconds.
+router.get('/health', validateQuery('getHealth'), async (_req, res) => {
+  const health = await cachedPublicHealth()
+  res.set('Cache-Control', 'public, max-age=30')
+  res.status(200).json(health)
+})

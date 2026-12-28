@@ -51,6 +51,10 @@
       "description": "Lists for PowerPlay pledges, from systems' weekly PowerPlay values."
     },
     {
+      "name": "Status",
+      "description": "Whether the services are up and the data is current."
+    },
+    {
       "name": "Reference",
       "description": "Display names for game keys."
     },
@@ -1201,6 +1205,39 @@
         }
       }
     },
+    "/ebgs/v6/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Service status",
+        "description": "Whether each Elite BGS service is up, and when the last EDDN message and the last tick arrived, so you can tell whether the data is current. The services are checked at most every 30 seconds.",
+        "tags": [
+          "Status"
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The status of each service.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
     "/ingameids/all": {
       "get": {
         "operationId": "getInGameIds",
@@ -1227,6 +1264,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
           }
         }
       }
@@ -1278,6 +1318,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
           }
         }
       }
@@ -2444,7 +2487,7 @@
           },
           "controlling_minor_faction": {
             "type": "string",
-            "description": "The owner, in lower case, as the latest conflict over it named it (the side whose stake it is). Missing when unknown: signal scans don't name the owner."
+            "description": "The owner, in lower case, from the newest report: a conflict over it (the side whose stake it is) or a logged-in commander on the website. Missing when unknown: signal scans don't name the owner."
           },
           "controlling_minor_faction_cased": {
             "type": "string"
@@ -2454,7 +2497,15 @@
           },
           "controlling_minor_faction_updated_at": {
             "$ref": "#/components/schemas/DateTime",
-            "description": "When the conflict that named the owner was reported."
+            "description": "When the owner was reported: the time of the conflict message, or when a commander set it. Only a newer report replaces it."
+          },
+          "controlling_minor_faction_source": {
+            "type": "string",
+            "enum": [
+              "conflict",
+              "commander"
+            ],
+            "description": "What reported the owner: `conflict`, a conflict's stake reported to EDDN, or `commander`, a logged-in commander on the website, who can choose one of the factions in the system. Never who."
           },
           "first_seen": {
             "$ref": "#/components/schemas/DateTime"
@@ -3281,6 +3332,81 @@
             "items": {
               "$ref": "#/components/schemas/ExpansionTarget"
             }
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "checkedAt",
+          "status",
+          "services",
+          "lastEddnMessageAt",
+          "lastTickAt"
+        ],
+        "properties": {
+          "checkedAt": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "up",
+              "degraded"
+            ],
+            "description": "`up` when every service that is set up is up."
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "status"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "examples": [
+                    "EDDN listener"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "up",
+                    "unhealthy",
+                    "unreachable",
+                    "not-configured"
+                  ],
+                  "description": "`unhealthy`: running but not working (for example, no EDDN message for a while). `unreachable`: not answering. `not-configured`: not part of this installation."
+                }
+              }
+            }
+          },
+          "lastEddnMessageAt": {
+            "description": "When the last EDDN message reached the listener; null when none has or it can't be asked.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DateTime"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lastTickAt": {
+            "description": "When the last background simulation tick arrived; null when none has or it can't be asked.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DateTime"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       }

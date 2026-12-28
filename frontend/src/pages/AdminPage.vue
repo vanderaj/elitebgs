@@ -14,9 +14,9 @@
   limitations under the License.
 -->
 
-<!-- Administration: find users, change their access, delete accounts, and see the services'
-     health. The server checks administrator access on every request; this page only hides
-     what can't be used. -->
+<!-- Administration: find users, change their access, delete accounts, check and revert the
+     installation owners commanders set, and see the services' health. The server checks
+     administrator access on every request; this page only hides what can't be used. -->
 <template>
   <v-container>
     <h1 class="text-headline-large mb-4">Administration</h1>
@@ -27,9 +27,11 @@
     <template v-else>
       <v-tabs v-model="tab" class="mb-6" color="primary">
         <v-tab value="users">Users</v-tab>
+        <v-tab value="owners">Owner changes</v-tab>
         <v-tab value="health">Health</v-tab>
       </v-tabs>
       <services-health v-if="tab === 'health'" />
+      <owner-changes v-if="tab === 'owners'" />
     </template>
     <template v-if="auth.isAdmin && tab === 'users'">
       <v-row>
@@ -122,6 +124,7 @@ import { type AdminUser, fetchUsers, setAccess } from '@/api/admin'
 import { type Access, deleteAccount } from '@/api/auth'
 import LoadingOutline from '@/components/LoadingOutline.vue'
 import LoginPrompt from '@/components/account/LoginPrompt.vue'
+import OwnerChanges from '@/components/admin/OwnerChanges.vue'
 import ServicesHealth from '@/components/admin/ServicesHealth.vue'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
@@ -138,10 +141,12 @@ const route = useRoute()
 const router = useRouter()
 
 // The tab is in the URL, so a refresh or a shared link opens the same one
+const TABS = ['users', 'owners', 'health'] as const
 const tab = computed({
-  get: () => (route.query.tab === 'health' ? 'health' : 'users'),
+  get: () => TABS.find((t) => t === route.query.tab) ?? 'users',
   set: (value: string) => {
-    void router.replace({ query: { ...route.query, tab: value === 'health' ? 'health' : undefined } })
+    const next = TABS.find((t) => t === value)
+    void router.replace({ query: { ...route.query, tab: next && next !== 'users' ? next : undefined } })
   },
 })
 

@@ -15,7 +15,8 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { fetchUsers, setAccess } from './admin'
+import { fetchOwnerChanges, fetchUsers, revertOwnerChange, setAccess } from './admin'
+import { setInstallationOwner } from './installations'
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -52,6 +53,40 @@ describe('admin users API', () => {
       username: 'cmdr',
       discriminator: '',
       access: 'BANNED',
+    })
+  })
+})
+
+describe('installation owners API', () => {
+  it('sets an owner, saying whether it changed, or why not', async () => {
+    const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json({ result: 'changed' })))
+    expect(await setInstallationOwner('i/1', 'f1', fetchFn)).toEqual({ ok: true, changed: true })
+    const [url, init] = fetchFn.mock.calls[0] ?? []
+    expect(url).toBe('/frontend/installations/i%2F1/owner')
+    expect(init).toMatchObject({ method: 'PUT', body: JSON.stringify({ factionId: 'f1' }) })
+    fetchFn.mockResolvedValueOnce(json({ message: 'That faction is not in the installation’s system' }, 400))
+    expect(await setInstallationOwner('i1', 'f9', fetchFn)).toEqual({
+      ok: false,
+      message: 'That faction is not in the installation’s system',
+    })
+    fetchFn.mockResolvedValueOnce(json({ message: 'Not logged in' }, 401))
+    expect(await setInstallationOwner('i1', 'f1', fetchFn)).toEqual({
+      ok: false,
+      message: 'Log in again to set the owner.',
+    })
+  })
+
+  it('lists and reverts commanders’ changes', async () => {
+    const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(json({ docs: [], total: 3 })))
+    expect(await fetchOwnerChanges({ page: 2, limit: 25 }, fetchFn)).toEqual({ docs: [], total: 3 })
+    expect(fetchFn.mock.calls[0]?.[0]).toBe('/frontend/installation-owner-changes?page=2&limit=25')
+    fetchFn.mockResolvedValueOnce(json({ result: 'reverted' }))
+    expect(await revertOwnerChange('c1', fetchFn)).toEqual({ ok: true })
+    expect(fetchFn.mock.calls[1]?.[1]).toMatchObject({ method: 'POST' })
+    fetchFn.mockResolvedValueOnce(json({ message: 'A newer report has changed the owner since' }, 409))
+    expect(await revertOwnerChange('c1', fetchFn)).toEqual({
+      ok: false,
+      message: 'A newer report has changed the owner since',
     })
   })
 })

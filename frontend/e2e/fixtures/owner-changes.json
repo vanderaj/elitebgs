@@ -1,0 +1,44 @@
+{
+  "docs": [
+    {
+      "_id": "6b31d7ba0000000000157700",
+      "installation_id": "6b26f23e864ee4e985ee2800",
+      "installation": "Fujimoto Extraction Hub",
+      "system_id": "6b26f234864ee4e985ee26a4",
+      "system": "Example",
+      "faction_id": "6b26f234864ee4e985ee26a6",
+      "faction": "Example Union",
+      "previous_faction_id": null,
+      "previous_faction": null,
+      "previous_source": null,
+      "user_id": "6b31d7ba00000000001576a7",
+      "username": "Another Cmdr",
+      "changed_at": "2026-12-28T10:00:00.000Z",
+      "reverted_at": null,
+      "reverted_by_username": null,
+      "current": true
+    },
+    {
+      "_id": "6b31d7ba0000000000157701",
+      "installation_id": "6b26f23e864ee4e985ee2801",
+      "installation": "Nightingale Astrophysics Lab",
+      "system_id": "6b26f234864ee4e985ee26a4",
+      "system": "Example",
+      "faction_id": "6b26f234864ee4e985ee26a6",
+      "faction": "Example Union",
+      "previous_faction_id": "6b26f234864ee4e985ee26a7",
+      "previous_faction": "Example Party",
+      "previous_source": "conflict",
+      "user_id": null,
+      "username": null,
+      "changed_at": "2026-12-27T10:00:00.000Z",
+      "reverted_at": "2026-12-27T12:00:00.000Z",
+      "reverted_by_username": "Admin Cmdr",
+      "current": false
+    }
+  ],
+  "total": 2,
+  "limit": 10,
+  "page": 1,
+  "pages": 1
+}

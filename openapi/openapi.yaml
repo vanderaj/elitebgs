@@ -83,6 +83,8 @@ tags:
     description: Times of the daily background simulation update.
   - name: PowerPlay
     description: Lists for PowerPlay pledges, from systems' weekly PowerPlay values.
+  - name: Status
+    description: Whether the services are up and the data is current.
   - name: Reference
     description: Display names for game keys.
   - name: Charts
@@ -106,6 +108,8 @@ paths:
     $ref: paths/powerplay-boom-acquisitions.yaml
   /ebgs/v6/powerplay/boom-reinforcements:
     $ref: paths/powerplay-boom-reinforcements.yaml
+  /ebgs/v6/health:
+    $ref: paths/health.yaml
   /ingameids/all:
     $ref: paths/ingameids-all.yaml
   /ingameids/{entity}:

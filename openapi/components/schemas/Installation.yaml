@@ -29,13 +29,22 @@ properties:
   controlling_minor_faction:
     type: string
     description: >-
-      The owner, in lower case, as the latest conflict over it named it (the
-      side whose stake it is). Missing when unknown: signal scans don't name
-      the owner.
+      The owner, in lower case, from the newest report: a conflict over it
+      (the side whose stake it is) or a logged-in commander on the website.
+      Missing when unknown: signal scans don't name the owner.
   controlling_minor_faction_cased: { type: string }
   controlling_minor_faction_id: { $ref: ./ObjectId.yaml }
   controlling_minor_faction_updated_at:
     $ref: ./DateTime.yaml
-    description: When the conflict that named the owner was reported.
+    description: >-
+      When the owner was reported: the time of the conflict message, or when
+      a commander set it. Only a newer report replaces it.
+  controlling_minor_faction_source:
+    type: string
+    enum: [conflict, commander]
+    description: >-
+      What reported the owner: `conflict`, a conflict's stake reported to
+      EDDN, or `commander`, a logged-in commander on the website, who can
+      choose one of the factions in the system. Never who.
   first_seen: { $ref: ./DateTime.yaml }
   last_seen: { $ref: ./DateTime.yaml }
