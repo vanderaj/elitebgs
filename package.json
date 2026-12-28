@@ -9,6 +9,7 @@
         "eddn_listener",
         "tick_listener",
         "guild_bot",
+        "mcp",
         "dev_proxy",
         "frontend",
         "openapi",
@@ -16,11 +17,12 @@
         "tools/mongo-to-postgres"
     ],
     "scripts": {
-        "start:dev": "run-p start:dev:backend start:dev:eddn_listener start:dev:frontend start:dev:guild_bot start:dev:tick_listener",
+        "start:dev": "run-p start:dev:backend start:dev:eddn_listener start:dev:frontend start:dev:guild_bot start:dev:mcp start:dev:tick_listener",
         "start:dev:backend": "npm run startdev -w backend",
         "start:dev:eddn_listener": "npm run startdev -w eddn_listener",
         "start:dev:frontend": "npm run startdev -w frontend",
         "start:dev:guild_bot": "npm run startdev -w guild_bot",
+        "start:dev:mcp": "npm run startdev -w mcp",
         "start:dev:tick_listener": "npm run startdev -w tick_listener",
         "lint": "npm run lint --workspaces --if-present",
         "lint:fix": "npm run lint:fix --workspaces --if-present",

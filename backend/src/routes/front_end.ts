@@ -82,6 +82,7 @@ router.get('/health', requireAdmin, async (_req, res, next) => {
       checkService({ name: 'EDDN listener', kind: 'eddnListener', base: config.services.eddnListener }),
       checkService({ name: 'Tick listener', kind: 'tickListener', base: config.services.tickListener }),
       checkService({ name: 'Guild bot', kind: 'guildBot', base: config.guildBot.url }),
+      checkService({ name: 'MCP server', kind: 'mcp', base: config.services.mcp }),
     ])
     // Only asked of a database that answers, so a down one doesn't hold the page up
     const sessions = database ? await countSignedInSessions().catch(() => null) : null

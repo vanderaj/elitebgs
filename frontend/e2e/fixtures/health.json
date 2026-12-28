@@ -39,6 +39,12 @@
       "status": "unreachable",
       "responseMs": 2000
     },
-    { "name": "Guild bot", "status": "not-configured" }
+    { "name": "Guild bot", "status": "not-configured" },
+    {
+      "name": "MCP server",
+      "status": "up",
+      "responseMs": 4,
+      "details": { "healthy": true, "api": "up", "inFlight": 0, "requests": 1200, "busy": 0, "limited": 2 }
+    }
   ]
 }

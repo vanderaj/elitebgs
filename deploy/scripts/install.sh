@@ -65,7 +65,7 @@ case "$ssh_port" in
 esac
 
 src=$(dirname "$(readlink -f "$0")")/..
-services='backend eddn-listener tick-listener guild-bot'
+services='backend eddn-listener tick-listener guild-bot mcp'
 dist=/opt/elitebgs/current/frontend/dist
 
 node_major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo none)
