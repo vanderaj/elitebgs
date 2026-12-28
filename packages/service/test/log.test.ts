@@ -25,6 +25,8 @@ import {
   BadRequestError,
   createLogger,
   createReporter,
+  isClientError,
+  prepareReport,
   isOperational,
   listenHttp,
   closeHttp,
@@ -142,6 +144,26 @@ describe('createReporter', () => {
     expect(lines[0]).toMatchObject({ level: 'error', msg: 'lost the relay', relay: 'tcp://x:1' })
     expect((lines[0]?.err as { stack: string }).stack).toContain('lost the relay')
     expect(lines[1]).toMatchObject({ msg: 'not an Error' })
+  })
+})
+
+describe('prepareReport (Bugsnag onError)', () => {
+  it('drops client errors, which are answered and in the access log', () => {
+    const bodyParserError = Object.assign(new Error('Unexpected token'), { status: 400, expose: true })
+    for (const err of [new BadRequestError('Add system or systemId'), new NotFoundError(), bodyParserError]) {
+      expect(isClientError(err)).toBe(true)
+      expect(prepareReport({ originalError: err, request: {} })).toBe(false)
+    }
+    expect(isClientError({ statusCode: 403 })).toBe(true)
+  })
+
+  it('keeps faults, and takes secret values out of the URL', () => {
+    const event = { originalError: new UnavailableError('database down'), request: { url: '/auth/cb?code=abc&x=1' } }
+    expect(prepareReport(event)).toBe(true)
+    expect(event.request.url).toBe('/auth/cb?code=%5Bredacted%5D&x=1')
+    for (const err of [new Error('bug'), 'a string', null, { status: '400' }, { status: 302 }]) {
+      expect(isClientError(err)).toBe(false)
+    }
   })
 })
 
