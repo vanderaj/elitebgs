@@ -20,7 +20,15 @@
 // them to what the game writes in the journal. Anything not in a table is reported by the
 // caller instead of guessed.
 
-import type { ApproachSettlementInput, DockMessageInput, JumpMessageInput, MessageHeader } from '../eddn/messages.ts'
+import type {
+  ApproachSettlementInput,
+  DockMessageInput,
+  JumpMessageInput,
+  MarketMessage,
+  MessageHeader,
+  OutfittingMessage,
+  ShipyardMessage,
+} from '../eddn/messages.ts'
 import { nonBGSFactions, nonBGSStationOwners } from '../non-bgs-factions.ts'
 
 // The parts of a dump record used here. The dump isn't validated against this: lookups
@@ -54,8 +62,27 @@ export interface SpanshStation {
   controllingFaction?: string
   controllingFactionState?: string
   distanceToArrival?: number
+  market?: SpanshMarket
+  outfitting?: { updateTime?: string | null; modules?: { symbol: string }[] }
+  shipyard?: { updateTime?: string | null; ships?: { symbol: string }[] }
   /** Set by stationsOf for a station listed under a body (a surface port or settlement) */
   onBody?: boolean
+}
+
+/** A station's market as Spansh has it: no mean prices, brackets or flags, and prohibited goods by name. */
+export interface SpanshMarket {
+  updateTime?: string | null
+  commodities?: SpanshCommodity[]
+  prohibitedCommodities?: string[]
+}
+
+export interface SpanshCommodity {
+  symbol: string
+  name?: string
+  demand?: number
+  supply?: number
+  buyPrice?: number
+  sellPrice?: number
 }
 
 export interface SpanshRecord {
@@ -520,6 +547,80 @@ export function toDockMessages(record: SpanshRecord, unknown: UnknownValues = {}
     })
   }
   return { messages, skipped }
+}
+
+interface Message<T> {
+  message: T
+  header: MessageHeader
+}
+
+/** The commodity/3, outfitting and shipyard messages of a record's stations. */
+export interface StockMessages {
+  markets: Message<MarketMessage>[]
+  outfitting: Message<OutfittingMessage>[]
+  shipyards: Message<ShipyardMessage>[]
+  /** prohibited commodity names no commodity has, as "prohibited: name" → count */
+  unknown: UnknownValues
+}
+
+/**
+ * The market, outfitting and shipyard of each station in `marketIds` (the stations
+ * toDockMessages imported), as EDDN's commodity/3, outfitting/2 and shipyard/2 messages. Spansh
+ * has no mean prices or demand and stock brackets: the mean price is sent as 0, which the
+ * galactic average leaves out, and the brackets as "" (stored as none, which the API leaves
+ * out). Spansh names prohibited goods; `symbolOf` turns a name into the symbol EDDN sends.
+ */
+export function toStockMessages(
+  record: SpanshRecord,
+  marketIds: ReadonlySet<number>,
+  symbolOf: (name: string) => string | undefined,
+): StockMessages {
+  const result: StockMessages = { markets: [], outfitting: [], shipyards: [], unknown: {} }
+  for (const s of stationsOf(record)) {
+    if (!marketIds.has(s.id)) continue
+    const station = { systemName: record.name, stationName: s.name, marketId: s.id }
+    const market = s.market
+    if (market?.updateTime && (market.commodities?.length || market.prohibitedCommodities?.length)) {
+      const prohibited = (market.prohibitedCommodities ?? []).flatMap((name) => {
+        const symbol = symbolOf(name)
+        if (symbol) return [symbol]
+        const key = `prohibited: ${name}`
+        result.unknown[key] = (result.unknown[key] ?? 0) + 1
+        return []
+      })
+      result.markets.push({
+        header: SOFTWARE,
+        message: {
+          ...station,
+          timestamp: market.updateTime,
+          commodities: (market.commodities ?? []).map((c) => ({
+            name: c.symbol,
+            meanPrice: 0,
+            buyPrice: c.buyPrice ?? 0,
+            stock: c.supply ?? 0,
+            stockBracket: '',
+            sellPrice: c.sellPrice ?? 0,
+            demand: c.demand ?? 0,
+            demandBracket: '',
+          })),
+          prohibited,
+        },
+      })
+    }
+    if (s.outfitting?.updateTime && s.outfitting.modules?.length) {
+      result.outfitting.push({
+        header: SOFTWARE,
+        message: { ...station, timestamp: s.outfitting.updateTime, modules: s.outfitting.modules.map((m) => m.symbol) },
+      })
+    }
+    if (s.shipyard?.updateTime && s.shipyard.ships?.length) {
+      result.shipyards.push({
+        header: SOFTWARE,
+        message: { ...station, timestamp: s.shipyard.updateTime, ships: s.shipyard.ships.map((ship) => ship.symbol) },
+      })
+    }
+  }
+  return result
 }
 
 /** Parse one line of a Spansh dump (a JSON array written one record per line). */

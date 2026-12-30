@@ -7,6 +7,7 @@ A new Elite BGS database starts empty. EDDN only reports systems and stations th
 - Every populated system (about 160,000) with its factions, influence and states, and every BGS station: starports, outposts, planetary ports, settlements, and megaships owned by a faction of their system, such as Dove Enigma. Spansh lists most Odyssey surface settlements without a type. They are imported as an approach message would record them, with no type or distance from the star, until someone docks there.
 - One history entry per system, faction presence and station, marked `updated_by: "Spansh"` and dated from Spansh's own timestamps, so charts start from the dump date.
 - Tick history comes separately: `tick_listener` loads every tick since 2018 when it first connects.
+- Each imported station's market, outfitting and shipyard, when the dump's copy was reported in the last 30 days (the age at which the listener deletes them; most of a dump is older). They go through the same code as EDDN's `commodity/3`, `outfitting/2` and `shipyard/2` messages, so a newer EDDN report wins. Spansh has no mean prices, demand or supply levels (brackets) or producer and consumer flags, so those rows have none until EDDN replaces them; the galactic average price that black market searches show ignores them.
 
 Not included: conflicts and faction happiness (Spansh doesn't have them; EDDN fills them in as players visit), installations (see below), history before the dump, fleet carriers, other megaships (stronghold carriers, detention and rescue ships, The Gnosis, and prison megaship systems, which have no BGS) and colonisation construction sites. Details are in [docs/design/spansh-import.md](../design/spansh-import.md).
 
@@ -66,6 +67,20 @@ Measured with the December 2026 dump on a 16-thread desktop under WSL, with 8 sh
 ## Re-running later
 
 The import is safe to repeat with a newer dump: a system or station is only written when the dump is newer than what the database has. It doesn't delete anything, so systems that have since lost their population stay as they were.
+
+## Adding markets to a seeded database
+
+Markets, outfitting and shipyards older than 30 days aren't kept, so a database seeded some time ago has them only for stations visited since. To add the recent ones from a fresh dump without importing systems and stations again:
+
+```sh
+cd eddn_listener
+for k in 0 1 2 3; do
+  npm run import:spansh -- --file ~/spansh/galaxy_populated.json.gz --markets-only --shard $k/4 > markets-$k.log 2>&1 &
+done
+wait
+```
+
+The summary's `stored` line counts what was written. `market-too-old` and the like in `listener rejections` are the reports older than 30 days, and `*-not-newer` the stations EDDN has reported since. Only stations already in the database get a market (`market-station-unknown` otherwise).
 
 ## Adding PowerPlay values to a seeded database
 
