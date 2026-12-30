@@ -17,7 +17,8 @@
 // Stores EDDN journal messages: systems and their factions (FSDJump, Location, CarrierJump),
 // stations (Docked, and approachsettlement's ApproachSettlement) and installations
 // (fsssignaldiscovered's FSSSignalDiscovered, and conflict stakes), and stations' latest
-// markets (commodity/3, in markets.ts, which keeps no history). Each message updates
+// markets (commodity/3, in markets.ts) and outfitting and shipyards (outfitting/2 and /3,
+// shipyard/2, in outfitting.ts), none of which keep history. Each journal message updates
 // the current-state records and, when something changed, appends history entries, in one
 // transaction. The parts live in this folder:
 // checks (shape, software, timestamp), systems, factions, conflicts, stations, and the
@@ -26,6 +27,7 @@
 import { reportError } from '../bugsnag.ts'
 import { listenerData, type ListenerData } from '../data/listener.ts'
 import { marketData, type MarketData } from '../data/markets.ts'
+import { outfittingData, type OutfittingData } from '../data/outfitting.ts'
 import type { DockMessage, JumpMessage, SignalMessage, StationMessage } from '../eddn/messages.ts'
 import { nonBGSFactions } from '../non-bgs-factions.ts'
 import {
@@ -33,6 +35,8 @@ import {
   checkDockMessage,
   checkJumpMessage,
   checkMarketMessage,
+  checkOutfittingMessage,
+  checkShipyardMessage,
   checkSignalMessage,
   isLiveGameVersion,
 } from './checks.ts'
@@ -40,11 +44,13 @@ import { findAssetsAtStake, systemConflicts } from './conflicts.ts'
 import type { JournalContext } from './context.ts'
 import { findOrCreateFactions, saveFactions, systemFactionRefs } from './factions.ts'
 import { deleteOldMarkets, storeMarket } from './markets.ts'
+import { deleteOldOutfitting, storeOutfitting, storeShipyard } from './outfitting.ts'
 import { countRejection, failures, MessageRejected } from './rejections.ts'
 import { findOrCreateStation, saveStation, stationServices } from './stations.ts'
 import { findOrCreateSystem, saveSystem } from './systems.ts'
 
 export { MARKET_RETENTION_DAYS, MARKET_SCHEMA, marketStatus } from './markets.ts'
+export { OUTFITTING_SCHEMAS, SHIPYARD_SCHEMA, outfittingStatus } from './outfitting.ts'
 export { failures, MessageRejected, rejections } from './rejections.ts'
 export { correctCoordinates } from './systems.ts'
 
@@ -73,6 +79,8 @@ export interface JournalOptions {
   data?: ListenerData
   /** Market database access */
   markets?: MarketData
+  /** Outfitting and shipyard database access */
+  outfitting?: OutfittingData
 }
 
 export class Journal {
@@ -81,6 +89,7 @@ export class Journal {
   readonly trustedSource: boolean
   readonly #data: ListenerData
   readonly #markets: MarketData
+  readonly #outfitting: OutfittingData
   readonly #context: JournalContext
 
   constructor(options: JournalOptions = {}) {
@@ -89,6 +98,7 @@ export class Journal {
     this.trustedSource = options.trustedSource ?? false
     this.#data = options.data ?? listenerData
     this.#markets = options.markets ?? marketData
+    this.#outfitting = options.outfitting ?? outfittingData
     this.#context = { data: this.#data, now: this.now, source: this.source }
   }
 
@@ -128,6 +138,35 @@ export class Journal {
       const checked = await checkMarketMessage(message, header, this.#checkOptions())
       await storeMarket({ data: this.#markets, now: this.now }, checked)
     })
+  }
+
+  /** Store one outfitting/2 or outfitting/3 message (the envelope's message and header). Never throws. */
+  async trackOutfitting(message: unknown, header: unknown): Promise<void> {
+    if (!isLiveGameVersion(header)) {
+      countRejection('legacy-game-version')
+      return
+    }
+    await this.#handle(message, async () => {
+      const checked = await checkOutfittingMessage(message, header, this.#checkOptions())
+      await storeOutfitting({ data: this.#outfitting, now: this.now }, checked)
+    })
+  }
+
+  /** Store one shipyard/2 message (the envelope's message and header). Never throws. */
+  async trackShipyard(message: unknown, header: unknown): Promise<void> {
+    if (!isLiveGameVersion(header)) {
+      countRejection('legacy-game-version')
+      return
+    }
+    await this.#handle(message, async () => {
+      const checked = await checkShipyardMessage(message, header, this.#checkOptions())
+      await storeShipyard({ data: this.#outfitting, now: this.now }, checked)
+    })
+  }
+
+  /** Delete the outfitting and shipyards nobody has reported for MARKET_RETENTION_DAYS. Returns how many. */
+  deleteOldOutfitting(): Promise<number> {
+    return deleteOldOutfitting({ data: this.#outfitting, now: this.now })
   }
 
   /** Delete the markets nobody has reported for MARKET_RETENTION_DAYS. Returns how many. */

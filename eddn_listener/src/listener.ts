@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-// Subscribes to the EDDN relay and hands each journal and market message to the journal.
-// Every hour it also deletes the markets nobody has reported for 30 days.
+// Subscribes to the EDDN relay and hands each journal, market, outfitting and shipyard message
+// to the journal. Every hour it also deletes the markets, outfitting and shipyards nobody has
+// reported for 30 days.
 
 import { Subscriber } from 'zeromq'
 
@@ -25,7 +26,7 @@ import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
 import { decodeFrame } from './eddn/frame.ts'
 import { logger } from './log.ts'
-import { JOURNAL_SCHEMAS, Journal, MARKET_SCHEMA } from './journal/index.ts'
+import { JOURNAL_SCHEMAS, Journal, MARKET_SCHEMA, OUTFITTING_SCHEMAS, SHIPYARD_SCHEMA } from './journal/index.ts'
 
 /**
  * EDDN relays around 20 messages a second, so five silent minutes means the connection is
@@ -47,7 +48,7 @@ export const status: ListenerStatus = {
   reconnects: 0,
 }
 
-/** How often markets nobody has reported for 30 days are deleted */
+/** How often markets, outfitting and shipyards nobody has reported for 30 days are deleted */
 const MARKET_DELETION_INTERVAL_MS = 60 * 60 * 1000
 
 const journal = new Journal()
@@ -132,16 +133,23 @@ function handle(frame: Buffer): void {
     enqueue(() => journal.trackSystem(message, header))
   } else if (envelope.$schemaRef === MARKET_SCHEMA) {
     enqueue(() => journal.trackMarket(message, header))
+  } else if ((OUTFITTING_SCHEMAS as readonly string[]).includes(envelope.$schemaRef)) {
+    enqueue(() => journal.trackOutfitting(message, header))
+  } else if (envelope.$schemaRef === SHIPYARD_SCHEMA) {
+    enqueue(() => journal.trackShipyard(message, header))
   }
 }
 
-/** Delete old markets, unless the last run is still going. */
+/** Delete old markets, outfitting and shipyards, unless the last run is still going. */
 function deleteOldMarkets(): void {
   if (deletingMarkets) return
   deletingMarkets = journal
     .deleteOldMarkets()
-    .then((deleted) => {
+    .then(async (deleted) => {
       if (deleted > 0) logger.info({ deleted }, 'Deleted markets not reported for 30 days')
+      const outfitting = await journal.deleteOldOutfitting()
+      if (outfitting > 0)
+        logger.info({ deleted: outfitting }, 'Deleted outfitting and shipyards not reported for 30 days')
     })
     .catch((err: unknown) => {
       reportError(err)

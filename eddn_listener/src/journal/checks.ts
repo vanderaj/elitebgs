@@ -27,10 +27,14 @@ import {
   headerSchema,
   jumpMessageSchema,
   marketMessageSchema,
+  outfittingMessageSchema,
+  shipyardMessageSchema,
   signalMessageSchema,
   type DockMessage,
   type JumpMessage,
   type MarketMessage,
+  type OutfittingMessage,
+  type ShipyardMessage,
   type MessageHeader,
   type SignalMessage,
   type StationMessage,
@@ -216,6 +220,32 @@ export async function checkMarketMessage(
     rejectFleetCarrier({ StationType: raw.stationType })
   }
   const parsed = marketMessageSchema.safeParse(raw)
+  const header = headerSchema.safeParse(rawHeader)
+  if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')
+  await checkSoftwareAndTimestamp(parsed.data.timestamp, header.data, options)
+  return parsed.data
+}
+
+/** Check an outfitting/2 or outfitting/3 message (the software and timestamp checks too). */
+export async function checkOutfittingMessage(
+  raw: unknown,
+  rawHeader: unknown,
+  options: CheckOptions,
+): Promise<OutfittingMessage> {
+  const parsed = outfittingMessageSchema.safeParse(raw)
+  const header = headerSchema.safeParse(rawHeader)
+  if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')
+  await checkSoftwareAndTimestamp(parsed.data.timestamp, header.data, options)
+  return parsed.data
+}
+
+/** Check a shipyard/2 message (the software and timestamp checks too). */
+export async function checkShipyardMessage(
+  raw: unknown,
+  rawHeader: unknown,
+  options: CheckOptions,
+): Promise<ShipyardMessage> {
+  const parsed = shipyardMessageSchema.safeParse(raw)
   const header = headerSchema.safeParse(rawHeader)
   if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')
   await checkSoftwareAndTimestamp(parsed.data.timestamp, header.data, options)
