@@ -1,0 +1,356 @@
+{
+  "commodity": {
+    "symbol": "battleweapons",
+    "rare": false,
+    "name": "Battle Weapons",
+    "category": "Weapons"
+  },
+  "average_price": 7137,
+  "docs": [
+    {
+      "market_id": "3228618240",
+      "station": {
+        "_id": "6b2745099118d6590e5b881c",
+        "name": "Messerschmid Outpost",
+        "type": "outpost",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 8581.445916
+      },
+      "updated_at": "2026-12-30T04:28:13.000Z",
+      "owner_active_states": [],
+      "security_level": "low",
+      "origin": "original",
+      "system": {
+        "_id": "6b2724c59118d6590e4f6668",
+        "name": "Lopu Maris"
+      },
+      "owner": {
+        "_id": "6b27032e864ee4e985ee3c05",
+        "name": "East India Company"
+      },
+      "distance": 32.11,
+      "government": "$government_corporate;",
+      "population": 78727,
+      "prohibited": [
+        {
+          "symbol": "basicnarcotics",
+          "rare": false,
+          "name": "Narcotics",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "battleweapons",
+          "rare": false,
+          "name": "Battle Weapons",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "combatstabilisers",
+          "rare": false,
+          "name": "Combat Stabilisers",
+          "category": "Medicines"
+        },
+        {
+          "symbol": "landmines",
+          "rare": false,
+          "name": "Landmines",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "onionheadc",
+          "rare": false,
+          "name": "Onionhead Gamma Strain",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "personalweapons",
+          "rare": false,
+          "name": "Personal Weapons",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "slaves",
+          "rare": false,
+          "name": "Slaves",
+          "category": "Slavery"
+        },
+        {
+          "symbol": "tobacco",
+          "rare": false,
+          "name": "Tobacco",
+          "category": "Legal Drugs"
+        }
+      ]
+    },
+    {
+      "market_id": "3224086784",
+      "station": {
+        "_id": "6b2740db9118d6590e5a70ed",
+        "name": "Horch Port",
+        "type": "outpost",
+        "economy": "$economy_extraction;",
+        "distance_from_star": 1220.084292
+      },
+      "updated_at": "2026-12-30T03:04:06.000Z",
+      "owner_active_states": [],
+      "security_level": "medium",
+      "origin": "original",
+      "system": {
+        "_id": "6b270c51864ee4e985ee6e83",
+        "name": "LFT 133"
+      },
+      "owner": {
+        "_id": "6b270c51864ee4e985ee6e84",
+        "name": "Green Party of Neits"
+      },
+      "distance": 60.42,
+      "government": "$government_cooperative;",
+      "population": 9372746,
+      "prohibited": [
+        {
+          "symbol": "basicnarcotics",
+          "rare": false,
+          "name": "Narcotics",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "battleweapons",
+          "rare": false,
+          "name": "Battle Weapons",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "bootlegliquor",
+          "rare": false,
+          "name": "Bootleg Liquor",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "combatstabilisers",
+          "rare": false,
+          "name": "Combat Stabilisers",
+          "category": "Medicines"
+        },
+        {
+          "symbol": "landmines",
+          "rare": false,
+          "name": "Landmines",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "nerveagents",
+          "rare": false,
+          "name": "Nerve Agents",
+          "category": "Chemicals"
+        },
+        {
+          "symbol": "onionheadc",
+          "rare": false,
+          "name": "Onionhead Gamma Strain",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "personalweapons",
+          "rare": false,
+          "name": "Personal Weapons",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "slaves",
+          "rare": false,
+          "name": "Slaves",
+          "category": "Slavery"
+        },
+        {
+          "symbol": "tobacco",
+          "rare": false,
+          "name": "Tobacco",
+          "category": "Legal Drugs"
+        }
+      ]
+    },
+    {
+      "market_id": "3228729344",
+      "station": {
+        "_id": "6b273d399118d6590e597f4a",
+        "name": "Sellers Hangar",
+        "type": "outpost",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 2212.083731
+      },
+      "updated_at": "2026-12-30T03:52:37.000Z",
+      "owner_active_states": [],
+      "security_level": "low",
+      "origin": "original",
+      "system": {
+        "_id": "6b273bef9118d6590e590953",
+        "name": "Kipsigines"
+      },
+      "owner": {
+        "_id": "6b2702f5864ee4e985ee3abc",
+        "name": "Terra-EX Astro Corp"
+      },
+      "distance": 70.08,
+      "government": "$government_corporate;",
+      "population": 40971,
+      "prohibited": [
+        {
+          "symbol": "basicnarcotics",
+          "rare": false,
+          "name": "Narcotics",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "battleweapons",
+          "rare": false,
+          "name": "Battle Weapons",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "bootlegliquor",
+          "rare": false,
+          "name": "Bootleg Liquor",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "combatstabilisers",
+          "rare": false,
+          "name": "Combat Stabilisers",
+          "category": "Medicines"
+        },
+        {
+          "symbol": "imperialslaves",
+          "rare": false,
+          "name": "Imperial Slaves",
+          "category": "Slavery"
+        },
+        {
+          "symbol": "landmines",
+          "rare": false,
+          "name": "Landmines",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "onionheadc",
+          "rare": false,
+          "name": "Onionhead Gamma Strain",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "personalweapons",
+          "rare": false,
+          "name": "Personal Weapons",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "slaves",
+          "rare": false,
+          "name": "Slaves",
+          "category": "Slavery"
+        },
+        {
+          "symbol": "tobacco",
+          "rare": false,
+          "name": "Tobacco",
+          "category": "Legal Drugs"
+        }
+      ]
+    },
+    {
+      "market_id": "3510568704",
+      "station": {
+        "_id": "6b2730799118d6590e54bf6b",
+        "name": "Benz Keep",
+        "type": "craterport",
+        "economy": "$economy_military;",
+        "distance_from_star": 955.179587
+      },
+      "updated_at": "2026-12-30T02:59:59.000Z",
+      "owner_active_states": [],
+      "security_level": "low",
+      "origin": "original",
+      "system": {
+        "_id": "6b270591864ee4e985ee4b86",
+        "name": "LTT 1652"
+      },
+      "owner": {
+        "_id": "6b270591864ee4e985ee4b89",
+        "name": "LTT 1652 Solutions"
+      },
+      "distance": 72.07,
+      "government": "$government_corporate;",
+      "population": 207666,
+      "prohibited": [
+        {
+          "symbol": "basicnarcotics",
+          "rare": false,
+          "name": "Narcotics",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "battleweapons",
+          "rare": false,
+          "name": "Battle Weapons",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "bootlegliquor",
+          "rare": false,
+          "name": "Bootleg Liquor",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "combatstabilisers",
+          "rare": false,
+          "name": "Combat Stabilisers",
+          "category": "Medicines"
+        },
+        {
+          "symbol": "imperialslaves",
+          "rare": false,
+          "name": "Imperial Slaves",
+          "category": "Slavery"
+        },
+        {
+          "symbol": "landmines",
+          "rare": false,
+          "name": "Landmines",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "onionheadc",
+          "rare": false,
+          "name": "Onionhead Gamma Strain",
+          "category": "Legal Drugs"
+        },
+        {
+          "symbol": "personalweapons",
+          "rare": false,
+          "name": "Personal Weapons",
+          "category": "Weapons"
+        },
+        {
+          "symbol": "slaves",
+          "rare": false,
+          "name": "Slaves",
+          "category": "Slavery"
+        },
+        {
+          "symbol": "tobacco",
+          "rare": false,
+          "name": "Tobacco",
+          "category": "Legal Drugs"
+        }
+      ]
+    }
+  ],
+  "total": 24,
+  "limit": 10,
+  "page": 1,
+  "pages": 3,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": true,
+  "prevPage": null,
+  "nextPage": 2
+}

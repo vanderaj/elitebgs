@@ -1,0 +1,16 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+allOf:
+  - $ref: ./Page.yaml
+properties:
+  commodity: { $ref: ./Commodity.yaml, description: 'The commodity asked about with `illegal`.' }
+  average_price:
+    type: integer
+    description: >-
+      With `illegal`: the galactic average price, in credits a tonne, that markets list for the
+      commodity (the median of their mean prices). A guide to its value, not what a black
+      market pays: EDDN carries no black market prices.
+  docs:
+    type: array
+    items: { $ref: ./BlackMarket.yaml }
+unevaluatedProperties: false

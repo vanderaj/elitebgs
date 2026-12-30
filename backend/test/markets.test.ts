@@ -38,18 +38,20 @@ interface Market {
   states: string[]
   agronomic?: { sell: number; demand: number }
   grain?: { buy: number; stock: number }
+  /** with a black market, and the commodities its market reported as illegal (undefined: not reported) */
+  blackMarket?: { prohibited?: string[] }
 }
 
 // Station names from the fixtures. Duncan's Den and Clebsch Oasis were built by colonisation.
 const MARKETS: Market[] = [
-  { station: 'Jaques Station', ageDays: 1, security: '$system_security_high;', government: '$government_democracy;', population: 1e9, states: [], agronomic: { sell: 3500, demand: 1000 } },
+  { station: 'Jaques Station', ageDays: 1, security: '$system_security_high;', government: '$government_democracy;', population: 1e9, states: [], agronomic: { sell: 3500, demand: 1000 }, blackMarket: {} },
   { station: "Duncan's Den", ageDays: 2, security: '$system_security_medium;', government: '$government_democracy;', population: 5e7, states: ['boom'], agronomic: { sell: 7000, demand: 20000 } },
-  { station: 'Clebsch Oasis', ageDays: 1, security: '$galaxy_map_security_low_criminal;', government: '$government_anarchy;', population: 2e6, states: ['boom', 'expansion'], agronomic: { sell: 8000, demand: 50000 }, grain: { buy: 200, stock: 900000 } },
+  { station: 'Clebsch Oasis', ageDays: 1, security: '$galaxy_map_security_low_criminal;', government: '$government_anarchy;', population: 2e6, states: ['boom', 'expansion'], agronomic: { sell: 8000, demand: 50000 }, grain: { buy: 200, stock: 900000 }, blackMarket: { prohibited: ['battleweapons', 'slaves'] } },
   // Demand of 1: listed, but not buying
-  { station: 'Riess Hub', ageDays: 3, security: '$system_security_low;', government: '$government_corporate;', population: 3e8, states: ['expansion'], agronomic: { sell: 4200, demand: 1 } },
+  { station: 'Riess Hub', ageDays: 3, security: '$system_security_low;', government: '$government_corporate;', population: 3e8, states: ['expansion'], agronomic: { sell: 4200, demand: 1 }, blackMarket: { prohibited: ['slaves', 'grain'] } },
   { station: 'Hammel Terminal', ageDays: 1, security: '$system_security_high;', government: '$government_democracy;', population: 4e9, states: [], grain: { buy: 250, stock: 50000 } },
   // Older than the default maxAge of 7 days
-  { station: 'Ray Gateway', ageDays: 10, security: '$system_security_high;', government: '$government_corporate;', population: 7e8, states: [], agronomic: { sell: 9999, demand: 500 } },
+  { station: 'Ray Gateway', ageDays: 10, security: '$system_security_high;', government: '$government_corporate;', population: 7e8, states: [], agronomic: { sell: 9999, demand: 500 }, blackMarket: { prohibited: ['slaves'] } },
 ] // prettier-ignore
 
 function station(name: string): FixtureRow {
@@ -94,8 +96,16 @@ beforeAll(async () => {
         system_security: m.security,
         system_government: m.government,
         system_population: m.population,
+        prohibited: m.blackMarket?.prohibited ?? null,
       })
       .execute()
+    if (m.blackMarket) {
+      await ctx.db
+        .updateTable('stations')
+        .set({ services: [...((s.services as string[] | null) ?? []), 'blackmarket'] })
+        .where('market_id', '=', s.market_id)
+        .execute()
+    }
     const base = { market_id: s.market_id, mean_price: 3000, stock_bracket: 0, demand_bracket: 0, status_flags: null }
     if (m.agronomic) {
       await ctx.db
@@ -297,5 +307,50 @@ describe('GET /markets', () => {
       'Clebsch Oasis',
       "Duncan's Den",
     ])
+  })
+})
+
+describe('GET /markets/black-markets', () => {
+  interface Doc {
+    station: { name: string }
+    prohibited?: { symbol: string; name?: string }[]
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- checked against the spec
+  const stationNames = (body: Record<string, any>) => (body.docs as Doc[]).map((d) => d.station.name)
+
+  it('lists the stations with a black market, newest first, with what is illegal there', async () => {
+    const body = await get('/markets/black-markets', 'listBlackMarkets')
+    // Reported at the same moment: then by market id
+    expect(stationNames(body)).toEqual(['Jaques Station', 'Clebsch Oasis', 'Riess Hub'])
+    const [jaques, clebsch] = body.docs as Doc[]
+    expect(clebsch?.prohibited).toEqual([
+      { symbol: 'battleweapons', name: 'Battle Weapons', category: 'Weapons', rare: false },
+      { symbol: 'slaves', name: 'Slaves', category: 'Slavery', rare: false },
+    ])
+    expect(jaques).not.toHaveProperty('prohibited')
+    expect(body).not.toHaveProperty('commodity')
+  })
+
+  it('finds where a commodity is illegal, with its galactic average price', async () => {
+    const slaves = await get('/markets/black-markets?illegal=Slaves&maxAge=30', 'listBlackMarkets')
+    expect(stationNames(slaves)).toEqual(['Clebsch Oasis', 'Riess Hub', 'Ray Gateway'])
+    expect(slaves.commodity).toMatchObject({ symbol: 'slaves' })
+    expect(slaves).not.toHaveProperty('average_price')
+    const grain = await get('/markets/black-markets?illegal=grain', 'listBlackMarkets')
+    expect(stationNames(grain)).toEqual(['Riess Hub'])
+    expect(grain.average_price).toBe(3000)
+  })
+
+  it('filters like the other market endpoints, and looks near a system', async () => {
+    expect(stationNames(await get('/markets/black-markets?security=low&state=boom', 'listBlackMarkets'))).toEqual([
+      'Clebsch Oasis',
+    ])
+    const home = system('Riess Hub')
+    const near = await get(
+      `/markets/black-markets?nearSystem=${encodeURIComponent(home.name)}&maxDistance=500`,
+      'listBlackMarkets',
+    )
+    expect((near.docs as Doc[])[0]?.station.name).toBe('Riess Hub')
+    await get('/markets/black-markets?illegal=unobtainium', 'listBlackMarkets', 400)
   })
 })

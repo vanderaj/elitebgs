@@ -22,15 +22,17 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
-import type { MarketListQuery, MarketStatsQuery } from '@/api/markets'
+import type { BlackMarketQuery, MarketListQuery, MarketStatsQuery } from '@/api/markets'
 import MarketsPage from './MarketsPage.vue'
 
 // The API calls, stubbed: each test says what they answer, and the queries are recorded
 const api = vi.hoisted(() => ({
   stats: (): Promise<unknown> => Promise.reject(new Error('not set')),
   list: (): Promise<unknown> => Promise.reject(new Error('not set')),
+  blackMarkets: (): Promise<unknown> => Promise.reject(new Error('not set')),
   statsQueries: [] as unknown[],
   listQueries: [] as unknown[],
+  blackMarketQueries: [] as unknown[],
 }))
 vi.mock('@/api/markets', async (original) => ({
   ...(await original<typeof import('@/api/markets')>()),
@@ -46,6 +48,10 @@ vi.mock('@/api/markets', async (original) => ({
   fetchMarkets: (query: MarketListQuery) => {
     api.listQueries.push(query)
     return api.list()
+  },
+  fetchBlackMarkets: (query: BlackMarketQuery) => {
+    api.blackMarketQueries.push(query)
+    return api.blackMarkets()
   },
 }))
 
@@ -102,6 +108,28 @@ const LIST = {
   nextPage: null,
 }
 
+const BLACK_MARKETS = {
+  ...LIST,
+  commodity: { symbol: 'gold', name: 'Gold', category: 'Metals', rare: false },
+  average_price: 47000,
+  docs: [
+    {
+      market_id: '3228342528',
+      station: { _id: 'st1', name: 'Horch Port', type: 'orbis', distance_from_star: 412.4 },
+      system: { _id: 'sy1', name: 'Arque' },
+      updated_at: '2026-12-29T10:00:00.000Z',
+      owner_active_states: [],
+      security_level: 'low',
+      government: '$government_anarchy;',
+      origin: 'original',
+      prohibited: [
+        { symbol: 'slaves', name: 'Slaves', rare: false },
+        { symbol: 'gold', name: 'Gold', rare: false },
+      ],
+    },
+  ],
+}
+
 const NAMES = {
   economy: { '$economy_refinery;': { name: 'Refinery' }, '$economy_carrier;': { name: 'Private Enterprise' } },
   government: { '$government_anarchy;': { name: 'Criminal' }, '$government_democracy;': { name: 'Democracy' } },
@@ -140,6 +168,8 @@ describe('MarketsPage', () => {
   beforeEach(() => {
     api.statsQueries = []
     api.listQueries = []
+    api.blackMarketQueries = []
+    api.blackMarkets = () => Promise.resolve(BLACK_MARKETS)
     api.stats = () => Promise.resolve(STATS)
     api.list = () => Promise.resolve(LIST)
   })
@@ -150,6 +180,29 @@ describe('MarketsPage', () => {
     expect(wrapper.get('[role=status]').text()).toBe('Choose a commodity to compare its prices.')
     expect(api.statsQueries).toEqual([])
     expect(api.listQueries).toEqual([])
+  })
+
+  it('lists black markets without a commodity, and where illegal cargo is illegal with one', async () => {
+    const { wrapper, router } = await setup('/markets?side=blackmarket&security=low')
+    expect(wrapper.find('h2#market-stats').exists()).toBe(false)
+    expect(api.statsQueries).toEqual([])
+    expect(api.blackMarketQueries).toEqual([{ maxAge: 7, security: ['low'], page: 1, limit: 10, sort: 'updated' }])
+    expect(wrapper.get('h2#black-market-list').text()).toBe('Black markets')
+    const row = wrapper.get('table[aria-label="Black markets"] tbody tr')
+    for (const text of ['Horch Port', 'Arque', '412 ls', 'Gold, Slaves', 'Low', 'Criminal']) {
+      expect(row.text()).toContain(text)
+    }
+
+    await router.push('/markets?side=blackmarket&commodity=gold')
+    await flushPromises()
+    expect(api.blackMarketQueries.at(-1)).toMatchObject({ illegal: 'gold' })
+    expect(wrapper.get('h2#black-market-list').text()).toBe('Black markets where Gold is illegal')
+    expect(wrapper.text()).toContain('Galactic average price of Gold: 47,000 Cr a tonne')
+
+    await wrapper.get('input[type=radio][value=stolen]').setValue(true)
+    await flushPromises()
+    expect(router.currentRoute.value.query).toMatchObject({ side: 'blackmarket', commodity: 'gold', cargo: 'stolen' })
+    expect(api.blackMarketQueries.at(-1)).not.toHaveProperty('illegal')
   })
 
   it('compares prices by the chosen group, with the filters from the address', async () => {

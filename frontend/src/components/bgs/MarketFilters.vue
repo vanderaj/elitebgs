@@ -26,6 +26,9 @@
         :model-value="view.commodity"
         :loading="commodities === null"
         :prepend-inner-icon="mdiPackageVariantClosed"
+        :clearable="view.side === 'blackmarket'"
+        :hint="view.side === 'blackmarket' ? 'Optional: leave it empty to list every black market' : undefined"
+        :persistent-hint="view.side === 'blackmarket'"
         auto-select-first
         no-data-text="No commodity has that name"
         @update:model-value="(commodity: string | null) => emit('change', { commodity })"
@@ -35,9 +38,19 @@
         label="I want to"
         :model-value="view.side"
         hide-details
-        @update:model-value="(side: Side | null) => side && emit('change', { side })"
+        @update:model-value="(side: Mode | null) => side && emit('change', { side })"
       >
-        <v-radio v-for="s in SIDES" :key="s" :label="SIDE_LABELS[s]" :value="s" />
+        <v-radio v-for="s in MODES" :key="s" :label="SIDE_LABELS[s]" :value="s" />
+      </v-radio-group>
+      <v-radio-group
+        v-if="view.side === 'blackmarket' && view.commodity"
+        inline
+        label="The cargo is"
+        :model-value="view.cargo"
+        hide-details
+        @update:model-value="(cargo: Cargo | null) => cargo && emit('change', { cargo })"
+      >
+        <v-radio v-for="c in CARGOES" :key="c" :label="CARGO_LABELS[c]" :value="c" />
       </v-radio-group>
     </div>
 
@@ -151,9 +164,14 @@ import type { Commodity } from '@/api/markets'
 import { useDebounce } from '@/composables/useDebounce'
 import { useGameNamesStore } from '@/stores/gameNames'
 import {
+  type Cargo,
+  CARGO_LABELS,
+  CARGOES,
   DEFAULT_MAX_AGE,
   MAX_AGES,
   type MarketView,
+  type Mode,
+  MODES,
   ORIGIN_LABELS,
   ORIGINS,
   type Origin,
@@ -161,8 +179,6 @@ import {
   SECURITY_LABELS,
   type Security,
   SIDE_LABELS,
-  SIDES,
-  type Side,
   STATION_TYPES,
   UNOFFERED,
 } from '@/utils/markets'

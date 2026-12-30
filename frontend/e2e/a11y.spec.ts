@@ -25,6 +25,7 @@ import ingameids from './fixtures/ingameids.json' with { type: 'json' }
 import installations from './fixtures/installations-list.json' with { type: 'json' }
 import marketCommodities from './fixtures/market-commodities.json' with { type: 'json' }
 import marketStats from './fixtures/market-stats.json' with { type: 'json' }
+import blackMarkets from './fixtures/black-markets.json' with { type: 'json' }
 import markets from './fixtures/markets-list.json' with { type: 'json' }
 import health from './fixtures/health.json' with { type: 'json' }
 import ownerChanges from './fixtures/owner-changes.json' with { type: 'json' }
@@ -57,6 +58,7 @@ const ROUTES = [
   '/tick',
   '/markets',
   '/markets?commodity=grain&side=supply&nearSystem=Arque&maxDistance=200&sort=distance&security=low&security=medium',
+  '/markets?side=blackmarket&commodity=battleweapons&nearSystem=Sol&maxDistance=200',
   '/powerplay/boom-acquisitions?power=Aisling%20Duval',
   '/powerplay/boom-reinforcements?power=Aisling%20Duval',
   '/no/such/page',
@@ -105,6 +107,7 @@ async function mockApi(page: Page, loggedIn = false) {
   await page.route('**/api/ebgs/v6/markets/commodities', (route) => route.fulfill({ json: marketCommodities }))
   await page.route('**/api/ebgs/v6/markets/stats?**', (route) => route.fulfill({ json: marketStats }))
   await page.route('**/api/ebgs/v6/markets?**', (route) => route.fulfill({ json: markets }))
+  await page.route('**/api/ebgs/v6/markets/black-markets?**', (route) => route.fulfill({ json: blackMarkets }))
   await page.route('**/api/ebgs/v6/powerplay/boom-acquisitions?**', (route) =>
     route.fulfill({ json: boomAcquisitions }),
   )

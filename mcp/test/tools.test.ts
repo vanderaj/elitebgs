@@ -421,6 +421,73 @@ describe('market tools', () => {
     expect(query?.has('nearSystem')).toBe(false)
   })
 
+  it('find_black_markets finds where a commodity is illegal, near a system', async () => {
+    const api = fakeApi({
+      '/ebgs/v6/markets/black-markets': () => ({
+        commodity: { symbol: 'battleweapons', name: 'Battle Weapons', category: 'Weapons', rare: false },
+        average_price: 7137,
+        ...page([
+          {
+            market_id: '3228342528',
+            station: {
+              _id: '6b2702f0864ee4e985ee3ab3',
+              name: 'Horch Port',
+              type: 'orbis',
+              distance_from_star: 412.4,
+            },
+            system: { _id: '6b2702f0864ee4e985ee3ab1', name: 'Arque' },
+            distance: 60.42,
+            updated_at: '2026-12-29T10:00:00.000Z',
+            owner_active_states: [],
+            security_level: 'low',
+            government: '$government_anarchy;',
+            origin: 'original',
+            prohibited: [
+              { symbol: 'battleweapons', name: 'Battle Weapons', rare: false },
+              { symbol: 'newthing', rare: false },
+            ],
+          },
+          {
+            market_id: '3228342529',
+            station: { _id: '6b2702f0864ee4e985ee3ab4', name: 'Quiet Hub' },
+            updated_at: '2026-12-29T09:00:00.000Z',
+            owner_active_states: [],
+            security_level: 'medium',
+            origin: 'original',
+          },
+        ]),
+      }),
+    })
+    const client = await connect(api)
+    const answer = await call(client, 'find_black_markets', {
+      commodity: 'Battle Weapons',
+      near_system: 'Arque',
+      security: ['Low'],
+    })
+    const query = api.requests.at(-1)?.query
+    expect(query?.get('illegal')).toBe('Battle Weapons')
+    expect(query?.get('nearSystem')).toBe('Arque')
+    expect(query?.getAll('security')).toEqual(['low'])
+    expect(answer.summary).toBe('2 black markets where Battle Weapons is illegal; page 1 of 1.')
+    expect(answer.data).toMatchObject({
+      commodity: 'Battle Weapons',
+      galactic_average_price: 7137,
+      stations: [
+        {
+          station: 'Horch Port',
+          station_type: 'Orbis Starport',
+          distance_from_star_ls: 412,
+          system: 'Arque',
+          distance_ly: 60.42,
+          illegal_here: ['Battle Weapons', 'newthing'],
+          security: 'low',
+          government: 'Criminal',
+        },
+        { station: 'Quiet Hub', illegal_here: 'not reported' },
+      ],
+    })
+  })
+
   it('list_commodities lists them, by category when asked', async () => {
     const api = fakeApi({
       '/ebgs/v6/markets/commodities': () => [

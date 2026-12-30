@@ -85,7 +85,7 @@ tags:
     description: >-
       Station markets from EDDN: each station's latest prices, demand and stock, with its
       owner's states and its system when they were seen. Markets not reported for 30 days
-      are deleted.
+      are deleted. Black markets are found through the stations that have one.
   - name: Outfitting
     description: >-
       Station outfitting from EDDN: the modules each station sold when last reported, with
@@ -125,6 +125,8 @@ paths:
     $ref: paths/markets-stats.yaml
   /ebgs/v6/markets/commodities:
     $ref: paths/markets-commodities.yaml
+  /ebgs/v6/markets/black-markets:
+    $ref: paths/markets-black-markets.yaml
   /ebgs/v6/outfitting:
     $ref: paths/outfitting.yaml
   /ebgs/v6/outfitting/stats:

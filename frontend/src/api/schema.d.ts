@@ -184,6 +184,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ebgs/v6/markets/black-markets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find black markets
+         * @description Stations with a black market whose latest market report matches every filter, newest report first, 10 per page unless `limit` says otherwise. Give `nearSystem` to look within `maxDistance` light years of a system, nearest first. Each carries the commodities its market reported as illegal there, when the report said, and the owner's states and the system's security, government and population then. Only stations with a market reported in the last 30 days are found. EDDN carries no black market prices.
+         */
+        get: operations["listBlackMarkets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/ebgs/v6/outfitting": {
         parameters: {
             query?: never;
@@ -1156,6 +1176,51 @@ export interface components {
                 quantity?: components["schemas"]["Quartiles"];
             }[];
         };
+        /** @description A station with a black market, as its market was last reported, with the station's situation then and the commodities the market said were illegal there. */
+        BlackMarket: {
+            /** @description The game's market id. */
+            market_id: string;
+            station: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+                type?: string;
+                /** @description FDev symbol of its main economy. */
+                economy?: string;
+                /** @description Light seconds from the arrival star. */
+                distance_from_star?: number;
+            };
+            system?: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description Light years from `nearSystem`, when given. */
+            distance?: number;
+            updated_at: components["schemas"]["DateTime"];
+            /** @description The faction that owned the station when it was reported. */
+            owner?: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description The owner's active states then. */
+            owner_active_states: components["schemas"]["ActiveState"][];
+            /** @enum {string} */
+            security_level: "low" | "medium" | "high" | "none";
+            /** @description FDev government symbol of the system then. */
+            government?: string;
+            /** @description The system's population then. */
+            population?: number;
+            /** @enum {string} */
+            origin: "colonised" | "original";
+            /** @description Commodities illegal at the station, as its market reported them. Absent when the report didn't say: only some tools send it (those reading Frontier's companion API). Stolen goods of any kind can also be sold at a black market. */
+            prohibited?: components["schemas"]["Commodity"][];
+        };
+        BlackMarketPage: {
+            /** @description The commodity asked about with `illegal`. */
+            commodity?: components["schemas"]["Commodity"];
+            /** @description With `illegal`: the galactic average price, in credits a tonne, that markets list for the commodity (the median of their mean prices). A guide to its value, not what a black market pays: EDDN carries no black market prices. */
+            average_price?: number;
+            docs?: components["schemas"]["BlackMarket"][];
+        } & components["schemas"]["Page"];
         /** @description A ship module sold at outfitting. Names come from EDCD's FDevIDs. */
         Module: {
             /** @description Lower-case symbol, as EDDN sends it (`int_hyperdrive_size5_class5`). */
@@ -1435,10 +1500,10 @@ export interface components {
         maxDistance: number;
         /** @description What to compare: the system's `security` level or `government`, the station's main `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised or original). `none` gives one group, `all`. */
         stockGroupBy: "none" | "security" | "government" | "economy" | "state" | "stationType" | "origin";
-        /** @description A module's symbol in lower case, as `GET /outfitting/modules` lists them (`int_hyperdrive_size5_class5`). Repeat, up to 10 times, for stations that sell every one. */
-        outfittingModule: string[];
         /** @description `distance` (nearest first; needs `nearSystem`, and is the default with it), `updated` (newest report first; the default without it) or `arrival` (nearest the star first). */
         stockSort: "distance" | "updated" | "arrival";
+        /** @description A module's symbol in lower case, as `GET /outfitting/modules` lists them (`int_hyperdrive_size5_class5`). Repeat, up to 10 times, for stations that sell every one. */
+        outfittingModule: string[];
         /** @description The station's id. */
         stationIdQuery: components["schemas"]["ObjectId"];
         /** @description A ship's symbol in lower case, as `GET /shipyards/ships` lists them (`python`, `type9`). Repeat, up to 10 times, for shipyards that sell every one. */
@@ -1925,6 +1990,63 @@ export interface operations {
                     "application/json": components["schemas"]["Commodity"][];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listBlackMarkets: {
+        parameters: {
+            query?: {
+                /** @description Only stations whose market reported this commodity (name or symbol) as illegal there, which is where a black market buys it. */
+                illegal?: string;
+                /** @description Only stations reported in the last `maxAge` days. Reports (markets, outfitting, shipyards) not renewed for 30 days are deleted, so 30 is the most. */
+                maxAge?: components["parameters"]["marketMaxAge"];
+                /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
+                economy?: components["parameters"]["marketEconomy"];
+                /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
+                minStrength?: components["parameters"]["marketMinStrength"];
+                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the station was reported; `none` for an owner with no active state. Repeat to match any of several. */
+                state?: components["parameters"]["marketState"];
+                /** @description FDev government symbol of the system when the station was reported, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+                government?: components["parameters"]["marketGovernment"];
+                /** @description The system's security level when the station was reported. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+                security?: components["parameters"]["marketSecurity"];
+                /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
+                stationType?: components["parameters"]["marketStationType"];
+                /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
+                origin?: components["parameters"]["marketOrigin"];
+                /** @description The system's population when the station was reported is at least this. */
+                minPopulation?: components["parameters"]["marketMinPopulation"];
+                /** @description The system's population when the station was reported is at most this. */
+                maxPopulation?: components["parameters"]["marketMaxPopulation"];
+                /** @description Only stations within `maxDistance` of this system (name, ignoring case). */
+                nearSystem?: components["parameters"]["nearSystem"];
+                /** @description Light years from `nearSystem`, which it needs. */
+                maxDistance?: components["parameters"]["maxDistance"];
+                /** @description `distance` (nearest first; needs `nearSystem`, and is the default with it), `updated` (newest report first; the default without it) or `arrival` (nearest the star first). */
+                sort?: components["parameters"]["stockSort"];
+                /** @description Page number, from 1. Each page holds 10 results, or as many as `limit` says. */
+                page?: components["parameters"]["page"];
+                /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
+                limit?: components["parameters"]["limit"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of black markets. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlackMarketPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
         };

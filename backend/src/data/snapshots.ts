@@ -21,6 +21,8 @@
 
 import { sql, type RawBuilder } from 'kysely'
 
+import type { ActiveState, FactionId, StationId, SystemId } from '@elitebgs/db'
+
 import { db } from '../db.ts'
 
 /** A market id at or above this is a station built by colonisation (2025 on); older ids are below 3.97e9. */
@@ -156,4 +158,68 @@ export function nearness(near: Nearby | undefined): {
 /** A distance in light years to two decimals, or null. */
 export function roundDistance(distance: number | null): number | null {
   return distance === null ? null : Math.round(distance * 100) / 100
+}
+
+/** A station as a list of reports shows it: the report's time and snapshot, with names. */
+export interface ReportedStation {
+  market_id: string
+  station_id: StationId
+  station_name: string
+  station_type: string | null
+  station_economy: string | null
+  distance_from_star: number | null
+  system_id: SystemId | null
+  system_name: string | null
+  distance: number | null
+  updated_at: Date
+  owner_id: FactionId | null
+  owner_name: string | null
+  owner_active_states: ActiveState[]
+  security_level: SecurityLevel
+  government: string | null
+  population: string | null
+  origin: 'colonised' | 'original'
+}
+
+/** How a list of reported stations is ordered. */
+export type ReportSort = 'distance' | 'updated' | 'arrival'
+
+/**
+ * A page of the stations whose report in `table` matches the filter and the extra conditions:
+ * nearest first (with a system to search near), else newest report first, or nearest the
+ * arrival star. `columns` adds one column, `extra`, to each row.
+ */
+export async function findReportedStations(
+  table: RawBuilder<unknown>,
+  extra: RawBuilder<unknown>[],
+  filter: SnapshotFilter,
+  options: { near?: Nearby | undefined; sort: ReportSort; page: number; limit: number; columns?: RawBuilder<unknown> },
+): Promise<{ total: number; listings: (ReportedStation & { extra?: unknown })[] }> {
+  const where = [...conditions(filter), ...extra]
+  const { distance, within } = nearness(options.near)
+  if (within) where.push(within)
+  const order = {
+    distance: options.near ? sql`${distance} asc` : sql`m.updated_at desc`,
+    updated: sql`m.updated_at desc`,
+    arrival: sql`st.distance_from_star asc nulls last`,
+  }[options.sort]
+  const result = await sql<ReportedStation & { extra?: unknown; total: string }>`
+    select m.market_id, st._id as station_id, st.name as station_name, st.type as station_type,
+      st.economy as station_economy, st.distance_from_star, sy._id as system_id, sy.name as system_name,
+      ${distance} as distance, m.updated_at, m.controlling_minor_faction_id as owner_id, f.name as owner_name,
+      m.owner_active_states, ${SECURITY_LEVEL} as security_level, m.system_government as government,
+      m.system_population as population, ${ORIGIN} as origin, count(*) over () as total
+      ${options.columns ? sql`, ${options.columns} as extra` : sql``}
+    from ${table} m
+    join stations st on st.market_id = m.market_id
+    left join systems sy on sy._id = st.system_id
+    left join factions f on f._id = m.controlling_minor_faction_id
+    where ${sql.join(where, sql` and `)}
+    order by ${order}, m.market_id
+    limit ${options.limit} offset ${(options.page - 1) * options.limit}
+  `.execute(db)
+  return {
+    total: result.rows.length > 0 ? Number(result.rows[0]?.total) : 0,
+    listings: result.rows.map(({ total: _total, ...row }) => ({ ...row, distance: roundDistance(row.distance) })),
+  }
 }

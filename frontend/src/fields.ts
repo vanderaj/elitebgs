@@ -237,6 +237,11 @@ export const FIELDS = {
     'When a commander last sent this market to EDDN. Markets nobody reports for 30 days are removed.',
     { guide: 'markets' },
   ),
+  illegalHere: field(
+    'Illegal here',
+    'Commodities illegal at the station, as its last market report said. Its black market buys these, and stolen goods of any kind. Not every report says.',
+    { guide: 'black-markets' },
+  ),
   username: field('User name', 'The Discord user name, updated each time the user logs in.'),
   discordId: field('Discord ID', "The user's Discord account number, which never changes."),
   access: field('Access', 'Normal, administrator, or banned (can no longer change what it monitors).'),

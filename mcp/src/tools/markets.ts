@@ -20,7 +20,7 @@
 import type { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 
-import { docsOf, type MarketListing } from '../api/client.ts'
+import { type BlackMarket, docsOf, type MarketListing } from '../api/client.ts'
 import type { Names } from '../names.ts'
 import { addTool, pageInput, paging, storedValues, type ToolContext } from './common.ts'
 
@@ -249,6 +249,76 @@ export function registerMarketTools(server: McpServer, context: ToolContext): vo
       return {
         summary: `${String(commodities.length)} ${commodities.length === 1 ? 'commodity' : 'commodities'}${args.category ? ` in ${args.category}` : ''}.`,
         data: { commodities },
+      }
+    },
+  )
+
+  addTool(
+    server,
+    context,
+    {
+      name: 'find_black_markets',
+      title: 'Where to sell illegal or stolen goods',
+      description: `Stations with a black market, where commanders sell stolen cargo and goods that are illegal at that station, 10 per page, newest market report first, or nearest first with near_system. Give commodity to find only stations whose market reported it as illegal there (the answer then includes the galactic average price markets list for it, a guide to its value). Each result lists the goods illegal at the station when its market report said so (not every report does), and has the same filters as get_market_stats: low security and Criminal (formerly Anarchy) systems are the usual smuggling targets. EDDN carries no black market prices, so none are given.`,
+      input: z.object({
+        commodity: z
+          .string()
+          .trim()
+          .min(1)
+          .max(100)
+          .optional()
+          .describe('Only stations where this commodity is illegal, such as "Battle Weapons" or "Slaves".'),
+        near_system: z
+          .string()
+          .trim()
+          .min(1)
+          .max(100)
+          .optional()
+          .describe('Only stations near this system (its name, ignoring case).'),
+        max_distance_ly: z.number().min(0).max(500).default(50).describe('Light years from near_system.'),
+        sort: z
+          .enum(['distance', 'updated', 'arrival'])
+          .optional()
+          .describe(
+            '"distance" (nearest first; the default with near_system), "updated" (newest report first; the default without) or "arrival" (nearest the star first).',
+          ),
+        ...filterInput,
+        page: pageInput,
+      }),
+    },
+    async (args, { api, names }) => {
+      const page = await api.listBlackMarkets({
+        illegal: args.commodity,
+        ...filterQuery(names, args),
+        ...(args.near_system ? { nearSystem: args.near_system, maxDistance: args.max_distance_ly } : {}),
+        sort: args.sort,
+        page: args.page,
+      })
+      const stations = docsOf<BlackMarket>(page).map((b) => ({
+        station: b.station.name,
+        station_type: names.label('station', b.station.type),
+        distance_from_star_ls:
+          b.station.distance_from_star === undefined ? undefined : Math.round(b.station.distance_from_star),
+        system: b.system?.name,
+        distance_ly: b.distance,
+        illegal_here: b.prohibited?.map((c) => c.name ?? c.symbol) ?? 'not reported',
+        owner: b.owner?.name,
+        owner_states: b.owner_active_states.map((s) => names.label('state', s.state) ?? s.state),
+        security: b.security_level,
+        government: names.label('government', b.government),
+        reported_at: b.updated_at,
+      }))
+      const { total, pages } = paging(page)
+      const commodity = page.commodity ? (page.commodity.name ?? page.commodity.symbol) : undefined
+      const where = commodity ? ` where ${commodity} is illegal` : ''
+      return {
+        summary: `${String(total)} black ${total === 1 ? 'market' : 'markets'}${where}; page ${String(args.page)} of ${String(pages)}.`,
+        data: {
+          commodity,
+          galactic_average_price: page.average_price,
+          ...paging(page),
+          stations,
+        },
       }
     },
   )

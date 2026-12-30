@@ -25,6 +25,7 @@ import type { ActiveState, FactionId, StationId, SystemId } from '@elitebgs/db'
 import { db } from '../db.ts'
 import {
   conditions,
+  findReportedStations,
   groupOrder,
   groupValues,
   nearness,
@@ -32,6 +33,8 @@ import {
   roundDistance,
   SECURITY_LEVEL,
   type Nearby,
+  type ReportedStation,
+  type ReportSort,
   type SecurityLevel,
   type SnapshotFilter,
   type SnapshotGroup,
@@ -246,4 +249,43 @@ export async function findMarketListings(
       distance: roundDistance(row.distance),
     })),
   }
+}
+
+/** A station with a black market, and the commodities its market reported as illegal there (null: not reported). */
+export type BlackMarket = ReportedStation & { prohibited: string[] | null }
+
+/**
+ * A page of the stations with a black market whose market report matches the filter, and
+ * that report this commodity (symbol) as illegal when one is given.
+ */
+export async function findBlackMarkets(
+  filter: MarketFilter,
+  options: { near?: Nearby | undefined; sort: ReportSort; page: number; limit: number; illegal?: string | undefined },
+): Promise<{ total: number; listings: BlackMarket[] }> {
+  const extra = [sql`'blackmarket' = any(st.services)`]
+  if (options.illegal !== undefined) extra.push(sql`m.prohibited @> array[${options.illegal}]::text[]`)
+  const { total, listings } = await findReportedStations(sql.raw('markets'), extra, filter, {
+    ...options,
+    columns: sql`m.prohibited`,
+  })
+  return {
+    total,
+    listings: listings.map(({ extra: prohibited, ...station }) => ({
+      ...station,
+      prohibited: Array.isArray(prohibited) ? prohibited.filter((p): p is string => typeof p === 'string') : null,
+    })),
+  }
+}
+
+/**
+ * The median of the galactic average price (FDev's mean price) that markets list for a
+ * commodity, or null when none lists it.
+ */
+export async function galacticAveragePrice(commodityId: number): Promise<number | null> {
+  const result = await sql<{ price: number | null }>`
+    select percentile_cont(0.5) within group (order by mean_price) as price
+    from market_commodities where commodity_id = ${commodityId} and mean_price > 0
+  `.execute(db)
+  const price = result.rows[0]?.price
+  return price === null || price === undefined ? null : Math.round(price)
 }

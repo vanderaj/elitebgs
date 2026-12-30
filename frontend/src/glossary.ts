@@ -92,6 +92,11 @@ export const GLOSSARY = {
     'Each station’s commodity market as a commander last saw it: what it pays for each good it buys, what it asks for each good it sells, and how much it wants or has. Elite BGS keeps only the latest market of each station, and drops one nobody has reported for 30 days. Fleet carriers and construction sites are left out.',
     'Prices follow the background simulation. A station whose owner is in Boom or Expansion usually pays more, and lower security often pays more too. Population, station size and the strength of the station’s economy decide how much it trades: stations built by colonisation report their economies’ combined strength, and the strongest trade the most. With each market Elite BGS keeps the owner’s states and the system’s security, government and population at the time, so the Markets page can compare them.',
   ),
+  'black-markets': term(
+    'Black markets',
+    'Many stations have a black market, which buys what the station’s own market won’t: stolen cargo of any kind, and goods that are illegal in that station’s jurisdiction, such as slaves or battle weapons where they are banned. What is illegal depends on the station, so a good legal in one system can be contraband in the next.',
+    'Elite BGS knows which stations have a black market from their services, and what is illegal at a station from its market reports, when the tool that sent the report includes it (not every tool does). Nothing shared through EDDN says what a black market pays, so Elite BGS shows no black market prices: the galactic average price that markets list for a good is a guide to its value. Low security and Criminal systems are the usual places to sell.',
+  ),
   updates: term(
     'Last updated',
     'Elite BGS only learns about a system when a commander running a tool that shares data visits it, so quiet systems can be days out of date. Each page says when its data last changed and whether that was since the latest tick.',

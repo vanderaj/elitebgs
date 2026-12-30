@@ -19,32 +19,13 @@
 <template>
   <section aria-labelledby="market-list">
     <h2 id="market-list" class="text-headline-small mb-2">{{ heading }}</h2>
-    <div class="d-flex flex-wrap ga-4 mb-2">
-      <v-text-field
-        class="near-field"
-        label="Near system"
-        :model-value="nearText"
-        :prepend-inner-icon="mdiMapMarkerRadiusOutline"
-        clearable
-        hint="Exact system name"
-        @update:model-value="typeNear"
-      />
-      <v-select
-        class="small-field"
-        label="Within"
-        :items="DISTANCES.map((d) => ({ title: `${String(d)} ly`, value: d }))"
-        :model-value="view.maxDistance"
-        :disabled="!view.nearSystem"
-        @update:model-value="(maxDistance: number) => emit('change', { maxDistance })"
-      />
-      <v-select
-        class="small-field"
-        label="Sort by"
-        :items="sortItems"
-        :model-value="sort"
-        @update:model-value="(next: Sort) => emit('change', { sort: next })"
-      />
-    </div>
+    <nearby-controls
+      :near-system="view.nearSystem"
+      :max-distance="view.maxDistance"
+      :sort="sort"
+      :sorts="sorts"
+      @change="(next) => emit('change', next)"
+    />
     <p role="status" class="text-body-medium mb-2">{{ status }}</p>
     <template v-if="total">
       <columns-help :fields="headers.map((h) => h.field)" />
@@ -110,7 +91,6 @@
 </template>
 
 <script setup lang="ts">
-import { mdiMapMarkerRadiusOutline } from '@mdi/js'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { docsOf } from '@/api/client'
 import { fetchMarkets, MarketQueryError, type MarketListing } from '@/api/markets'
@@ -118,9 +98,9 @@ import LoadingOutline from '@/components/LoadingOutline.vue'
 import ColumnHeader from '@/components/bgs/ColumnHeader.vue'
 import ColumnsHelp from '@/components/bgs/ColumnsHelp.vue'
 import CopyName from '@/components/bgs/CopyName.vue'
+import NearbyControls from '@/components/bgs/NearbyControls.vue'
 import StateChips from '@/components/bgs/StateChips.vue'
 import UpdatedAt from '@/components/bgs/UpdatedAt.vue'
-import { useDebounce } from '@/composables/useDebounce'
 import { useLatestRequest } from '@/composables/useLatestRequest'
 import { PAGE_SIZES, type PageSize, pageSizeOptions, toPageSize } from '@/composables/usePagedList'
 import { FIELDS, type Field } from '@/fields'
@@ -130,18 +110,16 @@ import {
   formatCredits,
   formatLightYears,
   listQuery,
+  marketSort,
   type MarketView,
   ORIGIN_LABELS,
   SECURITY_LABELS,
-  type Sort,
   SORT_LABELS,
   SORTS,
 } from '@/utils/markets'
 
 const { view, commodityName } = defineProps<{ view: MarketView; commodityName: string }>()
 const emit = defineEmits<{ change: [Partial<MarketView>] }>()
-
-const DISTANCES = [10, 20, 30, 50, 100, 200, 500] as const
 
 const names = useGameNamesStore()
 const page = ref(1)
@@ -153,25 +131,8 @@ const failure = ref<string | null>(null)
 const requests = useLatestRequest()
 
 // Nearest first needs a system to measure from
-const sort = computed((): Sort => (view.sort === 'distance' && !view.nearSystem ? 'price' : view.sort))
-const sortItems = computed(() =>
-  SORTS.filter((s) => s !== 'distance' || view.nearSystem).map((s) => ({ title: SORT_LABELS[s], value: s })),
-)
-
-// The system name as typed: the page's state changes once the typing pauses
-const nearText = ref('')
-const debounce = useDebounce(600)
-watch(
-  () => view.nearSystem,
-  (near) => {
-    if ((near ?? '') !== nearText.value.trim()) nearText.value = near ?? ''
-  },
-  { immediate: true },
-)
-function typeNear(text: string | null) {
-  nearText.value = text ?? ''
-  debounce.run(() => emit('change', { nearSystem: nearText.value.trim() || null }))
-}
+const sort = computed(() => marketSort(view))
+const sorts = computed(() => SORTS.filter((s) => s !== 'distance' || view.nearSystem))
 
 // What the list is of, without the page: a change to it starts again at page 1
 const listKey = computed(() => JSON.stringify(listQuery(view, 1, 10)))
@@ -250,13 +211,6 @@ const headers = computed((): Header[] => [
 </script>
 
 <style scoped>
-.near-field {
-  min-width: 240px;
-  max-width: 320px;
-}
-.small-field {
-  max-width: 220px;
-}
 .entity-link {
   color: rgb(var(--v-theme-secondary));
   text-decoration: underline;

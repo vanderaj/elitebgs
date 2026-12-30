@@ -43,6 +43,7 @@ export const TOOL_OPERATIONS: Record<string, string[]> = {
   get_market_stats: ['getMarketStats'],
   find_markets: ['listMarkets'],
   list_commodities: ['listCommodities'],
+  find_black_markets: ['listBlackMarkets'],
   find_outfitting: ['listModules', 'listOutfitting'],
   get_outfitting_stats: ['listModules', 'getOutfittingStats'],
   list_modules: ['listModules'],

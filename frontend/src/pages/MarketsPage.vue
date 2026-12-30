@@ -21,7 +21,8 @@
     <h1 class="text-headline-large mb-4">Markets</h1>
     <p class="text-body-large mb-2">
       Compare what stations pay for a commodity, or ask for it, by security, government, economy, the owner’s state,
-      station type or colonised against original stations, and find the best places to trade it.
+      station type or colonised against original stations, and find the best places to trade it, or the black markets
+      that buy stolen and illegal goods.
     </p>
     <p class="text-body-medium mb-4">
       Each station’s latest market reported to EDDN is used, with its owner’s states and its system’s security,
@@ -33,6 +34,12 @@
     <p v-if="commoditiesFailed" role="status" class="mb-4">
       The list of commodities could not be loaded. Try again later.
     </p>
+    <black-market-list
+      v-else-if="view.side === 'blackmarket'"
+      :view="view"
+      :commodity-name="commodityName"
+      @change="change"
+    />
     <p v-else-if="!view.commodity" role="status">Choose a commodity to compare its prices.</p>
     <template v-else>
       <market-stats :view="view" :commodity-name="commodityName" @change="change" />
@@ -46,6 +53,7 @@ import { useHead } from '@unhead/vue'
 import { computed, onMounted, shallowRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { type Commodity, fetchCommodities } from '@/api/markets'
+import BlackMarketList from '@/components/bgs/BlackMarketList.vue'
 import MarketFilters from '@/components/bgs/MarketFilters.vue'
 import MarketList from '@/components/bgs/MarketList.vue'
 import MarketStats from '@/components/bgs/MarketStats.vue'
@@ -71,7 +79,12 @@ const commodityName = computed(() => {
   return commodities.value?.find((c) => c.symbol === symbol)?.name ?? symbol ?? ''
 })
 
-useHead({ title: () => (view.value.commodity ? `Markets: ${commodityName.value}` : 'Markets') })
+useHead({
+  title: () => {
+    if (view.value.side === 'blackmarket') return 'Black markets'
+    return view.value.commodity ? `Markets: ${commodityName.value}` : 'Markets'
+  },
+})
 
 function change(next: Partial<MarketView>) {
   void router.replace({ query: viewQuery({ ...view.value, ...next }) })

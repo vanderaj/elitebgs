@@ -33,7 +33,6 @@ import {
   type Module,
   type Ship,
   type StockKind,
-  type StockListing,
   type StockSort,
 } from '../data/outfitting.ts'
 import type { SnapshotGroup } from '../data/snapshots.ts'
@@ -41,7 +40,7 @@ import { type ApiDoc, type ApiPage, pageNumber, pageOf } from '../data/pg.ts'
 
 import { type ApiQuery, lowerList, pageLimit, pageOf as requestedPage } from './query.ts'
 import { moduleDisplayName } from './module_names.ts'
-import { filterOf, maxAgeOf, nearOf } from './snapshot_query.ts'
+import { filterOf, maxAgeOf, nearOf, reportedStationDoc } from './snapshot_query.ts'
 
 function moduleDoc(module: Module): ApiDoc {
   const doc: ApiDoc = { symbol: module.symbol, name: moduleDisplayName(module) }
@@ -97,33 +96,6 @@ export async function getStockStats(kind: StockKind, q: ApiQuery): Promise<ApiDo
   return { [itemsKey(kind)]: docs, groupBy, maxAge: maxAgeOf(q), stations, groups }
 }
 
-function listingDoc(listing: StockListing): ApiDoc {
-  const doc: ApiDoc = {
-    market_id: listing.market_id,
-    station: {
-      _id: listing.station_id,
-      name: listing.station_name,
-      ...(listing.station_type === null ? {} : { type: listing.station_type }),
-      ...(listing.station_economy === null ? {} : { economy: listing.station_economy }),
-      ...(listing.distance_from_star === null ? {} : { distance_from_star: listing.distance_from_star }),
-    },
-    updated_at: listing.updated_at,
-    owner_active_states: listing.owner_active_states,
-    security_level: listing.security_level,
-    origin: listing.origin,
-  }
-  if (listing.system_id !== null && listing.system_name !== null) {
-    doc.system = { _id: listing.system_id, name: listing.system_name }
-  }
-  if (listing.owner_id !== null && listing.owner_name !== null) {
-    doc.owner = { _id: listing.owner_id, name: listing.owner_name }
-  }
-  if (listing.distance !== null) doc.distance = listing.distance
-  if (listing.government !== null) doc.government = listing.government
-  if (listing.population !== null) doc.population = Number(listing.population)
-  return doc
-}
-
 /** A page of the stations selling everything asked about: nearest first near a system, else newest. */
 export async function listStockStations(kind: StockKind, q: ApiQuery): Promise<ApiPage & ApiDoc> {
   const { ids, docs } = await itemsOf(kind, q)
@@ -136,7 +108,7 @@ export async function listStockStations(kind: StockKind, q: ApiQuery): Promise<A
   return {
     [itemsKey(kind)]: docs,
     ...pageOf(
-      listings.map((listing) => listingDoc(listing)),
+      listings.map((listing) => reportedStationDoc(listing)),
       total,
       page,
       limit,
