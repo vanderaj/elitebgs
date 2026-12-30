@@ -22,7 +22,7 @@ import { databaseIsUp } from '@elitebgs/db'
 import { bugsnagClient } from './bugsnag.ts'
 import { logger } from './log.ts'
 import { pool } from './db.ts'
-import { rejections } from './journal/index.ts'
+import { marketStatus, rejections } from './journal/index.ts'
 import { queueStats, SILENCE_LIMIT_MS, status } from './listener.ts'
 
 export const app = express()
@@ -49,6 +49,8 @@ app.get('/health', async (_req, res) => {
     queue: queueStats(),
     // Messages ignored on purpose since startup, by reason (old software, fleet carriers...)
     rejections,
+    // Markets stored and deleted (not reported for 30 days) since startup
+    markets: marketStatus,
   })
 })
 

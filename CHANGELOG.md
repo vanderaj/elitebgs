@@ -77,6 +77,7 @@ Details of these issues are deliberately left out.
 - A user's PowerPlay pledge is stored with their account ([#77](https://github.com/vanderaj/elitebgs/pull/77)).
 - Installations (orbital installations such as listening posts and relay stations) have a table of their own. They can be the stake in a war or election, and nothing else records them. Conflict sides link the installation at stake when it is known ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
 - A user's squadron factions (a primary faction and up to ten more supported, up to ten enemies) are stored with their account ([#87](https://github.com/vanderaj/elitebgs/pull/87)).
+- Station markets are stored: each station's latest prices, demand and stock, with the owner's states and the system's security, government and population when the market was seen. A newer market replaces the old one; there is no market history, and a market nobody has reported for 30 days is deleted. Commodity names come from EDCD's FDevIDs ([#95](https://github.com/vanderaj/elitebgs/pull/95)).
 
 ### API
 
@@ -195,6 +196,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - Megaships owned by a faction of their own system, such as Dove Enigma, Dionysus and the Colonia bridge ships, are now stored as stations: they don't move and count as BGS assets. Stronghold carriers, detention and rescue ships and The Gnosis are still turned away, from EDDN and from the Spansh import ([#81](https://github.com/vanderaj/elitebgs/pull/81)).
 - Installations are recorded from FSS signal scans (EDDN's `fsssignaldiscovered` schema) and from conflict stakes, which also give their owner. The Spansh import now brings in the surface settlements Spansh lists without a type (most Odyssey settlements), and skips construction sites listed by name. A site moved from MongoDB is brought up to date with a Spansh import after the copy ([#82](https://github.com/vanderaj/elitebgs/pull/82)).
 - The construction-site market id trial is over: a finished surface settlement or port keeps its site's market id, an orbital station gets a new one. Sites are no longer logged, only counted as `construction-site` ([#85](https://github.com/vanderaj/elitebgs/pull/85)).
+- Markets are read from EDDN's `commodity` schema for stations the listener already knows, so fleet carriers and construction sites are left out. Commodities a market neither buys nor sells, and doesn't flag as produced or consumed, aren't stored. Companion API messages (game version `CAPI-Live-*`) are accepted as the live galaxy; `CAPI-Legacy-*` is still turned away. `/health` counts markets stored and deleted ([#95](https://github.com/vanderaj/elitebgs/pull/95)).
 
 ### tick_listener
 

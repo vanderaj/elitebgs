@@ -14,7 +14,8 @@
  * limitations under the License.
  */
 
-// Subscribes to the EDDN relay and hands each journal message to the journal.
+// Subscribes to the EDDN relay and hands each journal and market message to the journal.
+// Every hour it also deletes the markets nobody has reported for 30 days.
 
 import { Subscriber } from 'zeromq'
 
@@ -24,7 +25,7 @@ import { reportError } from './bugsnag.ts'
 import { config } from './config.ts'
 import { decodeFrame } from './eddn/frame.ts'
 import { logger } from './log.ts'
-import { JOURNAL_SCHEMAS, Journal } from './journal/index.ts'
+import { JOURNAL_SCHEMAS, Journal, MARKET_SCHEMA } from './journal/index.ts'
 
 /**
  * EDDN relays around 20 messages a second, so five silent minutes means the connection is
@@ -46,9 +47,14 @@ export const status: ListenerStatus = {
   reconnects: 0,
 }
 
+/** How often markets nobody has reported for 30 days are deleted */
+const MARKET_DELETION_INTERVAL_MS = 60 * 60 * 1000
+
 const journal = new Journal()
 let socket: Subscriber | undefined
 let watchdog: NodeJS.Timeout | undefined
+let marketDeletion: NodeJS.Timeout | undefined
+let deletingMarkets: Promise<void> | undefined
 
 /**
  * Messages waiting for or being processed. Bounded: during a burst, or while the database is
@@ -114,15 +120,35 @@ function handle(frame: Buffer): void {
     return
   }
   if (
-    typeof envelope === 'object' &&
-    envelope !== null &&
-    '$schemaRef' in envelope &&
-    typeof envelope.$schemaRef === 'string' &&
-    JOURNAL_SCHEMAS.includes(envelope.$schemaRef)
+    typeof envelope !== 'object' ||
+    envelope === null ||
+    !('$schemaRef' in envelope) ||
+    typeof envelope.$schemaRef !== 'string'
   ) {
-    const { message, header } = envelope as { message?: unknown; header?: unknown }
-    enqueue(() => journal.trackSystem(message, header))
+    return
   }
+  const { message, header } = envelope as { message?: unknown; header?: unknown }
+  if (JOURNAL_SCHEMAS.includes(envelope.$schemaRef)) {
+    enqueue(() => journal.trackSystem(message, header))
+  } else if (envelope.$schemaRef === MARKET_SCHEMA) {
+    enqueue(() => journal.trackMarket(message, header))
+  }
+}
+
+/** Delete old markets, unless the last run is still going. */
+function deleteOldMarkets(): void {
+  if (deletingMarkets) return
+  deletingMarkets = journal
+    .deleteOldMarkets()
+    .then((deleted) => {
+      if (deleted > 0) logger.info({ deleted }, 'Deleted markets not reported for 30 days')
+    })
+    .catch((err: unknown) => {
+      reportError(err)
+    })
+    .finally(() => {
+      deletingMarkets = undefined
+    })
 }
 
 /** Connect to EDDN, and reconnect whenever it falls silent. */
@@ -137,11 +163,15 @@ export function start(): void {
       connectToEDDN()
     }
   }, 10000).unref()
+  deleteOldMarkets()
+  marketDeletion = setInterval(deleteOldMarkets, MARKET_DELETION_INTERVAL_MS).unref()
 }
 
 /** Unsubscribe from EDDN, then wait for the messages already queued to be processed. */
 export async function stop(): Promise<void> {
   clearInterval(watchdog)
+  clearInterval(marketDeletion)
   socket?.close()
   await queue.drained()
+  await deletingMarkets
 }

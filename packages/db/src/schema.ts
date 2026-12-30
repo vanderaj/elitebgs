@@ -320,6 +320,43 @@ export interface StationHistoryTable {
   services: Generated<string[]>
 }
 
+/** A commodity by its symbol, the lower-case name EDDN sends (migration 0012). */
+export interface CommoditiesTable {
+  id: Generated<number>
+  symbol: string
+  /** from EDCD's FDevIDs; null for a symbol the listener added */
+  name: string | null
+  category: string | null
+  rare: Generated<boolean>
+}
+
+/** A station's latest market, with the station's situation when it was seen. */
+export interface MarketsTable {
+  market_id: Int8
+  updated_at: Timestamp
+  prohibited: string[] | null
+  controlling_minor_faction_id: FactionId | null
+  owner_active_states: JsonWithDefault<ActiveState[]>
+  owner_pending_states: JsonWithDefault<TrendingState[]>
+  system_security: string | null
+  system_government: string | null
+  system_population: Int8 | null
+}
+
+/** One commodity of a market. A bracket is 0 to 3, or null when traded only for now. */
+export interface MarketCommoditiesTable {
+  market_id: Int8
+  commodity_id: number
+  buy_price: number
+  sell_price: number
+  mean_price: number
+  stock: number
+  stock_bracket: number | null
+  demand: number
+  demand_bracket: number | null
+  status_flags: string[] | null
+}
+
 export interface TicksTable {
   _id: Id
   time: Timestamp
@@ -381,6 +418,9 @@ export interface Database {
   station_history: StationHistoryTable
   installations: InstallationsTable
   installation_owner_changes: InstallationOwnerChangesTable
+  commodities: CommoditiesTable
+  markets: MarketsTable
+  market_commodities: MarketCommoditiesTable
   ticks: TicksTable
   configs: ConfigsTable
   users: UsersTable
@@ -400,6 +440,9 @@ export type StationRow = Selectable<StationsTable>
 export type StationHistoryRow = Selectable<StationHistoryTable>
 export type InstallationRow = Selectable<InstallationsTable>
 export type InstallationOwnerChangeRow = Selectable<InstallationOwnerChangesTable>
+export type CommodityRow = Selectable<CommoditiesTable>
+export type MarketRow = Selectable<MarketsTable>
+export type MarketCommodityRow = Selectable<MarketCommoditiesTable>
 export type TickRow = Selectable<TicksTable>
 export type ConfigRow = Selectable<ConfigsTable>
 export type UserRow = Selectable<UsersTable>
