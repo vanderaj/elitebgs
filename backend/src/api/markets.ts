@@ -20,10 +20,13 @@
 import { BadRequestError } from '@elitebgs/service'
 
 import {
+  findBlackMarkets,
   findCommodity,
   findMarketListings,
+  galacticAveragePrice,
   listCommodities as findCommodities,
   marketStats,
+  type BlackMarket,
   type Commodity,
   type MarketGroup,
   type MarketListing,
@@ -33,16 +36,18 @@ import {
 import { type ApiDoc, type ApiPage, pageNumber, pageOf } from '../data/pg.ts'
 
 import { type ApiQuery, pageLimit, pageOf as requestedPage } from './query.ts'
-import { filterOf, maxAgeOf, nearOf, numberOf } from './snapshot_query.ts'
+import type { ReportSort } from '../data/snapshots.ts'
+import { filterOf, maxAgeOf, nearOf, numberOf, reportedStationDoc } from './snapshot_query.ts'
 
 export { DEFAULT_MAX_AGE, DEFAULT_MAX_DISTANCE } from './snapshot_query.ts'
 
 /** The commodity a request names; throws BadRequestError for one that isn't known. */
-async function commodityOf(q: ApiQuery): Promise<Commodity> {
-  if (!q.commodity) throw new BadRequestError('Add commodity: its name or symbol')
-  const commodity = await findCommodity(q.commodity)
+async function commodityOf(q: ApiQuery, param: 'commodity' | 'illegal' = 'commodity'): Promise<Commodity> {
+  const text = q[param]
+  if (!text) throw new BadRequestError(`Add ${param}: its name or symbol`)
+  const commodity = await findCommodity(text)
   if (!commodity) {
-    throw new BadRequestError(`Unknown commodity ${q.commodity}: GET /api/ebgs/v6/markets/commodities lists them`)
+    throw new BadRequestError(`Unknown commodity ${text}: GET /api/ebgs/v6/markets/commodities lists them`)
   }
   return commodity
 }
@@ -135,6 +140,47 @@ export async function listMarkets(q: ApiQuery): Promise<ApiPage & { commodity: A
     side,
     ...pageOf(
       listings.map((listing) => listingDoc(listing)),
+      total,
+      page,
+      limit,
+    ),
+  }
+}
+
+/**
+ * A page of the stations with a black market (whose latest market report matches the filters),
+ * nearest first near a system, else newest report first, each with the commodities its market
+ * reported as illegal there. With `illegal`, only stations that report that commodity as
+ * illegal, and the galactic average price markets list for it.
+ */
+export async function listBlackMarkets(q: ApiQuery): Promise<ApiPage & ApiDoc> {
+  const illegal = q.illegal ? await commodityOf(q, 'illegal') : undefined
+  const filter = filterOf(q)
+  const near = await nearOf(q)
+  const page = pageNumber(requestedPage(q))
+  const limit = pageLimit(q, { heavy: false })
+  const sort = (q.sort ?? (near ? 'distance' : 'updated')) as ReportSort
+  const [{ total, listings }, averagePrice] = await Promise.all([
+    findBlackMarkets(filter, { near, sort, page, limit, illegal: illegal?.symbol }),
+    illegal ? galacticAveragePrice(illegal.id) : null,
+  ])
+  const names = new Map((await findCommodities()).map((c) => [c.symbol, c]))
+  const blackMarketDoc = (listing: BlackMarket): ApiDoc => {
+    const { prohibited, ...station } = listing
+    const doc = reportedStationDoc(station)
+    if (prohibited !== null) {
+      doc.prohibited = prohibited.map((symbol) => {
+        const known = names.get(symbol)
+        return known ? commodityDoc(known) : { symbol, rare: false }
+      })
+    }
+    return doc
+  }
+  return {
+    ...(illegal ? { commodity: commodityDoc(illegal) } : {}),
+    ...(averagePrice === null ? {} : { average_price: averagePrice }),
+    ...pageOf(
+      listings.map((listing) => blackMarketDoc(listing)),
       total,
       page,
       limit,

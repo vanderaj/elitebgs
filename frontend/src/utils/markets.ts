@@ -19,10 +19,18 @@
 
 import type { ChartTheme } from '@charts'
 import type { LocationQuery, LocationQueryRaw } from 'vue-router'
-import type { MarketGroup, MarketListQuery, MarketStatsQuery } from '@/api/markets'
+import type { BlackMarket, BlackMarketQuery, MarketGroup, MarketListQuery, MarketStatsQuery } from '@/api/markets'
 
 export const SIDES = ['demand', 'supply'] as const
 export type Side = (typeof SIDES)[number]
+
+/** What the page is for: selling or buying at markets, or selling on a black market. */
+export const MODES = ['demand', 'supply', 'blackmarket'] as const
+export type Mode = (typeof MODES)[number]
+
+/** On a black market: cargo illegal at the station, or stolen (which any black market buys). */
+export const CARGOES = ['illegal', 'stolen'] as const
+export type Cargo = (typeof CARGOES)[number]
 
 export const GROUP_BYS = ['none', 'security', 'government', 'economy', 'state', 'stationType', 'origin'] as const
 export type GroupBy = (typeof GROUP_BYS)[number]
@@ -34,7 +42,9 @@ export const ORIGINS = ['colonised', 'original'] as const
 export type Origin = (typeof ORIGINS)[number]
 
 export const SORTS = ['price', 'distance', 'quantity', 'updated'] as const
-export type Sort = (typeof SORTS)[number]
+/** How black markets can be listed: they have no prices or quantities. */
+export const BLACK_MARKET_SORTS = ['distance', 'updated', 'arrival'] as const
+export type Sort = (typeof SORTS)[number] | (typeof BLACK_MARKET_SORTS)[number]
 
 export const DEFAULT_MAX_AGE = 7
 export const DEFAULT_MAX_DISTANCE = 50
@@ -44,7 +54,9 @@ export const MAX_AGES = [1, 3, 7, 14, 30] as const
 export interface MarketView {
   /** the commodity's symbol */
   commodity: string | null
-  side: Side
+  side: Mode
+  /** on a black market: what the cargo is */
+  cargo: Cargo
   groupBy: GroupBy
   maxAge: number
   economy: string[]
@@ -71,9 +83,15 @@ export const GROUP_BY_LABELS: Record<GroupBy, string> = {
   origin: 'Colonised or original',
 }
 
-export const SIDE_LABELS: Record<Side, string> = {
+export const SIDE_LABELS: Record<Mode, string> = {
   demand: 'Sell it (stations buying)',
   supply: 'Buy it (stations selling)',
+  blackmarket: 'Sell it on a black market',
+}
+
+export const CARGO_LABELS: Record<Cargo, string> = {
+  illegal: 'Illegal at the station',
+  stolen: 'Stolen (any black market)',
 }
 
 export const SORT_LABELS: Record<Sort, string> = {
@@ -81,6 +99,7 @@ export const SORT_LABELS: Record<Sort, string> = {
   distance: 'Nearest',
   quantity: 'Largest quantity',
   updated: 'Most recently reported',
+  arrival: 'Nearest the arrival star',
 }
 
 export const SECURITY_LABELS: Record<Security, string> = { high: 'High', medium: 'Medium', low: 'Low', none: 'None' }
@@ -141,7 +160,8 @@ export function parseView(query: LocationQuery): MarketView {
   const near = one(query.nearSystem)?.trim()
   return {
     commodity: commodity && /^[a-z0-9_]{1,64}$/.test(commodity) ? commodity : null,
-    side: oneOf(SIDES, one(query.side), 'demand'),
+    side: oneOf(MODES, one(query.side), 'demand'),
+    cargo: oneOf(CARGOES, one(query.cargo), 'illegal'),
     groupBy: oneOf(GROUP_BYS, one(query.groupBy), 'security'),
     maxAge: wholeNumber(one(query.maxAge), 1, 30) ?? DEFAULT_MAX_AGE,
     economy: many(query.economy),
@@ -155,7 +175,7 @@ export function parseView(query: LocationQuery): MarketView {
     maxPopulation: wholeNumber(one(query.maxPopulation), 0, 1e11),
     nearSystem: near && near.length <= 100 ? near : null,
     maxDistance: wholeNumber(one(query.maxDistance), 0, 500) ?? DEFAULT_MAX_DISTANCE,
-    sort: oneOf(SORTS, one(query.sort), 'price'),
+    sort: oneOf([...SORTS, ...BLACK_MARKET_SORTS], one(query.sort), 'price'),
   }
 }
 
@@ -164,6 +184,7 @@ export function viewQuery(view: MarketView): LocationQueryRaw {
   const query: LocationQueryRaw = {}
   if (view.commodity) query.commodity = view.commodity
   if (view.side !== 'demand') query.side = view.side
+  if (view.side === 'blackmarket' && view.cargo !== 'illegal') query.cargo = view.cargo
   if (view.groupBy !== 'security') query.groupBy = view.groupBy
   if (view.maxAge !== DEFAULT_MAX_AGE) query.maxAge = String(view.maxAge)
   for (const key of ['economy', 'state', 'government', 'security', 'stationType'] as const) {
@@ -177,9 +198,27 @@ export function viewQuery(view: MarketView): LocationQueryRaw {
     query.nearSystem = view.nearSystem
     if (view.maxDistance !== DEFAULT_MAX_DISTANCE) query.maxDistance = String(view.maxDistance)
   }
-  const sort = view.sort === 'distance' && !view.nearSystem ? 'price' : view.sort
-  if (sort !== 'price') query.sort = sort
+  if (view.side === 'blackmarket') {
+    const sort = blackMarketSort(view)
+    if (sort !== (view.nearSystem ? 'distance' : 'updated')) query.sort = sort
+  } else {
+    const sort = marketSort(view)
+    if (sort !== 'price') query.sort = sort
+  }
   return query
+}
+
+/** How markets are listed: as asked, unless it can't apply (nearest needs a system). */
+export function marketSort(view: MarketView): (typeof SORTS)[number] {
+  const sort = SORTS.find((s) => s === view.sort) ?? 'price'
+  return sort === 'distance' && !view.nearSystem ? 'price' : sort
+}
+
+/** How black markets are listed: as asked if it applies, else nearest first near a system, else newest. */
+export function blackMarketSort(view: MarketView): (typeof BLACK_MARKET_SORTS)[number] {
+  const sort = BLACK_MARKET_SORTS.find((s) => s === view.sort)
+  if (sort && (sort !== 'distance' || view.nearSystem)) return sort
+  return view.nearSystem ? 'distance' : 'updated'
 }
 
 type Filters = Omit<MarketStatsQuery, 'commodity' | 'groupBy' | 'side'>
@@ -201,19 +240,34 @@ function filters(view: MarketView): Filters {
 
 /** The statistics request, or null until a commodity is chosen. */
 export function statsQuery(view: MarketView): MarketStatsQuery | null {
-  if (!view.commodity) return null
+  if (!view.commodity || view.side === 'blackmarket') return null
   return { commodity: view.commodity, side: view.side, groupBy: view.groupBy, ...filters(view) }
 }
 
 /** The station list request for a page, or null until a commodity is chosen. */
 export function listQuery(view: MarketView, page: number, limit: 10 | 25 | 50): MarketListQuery | null {
-  if (!view.commodity) return null
+  if (!view.commodity || view.side === 'blackmarket') return null
   const query: MarketListQuery = { commodity: view.commodity, side: view.side, ...filters(view), page, limit }
   if (view.nearSystem) {
     query.nearSystem = view.nearSystem
     query.maxDistance = view.maxDistance
   }
-  query.sort = view.sort === 'distance' && !view.nearSystem ? 'price' : view.sort
+  query.sort = marketSort(view)
+  return query
+}
+
+/**
+ * The black market list request for a page, or null when the page isn't about black markets.
+ * Cargo illegal at the station asks only for stations where the commodity is illegal.
+ */
+export function blackMarketQuery(view: MarketView, page: number, limit: 10 | 25 | 50): BlackMarketQuery | null {
+  if (view.side !== 'blackmarket') return null
+  const query: BlackMarketQuery = { ...filters(view), page, limit, sort: blackMarketSort(view) }
+  if (view.commodity && view.cargo === 'illegal') query.illegal = view.commodity
+  if (view.nearSystem) {
+    query.nearSystem = view.nearSystem
+    query.maxDistance = view.maxDistance
+  }
   return query
 }
 
@@ -237,6 +291,16 @@ export function groupLabel(groupBy: GroupBy, value: string, name: NameOf): strin
     case 'stationType':
       return name('station', value)
   }
+}
+
+/** A black market's illegal goods, by name, or a note that its market report didn't say. */
+export function illegalList(station: Pick<BlackMarket, 'prohibited'>): string {
+  if (!station.prohibited) return 'Not reported'
+  if (station.prohibited.length === 0) return 'None'
+  return station.prohibited
+    .map((c) => c.name ?? c.symbol)
+    .sort((a, b) => a.localeCompare(b))
+    .join(', ')
 }
 
 const credits = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 })

@@ -1,0 +1,46 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listBlackMarkets
+  summary: Find black markets
+  description: >-
+    Stations with a black market whose latest market report matches every filter, newest
+    report first, 10 per page unless `limit` says otherwise. Give `nearSystem` to look within
+    `maxDistance` light years of a system, nearest first. Each carries the commodities its
+    market reported as illegal there, when the report said, and the owner's states and the
+    system's security, government and population then. Only stations with a market reported
+    in the last 30 days are found. EDDN carries no black market prices.
+  tags: [Markets]
+  parameters:
+    - name: illegal
+      in: query
+      description: >-
+        Only stations whose market reported this commodity (name or symbol) as illegal there,
+        which is where a black market buys it.
+      schema: { type: string, minLength: 1, maxLength: 100 }
+    - $ref: ../components/parameters/marketMaxAge.yaml
+    - $ref: ../components/parameters/marketEconomy.yaml
+    - $ref: ../components/parameters/marketMinStrength.yaml
+    - $ref: ../components/parameters/marketState.yaml
+    - $ref: ../components/parameters/marketGovernment.yaml
+    - $ref: ../components/parameters/marketSecurity.yaml
+    - $ref: ../components/parameters/marketStationType.yaml
+    - $ref: ../components/parameters/marketOrigin.yaml
+    - $ref: ../components/parameters/marketMinPopulation.yaml
+    - $ref: ../components/parameters/marketMaxPopulation.yaml
+    - $ref: ../components/parameters/nearSystem.yaml
+    - $ref: ../components/parameters/maxDistance.yaml
+    - $ref: ../components/parameters/stockSort.yaml
+    - $ref: ../components/parameters/page.yaml
+    - $ref: ../components/parameters/limit.yaml
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: A page of black markets.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/BlackMarketPage.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

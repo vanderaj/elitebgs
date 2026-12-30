@@ -157,6 +157,10 @@ const MCP_TOOLS = [
   },
   { name: 'find_markets', text: 'The best stations to sell or buy a commodity, optionally near a system.' },
   { name: 'list_commodities', text: 'The commodities station markets trade, by category.' },
+  {
+    name: 'find_black_markets',
+    text: 'Stations with a black market, optionally where a commodity is illegal and near a system.',
+  },
   { name: 'find_outfitting', text: 'Stations selling one or more modules, optionally near a system.' },
   {
     name: 'get_outfitting_stats',
@@ -181,6 +185,7 @@ const ENDPOINTS = [
   { title: 'Market statistics', path: '/api/ebgs/v6/markets/stats?commodity=<commodity>&groupBy=<group>' },
   { title: 'Markets for a commodity', path: '/api/ebgs/v6/markets?commodity=<commodity>&<params>' },
   { title: 'Commodities', path: '/api/ebgs/v6/markets/commodities' },
+  { title: 'Black markets', path: '/api/ebgs/v6/markets/black-markets?illegal=<commodity>&<params>' },
   { title: 'Stations selling modules', path: '/api/ebgs/v6/outfitting?module=<symbol>&<params>' },
   { title: 'Outfitting statistics', path: '/api/ebgs/v6/outfitting/stats?module=<symbol>&groupBy=<group>' },
   { title: 'Modules', path: '/api/ebgs/v6/outfitting/modules' },

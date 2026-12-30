@@ -19,7 +19,14 @@
 
 import { BadRequestError } from '@elitebgs/service'
 
-import { systemPosition, type Nearby, type SecurityLevel, type SnapshotFilter } from '../data/snapshots.ts'
+import type { ApiDoc } from '../data/pg.ts'
+import {
+  systemPosition,
+  type Nearby,
+  type ReportedStation,
+  type SecurityLevel,
+  type SnapshotFilter,
+} from '../data/snapshots.ts'
 
 import { type ApiQuery, lowerList } from './query.ts'
 
@@ -74,4 +81,32 @@ export async function nearOf(q: ApiQuery): Promise<Nearby | undefined> {
     throw new BadRequestError('maxDistance and sort=distance need nearSystem')
   }
   return undefined
+}
+
+/** A reported station as the API sends it, leaving out what is unknown. */
+export function reportedStationDoc(listing: ReportedStation): ApiDoc {
+  const doc: ApiDoc = {
+    market_id: listing.market_id,
+    station: {
+      _id: listing.station_id,
+      name: listing.station_name,
+      ...(listing.station_type === null ? {} : { type: listing.station_type }),
+      ...(listing.station_economy === null ? {} : { economy: listing.station_economy }),
+      ...(listing.distance_from_star === null ? {} : { distance_from_star: listing.distance_from_star }),
+    },
+    updated_at: listing.updated_at,
+    owner_active_states: listing.owner_active_states,
+    security_level: listing.security_level,
+    origin: listing.origin,
+  }
+  if (listing.system_id !== null && listing.system_name !== null) {
+    doc.system = { _id: listing.system_id, name: listing.system_name }
+  }
+  if (listing.owner_id !== null && listing.owner_name !== null) {
+    doc.owner = { _id: listing.owner_id, name: listing.owner_name }
+  }
+  if (listing.distance !== null) doc.distance = listing.distance
+  if (listing.government !== null) doc.government = listing.government
+  if (listing.population !== null) doc.population = Number(listing.population)
+  return doc
 }

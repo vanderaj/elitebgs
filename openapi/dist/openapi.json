@@ -48,7 +48,7 @@
     },
     {
       "name": "Markets",
-      "description": "Station markets from EDDN: each station's latest prices, demand and stock, with its owner's states and its system when they were seen. Markets not reported for 30 days are deleted."
+      "description": "Station markets from EDDN: each station's latest prices, demand and stock, with its owner's states and its system when they were seen. Markets not reported for 30 days are deleted. Black markets are found through the stations that have one."
     },
     {
       "name": "Outfitting",
@@ -1337,6 +1337,99 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/markets/black-markets": {
+      "get": {
+        "operationId": "listBlackMarkets",
+        "summary": "Find black markets",
+        "description": "Stations with a black market whose latest market report matches every filter, newest report first, 10 per page unless `limit` says otherwise. Give `nearSystem` to look within `maxDistance` light years of a system, nearest first. Each carries the commodities its market reported as illegal there, when the report said, and the owner's states and the system's security, government and population then. Only stations with a market reported in the last 30 days are found. EDDN carries no black market prices.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "illegal",
+            "in": "query",
+            "description": "Only stations whose market reported this commodity (name or symbol) as illegal there, which is where a black market buys it.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxAge"
+          },
+          {
+            "$ref": "#/components/parameters/marketEconomy"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinStrength"
+          },
+          {
+            "$ref": "#/components/parameters/marketState"
+          },
+          {
+            "$ref": "#/components/parameters/marketGovernment"
+          },
+          {
+            "$ref": "#/components/parameters/marketSecurity"
+          },
+          {
+            "$ref": "#/components/parameters/marketStationType"
+          },
+          {
+            "$ref": "#/components/parameters/marketOrigin"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/nearSystem"
+          },
+          {
+            "$ref": "#/components/parameters/maxDistance"
+          },
+          {
+            "$ref": "#/components/parameters/stockSort"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "A page of black markets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlackMarketPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
@@ -4358,6 +4451,155 @@
         },
         "unevaluatedProperties": false
       },
+      "BlackMarket": {
+        "type": "object",
+        "description": "A station with a black market, as its market was last reported, with the station's situation then and the commodities the market said were illegal there.",
+        "required": [
+          "market_id",
+          "station",
+          "updated_at",
+          "owner_active_states",
+          "security_level",
+          "origin"
+        ],
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "The game's market id."
+          },
+          "station": {
+            "type": "object",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "economy": {
+                "type": "string",
+                "description": "FDev symbol of its main economy."
+              },
+              "distance_from_star": {
+                "type": "number",
+                "description": "Light seconds from the arrival star."
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "system": {
+            "type": "object",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "distance": {
+            "type": "number",
+            "description": "Light years from `nearSystem`, when given."
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "owner": {
+            "type": "object",
+            "description": "The faction that owned the station when it was reported.",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "owner_active_states": {
+            "type": "array",
+            "description": "The owner's active states then.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveState"
+            }
+          },
+          "security_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "none"
+            ]
+          },
+          "government": {
+            "type": "string",
+            "description": "FDev government symbol of the system then."
+          },
+          "population": {
+            "type": "integer",
+            "description": "The system's population then."
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "colonised",
+              "original"
+            ]
+          },
+          "prohibited": {
+            "type": "array",
+            "description": "Commodities illegal at the station, as its market reported them. Absent when the report didn't say: only some tools send it (those reading Frontier's companion API). Stolen goods of any kind can also be sold at a black market.",
+            "items": {
+              "$ref": "#/components/schemas/Commodity"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "BlackMarketPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          }
+        ],
+        "properties": {
+          "commodity": {
+            "$ref": "#/components/schemas/Commodity",
+            "description": "The commodity asked about with `illegal`."
+          },
+          "average_price": {
+            "type": "integer",
+            "description": "With `illegal`: the galactic average price, in credits a tonne, that markets list for the commodity (the median of their mean prices). A guide to its value, not what a black market pays: EDDN carries no black market prices."
+          },
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BlackMarket"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
       "Module": {
         "type": "object",
         "description": "A ship module sold at outfitting. Names come from EDCD's FDevIDs.",
@@ -5225,6 +5467,19 @@
           "default": "none"
         }
       },
+      "stockSort": {
+        "name": "sort",
+        "in": "query",
+        "description": "`distance` (nearest first; needs `nearSystem`, and is the default with it), `updated` (newest report first; the default without it) or `arrival` (nearest the star first).",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "distance",
+            "updated",
+            "arrival"
+          ]
+        }
+      },
       "outfittingModule": {
         "name": "module",
         "in": "query",
@@ -5241,19 +5496,6 @@
             "minLength": 1,
             "maxLength": 100
           }
-        }
-      },
-      "stockSort": {
-        "name": "sort",
-        "in": "query",
-        "description": "`distance` (nearest first; needs `nearSystem`, and is the default with it), `updated` (newest report first; the default without it) or `arrival` (nearest the star first).",
-        "schema": {
-          "type": "string",
-          "enum": [
-            "distance",
-            "updated",
-            "arrival"
-          ]
         }
       },
       "stationIdQuery": {

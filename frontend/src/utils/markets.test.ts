@@ -17,10 +17,12 @@
 import { describe, expect, it } from 'vitest'
 import { chartTheme } from '@charts'
 import {
+  blackMarketQuery,
   DEFAULT_MAX_AGE,
   formatCredits,
   formatLightYears,
   groupLabel,
+  illegalList,
   listQuery,
   parseView,
   priceRangeOption,
@@ -33,6 +35,7 @@ describe('parseView', () => {
     expect(parseView({})).toEqual({
       commodity: null,
       side: 'demand',
+      cargo: 'illegal',
       groupBy: 'security',
       maxAge: DEFAULT_MAX_AGE,
       economy: [],
@@ -191,5 +194,53 @@ describe('priceRangeOption', () => {
     expect(option.series[0]?.data).toEqual([[1, 2, 3, 4, 5]])
     expect(option.tooltip.formatter({ dataIndex: 0 })).toContain('Median: 3 Cr')
     expect(option.tooltip.formatter({ dataIndex: 0 })).toContain('2 of 3 markets trade it')
+  })
+})
+
+describe('black markets', () => {
+  it('ask for every black market, newest first, until a commodity is chosen', () => {
+    const view = parseView({ side: 'blackmarket', security: 'low' })
+    expect(statsQuery(view)).toBeNull()
+    expect(listQuery(view, 1, 10)).toBeNull()
+    expect(blackMarketQuery(view, 1, 10)).toEqual({ maxAge: 7, security: ['low'], page: 1, limit: 10, sort: 'updated' })
+    expect(blackMarketQuery(parseView({ commodity: 'gold' }), 1, 10)).toBeNull()
+  })
+
+  it('look for illegal cargo only where it is illegal, and stolen cargo anywhere', () => {
+    const illegal = parseView({ side: 'blackmarket', commodity: 'slaves', nearSystem: 'Sol' })
+    expect(blackMarketQuery(illegal, 1, 10)).toMatchObject({
+      illegal: 'slaves',
+      nearSystem: 'Sol',
+      maxDistance: 50,
+      sort: 'distance',
+    })
+    const stolen = parseView({ side: 'blackmarket', commodity: 'gold', cargo: 'stolen' })
+    expect(blackMarketQuery(stolen, 1, 10)).not.toHaveProperty('illegal')
+  })
+
+  it('keep only the orders that apply, in each mode', () => {
+    const market = parseView({ commodity: 'gold', sort: 'arrival' })
+    expect(listQuery(market, 1, 10)?.sort).toBe('price')
+    expect(viewQuery(market)).toEqual({ commodity: 'gold' })
+    const black = parseView({ side: 'blackmarket', sort: 'price', cargo: 'stolen' })
+    expect(blackMarketQuery(black, 1, 10)?.sort).toBe('updated')
+    expect(viewQuery(black)).toEqual({ side: 'blackmarket', cargo: 'stolen' })
+    const arrival = parseView({ side: 'blackmarket', sort: 'arrival' })
+    expect(viewQuery(arrival)).toEqual({ side: 'blackmarket', sort: 'arrival' })
+    expect(parseView(viewQuery(arrival) as Record<string, string>)).toEqual(arrival)
+  })
+
+  it('list the illegal goods by name, or say the report did not', () => {
+    expect(
+      illegalList({
+        prohibited: [
+          { symbol: 'slaves', name: 'Slaves', rare: false },
+          { symbol: 'battleweapons', name: 'Battle Weapons', rare: false },
+          { symbol: 'newthing', rare: false },
+        ],
+      }),
+    ).toBe('Battle Weapons, newthing, Slaves')
+    expect(illegalList({ prohibited: [] })).toBe('None')
+    expect(illegalList({})).toBe('Not reported')
   })
 })

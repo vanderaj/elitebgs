@@ -41,6 +41,7 @@ export type Commodity = Schemas['Commodity']
 export type Module = Schemas['Module']
 export type Ship = Schemas['Ship']
 export type StockListing = Schemas['StockListing']
+export type BlackMarket = Schemas['BlackMarket']
 
 // An operation's query parameters; tools may leave any of them undefined, and those are dropped
 type Query<TOperation extends keyof operations> = {
@@ -142,6 +143,9 @@ export function createApi({ baseUrl, clientIp, timeoutMs = 15_000, fetch = globa
           params: { query: { ...defined(query), commodity: query.commodity } },
         }),
       )
+    },
+    async listBlackMarkets(query: Query<'listBlackMarkets'>) {
+      return unwrap(await client.GET('/ebgs/v6/markets/black-markets', { params: { query: defined(query) } }))
     },
     async listCommodities() {
       return unwrap(await client.GET('/ebgs/v6/markets/commodities'))

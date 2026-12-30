@@ -211,6 +211,14 @@
       the latest a commander reported, with the owner's states and the system as they were then; prices move with the
       background simulation, so check the station before you fly there.
     </p>
+    <p>
+      Choose <strong>Sell it on a black market</strong> to find the stations with a
+      <a href="#black-markets">black market</a> instead, with the same filters, nearest to a system you name, newest
+      report first or nearest the arrival star. Leave the commodity empty to list them all. With a commodity, say
+      whether the cargo is illegal at the station (only stations whose market reported it as illegal are listed, with
+      its galactic average price as a guide) or stolen (any black market buys it). Each station lists the goods illegal
+      there when its market report said so. No black market prices are shared through EDDN, so none are shown.
+    </p>
 
     <h2 id="terms">BGS terms</h2>
     <p>

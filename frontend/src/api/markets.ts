@@ -25,6 +25,9 @@ export type MarketListing = Schemas['MarketListing']
 export type Quartiles = Schemas['Quartiles']
 export type MarketStatsQuery = NonNullable<paths['/ebgs/v6/markets/stats']['get']['parameters']['query']>
 export type MarketListQuery = NonNullable<paths['/ebgs/v6/markets']['get']['parameters']['query']>
+export type BlackMarket = Schemas['BlackMarket']
+export type BlackMarketPage = Schemas['BlackMarketPage']
+export type BlackMarketQuery = NonNullable<paths['/ebgs/v6/markets/black-markets']['get']['parameters']['query']>
 
 /** A request the API turned down as wrong (400), with its reason, which the page shows. */
 export class MarketQueryError extends Error {
@@ -61,5 +64,15 @@ export async function fetchMarketStats(query: MarketStatsQuery, { signal }: Requ
 export async function fetchMarkets(query: MarketListQuery, { signal }: RequestOptions = {}) {
   const { data, error, response } = await api.GET('/ebgs/v6/markets', { params: { query }, signal: signal ?? null })
   if (!data) throw refused('markets', response.status, error)
+  return data
+}
+
+// One page of the stations with a black market
+export async function fetchBlackMarkets(query: BlackMarketQuery, { signal }: RequestOptions = {}) {
+  const { data, error, response } = await api.GET('/ebgs/v6/markets/black-markets', {
+    params: { query },
+    signal: signal ?? null,
+  })
+  if (!data) throw refused('black markets', response.status, error)
   return data
 }
