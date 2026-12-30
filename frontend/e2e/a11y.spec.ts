@@ -23,6 +23,9 @@ import faction from './fixtures/faction.json' with { type: 'json' }
 import factions from './fixtures/factions-list.json' with { type: 'json' }
 import ingameids from './fixtures/ingameids.json' with { type: 'json' }
 import installations from './fixtures/installations-list.json' with { type: 'json' }
+import marketCommodities from './fixtures/market-commodities.json' with { type: 'json' }
+import marketStats from './fixtures/market-stats.json' with { type: 'json' }
+import markets from './fixtures/markets-list.json' with { type: 'json' }
 import health from './fixtures/health.json' with { type: 'json' }
 import ownerChanges from './fixtures/owner-changes.json' with { type: 'json' }
 import station from './fixtures/station.json' with { type: 'json' }
@@ -52,6 +55,8 @@ const ROUTES = [
   '/guide',
   '/ebgs',
   '/tick',
+  '/markets',
+  '/markets?commodity=grain&side=supply&nearSystem=Arque&maxDistance=200&sort=distance&security=low&security=medium',
   '/powerplay/boom-acquisitions?power=Aisling%20Duval',
   '/powerplay/boom-reinforcements?power=Aisling%20Duval',
   '/no/such/page',
@@ -97,6 +102,9 @@ async function mockApi(page: Page, loggedIn = false) {
   await page.route('**/frontend/installation-owner-changes**', (route) => route.fulfill({ json: ownerChanges }))
   await page.route('**/api/ingameids/all', (route) => route.fulfill({ json: ingameids }))
   await page.route('**/api/ebgs/v6/installations?**', (route) => route.fulfill({ json: installations }))
+  await page.route('**/api/ebgs/v6/markets/commodities', (route) => route.fulfill({ json: marketCommodities }))
+  await page.route('**/api/ebgs/v6/markets/stats?**', (route) => route.fulfill({ json: marketStats }))
+  await page.route('**/api/ebgs/v6/markets?**', (route) => route.fulfill({ json: markets }))
   await page.route('**/api/ebgs/v6/powerplay/boom-acquisitions?**', (route) =>
     route.fulfill({ json: boomAcquisitions }),
   )
@@ -157,6 +165,14 @@ for (const theme of ['light', 'dark'] as const) {
       })
       expect(color).toBe(theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)')
       expect(decoration).toBe('none')
+    })
+
+    test('the market filters, open with some chosen, have no accessibility violations', async ({ page }) => {
+      await mockApi(page)
+      await page.goto('/markets?commodity=grain&economy=%24economy_agri%3B&minStrength=2&state=boom&origin=colonised')
+      await page.getByRole('button', { name: /^Filters/ }).click()
+      await expect(page.getByLabel('Economy strength at least')).toBeVisible()
+      await expectNoViolations(page)
     })
 
     test('the login dialog has no accessibility violations', async ({ page }) => {

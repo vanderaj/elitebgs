@@ -33,7 +33,8 @@
       }}</v-btn>
     </nav>
     <v-spacer />
-    <v-btn v-if="mdAndUp" variant="text" :to="{ name: API_LINK.name }">{{ API_LINK.title }}</v-btn>
+    <!-- Below 1280px the short name leaves room for the searches and Markets -->
+    <v-btn v-if="mdAndUp" variant="text" :to="{ name: API_LINK.name }">{{ lgAndUp ? API_LINK.title : 'API' }}</v-btn>
 
     <template #append>
       <v-btn
@@ -121,11 +122,12 @@ import { useThemeStore } from '@/stores/theme'
 import { useTicksStore } from '@/stores/ticks'
 import { formatUtcDateTime, formatUtcTime } from '@/utils/time'
 
-// The pages anyone can use without logging in: the searches, in the old site's order, and the API
+// The pages anyone can use without logging in: the searches, in the old site's order, markets, and the API
 const SEARCH_LINKS = [
   { name: 'systems', title: 'Systems' },
   { name: 'factions', title: 'Factions' },
   { name: 'stations', title: 'Stations' },
+  { name: 'markets', title: 'Markets' },
 ] as const
 const API_LINK = { name: 'ebgs-api-overview', title: 'Elite BGS API' } as const
 

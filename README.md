@@ -2,7 +2,7 @@
 
 A website to track the background simulation in Elite Dangerous
 
-Elite BGS records the state of factions, systems, stations and conflicts in the Elite Dangerous background simulation, using data that players share through [EDDN](https://github.com/EDCD/EDDN), and keeps the full history.
+Elite BGS records the state of factions, systems, stations and conflicts in the Elite Dangerous background simulation, using data that players share through [EDDN](https://github.com/EDCD/EDDN), and keeps the full history. It also keeps each station's latest market, and its Markets page compares a commodity's prices by security, government, economy, owner state, station type and colonised against original stations, and lists the best places to sell or buy it.
 
 ## Elite BGS API
 

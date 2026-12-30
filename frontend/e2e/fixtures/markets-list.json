@@ -1,0 +1,173 @@
+{
+  "commodity": {
+    "symbol": "grain",
+    "rare": false,
+    "name": "Grain",
+    "category": "Foods"
+  },
+  "side": "supply",
+  "docs": [
+    {
+      "market_id": "128107512",
+      "station": {
+        "_id": "6b27077a864ee4e985ee51af",
+        "name": "Austen Town Station",
+        "type": "coriolis",
+        "economy": "$economy_agri;"
+      },
+      "price": 83,
+      "quantity": 44491,
+      "updated_at": "2026-12-30T02:35:36.000Z",
+      "owner_active_states": [
+        {
+          "state": "boom"
+        },
+        {
+          "state": "civilliberty"
+        }
+      ],
+      "security_level": "low",
+      "origin": "original",
+      "system": {
+        "_id": "6b2703f6864ee4e985ee4506",
+        "name": "Arque"
+      },
+      "owner": {
+        "_id": "6b27034c864ee4e985ee3cb5",
+        "name": "Alliance Rapid-reaction Corps"
+      },
+      "distance": 0,
+      "bracket": 3,
+      "status_flags": ["powerplay"],
+      "government": "$government_cooperative;",
+      "population": 111849
+    },
+    {
+      "market_id": "3230901504",
+      "station": {
+        "_id": "6b274b8d9118d6590e5d02ad",
+        "name": "Ferguson Market",
+        "type": "orbis",
+        "economy": "$economy_agri;"
+      },
+      "price": 117,
+      "quantity": 11579284,
+      "updated_at": "2026-12-30T02:27:26.000Z",
+      "owner_active_states": [],
+      "security_level": "medium",
+      "origin": "original",
+      "system": {
+        "_id": "6b2718ea9118d6590e4d9549",
+        "name": "Baijungu"
+      },
+      "owner": {
+        "_id": "6b2703f6864ee4e985ee4508",
+        "name": "The Silverbacks"
+      },
+      "distance": 14.21,
+      "bracket": 3,
+      "status_flags": ["powerplay"],
+      "government": "$government_democracy;",
+      "population": 979457055
+    },
+    {
+      "market_id": "128106744",
+      "station": {
+        "_id": "6b270cea864ee4e985ee7240",
+        "name": "Lave Station",
+        "type": "coriolis",
+        "economy": "$economy_agri;"
+      },
+      "price": 199,
+      "quantity": 69336,
+      "updated_at": "2026-12-30T02:37:27.000Z",
+      "owner_active_states": [],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b270c1a864ee4e985ee6e1d",
+        "name": "Lave"
+      },
+      "owner": {
+        "_id": "6b270c1a864ee4e985ee6e22",
+        "name": "Lave Radio Network"
+      },
+      "distance": 17.1,
+      "bracket": 2,
+      "status_flags": ["producer"],
+      "government": "$government_corporate;",
+      "population": 25000000000
+    },
+    {
+      "market_id": "3227892736",
+      "station": {
+        "_id": "6b27229c9118d6590e4ea996",
+        "name": "Forbes Terminal",
+        "type": "orbis",
+        "economy": "$economy_agri;"
+      },
+      "price": 355,
+      "quantity": 103512,
+      "updated_at": "2026-12-30T02:41:34.000Z",
+      "owner_active_states": [
+        {
+          "state": "expansion"
+        }
+      ],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b270619864ee4e985ee4db4",
+        "name": "Algorab"
+      },
+      "owner": {
+        "_id": "6b2702d9864ee4e985ee39e9",
+        "name": "Sidewinder Syndicate"
+      },
+      "distance": 43.71,
+      "bracket": 1,
+      "government": "$government_democracy;",
+      "population": 12112717412
+    },
+    {
+      "market_id": "3228799232",
+      "station": {
+        "_id": "6b2752bf9118d6590e5e7564",
+        "name": "Bosch Port",
+        "type": "orbis",
+        "economy": "$economy_agri;"
+      },
+      "price": 258,
+      "quantity": 5250345,
+      "updated_at": "2026-12-30T02:39:59.000Z",
+      "owner_active_states": [
+        {
+          "state": "expansion"
+        }
+      ],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b2752bf9118d6590e5e7554",
+        "name": "Shalit"
+      },
+      "owner": {
+        "_id": "6b2703a4864ee4e985ee4163",
+        "name": "Federal Reclamation Co"
+      },
+      "distance": 52.68,
+      "bracket": 2,
+      "government": "$government_corporate;",
+      "population": 521162165
+    }
+  ],
+  "total": 30,
+  "limit": 10,
+  "page": 1,
+  "pages": 3,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": true,
+  "prevPage": null,
+  "nextPage": 2
+}

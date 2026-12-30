@@ -98,15 +98,17 @@ describe('AppBar', () => {
     expect(home.element.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('links to the searches and the API without logging in, in that order', async () => {
+  it('links to the searches, markets and the API without logging in, in that order', async () => {
     const wrapper = await mountBar({ auth: { user: null } })
     const nav = wrapper.get('nav[aria-label="Main"]')
     expect(nav.findAll('a').map((a) => [a.text(), a.attributes('href')])).toEqual([
       ['Systems', '/systems'],
       ['Factions', '/factions'],
       ['Stations', '/stations'],
+      ['Markets', '/markets'],
     ])
-    expect(wrapper.get('a[href="/ebgs"]').text()).toBe('Elite BGS API')
+    // The test window is 1024px wide, where the API link takes its short name
+    expect(wrapper.get('a[href="/ebgs"]').text()).toBe('API')
   })
 
   it('offers login when logged out and the account menu when logged in', async () => {

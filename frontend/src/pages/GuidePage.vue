@@ -190,7 +190,26 @@
       Liberty. Trade and mining pay well there, which makes them good places to earn control points. Anyone can open the
       lists and choose another power at the top; the address keeps the power, so a list can be shared. PowerPlay changes
       every Thursday at 07:00 UTC and faction states at each tick, so each row says when both were last reported: check
-      the system before you travel. Good markets for trading and mining aren't part of the lists yet.
+      the system before you travel. To find where a commodity sells best, use the
+      <router-link :to="{ name: 'markets' }">Markets</router-link> page.
+    </p>
+
+    <h2>Markets</h2>
+    <p>
+      The <router-link :to="{ name: 'markets' }">Markets</router-link> page compares what stations pay for a commodity,
+      or ask for it. Choose the commodity, and whether you want to sell it (stations that buy it) or buy it (stations
+      that sell it). <strong>Price comparison</strong> groups the markets by system security, government, station
+      economy, the owner's states, station type, or colonised against original stations, and shows each group's prices
+      as a box plot and a table: the box spans the middle half of the prices, the line in it is the median, and the
+      whiskers reach the lowest and highest. Below it, the stations that trade the commodity are listed best price
+      first, or nearest to a system you name, with the most stock or demand, or most recently reported.
+    </p>
+    <p>
+      <strong>Filters</strong> narrow both to the markets you care about: a station economy (and, for colonised
+      stations, how strong it is), the owner's states, government, security, station type, origin, population, and how
+      recently the market was reported. The address keeps every choice, so a comparison can be shared. Each market is
+      the latest a commander reported, with the owner's states and the system as they were then; prices move with the
+      background simulation, so check the station before you fly there.
     </p>
 
     <h2 id="terms">BGS terms</h2>
