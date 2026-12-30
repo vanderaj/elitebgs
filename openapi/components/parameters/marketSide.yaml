@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: side
+in: query
+description: >-
+  `demand`: stations buying the commodity (demand above 1), at the price they pay.
+  `supply`: stations selling it (stock above 0), at the price they ask.
+schema: { type: string, enum: [demand, supply], default: demand }

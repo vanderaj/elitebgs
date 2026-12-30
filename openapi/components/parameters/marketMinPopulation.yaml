@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: minPopulation
+in: query
+description: The system's population when the market was seen is at least this.
+schema: { type: integer, minimum: 0, maximum: 100000000000 }

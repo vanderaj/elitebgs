@@ -47,6 +47,10 @@
       "description": "Times of the daily background simulation update."
     },
     {
+      "name": "Markets",
+      "description": "Station markets from EDDN: each station's latest prices, demand and stock, with its owner's states and its system when they were seen. Markets not reported for 30 days are deleted."
+    },
+    {
       "name": "PowerPlay",
       "description": "Lists for PowerPlay pledges, from systems' weekly PowerPlay values."
     },
@@ -1101,6 +1105,260 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/markets": {
+      "get": {
+        "operationId": "listMarkets",
+        "summary": "Find markets for a commodity",
+        "description": "Stations whose latest market trades a commodity on one side and matches every filter, best price first (the most a station pays, or the least it asks), 10 per page unless `limit` says otherwise. Give `nearSystem` to look within `maxDistance` light years of a system and to sort by distance. Each market carries its owner's states and its system's security, government and population when it was seen.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/marketCommodity"
+          },
+          {
+            "$ref": "#/components/parameters/marketSide"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxAge"
+          },
+          {
+            "$ref": "#/components/parameters/marketEconomy"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinStrength"
+          },
+          {
+            "$ref": "#/components/parameters/marketState"
+          },
+          {
+            "$ref": "#/components/parameters/marketGovernment"
+          },
+          {
+            "$ref": "#/components/parameters/marketSecurity"
+          },
+          {
+            "$ref": "#/components/parameters/marketStationType"
+          },
+          {
+            "$ref": "#/components/parameters/marketOrigin"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxPopulation"
+          },
+          {
+            "name": "nearSystem",
+            "in": "query",
+            "description": "Only markets within `maxDistance` of this system (name, ignoring case).",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "maxDistance",
+            "in": "query",
+            "description": "Light years from `nearSystem`, which it needs.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500,
+              "default": 50
+            }
+          },
+          {
+            "name": "minQuantity",
+            "in": "query",
+            "description": "Only markets wanting (demand) or holding (supply) at least this many tonnes.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "`price` (best first), `distance` (nearest first; needs `nearSystem`), `quantity` (largest first) or `updated` (newest first).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "price",
+                "distance",
+                "quantity",
+                "updated"
+              ],
+              "default": "price"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "A page of markets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/markets/stats": {
+      "get": {
+        "operationId": "getMarketStats",
+        "summary": "Market statistics for a commodity",
+        "description": "How much stations pay for a commodity (`side=demand`) or ask for it (`side=supply`), and how much they want or have, over the markets that match every filter: the number of markets, how many trade it, and the quartiles of price and quantity, in groups (`groupBy`). Each station's latest market is kept, with its owner's states and its system's security, government and population when it was seen, so states compare with the prices they set. Markets come from EDDN and are deleted after 30 days without a report. In the background simulation, owner states such as Boom and Expansion and the system's security usually move prices; population and the station's size and economy strength move quantities.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/marketCommodity"
+          },
+          {
+            "$ref": "#/components/parameters/marketSide"
+          },
+          {
+            "name": "groupBy",
+            "in": "query",
+            "description": "What to compare: the system's `security` level or `government`, the station's main `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised or original). `none` gives one group, `all`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "none",
+                "security",
+                "government",
+                "economy",
+                "state",
+                "stationType",
+                "origin"
+              ],
+              "default": "none"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxAge"
+          },
+          {
+            "$ref": "#/components/parameters/marketEconomy"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinStrength"
+          },
+          {
+            "$ref": "#/components/parameters/marketState"
+          },
+          {
+            "$ref": "#/components/parameters/marketGovernment"
+          },
+          {
+            "$ref": "#/components/parameters/marketSecurity"
+          },
+          {
+            "$ref": "#/components/parameters/marketStationType"
+          },
+          {
+            "$ref": "#/components/parameters/marketOrigin"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxPopulation"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The statistics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketStats"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/markets/commodities": {
+      "get": {
+        "operationId": "listCommodities",
+        "summary": "List commodities",
+        "description": "Every commodity the markets know, by category then name: the names and symbols the other market endpoints accept. Names come from EDCD's FDevIDs; a commodity newer than that list has its symbol only.",
+        "tags": [
+          "Markets"
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The commodities.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Commodity"
+                  }
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
@@ -3335,6 +3593,313 @@
           }
         }
       },
+      "Commodity": {
+        "type": "object",
+        "description": "A commodity traded at station markets.",
+        "required": [
+          "symbol",
+          "rare"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Lower-case symbol, as EDDN sends it (`agronomictreatment`)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name. Absent for a commodity newer than EDCD's FDevIDs list."
+          },
+          "category": {
+            "type": "string",
+            "description": "Category, such as `Foods` or `Minerals`."
+          },
+          "rare": {
+            "type": "boolean",
+            "description": "A rare commodity, sold at one station only."
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "MarketListing": {
+        "type": "object",
+        "description": "A station's market for one commodity, as last reported, with the station's situation when it was seen.",
+        "required": [
+          "market_id",
+          "station",
+          "price",
+          "quantity",
+          "updated_at",
+          "owner_active_states",
+          "security_level",
+          "origin"
+        ],
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "The game's market id."
+          },
+          "station": {
+            "type": "object",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "economy": {
+                "type": "string",
+                "description": "FDev symbol of its main economy."
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "system": {
+            "type": "object",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "distance": {
+            "type": "number",
+            "description": "Light years from `nearSystem`, when given."
+          },
+          "price": {
+            "type": "integer",
+            "description": "Credits a tonne: what the station pays (demand) or asks (supply)."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Tonnes the station will buy (demand) or has (supply)."
+          },
+          "bracket": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "The game's demand or supply level, 0 to 3."
+          },
+          "status_flags": {
+            "type": "array",
+            "description": "From the market: `producer`, `consumer`, `rare`, `powerplay`.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "owner": {
+            "type": "object",
+            "description": "The faction that owned the station when the market was seen.",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "owner_active_states": {
+            "type": "array",
+            "description": "The owner's active states then.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveState"
+            }
+          },
+          "security_level": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "none"
+            ]
+          },
+          "government": {
+            "type": "string",
+            "description": "FDev government symbol of the system then."
+          },
+          "population": {
+            "type": "integer",
+            "description": "The system's population then."
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "colonised",
+              "original"
+            ]
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "MarketPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          }
+        ],
+        "required": [
+          "commodity",
+          "side"
+        ],
+        "properties": {
+          "commodity": {
+            "$ref": "#/components/schemas/Commodity"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "demand",
+              "supply"
+            ]
+          },
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketListing"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "Quartiles": {
+        "type": "object",
+        "description": "The spread of a value over markets, in whole numbers.",
+        "required": [
+          "min",
+          "p25",
+          "median",
+          "p75",
+          "max"
+        ],
+        "properties": {
+          "min": {
+            "type": "integer"
+          },
+          "p25": {
+            "type": "integer",
+            "description": "A quarter of the markets are at or below this."
+          },
+          "median": {
+            "type": "integer"
+          },
+          "p75": {
+            "type": "integer",
+            "description": "Three quarters of the markets are at or below this."
+          },
+          "max": {
+            "type": "integer"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "MarketStats": {
+        "type": "object",
+        "description": "One commodity's prices and quantities over the markets that match the filters, in groups. Prices are in credits a tonne; quantities in tonnes (demand or stock).",
+        "required": [
+          "commodity",
+          "side",
+          "groupBy",
+          "maxAge",
+          "markets",
+          "groups"
+        ],
+        "properties": {
+          "commodity": {
+            "$ref": "#/components/schemas/Commodity"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "demand",
+              "supply"
+            ]
+          },
+          "groupBy": {
+            "type": "string",
+            "enum": [
+              "none",
+              "security",
+              "government",
+              "economy",
+              "state",
+              "stationType",
+              "origin"
+            ]
+          },
+          "maxAge": {
+            "type": "integer",
+            "description": "Days a market may be old."
+          },
+          "markets": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Markets matching the filters, trading the commodity or not."
+          },
+          "groups": {
+            "type": "array",
+            "description": "One entry per value of `groupBy` (`all` for `none`), in order of value. By `state`, a market is in the group of each of its owner's active states, or `none`.",
+            "items": {
+              "type": "object",
+              "required": [
+                "value",
+                "markets",
+                "trading"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "markets": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Markets in the group."
+                },
+                "trading": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Those that trade the commodity on this side."
+                },
+                "price": {
+                  "$ref": "#/components/schemas/Quartiles",
+                  "description": "Absent when none trade it."
+                },
+                "quantity": {
+                  "$ref": "#/components/schemas/Quartiles",
+                  "description": "Absent when none trade it."
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
       "Health": {
         "type": "object",
         "additionalProperties": false,
@@ -3535,6 +4100,163 @@
             50
           ],
           "default": 10
+        }
+      },
+      "marketCommodity": {
+        "name": "commodity",
+        "in": "query",
+        "required": true,
+        "description": "The commodity: its name or symbol, ignoring case and spaces (`Agronomic Treatment` or `agronomictreatment`). `GET /markets/commodities` lists them.",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "marketSide": {
+        "name": "side",
+        "in": "query",
+        "description": "`demand`: stations buying the commodity (demand above 1), at the price they pay. `supply`: stations selling it (stock above 0), at the price they ask.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "demand",
+            "supply"
+          ],
+          "default": "demand"
+        }
+      },
+      "marketMaxAge": {
+        "name": "maxAge",
+        "in": "query",
+        "description": "Only markets seen in the last `maxAge` days. Markets not seen for 30 days are deleted, so 30 is the most.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "default": 7
+        }
+      },
+      "marketEconomy": {
+        "name": "economy",
+        "in": "query",
+        "description": "FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      },
+      "marketMinStrength": {
+        "name": "minStrength",
+        "in": "query",
+        "description": "With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is.",
+        "schema": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "marketState": {
+        "name": "state",
+        "in": "query",
+        "description": "An active state of the station's owner, in lower case (`boom`, `expansion`), when the market was seen; `none` for an owner with no active state. Repeat to match any of several.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 50
+          }
+        }
+      },
+      "marketGovernment": {
+        "name": "government",
+        "in": "query",
+        "description": "FDev government symbol of the system when the market was seen, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      },
+      "marketSecurity": {
+        "name": "security",
+        "in": "query",
+        "description": "The system's security level when the market was seen. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "none"
+            ]
+          }
+        }
+      },
+      "marketStationType": {
+        "name": "stationType",
+        "in": "query",
+        "description": "Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 50
+          }
+        }
+      },
+      "marketOrigin": {
+        "name": "origin",
+        "in": "query",
+        "description": "`colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "colonised",
+            "original"
+          ]
+        }
+      },
+      "marketMinPopulation": {
+        "name": "minPopulation",
+        "in": "query",
+        "description": "The system's population when the market was seen is at least this.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000000
+        }
+      },
+      "marketMaxPopulation": {
+        "name": "maxPopulation",
+        "in": "query",
+        "description": "The system's population when the market was seen is at most this.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000000
         }
       },
       "chartTheme": {

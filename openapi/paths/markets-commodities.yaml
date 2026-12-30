@@ -1,0 +1,22 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listCommodities
+  summary: List commodities
+  description: >-
+    Every commodity the markets know, by category then name: the names and symbols the
+    other market endpoints accept. Names come from EDCD's FDevIDs; a commodity newer than
+    that list has its symbol only.
+  tags: [Markets]
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The commodities.
+      content:
+        application/json:
+          schema:
+            type: array
+            items: { $ref: ../components/schemas/Commodity.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

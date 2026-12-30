@@ -1,0 +1,29 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: >-
+  One commodity's prices and quantities over the markets that match the filters, in
+  groups. Prices are in credits a tonne; quantities in tonnes (demand or stock).
+required: [commodity, side, groupBy, maxAge, markets, groups]
+properties:
+  commodity: { $ref: ./Commodity.yaml }
+  side: { type: string, enum: [demand, supply] }
+  groupBy: { type: string, enum: [none, security, government, economy, state, stationType, origin] }
+  maxAge: { type: integer, description: 'Days a market may be old.' }
+  markets: { type: integer, minimum: 0, description: 'Markets matching the filters, trading the commodity or not.' }
+  groups:
+    type: array
+    description: >-
+      One entry per value of `groupBy` (`all` for `none`), in order of value. By `state`, a
+      market is in the group of each of its owner's active states, or `none`.
+    items:
+      type: object
+      required: [value, markets, trading]
+      properties:
+        value: { type: string }
+        markets: { type: integer, minimum: 0, description: 'Markets in the group.' }
+        trading: { type: integer, minimum: 0, description: 'Those that trade the commodity on this side.' }
+        price: { $ref: ./Quartiles.yaml, description: 'Absent when none trade it.' }
+        quantity: { $ref: ./Quartiles.yaml, description: 'Absent when none trade it.' }
+      unevaluatedProperties: false
+unevaluatedProperties: false

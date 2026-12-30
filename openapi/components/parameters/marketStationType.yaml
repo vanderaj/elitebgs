@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: stationType
+in: query
+description: Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several.
+style: form
+explode: true
+schema: { type: array, maxItems: 20, items: { type: string, maxLength: 50 } }

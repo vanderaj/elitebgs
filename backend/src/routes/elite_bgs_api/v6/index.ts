@@ -24,6 +24,7 @@ import { listBoomAcquisitions, listBoomReinforcements } from '../../../api/power
 import { listFactions } from '../../../api/factions.ts'
 import type { ApiQuery } from '../../../api/query.ts'
 import { listInstallations } from '../../../api/installations.ts'
+import { getMarketStats, listCommodities, listMarkets } from '../../../api/markets.ts'
 import { listStations } from '../../../api/stations.ts'
 import { listSystems } from '../../../api/systems.ts'
 import { listTicks } from '../../../api/ticks.ts'
@@ -46,6 +47,9 @@ router.get('/stations', validateQuery('listStations'), cacheResponses, answer(li
 router.get('/installations', validateQuery('listInstallations'), cacheResponses, answer(listInstallations))
 router.get('/ticks', validateQuery('listTicks'), cacheResponses, answer(listTicks))
 router.get('/expansion-targets', validateQuery('listExpansionTargets'), cacheResponses, answer(listExpansionTargets))
+router.get('/markets', validateQuery('listMarkets'), cacheResponses, answer(listMarkets))
+router.get('/markets/stats', validateQuery('getMarketStats'), cacheResponses, answer(getMarketStats))
+router.get('/markets/commodities', validateQuery('listCommodities'), cacheResponses, answer(listCommodities))
 router.get(
   '/powerplay/boom-acquisitions',
   validateQuery('listBoomAcquisitions'),

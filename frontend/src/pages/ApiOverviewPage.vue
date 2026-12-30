@@ -151,6 +151,12 @@ const MCP_TOOLS = [
   { name: 'get_expansion_targets', text: 'Where a faction in Expansion could go from a system, and the likeliest.' },
   { name: 'get_powerplay_booms', text: 'Systems in a Boom a power could acquire, or its own it could reinforce.' },
   { name: 'get_service_health', text: 'Whether the Elite BGS services are up, and when data last arrived.' },
+  {
+    name: 'get_market_stats',
+    text: "A commodity's prices and quantities compared by security, government, economy, owner state or station type.",
+  },
+  { name: 'find_markets', text: 'The best stations to sell or buy a commodity, optionally near a system.' },
+  { name: 'list_commodities', text: 'The commodities station markets trade, by category.' },
 ]
 
 const ENDPOINTS = [
@@ -162,6 +168,9 @@ const ENDPOINTS = [
   { title: 'Expansion targets', path: '/api/ebgs/v6/expansion-targets?system=<system>' },
   { title: 'PowerPlay Boom acquisitions', path: '/api/ebgs/v6/powerplay/boom-acquisitions?power=<power>' },
   { title: 'PowerPlay Boom reinforcements', path: '/api/ebgs/v6/powerplay/boom-reinforcements?power=<power>' },
+  { title: 'Market statistics', path: '/api/ebgs/v6/markets/stats?commodity=<commodity>&groupBy=<group>' },
+  { title: 'Markets for a commodity', path: '/api/ebgs/v6/markets?commodity=<commodity>&<params>' },
+  { title: 'Commodities', path: '/api/ebgs/v6/markets/commodities' },
   { title: 'Display names for game values', path: '/api/ingameids/all' },
   {
     title: 'Chart images (PNG, or SVG with format=svg)',

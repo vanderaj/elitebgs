@@ -275,3 +275,171 @@ describe('the other tools', () => {
     )
   })
 })
+
+describe('market tools', () => {
+  const COMMODITY = { symbol: 'agronomictreatment', name: 'Agronomic Treatment', category: 'Chemicals', rare: false }
+
+  it("get_market_stats sends the filters as the API's values and labels the groups", async () => {
+    const api = fakeApi({
+      '/ebgs/v6/markets/stats': () => ({
+        commodity: COMMODITY,
+        side: 'demand',
+        groupBy: 'government',
+        maxAge: 7,
+        markets: 3,
+        groups: [
+          {
+            value: '$government_anarchy;',
+            markets: 1,
+            trading: 1,
+            price: { min: 3000, p25: 3000, median: 3000, p75: 3000, max: 3000 },
+            quantity: { min: 50, p25: 50, median: 50, p75: 50, max: 50 },
+          },
+          { value: '$government_democracy;', markets: 2, trading: 0 },
+        ],
+      }),
+    })
+    const client = await connect(api)
+    const answer = await call(client, 'get_market_stats', {
+      commodity: 'Agronomic Treatment',
+      group_by: 'government',
+      economy: ['Refinery'],
+      min_strength: 2,
+      state: ['Boom', 'None'],
+      security: ['High', 'Low'],
+      station_type: ['Orbis Starport'],
+      origin: 'colonised',
+    })
+    const query = api.requests.at(-1)?.query
+    expect(query?.get('commodity')).toBe('Agronomic Treatment')
+    expect(query?.get('groupBy')).toBe('government')
+    expect(query?.getAll('economy')).toEqual(['$economy_refinery;'])
+    expect(query?.get('minStrength')).toBe('2')
+    expect(query?.getAll('state')).toEqual(['boom', 'none'])
+    expect(query?.getAll('security')).toEqual(['high', 'low'])
+    expect(query?.getAll('stationType')).toEqual(['orbis'])
+    expect(query?.get('origin')).toBe('colonised')
+    expect(query?.get('maxAge')).toBe('7')
+    expect(answer.summary).toBe('Agronomic Treatment (demand): 3 markets reported in the last 7 days, in 2 groups.')
+    expect(answer.data).toMatchObject({
+      groups: [
+        {
+          group: 'Criminal',
+          markets: 1,
+          trading: 1,
+          price: { min: 3000, p25: 3000, median: 3000, p75: 3000, max: 3000 },
+          quantity: { min: 50, p25: 50, median: 50, p75: 50, max: 50 },
+        },
+        { group: 'Democracy', markets: 2, trading: 0 },
+      ],
+    })
+  })
+
+  it('get_market_stats names the choices for an unknown government without asking the API', async () => {
+    const api = fakeApi({})
+    const client = await connect(api)
+    const answer = await call(client, 'get_market_stats', { commodity: 'Gold', government: ['Anarchy'] })
+    expect(answer.isError).toBe(true)
+    expect(answer.summary).toBe('Unknown government "Anarchy". Choose from: Criminal, Democracy.')
+    expect(api.requests.some((r) => r.path.startsWith('/ebgs/v6/markets'))).toBe(false)
+  })
+
+  it('find_markets searches near a system and formats each station', async () => {
+    const api = fakeApi({
+      '/ebgs/v6/markets': () => ({
+        commodity: COMMODITY,
+        side: 'supply',
+        ...page([
+          {
+            market_id: '3228342528',
+            station: {
+              _id: '6b2702f0864ee4e985ee3ab3',
+              name: 'Jaques Station',
+              type: 'orbis',
+              economy: '$economy_refinery;',
+            },
+            system: { _id: '6b2702f0864ee4e985ee3ab1', name: 'Colonia' },
+            distance: 12.5,
+            price: 3100,
+            quantity: 400,
+            bracket: 2,
+            status_flags: ['producer'],
+            updated_at: '2026-12-29T10:00:00.000Z',
+            owner: { _id: '6b2702f0864ee4e985ee3ab2', name: 'Jaques' },
+            owner_active_states: [{ state: 'boom' }],
+            security_level: 'high',
+            government: '$government_democracy;',
+            population: 1000000,
+            origin: 'original',
+          },
+        ]),
+      }),
+    })
+    const client = await connect(api)
+    const answer = await call(client, 'find_markets', {
+      commodity: 'agronomictreatment',
+      side: 'supply',
+      near_system: 'Colonia',
+      max_distance_ly: 20,
+      sort: 'distance',
+    })
+    const query = api.requests.at(-1)?.query
+    expect(query?.get('nearSystem')).toBe('Colonia')
+    expect(query?.get('maxDistance')).toBe('20')
+    expect(query?.get('sort')).toBe('distance')
+    expect(query?.get('side')).toBe('supply')
+    expect(answer.summary).toBe('1 station sells Agronomic Treatment; page 1 of 1.')
+    expect(answer.data).toMatchObject({
+      markets: [
+        {
+          station: 'Jaques Station',
+          station_type: 'Orbis Starport',
+          economy: 'Refinery',
+          system: 'Colonia',
+          distance_ly: 12.5,
+          price: 3100,
+          quantity: 400,
+          producer: true,
+          owner: 'Jaques',
+          owner_states: ['Boom'],
+          security: 'high',
+          government: 'Democracy',
+          population: 1000000,
+          origin: 'original',
+          reported_at: '2026-12-29T10:00:00.000Z',
+        },
+      ],
+    })
+  })
+
+  it('find_markets leaves out the distance without a system', async () => {
+    const api = fakeApi({ '/ebgs/v6/markets': () => ({ commodity: COMMODITY, side: 'demand', ...page([]) }) })
+    const client = await connect(api)
+    await call(client, 'find_markets', { commodity: 'Agronomic Treatment' })
+    const query = api.requests.at(-1)?.query
+    expect(query?.has('maxDistance')).toBe(false)
+    expect(query?.has('nearSystem')).toBe(false)
+  })
+
+  it('list_commodities lists them, by category when asked', async () => {
+    const api = fakeApi({
+      '/ebgs/v6/markets/commodities': () => [
+        COMMODITY,
+        { symbol: 'gold', name: 'Gold', category: 'Metals', rare: false },
+        { symbol: 'lavianbrandy', name: 'Lavian Brandy', category: 'Legal Drugs', rare: true },
+        { symbol: 'newthing', rare: false },
+      ],
+    })
+    const client = await connect(api)
+    expect((await call(client, 'list_commodities', {})).data).toEqual({
+      commodities: [
+        { name: 'Agronomic Treatment', category: 'Chemicals' },
+        { name: 'Gold', category: 'Metals' },
+        { name: 'Lavian Brandy', category: 'Legal Drugs', rare: true },
+        { name: 'newthing' },
+      ],
+    })
+    const metals = await call(client, 'list_commodities', { category: 'metals' })
+    expect(metals.summary).toBe('1 commodity in metals.')
+  })
+})

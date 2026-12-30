@@ -1,0 +1,10 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: minStrength
+in: query
+description: >-
+  With exactly one `economy`: that economy's strength in the station's economy mix is at
+  least this. Original stations report 1 for their main economy; stations built by
+  colonisation report their summed strengths, often 2 or more, and trade more the
+  stronger their economy is.
+schema: { type: number, minimum: 0, maximum: 100 }
