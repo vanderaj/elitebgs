@@ -357,6 +357,57 @@ export interface MarketCommoditiesTable {
   status_flags: string[] | null
 }
 
+/** A module by its lower-case symbol (migration 0013), from FDevIDs outfitting.csv. */
+export interface ModulesTable {
+  id: Generated<number>
+  symbol: string
+  fdev_id: number | null
+  /** hardpoint, utility, standard or internal; null for a symbol the listener added */
+  category: string | null
+  name: string | null
+  mount: string | null
+  guidance: string | null
+  /** the ship a ship-specific module (armour) belongs to */
+  ship: string | null
+  /** FDevIDs' class: 1 to 8, or 0 for utility mounts */
+  size: number | null
+  rating: string | null
+  entitlement: string | null
+}
+
+/** A ship by its lower-case symbol (migration 0013), from FDevIDs shipyard.csv. */
+export interface ShipsTable {
+  id: Generated<number>
+  symbol: string
+  fdev_id: number | null
+  name: string | null
+  entitlement: string | null
+}
+
+/** The station's situation when its outfitting or shipyard was seen, as markets keep it. */
+interface StationSnapshotColumns {
+  controlling_minor_faction_id: FactionId | null
+  owner_active_states: JsonWithDefault<ActiveState[]>
+  owner_pending_states: JsonWithDefault<TrendingState[]>
+  system_security: string | null
+  system_government: string | null
+  system_population: Int8 | null
+}
+
+/** The modules a station sells, as last reported. */
+export interface OutfittingTable extends StationSnapshotColumns {
+  market_id: Int8
+  updated_at: Timestamp
+  module_ids: number[]
+}
+
+/** The ships a station sells, as last reported. */
+export interface ShipyardsTable extends StationSnapshotColumns {
+  market_id: Int8
+  updated_at: Timestamp
+  ship_ids: number[]
+}
+
 export interface TicksTable {
   _id: Id
   time: Timestamp
@@ -421,6 +472,10 @@ export interface Database {
   commodities: CommoditiesTable
   markets: MarketsTable
   market_commodities: MarketCommoditiesTable
+  modules: ModulesTable
+  ships: ShipsTable
+  outfitting: OutfittingTable
+  shipyards: ShipyardsTable
   ticks: TicksTable
   configs: ConfigsTable
   users: UsersTable
@@ -443,6 +498,10 @@ export type InstallationOwnerChangeRow = Selectable<InstallationOwnerChangesTabl
 export type CommodityRow = Selectable<CommoditiesTable>
 export type MarketRow = Selectable<MarketsTable>
 export type MarketCommodityRow = Selectable<MarketCommoditiesTable>
+export type ModuleRow = Selectable<ModulesTable>
+export type ShipRow = Selectable<ShipsTable>
+export type OutfittingRow = Selectable<OutfittingTable>
+export type ShipyardRow = Selectable<ShipyardsTable>
 export type TickRow = Selectable<TicksTable>
 export type ConfigRow = Selectable<ConfigsTable>
 export type UserRow = Selectable<UsersTable>

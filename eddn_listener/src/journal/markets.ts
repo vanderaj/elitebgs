@@ -92,15 +92,22 @@ export async function storeMarket(context: MarketContext, message: MarketMessage
 const CARRIER_CALLSIGN = /^[A-Z0-9]{3}-[A-Z0-9]{3}$/
 const CONSTRUCTION_SITE = /^(Orbital Construction Site|Planetary Construction Site):|^\$EXT_PANEL_ColonisationShip/
 
-/** Why a market of a station the listener doesn't know is turned away. */
-function unknownStation(message: MarketMessage): MessageRejected {
+/**
+ * Why a market (or outfitting, or shipyard: `what`) of a station the listener doesn't know is
+ * turned away.
+ */
+export function unknownStation(
+  message: { stationName: string; marketId: number },
+  what: 'market' | 'outfitting' | 'shipyard' = 'market',
+): MessageRejected {
+  const label = what.charAt(0).toUpperCase() + what.slice(1)
   if (CARRIER_CALLSIGN.test(message.stationName)) {
-    return new MessageRejected('fleet-carrier', 'Market of a fleet carrier')
+    return new MessageRejected('fleet-carrier', `${label} of a fleet carrier`)
   }
   if (CONSTRUCTION_SITE.test(message.stationName)) {
-    return new MessageRejected('construction-site', 'Market of a colonisation construction site')
+    return new MessageRejected('construction-site', `${label} of a colonisation construction site`)
   }
-  return new MessageRejected('market-station-unknown', `No station with market ${String(message.marketId)}`)
+  return new MessageRejected(`${what}-station-unknown`, `No station with market ${String(message.marketId)}`)
 }
 
 /**

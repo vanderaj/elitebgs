@@ -16,7 +16,7 @@
 
 // The EDDN messages the listener reads (journal FSDJump, Location, CarrierJump and Docked,
 // approachsettlement's ApproachSettlement, fsssignaldiscovered's FSSSignalDiscovered and
-// commodity/3 markets), as zod schemas. Messages come from the network: nothing is used before it passes these.
+// commodity/3 markets, outfitting/2 and /3, shipyard/2), as zod schemas. Messages come from the network: nothing is used before it passes these.
 // Only the fields the listener reads are listed (others are dropped). A field the old
 // checks required is required here, and an empty string counts as missing, as it did.
 
@@ -242,3 +242,39 @@ export const marketMessageSchema = z.object({
   prohibited: z.array(z.string().max(100)).max(1000).optional(),
 })
 export type MarketMessage = z.infer<typeof marketMessageSchema>
+
+/**
+ * An outfitting/2 or outfitting/3 message: the modules a station sells. outfitting/2 lists
+ * their symbols; outfitting/3 lists objects with the module's id and price, in credits or
+ * (pre-engineered modules) merc coins.
+ */
+export const outfittingMessageSchema = z.object({
+  systemName: text,
+  stationName: text,
+  marketId: z.number().int().positive(),
+  timestamp,
+  modules: z
+    .array(
+      z.union([
+        text.max(100),
+        z.object({
+          id: z.number().int(),
+          Name: text.max(100),
+          BuyPrice: z.number().int().min(0),
+          BuyMercCoinsPrice: z.number().int().min(0),
+        }),
+      ]),
+    )
+    .max(3000),
+})
+export type OutfittingMessage = z.infer<typeof outfittingMessageSchema>
+
+/** A shipyard/2 message: the ships a station sells, by symbol. */
+export const shipyardMessageSchema = z.object({
+  systemName: text,
+  stationName: text,
+  marketId: z.number().int().positive(),
+  timestamp,
+  ships: z.array(text.max(100)).max(200),
+})
+export type ShipyardMessage = z.infer<typeof shipyardMessageSchema>
