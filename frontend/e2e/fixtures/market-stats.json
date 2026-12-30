@@ -1,0 +1,76 @@
+{
+  "commodity": {
+    "symbol": "grain",
+    "rare": false,
+    "name": "Grain",
+    "category": "Foods"
+  },
+  "side": "supply",
+  "groupBy": "security",
+  "maxAge": 7,
+  "markets": 395,
+  "groups": [
+    {
+      "value": "high",
+      "markets": 152,
+      "trading": 26,
+      "price": {
+        "min": 29,
+        "p25": 188,
+        "median": 224,
+        "p75": 267,
+        "max": 355
+      },
+      "quantity": {
+        "min": 10421,
+        "p25": 77880,
+        "median": 607918,
+        "p75": 4932277,
+        "max": 20854687
+      }
+    },
+    {
+      "value": "low",
+      "markets": 134,
+      "trading": 26,
+      "price": {
+        "min": 83,
+        "p25": 99,
+        "median": 231,
+        "p75": 289,
+        "max": 355
+      },
+      "quantity": {
+        "min": 3287,
+        "p25": 247232,
+        "median": 625840,
+        "p75": 2387950,
+        "max": 26680698
+      }
+    },
+    {
+      "value": "medium",
+      "markets": 108,
+      "trading": 13,
+      "price": {
+        "min": 117,
+        "p25": 161,
+        "median": 181,
+        "p75": 292,
+        "max": 355
+      },
+      "quantity": {
+        "min": 44336,
+        "p25": 190065,
+        "median": 282615,
+        "p75": 1736345,
+        "max": 11579284
+      }
+    },
+    {
+      "value": "none",
+      "markets": 1,
+      "trading": 0
+    }
+  ]
+}

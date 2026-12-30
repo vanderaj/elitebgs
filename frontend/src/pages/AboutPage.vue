@@ -25,7 +25,7 @@
         <p class="text-body-large">
           Elite BGS tracks the background simulation (BGS) of Elite Dangerous. It records the factions, systems and
           stations that players report through EDDN, keeps their full history, and shows influence and states over time.
-          Forget spreadsheets!
+          It also compares station markets, to show where a commodity pays best. Forget spreadsheets!
         </p>
         <v-btn class="mr-2 mb-2" color="primary" :to="{ name: 'guide' }">Guide</v-btn>
         <v-btn class="mb-2" color="primary" variant="outlined" :href="SOURCE" target="_blank" rel="noopener noreferrer">

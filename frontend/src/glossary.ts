@@ -87,6 +87,11 @@ export const GLOSSARY = {
     'Orbital assets you can’t dock at, such as communications, research and military installations, and those colonies build. Factions fight wars and elections over them like stations, so a faction whose only asset in a system is an installation can still go into conflict there. They are easy to forget for that reason.',
     'Elite BGS learns installations two ways. A commander’s signal scan names the installations in range, which confirms them, but not their owner. A conflict’s stake names the asset each side holds: a stake that isn’t a known station is listed as an installation owned by that side, marked as not identified until a scan confirms it, since it could be a station nobody has docked at yet. Owners change only through conflicts.',
   ),
+  markets: term(
+    'Markets',
+    'Each station’s commodity market as a commander last saw it: what it pays for each good it buys, what it asks for each good it sells, and how much it wants or has. Elite BGS keeps only the latest market of each station, and drops one nobody has reported for 30 days. Fleet carriers and construction sites are left out.',
+    'Prices follow the background simulation. A station whose owner is in Boom or Expansion usually pays more, and lower security often pays more too. Population, station size and the strength of the station’s economy decide how much it trades: stations built by colonisation report their economies’ combined strength, and the strongest trade the most. With each market Elite BGS keeps the owner’s states and the system’s security, government and population at the time, so the Markets page can compare them.',
+  ),
   updates: term(
     'Last updated',
     'Elite BGS only learns about a system when a commander running a tool that shares data visits it, so quiet systems can be days out of date. Each page says when its data last changed and whether that was since the latest tick.',

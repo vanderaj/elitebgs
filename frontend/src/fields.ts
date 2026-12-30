@@ -185,6 +185,58 @@ export const FIELDS = {
     'When the system’s PowerPlay values were last received. Values from before this week’s cycle began (Thursday 07:00 UTC) may have changed.',
     { guide: 'powerplay' },
   ),
+  commodity: field('Commodity', 'A trade good bought and sold on station markets.', { guide: 'markets' }),
+  marketGroup: field('Group', 'The markets that share this value of what the comparison is grouped by.', {
+    guide: 'markets',
+  }),
+  marketCount: field(
+    'Markets',
+    'Markets that match the filters and were reported in the period, whether they trade the commodity or not.',
+    { guide: 'markets' },
+  ),
+  trading: field('Trading', 'Of those, the markets that buy the commodity (to sell it) or sell it (to buy it).', {
+    guide: 'markets',
+  }),
+  priceLowest: field('Lowest', 'The lowest price among the markets trading it, in credits a tonne.', {
+    guide: 'markets',
+  }),
+  priceLowerQuartile: field('Lower quartile', 'A quarter of the markets trading it are at or below this price.', {
+    guide: 'markets',
+  }),
+  priceMedian: field('Median', 'Half the markets trading it are at or below this price, half at or above.', {
+    guide: 'markets',
+  }),
+  priceUpperQuartile: field('Upper quartile', 'Three quarters of the markets trading it are at or below this price.', {
+    guide: 'markets',
+  }),
+  priceHighest: field('Highest', 'The highest price among the markets trading it, in credits a tonne.', {
+    guide: 'markets',
+  }),
+  quantityMedian: field(
+    'Median quantity',
+    'Half the markets trading it want (or hold) more tonnes than this, half fewer.',
+    { guide: 'markets' },
+  ),
+  price: field(
+    'Price',
+    'Credits a tonne: what the station pays when you sell, or asks when you buy, when the market was last reported.',
+    { guide: 'markets' },
+  ),
+  quantity: field('Quantity', 'Tonnes the station will buy, or has for sale.', { guide: 'markets' }),
+  ownerStates: field(
+    'Owner states',
+    'The station owner’s active states when the market was seen. Boom and Expansion usually raise prices.',
+    { guide: 'states' },
+  ),
+  origin: field('Origin', 'Colonised: built by commanders through colonisation. Original: every other station.', {
+    guide: 'markets',
+  }),
+  distanceLy: field('Distance (ly)', 'How far the station’s system is from the system you searched near.'),
+  marketReported: field(
+    'Reported',
+    'When a commander last sent this market to EDDN. Markets nobody reports for 30 days are removed.',
+    { guide: 'markets' },
+  ),
   username: field('User name', 'The Discord user name, updated each time the user logs in.'),
   discordId: field('Discord ID', "The user's Discord account number, which never changes."),
   access: field('Access', 'Normal, administrator, or banned (can no longer change what it monitors).'),

@@ -1,0 +1,482 @@
+[
+  {
+    "symbol": "cetiaepyornisegg",
+    "rare": true,
+    "name": "Aepyornis Egg",
+    "category": "Foods"
+  },
+  {
+    "symbol": "albinoquechuamammoth",
+    "rare": true,
+    "name": "Albino Quechua Mammoth Meat",
+    "category": "Foods"
+  },
+  {
+    "symbol": "algae",
+    "rare": false,
+    "name": "Algae",
+    "category": "Foods"
+  },
+  {
+    "symbol": "animalmeat",
+    "rare": false,
+    "name": "Animal Meat",
+    "category": "Foods"
+  },
+  {
+    "symbol": "anynacoffee",
+    "rare": true,
+    "name": "Any Na Coffee",
+    "category": "Foods"
+  },
+  {
+    "symbol": "aroucaconventualsweets",
+    "rare": true,
+    "name": "Arouca Conventual Sweets",
+    "category": "Foods"
+  },
+  {
+    "symbol": "bluemilk",
+    "rare": true,
+    "name": "Azure Milk",
+    "category": "Foods"
+  },
+  {
+    "symbol": "bakedgreebles",
+    "rare": true,
+    "name": "Baked Greebles",
+    "category": "Foods"
+  },
+  {
+    "symbol": "baltahsinevacuumkrill",
+    "rare": true,
+    "name": "Baltah'sine Vacuum Krill",
+    "category": "Foods"
+  },
+  {
+    "symbol": "cd75catcoffee",
+    "rare": true,
+    "name": "CD-75 Kitten Brand Coffee",
+    "category": "Foods"
+  },
+  {
+    "symbol": "ceremonialheiketea",
+    "rare": true,
+    "name": "Ceremonial Heike Tea",
+    "category": "Foods"
+  },
+  {
+    "symbol": "cetirabbits",
+    "rare": true,
+    "name": "Ceti Rabbits",
+    "category": "Foods"
+  },
+  {
+    "symbol": "chieridanimarinepaste",
+    "rare": true,
+    "name": "Chi Eridani Marine Paste",
+    "category": "Foods"
+  },
+  {
+    "symbol": "coffee",
+    "rare": false,
+    "name": "Coffee",
+    "category": "Foods"
+  },
+  {
+    "symbol": "coquimspongiformvictuals",
+    "rare": true,
+    "name": "Coquim Spongiform Victuals",
+    "category": "Foods"
+  },
+  {
+    "symbol": "deuringastruffles",
+    "rare": true,
+    "name": "Deuringas Truffles",
+    "category": "Foods"
+  },
+  {
+    "symbol": "disomacorn",
+    "rare": true,
+    "name": "Diso Ma Corn",
+    "category": "Foods"
+  },
+  {
+    "symbol": "aerialedenapple",
+    "rare": true,
+    "name": "Eden Apples of Aerial",
+    "category": "Foods"
+  },
+  {
+    "symbol": "esusekucaviar",
+    "rare": true,
+    "name": "Esuseku Caviar",
+    "category": "Foods"
+  },
+  {
+    "symbol": "ethgrezeteabuds",
+    "rare": true,
+    "name": "Ethgreze Tea Buds",
+    "category": "Foods"
+  },
+  {
+    "symbol": "fish",
+    "rare": false,
+    "name": "Fish",
+    "category": "Foods"
+  },
+  {
+    "symbol": "foodcartridges",
+    "rare": false,
+    "name": "Food Cartridges",
+    "category": "Foods"
+  },
+  {
+    "symbol": "fruitandvegetables",
+    "rare": false,
+    "name": "Fruit and Vegetables",
+    "category": "Foods"
+  },
+  {
+    "symbol": "fujintea",
+    "rare": true,
+    "name": "Fujin Tea",
+    "category": "Foods"
+  },
+  {
+    "symbol": "giantirukamasnails",
+    "rare": true,
+    "name": "Giant Irukama Snails",
+    "category": "Foods"
+  },
+  {
+    "symbol": "gomanyauponcoffee",
+    "rare": true,
+    "name": "Goman Yaupon Coffee",
+    "category": "Foods"
+  },
+  {
+    "symbol": "grain",
+    "rare": false,
+    "name": "Grain",
+    "category": "Foods"
+  },
+  {
+    "symbol": "haidneblackbrew",
+    "rare": true,
+    "name": "Haiden Black Brew",
+    "category": "Foods"
+  },
+  {
+    "symbol": "hip10175bushmeat",
+    "rare": true,
+    "name": "HIP 10175 Bush Meat",
+    "category": "Foods"
+  },
+  {
+    "symbol": "hip41181squid",
+    "rare": true,
+    "name": "HIP Proto-Squid",
+    "category": "Foods"
+  },
+  {
+    "symbol": "hr7221wheat",
+    "rare": true,
+    "name": "HR 7221 Wheat",
+    "category": "Foods"
+  },
+  {
+    "symbol": "jarouarice",
+    "rare": true,
+    "name": "Jaroua Rice",
+    "category": "Foods"
+  },
+  {
+    "symbol": "karsukilocusts",
+    "rare": true,
+    "name": "Karsuki Locusts",
+    "category": "Foods"
+  },
+  {
+    "symbol": "livehecateseaworms",
+    "rare": true,
+    "name": "Live Hecate Sea Worms",
+    "category": "Foods"
+  },
+  {
+    "symbol": "ltthypersweet",
+    "rare": true,
+    "name": "LTT Hyper Sweet",
+    "category": "Foods"
+  },
+  {
+    "symbol": "mechucoshightea",
+    "rare": true,
+    "name": "Mechucos High Tea",
+    "category": "Foods"
+  },
+  {
+    "symbol": "mokojingbeastfeast",
+    "rare": true,
+    "name": "Mokojing Beast Feast",
+    "category": "Foods"
+  },
+  {
+    "symbol": "mukusubiichitinos",
+    "rare": true,
+    "name": "Mukusubii Chitin-os",
+    "category": "Foods"
+  },
+  {
+    "symbol": "mulachigiantfungus",
+    "rare": true,
+    "name": "Mulachi Giant Fungus",
+    "category": "Foods"
+  },
+  {
+    "symbol": "neritusberries",
+    "rare": true,
+    "name": "Neritus Berries",
+    "category": "Foods"
+  },
+  {
+    "symbol": "ochoengchillies",
+    "rare": true,
+    "name": "Ochoeng Chillies",
+    "category": "Foods"
+  },
+  {
+    "symbol": "orrerianviciousbrew",
+    "rare": true,
+    "name": "Orrerian Vicious Brew",
+    "category": "Foods"
+  },
+  {
+    "symbol": "sanumameat",
+    "rare": true,
+    "name": "Sanuma Decorative Meat",
+    "category": "Foods"
+  },
+  {
+    "symbol": "syntheticmeat",
+    "rare": false,
+    "name": "Synthetic Meat",
+    "category": "Foods"
+  },
+  {
+    "symbol": "tanmarktranquiltea",
+    "rare": true,
+    "name": "Tanmark Tranquil Tea",
+    "category": "Foods"
+  },
+  {
+    "symbol": "tea",
+    "rare": false,
+    "name": "Tea",
+    "category": "Foods"
+  },
+  {
+    "symbol": "uszaiantreegrub",
+    "rare": true,
+    "name": "Uszaian Tree Grub",
+    "category": "Foods"
+  },
+  {
+    "symbol": "utgaroarmillenialeggs",
+    "rare": true,
+    "name": "Utgaroar Millennial Eggs",
+    "category": "Foods"
+  },
+  {
+    "symbol": "lftvoidextractcoffee",
+    "rare": true,
+    "name": "Void Extract Coffee",
+    "category": "Foods"
+  },
+  {
+    "symbol": "wheemetewheatcakes",
+    "rare": true,
+    "name": "Wheemete Wheat Cakes",
+    "category": "Foods"
+  },
+  {
+    "symbol": "witchhaulkobebeef",
+    "rare": true,
+    "name": "Witchhaul Kobe Beef",
+    "category": "Foods"
+  },
+  {
+    "symbol": "aluminium",
+    "rare": false,
+    "name": "Aluminium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "beryllium",
+    "rare": false,
+    "name": "Beryllium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "bismuth",
+    "rare": false,
+    "name": "Bismuth",
+    "category": "Metals"
+  },
+  {
+    "symbol": "cherbonesbloodcrystals",
+    "rare": true,
+    "name": "Cherbones Blood Crystals",
+    "category": "Metals"
+  },
+  {
+    "symbol": "cobalt",
+    "rare": false,
+    "name": "Cobalt",
+    "category": "Metals"
+  },
+  {
+    "symbol": "copper",
+    "rare": false,
+    "name": "Copper",
+    "category": "Metals"
+  },
+  {
+    "symbol": "gallium",
+    "rare": false,
+    "name": "Gallium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "gold",
+    "rare": false,
+    "name": "Gold",
+    "category": "Metals"
+  },
+  {
+    "symbol": "hafnium178",
+    "rare": false,
+    "name": "Hafnium 178",
+    "category": "Metals"
+  },
+  {
+    "symbol": "helvetitjpearls",
+    "rare": true,
+    "name": "Helvetitj Pearls",
+    "category": "Metals"
+  },
+  {
+    "symbol": "indium",
+    "rare": false,
+    "name": "Indium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "iridium",
+    "rare": false,
+    "name": "Iridium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "lanthanum",
+    "rare": false,
+    "name": "Lanthanum",
+    "category": "Metals"
+  },
+  {
+    "symbol": "lithium",
+    "rare": false,
+    "name": "Lithium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "ngadandarifireopals",
+    "rare": true,
+    "name": "Ngadandari Fire Opals",
+    "category": "Metals"
+  },
+  {
+    "symbol": "osmium",
+    "rare": false,
+    "name": "Osmium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "palladium",
+    "rare": false,
+    "name": "Palladium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "platinum",
+    "rare": false,
+    "name": "Platinum",
+    "category": "Metals"
+  },
+  {
+    "symbol": "platinumaloy",
+    "rare": true,
+    "name": "Platinum Alloy",
+    "category": "Metals"
+  },
+  {
+    "symbol": "praseodymium",
+    "rare": false,
+    "name": "Praseodymium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "samarium",
+    "rare": false,
+    "name": "Samarium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "silver",
+    "rare": false,
+    "name": "Silver",
+    "category": "Metals"
+  },
+  {
+    "symbol": "sothiscrystallinegold",
+    "rare": true,
+    "name": "Sothis Crystalline Gold",
+    "category": "Metals"
+  },
+  {
+    "symbol": "steel",
+    "rare": false,
+    "name": "Steel",
+    "category": "Metals"
+  },
+  {
+    "symbol": "tantalum",
+    "rare": false,
+    "name": "Tantalum",
+    "category": "Metals"
+  },
+  {
+    "symbol": "thallium",
+    "rare": false,
+    "name": "Thallium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "thorium",
+    "rare": false,
+    "name": "Thorium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "titanium",
+    "rare": false,
+    "name": "Titanium",
+    "category": "Metals"
+  },
+  {
+    "symbol": "uranium",
+    "rare": false,
+    "name": "Uranium",
+    "category": "Metals"
+  }
+]
