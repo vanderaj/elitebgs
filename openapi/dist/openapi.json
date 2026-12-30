@@ -51,6 +51,14 @@
       "description": "Station markets from EDDN: each station's latest prices, demand and stock, with its owner's states and its system when they were seen. Markets not reported for 30 days are deleted."
     },
     {
+      "name": "Outfitting",
+      "description": "Station outfitting from EDDN: the modules each station sold when last reported, with its owner's states and its system when it was seen. Reports not renewed for 30 days are deleted."
+    },
+    {
+      "name": "Shipyards",
+      "description": "Station shipyards from EDDN: the ships each station sold when last reported, with its owner's states and its system when it was seen. Reports not renewed for 30 days are deleted."
+    },
+    {
       "name": "PowerPlay",
       "description": "Lists for PowerPlay pledges, from systems' weekly PowerPlay values."
     },
@@ -1161,25 +1169,10 @@
             "$ref": "#/components/parameters/marketMaxPopulation"
           },
           {
-            "name": "nearSystem",
-            "in": "query",
-            "description": "Only markets within `maxDistance` of this system (name, ignoring case).",
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 100
-            }
+            "$ref": "#/components/parameters/nearSystem"
           },
           {
-            "name": "maxDistance",
-            "in": "query",
-            "description": "Light years from `nearSystem`, which it needs.",
-            "schema": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 500,
-              "default": 50
-            }
+            "$ref": "#/components/parameters/maxDistance"
           },
           {
             "name": "minQuantity",
@@ -1257,22 +1250,7 @@
             "$ref": "#/components/parameters/marketSide"
           },
           {
-            "name": "groupBy",
-            "in": "query",
-            "description": "What to compare: the system's `security` level or `government`, the station's main `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised or original). `none` gives one group, `all`.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "none",
-                "security",
-                "government",
-                "economy",
-                "state",
-                "stationType",
-                "origin"
-              ],
-              "default": "none"
-            }
+            "$ref": "#/components/parameters/stockGroupBy"
           },
           {
             "$ref": "#/components/parameters/marketMaxAge"
@@ -1359,6 +1337,486 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/outfitting": {
+      "get": {
+        "operationId": "listOutfitting",
+        "summary": "Find stations selling modules",
+        "description": "Stations whose latest outfitting report sells every module asked about and that match every filter, newest report first, 10 per page unless `limit` says otherwise. Give `nearSystem` to look within `maxDistance` light years of a system and to sort by distance. Each station carries its owner's states and its system's security, government and population when it was reported. Reports come from EDDN and are deleted after 30 days without a new one.",
+        "tags": [
+          "Outfitting"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/outfittingModule"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxAge"
+          },
+          {
+            "$ref": "#/components/parameters/marketEconomy"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinStrength"
+          },
+          {
+            "$ref": "#/components/parameters/marketState"
+          },
+          {
+            "$ref": "#/components/parameters/marketGovernment"
+          },
+          {
+            "$ref": "#/components/parameters/marketSecurity"
+          },
+          {
+            "$ref": "#/components/parameters/marketStationType"
+          },
+          {
+            "$ref": "#/components/parameters/marketOrigin"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/nearSystem"
+          },
+          {
+            "$ref": "#/components/parameters/maxDistance"
+          },
+          {
+            "$ref": "#/components/parameters/stockSort"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "A page of stations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutfittingPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/outfitting/stats": {
+      "get": {
+        "operationId": "getOutfittingStats",
+        "summary": "How many outfitting sell modules",
+        "description": "Over the stations that match every filter, how many have reported their outfitting and how many of those sell every module asked about, in groups (`groupBy`): for instance, which security levels or station economies are likeliest to stock it.",
+        "tags": [
+          "Outfitting"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/outfittingModule"
+          },
+          {
+            "$ref": "#/components/parameters/stockGroupBy"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxAge"
+          },
+          {
+            "$ref": "#/components/parameters/marketEconomy"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinStrength"
+          },
+          {
+            "$ref": "#/components/parameters/marketState"
+          },
+          {
+            "$ref": "#/components/parameters/marketGovernment"
+          },
+          {
+            "$ref": "#/components/parameters/marketSecurity"
+          },
+          {
+            "$ref": "#/components/parameters/marketStationType"
+          },
+          {
+            "$ref": "#/components/parameters/marketOrigin"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxPopulation"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The statistics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutfittingStats"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/outfitting/modules": {
+      "get": {
+        "operationId": "listModules",
+        "summary": "List modules",
+        "description": "Every module outfitting can sell, by category, then name, size and rating: the symbols the other outfitting endpoints accept. Names come from EDCD's FDevIDs; a module newer than that list has its symbol as its name.",
+        "tags": [
+          "Outfitting"
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The modules.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Module"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/outfitting/station": {
+      "get": {
+        "operationId": "getStationOutfitting",
+        "summary": "What one station's outfitting sells",
+        "description": "Every module a station sold when it last reported its outfitting, in the order `GET /outfitting/modules` lists them.",
+        "tags": [
+          "Outfitting"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/stationIdQuery"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The station's modules.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationOutfitting"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/shipyards": {
+      "get": {
+        "operationId": "listShipyards",
+        "summary": "Find stations selling ships",
+        "description": "Stations whose latest shipyard report sells every ship asked about and that match every filter, newest report first, 10 per page unless `limit` says otherwise. Give `nearSystem` to look within `maxDistance` light years of a system and to sort by distance. Each station carries its owner's states and its system's security, government and population when it was reported. Reports come from EDDN and are deleted after 30 days without a new one.",
+        "tags": [
+          "Shipyards"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/shipyardShip"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxAge"
+          },
+          {
+            "$ref": "#/components/parameters/marketEconomy"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinStrength"
+          },
+          {
+            "$ref": "#/components/parameters/marketState"
+          },
+          {
+            "$ref": "#/components/parameters/marketGovernment"
+          },
+          {
+            "$ref": "#/components/parameters/marketSecurity"
+          },
+          {
+            "$ref": "#/components/parameters/marketStationType"
+          },
+          {
+            "$ref": "#/components/parameters/marketOrigin"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/nearSystem"
+          },
+          {
+            "$ref": "#/components/parameters/maxDistance"
+          },
+          {
+            "$ref": "#/components/parameters/stockSort"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "A page of stations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShipyardPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/shipyards/stats": {
+      "get": {
+        "operationId": "getShipyardStats",
+        "summary": "How many shipyards sell ships",
+        "description": "Over the stations that match every filter, how many have reported their shipyards and how many of those sell every ship asked about, in groups (`groupBy`): for instance, which security levels or station economies are likeliest to stock it.",
+        "tags": [
+          "Shipyards"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/shipyardShip"
+          },
+          {
+            "$ref": "#/components/parameters/stockGroupBy"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxAge"
+          },
+          {
+            "$ref": "#/components/parameters/marketEconomy"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinStrength"
+          },
+          {
+            "$ref": "#/components/parameters/marketState"
+          },
+          {
+            "$ref": "#/components/parameters/marketGovernment"
+          },
+          {
+            "$ref": "#/components/parameters/marketSecurity"
+          },
+          {
+            "$ref": "#/components/parameters/marketStationType"
+          },
+          {
+            "$ref": "#/components/parameters/marketOrigin"
+          },
+          {
+            "$ref": "#/components/parameters/marketMinPopulation"
+          },
+          {
+            "$ref": "#/components/parameters/marketMaxPopulation"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The statistics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShipyardStats"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/shipyards/ships": {
+      "get": {
+        "operationId": "listShips",
+        "summary": "List ships",
+        "description": "Every ship shipyards can sell, by name: the symbols the other shipyards endpoints accept. Names come from EDCD's FDevIDs; a ship newer than that list has its symbol as its name.",
+        "tags": [
+          "Shipyards"
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The ships.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Ship"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ebgs/v6/shipyards/station": {
+      "get": {
+        "operationId": "getStationShipyard",
+        "summary": "What one station's shipyard sells",
+        "description": "Every ship a station sold when it last reported its shipyard, in the order `GET /shipyards/ships` lists them.",
+        "tags": [
+          "Shipyards"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/stationIdQuery"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The station's ships.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationShipyard"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
@@ -3733,9 +4191,9 @@
           "security_level": {
             "type": "string",
             "enum": [
-              "high",
-              "medium",
               "low",
+              "medium",
+              "high",
               "none"
             ]
           },
@@ -3863,7 +4321,7 @@
           },
           "groups": {
             "type": "array",
-            "description": "One entry per value of `groupBy` (`all` for `none`), in order of value. By `state`, a market is in the group of each of its owner's active states, or `none`.",
+            "description": "One entry per value of `groupBy` (`all` for `none`): security levels from `low` to `high`, then `none`; other values alphabetically. By `state`, a market is in the group of each of its owner's active states, or `none`.",
             "items": {
               "type": "object",
               "required": [
@@ -3895,6 +4353,475 @@
                 }
               },
               "unevaluatedProperties": false
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "Module": {
+        "type": "object",
+        "description": "A ship module sold at outfitting. Names come from EDCD's FDevIDs.",
+        "required": [
+          "symbol",
+          "name"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Lower-case symbol, as EDDN sends it (`int_hyperdrive_size5_class5`)."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name outfitting shows: size and rating, name, then mount and guidance (`2F Pulse Laser (Gimballed)`), or the ship before armour (`Sidewinder Lightweight Alloy`). The symbol for a module newer than EDCD's FDevIDs list."
+          },
+          "group": {
+            "type": "string",
+            "description": "The module's name alone (`Pulse Laser`)."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "hardpoint",
+              "utility",
+              "standard",
+              "internal"
+            ]
+          },
+          "mount": {
+            "type": "string",
+            "description": "`Fixed`, `Gimballed` or `Turreted`."
+          },
+          "guidance": {
+            "type": "string",
+            "description": "For missiles: `Dumbfire` or `Seeker`."
+          },
+          "ship": {
+            "type": "string",
+            "description": "The ship that armour fits."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8,
+            "description": "Class, 0 to 8."
+          },
+          "rating": {
+            "type": "string",
+            "description": "Rating, `A` to `I`."
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "StockListing": {
+        "type": "object",
+        "description": "A station that sells what was asked about, as last reported, with the station's situation when it was reported.",
+        "required": [
+          "market_id",
+          "station",
+          "updated_at",
+          "owner_active_states",
+          "security_level",
+          "origin"
+        ],
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "The game's market id."
+          },
+          "station": {
+            "type": "object",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "economy": {
+                "type": "string",
+                "description": "FDev symbol of its main economy."
+              },
+              "distance_from_star": {
+                "type": "number",
+                "description": "Light seconds from the arrival star."
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "system": {
+            "type": "object",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "distance": {
+            "type": "number",
+            "description": "Light years from `nearSystem`, when given."
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "owner": {
+            "type": "object",
+            "description": "The faction that owned the station when it was reported.",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "owner_active_states": {
+            "type": "array",
+            "description": "The owner's active states then.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveState"
+            }
+          },
+          "security_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "none"
+            ]
+          },
+          "government": {
+            "type": "string",
+            "description": "FDev government symbol of the system then."
+          },
+          "population": {
+            "type": "integer",
+            "description": "The system's population then."
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "colonised",
+              "original"
+            ]
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "OutfittingPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          }
+        ],
+        "required": [
+          "modules"
+        ],
+        "properties": {
+          "modules": {
+            "type": "array",
+            "description": "What was asked about, in the order asked.",
+            "items": {
+              "$ref": "#/components/schemas/Module"
+            }
+          },
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StockListing"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "OutfittingStats": {
+        "type": "object",
+        "description": "How many stations that match the filters sell everything asked about, in groups.",
+        "required": [
+          "modules",
+          "groupBy",
+          "maxAge",
+          "stations",
+          "groups"
+        ],
+        "properties": {
+          "modules": {
+            "type": "array",
+            "description": "What was asked about, in the order asked.",
+            "items": {
+              "$ref": "#/components/schemas/Module"
+            }
+          },
+          "groupBy": {
+            "type": "string",
+            "enum": [
+              "none",
+              "security",
+              "government",
+              "economy",
+              "state",
+              "stationType",
+              "origin"
+            ]
+          },
+          "maxAge": {
+            "type": "integer",
+            "description": "Days a report may be old."
+          },
+          "stations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Stations matching the filters, selling it or not."
+          },
+          "groups": {
+            "type": "array",
+            "description": "One entry per value of `groupBy` (`all` for `none`): security levels from `low` to `high`, then `none`; other values alphabetically. By `state`, a station is in the group of each of its owner's active states, or `none`.",
+            "items": {
+              "type": "object",
+              "required": [
+                "value",
+                "stations",
+                "selling"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "stations": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Stations in the group."
+                },
+                "selling": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Those that sell everything asked about."
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "StationOutfitting": {
+        "type": "object",
+        "description": "Everything one station sold when it was last reported.",
+        "required": [
+          "station",
+          "market_id",
+          "updated_at",
+          "modules"
+        ],
+        "properties": {
+          "station": {
+            "type": "object",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "market_id": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "The game's market id."
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Module"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "Ship": {
+        "type": "object",
+        "description": "A ship sold at shipyards. Names come from EDCD's FDevIDs.",
+        "required": [
+          "symbol",
+          "name"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Lower-case symbol, as EDDN sends it (`python`, `type9`)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name; the symbol for a ship newer than EDCD's FDevIDs list."
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "ShipyardPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          }
+        ],
+        "required": [
+          "ships"
+        ],
+        "properties": {
+          "ships": {
+            "type": "array",
+            "description": "What was asked about, in the order asked.",
+            "items": {
+              "$ref": "#/components/schemas/Ship"
+            }
+          },
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StockListing"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "ShipyardStats": {
+        "type": "object",
+        "description": "How many stations that match the filters sell everything asked about, in groups.",
+        "required": [
+          "ships",
+          "groupBy",
+          "maxAge",
+          "stations",
+          "groups"
+        ],
+        "properties": {
+          "ships": {
+            "type": "array",
+            "description": "What was asked about, in the order asked.",
+            "items": {
+              "$ref": "#/components/schemas/Ship"
+            }
+          },
+          "groupBy": {
+            "type": "string",
+            "enum": [
+              "none",
+              "security",
+              "government",
+              "economy",
+              "state",
+              "stationType",
+              "origin"
+            ]
+          },
+          "maxAge": {
+            "type": "integer",
+            "description": "Days a report may be old."
+          },
+          "stations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Stations matching the filters, selling it or not."
+          },
+          "groups": {
+            "type": "array",
+            "description": "One entry per value of `groupBy` (`all` for `none`): security levels from `low` to `high`, then `none`; other values alphabetically. By `state`, a station is in the group of each of its owner's active states, or `none`.",
+            "items": {
+              "type": "object",
+              "required": [
+                "value",
+                "stations",
+                "selling"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "stations": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Stations in the group."
+                },
+                "selling": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Those that sell everything asked about."
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "StationShipyard": {
+        "type": "object",
+        "description": "Everything one station sold when it was last reported.",
+        "required": [
+          "station",
+          "market_id",
+          "updated_at",
+          "ships"
+        ],
+        "properties": {
+          "station": {
+            "type": "object",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "market_id": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "The game's market id."
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "ships": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ship"
             }
           }
         },
@@ -4129,7 +5056,7 @@
       "marketMaxAge": {
         "name": "maxAge",
         "in": "query",
-        "description": "Only markets seen in the last `maxAge` days. Markets not seen for 30 days are deleted, so 30 is the most.",
+        "description": "Only stations reported in the last `maxAge` days. Reports (markets, outfitting, shipyards) not renewed for 30 days are deleted, so 30 is the most.",
         "schema": {
           "type": "integer",
           "minimum": 1,
@@ -4165,7 +5092,7 @@
       "marketState": {
         "name": "state",
         "in": "query",
-        "description": "An active state of the station's owner, in lower case (`boom`, `expansion`), when the market was seen; `none` for an owner with no active state. Repeat to match any of several.",
+        "description": "An active state of the station's owner, in lower case (`boom`, `expansion`), when the station was reported; `none` for an owner with no active state. Repeat to match any of several.",
         "style": "form",
         "explode": true,
         "schema": {
@@ -4180,7 +5107,7 @@
       "marketGovernment": {
         "name": "government",
         "in": "query",
-        "description": "FDev government symbol of the system when the market was seen, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several.",
+        "description": "FDev government symbol of the system when the station was reported, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several.",
         "style": "form",
         "explode": true,
         "schema": {
@@ -4195,7 +5122,7 @@
       "marketSecurity": {
         "name": "security",
         "in": "query",
-        "description": "The system's security level when the market was seen. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several.",
+        "description": "The system's security level when the station was reported. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several.",
         "style": "form",
         "explode": true,
         "schema": {
@@ -4204,9 +5131,9 @@
           "items": {
             "type": "string",
             "enum": [
-              "high",
-              "medium",
               "low",
+              "medium",
+              "high",
               "none"
             ]
           }
@@ -4242,7 +5169,7 @@
       "marketMinPopulation": {
         "name": "minPopulation",
         "in": "query",
-        "description": "The system's population when the market was seen is at least this.",
+        "description": "The system's population when the station was reported is at least this.",
         "schema": {
           "type": "integer",
           "minimum": 0,
@@ -4252,11 +5179,108 @@
       "marketMaxPopulation": {
         "name": "maxPopulation",
         "in": "query",
-        "description": "The system's population when the market was seen is at most this.",
+        "description": "The system's population when the station was reported is at most this.",
         "schema": {
           "type": "integer",
           "minimum": 0,
           "maximum": 100000000000
+        }
+      },
+      "nearSystem": {
+        "name": "nearSystem",
+        "in": "query",
+        "description": "Only stations within `maxDistance` of this system (name, ignoring case).",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "maxDistance": {
+        "name": "maxDistance",
+        "in": "query",
+        "description": "Light years from `nearSystem`, which it needs.",
+        "schema": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500,
+          "default": 50
+        }
+      },
+      "stockGroupBy": {
+        "name": "groupBy",
+        "in": "query",
+        "description": "What to compare: the system's `security` level or `government`, the station's main `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised or original). `none` gives one group, `all`.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "none",
+            "security",
+            "government",
+            "economy",
+            "state",
+            "stationType",
+            "origin"
+          ],
+          "default": "none"
+        }
+      },
+      "outfittingModule": {
+        "name": "module",
+        "in": "query",
+        "required": true,
+        "description": "A module's symbol in lower case, as `GET /outfitting/modules` lists them (`int_hyperdrive_size5_class5`). Repeat, up to 10 times, for stations that sell every one.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        }
+      },
+      "stockSort": {
+        "name": "sort",
+        "in": "query",
+        "description": "`distance` (nearest first; needs `nearSystem`, and is the default with it), `updated` (newest report first; the default without it) or `arrival` (nearest the star first).",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "distance",
+            "updated",
+            "arrival"
+          ]
+        }
+      },
+      "stationIdQuery": {
+        "name": "id",
+        "in": "query",
+        "required": true,
+        "description": "The station's id.",
+        "schema": {
+          "$ref": "#/components/schemas/ObjectId"
+        }
+      },
+      "shipyardShip": {
+        "name": "ship",
+        "in": "query",
+        "required": true,
+        "description": "A ship's symbol in lower case, as `GET /shipyards/ships` lists them (`python`, `type9`). Repeat, up to 10 times, for shipyards that sell every one.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
         }
       },
       "chartTheme": {

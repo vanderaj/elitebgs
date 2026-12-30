@@ -1,0 +1,19 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: Everything one station sold when it was last reported.
+required: [station, market_id, updated_at, modules]
+properties:
+  station:
+    type: object
+    required: [_id, name]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+    unevaluatedProperties: false
+  market_id: { type: string, pattern: '^[0-9]+$', description: 'The game''s market id.' }
+  updated_at: { $ref: ./DateTime.yaml }
+  modules:
+    type: array
+    items: { $ref: ./Module.yaml }
+unevaluatedProperties: false

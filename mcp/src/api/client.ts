@@ -38,6 +38,9 @@ export type Health = Schemas['Health']
 export type MarketListing = Schemas['MarketListing']
 export type MarketStats = Schemas['MarketStats']
 export type Commodity = Schemas['Commodity']
+export type Module = Schemas['Module']
+export type Ship = Schemas['Ship']
+export type StockListing = Schemas['StockListing']
 
 // An operation's query parameters; tools may leave any of them undefined, and those are dropped
 type Query<TOperation extends keyof operations> = {
@@ -142,6 +145,40 @@ export function createApi({ baseUrl, clientIp, timeoutMs = 15_000, fetch = globa
     },
     async listCommodities() {
       return unwrap(await client.GET('/ebgs/v6/markets/commodities'))
+    },
+    async listOutfitting(query: Query<'listOutfitting'> & { module: string[] }) {
+      return unwrap(
+        await client.GET('/ebgs/v6/outfitting', { params: { query: { ...defined(query), module: query.module } } }),
+      )
+    },
+    async getOutfittingStats(query: Query<'getOutfittingStats'> & { module: string[] }) {
+      return unwrap(
+        await client.GET('/ebgs/v6/outfitting/stats', {
+          params: { query: { ...defined(query), module: query.module } },
+        }),
+      )
+    },
+    async listModules() {
+      return unwrap(await client.GET('/ebgs/v6/outfitting/modules'))
+    },
+    async getStationOutfitting(id: string) {
+      return unwrap(await client.GET('/ebgs/v6/outfitting/station', { params: { query: { id } } }))
+    },
+    async listShipyards(query: Query<'listShipyards'> & { ship: string[] }) {
+      return unwrap(
+        await client.GET('/ebgs/v6/shipyards', { params: { query: { ...defined(query), ship: query.ship } } }),
+      )
+    },
+    async getShipyardStats(query: Query<'getShipyardStats'> & { ship: string[] }) {
+      return unwrap(
+        await client.GET('/ebgs/v6/shipyards/stats', { params: { query: { ...defined(query), ship: query.ship } } }),
+      )
+    },
+    async listShips() {
+      return unwrap(await client.GET('/ebgs/v6/shipyards/ships'))
+    },
+    async getStationShipyard(id: string) {
+      return unwrap(await client.GET('/ebgs/v6/shipyards/station', { params: { query: { id } } }))
     },
     async getHealth() {
       return unwrap(await client.GET('/ebgs/v6/health'))

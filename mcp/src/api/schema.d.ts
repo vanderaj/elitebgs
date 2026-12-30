@@ -184,6 +184,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ebgs/v6/outfitting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find stations selling modules
+         * @description Stations whose latest outfitting report sells every module asked about and that match every filter, newest report first, 10 per page unless `limit` says otherwise. Give `nearSystem` to look within `maxDistance` light years of a system and to sort by distance. Each station carries its owner's states and its system's security, government and population when it was reported. Reports come from EDDN and are deleted after 30 days without a new one.
+         */
+        get: operations["listOutfitting"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/outfitting/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How many outfitting sell modules
+         * @description Over the stations that match every filter, how many have reported their outfitting and how many of those sell every module asked about, in groups (`groupBy`): for instance, which security levels or station economies are likeliest to stock it.
+         */
+        get: operations["getOutfittingStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/outfitting/modules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List modules
+         * @description Every module outfitting can sell, by category, then name, size and rating: the symbols the other outfitting endpoints accept. Names come from EDCD's FDevIDs; a module newer than that list has its symbol as its name.
+         */
+        get: operations["listModules"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/outfitting/station": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What one station's outfitting sells
+         * @description Every module a station sold when it last reported its outfitting, in the order `GET /outfitting/modules` lists them.
+         */
+        get: operations["getStationOutfitting"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/shipyards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find stations selling ships
+         * @description Stations whose latest shipyard report sells every ship asked about and that match every filter, newest report first, 10 per page unless `limit` says otherwise. Give `nearSystem` to look within `maxDistance` light years of a system and to sort by distance. Each station carries its owner's states and its system's security, government and population when it was reported. Reports come from EDDN and are deleted after 30 days without a new one.
+         */
+        get: operations["listShipyards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/shipyards/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How many shipyards sell ships
+         * @description Over the stations that match every filter, how many have reported their shipyards and how many of those sell every ship asked about, in groups (`groupBy`): for instance, which security levels or station economies are likeliest to stock it.
+         */
+        get: operations["getShipyardStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/shipyards/ships": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List ships
+         * @description Every ship shipyards can sell, by name: the symbols the other shipyards endpoints accept. Names come from EDCD's FDevIDs; a ship newer than that list has its symbol as its name.
+         */
+        get: operations["listShips"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/shipyards/station": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What one station's shipyard sells
+         * @description Every ship a station sold when it last reported its shipyard, in the order `GET /shipyards/ships` lists them.
+         */
+        get: operations["getStationShipyard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/ebgs/v6/powerplay/boom-acquisitions": {
         parameters: {
             query?: never;
@@ -948,7 +1108,7 @@ export interface components {
             /** @description The owner's active states then. */
             owner_active_states: components["schemas"]["ActiveState"][];
             /** @enum {string} */
-            security_level: "high" | "medium" | "low" | "none";
+            security_level: "low" | "medium" | "high" | "none";
             /** @description FDev government symbol of the system then. */
             government?: string;
             /** @description The system's population then. */
@@ -983,7 +1143,7 @@ export interface components {
             maxAge: number;
             /** @description Markets matching the filters, trading the commodity or not. */
             markets: number;
-            /** @description One entry per value of `groupBy` (`all` for `none`), in order of value. By `state`, a market is in the group of each of its owner's active states, or `none`. */
+            /** @description One entry per value of `groupBy` (`all` for `none`): security levels from `low` to `high`, then `none`; other values alphabetically. By `state`, a market is in the group of each of its owner's active states, or `none`. */
             groups: {
                 value: string;
                 /** @description Markets in the group. */
@@ -995,6 +1155,140 @@ export interface components {
                 /** @description Absent when none trade it. */
                 quantity?: components["schemas"]["Quartiles"];
             }[];
+        };
+        /** @description A ship module sold at outfitting. Names come from EDCD's FDevIDs. */
+        Module: {
+            /** @description Lower-case symbol, as EDDN sends it (`int_hyperdrive_size5_class5`). */
+            symbol: string;
+            /** @description The name outfitting shows: size and rating, name, then mount and guidance (`2F Pulse Laser (Gimballed)`), or the ship before armour (`Sidewinder Lightweight Alloy`). The symbol for a module newer than EDCD's FDevIDs list. */
+            name: string;
+            /** @description The module's name alone (`Pulse Laser`). */
+            group?: string;
+            /** @enum {string} */
+            category?: "hardpoint" | "utility" | "standard" | "internal";
+            /** @description `Fixed`, `Gimballed` or `Turreted`. */
+            mount?: string;
+            /** @description For missiles: `Dumbfire` or `Seeker`. */
+            guidance?: string;
+            /** @description The ship that armour fits. */
+            ship?: string;
+            /** @description Class, 0 to 8. */
+            size?: number;
+            /** @description Rating, `A` to `I`. */
+            rating?: string;
+        };
+        /** @description A station that sells what was asked about, as last reported, with the station's situation when it was reported. */
+        StockListing: {
+            /** @description The game's market id. */
+            market_id: string;
+            station: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+                type?: string;
+                /** @description FDev symbol of its main economy. */
+                economy?: string;
+                /** @description Light seconds from the arrival star. */
+                distance_from_star?: number;
+            };
+            system?: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description Light years from `nearSystem`, when given. */
+            distance?: number;
+            updated_at: components["schemas"]["DateTime"];
+            /** @description The faction that owned the station when it was reported. */
+            owner?: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description The owner's active states then. */
+            owner_active_states: components["schemas"]["ActiveState"][];
+            /** @enum {string} */
+            security_level: "low" | "medium" | "high" | "none";
+            /** @description FDev government symbol of the system then. */
+            government?: string;
+            /** @description The system's population then. */
+            population?: number;
+            /** @enum {string} */
+            origin: "colonised" | "original";
+        };
+        OutfittingPage: {
+            /** @description What was asked about, in the order asked. */
+            modules: components["schemas"]["Module"][];
+            docs?: components["schemas"]["StockListing"][];
+        } & components["schemas"]["Page"];
+        /** @description How many stations that match the filters sell everything asked about, in groups. */
+        OutfittingStats: {
+            /** @description What was asked about, in the order asked. */
+            modules: components["schemas"]["Module"][];
+            /** @enum {string} */
+            groupBy: "none" | "security" | "government" | "economy" | "state" | "stationType" | "origin";
+            /** @description Days a report may be old. */
+            maxAge: number;
+            /** @description Stations matching the filters, selling it or not. */
+            stations: number;
+            /** @description One entry per value of `groupBy` (`all` for `none`): security levels from `low` to `high`, then `none`; other values alphabetically. By `state`, a station is in the group of each of its owner's active states, or `none`. */
+            groups: {
+                value: string;
+                /** @description Stations in the group. */
+                stations: number;
+                /** @description Those that sell everything asked about. */
+                selling: number;
+            }[];
+        };
+        /** @description Everything one station sold when it was last reported. */
+        StationOutfitting: {
+            station: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description The game's market id. */
+            market_id: string;
+            updated_at: components["schemas"]["DateTime"];
+            modules: components["schemas"]["Module"][];
+        };
+        /** @description A ship sold at shipyards. Names come from EDCD's FDevIDs. */
+        Ship: {
+            /** @description Lower-case symbol, as EDDN sends it (`python`, `type9`). */
+            symbol: string;
+            /** @description Display name; the symbol for a ship newer than EDCD's FDevIDs list. */
+            name: string;
+        };
+        ShipyardPage: {
+            /** @description What was asked about, in the order asked. */
+            ships: components["schemas"]["Ship"][];
+            docs?: components["schemas"]["StockListing"][];
+        } & components["schemas"]["Page"];
+        /** @description How many stations that match the filters sell everything asked about, in groups. */
+        ShipyardStats: {
+            /** @description What was asked about, in the order asked. */
+            ships: components["schemas"]["Ship"][];
+            /** @enum {string} */
+            groupBy: "none" | "security" | "government" | "economy" | "state" | "stationType" | "origin";
+            /** @description Days a report may be old. */
+            maxAge: number;
+            /** @description Stations matching the filters, selling it or not. */
+            stations: number;
+            /** @description One entry per value of `groupBy` (`all` for `none`): security levels from `low` to `high`, then `none`; other values alphabetically. By `state`, a station is in the group of each of its owner's active states, or `none`. */
+            groups: {
+                value: string;
+                /** @description Stations in the group. */
+                stations: number;
+                /** @description Those that sell everything asked about. */
+                selling: number;
+            }[];
+        };
+        /** @description Everything one station sold when it was last reported. */
+        StationShipyard: {
+            station: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description The game's market id. */
+            market_id: string;
+            updated_at: components["schemas"]["DateTime"];
+            ships: components["schemas"]["Ship"][];
         };
         Health: {
             checkedAt: components["schemas"]["DateTime"];
@@ -1115,26 +1409,40 @@ export interface components {
         marketCommodity: string;
         /** @description `demand`: stations buying the commodity (demand above 1), at the price they pay. `supply`: stations selling it (stock above 0), at the price they ask. */
         marketSide: "demand" | "supply";
-        /** @description Only markets seen in the last `maxAge` days. Markets not seen for 30 days are deleted, so 30 is the most. */
+        /** @description Only stations reported in the last `maxAge` days. Reports (markets, outfitting, shipyards) not renewed for 30 days are deleted, so 30 is the most. */
         marketMaxAge: number;
         /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
         marketEconomy: string[];
         /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
         marketMinStrength: number;
-        /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the market was seen; `none` for an owner with no active state. Repeat to match any of several. */
+        /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the station was reported; `none` for an owner with no active state. Repeat to match any of several. */
         marketState: string[];
-        /** @description FDev government symbol of the system when the market was seen, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+        /** @description FDev government symbol of the system when the station was reported, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
         marketGovernment: string[];
-        /** @description The system's security level when the market was seen. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
-        marketSecurity: ("high" | "medium" | "low" | "none")[];
+        /** @description The system's security level when the station was reported. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+        marketSecurity: ("low" | "medium" | "high" | "none")[];
         /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
         marketStationType: string[];
         /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
         marketOrigin: "colonised" | "original";
-        /** @description The system's population when the market was seen is at least this. */
+        /** @description The system's population when the station was reported is at least this. */
         marketMinPopulation: number;
-        /** @description The system's population when the market was seen is at most this. */
+        /** @description The system's population when the station was reported is at most this. */
         marketMaxPopulation: number;
+        /** @description Only stations within `maxDistance` of this system (name, ignoring case). */
+        nearSystem: string;
+        /** @description Light years from `nearSystem`, which it needs. */
+        maxDistance: number;
+        /** @description What to compare: the system's `security` level or `government`, the station's main `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised or original). `none` gives one group, `all`. */
+        stockGroupBy: "none" | "security" | "government" | "economy" | "state" | "stationType" | "origin";
+        /** @description A module's symbol in lower case, as `GET /outfitting/modules` lists them (`int_hyperdrive_size5_class5`). Repeat, up to 10 times, for stations that sell every one. */
+        outfittingModule: string[];
+        /** @description `distance` (nearest first; needs `nearSystem`, and is the default with it), `updated` (newest report first; the default without it) or `arrival` (nearest the star first). */
+        stockSort: "distance" | "updated" | "arrival";
+        /** @description The station's id. */
+        stationIdQuery: components["schemas"]["ObjectId"];
+        /** @description A ship's symbol in lower case, as `GET /shipyards/ships` lists them (`python`, `type9`). Repeat, up to 10 times, for shipyards that sell every one. */
+        shipyardShip: string[];
         /** @description Colours for a light or a dark background, as on the website. */
         chartTheme: "light" | "dark";
         /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
@@ -1493,30 +1801,30 @@ export interface operations {
                 commodity: components["parameters"]["marketCommodity"];
                 /** @description `demand`: stations buying the commodity (demand above 1), at the price they pay. `supply`: stations selling it (stock above 0), at the price they ask. */
                 side?: components["parameters"]["marketSide"];
-                /** @description Only markets seen in the last `maxAge` days. Markets not seen for 30 days are deleted, so 30 is the most. */
+                /** @description Only stations reported in the last `maxAge` days. Reports (markets, outfitting, shipyards) not renewed for 30 days are deleted, so 30 is the most. */
                 maxAge?: components["parameters"]["marketMaxAge"];
                 /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
                 economy?: components["parameters"]["marketEconomy"];
                 /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
                 minStrength?: components["parameters"]["marketMinStrength"];
-                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the market was seen; `none` for an owner with no active state. Repeat to match any of several. */
+                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the station was reported; `none` for an owner with no active state. Repeat to match any of several. */
                 state?: components["parameters"]["marketState"];
-                /** @description FDev government symbol of the system when the market was seen, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+                /** @description FDev government symbol of the system when the station was reported, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
                 government?: components["parameters"]["marketGovernment"];
-                /** @description The system's security level when the market was seen. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+                /** @description The system's security level when the station was reported. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
                 security?: components["parameters"]["marketSecurity"];
                 /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
                 stationType?: components["parameters"]["marketStationType"];
                 /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
                 origin?: components["parameters"]["marketOrigin"];
-                /** @description The system's population when the market was seen is at least this. */
+                /** @description The system's population when the station was reported is at least this. */
                 minPopulation?: components["parameters"]["marketMinPopulation"];
-                /** @description The system's population when the market was seen is at most this. */
+                /** @description The system's population when the station was reported is at most this. */
                 maxPopulation?: components["parameters"]["marketMaxPopulation"];
-                /** @description Only markets within `maxDistance` of this system (name, ignoring case). */
-                nearSystem?: string;
+                /** @description Only stations within `maxDistance` of this system (name, ignoring case). */
+                nearSystem?: components["parameters"]["nearSystem"];
                 /** @description Light years from `nearSystem`, which it needs. */
-                maxDistance?: number;
+                maxDistance?: components["parameters"]["maxDistance"];
                 /** @description Only markets wanting (demand) or holding (supply) at least this many tonnes. */
                 minQuantity?: number;
                 /** @description `price` (best first), `distance` (nearest first; needs `nearSystem`), `quantity` (largest first) or `updated` (newest first). */
@@ -1555,26 +1863,26 @@ export interface operations {
                 /** @description `demand`: stations buying the commodity (demand above 1), at the price they pay. `supply`: stations selling it (stock above 0), at the price they ask. */
                 side?: components["parameters"]["marketSide"];
                 /** @description What to compare: the system's `security` level or `government`, the station's main `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised or original). `none` gives one group, `all`. */
-                groupBy?: "none" | "security" | "government" | "economy" | "state" | "stationType" | "origin";
-                /** @description Only markets seen in the last `maxAge` days. Markets not seen for 30 days are deleted, so 30 is the most. */
+                groupBy?: components["parameters"]["stockGroupBy"];
+                /** @description Only stations reported in the last `maxAge` days. Reports (markets, outfitting, shipyards) not renewed for 30 days are deleted, so 30 is the most. */
                 maxAge?: components["parameters"]["marketMaxAge"];
                 /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
                 economy?: components["parameters"]["marketEconomy"];
                 /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
                 minStrength?: components["parameters"]["marketMinStrength"];
-                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the market was seen; `none` for an owner with no active state. Repeat to match any of several. */
+                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the station was reported; `none` for an owner with no active state. Repeat to match any of several. */
                 state?: components["parameters"]["marketState"];
-                /** @description FDev government symbol of the system when the market was seen, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+                /** @description FDev government symbol of the system when the station was reported, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
                 government?: components["parameters"]["marketGovernment"];
-                /** @description The system's security level when the market was seen. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+                /** @description The system's security level when the station was reported. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
                 security?: components["parameters"]["marketSecurity"];
                 /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
                 stationType?: components["parameters"]["marketStationType"];
                 /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
                 origin?: components["parameters"]["marketOrigin"];
-                /** @description The system's population when the market was seen is at least this. */
+                /** @description The system's population when the station was reported is at least this. */
                 minPopulation?: components["parameters"]["marketMinPopulation"];
-                /** @description The system's population when the market was seen is at most this. */
+                /** @description The system's population when the station was reported is at most this. */
                 maxPopulation?: components["parameters"]["marketMaxPopulation"];
             };
             header?: never;
@@ -1617,6 +1925,320 @@ export interface operations {
                     "application/json": components["schemas"]["Commodity"][];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listOutfitting: {
+        parameters: {
+            query: {
+                /** @description A module's symbol in lower case, as `GET /outfitting/modules` lists them (`int_hyperdrive_size5_class5`). Repeat, up to 10 times, for stations that sell every one. */
+                module: components["parameters"]["outfittingModule"];
+                /** @description Only stations reported in the last `maxAge` days. Reports (markets, outfitting, shipyards) not renewed for 30 days are deleted, so 30 is the most. */
+                maxAge?: components["parameters"]["marketMaxAge"];
+                /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
+                economy?: components["parameters"]["marketEconomy"];
+                /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
+                minStrength?: components["parameters"]["marketMinStrength"];
+                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the station was reported; `none` for an owner with no active state. Repeat to match any of several. */
+                state?: components["parameters"]["marketState"];
+                /** @description FDev government symbol of the system when the station was reported, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+                government?: components["parameters"]["marketGovernment"];
+                /** @description The system's security level when the station was reported. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+                security?: components["parameters"]["marketSecurity"];
+                /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
+                stationType?: components["parameters"]["marketStationType"];
+                /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
+                origin?: components["parameters"]["marketOrigin"];
+                /** @description The system's population when the station was reported is at least this. */
+                minPopulation?: components["parameters"]["marketMinPopulation"];
+                /** @description The system's population when the station was reported is at most this. */
+                maxPopulation?: components["parameters"]["marketMaxPopulation"];
+                /** @description Only stations within `maxDistance` of this system (name, ignoring case). */
+                nearSystem?: components["parameters"]["nearSystem"];
+                /** @description Light years from `nearSystem`, which it needs. */
+                maxDistance?: components["parameters"]["maxDistance"];
+                /** @description `distance` (nearest first; needs `nearSystem`, and is the default with it), `updated` (newest report first; the default without it) or `arrival` (nearest the star first). */
+                sort?: components["parameters"]["stockSort"];
+                /** @description Page number, from 1. Each page holds 10 results, or as many as `limit` says. */
+                page?: components["parameters"]["page"];
+                /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
+                limit?: components["parameters"]["limit"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of stations. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutfittingPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getOutfittingStats: {
+        parameters: {
+            query: {
+                /** @description A module's symbol in lower case, as `GET /outfitting/modules` lists them (`int_hyperdrive_size5_class5`). Repeat, up to 10 times, for stations that sell every one. */
+                module: components["parameters"]["outfittingModule"];
+                /** @description What to compare: the system's `security` level or `government`, the station's main `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised or original). `none` gives one group, `all`. */
+                groupBy?: components["parameters"]["stockGroupBy"];
+                /** @description Only stations reported in the last `maxAge` days. Reports (markets, outfitting, shipyards) not renewed for 30 days are deleted, so 30 is the most. */
+                maxAge?: components["parameters"]["marketMaxAge"];
+                /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
+                economy?: components["parameters"]["marketEconomy"];
+                /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
+                minStrength?: components["parameters"]["marketMinStrength"];
+                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the station was reported; `none` for an owner with no active state. Repeat to match any of several. */
+                state?: components["parameters"]["marketState"];
+                /** @description FDev government symbol of the system when the station was reported, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+                government?: components["parameters"]["marketGovernment"];
+                /** @description The system's security level when the station was reported. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+                security?: components["parameters"]["marketSecurity"];
+                /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
+                stationType?: components["parameters"]["marketStationType"];
+                /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
+                origin?: components["parameters"]["marketOrigin"];
+                /** @description The system's population when the station was reported is at least this. */
+                minPopulation?: components["parameters"]["marketMinPopulation"];
+                /** @description The system's population when the station was reported is at most this. */
+                maxPopulation?: components["parameters"]["marketMaxPopulation"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The statistics. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutfittingStats"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listModules: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The modules. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Module"][];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getStationOutfitting: {
+        parameters: {
+            query: {
+                /** @description The station's id. */
+                id: components["parameters"]["stationIdQuery"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The station's modules. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StationOutfitting"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listShipyards: {
+        parameters: {
+            query: {
+                /** @description A ship's symbol in lower case, as `GET /shipyards/ships` lists them (`python`, `type9`). Repeat, up to 10 times, for shipyards that sell every one. */
+                ship: components["parameters"]["shipyardShip"];
+                /** @description Only stations reported in the last `maxAge` days. Reports (markets, outfitting, shipyards) not renewed for 30 days are deleted, so 30 is the most. */
+                maxAge?: components["parameters"]["marketMaxAge"];
+                /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
+                economy?: components["parameters"]["marketEconomy"];
+                /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
+                minStrength?: components["parameters"]["marketMinStrength"];
+                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the station was reported; `none` for an owner with no active state. Repeat to match any of several. */
+                state?: components["parameters"]["marketState"];
+                /** @description FDev government symbol of the system when the station was reported, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+                government?: components["parameters"]["marketGovernment"];
+                /** @description The system's security level when the station was reported. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+                security?: components["parameters"]["marketSecurity"];
+                /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
+                stationType?: components["parameters"]["marketStationType"];
+                /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
+                origin?: components["parameters"]["marketOrigin"];
+                /** @description The system's population when the station was reported is at least this. */
+                minPopulation?: components["parameters"]["marketMinPopulation"];
+                /** @description The system's population when the station was reported is at most this. */
+                maxPopulation?: components["parameters"]["marketMaxPopulation"];
+                /** @description Only stations within `maxDistance` of this system (name, ignoring case). */
+                nearSystem?: components["parameters"]["nearSystem"];
+                /** @description Light years from `nearSystem`, which it needs. */
+                maxDistance?: components["parameters"]["maxDistance"];
+                /** @description `distance` (nearest first; needs `nearSystem`, and is the default with it), `updated` (newest report first; the default without it) or `arrival` (nearest the star first). */
+                sort?: components["parameters"]["stockSort"];
+                /** @description Page number, from 1. Each page holds 10 results, or as many as `limit` says. */
+                page?: components["parameters"]["page"];
+                /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
+                limit?: components["parameters"]["limit"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of stations. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShipyardPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getShipyardStats: {
+        parameters: {
+            query: {
+                /** @description A ship's symbol in lower case, as `GET /shipyards/ships` lists them (`python`, `type9`). Repeat, up to 10 times, for shipyards that sell every one. */
+                ship: components["parameters"]["shipyardShip"];
+                /** @description What to compare: the system's `security` level or `government`, the station's main `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised or original). `none` gives one group, `all`. */
+                groupBy?: components["parameters"]["stockGroupBy"];
+                /** @description Only stations reported in the last `maxAge` days. Reports (markets, outfitting, shipyards) not renewed for 30 days are deleted, so 30 is the most. */
+                maxAge?: components["parameters"]["marketMaxAge"];
+                /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
+                economy?: components["parameters"]["marketEconomy"];
+                /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
+                minStrength?: components["parameters"]["marketMinStrength"];
+                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the station was reported; `none` for an owner with no active state. Repeat to match any of several. */
+                state?: components["parameters"]["marketState"];
+                /** @description FDev government symbol of the system when the station was reported, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+                government?: components["parameters"]["marketGovernment"];
+                /** @description The system's security level when the station was reported. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+                security?: components["parameters"]["marketSecurity"];
+                /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
+                stationType?: components["parameters"]["marketStationType"];
+                /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
+                origin?: components["parameters"]["marketOrigin"];
+                /** @description The system's population when the station was reported is at least this. */
+                minPopulation?: components["parameters"]["marketMinPopulation"];
+                /** @description The system's population when the station was reported is at most this. */
+                maxPopulation?: components["parameters"]["marketMaxPopulation"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The statistics. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShipyardStats"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listShips: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The ships. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ship"][];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getStationShipyard: {
+        parameters: {
+            query: {
+                /** @description The station's id. */
+                id: components["parameters"]["stationIdQuery"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The station's ships. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StationShipyard"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
         };

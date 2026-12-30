@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: sort
+in: query
+description: >-
+  `distance` (nearest first; needs `nearSystem`, and is the default with it), `updated`
+  (newest report first; the default without it) or `arrival` (nearest the star first).
+schema: { type: string, enum: [distance, updated, arrival] }

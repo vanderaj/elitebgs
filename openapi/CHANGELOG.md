@@ -43,6 +43,13 @@ The full version is `info.version` in the [OpenAPI document](dist/openapi.json),
   - `/markets/stats` (`commodity`, required) gives the quartiles of a commodity's price and quantity over the markets that buy it (`side=demand`) or sell it (`side=supply`), grouped by `groupBy`: `security`, `government`, `economy`, `state` (the owner's active states when the market was seen), `stationType` or `origin` (`colonised` or `original`).
   - `/markets` (`commodity`, required) lists the stations that buy or sell it, best price first, or by distance from `nearSystem` (within `maxDistance`, default 50 ly), quantity or report time. Each carries its price, quantity, brackets, the owner's states and the system's security, government and population when the market was seen.
   - Both filter by `maxAge` (days, default 7), `economy` with `minStrength`, `state`, `government`, `security`, `stationType`, `origin`, `minPopulation` and `maxPopulation`.
+  - Groups by `security` come `low`, `medium`, `high`, then `none`; other groups alphabetically.
+- Outfitting and shipyards (tags `Outfitting` and `Shipyards`), from each station's latest report to EDDN in the last 30 days (no history):
+  - `/outfitting/modules` and `/shipyards/ships` list what stations can sell, by symbol, with display names (`5A Frame Shift Drive`, `2F Pulse Laser (Gimballed)`, `Sidewinder Lightweight Alloy`) and, for modules, category, mount, guidance, class and rating.
+  - `/outfitting` (`module`, 1 to 10 symbols) and `/shipyards` (`ship`, likewise) list the stations that sell every one, newest report first, or by distance from `nearSystem` (within `maxDistance`), or by distance from the star (`sort=arrival`). Each carries the owner's states and the system's security, government and population when the station was reported.
+  - `/outfitting/stats` and `/shipyards/stats` count, in groups (`groupBy`, as for markets), the stations that reported and those that sell every one.
+  - All of these take the market filters. An unknown symbol gets `400`.
+  - `/outfitting/station` and `/shipyards/station` (`id`, a station id) list everything one station sold when last reported, or `404` when it has no report.
 - With `factionDetails=true`, each faction in a system's `factions` list carries `assets`: how many of the system's stations, ports, settlements and installations it controls, of those Elite BGS has seen.
 - When a faction leaves a system, its history there ends with an entry marked `left: true`, with influence 0, state `none` and no states. Databases moved from MongoDB get these entries for the past from the migration tool (`tools/mongo-to-postgres`).
 

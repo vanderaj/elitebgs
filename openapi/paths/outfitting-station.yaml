@@ -1,0 +1,21 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: getStationOutfitting
+  summary: What one station's outfitting sells
+  description: Every module a station sold when it last reported its outfitting, in the order `GET /outfitting/modules` lists them.
+  tags: [Outfitting]
+  parameters:
+    - $ref: ../components/parameters/stationIdQuery.yaml
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The station's modules.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/StationOutfitting.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "404": { $ref: ../components/responses/NotFound.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

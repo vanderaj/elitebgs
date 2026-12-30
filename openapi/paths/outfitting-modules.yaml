@@ -1,0 +1,20 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listModules
+  summary: List modules
+  description: >-
+    Every module outfitting can sell, by category, then name, size and rating: the symbols
+    the other outfitting endpoints accept. Names come from EDCD's FDevIDs; a module newer than
+    that list has its symbol as its name.
+  tags: [Outfitting]
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The modules.
+      content:
+        application/json:
+          schema: { type: array, items: { $ref: ../components/schemas/Module.yaml } }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

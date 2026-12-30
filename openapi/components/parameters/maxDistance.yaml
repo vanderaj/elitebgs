@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: maxDistance
+in: query
+description: Light years from `nearSystem`, which it needs.
+schema: { type: number, minimum: 0, maximum: 500, default: 50 }

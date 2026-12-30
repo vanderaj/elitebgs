@@ -1,0 +1,20 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listShips
+  summary: List ships
+  description: >-
+    Every ship shipyards can sell, by name: the symbols
+    the other shipyards endpoints accept. Names come from EDCD's FDevIDs; a ship newer than
+    that list has its symbol as its name.
+  tags: [Shipyards]
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The ships.
+      content:
+        application/json:
+          schema: { type: array, items: { $ref: ../components/schemas/Ship.yaml } }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

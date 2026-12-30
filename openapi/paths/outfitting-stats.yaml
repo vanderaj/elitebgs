@@ -1,0 +1,34 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: getOutfittingStats
+  summary: How many outfitting sell modules
+  description: >-
+    Over the stations that match every filter, how many have reported their outfitting and how
+    many of those sell every module asked about, in groups (`groupBy`): for instance, which
+    security levels or station economies are likeliest to stock it.
+  tags: [Outfitting]
+  parameters:
+    - $ref: ../components/parameters/outfittingModule.yaml
+    - $ref: ../components/parameters/stockGroupBy.yaml
+    - $ref: ../components/parameters/marketMaxAge.yaml
+    - $ref: ../components/parameters/marketEconomy.yaml
+    - $ref: ../components/parameters/marketMinStrength.yaml
+    - $ref: ../components/parameters/marketState.yaml
+    - $ref: ../components/parameters/marketGovernment.yaml
+    - $ref: ../components/parameters/marketSecurity.yaml
+    - $ref: ../components/parameters/marketStationType.yaml
+    - $ref: ../components/parameters/marketOrigin.yaml
+    - $ref: ../components/parameters/marketMinPopulation.yaml
+    - $ref: ../components/parameters/marketMaxPopulation.yaml
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The statistics.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/OutfittingStats.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

@@ -1,0 +1,7 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: id
+in: query
+required: true
+description: The station's id.
+schema: { $ref: ../schemas/ObjectId.yaml }

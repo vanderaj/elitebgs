@@ -24,25 +24,18 @@ import {
   findMarketListings,
   listCommodities as findCommodities,
   marketStats,
-  systemPosition,
   type Commodity,
-  type MarketFilter,
   type MarketGroup,
   type MarketListing,
   type MarketSide,
   type MarketSort,
-  type Nearby,
-  type SecurityLevel,
 } from '../data/markets.ts'
 import { type ApiDoc, type ApiPage, pageNumber, pageOf } from '../data/pg.ts'
 
-import { type ApiQuery, lowerList, pageLimit, pageOf as requestedPage } from './query.ts'
+import { type ApiQuery, pageLimit, pageOf as requestedPage } from './query.ts'
+import { filterOf, maxAgeOf, nearOf, numberOf } from './snapshot_query.ts'
 
-const DAY = 24 * 60 * 60 * 1000
-/** How old a market may be, in days, unless the request says otherwise */
-export const DEFAULT_MAX_AGE = 7
-/** How far from nearSystem to look, in light years, unless the request says otherwise */
-export const DEFAULT_MAX_DISTANCE = 50
+export { DEFAULT_MAX_AGE, DEFAULT_MAX_DISTANCE } from './snapshot_query.ts'
 
 /** The commodity a request names; throws BadRequestError for one that isn't known. */
 async function commodityOf(q: ApiQuery): Promise<Commodity> {
@@ -56,33 +49,6 @@ async function commodityOf(q: ApiQuery): Promise<Commodity> {
 
 function sideOf(q: ApiQuery): MarketSide {
   return q.side === 'supply' ? 'supply' : 'demand'
-}
-
-function numberOf(value: string | undefined): number | undefined {
-  return value === undefined || value === '' ? undefined : Number(value)
-}
-
-/** The filters a request gives (the validator has checked each one's form). */
-function filterOf(q: ApiQuery): MarketFilter {
-  const maxAge = numberOf(q.maxAge) ?? DEFAULT_MAX_AGE
-  const economies = lowerList(q.economy)
-  const minStrength = numberOf(q.minStrength)
-  if (minStrength !== undefined && economies?.length !== 1) {
-    throw new BadRequestError('minStrength needs exactly one economy')
-  }
-  const origin = q.origin === 'colonised' || q.origin === 'original' ? q.origin : undefined
-  return {
-    since: new Date(Date.now() - maxAge * DAY),
-    economies,
-    minStrength,
-    states: lowerList(q.state),
-    governments: lowerList(q.government),
-    securities: lowerList(q.security) as SecurityLevel[] | undefined,
-    stationTypes: lowerList(q.stationType),
-    origin,
-    minPopulation: numberOf(q.minPopulation),
-    maxPopulation: numberOf(q.maxPopulation),
-  }
 }
 
 function commodityDoc(commodity: Commodity): ApiDoc {
@@ -108,7 +74,7 @@ export async function getMarketStats(q: ApiQuery): Promise<ApiDoc> {
     commodity: commodityDoc(commodity),
     side,
     groupBy,
-    maxAge: numberOf(q.maxAge) ?? DEFAULT_MAX_AGE,
+    maxAge: maxAgeOf(q),
     markets,
     groups: groups.map((group) => {
       const doc: ApiDoc = { value: group.value, markets: group.markets, trading: group.trading }
@@ -154,14 +120,7 @@ export async function listMarkets(q: ApiQuery): Promise<ApiPage & { commodity: A
   const commodity = await commodityOf(q)
   const side = sideOf(q)
   const filter = filterOf(q)
-  let near: Nearby | undefined
-  if (q.nearSystem) {
-    const position = await systemPosition(q.nearSystem)
-    if (!position) throw new BadRequestError(`Unknown system ${q.nearSystem}`)
-    near = { ...position, maxDistance: numberOf(q.maxDistance) ?? DEFAULT_MAX_DISTANCE }
-  } else if (q.maxDistance !== undefined || q.sort === 'distance') {
-    throw new BadRequestError('maxDistance and sort=distance need nearSystem')
-  }
+  const near = await nearOf(q)
   const page = pageNumber(requestedPage(q))
   const limit = pageLimit(q, { heavy: false })
   const { total, listings } = await findMarketListings(commodity.id, side, filter, {

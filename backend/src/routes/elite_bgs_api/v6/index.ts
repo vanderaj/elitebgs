@@ -25,6 +25,7 @@ import { listFactions } from '../../../api/factions.ts'
 import type { ApiQuery } from '../../../api/query.ts'
 import { listInstallations } from '../../../api/installations.ts'
 import { getMarketStats, listCommodities, listMarkets } from '../../../api/markets.ts'
+import { getStationStock, getStockStats, listModules, listShips, listStockStations } from '../../../api/outfitting.ts'
 import { listStations } from '../../../api/stations.ts'
 import { listSystems } from '../../../api/systems.ts'
 import { listTicks } from '../../../api/ticks.ts'
@@ -50,6 +51,44 @@ router.get('/expansion-targets', validateQuery('listExpansionTargets'), cacheRes
 router.get('/markets', validateQuery('listMarkets'), cacheResponses, answer(listMarkets))
 router.get('/markets/stats', validateQuery('getMarketStats'), cacheResponses, answer(getMarketStats))
 router.get('/markets/commodities', validateQuery('listCommodities'), cacheResponses, answer(listCommodities))
+router.get(
+  '/outfitting',
+  validateQuery('listOutfitting'),
+  cacheResponses,
+  answer((q) => listStockStations('outfitting', q)),
+)
+router.get(
+  '/outfitting/stats',
+  validateQuery('getOutfittingStats'),
+  cacheResponses,
+  answer((q) => getStockStats('outfitting', q)),
+)
+router.get('/outfitting/modules', validateQuery('listModules'), cacheResponses, answer(listModules))
+router.get(
+  '/outfitting/station',
+  validateQuery('getStationOutfitting'),
+  cacheResponses,
+  answer((q) => getStationStock('outfitting', q)),
+)
+router.get(
+  '/shipyards',
+  validateQuery('listShipyards'),
+  cacheResponses,
+  answer((q) => listStockStations('shipyard', q)),
+)
+router.get(
+  '/shipyards/stats',
+  validateQuery('getShipyardStats'),
+  cacheResponses,
+  answer((q) => getStockStats('shipyard', q)),
+)
+router.get('/shipyards/ships', validateQuery('listShips'), cacheResponses, answer(listShips))
+router.get(
+  '/shipyards/station',
+  validateQuery('getStationShipyard'),
+  cacheResponses,
+  answer((q) => getStationStock('shipyard', q)),
+)
 router.get(
   '/powerplay/boom-acquisitions',
   validateQuery('listBoomAcquisitions'),

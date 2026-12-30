@@ -166,7 +166,7 @@ describe('GET /markets/commodities', () => {
 })
 
 describe('GET /markets/stats', () => {
-  it('groups by security level, counting Criminal systems with their level', async () => {
+  it('groups by security level, low to high, counting Criminal systems with their level', async () => {
     const body = await get('/markets/stats?commodity=Agronomic%20Treatment&groupBy=security', 'getMarketStats')
     expect(body).toMatchObject({
       commodity: { symbol: 'agronomictreatment', name: 'Agronomic Treatment' },
@@ -176,6 +176,8 @@ describe('GET /markets/stats', () => {
       markets: 5,
     })
     expect(summary(body)).toEqual({ high: [2, 1, 3500], low: [2, 1, 8000], medium: [1, 1, 7000] })
+    // Least policed first
+    expect(body.groups.map((g: { value: string }) => g.value)).toEqual(['low', 'medium', 'high'])
     expect(body.groups.find((g: { value: string }) => g.value === 'low').quantity).toEqual({
       min: 50000, p25: 50000, median: 50000, p75: 50000, max: 50000,
     }) // prettier-ignore

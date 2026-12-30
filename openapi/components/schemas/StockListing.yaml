@@ -1,0 +1,45 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: >-
+  A station that sells what was asked about, as last reported, with the station's situation
+  when it was reported.
+required: [market_id, station, updated_at, owner_active_states, security_level, origin]
+properties:
+  market_id: { type: string, pattern: '^[0-9]+$', description: 'The game''s market id.' }
+  station:
+    type: object
+    required: [_id, name]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+      type: { type: string }
+      economy: { type: string, description: 'FDev symbol of its main economy.' }
+      distance_from_star: { type: number, description: 'Light seconds from the arrival star.' }
+    unevaluatedProperties: false
+  system:
+    type: object
+    required: [_id, name]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+    unevaluatedProperties: false
+  distance: { type: number, description: 'Light years from `nearSystem`, when given.' }
+  updated_at: { $ref: ./DateTime.yaml }
+  owner:
+    type: object
+    description: The faction that owned the station when it was reported.
+    required: [_id, name]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+    unevaluatedProperties: false
+  owner_active_states:
+    type: array
+    description: The owner's active states then.
+    items: { $ref: ./ActiveState.yaml }
+  security_level: { type: string, enum: [low, medium, high, none] }
+  government: { type: string, description: 'FDev government symbol of the system then.' }
+  population: { type: integer, description: 'The system''s population then.' }
+  origin: { type: string, enum: [colonised, original] }
+unevaluatedProperties: false

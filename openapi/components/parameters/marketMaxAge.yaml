@@ -3,6 +3,6 @@
 name: maxAge
 in: query
 description: >-
-  Only markets seen in the last `maxAge` days. Markets not seen for 30 days are
-  deleted, so 30 is the most.
+  Only stations reported in the last `maxAge` days. Reports (markets, outfitting,
+  shipyards) not renewed for 30 days are deleted, so 30 is the most.
 schema: { type: integer, minimum: 1, maximum: 30, default: 7 }

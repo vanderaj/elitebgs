@@ -1,0 +1,14 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+allOf:
+  - $ref: ./Page.yaml
+required: [modules]
+properties:
+  modules:
+    type: array
+    description: What was asked about, in the order asked.
+    items: { $ref: ./Module.yaml }
+  docs:
+    type: array
+    items: { $ref: ./StockListing.yaml }
+unevaluatedProperties: false

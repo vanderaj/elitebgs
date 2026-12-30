@@ -2,7 +2,7 @@
 
 A website to track the background simulation in Elite Dangerous
 
-Elite BGS records the state of factions, systems, stations and conflicts in the Elite Dangerous background simulation, using data that players share through [EDDN](https://github.com/EDCD/EDDN), and keeps the full history. It also keeps each station's latest market, and its Markets page compares a commodity's prices by security, government, economy, owner state, station type and colonised against original stations, and lists the best places to sell or buy it.
+Elite BGS records the state of factions, systems, stations and conflicts in the Elite Dangerous background simulation, using data that players share through [EDDN](https://github.com/EDCD/EDDN), and keeps the full history. It also keeps each station's latest market, and its Markets page compares a commodity's prices by security, government, economy, owner state, station type and colonised against original stations, and lists the best places to sell or buy it. It also keeps each station's latest outfitting and shipyard, and the API and MCP tools find the stations that sell a module or ship.
 
 ## Elite BGS API
 
@@ -10,7 +10,7 @@ For ultimate immersion and BGS control, we require not only the latest data but 
 
 The API is read-only, free to use and needs no key. It is described by an [OpenAPI 3.1 specification](openapi/openapi.yaml), served at `/api/ebgs/v6/openapi.json` with a browsable reference at `/api/ebgs/v6/docs`. It follows Semantic Versioning: the major version is in the path, and every response carries the full version in an `API-Version` header. This is version 6; the original Elite BGS API (v5) is not served. See the [API changelog](openapi/CHANGELOG.md).
 
-AI assistants can use the same data through the site's MCP ([Model Context Protocol](https://modelcontextprotocol.io)) server at `/mcp` (Streamable HTTP; in Claude Code, `claude mcp add --transport http elitebgs https://<site>/mcp`). Its read-only tools find and summarise factions, systems, stations, ticks, expansion targets, PowerPlay Boom systems and station markets, with history. To run it locally over stdio against any Elite BGS site, point an MCP client at `node mcp/src/stdio.ts` with `MCP_API_URL` set to the site's address (for example `https://example.org`; the tools add `/api`).
+AI assistants can use the same data through the site's MCP ([Model Context Protocol](https://modelcontextprotocol.io)) server at `/mcp` (Streamable HTTP; in Claude Code, `claude mcp add --transport http elitebgs https://<site>/mcp`). Its read-only tools find and summarise factions, systems, stations, ticks, expansion targets, PowerPlay Boom systems, station markets, outfitting and shipyards, with history. To run it locally over stdio against any Elite BGS site, point an MCP client at `node mcp/src/stdio.ts` with `MCP_API_URL` set to the site's address (for example `https://example.org`; the tools add `/api`).
 
 ## Running your own
 

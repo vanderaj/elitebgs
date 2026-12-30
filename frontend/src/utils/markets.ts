@@ -27,7 +27,7 @@ export type Side = (typeof SIDES)[number]
 export const GROUP_BYS = ['none', 'security', 'government', 'economy', 'state', 'stationType', 'origin'] as const
 export type GroupBy = (typeof GROUP_BYS)[number]
 
-export const SECURITIES = ['high', 'medium', 'low', 'none'] as const
+export const SECURITIES = ['low', 'medium', 'high', 'none'] as const
 export type Security = (typeof SECURITIES)[number]
 
 export const ORIGINS = ['colonised', 'original'] as const

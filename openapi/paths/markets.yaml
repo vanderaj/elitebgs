@@ -23,14 +23,8 @@ get:
     - $ref: ../components/parameters/marketOrigin.yaml
     - $ref: ../components/parameters/marketMinPopulation.yaml
     - $ref: ../components/parameters/marketMaxPopulation.yaml
-    - name: nearSystem
-      in: query
-      description: Only markets within `maxDistance` of this system (name, ignoring case).
-      schema: { type: string, minLength: 1, maxLength: 100 }
-    - name: maxDistance
-      in: query
-      description: Light years from `nearSystem`, which it needs.
-      schema: { type: number, minimum: 0, maximum: 500, default: 50 }
+    - $ref: ../components/parameters/nearSystem.yaml
+    - $ref: ../components/parameters/maxDistance.yaml
     - name: minQuantity
       in: query
       description: Only markets wanting (demand) or holding (supply) at least this many tonnes.

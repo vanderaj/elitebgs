@@ -157,6 +157,16 @@ const MCP_TOOLS = [
   },
   { name: 'find_markets', text: 'The best stations to sell or buy a commodity, optionally near a system.' },
   { name: 'list_commodities', text: 'The commodities station markets trade, by category.' },
+  { name: 'find_outfitting', text: 'Stations selling one or more modules, optionally near a system.' },
+  {
+    name: 'get_outfitting_stats',
+    text: 'How many stations sell a module, compared by security, government, economy, owner state or station type.',
+  },
+  { name: 'list_modules', text: 'The modules outfitting sells, by name, category, class and rating.' },
+  { name: 'find_shipyards', text: 'Stations selling one or more ships, optionally near a system.' },
+  { name: 'get_shipyard_stats', text: 'How many shipyards sell a ship, compared the same way.' },
+  { name: 'list_ships', text: 'The ships shipyards sell.' },
+  { name: 'get_station_equipment', text: 'The modules and ships one station sold when last reported.' },
 ]
 
 const ENDPOINTS = [
@@ -171,6 +181,14 @@ const ENDPOINTS = [
   { title: 'Market statistics', path: '/api/ebgs/v6/markets/stats?commodity=<commodity>&groupBy=<group>' },
   { title: 'Markets for a commodity', path: '/api/ebgs/v6/markets?commodity=<commodity>&<params>' },
   { title: 'Commodities', path: '/api/ebgs/v6/markets/commodities' },
+  { title: 'Stations selling modules', path: '/api/ebgs/v6/outfitting?module=<symbol>&<params>' },
+  { title: 'Outfitting statistics', path: '/api/ebgs/v6/outfitting/stats?module=<symbol>&groupBy=<group>' },
+  { title: 'Modules', path: '/api/ebgs/v6/outfitting/modules' },
+  { title: "A station's outfitting", path: '/api/ebgs/v6/outfitting/station?id=<station id>' },
+  { title: 'Stations selling ships', path: '/api/ebgs/v6/shipyards?ship=<symbol>&<params>' },
+  { title: 'Shipyard statistics', path: '/api/ebgs/v6/shipyards/stats?ship=<symbol>&groupBy=<group>' },
+  { title: 'Ships', path: '/api/ebgs/v6/shipyards/ships' },
+  { title: "A station's shipyard", path: '/api/ebgs/v6/shipyards/station?id=<station id>' },
   { title: 'Display names for game values', path: '/api/ingameids/all' },
   {
     title: 'Chart images (PNG, or SVG with format=svg)',
