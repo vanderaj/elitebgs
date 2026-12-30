@@ -26,9 +26,11 @@ import {
   dockMessageSchema,
   headerSchema,
   jumpMessageSchema,
+  marketMessageSchema,
   signalMessageSchema,
   type DockMessage,
   type JumpMessage,
+  type MarketMessage,
   type MessageHeader,
   type SignalMessage,
   type StationMessage,
@@ -187,6 +189,37 @@ export async function checkApproachSettlement(
   }
   await checkSoftwareAndTimestamp(message.timestamp, header.data, options)
   return message
+}
+
+/**
+ * Whether a header's game version is the live galaxy: 4 and later from the game's journal,
+ * or CAPI-Live-* from the Companion API (CAPI-Legacy-* is the frozen Legacy galaxy). No
+ * version means a client too old to say.
+ */
+export function isLiveGameVersion(header: unknown): boolean {
+  const gameversion = isRecord(header) && typeof header.gameversion === 'string' ? header.gameversion : ''
+  return gameversion.startsWith('CAPI-Live-') || Number.parseFloat(gameversion) >= 4
+}
+
+/**
+ * Check a commodity/3 market message. Fleet carriers (which send their docking access) and
+ * construction sites are turned away before the shape check, as for Docked.
+ */
+export async function checkMarketMessage(
+  raw: unknown,
+  rawHeader: unknown,
+  options: CheckOptions,
+): Promise<MarketMessage> {
+  if (isRecord(raw)) {
+    rejectConstructionSite({ StationType: raw.stationType, StationName: raw.stationName })
+    if (raw.carrierDockingAccess !== undefined) rejectFleetCarrier({ StationType: 'FleetCarrier' })
+    rejectFleetCarrier({ StationType: raw.stationType })
+  }
+  const parsed = marketMessageSchema.safeParse(raw)
+  const header = headerSchema.safeParse(rawHeader)
+  if (!parsed.success || !header.success) throw new MessageRejected('invalid-message', 'Message is not valid')
+  await checkSoftwareAndTimestamp(parsed.data.timestamp, header.data, options)
+  return parsed.data
 }
 
 /** Check an FSSSignalDiscovered message (the software and timestamp checks too). */

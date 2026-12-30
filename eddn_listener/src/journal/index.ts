@@ -16,7 +16,8 @@
 
 // Stores EDDN journal messages: systems and their factions (FSDJump, Location, CarrierJump),
 // stations (Docked, and approachsettlement's ApproachSettlement) and installations
-// (fsssignaldiscovered's FSSSignalDiscovered, and conflict stakes). Each message updates
+// (fsssignaldiscovered's FSSSignalDiscovered, and conflict stakes), and stations' latest
+// markets (commodity/3, in markets.ts, which keeps no history). Each message updates
 // the current-state records and, when something changed, appends history entries, in one
 // transaction. The parts live in this folder:
 // checks (shape, software, timestamp), systems, factions, conflicts, stations, and the
@@ -24,16 +25,26 @@
 
 import { reportError } from '../bugsnag.ts'
 import { listenerData, type ListenerData } from '../data/listener.ts'
+import { marketData, type MarketData } from '../data/markets.ts'
 import type { DockMessage, JumpMessage, SignalMessage, StationMessage } from '../eddn/messages.ts'
 import { nonBGSFactions } from '../non-bgs-factions.ts'
-import { checkApproachSettlement, checkDockMessage, checkJumpMessage, checkSignalMessage } from './checks.ts'
+import {
+  checkApproachSettlement,
+  checkDockMessage,
+  checkJumpMessage,
+  checkMarketMessage,
+  checkSignalMessage,
+  isLiveGameVersion,
+} from './checks.ts'
 import { findAssetsAtStake, systemConflicts } from './conflicts.ts'
 import type { JournalContext } from './context.ts'
 import { findOrCreateFactions, saveFactions, systemFactionRefs } from './factions.ts'
+import { deleteOldMarkets, storeMarket } from './markets.ts'
 import { countRejection, failures, MessageRejected } from './rejections.ts'
 import { findOrCreateStation, saveStation, stationServices } from './stations.ts'
 import { findOrCreateSystem, saveSystem } from './systems.ts'
 
+export { MARKET_RETENTION_DAYS, MARKET_SCHEMA, marketStatus } from './markets.ts'
 export { failures, MessageRejected, rejections } from './rejections.ts'
 export { correctCoordinates } from './systems.ts'
 
@@ -60,6 +71,8 @@ export interface JournalOptions {
   trustedSource?: boolean
   /** Database access; tests pass one with a failing write */
   data?: ListenerData
+  /** Market database access */
+  markets?: MarketData
 }
 
 export class Journal {
@@ -67,6 +80,7 @@ export class Journal {
   readonly source: string
   readonly trustedSource: boolean
   readonly #data: ListenerData
+  readonly #markets: MarketData
   readonly #context: JournalContext
 
   constructor(options: JournalOptions = {}) {
@@ -74,6 +88,7 @@ export class Journal {
     this.source = options.source ?? 'EDDN'
     this.trustedSource = options.trustedSource ?? false
     this.#data = options.data ?? listenerData
+    this.#markets = options.markets ?? marketData
     this.#context = { data: this.#data, now: this.now, source: this.source }
   }
 
@@ -81,8 +96,7 @@ export class Journal {
   async trackSystem(message: unknown, header: unknown): Promise<void> {
     // Game versions below 4 (or none) come from the separate Legacy galaxy or from
     // clients too old to say: their BGS data doesn't belong with the live galaxy's.
-    const gameversion = isRecord(header) && typeof header.gameversion === 'string' ? header.gameversion : ''
-    if (!gameversion || !(Number.parseFloat(gameversion) >= 4)) {
+    if (!isLiveGameVersion(header)) {
       countRejection('legacy-game-version')
       return
     }
@@ -102,6 +116,23 @@ export class Journal {
     if (message.event === 'FSSSignalDiscovered') {
       await this.#handle(message, () => this.#trackSignals(message, header))
     }
+  }
+
+  /** Store one commodity/3 market message (the envelope's message and header). Never throws. */
+  async trackMarket(message: unknown, header: unknown): Promise<void> {
+    if (!isLiveGameVersion(header)) {
+      countRejection('legacy-game-version')
+      return
+    }
+    await this.#handle(message, async () => {
+      const checked = await checkMarketMessage(message, header, this.#checkOptions())
+      await storeMarket({ data: this.#markets, now: this.now }, checked)
+    })
+  }
+
+  /** Delete the markets nobody has reported for MARKET_RETENTION_DAYS. Returns how many. */
+  deleteOldMarkets(): Promise<number> {
+    return deleteOldMarkets({ data: this.#markets, now: this.now })
   }
 
   async #handle(message: unknown, track: () => Promise<void>): Promise<void> {

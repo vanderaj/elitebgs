@@ -15,7 +15,8 @@
  */
 
 // The EDDN messages the listener reads (journal FSDJump, Location, CarrierJump and Docked,
-// and approachsettlement's ApproachSettlement), as zod schemas. Messages come from the network: nothing is used before it passes these.
+// approachsettlement's ApproachSettlement, fsssignaldiscovered's FSSSignalDiscovered and
+// commodity/3 markets), as zod schemas. Messages come from the network: nothing is used before it passes these.
 // Only the fields the listener reads are listed (others are dropped). A field the old
 // checks required is required here, and an empty string counts as missing, as it did.
 
@@ -205,3 +206,39 @@ export const signalMessageSchema = z.object({
     .max(1000),
 })
 export type SignalMessage = z.infer<typeof signalMessageSchema>
+
+// Whole numbers that fit the integer columns they are stored in
+const int4 = z
+  .number()
+  .int()
+  .min(0)
+  .max(2 ** 31 - 1)
+// 0 to 3, or "" for a commodity the market trades only for now (stored as null)
+const bracket = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal('')])
+
+/** A commodity/3 message: a station's market (field names as in the Companion API). */
+export const marketMessageSchema = z.object({
+  systemName: text,
+  stationName: text,
+  stationType: z.string().optional(),
+  carrierDockingAccess: z.string().optional(),
+  marketId: z.number().int().positive(),
+  timestamp,
+  commodities: z
+    .array(
+      z.object({
+        name: text.max(100),
+        meanPrice: int4,
+        buyPrice: int4,
+        stock: int4,
+        stockBracket: bracket,
+        sellPrice: int4,
+        demand: int4,
+        demandBracket: bracket,
+        statusFlags: z.array(z.string().max(50)).max(10).optional(),
+      }),
+    )
+    .max(1000),
+  prohibited: z.array(z.string().max(100)).max(1000).optional(),
+})
+export type MarketMessage = z.infer<typeof marketMessageSchema>
