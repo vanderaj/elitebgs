@@ -1,0 +1,28 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: How many stations that match the filters sell everything asked about, in groups.
+required: [ships, groupBy, maxAge, stations, groups]
+properties:
+  ships:
+    type: array
+    description: What was asked about, in the order asked.
+    items: { $ref: ./Ship.yaml }
+  groupBy: { type: string, enum: [none, security, government, economy, state, stationType, origin] }
+  maxAge: { type: integer, description: 'Days a report may be old.' }
+  stations: { type: integer, minimum: 0, description: 'Stations matching the filters, selling it or not.' }
+  groups:
+    type: array
+    description: >-
+      One entry per value of `groupBy` (`all` for `none`): security levels from `low` to
+      `high`, then `none`; other values alphabetically. By `state`, a station is in the
+      group of each of its owner's active states, or `none`.
+    items:
+      type: object
+      required: [value, stations, selling]
+      properties:
+        value: { type: string }
+        stations: { type: integer, minimum: 0, description: 'Stations in the group.' }
+        selling: { type: integer, minimum: 0, description: 'Those that sell everything asked about.' }
+      unevaluatedProperties: false
+unevaluatedProperties: false

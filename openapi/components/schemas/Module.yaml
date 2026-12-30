@@ -1,0 +1,21 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A ship module sold at outfitting. Names come from EDCD's FDevIDs.
+required: [symbol, name]
+properties:
+  symbol: { type: string, description: 'Lower-case symbol, as EDDN sends it (`int_hyperdrive_size5_class5`).' }
+  name:
+    type: string
+    description: >-
+      The name outfitting shows: size and rating, name, then mount and guidance
+      (`2F Pulse Laser (Gimballed)`), or the ship before armour (`Sidewinder Lightweight
+      Alloy`). The symbol for a module newer than EDCD's FDevIDs list.
+  group: { type: string, description: 'The module''s name alone (`Pulse Laser`).' }
+  category: { type: string, enum: [hardpoint, utility, standard, internal] }
+  mount: { type: string, description: '`Fixed`, `Gimballed` or `Turreted`.' }
+  guidance: { type: string, description: 'For missiles: `Dumbfire` or `Seeker`.' }
+  ship: { type: string, description: 'The ship that armour fits.' }
+  size: { type: integer, minimum: 0, maximum: 8, description: 'Class, 0 to 8.' }
+  rating: { type: string, description: 'Rating, `A` to `I`.' }
+unevaluatedProperties: false

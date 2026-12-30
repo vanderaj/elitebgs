@@ -86,6 +86,16 @@ tags:
       Station markets from EDDN: each station's latest prices, demand and stock, with its
       owner's states and its system when they were seen. Markets not reported for 30 days
       are deleted.
+  - name: Outfitting
+    description: >-
+      Station outfitting from EDDN: the modules each station sold when last reported, with
+      its owner's states and its system when it was seen. Reports not renewed for 30 days
+      are deleted.
+  - name: Shipyards
+    description: >-
+      Station shipyards from EDDN: the ships each station sold when last reported, with its
+      owner's states and its system when it was seen. Reports not renewed for 30 days are
+      deleted.
   - name: PowerPlay
     description: Lists for PowerPlay pledges, from systems' weekly PowerPlay values.
   - name: Status
@@ -115,6 +125,22 @@ paths:
     $ref: paths/markets-stats.yaml
   /ebgs/v6/markets/commodities:
     $ref: paths/markets-commodities.yaml
+  /ebgs/v6/outfitting:
+    $ref: paths/outfitting.yaml
+  /ebgs/v6/outfitting/stats:
+    $ref: paths/outfitting-stats.yaml
+  /ebgs/v6/outfitting/modules:
+    $ref: paths/outfitting-modules.yaml
+  /ebgs/v6/outfitting/station:
+    $ref: paths/outfitting-station.yaml
+  /ebgs/v6/shipyards:
+    $ref: paths/shipyards.yaml
+  /ebgs/v6/shipyards/stats:
+    $ref: paths/shipyards-stats.yaml
+  /ebgs/v6/shipyards/ships:
+    $ref: paths/shipyards-ships.yaml
+  /ebgs/v6/shipyards/station:
+    $ref: paths/shipyards-station.yaml
   /ebgs/v6/powerplay/boom-acquisitions:
     $ref: paths/powerplay-boom-acquisitions.yaml
   /ebgs/v6/powerplay/boom-reinforcements:

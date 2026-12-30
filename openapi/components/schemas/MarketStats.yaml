@@ -14,7 +14,8 @@ properties:
   groups:
     type: array
     description: >-
-      One entry per value of `groupBy` (`all` for `none`), in order of value. By `state`, a
+      One entry per value of `groupBy` (`all` for `none`): security levels from `low` to
+      `high`, then `none`; other values alphabetically. By `state`, a
       market is in the group of each of its owner's active states, or `none`.
     items:
       type: object

@@ -31,17 +31,18 @@ const SIDE = z
     '"demand": stations that buy the commodity (where to sell it), at the price they pay. "supply": stations that sell it (where to buy it), at the price they ask.',
   )
 
-const SECURITY = ['High', 'Medium', 'Low', 'None'] as const
+// Least policed first, as the API lists them
+const SECURITY = ['Low', 'Medium', 'High', 'None'] as const
 
-/** The filters both market tools take, in display names. */
-const filterInput = {
+/** The filters the market, outfitting and shipyard tools take, in display names. */
+export const filterInput = {
   max_age_days: z
     .number()
     .int()
     .min(1)
     .max(30)
     .default(7)
-    .describe('Only markets reported in the last this many days.'),
+    .describe('Only stations reported in the last this many days.'),
   economy: z.array(z.string().max(50)).max(5).optional().describe('Station main economies, such as "Agriculture".'),
   min_strength: z
     .number()
@@ -55,7 +56,7 @@ const filterInput = {
     .array(z.string().max(50))
     .max(5)
     .optional()
-    .describe('Active states of the station owner when the market was seen, such as "Boom"; "None" for no state.'),
+    .describe('Active states of the station owner when the station was reported, such as "Boom"; "None" for no state.'),
   government: z
     .array(z.string().max(50))
     .max(5)
@@ -71,10 +72,10 @@ const filterInput = {
   max_population: z.number().int().min(0).max(1e11).optional(),
 }
 
-type FilterArgs = z.output<z.ZodObject<typeof filterInput>>
+export type FilterArgs = z.output<z.ZodObject<typeof filterInput>>
 
 /** The filters as API query parameters. */
-function filterQuery(names: Names, args: FilterArgs) {
+export function filterQuery(names: Names, args: FilterArgs) {
   return {
     maxAge: args.max_age_days,
     economy: storedValues(names, 'economy', args.economy, 'economy'),
@@ -89,7 +90,12 @@ function filterQuery(names: Names, args: FilterArgs) {
   }
 }
 
-const GROUP_KINDS = { government: 'government', economy: 'economy', state: 'state', stationType: 'station' } as const
+export const GROUP_KINDS = {
+  government: 'government',
+  economy: 'economy',
+  state: 'state',
+  stationType: 'station',
+} as const
 
 function listing(names: Names, m: MarketListing) {
   return {

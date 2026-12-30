@@ -23,18 +23,30 @@ import { sql, type RawBuilder } from 'kysely'
 import type { ActiveState, FactionId, StationId, SystemId } from '@elitebgs/db'
 
 import { db } from '../db.ts'
+import {
+  conditions,
+  groupOrder,
+  groupValues,
+  nearness,
+  ORIGIN,
+  roundDistance,
+  SECURITY_LEVEL,
+  type Nearby,
+  type SecurityLevel,
+  type SnapshotFilter,
+  type SnapshotGroup,
+} from './snapshots.ts'
 
-/** A market id at or above this is a station built by colonisation (2025 on); older ids are below 3.97e9. */
-export const COLONISED_MARKET_ID = 4_000_000_000
+export { COLONISED_MARKET_ID, systemPosition, type Nearby, type SecurityLevel } from './snapshots.ts'
+
+/** Which markets a query looks at. */
+export type MarketFilter = SnapshotFilter
+
+/** What statistics can be grouped by. */
+export type MarketGroup = SnapshotGroup
 
 /** Which side of a commodity: stations buying it (demand, sell price) or selling it (stock, buy price). */
 export type MarketSide = 'demand' | 'supply'
-
-/** What statistics can be grouped by. */
-export type MarketGroup = 'none' | 'security' | 'government' | 'economy' | 'state' | 'stationType' | 'origin'
-
-/** Security levels: Criminal systems report one too, and those without one count as none. */
-export type SecurityLevel = 'high' | 'medium' | 'low' | 'none'
 
 export interface Commodity {
   id: number
@@ -42,23 +54,6 @@ export interface Commodity {
   name: string | null
   category: string | null
   rare: boolean
-}
-
-/** Which markets a query looks at. Lists match any of their values; every filter must match. */
-export interface MarketFilter {
-  /** markets seen at or after this */
-  since: Date
-  economies?: string[] | undefined
-  /** with one economy: its strength in the station's economy mix at least this */
-  minStrength?: number | undefined
-  /** owner's active states; 'none' matches an owner with none */
-  states?: string[] | undefined
-  governments?: string[] | undefined
-  securities?: SecurityLevel[] | undefined
-  stationTypes?: string[] | undefined
-  origin?: 'colonised' | 'original' | undefined
-  minPopulation?: number | undefined
-  maxPopulation?: number | undefined
 }
 
 export interface Quartiles {
@@ -100,14 +95,6 @@ export interface MarketListing {
   origin: 'colonised' | 'original'
 }
 
-/** A reference point for distances, and how far from it to look. */
-export interface Nearby {
-  x: number
-  y: number
-  z: number
-  maxDistance: number
-}
-
 /** Every commodity, by category then name. */
 export async function listCommodities(): Promise<Commodity[]> {
   return db
@@ -128,71 +115,6 @@ export async function findCommodity(text: string): Promise<Commodity | null> {
     .orderBy('id')
     .executeTakeFirst()
   return row ?? null
-}
-
-/** The coordinates of the system with this name (ignoring case), or null. */
-export async function systemPosition(name: string): Promise<{ x: number; y: number; z: number } | null> {
-  const row = await db
-    .selectFrom('systems')
-    .select(['x', 'y', 'z'])
-    .where('name_lower', '=', name.toLowerCase())
-    .executeTakeFirst()
-  if (!row || row.x === null || row.y === null || row.z === null) return null
-  return { x: row.x, y: row.y, z: row.z }
-}
-
-const SECURITY_LEVEL = sql<SecurityLevel>`case
-  when m.system_security like '%high%' then 'high'
-  when m.system_security like '%medium%' then 'medium'
-  when m.system_security like '%low%' then 'low'
-  else 'none' end`
-
-const ORIGIN = sql<string>`case when m.market_id >= ${COLONISED_MARKET_ID} then 'colonised' else 'original' end`
-
-/** The conditions of a filter on markets m joined to their stations st. */
-function conditions(filter: MarketFilter): RawBuilder<unknown>[] {
-  const where: RawBuilder<unknown>[] = [sql`m.updated_at >= ${filter.since}`]
-  if (filter.economies) where.push(sql`st.economy = any(${filter.economies}::text[])`)
-  if (filter.minStrength !== undefined && filter.economies?.length === 1) {
-    where.push(sql`exists (select 1 from jsonb_array_elements(st.all_economies) e
-      where lower(e->>'name') = ${filter.economies[0]} and (e->>'proportion')::float8 >= ${filter.minStrength})`)
-  }
-  if (filter.states) {
-    const named = filter.states.filter((state) => state !== 'none')
-    const anyState = sql`exists (select 1 from jsonb_array_elements(m.owner_active_states) e
-      where e->>'state' = any(${named}::text[]))`
-    where.push(
-      filter.states.includes('none') ? sql`(jsonb_array_length(m.owner_active_states) = 0 or ${anyState})` : anyState,
-    )
-  }
-  if (filter.governments) where.push(sql`m.system_government = any(${filter.governments}::text[])`)
-  if (filter.securities) where.push(sql`${SECURITY_LEVEL} = any(${filter.securities}::text[])`)
-  if (filter.stationTypes) where.push(sql`st.type = any(${filter.stationTypes}::text[])`)
-  if (filter.origin) where.push(sql`${ORIGIN} = ${filter.origin}`)
-  if (filter.minPopulation !== undefined) where.push(sql`m.system_population >= ${filter.minPopulation}`)
-  if (filter.maxPopulation !== undefined) where.push(sql`m.system_population <= ${filter.maxPopulation}`)
-  return where
-}
-
-/** The values a market is grouped under: one, except by state, where it is under each of its owner's. */
-function groupValues(group: MarketGroup): RawBuilder<string> {
-  switch (group) {
-    case 'none':
-      return sql<string>`select 'all'`
-    case 'security':
-      return sql<string>`select ${SECURITY_LEVEL}`
-    case 'government':
-      return sql<string>`select coalesce(m.system_government, 'unknown')`
-    case 'economy':
-      return sql<string>`select coalesce(st.economy, 'unknown')`
-    case 'stationType':
-      return sql<string>`select coalesce(st.type, 'unknown')`
-    case 'origin':
-      return sql<string>`select ${ORIGIN}`
-    case 'state':
-      return sql<string>`select e->>'state' from jsonb_array_elements(m.owner_active_states) e
-        union all select 'none' where jsonb_array_length(m.owner_active_states) = 0`
-  }
 }
 
 /** The columns of a side: its price and quantity, and when a market counts as trading. */
@@ -254,7 +176,7 @@ export async function marketStats(
     select value, count(*)::int as markets, count(price)::int as trading,
       ${stat(sql.ref('price'), 'price')}, ${stat(sql.ref('quantity'), 'quantity')},
       (select count(*)::int from m) as total
-    from t group by value order by value
+    from t as g group by g.value order by ${groupOrder(group)}
   `.execute(db)
   const markets = result.rows.length > 0 ? Number(result.rows[0]?.total) : 0
   return {
@@ -292,15 +214,8 @@ export async function findMarketListings(
   where.push(sql`mc.commodity_id = ${commodityId} and ${s.trading}`)
   if (options.minQuantity !== undefined) where.push(sql`${s.quantity} >= ${options.minQuantity}`)
   const near = options.near
-  const distance = near
-    ? sql<number>`sqrt(power(sy.x - ${near.x}, 2) + power(sy.y - ${near.y}, 2) + power(sy.z - ${near.z}, 2))`
-    : sql<number | null>`null::float8`
-  if (near) {
-    // A box first, which the coordinate indexes can use, then the sphere
-    const r = near.maxDistance
-    where.push(sql`sy.x between ${near.x - r} and ${near.x + r} and sy.y between ${near.y - r} and ${near.y + r}
-      and sy.z between ${near.z - r} and ${near.z + r} and ${distance} <= ${r}`)
-  }
+  const { distance, within } = nearness(near)
+  if (within) where.push(within)
   const best = side === 'demand' ? sql`${s.price} desc` : sql`${s.price} asc`
   const order = {
     price: best,
@@ -328,7 +243,7 @@ export async function findMarketListings(
     total: result.rows.length > 0 ? Number(result.rows[0]?.total) : 0,
     listings: result.rows.map(({ total: _total, ...row }) => ({
       ...row,
-      distance: row.distance === null ? null : Math.round(row.distance * 100) / 100,
+      distance: roundDistance(row.distance),
     })),
   }
 }

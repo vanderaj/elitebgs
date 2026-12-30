@@ -22,7 +22,7 @@ import path from 'node:path'
 
 import signature from 'cookie-signature'
 import type { Express } from 'express'
-import type { Kysely } from 'kysely'
+import { sql, type Kysely } from 'kysely'
 
 import { databaseSettings, json, type Database, type UserId } from '@elitebgs/db'
 import { freshSchema, loadRows, readFixtureRows, type TableRows } from '@elitebgs/db/testing'
@@ -114,6 +114,13 @@ export async function startApp(): Promise<TestContext> {
   // Loaded after the environment is set: config.ts reads it once
   const { app } = await import('../../src/server.ts')
   const { db } = await import('../../src/db.ts')
+  // A test file that imports the database before startApp would talk to the development data
+  const { rows } = await sql<{ schema: string }>`select current_schema() as schema`.execute(db)
+  if (rows[0]?.schema !== TEST_SCHEMA) {
+    throw new Error(
+      `The backend's database opened in schema ${String(rows[0]?.schema)}, not ${TEST_SCHEMA}: import src/ modules that reach the database only after startApp()`,
+    )
+  }
   return { app, db, fixtures, now: fixtureNow(fixtures) }
 }
 

@@ -22,6 +22,7 @@ import type { McpServer } from '@modelcontextprotocol/server'
 import type { ToolContext } from './common.ts'
 import { registerFactionTools } from './factions.ts'
 import { registerMarketTools } from './markets.ts'
+import { registerOutfittingTools } from './outfitting.ts'
 import { registerPlaceTools } from './places.ts'
 import { registerSystemTools } from './systems.ts'
 
@@ -42,6 +43,13 @@ export const TOOL_OPERATIONS: Record<string, string[]> = {
   get_market_stats: ['getMarketStats'],
   find_markets: ['listMarkets'],
   list_commodities: ['listCommodities'],
+  find_outfitting: ['listModules', 'listOutfitting'],
+  get_outfitting_stats: ['listModules', 'getOutfittingStats'],
+  list_modules: ['listModules'],
+  find_shipyards: ['listShips', 'listShipyards'],
+  get_shipyard_stats: ['listShips', 'getShipyardStats'],
+  list_ships: ['listShips'],
+  get_station_equipment: ['listStations', 'getStationOutfitting', 'getStationShipyard'],
 }
 
 /** API operations no tool offers, and why. */
@@ -58,4 +66,5 @@ export function registerTools(server: McpServer, context: ToolContext): void {
   registerSystemTools(server, context)
   registerPlaceTools(server, context)
   registerMarketTools(server, context)
+  registerOutfittingTools(server, context)
 }

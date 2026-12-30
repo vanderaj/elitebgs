@@ -44,7 +44,7 @@ properties:
     type: array
     description: The owner's active states then.
     items: { $ref: ./ActiveState.yaml }
-  security_level: { type: string, enum: [high, medium, low, none] }
+  security_level: { type: string, enum: [low, medium, high, none] }
   government: { type: string, description: 'FDev government symbol of the system then.' }
   population: { type: integer, description: 'The system''s population then.' }
   origin: { type: string, enum: [colonised, original] }

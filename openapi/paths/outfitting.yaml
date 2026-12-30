@@ -1,0 +1,41 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listOutfitting
+  summary: Find stations selling modules
+  description: >-
+    Stations whose latest outfitting report sells every module asked about and that
+    match every filter, newest report first, 10 per page unless `limit` says otherwise.
+    Give `nearSystem` to look within `maxDistance` light years of a system and to sort by
+    distance. Each station carries its owner's states and its system's security, government
+    and population when it was reported. Reports come from EDDN and are deleted after 30
+    days without a new one.
+  tags: [Outfitting]
+  parameters:
+    - $ref: ../components/parameters/outfittingModule.yaml
+    - $ref: ../components/parameters/marketMaxAge.yaml
+    - $ref: ../components/parameters/marketEconomy.yaml
+    - $ref: ../components/parameters/marketMinStrength.yaml
+    - $ref: ../components/parameters/marketState.yaml
+    - $ref: ../components/parameters/marketGovernment.yaml
+    - $ref: ../components/parameters/marketSecurity.yaml
+    - $ref: ../components/parameters/marketStationType.yaml
+    - $ref: ../components/parameters/marketOrigin.yaml
+    - $ref: ../components/parameters/marketMinPopulation.yaml
+    - $ref: ../components/parameters/marketMaxPopulation.yaml
+    - $ref: ../components/parameters/nearSystem.yaml
+    - $ref: ../components/parameters/maxDistance.yaml
+    - $ref: ../components/parameters/stockSort.yaml
+    - $ref: ../components/parameters/page.yaml
+    - $ref: ../components/parameters/limit.yaml
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: A page of stations.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/OutfittingPage.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

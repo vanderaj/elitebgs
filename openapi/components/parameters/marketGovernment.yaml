@@ -3,7 +3,7 @@
 name: government
 in: query
 description: >-
-  FDev government symbol of the system when the market was seen, such as
+  FDev government symbol of the system when the station was reported, such as
   `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are
   `$government_anarchy;`. Repeat to match any of several.
 style: form

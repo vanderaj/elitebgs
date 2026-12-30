@@ -1,0 +1,9 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A ship sold at shipyards. Names come from EDCD's FDevIDs.
+required: [symbol, name]
+properties:
+  symbol: { type: string, description: 'Lower-case symbol, as EDDN sends it (`python`, `type9`).' }
+  name: { type: string, description: 'Display name; the symbol for a ship newer than EDCD''s FDevIDs list.' }
+unevaluatedProperties: false

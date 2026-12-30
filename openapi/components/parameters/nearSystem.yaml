@@ -1,0 +1,6 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: nearSystem
+in: query
+description: Only stations within `maxDistance` of this system (name, ignoring case).
+schema: { type: string, minLength: 1, maxLength: 100 }

@@ -4,7 +4,7 @@ name: state
 in: query
 description: >-
   An active state of the station's owner, in lower case (`boom`, `expansion`), when the
-  market was seen; `none` for an owner with no active state. Repeat to match any of several.
+  station was reported; `none` for an owner with no active state. Repeat to match any of several.
 style: form
 explode: true
 schema: { type: array, maxItems: 20, items: { type: string, maxLength: 50 } }

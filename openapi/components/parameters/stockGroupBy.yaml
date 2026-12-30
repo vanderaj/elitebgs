@@ -1,0 +1,9 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: groupBy
+in: query
+description: >-
+  What to compare: the system's `security` level or `government`, the station's main
+  `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised
+  or original). `none` gives one group, `all`.
+schema: { type: string, enum: [none, security, government, economy, state, stationType, origin], default: none }

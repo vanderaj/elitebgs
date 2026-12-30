@@ -1,0 +1,21 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: getStationShipyard
+  summary: What one station's shipyard sells
+  description: Every ship a station sold when it last reported its shipyard, in the order `GET /shipyards/ships` lists them.
+  tags: [Shipyards]
+  parameters:
+    - $ref: ../components/parameters/stationIdQuery.yaml
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The station's ships.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/StationShipyard.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "404": { $ref: ../components/responses/NotFound.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }
