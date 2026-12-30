@@ -40,6 +40,9 @@
           <v-chip size="small" variant="outlined">{{ service }}</v-chip>
         </li>
       </ul>
+
+      <station-market :station-id="station._id" :station-name="station.name" />
+      <station-equipment :station-id="station._id" />
     </template>
   </v-container>
 </template>
@@ -53,6 +56,8 @@ import DetailList, { type DetailItem } from '@/components/bgs/DetailList.vue'
 import EntityStatus from '@/components/bgs/EntityStatus.vue'
 import ExternalLinks from '@/components/bgs/ExternalLinks.vue'
 import CopyName from '@/components/bgs/CopyName.vue'
+import StationEquipment from '@/components/bgs/StationEquipment.vue'
+import StationMarket from '@/components/bgs/StationMarket.vue'
 import { useEntity } from '@/composables/useEntity'
 import { FIELDS, serviceName } from '@/fields'
 import { useGameNamesStore } from '@/stores/gameNames'

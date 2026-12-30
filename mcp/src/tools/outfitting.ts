@@ -20,7 +20,7 @@
 import type { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 
-import { ApiError, docsOf, type Module, type Ship, type Station, type StockListing } from '../api/client.ts'
+import { type Api, ApiError, docsOf, type Module, type Ship, type Station, type StockListing } from '../api/client.ts'
 import type { Names } from '../names.ts'
 import { addTool, InputError, nameInput, pageInput, paging, trimmed, type ToolContext } from './common.ts'
 import { filterInput, filterQuery, GROUP_KINDS } from './markets.ts'
@@ -115,6 +115,37 @@ function groupLabel(names: Names, groupBy: string, value: string): string {
   const kind = groupBy in GROUP_KINDS ? GROUP_KINDS[groupBy as keyof typeof GROUP_KINDS] : undefined
   return kind ? (names.label(kind, value) ?? value) : value
 }
+
+// The station a tool names, with its system when several share the name
+const stationInput = {
+  station: nameInput.describe('The station name, ignoring case.'),
+  system: z.string().trim().min(1).max(100).optional().describe('Its system, when the name is not unique.'),
+}
+
+/** The one station called this (in this system); an InputError when none or several are. */
+async function oneStation(api: Api, args: { station: string; system?: string | undefined }): Promise<Station> {
+  const found = docsOf<Station>(
+    await api.listStations({ name: [args.station], system: args.system ? [args.system] : undefined }),
+  )
+  const [station] = found
+  if (!station) {
+    throw new InputError(`No station is called "${args.station.slice(0, 60)}"${args.system ? ' in that system' : ''}.`)
+  }
+  if (found.length > 1) {
+    throw new InputError(
+      `Several stations are called "${args.station.slice(0, 60)}": give system, one of ${found.map((s) => s.system).join(', ')}.`,
+    )
+  }
+  return station
+}
+
+// "1 commodity", "3 commodities"
+function commodities(n: number): string {
+  return `${String(n)} ${n === 1 ? 'commodity' : 'commodities'}`
+}
+
+// The most commodities a market answer lists on each side
+const MAX_COMMODITIES = 100
 
 /** The station's report, or null when it has none (the API's 404). */
 async function orNone<T>(answer: Promise<T>): Promise<T | null> {
@@ -286,26 +317,10 @@ export function registerOutfittingTools(server: McpServer, context: ToolContext)
       title: 'What a station sells',
       description:
         'The modules and ships one station sold when it last reported its outfitting and shipyard (each absent when never reported, or not for 30 days). Name the station, and its system when several stations share the name.',
-      input: z.object({
-        station: nameInput.describe('The station name, ignoring case.'),
-        system: z.string().trim().min(1).max(100).optional().describe('Its system, when the name is not unique.'),
-      }),
+      input: z.object(stationInput),
     },
     async (args, { api }) => {
-      const found = docsOf<Station>(
-        await api.listStations({ name: [args.station], system: args.system ? [args.system] : undefined }),
-      )
-      const [station] = found
-      if (!station) {
-        throw new InputError(
-          `No station is called "${args.station.slice(0, 60)}"${args.system ? ' in that system' : ''}.`,
-        )
-      }
-      if (found.length > 1) {
-        throw new InputError(
-          `Several stations are called "${args.station.slice(0, 60)}": give system, one of ${found.map((s) => s.system).join(', ')}.`,
-        )
-      }
+      const station = await oneStation(api, args)
       const [outfitting, shipyard] = await Promise.all([
         orNone(api.getStationOutfitting(station._id)),
         orNone(api.getStationShipyard(station._id)),
@@ -325,6 +340,49 @@ export function registerOutfittingTools(server: McpServer, context: ToolContext)
           shipyard: shipyard
             ? { reported_at: shipyard.updated_at, ships: shipyard.ships.map((s) => s.name) }
             : undefined,
+        },
+      }
+    },
+  )
+
+  addTool(
+    server,
+    context,
+    {
+      name: 'get_station_market',
+      title: 'A station’s market',
+      description:
+        'One station’s market as last reported: the commodities it sells (its price and stock) and buys (the price it pays and its demand), and the goods illegal there when the report said. Absent when never reported, or not for 30 days. Name the station, and its system when several stations share the name. Prices move with the background simulation, so they are a guide.',
+      input: z.object(stationInput),
+    },
+    async (args, { api }) => {
+      const station = await oneStation(api, args)
+      const market = await orNone(api.getStationMarket(station._id))
+      const where = `${station.name}${station.system ? ` (${station.system})` : ''}`
+      if (!market) {
+        return { summary: `${where}: no market reported.`, data: { station: station.name, system: station.system } }
+      }
+      const nameOf = (c: { symbol: string; name?: string }) => c.name ?? c.symbol
+      const sells = market.commodities
+        .filter((c) => c.stock > 0 && c.buy_price > 0)
+        .map((c) => ({ commodity: nameOf(c.commodity), price: c.buy_price, stock: c.stock }))
+      const buys = market.commodities
+        .filter((c) => c.demand > 1 && c.sell_price > 0)
+        .map((c) => ({ commodity: nameOf(c.commodity), price: c.sell_price, demand: c.demand }))
+      const sold = trimmed(sells, MAX_COMMODITIES)
+      const bought = trimmed(buys, MAX_COMMODITIES)
+      const illegal = market.prohibited.map((c) => nameOf(c))
+      return {
+        summary: `${where}: sells ${commodities(sells.length)}, buys ${commodities(buys.length)}${illegal.length ? `, ${String(illegal.length)} illegal` : ''}.`,
+        data: {
+          station: station.name,
+          system: station.system,
+          reported_at: market.updated_at,
+          sells: sold.items,
+          ...(sold.omitted ? { sells_omitted: sold.omitted } : {}),
+          buys: bought.items,
+          ...(bought.omitted ? { buys_omitted: bought.omitted } : {}),
+          illegal,
         },
       }
     },

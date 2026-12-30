@@ -1,0 +1,24 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: getStationMarket
+  summary: One station's market
+  description: >-
+    Every commodity a station's market listed when it was last reported, by category then name,
+    with the goods illegal there. Commodities the market neither buys nor sells are left out.
+    A market nobody has reported for 30 days is deleted, so the answer is then 404.
+  tags: [Markets]
+  parameters:
+    - $ref: ../components/parameters/stationIdQuery.yaml
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The station's market.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/StationMarket.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "404": { $ref: ../components/responses/NotFound.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

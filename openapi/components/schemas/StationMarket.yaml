@@ -1,0 +1,39 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: One station's market as it was last reported.
+required: [station, market_id, updated_at, commodities, prohibited]
+properties:
+  station:
+    type: object
+    required: [_id, name]
+    properties:
+      _id: { $ref: ./ObjectId.yaml }
+      name: { type: string }
+    unevaluatedProperties: false
+  market_id: { type: string, pattern: '^[0-9]+$', description: 'The game''s market id.' }
+  updated_at: { $ref: ./DateTime.yaml }
+  commodities:
+    type: array
+    items:
+      type: object
+      required: [commodity, buy_price, sell_price, stock, demand]
+      properties:
+        commodity: { $ref: ./Commodity.yaml }
+        buy_price: { type: integer, minimum: 0, description: 'What the station sells it for, in credits a tonne; 0 when it doesn''t sell it.' }
+        sell_price: { type: integer, minimum: 0, description: 'What the station pays for it, in credits a tonne; 0 when it doesn''t buy it.' }
+        stock: { type: integer, minimum: 0, description: 'Tonnes for sale.' }
+        demand: { type: integer, minimum: 0, description: 'Tonnes wanted.' }
+        mean_price: { type: integer, minimum: 1, description: 'The galactic average price the market lists. Absent when the report didn''t give it (data seeded from Spansh).' }
+        stock_bracket: { type: integer, minimum: 0, maximum: 3, description: 'The game''s supply level, 0 to 3.' }
+        demand_bracket: { type: integer, minimum: 0, maximum: 3, description: 'The game''s demand level, 0 to 3.' }
+        status_flags:
+          type: array
+          items: { type: string }
+          description: 'The game''s flags, such as `producer`, `consumer` or `rare`, in lower case.'
+      unevaluatedProperties: false
+  prohibited:
+    type: array
+    description: Goods illegal at the station, when its market report listed them; empty otherwise.
+    items: { $ref: ./Commodity.yaml }
+unevaluatedProperties: false

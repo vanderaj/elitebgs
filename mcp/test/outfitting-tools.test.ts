@@ -204,6 +204,45 @@ describe('outfitting and shipyard tools', () => {
     })
   })
 
+  it('get_station_market lists what the station sells and buys, and what is illegal there', async () => {
+    const station = { _id: '6b2702f0864ee4e985ee3ab3', name: 'Jaques Station', system: 'Colonia' }
+    const gold = { symbol: 'gold', name: 'Gold', category: 'Metals', rare: false }
+    const grain = { symbol: 'grain', name: 'Grain', category: 'Foods', rare: false }
+    const api = fakeApi({
+      '/ebgs/v6/stations': () => page([station]),
+      '/ebgs/v6/markets/station': () => ({
+        station: { _id: station._id, name: station.name },
+        market_id: '3228342528',
+        updated_at: '2026-12-29T10:00:00.000Z',
+        commodities: [
+          { commodity: grain, buy_price: 0, sell_price: 520, stock: 0, demand: 4000 },
+          { commodity: gold, buy_price: 46012, sell_price: 45800, stock: 1200, demand: 1 },
+        ],
+        prohibited: [{ symbol: 'slaves', name: 'Slaves', rare: false }],
+      }),
+    })
+    const client = await connect(api)
+    const answer = await call(client, 'get_station_market', { station: 'Jaques Station', system: 'Colonia' })
+    expect(api.requests.find((r) => r.path === '/ebgs/v6/markets/station')?.query.get('id')).toBe(station._id)
+    expect(answer.summary).toBe('Jaques Station (Colonia): sells 1 commodity, buys 1 commodity, 1 illegal.')
+    expect(answer.data).toEqual({
+      station: 'Jaques Station',
+      system: 'Colonia',
+      reported_at: '2026-12-29T10:00:00.000Z',
+      sells: [{ commodity: 'Gold', price: 46012, stock: 1200 }],
+      buys: [{ commodity: 'Grain', price: 520, demand: 4000 }],
+      illegal: ['Slaves'],
+    })
+  })
+
+  it('get_station_market says when no market is reported', async () => {
+    const api = fakeApi({ '/ebgs/v6/stations': () => page([{ _id: 'a', name: 'Hub', system: 'Sol' }]) })
+    const client = await connect(api)
+    expect((await call(client, 'get_station_market', { station: 'Hub' })).summary).toBe(
+      'Hub (Sol): no market reported.',
+    )
+  })
+
   it('get_station_equipment asks for the system when the name is shared', async () => {
     const api = fakeApi({
       '/ebgs/v6/stations': () =>

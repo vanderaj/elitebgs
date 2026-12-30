@@ -27,6 +27,8 @@ export type MarketStatsQuery = NonNullable<paths['/ebgs/v6/markets/stats']['get'
 export type MarketListQuery = NonNullable<paths['/ebgs/v6/markets']['get']['parameters']['query']>
 export type BlackMarket = Schemas['BlackMarket']
 export type BlackMarketPage = Schemas['BlackMarketPage']
+export type StationMarket = Schemas['StationMarket']
+export type StationCommodity = StationMarket['commodities'][number]
 export type BlackMarketQuery = NonNullable<paths['/ebgs/v6/markets/black-markets']['get']['parameters']['query']>
 
 /** A request the API turned down as wrong (400), with its reason, which the page shows. */
@@ -74,5 +76,16 @@ export async function fetchBlackMarkets(query: BlackMarketQuery, { signal }: Req
     signal: signal ?? null,
   })
   if (!data) throw refused('black markets', response.status, error)
+  return data
+}
+
+// One station's latest market, or null when none was reported in the last 30 days
+export async function fetchStationMarket(id: string, { signal }: RequestOptions = {}): Promise<StationMarket | null> {
+  const { data, response } = await api.GET('/ebgs/v6/markets/station', {
+    params: { query: { id } },
+    signal: signal ?? null,
+  })
+  if (response.status === 404) return null
+  if (!data) throw new Error(`station market: ${String(response.status)}`)
   return data
 }

@@ -33,6 +33,9 @@ import outfittingModules from './fixtures/outfitting-modules.json' with { type: 
 import outfittingStats from './fixtures/outfitting-stats.json' with { type: 'json' }
 import ownerChanges from './fixtures/owner-changes.json' with { type: 'json' }
 import station from './fixtures/station.json' with { type: 'json' }
+import stationMarket from './fixtures/station-market.json' with { type: 'json' }
+import stationOutfitting from './fixtures/station-outfitting.json' with { type: 'json' }
+import stationShipyard from './fixtures/station-shipyard.json' with { type: 'json' }
 import systemHistory from './fixtures/system-history.json' with { type: 'json' }
 import stations from './fixtures/stations-list.json' with { type: 'json' }
 import system from './fixtures/system.json' with { type: 'json' }
@@ -117,6 +120,9 @@ async function mockApi(page: Page, loggedIn = false) {
   await page.route('**/api/ebgs/v6/markets/stats?**', (route) => route.fulfill({ json: marketStats }))
   await page.route('**/api/ebgs/v6/markets?**', (route) => route.fulfill({ json: markets }))
   await page.route('**/api/ebgs/v6/markets/black-markets?**', (route) => route.fulfill({ json: blackMarkets }))
+  await page.route('**/api/ebgs/v6/markets/station?**', (route) => route.fulfill({ json: stationMarket }))
+  await page.route('**/api/ebgs/v6/outfitting/station?**', (route) => route.fulfill({ json: stationOutfitting }))
+  await page.route('**/api/ebgs/v6/shipyards/station?**', (route) => route.fulfill({ json: stationShipyard }))
   await page.route('**/api/ebgs/v6/outfitting/modules', (route) => route.fulfill({ json: outfittingModules }))
   await page.route('**/api/ebgs/v6/outfitting/stats?**', (route) => route.fulfill({ json: outfittingStats }))
   await page.route('**/api/ebgs/v6/outfitting?**', (route) => route.fulfill({ json: outfitting }))
@@ -183,6 +189,14 @@ for (const theme of ['light', 'dark'] as const) {
       })
       expect(color).toBe(theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)')
       expect(decoration).toBe('none')
+    })
+
+    test('a station page with its outfitting open has no accessibility violations', async ({ page }) => {
+      await mockApi(page)
+      await page.goto(`/stations/${station.docs[0]._id}`)
+      await page.getByRole('button', { name: /^Hardpoints/ }).click()
+      await expect(page.getByRole('table', { name: /^Market of/ })).toBeVisible()
+      await expectNoViolations(page)
     })
 
     test('the market filters, open with some chosen, have no accessibility violations', async ({ page }) => {

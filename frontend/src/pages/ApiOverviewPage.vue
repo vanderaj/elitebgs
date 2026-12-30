@@ -171,6 +171,7 @@ const MCP_TOOLS = [
   { name: 'get_shipyard_stats', text: 'How many shipyards sell a ship, compared the same way.' },
   { name: 'list_ships', text: 'The ships shipyards sell.' },
   { name: 'get_station_equipment', text: 'The modules and ships one station sold when last reported.' },
+  { name: 'get_station_market', text: 'One station’s market: what it sells and buys, and what is illegal there.' },
 ]
 
 const ENDPOINTS = [
@@ -186,6 +187,7 @@ const ENDPOINTS = [
   { title: 'Markets for a commodity', path: '/api/ebgs/v6/markets?commodity=<commodity>&<params>' },
   { title: 'Commodities', path: '/api/ebgs/v6/markets/commodities' },
   { title: 'Black markets', path: '/api/ebgs/v6/markets/black-markets?illegal=<commodity>&<params>' },
+  { title: "A station's market", path: '/api/ebgs/v6/markets/station?id=<station id>' },
   { title: 'Stations selling modules', path: '/api/ebgs/v6/outfitting?module=<symbol>&<params>' },
   { title: 'Outfitting statistics', path: '/api/ebgs/v6/outfitting/stats?module=<symbol>&groupBy=<group>' },
   { title: 'Modules', path: '/api/ebgs/v6/outfitting/modules' },

@@ -1,0 +1,162 @@
+{
+  "station": {
+    "_id": "6b273a8d9118d6590e58962d",
+    "name": "Bhujerba City"
+  },
+  "market_id": "4342190595",
+  "updated_at": "2026-12-30T05:56:06.000Z",
+  "ships": [
+    {
+      "symbol": "adder",
+      "name": "Adder"
+    },
+    {
+      "symbol": "anaconda",
+      "name": "Anaconda"
+    },
+    {
+      "symbol": "asp",
+      "name": "Asp Explorer"
+    },
+    {
+      "symbol": "asp_scout",
+      "name": "Asp Scout"
+    },
+    {
+      "symbol": "belugaliner",
+      "name": "Beluga Liner"
+    },
+    {
+      "symbol": "explorer_nx",
+      "name": "Caspian Explorer"
+    },
+    {
+      "symbol": "cobramkiii",
+      "name": "Cobra MkIII"
+    },
+    {
+      "symbol": "cobramkv",
+      "name": "Cobra MkV"
+    },
+    {
+      "symbol": "diamondbackxl",
+      "name": "Diamondback Explorer"
+    },
+    {
+      "symbol": "diamondback",
+      "name": "Diamondback Scout"
+    },
+    {
+      "symbol": "dolphin",
+      "name": "Dolphin"
+    },
+    {
+      "symbol": "eagle",
+      "name": "Eagle"
+    },
+    {
+      "symbol": "federation_dropship_mkii",
+      "name": "Federal Assault Ship"
+    },
+    {
+      "symbol": "federation_corvette",
+      "name": "Federal Corvette"
+    },
+    {
+      "symbol": "federation_dropship",
+      "name": "Federal Dropship"
+    },
+    {
+      "symbol": "federation_gunship",
+      "name": "Federal Gunship"
+    },
+    {
+      "symbol": "ferdelance",
+      "name": "Fer-de-Lance"
+    },
+    {
+      "symbol": "hauler",
+      "name": "Hauler"
+    },
+    {
+      "symbol": "independant_trader",
+      "name": "Keelback"
+    },
+    {
+      "symbol": "smallcombat01_nx",
+      "name": "Kestrel Mk II"
+    },
+    {
+      "symbol": "krait_mkii",
+      "name": "Krait MkII"
+    },
+    {
+      "symbol": "krait_light",
+      "name": "Krait Phantom"
+    },
+    {
+      "symbol": "mediumtransport01",
+      "name": "Lynx Highliner"
+    },
+    {
+      "symbol": "mamba",
+      "name": "Mamba"
+    },
+    {
+      "symbol": "mandalay",
+      "name": "Mandalay"
+    },
+    {
+      "symbol": "orca",
+      "name": "Orca"
+    },
+    {
+      "symbol": "panthermkii",
+      "name": "Panther Clipper MkII"
+    },
+    {
+      "symbol": "python",
+      "name": "Python"
+    },
+    {
+      "symbol": "python_nx",
+      "name": "Python MkII"
+    },
+    {
+      "symbol": "sidewinder",
+      "name": "Sidewinder"
+    },
+    {
+      "symbol": "lakonminer",
+      "name": "Type-11 Prospector"
+    },
+    {
+      "symbol": "type6",
+      "name": "Type-6 Transporter"
+    },
+    {
+      "symbol": "type7",
+      "name": "Type-7 Transporter"
+    },
+    {
+      "symbol": "type8",
+      "name": "Type-8 Transporter"
+    },
+    {
+      "symbol": "type9",
+      "name": "Type-9 Heavy"
+    },
+    {
+      "symbol": "viper",
+      "name": "Viper MkIII"
+    },
+    {
+      "symbol": "viper_mkiv",
+      "name": "Viper MkIV"
+    },
+    {
+      "symbol": "vulture",
+      "name": "Vulture"
+    }
+  ]
+}

@@ -1440,6 +1440,50 @@
         }
       }
     },
+    "/ebgs/v6/markets/station": {
+      "get": {
+        "operationId": "getStationMarket",
+        "summary": "One station's market",
+        "description": "Every commodity a station's market listed when it was last reported, by category then name, with the goods illegal there. Commodities the market neither buys nor sells are left out. A market nobody has reported for 30 days is deleted, so the answer is then 404.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/stationIdQuery"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/API-Version"
+              }
+            },
+            "description": "The station's market.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationMarket"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
     "/ebgs/v6/outfitting": {
       "get": {
         "operationId": "listOutfitting",
@@ -4600,6 +4644,114 @@
         },
         "unevaluatedProperties": false
       },
+      "StationMarket": {
+        "type": "object",
+        "description": "One station's market as it was last reported.",
+        "required": [
+          "station",
+          "market_id",
+          "updated_at",
+          "commodities",
+          "prohibited"
+        ],
+        "properties": {
+          "station": {
+            "type": "object",
+            "required": [
+              "_id",
+              "name"
+            ],
+            "properties": {
+              "_id": {
+                "$ref": "#/components/schemas/ObjectId"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "unevaluatedProperties": false
+          },
+          "market_id": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "The game's market id."
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "commodities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "commodity",
+                "buy_price",
+                "sell_price",
+                "stock",
+                "demand"
+              ],
+              "properties": {
+                "commodity": {
+                  "$ref": "#/components/schemas/Commodity"
+                },
+                "buy_price": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "What the station sells it for, in credits a tonne; 0 when it doesn't sell it."
+                },
+                "sell_price": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "What the station pays for it, in credits a tonne; 0 when it doesn't buy it."
+                },
+                "stock": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Tonnes for sale."
+                },
+                "demand": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Tonnes wanted."
+                },
+                "mean_price": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "The galactic average price the market lists. Absent when the report didn't give it (data seeded from Spansh)."
+                },
+                "stock_bracket": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "description": "The game's supply level, 0 to 3."
+                },
+                "demand_bracket": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "description": "The game's demand level, 0 to 3."
+                },
+                "status_flags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The game's flags, such as `producer`, `consumer` or `rare`, in lower case."
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "prohibited": {
+            "type": "array",
+            "description": "Goods illegal at the station, when its market report listed them; empty otherwise.",
+            "items": {
+              "$ref": "#/components/schemas/Commodity"
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
       "Module": {
         "type": "object",
         "description": "A ship module sold at outfitting. Names come from EDCD's FDevIDs.",
@@ -5480,6 +5632,15 @@
           ]
         }
       },
+      "stationIdQuery": {
+        "name": "id",
+        "in": "query",
+        "required": true,
+        "description": "The station's id.",
+        "schema": {
+          "$ref": "#/components/schemas/ObjectId"
+        }
+      },
       "outfittingModule": {
         "name": "module",
         "in": "query",
@@ -5496,15 +5657,6 @@
             "minLength": 1,
             "maxLength": 100
           }
-        }
-      },
-      "stationIdQuery": {
-        "name": "id",
-        "in": "query",
-        "required": true,
-        "description": "The station's id.",
-        "schema": {
-          "$ref": "#/components/schemas/ObjectId"
         }
       },
       "shipyardShip": {

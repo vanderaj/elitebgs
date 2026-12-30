@@ -73,6 +73,15 @@
       more detail such as bodies and markets.
     </p>
     <p>
+      A station's page shows its details, economies and services, then its latest <strong>market</strong>: each
+      commodity with what the station asks when you buy (and its stock), what it pays when you sell (and its demand),
+      and the galactic average price when the report gave one, with the goods illegal there. Type in the box above the
+      table to find a commodity by name or category, and select a commodity to compare its prices across stations on the
+      Markets page. Below the market are the modules its <strong>outfitting</strong> sells, by category, and the ships
+      its <strong>shipyard</strong> sells; select a ship to see which other stations sell it. Each says when it was last
+      reported, and is missing when nobody has reported it for 30 days.
+    </p>
+    <p>
       Open <strong>Expansion targets</strong> on a system's page to see where its controlling faction could go if it
       expands from there, and the most likely target. Expansion looks for a populated system within 20 light years along
       each axis that the faction isn't in. It prefers a system with fewer than 7 factions, then a full one (an

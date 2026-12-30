@@ -17,7 +17,8 @@
 // GET /markets, /markets/stats and /markets/commodities: station markets (the latest each
 // station has sent), for one commodity at a time.
 
-import { BadRequestError } from '@elitebgs/service'
+import { toId, type StationId } from '@elitebgs/db'
+import { BadRequestError, NotFoundError } from '@elitebgs/service'
 
 import {
   findBlackMarkets,
@@ -26,12 +27,14 @@ import {
   galacticAveragePrice,
   listCommodities as findCommodities,
   marketStats,
+  stationMarket,
   type BlackMarket,
   type Commodity,
   type MarketGroup,
   type MarketListing,
   type MarketSide,
   type MarketSort,
+  type StationCommodity,
 } from '../data/markets.ts'
 import { type ApiDoc, type ApiPage, pageNumber, pageOf } from '../data/pg.ts'
 
@@ -185,5 +188,40 @@ export async function listBlackMarkets(q: ApiQuery): Promise<ApiPage & ApiDoc> {
       page,
       limit,
     ),
+  }
+}
+
+function stationCommodityDoc(row: StationCommodity): ApiDoc {
+  const doc: ApiDoc = {
+    commodity: commodityDoc(row.commodity),
+    buy_price: row.buy_price,
+    sell_price: row.sell_price,
+    stock: row.stock,
+    demand: row.demand,
+  }
+  // 0 when the report didn't give one (data seeded from Spansh)
+  if (row.mean_price > 0) doc.mean_price = row.mean_price
+  if (row.stock_bracket !== null) doc.stock_bracket = row.stock_bracket
+  if (row.demand_bracket !== null) doc.demand_bracket = row.demand_bracket
+  if (row.status_flags !== null) doc.status_flags = row.status_flags
+  return doc
+}
+
+/** One station's latest market, with the goods illegal there. */
+export async function getStationMarket(q: ApiQuery): Promise<ApiDoc> {
+  if (!q.id) throw new BadRequestError('Add id: the station’s id')
+  const stationId = toId<StationId>(q.id)
+  const market = stationId ? await stationMarket(stationId) : null
+  if (!stationId || !market) throw new NotFoundError('No market reported for that station')
+  const names = new Map((await findCommodities()).map((c) => [c.symbol, c]))
+  return {
+    station: { _id: stationId, name: market.station_name },
+    market_id: market.market_id,
+    updated_at: market.updated_at,
+    commodities: market.commodities.map((row) => stationCommodityDoc(row)),
+    prohibited: (market.prohibited ?? []).map((symbol) => {
+      const known = names.get(symbol)
+      return known ? commodityDoc(known) : { symbol, rare: false }
+    }),
   }
 }

@@ -98,6 +98,65 @@ export interface MarketListing {
   origin: 'colonised' | 'original'
 }
 
+/** One commodity of a station's market. */
+export interface StationCommodity {
+  commodity: Commodity
+  buy_price: number
+  sell_price: number
+  mean_price: number
+  stock: number
+  demand: number
+  stock_bracket: number | null
+  demand_bracket: number | null
+  status_flags: string[] | null
+}
+
+/** A station's latest market, its commodities by category then name; null when none is stored. */
+export async function stationMarket(stationId: StationId): Promise<{
+  market_id: string
+  station_name: string
+  updated_at: Date
+  prohibited: string[] | null
+  commodities: StationCommodity[]
+} | null> {
+  const head = await db
+    .selectFrom('markets as m')
+    .innerJoin('stations as st', 'st.market_id', 'm.market_id')
+    .select(['m.market_id', 'st.name as station_name', 'm.updated_at', 'm.prohibited'])
+    .where('st._id', '=', stationId)
+    .executeTakeFirst()
+  if (!head) return null
+  const rows = await db
+    .selectFrom('market_commodities as mc')
+    .innerJoin('commodities as c', 'c.id', 'mc.commodity_id')
+    .select([
+      'c.id',
+      'c.symbol',
+      'c.name',
+      'c.category',
+      'c.rare',
+      'mc.buy_price',
+      'mc.sell_price',
+      'mc.mean_price',
+      'mc.stock',
+      'mc.demand',
+      'mc.stock_bracket',
+      'mc.demand_bracket',
+      'mc.status_flags',
+    ])
+    .where('mc.market_id', '=', head.market_id)
+    .orderBy(sql`c.category nulls last`)
+    .orderBy(sql`coalesce(c.name, c.symbol)`)
+    .execute()
+  return {
+    ...head,
+    commodities: rows.map(({ id, symbol, name, category, rare, ...values }) => ({
+      commodity: { id, symbol, name, category, rare },
+      ...values,
+    })),
+  }
+}
+
 /** Every commodity, by category then name. */
 export async function listCommodities(): Promise<Commodity[]> {
   return db

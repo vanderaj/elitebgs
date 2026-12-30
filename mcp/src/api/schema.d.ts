@@ -204,6 +204,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ebgs/v6/markets/station": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One station's market
+         * @description Every commodity a station's market listed when it was last reported, by category then name, with the goods illegal there. Commodities the market neither buys nor sells are left out. A market nobody has reported for 30 days is deleted, so the answer is then 404.
+         */
+        get: operations["getStationMarket"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/ebgs/v6/outfitting": {
         parameters: {
             query?: never;
@@ -1221,6 +1241,37 @@ export interface components {
             average_price?: number;
             docs?: components["schemas"]["BlackMarket"][];
         } & components["schemas"]["Page"];
+        /** @description One station's market as it was last reported. */
+        StationMarket: {
+            station: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description The game's market id. */
+            market_id: string;
+            updated_at: components["schemas"]["DateTime"];
+            commodities: {
+                commodity: components["schemas"]["Commodity"];
+                /** @description What the station sells it for, in credits a tonne; 0 when it doesn't sell it. */
+                buy_price: number;
+                /** @description What the station pays for it, in credits a tonne; 0 when it doesn't buy it. */
+                sell_price: number;
+                /** @description Tonnes for sale. */
+                stock: number;
+                /** @description Tonnes wanted. */
+                demand: number;
+                /** @description The galactic average price the market lists. Absent when the report didn't give it (data seeded from Spansh). */
+                mean_price?: number;
+                /** @description The game's supply level, 0 to 3. */
+                stock_bracket?: number;
+                /** @description The game's demand level, 0 to 3. */
+                demand_bracket?: number;
+                /** @description The game's flags, such as `producer`, `consumer` or `rare`, in lower case. */
+                status_flags?: string[];
+            }[];
+            /** @description Goods illegal at the station, when its market report listed them; empty otherwise. */
+            prohibited: components["schemas"]["Commodity"][];
+        };
         /** @description A ship module sold at outfitting. Names come from EDCD's FDevIDs. */
         Module: {
             /** @description Lower-case symbol, as EDDN sends it (`int_hyperdrive_size5_class5`). */
@@ -1502,10 +1553,10 @@ export interface components {
         stockGroupBy: "none" | "security" | "government" | "economy" | "state" | "stationType" | "origin";
         /** @description `distance` (nearest first; needs `nearSystem`, and is the default with it), `updated` (newest report first; the default without it) or `arrival` (nearest the star first). */
         stockSort: "distance" | "updated" | "arrival";
-        /** @description A module's symbol in lower case, as `GET /outfitting/modules` lists them (`int_hyperdrive_size5_class5`). Repeat, up to 10 times, for stations that sell every one. */
-        outfittingModule: string[];
         /** @description The station's id. */
         stationIdQuery: components["schemas"]["ObjectId"];
+        /** @description A module's symbol in lower case, as `GET /outfitting/modules` lists them (`int_hyperdrive_size5_class5`). Repeat, up to 10 times, for stations that sell every one. */
+        outfittingModule: string[];
         /** @description A ship's symbol in lower case, as `GET /shipyards/ships` lists them (`python`, `type9`). Repeat, up to 10 times, for shipyards that sell every one. */
         shipyardShip: string[];
         /** @description Colours for a light or a dark background, as on the website. */
@@ -2047,6 +2098,34 @@ export interface operations {
                 };
             };
             400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getStationMarket: {
+        parameters: {
+            query: {
+                /** @description The station's id. */
+                id: components["parameters"]["stationIdQuery"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The station's market. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StationMarket"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
         };
