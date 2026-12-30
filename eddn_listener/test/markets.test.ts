@@ -306,6 +306,53 @@ describe('market messages', () => {
     expect(rejected(reason)).toBe(before + 1)
   })
 
+  it('stores a market from a Spansh dump, without mean prices or brackets, naming prohibited goods', async () => {
+    const { toStockMessages } = await import('../src/spansh/convert.ts')
+    const names = await marketData.commoditySymbolsByName()
+    const record = {
+      id64: 1,
+      name: station.system,
+      coords: { x: 0, y: 0, z: 0 },
+      stations: [
+        {
+          id: Number(station.market_id),
+          name: station.name,
+          market: {
+            updateTime: SEEN.toISOString(),
+            commodities: [{ name: 'Gold', symbol: 'Gold', demand: 0, supply: 1200, buyPrice: 46012, sellPrice: 45800 }],
+            prohibitedCommodities: ['Narcotics', 'Battle Weapons'],
+          },
+        },
+      ],
+    }
+    const { markets } = toStockMessages(record, new Set([Number(station.market_id)]), (name) =>
+      names.get(name.toLowerCase()),
+    )
+    const spansh = new journalModule.Journal({ now: () => now, source: 'Spansh', trustedSource: true })
+    for (const { message, header } of markets) await spansh.trackMarket(message, header)
+    const { head, rows } = await stored()
+    expect(head?.prohibited).toEqual(['basicnarcotics', 'battleweapons'])
+    expect(rows).toEqual([
+      {
+        symbol: 'gold',
+        name: 'Gold',
+        buy_price: 46012,
+        sell_price: 45800,
+        stock: 1200,
+        demand: 0,
+        stock_bracket: null,
+        demand_bracket: null,
+        status_flags: null,
+      },
+    ])
+    const mean = await db
+      .selectFrom('market_commodities')
+      .select('mean_price')
+      .where('market_id', '=', station.market_id)
+      .executeTakeFirst()
+    expect(mean?.mean_price).toBe(0)
+  })
+
   it('turns away a market older than 30 days', async () => {
     const before = rejected('market-too-old')
     now = SEEN.getTime() + 31 * 24 * 60 * 60 * 1000

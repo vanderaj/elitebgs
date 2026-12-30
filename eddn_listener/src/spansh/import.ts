@@ -25,7 +25,12 @@
 // duplicates.
 //
 //   node src/spansh/import.ts --file galaxy_populated.json.gz [--shard 0/4] [--concurrency 4]
-//                             [--limit N] [--dry-run] [--powerplay-only]
+//                             [--limit N] [--dry-run] [--powerplay-only] [--markets-only]
+//
+// Each imported station's market, outfitting and shipyard go through the listener as EDDN's
+// commodity/3, outfitting/2 and shipyard/2 messages would, after the station itself: only
+// those reported in the last 30 days are kept, and newer ones in the database win.
+// --markets-only imports just those, for stations already in the database.
 //
 // --powerplay-only sets only the PowerPlay columns of systems already in the database, where
 // the dump's PowerPlay values are newer: a quick top-up that leaves everything else alone.
@@ -44,6 +49,7 @@ import {
   powerplayTime,
   toDockMessages,
   toJumpMessage,
+  toStockMessages,
   type SpanshRecord,
 } from './convert.ts'
 
@@ -53,6 +59,7 @@ const { values: args } = parseArgs({
     limit: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
     'powerplay-only': { type: 'boolean', default: false },
+    'markets-only': { type: 'boolean', default: false },
     concurrency: { type: 'string', default: '4' },
     shard: { type: 'string', default: '0/1' },
     'report-every': { type: 'string', default: '30' },
@@ -66,6 +73,11 @@ const file = args.file
 const limit = args.limit ? Number(args.limit) : Infinity
 const dryRun = args['dry-run']
 const powerplayOnly = args['powerplay-only']
+const marketsOnly = args['markets-only']
+if (powerplayOnly && marketsOnly) {
+  console.error('--powerplay-only and --markets-only cannot be used together')
+  process.exit(2)
+}
 const concurrency = Math.max(1, Number(args.concurrency))
 const [shard = Number.NaN, shards = Number.NaN] = args.shard.split('/').map(Number)
 if (!(shards >= 1 && shard >= 0 && shard < shards)) {
@@ -82,6 +94,9 @@ const counts = {
   badLines: 0,
   powerplayUpdated: 0,
   powerplayNewerInDbOrUnknown: 0,
+  marketsSent: 0,
+  outfittingSent: 0,
+  shipyardsSent: 0,
 }
 const skippedSystems: Record<string, number> = {}
 const skippedStations: Record<string, number> = {}
@@ -96,6 +111,8 @@ interface Listener {
   journal: JournalModule.Journal
   data: ListenerData
   powerplayOf: typeof SystemsModule.powerplayOf
+  /** commodity symbols by lower-case name */
+  commodityNames: Map<string, string>
   closeDb: () => Promise<void>
 }
 
@@ -111,6 +128,15 @@ function report(listener: Listener | null, started: number, final = false): void
   if (listener) {
     console.log('  listener rejections:', JSON.stringify(listener.journalModule.rejections))
     console.log('  listener errors:', listener.journalModule.failures.count)
+    const { marketStatus, outfittingStatus } = listener.journalModule
+    console.log(
+      '  stored:',
+      JSON.stringify({
+        markets: marketStatus.stored,
+        outfitting: outfittingStatus.outfittingStored,
+        shipyards: outfittingStatus.shipyardsStored,
+      }),
+    )
   }
   const top = Object.entries(unknown).sort((a, b) => b[1] - a[1])
   if (top.length) console.log('  unmapped values:', JSON.stringify(Object.fromEntries(top.slice(0, final ? 100 : 10))))
@@ -122,8 +148,10 @@ async function loadListener(): Promise<Listener> {
   const journalModule = await import('../journal/index.ts')
   const { listenerData } = await import('../data/listener.ts')
   const { powerplayOf } = await import('../journal/systems.ts')
+  const { marketData } = await import('../data/markets.ts')
   return {
     powerplayOf,
+    commodityNames: await marketData.commoditySymbolsByName(),
     journalModule,
     journal: new journalModule.Journal({ source: 'Spansh', trustedSource: true }),
     data: listenerData,
@@ -144,41 +172,59 @@ async function importPowerplay(listener: Listener | null, record: SpanshRecord):
   else counts.powerplayNewerInDbOrUnknown++
 }
 
-/** Import one system record: the system first, then its stations. */
+/** Import one system record: the system first, then its stations, then their markets. */
 async function importRecord(listener: Listener | null, record: SpanshRecord): Promise<void> {
   if (powerplayOnly) {
     await importPowerplay(listener, record)
     return
   }
-  const jump = toJumpMessage(record, unknown)
-  if ('skip' in jump) {
-    add(skippedSystems, jump.skip)
-  } else if (listener) {
-    // Newer data wins: leave systems the database has a newer copy of alone
-    const updatedAt = await listener.data.systemUpdatedAt(String(record.id64))
-    if (updatedAt && updatedAt >= new Date(jump.message.timestamp)) {
-      counts.systemsNewerInDb++
-    } else {
-      await listener.journal.trackSystem(jump.message, jump.header)
-      counts.systemsImported++
+  if (!marketsOnly) {
+    const jump = toJumpMessage(record, unknown)
+    if ('skip' in jump) {
+      add(skippedSystems, jump.skip)
+    } else if (listener) {
+      // Newer data wins: leave systems the database has a newer copy of alone
+      const updatedAt = await listener.data.systemUpdatedAt(String(record.id64))
+      if (updatedAt && updatedAt >= new Date(jump.message.timestamp)) {
+        counts.systemsNewerInDb++
+      } else {
+        await listener.journal.trackSystem(jump.message, jump.header)
+        counts.systemsImported++
+      }
     }
   }
 
   const { messages, skipped } = toDockMessages(record, unknown)
-  for (const [reason, n] of Object.entries(skipped)) add(skippedStations, reason, n)
-  if (!listener) {
-    counts.stationsImported += messages.length
-    return
-  }
-  for (const dock of messages) {
-    const updatedAt = await listener.data.stationUpdatedAt(String(dock.message.MarketID))
-    if (updatedAt && updatedAt >= new Date(dock.message.timestamp)) {
-      counts.stationsNewerInDb++
-    } else {
-      await listener.journal.trackSystem(dock.message, dock.header)
-      counts.stationsImported++
+  if (!marketsOnly) {
+    for (const [reason, n] of Object.entries(skipped)) add(skippedStations, reason, n)
+    if (!listener) counts.stationsImported += messages.length
+    else {
+      for (const dock of messages) {
+        const updatedAt = await listener.data.stationUpdatedAt(String(dock.message.MarketID))
+        if (updatedAt && updatedAt >= new Date(dock.message.timestamp)) {
+          counts.stationsNewerInDb++
+        } else {
+          await listener.journal.trackSystem(dock.message, dock.header)
+          counts.stationsImported++
+        }
+      }
     }
   }
+
+  // Markets only of the stations imported (or, with --markets-only, those that would be)
+  const marketIds = new Set(messages.map((dock) => dock.message.MarketID))
+  // A dry run has no commodities table to name prohibited goods from, so it doesn't check them
+  const stock = toStockMessages(record, marketIds, (name) =>
+    listener ? listener.commodityNames.get(name.toLowerCase()) : name,
+  )
+  for (const [key, n] of Object.entries(stock.unknown)) add(unknown, key, n)
+  counts.marketsSent += stock.markets.length
+  counts.outfittingSent += stock.outfitting.length
+  counts.shipyardsSent += stock.shipyards.length
+  if (!listener) return
+  for (const { message, header } of stock.markets) await listener.journal.trackMarket(message, header)
+  for (const { message, header } of stock.outfitting) await listener.journal.trackOutfitting(message, header)
+  for (const { message, header } of stock.shipyards) await listener.journal.trackShipyard(message, header)
 }
 
 async function main(): Promise<void> {

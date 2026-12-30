@@ -132,6 +132,12 @@ async function commodityIds(symbols: readonly string[]): Promise<Map<string, num
   return ids
 }
 
+/** Each named commodity's symbol by its lower-case name (Spansh names prohibited goods). */
+async function commoditySymbolsByName(): Promise<Map<string, string>> {
+  const rows = await q().selectFrom('commodities').select(['symbol', 'name']).where('name', 'is not', null).execute()
+  return new Map(rows.flatMap((row) => (row.name ? [[row.name.toLowerCase(), row.symbol] as const] : [])))
+}
+
 /** Forget the cached commodity ids (tests that recreate the schema). */
 function forgetCommodities(): void {
   commodityCache.clear()
@@ -230,6 +236,7 @@ export const marketData = Object.freeze({
   inTransaction,
   marketSnapshot,
   commodityIds,
+  commoditySymbolsByName,
   forgetCommodities,
   saveMarket,
   deleteMarketsBefore,

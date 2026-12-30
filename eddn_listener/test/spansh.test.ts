@@ -23,11 +23,14 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
+import { marketMessageSchema, outfittingMessageSchema, shipyardMessageSchema } from '../src/eddn/messages.ts'
+
 import {
   parseLine,
   powerplayTime,
   toDockMessages,
   toJumpMessage,
+  toStockMessages,
   type JumpResult,
   type SpanshRecord,
   type UnknownValues,
@@ -294,6 +297,109 @@ describe('Spansh station records', () => {
       result.messages.map((m) => ('StationType' in m.message ? [m.message.StationName, m.message.StationType] : [])),
     ).toEqual([['Megaship 1', 'MegaShip']])
     expect(result.skipped).toEqual({ 'megaship not owned by a system faction': 3 })
+  })
+})
+
+describe('Spansh markets, outfitting and shipyards', () => {
+  // Schwabe Hub with a market, outfitting and shipyard as the dump has them (values from a
+  // real station of the 2026-12-22 dump); Brom's Pride with a market not yet dated
+  const withStock: SpanshRecord = {
+    ...record,
+    stations: (record.stations ?? []).map((s) => {
+      if (s.name === 'Schwabe Hub') {
+        return {
+          ...s,
+          market: {
+            updateTime: '2026-12-20T23:42:33Z',
+            commodities: [
+              {
+                name: 'Advanced Medicines',
+                symbol: 'AdvancedMedicines',
+                demand: 51811,
+                supply: 0,
+                buyPrice: 0,
+                sellPrice: 1910,
+              },
+              { name: 'Gold', symbol: 'Gold', demand: 0, supply: 1200, buyPrice: 46012, sellPrice: 45800 },
+            ],
+            prohibitedCommodities: ['Narcotics', 'Battle Weapons', 'Unobtainium'],
+          },
+          outfitting: {
+            updateTime: '2026-12-21T01:11:31Z',
+            modules: [{ symbol: 'Asp_Scout_Armour_Grade1' }, { symbol: 'Int_Hyperdrive_Size5_Class5' }],
+          },
+          shipyard: { updateTime: '2026-12-20T23:42:33Z', ships: [{ symbol: 'Anaconda' }, { symbol: 'Python_NX' }] },
+        }
+      }
+      if (s.name === "Brom's Pride") {
+        return { ...s, market: { updateTime: null, commodities: [{ symbol: 'Gold', demand: 1 }] } }
+      }
+      return s
+    }),
+  }
+  const { messages } = toDockMessages(withStock)
+  const imported = new Set(messages.map((m) => m.message.MarketID))
+  const names: Record<string, string> = { narcotics: 'basicnarcotics', 'battle weapons': 'battleweapons' }
+  const stock = toStockMessages(withStock, imported, (name) => names[name.toLowerCase()])
+
+  it('become EDDN market, outfitting and shipyard messages the listener accepts', () => {
+    expect(stock.markets).toHaveLength(1)
+    expect(stock.outfitting).toHaveLength(1)
+    expect(stock.shipyards).toHaveLength(1)
+    for (const { message } of stock.markets) expect(marketMessageSchema.safeParse(message).success).toBe(true)
+    for (const { message } of stock.outfitting) expect(outfittingMessageSchema.safeParse(message).success).toBe(true)
+    for (const { message } of stock.shipyards) expect(shipyardMessageSchema.safeParse(message).success).toBe(true)
+    expect(stock.markets[0]?.header.softwareName).toBe('Spansh import')
+  })
+
+  it('send each commodity with no mean price or brackets, which Spansh lacks, and its stock as supply', () => {
+    const market = stock.markets[0]?.message
+    expect(market).toMatchObject({
+      systemName: record.name,
+      stationName: 'Schwabe Hub',
+      marketId: 4340936195,
+      timestamp: '2026-12-20T23:42:33Z',
+    })
+    expect(market?.commodities).toEqual([
+      {
+        name: 'AdvancedMedicines',
+        meanPrice: 0,
+        buyPrice: 0,
+        stock: 0,
+        stockBracket: '',
+        sellPrice: 1910,
+        demand: 51811,
+        demandBracket: '',
+      },
+      {
+        name: 'Gold',
+        meanPrice: 0,
+        buyPrice: 46012,
+        stock: 1200,
+        stockBracket: '',
+        sellPrice: 45800,
+        demand: 0,
+        demandBracket: '',
+      },
+    ])
+  })
+
+  it('turn prohibited names into symbols, counting the names no commodity has', () => {
+    expect(stock.markets[0]?.message.prohibited).toEqual(['basicnarcotics', 'battleweapons'])
+    expect(stock.unknown).toEqual({ 'prohibited: Unobtainium': 1 })
+  })
+
+  it('list modules and ships by symbol, each with its own time', () => {
+    expect(stock.outfitting[0]?.message).toMatchObject({
+      timestamp: '2026-12-21T01:11:31Z',
+      modules: ['Asp_Scout_Armour_Grade1', 'Int_Hyperdrive_Size5_Class5'],
+    })
+    expect(stock.shipyards[0]?.message.ships).toEqual(['Anaconda', 'Python_NX'])
+  })
+
+  it('leave out stations not imported and markets with no time', () => {
+    expect(toStockMessages(withStock, new Set(), () => undefined).markets).toEqual([])
+    expect(stock.markets.map((m) => m.message.stationName)).not.toContain("Brom's Pride")
   })
 })
 
