@@ -119,6 +119,7 @@ import {
   blackMarketQuery,
   blackMarketSort,
   formatCredits,
+  formatLightSeconds,
   formatLightYears,
   illegalList,
   type MarketView,
@@ -189,11 +190,6 @@ const status = computed(() => {
   const which = illegal.value ? `, and reported ${illegal.value} as illegal,` : ''
   return `${formatCount(total.value)} ${count}${near}${which} matching the filters: ${String(first)} to ${String(last)}, ${SORT_LABELS[sort.value].toLowerCase()} first.`
 })
-
-// 412.4 -> "412 ls"
-function formatLightSeconds(value: number): string {
-  return `${Math.round(value).toLocaleString('en-GB')} ls`
-}
 
 interface Header {
   title: string

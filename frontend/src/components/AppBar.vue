@@ -33,7 +33,7 @@
       }}</v-btn>
     </nav>
     <v-spacer />
-    <!-- Below 1280px the short name leaves room for the searches and Markets -->
+    <!-- Below 1280px the short name (and a short overdue tick) leaves room for the page links -->
     <v-btn v-if="mdAndUp" variant="text" :to="{ name: API_LINK.name }">{{ lgAndUp ? API_LINK.title : 'API' }}</v-btn>
 
     <template #append>
@@ -46,7 +46,8 @@
         :title="tickLabel"
       >
         {{ tickTime
-        }}<template v-if="ticks.overdue && smAndUp"> UTC, no tick for {{ ticks.hoursSinceTick }} hours</template>
+        }}<template v-if="ticks.overdue && lgAndUp"> UTC, no tick for {{ ticks.hoursSinceTick }} hours</template
+        ><template v-else-if="ticks.overdue && smAndUp">, {{ ticks.hoursSinceTick }} h</template>
       </v-btn>
       <v-btn icon :aria-label="themeLabel" :title="themeLabel" @click="themeStore.toggle()">
         <v-icon :icon="themeStore.name === 'light' ? mdiWeatherNight : mdiWhiteBalanceSunny" />
@@ -128,6 +129,7 @@ const SEARCH_LINKS = [
   { name: 'factions', title: 'Factions' },
   { name: 'stations', title: 'Stations' },
   { name: 'markets', title: 'Markets' },
+  { name: 'outfitting', title: 'Outfitting' },
 ] as const
 const API_LINK = { name: 'ebgs-api-overview', title: 'Elite BGS API' } as const
 
@@ -140,8 +142,11 @@ const loginOpen = ref(false)
 const tickTime = computed(() => (ticks.current ? formatUtcTime(ticks.current.time) : '--:--'))
 const tickLabel = computed(() =>
   ticks.current && ticks.overdue
-    ? // The visible text (the time, and on wider screens the warning) is part of the name, for speech control
-      `Last tick at ${tickTime.value} UTC, no tick for ${String(ticks.hoursSinceTick)} hours (${formatUtcDateTime(ticks.current.time)} UTC)`
+    ? // The visible text (the time, and on wider screens the warning, shortened below lg) is part of the name,
+      // for speech control
+      smAndUp.value && !lgAndUp.value
+      ? `Last tick at ${tickTime.value}, ${String(ticks.hoursSinceTick)} h without a tick (${formatUtcDateTime(ticks.current.time)} UTC)`
+      : `Last tick at ${tickTime.value} UTC, no tick for ${String(ticks.hoursSinceTick)} hours (${formatUtcDateTime(ticks.current.time)} UTC)`
     : ticks.current
       ? `Last tick at ${tickTime.value} UTC`
       : ticks.failed

@@ -1,0 +1,32 @@
+{
+  "modules": [
+    {
+      "symbol": "int_hyperdrive_size5_class5",
+      "name": "5A Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 5,
+      "rating": "A"
+    }
+  ],
+  "groupBy": "security",
+  "maxAge": 7,
+  "stations": 356,
+  "groups": [
+    {
+      "value": "low",
+      "stations": 81,
+      "selling": 24
+    },
+    {
+      "value": "medium",
+      "stations": 116,
+      "selling": 47
+    },
+    {
+      "value": "high",
+      "stations": 159,
+      "selling": 92
+    }
+  ]
+}

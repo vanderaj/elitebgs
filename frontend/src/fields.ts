@@ -225,7 +225,7 @@ export const FIELDS = {
   quantity: field('Quantity', 'Tonnes the station will buy, or has for sale.', { guide: 'markets' }),
   ownerStates: field(
     'Owner states',
-    'The station owner’s active states when the market was seen. Boom and Expansion usually raise prices.',
+    'The station owner’s active states when the station was reported. Boom and Expansion usually raise market prices.',
     { guide: 'states' },
   ),
   origin: field('Origin', 'Colonised: built by commanders through colonisation. Original: every other station.', {
@@ -236,6 +236,23 @@ export const FIELDS = {
     'Reported',
     'When a commander last sent this market to EDDN. Markets nobody reports for 30 days are removed.',
     { guide: 'markets' },
+  ),
+  stockGroup: field('Group', 'The stations that share this value of what the comparison is grouped by.', {
+    guide: 'outfitting',
+  }),
+  stationsReported: field(
+    'Stations',
+    'Stations that match the filters and reported their outfitting (or shipyard) in the period, whether they sell what you chose or not.',
+    { guide: 'outfitting' },
+  ),
+  selling: field('Selling', 'Of those, the stations that sell everything you chose.', { guide: 'outfitting' }),
+  sellingShare: field('Share', 'The part of the group’s stations that sell everything you chose.', {
+    guide: 'outfitting',
+  }),
+  stockReported: field(
+    'Reported',
+    'When a commander last sent this station’s outfitting or shipyard to EDDN. Reports nobody renews for 30 days are removed.',
+    { guide: 'outfitting' },
   ),
   illegalHere: field(
     'Illegal here',

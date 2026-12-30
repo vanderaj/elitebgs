@@ -37,7 +37,7 @@ export class MarketQueryError extends Error {
   }
 }
 
-function refused(what: string, status: number, error: unknown): Error {
+export function refused(what: string, status: number, error: unknown): Error {
   const message = (error as { message?: unknown } | undefined)?.message
   if (status === 400 && typeof message === 'string') return new MarketQueryError(message)
   return new Error(`${what}: ${String(status)}`)

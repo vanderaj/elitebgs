@@ -1,0 +1,51 @@
+[
+  {
+    "symbol": "hpt_pulselaser_fixed_small",
+    "name": "1F Pulse Laser (Fixed)",
+    "group": "Pulse Laser",
+    "category": "hardpoint",
+    "mount": "Fixed",
+    "size": 1,
+    "rating": "F"
+  },
+  {
+    "symbol": "int_fuelscoop_size5_class5",
+    "name": "5A Fuel Scoop",
+    "group": "Fuel Scoop",
+    "category": "internal",
+    "size": 5,
+    "rating": "A"
+  },
+  {
+    "symbol": "int_hyperdrive_size4_class5",
+    "name": "4A Frame Shift Drive",
+    "group": "Frame Shift Drive",
+    "category": "standard",
+    "size": 4,
+    "rating": "A"
+  },
+  {
+    "symbol": "int_hyperdrive_size4_class4",
+    "name": "4B Frame Shift Drive",
+    "group": "Frame Shift Drive",
+    "category": "standard",
+    "size": 4,
+    "rating": "B"
+  },
+  {
+    "symbol": "int_hyperdrive_size5_class5",
+    "name": "5A Frame Shift Drive",
+    "group": "Frame Shift Drive",
+    "category": "standard",
+    "size": 5,
+    "rating": "A"
+  },
+  {
+    "symbol": "int_hyperdrive_size5_class4",
+    "name": "5B Frame Shift Drive",
+    "group": "Frame Shift Drive",
+    "category": "standard",
+    "size": 5,
+    "rating": "B"
+  }
+]

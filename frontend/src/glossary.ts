@@ -92,6 +92,11 @@ export const GLOSSARY = {
     'Each station’s commodity market as a commander last saw it: what it pays for each good it buys, what it asks for each good it sells, and how much it wants or has. Elite BGS keeps only the latest market of each station, and drops one nobody has reported for 30 days. Fleet carriers and construction sites are left out.',
     'Prices follow the background simulation. A station whose owner is in Boom or Expansion usually pays more, and lower security often pays more too. Population, station size and the strength of the station’s economy decide how much it trades: stations built by colonisation report their economies’ combined strength, and the strongest trade the most. With each market Elite BGS keeps the owner’s states and the system’s security, government and population at the time, so the Markets page can compare them.',
   ),
+  outfitting: term(
+    'Outfitting and shipyards',
+    'Each station’s outfitting (the modules it sells) and shipyard (the ships it sells) as a commander last saw them. Elite BGS keeps only the latest of each, and drops one nobody has reported for 30 days. Tools report them when a commander opens the outfitting or shipyard screen, so a station that nobody has opened lately is missing even if it sells what you want.',
+    'Stock depends on the station: its type and size, its economy, the system’s security and the owner’s states all play a part, and the Outfitting page compares them. Modules sold only for merc coins (pre-engineered gear) are left out when the report says so.',
+  ),
   'black-markets': term(
     'Black markets',
     'Many stations have a black market, which buys what the station’s own market won’t: stolen cargo of any kind, and goods that are illegal in that station’s jurisdiction, such as slaves or battle weapons where they are banned. What is illegal depends on the station, so a good legal in one system can be contraband in the next.',

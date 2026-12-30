@@ -30,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import { BoxplotChart, CustomChart, LineChart } from 'echarts/charts'
+import { BarChart, BoxplotChart, CustomChart, LineChart } from 'echarts/charts'
 import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components'
 import { use } from 'echarts/core'
 import { SVGRenderer } from 'echarts/renderers'
@@ -39,7 +39,7 @@ import VChart from 'vue-echarts'
 
 const { option, height, label } = defineProps<{ option: object; height: number; label: string }>()
 
-use([SVGRenderer, LineChart, CustomChart, BoxplotChart, GridComponent, LegendComponent, TooltipComponent])
+use([SVGRenderer, LineChart, CustomChart, BoxplotChart, BarChart, GridComponent, LegendComponent, TooltipComponent])
 
 // The shared builders return plain objects; aria is off because the label and the data table
 // describe the chart (ECharts' own description would replace the label)

@@ -1,0 +1,277 @@
+{
+  "ships": [
+    {
+      "symbol": "python",
+      "name": "Python"
+    }
+  ],
+  "docs": [
+    {
+      "market_id": "4383739907",
+      "station": {
+        "_id": "6b272db19118d6590e534f3c",
+        "name": "Big Mackellar Hub",
+        "type": "dodec",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 186.706608
+      },
+      "updated_at": "2026-12-30T04:56:36.000Z",
+      "owner_active_states": [
+        {
+          "state": "expansion"
+        }
+      ],
+      "security_level": "high",
+      "origin": "colonised",
+      "system": {
+        "_id": "6b272db09118d6590e534eba",
+        "name": "Soul Sector EL-Y d43"
+      },
+      "owner": {
+        "_id": "6b2704dc864ee4e985ee483f",
+        "name": "Equestrian Naval Fleet"
+      },
+      "government": "$government_feudal;",
+      "population": 616467797
+    },
+    {
+      "market_id": "4406125571",
+      "station": {
+        "_id": "6b270737864ee4e985ee50e4",
+        "name": "Angelic Reach",
+        "type": "bernal",
+        "economy": "$economy_extraction;",
+        "distance_from_star": 292.649658
+      },
+      "updated_at": "2026-12-30T04:56:10.000Z",
+      "owner_active_states": [],
+      "security_level": "high",
+      "origin": "colonised",
+      "system": {
+        "_id": "6b27060d864ee4e985ee4d65",
+        "name": "Wregoe DC-V b57-1"
+      },
+      "owner": {
+        "_id": "6b2701f7864ee4e985ee35a2",
+        "name": "Aisling's Angels"
+      },
+      "government": "$government_cooperative;",
+      "population": 16238157
+    },
+    {
+      "market_id": "4390976771",
+      "station": {
+        "_id": "6b2738549118d6590e57cca6",
+        "name": "Portus Industriae",
+        "type": "coriolis",
+        "economy": "$economy_industrial;",
+        "distance_from_star": 638.892555
+      },
+      "updated_at": "2026-12-30T04:55:46.000Z",
+      "owner_active_states": [],
+      "security_level": "high",
+      "origin": "colonised",
+      "system": {
+        "_id": "6b2738549118d6590e57cc70",
+        "name": "Swoilz OJ-X d2-103"
+      },
+      "owner": {
+        "_id": "6b2727d49118d6590e5011f3",
+        "name": "Void Resurrection"
+      },
+      "government": "$government_democracy;",
+      "population": 6859313456
+    },
+    {
+      "market_id": "3230845184",
+      "station": {
+        "_id": "6b2723749118d6590e4efd1a",
+        "name": "Margulis Station",
+        "type": "coriolis",
+        "economy": "$economy_hightech;",
+        "distance_from_star": 2273.547915
+      },
+      "updated_at": "2026-12-30T04:55:21.000Z",
+      "owner_active_states": [],
+      "security_level": "medium",
+      "origin": "original",
+      "system": {
+        "_id": "6b2723749118d6590e4efcfd",
+        "name": "LTT 5013"
+      },
+      "owner": {
+        "_id": "6b2702cf864ee4e985ee39ab",
+        "name": "Community of the Vault"
+      },
+      "government": "$government_cooperative;",
+      "population": 3815191
+    },
+    {
+      "market_id": "4244040963",
+      "station": {
+        "_id": "6b272b799118d6590e51ec90",
+        "name": "Sears Horizons",
+        "type": "ocellus",
+        "economy": "$economy_industrial;",
+        "distance_from_star": 8.019697
+      },
+      "updated_at": "2026-12-30T04:55:20.000Z",
+      "owner_active_states": [],
+      "security_level": "low",
+      "origin": "colonised",
+      "system": {
+        "_id": "6b272b799118d6590e51ec59",
+        "name": "HIP 63694"
+      },
+      "owner": {
+        "_id": "6b2721269118d6590e4de8cf",
+        "name": "Mob of HIP 63079"
+      },
+      "government": "$government_anarchy;",
+      "population": 119918147
+    },
+    {
+      "market_id": "3224133120",
+      "station": {
+        "_id": "6b272b789118d6590e51eb35",
+        "name": "Zhen Dock",
+        "type": "coriolis",
+        "economy": "$economy_hightech;",
+        "distance_from_star": 1917.579266
+      },
+      "updated_at": "2026-12-30T04:54:53.000Z",
+      "owner_active_states": [
+        {
+          "state": "boom"
+        },
+        {
+          "state": "infrastructurefailure"
+        },
+        {
+          "state": "expansion"
+        }
+      ],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b272b779118d6590e51eae1",
+        "name": "Xihe"
+      },
+      "owner": {
+        "_id": "6b270214864ee4e985ee3651",
+        "name": "Diamond Frogs"
+      },
+      "government": "$government_anarchy;",
+      "population": 6834591
+    },
+    {
+      "market_id": "3222003968",
+      "station": {
+        "_id": "6b2726fd9118d6590e4fe4b8",
+        "name": "Williams Dock",
+        "type": "orbis",
+        "economy": "$economy_industrial;",
+        "distance_from_star": 446.769061
+      },
+      "updated_at": "2026-12-30T04:54:09.000Z",
+      "owner_active_states": [
+        {
+          "state": "boom"
+        }
+      ],
+      "security_level": "low",
+      "origin": "original",
+      "system": {
+        "_id": "6b2725e49118d6590e4fb602",
+        "name": "HIP 14211"
+      },
+      "owner": {
+        "_id": "6b270203864ee4e985ee35f4",
+        "name": "Ukrainian Pilots Federation"
+      },
+      "government": "$government_corporate;",
+      "population": 3922114
+    },
+    {
+      "market_id": "4351070979",
+      "station": {
+        "_id": "6b2739ec9118d6590e585c05",
+        "name": "Rawlins Creations",
+        "type": "crateroutpost",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 300.017065
+      },
+      "updated_at": "2026-12-30T04:53:59.000Z",
+      "owner_active_states": [],
+      "security_level": "medium",
+      "origin": "colonised",
+      "system": {
+        "_id": "6b2739ec9118d6590e585be1",
+        "name": "Col 285 Sector IW-U c3-16"
+      },
+      "owner": {
+        "_id": "6b27027f864ee4e985ee38f2",
+        "name": "Flat Galaxy Society"
+      },
+      "government": "$government_democracy;",
+      "population": 101872255
+    },
+    {
+      "market_id": "4317341955",
+      "station": {
+        "_id": "6b270d24864ee4e985ee7299",
+        "name": "Kruppe's Rest",
+        "type": "orbis",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 151.734897
+      },
+      "updated_at": "2026-12-30T04:53:51.000Z",
+      "owner_active_states": [],
+      "security_level": "medium",
+      "origin": "colonised",
+      "system": {
+        "_id": "6b270c57864ee4e985ee6e98",
+        "name": "Col 285 Sector JE-S b20-2"
+      },
+      "owner": {
+        "_id": "6b270c57864ee4e985ee6e99",
+        "name": "Revolutionary Wolf 510 Republic Party"
+      },
+      "government": "$government_communism;",
+      "population": 73431633
+    },
+    {
+      "market_id": "3228006912",
+      "station": {
+        "_id": "6b2738479118d6590e57c5ea",
+        "name": "Knapp Station",
+        "type": "orbis",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 254.907112
+      },
+      "updated_at": "2026-12-30T04:53:43.000Z",
+      "owner_active_states": [],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b2729b19118d6590e509251",
+        "name": "Awonai"
+      },
+      "owner": {
+        "_id": "6b27027f864ee4e985ee38f2",
+        "name": "Flat Galaxy Society"
+      },
+      "government": "$government_democracy;",
+      "population": 7376702505
+    }
+  ],
+  "total": 162,
+  "limit": 10,
+  "page": 1,
+  "pages": 17,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": true,
+  "prevPage": null,
+  "nextPage": 2
+}
