@@ -1,0 +1,11 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: A commodity traded at station markets.
+required: [symbol, rare]
+properties:
+  symbol: { type: string, description: 'Lower-case symbol, as EDDN sends it (`agronomictreatment`).' }
+  name: { type: string, description: 'Display name. Absent for a commodity newer than EDCD''s FDevIDs list.' }
+  category: { type: string, description: 'Category, such as `Foods` or `Minerals`.' }
+  rare: { type: boolean, description: 'A rare commodity, sold at one station only.' }
+unevaluatedProperties: false

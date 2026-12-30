@@ -1,0 +1,12 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+type: object
+description: The spread of a value over markets, in whole numbers.
+required: [min, p25, median, p75, max]
+properties:
+  min: { type: integer }
+  p25: { type: integer, description: 'A quarter of the markets are at or below this.' }
+  median: { type: integer }
+  p75: { type: integer, description: 'Three quarters of the markets are at or below this.' }
+  max: { type: integer }
+unevaluatedProperties: false

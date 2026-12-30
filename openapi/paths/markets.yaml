@@ -1,0 +1,56 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: listMarkets
+  summary: Find markets for a commodity
+  description: >-
+    Stations whose latest market trades a commodity on one side and matches every filter,
+    best price first (the most a station pays, or the least it asks), 10 per page unless
+    `limit` says otherwise. Give `nearSystem` to look within `maxDistance` light years of a
+    system and to sort by distance. Each market carries its owner's states and its system's
+    security, government and population when it was seen.
+  tags: [Markets]
+  parameters:
+    - $ref: ../components/parameters/marketCommodity.yaml
+    - $ref: ../components/parameters/marketSide.yaml
+    - $ref: ../components/parameters/marketMaxAge.yaml
+    - $ref: ../components/parameters/marketEconomy.yaml
+    - $ref: ../components/parameters/marketMinStrength.yaml
+    - $ref: ../components/parameters/marketState.yaml
+    - $ref: ../components/parameters/marketGovernment.yaml
+    - $ref: ../components/parameters/marketSecurity.yaml
+    - $ref: ../components/parameters/marketStationType.yaml
+    - $ref: ../components/parameters/marketOrigin.yaml
+    - $ref: ../components/parameters/marketMinPopulation.yaml
+    - $ref: ../components/parameters/marketMaxPopulation.yaml
+    - name: nearSystem
+      in: query
+      description: Only markets within `maxDistance` of this system (name, ignoring case).
+      schema: { type: string, minLength: 1, maxLength: 100 }
+    - name: maxDistance
+      in: query
+      description: Light years from `nearSystem`, which it needs.
+      schema: { type: number, minimum: 0, maximum: 500, default: 50 }
+    - name: minQuantity
+      in: query
+      description: Only markets wanting (demand) or holding (supply) at least this many tonnes.
+      schema: { type: integer, minimum: 1, maximum: 1000000000 }
+    - name: sort
+      in: query
+      description: >-
+        `price` (best first), `distance` (nearest first; needs `nearSystem`), `quantity`
+        (largest first) or `updated` (newest first).
+      schema: { type: string, enum: [price, distance, quantity, updated], default: price }
+    - $ref: ../components/parameters/page.yaml
+    - $ref: ../components/parameters/limit.yaml
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: A page of markets.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/MarketPage.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }

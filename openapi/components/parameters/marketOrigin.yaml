@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: origin
+in: query
+description: >-
+  `colonised`: stations built by commanders through colonisation (market id from
+  4,000,000,000). `original`: the rest.
+schema: { type: string, enum: [colonised, original] }

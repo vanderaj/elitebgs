@@ -1,0 +1,11 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: government
+in: query
+description: >-
+  FDev government symbol of the system when the market was seen, such as
+  `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are
+  `$government_anarchy;`. Repeat to match any of several.
+style: form
+explode: true
+schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }

@@ -1,0 +1,12 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+allOf:
+  - $ref: ./Page.yaml
+required: [commodity, side]
+properties:
+  commodity: { $ref: ./Commodity.yaml }
+  side: { type: string, enum: [demand, supply] }
+  docs:
+    type: array
+    items: { $ref: ./MarketListing.yaml }
+unevaluatedProperties: false

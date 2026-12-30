@@ -1,0 +1,8 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: economy
+in: query
+description: FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several.
+style: form
+explode: true
+schema: { type: array, maxItems: 20, items: { type: string, maxLength: 100 } }

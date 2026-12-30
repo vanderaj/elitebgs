@@ -35,6 +35,9 @@ export type BoomAcquisitions = Schemas['BoomAcquisitions']
 export type BoomReinforcements = Schemas['BoomReinforcements']
 export type Power = Schemas['Power']
 export type Health = Schemas['Health']
+export type MarketListing = Schemas['MarketListing']
+export type MarketStats = Schemas['MarketStats']
+export type Commodity = Schemas['Commodity']
 
 // An operation's query parameters; tools may leave any of them undefined, and those are dropped
 type Query<TOperation extends keyof operations> = {
@@ -124,6 +127,21 @@ export function createApi({ baseUrl, clientIp, timeoutMs = 15_000, fetch = globa
     },
     async listBoomReinforcements(query: { power: Power }) {
       return unwrap(await client.GET('/ebgs/v6/powerplay/boom-reinforcements', { params: { query } }))
+    },
+    async listMarkets(query: Query<'listMarkets'> & { commodity: string }) {
+      return unwrap(
+        await client.GET('/ebgs/v6/markets', { params: { query: { ...defined(query), commodity: query.commodity } } }),
+      )
+    },
+    async getMarketStats(query: Query<'getMarketStats'> & { commodity: string }) {
+      return unwrap(
+        await client.GET('/ebgs/v6/markets/stats', {
+          params: { query: { ...defined(query), commodity: query.commodity } },
+        }),
+      )
+    },
+    async listCommodities() {
+      return unwrap(await client.GET('/ebgs/v6/markets/commodities'))
     },
     async getHealth() {
       return unwrap(await client.GET('/ebgs/v6/health'))

@@ -81,6 +81,11 @@ tags:
     description: Orbital assets you can't dock at, which factions also fight over.
   - name: Ticks
     description: Times of the daily background simulation update.
+  - name: Markets
+    description: >-
+      Station markets from EDDN: each station's latest prices, demand and stock, with its
+      owner's states and its system when they were seen. Markets not reported for 30 days
+      are deleted.
   - name: PowerPlay
     description: Lists for PowerPlay pledges, from systems' weekly PowerPlay values.
   - name: Status
@@ -104,6 +109,12 @@ paths:
     $ref: paths/ticks.yaml
   /ebgs/v6/expansion-targets:
     $ref: paths/expansion-targets.yaml
+  /ebgs/v6/markets:
+    $ref: paths/markets.yaml
+  /ebgs/v6/markets/stats:
+    $ref: paths/markets-stats.yaml
+  /ebgs/v6/markets/commodities:
+    $ref: paths/markets-commodities.yaml
   /ebgs/v6/powerplay/boom-acquisitions:
     $ref: paths/powerplay-boom-acquisitions.yaml
   /ebgs/v6/powerplay/boom-reinforcements:

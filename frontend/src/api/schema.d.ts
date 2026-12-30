@@ -124,6 +124,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ebgs/v6/markets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find markets for a commodity
+         * @description Stations whose latest market trades a commodity on one side and matches every filter, best price first (the most a station pays, or the least it asks), 10 per page unless `limit` says otherwise. Give `nearSystem` to look within `maxDistance` light years of a system and to sort by distance. Each market carries its owner's states and its system's security, government and population when it was seen.
+         */
+        get: operations["listMarkets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/markets/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Market statistics for a commodity
+         * @description How much stations pay for a commodity (`side=demand`) or ask for it (`side=supply`), and how much they want or have, over the markets that match every filter: the number of markets, how many trade it, and the quartiles of price and quantity, in groups (`groupBy`). Each station's latest market is kept, with its owner's states and its system's security, government and population when it was seen, so states compare with the prices they set. Markets come from EDDN and are deleted after 30 days without a report. In the background simulation, owner states such as Boom and Expansion and the system's security usually move prices; population and the station's size and economy strength move quantities.
+         */
+        get: operations["getMarketStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ebgs/v6/markets/commodities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List commodities
+         * @description Every commodity the markets know, by category then name: the names and symbols the other market endpoints accept. Names come from EDCD's FDevIDs; a commodity newer than that list has its symbol only.
+         */
+        get: operations["listCommodities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/ebgs/v6/powerplay/boom-acquisitions": {
         parameters: {
             query?: never;
@@ -843,6 +903,99 @@ export interface components {
             /** @description Every target within the extended range, nearest first. */
             targets: components["schemas"]["ExpansionTarget"][];
         };
+        /** @description A commodity traded at station markets. */
+        Commodity: {
+            /** @description Lower-case symbol, as EDDN sends it (`agronomictreatment`). */
+            symbol: string;
+            /** @description Display name. Absent for a commodity newer than EDCD's FDevIDs list. */
+            name?: string;
+            /** @description Category, such as `Foods` or `Minerals`. */
+            category?: string;
+            /** @description A rare commodity, sold at one station only. */
+            rare: boolean;
+        };
+        /** @description A station's market for one commodity, as last reported, with the station's situation when it was seen. */
+        MarketListing: {
+            /** @description The game's market id. */
+            market_id: string;
+            station: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+                type?: string;
+                /** @description FDev symbol of its main economy. */
+                economy?: string;
+            };
+            system?: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description Light years from `nearSystem`, when given. */
+            distance?: number;
+            /** @description Credits a tonne: what the station pays (demand) or asks (supply). */
+            price: number;
+            /** @description Tonnes the station will buy (demand) or has (supply). */
+            quantity: number;
+            /** @description The game's demand or supply level, 0 to 3. */
+            bracket?: number;
+            /** @description From the market: `producer`, `consumer`, `rare`, `powerplay`. */
+            status_flags?: string[];
+            updated_at: components["schemas"]["DateTime"];
+            /** @description The faction that owned the station when the market was seen. */
+            owner?: {
+                _id: components["schemas"]["ObjectId"];
+                name: string;
+            };
+            /** @description The owner's active states then. */
+            owner_active_states: components["schemas"]["ActiveState"][];
+            /** @enum {string} */
+            security_level: "high" | "medium" | "low" | "none";
+            /** @description FDev government symbol of the system then. */
+            government?: string;
+            /** @description The system's population then. */
+            population?: number;
+            /** @enum {string} */
+            origin: "colonised" | "original";
+        };
+        MarketPage: {
+            commodity: components["schemas"]["Commodity"];
+            /** @enum {string} */
+            side: "demand" | "supply";
+            docs?: components["schemas"]["MarketListing"][];
+        } & components["schemas"]["Page"];
+        /** @description The spread of a value over markets, in whole numbers. */
+        Quartiles: {
+            min: number;
+            /** @description A quarter of the markets are at or below this. */
+            p25: number;
+            median: number;
+            /** @description Three quarters of the markets are at or below this. */
+            p75: number;
+            max: number;
+        };
+        /** @description One commodity's prices and quantities over the markets that match the filters, in groups. Prices are in credits a tonne; quantities in tonnes (demand or stock). */
+        MarketStats: {
+            commodity: components["schemas"]["Commodity"];
+            /** @enum {string} */
+            side: "demand" | "supply";
+            /** @enum {string} */
+            groupBy: "none" | "security" | "government" | "economy" | "state" | "stationType" | "origin";
+            /** @description Days a market may be old. */
+            maxAge: number;
+            /** @description Markets matching the filters, trading the commodity or not. */
+            markets: number;
+            /** @description One entry per value of `groupBy` (`all` for `none`), in order of value. By `state`, a market is in the group of each of its owner's active states, or `none`. */
+            groups: {
+                value: string;
+                /** @description Markets in the group. */
+                markets: number;
+                /** @description Those that trade the commodity on this side. */
+                trading: number;
+                /** @description Absent when none trade it. */
+                price?: components["schemas"]["Quartiles"];
+                /** @description Absent when none trade it. */
+                quantity?: components["schemas"]["Quartiles"];
+            }[];
+        };
         Health: {
             checkedAt: components["schemas"]["DateTime"];
             /**
@@ -958,6 +1111,30 @@ export interface components {
         page: number;
         /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
         limit: 10 | 25 | 50;
+        /** @description The commodity: its name or symbol, ignoring case and spaces (`Agronomic Treatment` or `agronomictreatment`). `GET /markets/commodities` lists them. */
+        marketCommodity: string;
+        /** @description `demand`: stations buying the commodity (demand above 1), at the price they pay. `supply`: stations selling it (stock above 0), at the price they ask. */
+        marketSide: "demand" | "supply";
+        /** @description Only markets seen in the last `maxAge` days. Markets not seen for 30 days are deleted, so 30 is the most. */
+        marketMaxAge: number;
+        /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
+        marketEconomy: string[];
+        /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
+        marketMinStrength: number;
+        /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the market was seen; `none` for an owner with no active state. Repeat to match any of several. */
+        marketState: string[];
+        /** @description FDev government symbol of the system when the market was seen, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+        marketGovernment: string[];
+        /** @description The system's security level when the market was seen. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+        marketSecurity: ("high" | "medium" | "low" | "none")[];
+        /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
+        marketStationType: string[];
+        /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
+        marketOrigin: "colonised" | "original";
+        /** @description The system's population when the market was seen is at least this. */
+        marketMinPopulation: number;
+        /** @description The system's population when the market was seen is at most this. */
+        marketMaxPopulation: number;
         /** @description Colours for a light or a dark background, as on the website. */
         chartTheme: "light" | "dark";
         /** @description Image format. `png` is 2400 pixels wide (twice the drawing size, for sharp text). `svg` is the vector drawing itself: smaller, and scales to any size. */
@@ -1305,6 +1482,141 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listMarkets: {
+        parameters: {
+            query: {
+                /** @description The commodity: its name or symbol, ignoring case and spaces (`Agronomic Treatment` or `agronomictreatment`). `GET /markets/commodities` lists them. */
+                commodity: components["parameters"]["marketCommodity"];
+                /** @description `demand`: stations buying the commodity (demand above 1), at the price they pay. `supply`: stations selling it (stock above 0), at the price they ask. */
+                side?: components["parameters"]["marketSide"];
+                /** @description Only markets seen in the last `maxAge` days. Markets not seen for 30 days are deleted, so 30 is the most. */
+                maxAge?: components["parameters"]["marketMaxAge"];
+                /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
+                economy?: components["parameters"]["marketEconomy"];
+                /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
+                minStrength?: components["parameters"]["marketMinStrength"];
+                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the market was seen; `none` for an owner with no active state. Repeat to match any of several. */
+                state?: components["parameters"]["marketState"];
+                /** @description FDev government symbol of the system when the market was seen, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+                government?: components["parameters"]["marketGovernment"];
+                /** @description The system's security level when the market was seen. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+                security?: components["parameters"]["marketSecurity"];
+                /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
+                stationType?: components["parameters"]["marketStationType"];
+                /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
+                origin?: components["parameters"]["marketOrigin"];
+                /** @description The system's population when the market was seen is at least this. */
+                minPopulation?: components["parameters"]["marketMinPopulation"];
+                /** @description The system's population when the market was seen is at most this. */
+                maxPopulation?: components["parameters"]["marketMaxPopulation"];
+                /** @description Only markets within `maxDistance` of this system (name, ignoring case). */
+                nearSystem?: string;
+                /** @description Light years from `nearSystem`, which it needs. */
+                maxDistance?: number;
+                /** @description Only markets wanting (demand) or holding (supply) at least this many tonnes. */
+                minQuantity?: number;
+                /** @description `price` (best first), `distance` (nearest first; needs `nearSystem`), `quantity` (largest first) or `updated` (newest first). */
+                sort?: "price" | "distance" | "quantity" | "updated";
+                /** @description Page number, from 1. Each page holds 10 results, or as many as `limit` says. */
+                page?: components["parameters"]["page"];
+                /** @description Results per page: 10, 25 or 50. Above 10 can't be combined with history (`timeMin`, `timeMax`, `count`) or with `systemDetails` or `factionDetails`. */
+                limit?: components["parameters"]["limit"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of markets. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getMarketStats: {
+        parameters: {
+            query: {
+                /** @description The commodity: its name or symbol, ignoring case and spaces (`Agronomic Treatment` or `agronomictreatment`). `GET /markets/commodities` lists them. */
+                commodity: components["parameters"]["marketCommodity"];
+                /** @description `demand`: stations buying the commodity (demand above 1), at the price they pay. `supply`: stations selling it (stock above 0), at the price they ask. */
+                side?: components["parameters"]["marketSide"];
+                /** @description What to compare: the system's `security` level or `government`, the station's main `economy` or `stationType`, the owner's `state`, or the station's `origin` (colonised or original). `none` gives one group, `all`. */
+                groupBy?: "none" | "security" | "government" | "economy" | "state" | "stationType" | "origin";
+                /** @description Only markets seen in the last `maxAge` days. Markets not seen for 30 days are deleted, so 30 is the most. */
+                maxAge?: components["parameters"]["marketMaxAge"];
+                /** @description FDev economy symbol of the station's main economy, such as `$economy_agri;`. Repeat to match any of several. */
+                economy?: components["parameters"]["marketEconomy"];
+                /** @description With exactly one `economy`: that economy's strength in the station's economy mix is at least this. Original stations report 1 for their main economy; stations built by colonisation report their summed strengths, often 2 or more, and trade more the stronger their economy is. */
+                minStrength?: components["parameters"]["marketMinStrength"];
+                /** @description An active state of the station's owner, in lower case (`boom`, `expansion`), when the market was seen; `none` for an owner with no active state. Repeat to match any of several. */
+                state?: components["parameters"]["marketState"];
+                /** @description FDev government symbol of the system when the market was seen, such as `$government_democracy;`. Criminal systems (Anarchy before Law & Disorder) are `$government_anarchy;`. Repeat to match any of several. */
+                government?: components["parameters"]["marketGovernment"];
+                /** @description The system's security level when the market was seen. Criminal systems report a level too and are counted with it; `none` is a system that reports none. Repeat to match any of several. */
+                security?: components["parameters"]["marketSecurity"];
+                /** @description Station type in lower case, such as `coriolis` or `crateroutpost`. Repeat to match any of several. */
+                stationType?: components["parameters"]["marketStationType"];
+                /** @description `colonised`: stations built by commanders through colonisation (market id from 4,000,000,000). `original`: the rest. */
+                origin?: components["parameters"]["marketOrigin"];
+                /** @description The system's population when the market was seen is at least this. */
+                minPopulation?: components["parameters"]["marketMinPopulation"];
+                /** @description The system's population when the market was seen is at most this. */
+                maxPopulation?: components["parameters"]["marketMaxPopulation"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The statistics. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketStats"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listCommodities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The commodities. */
+            200: {
+                headers: {
+                    "API-Version": components["headers"]["API-Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Commodity"][];
+                };
+            };
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
         };

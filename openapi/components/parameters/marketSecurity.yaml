@@ -1,0 +1,10 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: security
+in: query
+description: >-
+  The system's security level when the market was seen. Criminal systems report a level
+  too and are counted with it; `none` is a system that reports none. Repeat to match any of several.
+style: form
+explode: true
+schema: { type: array, maxItems: 4, items: { type: string, enum: [high, medium, low, none] } }

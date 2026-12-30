@@ -101,6 +101,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 - `/factions`, `/systems` and chart images take `carryForward=true`, which starts a time window's history with the last entry recorded before it, so lines and tables begin at the window's start. API 6.1.0 ([#90](https://github.com/vanderaj/elitebgs/pull/90)).
 - `/factions`, `/systems`, `/stations` and `/installations` take `limit` (10, 25 or 50 results a page; above 10 not together with history or details), and `/stations` takes `sort` (name, type, owner or distance) and `order` ([#93](https://github.com/vanderaj/elitebgs/pull/93)).
 - `/health` says whether each service is up and when the last EDDN message and tick arrived, without the admin page's details; installations carry `controlling_minor_faction_source` (`conflict` or `commander`). The spec now lists exactly the routes the server serves, checked by a test, and documents the `500` of the in-game name lists ([#94](https://github.com/vanderaj/elitebgs/pull/94)).
+- `/markets/stats`, `/markets` and `/markets/commodities` compare a commodity's prices and quantities across groups of stations (by security, government, economy, owner state, station type or colonised against original), list the best stations to sell or buy it, optionally near a system, and list the commodities. Both filter by any of those, plus population and how recently the market was seen ([#96](https://github.com/vanderaj/elitebgs/pull/96)).
 
 ### Website (frontend)
 
@@ -215,6 +216,7 @@ See [`openapi/CHANGELOG.md`](openapi/CHANGELOG.md) for the full list.
 
 - New service: a Model Context Protocol server (MCP 2026-07-28, with 2025 clients served too) at `/mcp` over Streamable HTTP, and over stdio for local use. Its eleven read-only tools search and summarise factions, systems, stations, installations, ticks, expansion targets and PowerPlay Boom systems, with history windows that start from the last value before the period. They accept and show the game's display names ("Boom", "Democracy"), trim long lists and say what they left out, and tell the model that names in results are data. It reads only the public API, passing each client's IP on so the API's per-IP limit applies to it, and adds its own per-IP limit, a cap on requests at once, small request bodies and Host and Origin checks. A test fails when an API operation has neither a tool nor a stated reason ([#91](https://github.com/vanderaj/elitebgs/pull/91)).
 - A twelfth tool, `get_service_health`, says whether the services are up and when data last arrived, and installations say whether a conflict or a commander reported their owner ([#94](https://github.com/vanderaj/elitebgs/pull/94)).
+- Three market tools: `get_market_stats` compares a commodity's prices across groups of stations, `find_markets` finds where to sell or buy it, near a system if asked, and `list_commodities` lists the commodities ([#96](https://github.com/vanderaj/elitebgs/pull/96)).
 
 ### Deployment
 

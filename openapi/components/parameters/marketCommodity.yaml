@@ -1,0 +1,9 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+name: commodity
+in: query
+required: true
+description: >-
+  The commodity: its name or symbol, ignoring case and spaces (`Agronomic Treatment`
+  or `agronomictreatment`). `GET /markets/commodities` lists them.
+schema: { type: string, minLength: 1, maxLength: 100 }

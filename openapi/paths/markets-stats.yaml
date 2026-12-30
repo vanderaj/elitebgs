@@ -1,0 +1,47 @@
+# Copyright 2026 Elite BGS contributors and Sayak Mukhopadhyay
+# SPDX-License-Identifier: Apache-2.0
+get:
+  operationId: getMarketStats
+  summary: Market statistics for a commodity
+  description: >-
+    How much stations pay for a commodity (`side=demand`) or ask for it (`side=supply`), and
+    how much they want or have, over the markets that match every filter: the number of
+    markets, how many trade it, and the quartiles of price and quantity, in groups
+    (`groupBy`). Each station's latest market is kept, with its owner's states and its
+    system's security, government and population when it was seen, so states compare
+    with the prices they set. Markets come from EDDN and are deleted after 30 days
+    without a report. In the background simulation, owner states such as Boom and
+    Expansion and the system's security usually move prices; population and the
+    station's size and economy strength move quantities.
+  tags: [Markets]
+  parameters:
+    - $ref: ../components/parameters/marketCommodity.yaml
+    - $ref: ../components/parameters/marketSide.yaml
+    - name: groupBy
+      in: query
+      description: >-
+        What to compare: the system's `security` level or `government`, the station's main
+        `economy` or `stationType`, the owner's `state`, or the station's `origin`
+        (colonised or original). `none` gives one group, `all`.
+      schema: { type: string, enum: [none, security, government, economy, state, stationType, origin], default: none }
+    - $ref: ../components/parameters/marketMaxAge.yaml
+    - $ref: ../components/parameters/marketEconomy.yaml
+    - $ref: ../components/parameters/marketMinStrength.yaml
+    - $ref: ../components/parameters/marketState.yaml
+    - $ref: ../components/parameters/marketGovernment.yaml
+    - $ref: ../components/parameters/marketSecurity.yaml
+    - $ref: ../components/parameters/marketStationType.yaml
+    - $ref: ../components/parameters/marketOrigin.yaml
+    - $ref: ../components/parameters/marketMinPopulation.yaml
+    - $ref: ../components/parameters/marketMaxPopulation.yaml
+  responses:
+    "200":
+      headers:
+        API-Version: { $ref: ../components/headers/API-Version.yaml }
+      description: The statistics.
+      content:
+        application/json:
+          schema: { $ref: ../components/schemas/MarketStats.yaml }
+    "400": { $ref: ../components/responses/BadRequest.yaml }
+    "429": { $ref: ../components/responses/TooManyRequests.yaml }
+    "500": { $ref: ../components/responses/ServerError.yaml }
