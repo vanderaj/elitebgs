@@ -354,3 +354,59 @@ describe('GET /markets/black-markets', () => {
     await get('/markets/black-markets?illegal=unobtainium', 'listBlackMarkets', 400)
   })
 })
+
+describe('GET /markets/station', () => {
+  it('gives a station’s market by category then name, with what is illegal there', async () => {
+    const clebsch = station('Clebsch Oasis')
+    const body = await get(`/markets/station?id=${String(clebsch._id)}`, 'getStationMarket')
+    expect(body).toMatchObject({
+      station: { _id: clebsch._id, name: 'Clebsch Oasis' },
+      market_id: clebsch.market_id,
+      updated_at: new Date(ctx.now.getTime() - DAY).toISOString(),
+    })
+    expect(body.commodities).toEqual([
+      {
+        commodity: { symbol: 'agronomictreatment', name: 'Agronomic Treatment', category: 'Chemicals', rare: false },
+        buy_price: 0,
+        sell_price: 8000,
+        stock: 0,
+        demand: 50000,
+        mean_price: 3000,
+        stock_bracket: 0,
+        demand_bracket: 2,
+      },
+      {
+        commodity: { symbol: 'grain', name: 'Grain', category: 'Foods', rare: false },
+        buy_price: 200,
+        sell_price: 180,
+        stock: 900000,
+        demand: 0,
+        mean_price: 3000,
+        stock_bracket: 3,
+        demand_bracket: 0,
+        status_flags: ['producer'],
+      },
+    ])
+    expect(body.prohibited.map((c: { symbol: string }) => c.symbol)).toEqual(['battleweapons', 'slaves'])
+  })
+
+  it('leaves out a mean price the report didn’t give, and lists no illegal goods when it didn’t say', async () => {
+    const hammel = station('Hammel Terminal')
+    await ctx.db
+      .updateTable('market_commodities')
+      .set({ mean_price: 0, stock_bracket: null })
+      .where('market_id', '=', hammel.market_id)
+      .execute()
+    const body = await get(`/markets/station?id=${String(hammel._id)}`, 'getStationMarket')
+    expect(body.commodities[0]).not.toHaveProperty('mean_price')
+    expect(body.commodities[0]).not.toHaveProperty('stock_bracket')
+    expect(body.prohibited).toEqual([])
+  })
+
+  it('answers 404 for a station without a market, and 400 without an id', async () => {
+    const without = ctx.fixtures.stations.find((s) => !MARKETS.some((m) => m.station === s.name))
+    await get(`/markets/station?id=${String(without?._id)}`, 'getStationMarket', 404)
+    await get('/markets/station?id=ffffffffffffffffffffffff', 'getStationMarket', 404)
+    await get('/markets/station', 'getStationMarket', 400)
+  })
+})

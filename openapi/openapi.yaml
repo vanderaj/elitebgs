@@ -127,6 +127,8 @@ paths:
     $ref: paths/markets-commodities.yaml
   /ebgs/v6/markets/black-markets:
     $ref: paths/markets-black-markets.yaml
+  /ebgs/v6/markets/station:
+    $ref: paths/markets-station.yaml
   /ebgs/v6/outfitting:
     $ref: paths/outfitting.yaml
   /ebgs/v6/outfitting/stats:

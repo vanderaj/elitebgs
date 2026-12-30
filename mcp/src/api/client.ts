@@ -165,6 +165,9 @@ export function createApi({ baseUrl, clientIp, timeoutMs = 15_000, fetch = globa
     async listModules() {
       return unwrap(await client.GET('/ebgs/v6/outfitting/modules'))
     },
+    async getStationMarket(id: string) {
+      return unwrap(await client.GET('/ebgs/v6/markets/station', { params: { query: { id } } }))
+    },
     async getStationOutfitting(id: string) {
       return unwrap(await client.GET('/ebgs/v6/outfitting/station', { params: { query: { id } } }))
     },

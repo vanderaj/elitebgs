@@ -1,0 +1,461 @@
+{
+  "station": {
+    "_id": "6b273a8d9118d6590e58962d",
+    "name": "Bhujerba City"
+  },
+  "market_id": "4342190595",
+  "updated_at": "2026-12-30T05:57:28.000Z",
+  "commodities": [
+    {
+      "commodity": {
+        "symbol": "agronomictreatment",
+        "rare": false,
+        "name": "Agronomic Treatment",
+        "category": "Chemicals"
+      },
+      "buy_price": 0,
+      "sell_price": 3465,
+      "stock": 0,
+      "demand": 8098,
+      "mean_price": 3069,
+      "stock_bracket": 0,
+      "demand_bracket": 2
+    },
+    {
+      "commodity": {
+        "symbol": "explosives",
+        "rare": false,
+        "name": "Explosives",
+        "category": "Chemicals"
+      },
+      "buy_price": 204,
+      "sell_price": 184,
+      "stock": 596919,
+      "demand": 1,
+      "mean_price": 483,
+      "stock_bracket": 3,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "helium",
+        "rare": false,
+        "name": "Helium",
+        "category": "Chemicals"
+      },
+      "buy_price": 0,
+      "sell_price": 90595,
+      "stock": 0,
+      "demand": 3020,
+      "mean_price": 73920,
+      "stock_bracket": 0,
+      "demand_bracket": 3
+    },
+    {
+      "commodity": {
+        "symbol": "helium3",
+        "rare": false,
+        "name": "Helium-3",
+        "category": "Chemicals"
+      },
+      "buy_price": 0,
+      "sell_price": 84764,
+      "stock": 0,
+      "demand": 3020,
+      "mean_price": 69130,
+      "stock_bracket": 0,
+      "demand_bracket": 3
+    },
+    {
+      "commodity": {
+        "symbol": "hydrogenfuel",
+        "rare": false,
+        "name": "Hydrogen Fuel",
+        "category": "Chemicals"
+      },
+      "buy_price": 84,
+      "sell_price": 80,
+      "stock": 2030288,
+      "demand": 1,
+      "mean_price": 119,
+      "stock_bracket": 3,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "hydrogenperoxide",
+        "rare": false,
+        "name": "Hydrogen Peroxide",
+        "category": "Chemicals"
+      },
+      "buy_price": 0,
+      "sell_price": 3139,
+      "stock": 0,
+      "demand": 854220,
+      "mean_price": 3095,
+      "stock_bracket": 0,
+      "demand_bracket": 3
+    },
+    {
+      "commodity": {
+        "symbol": "liquidoxygen",
+        "rare": false,
+        "name": "Liquid oxygen",
+        "category": "Chemicals"
+      },
+      "buy_price": 980,
+      "sell_price": 870,
+      "stock": 254786,
+      "demand": 1,
+      "mean_price": 1375,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "mineraloil",
+        "rare": false,
+        "name": "Mineral Oil",
+        "category": "Chemicals"
+      },
+      "buy_price": 257,
+      "sell_price": 218,
+      "stock": 1192829,
+      "demand": 1,
+      "mean_price": 416,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "pesticides",
+        "rare": false,
+        "name": "Pesticides",
+        "category": "Chemicals"
+      },
+      "buy_price": 256,
+      "sell_price": 230,
+      "stock": 94955,
+      "demand": 1,
+      "mean_price": 412,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "surfacestabilisers",
+        "rare": false,
+        "name": "Surface Stabilisers",
+        "category": "Chemicals"
+      },
+      "buy_price": 391,
+      "sell_price": 366,
+      "stock": 471667,
+      "demand": 1,
+      "mean_price": 668,
+      "stock_bracket": 3,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "syntheticreagents",
+        "rare": false,
+        "name": "Synthetic Reagents",
+        "category": "Chemicals"
+      },
+      "buy_price": 0,
+      "sell_price": 7654,
+      "stock": 0,
+      "demand": 14642,
+      "mean_price": 6607,
+      "stock_bracket": 0,
+      "demand_bracket": 3
+    },
+    {
+      "commodity": {
+        "symbol": "tritium",
+        "rare": false,
+        "name": "Tritium",
+        "category": "Chemicals"
+      },
+      "buy_price": 49626,
+      "sell_price": 48991,
+      "stock": 156611,
+      "demand": 1,
+      "mean_price": 51294,
+      "stock_bracket": 3,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "water",
+        "rare": false,
+        "name": "Water",
+        "category": "Chemicals"
+      },
+      "buy_price": 60,
+      "sell_price": 11,
+      "stock": 358327,
+      "demand": 1,
+      "mean_price": 260,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "clothing",
+        "rare": false,
+        "name": "Clothing",
+        "category": "Consumer Items"
+      },
+      "buy_price": 0,
+      "sell_price": 871,
+      "stock": 0,
+      "demand": 560935,
+      "mean_price": 523,
+      "stock_bracket": 0,
+      "demand_bracket": 3
+    },
+    {
+      "commodity": {
+        "symbol": "consumertechnology",
+        "rare": false,
+        "name": "Consumer Technology",
+        "category": "Consumer Items"
+      },
+      "buy_price": 0,
+      "sell_price": 7369,
+      "stock": 0,
+      "demand": 80295,
+      "mean_price": 6334,
+      "stock_bracket": 0,
+      "demand_bracket": 2
+    },
+    {
+      "commodity": {
+        "symbol": "domesticappliances",
+        "rare": false,
+        "name": "Domestic Appliances",
+        "category": "Consumer Items"
+      },
+      "buy_price": 0,
+      "sell_price": 1106,
+      "stock": 0,
+      "demand": 167484,
+      "mean_price": 719,
+      "stock_bracket": 0,
+      "demand_bracket": 3
+    },
+    {
+      "commodity": {
+        "symbol": "evacuationshelter",
+        "rare": false,
+        "name": "Evacuation Shelter",
+        "category": "Consumer Items"
+      },
+      "buy_price": 216,
+      "sell_price": 196,
+      "stock": 2633,
+      "demand": 1,
+      "mean_price": 500,
+      "stock_bracket": 3,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "survivalequipment",
+        "rare": false,
+        "name": "Survival Equipment",
+        "category": "Consumer Items"
+      },
+      "buy_price": 391,
+      "sell_price": 366,
+      "stock": 3047,
+      "demand": 1,
+      "mean_price": 666,
+      "stock_bracket": 3,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "algae",
+        "rare": false,
+        "name": "Algae",
+        "category": "Foods"
+      },
+      "buy_price": 93,
+      "sell_price": 56,
+      "stock": 266285,
+      "demand": 1,
+      "mean_price": 308,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "animalmeat",
+        "rare": false,
+        "name": "Animal Meat",
+        "category": "Foods"
+      },
+      "buy_price": 1376,
+      "sell_price": 1318,
+      "stock": 71937,
+      "demand": 1,
+      "mean_price": 1462,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "coffee",
+        "rare": false,
+        "name": "Coffee",
+        "category": "Foods"
+      },
+      "buy_price": 1226,
+      "sell_price": 1174,
+      "stock": 39986,
+      "demand": 1,
+      "mean_price": 1425,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "fish",
+        "rare": false,
+        "name": "Fish",
+        "category": "Foods"
+      },
+      "buy_price": 545,
+      "sell_price": 507,
+      "stock": 155100,
+      "demand": 1,
+      "mean_price": 613,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "foodcartridges",
+        "rare": false,
+        "name": "Food Cartridges",
+        "category": "Foods"
+      },
+      "buy_price": 33,
+      "sell_price": 22,
+      "stock": 464882,
+      "demand": 1,
+      "mean_price": 252,
+      "stock_bracket": 3,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "fruitandvegetables",
+        "rare": false,
+        "name": "Fruit and Vegetables",
+        "category": "Foods"
+      },
+      "buy_price": 171,
+      "sell_price": 155,
+      "stock": 793952,
+      "demand": 1,
+      "mean_price": 483,
+      "stock_bracket": 3,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "grain",
+        "rare": false,
+        "name": "Grain",
+        "category": "Foods"
+      },
+      "buy_price": 184,
+      "sell_price": 157,
+      "stock": 1113194,
+      "demand": 1,
+      "mean_price": 387,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "syntheticmeat",
+        "rare": false,
+        "name": "Synthetic Meat",
+        "category": "Foods"
+      },
+      "buy_price": 156,
+      "sell_price": 139,
+      "stock": 191771,
+      "demand": 1,
+      "mean_price": 415,
+      "stock_bracket": 3,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "tea",
+        "rare": false,
+        "name": "Tea",
+        "category": "Foods"
+      },
+      "buy_price": 1542,
+      "sell_price": 1498,
+      "stock": 71121,
+      "demand": 1,
+      "mean_price": 1603,
+      "stock_bracket": 2,
+      "demand_bracket": 0
+    },
+    {
+      "commodity": {
+        "symbol": "ceramiccomposites",
+        "rare": false,
+        "name": "Ceramic Composites",
+        "category": "Industrial Materials"
+      },
+      "buy_price": 0,
+      "sell_price": 743,
+      "stock": 0,
+      "demand": 776253,
+      "mean_price": 402,
+      "stock_bracket": 0,
+      "demand_bracket": 3
+    },
+    {
+      "commodity": {
+        "symbol": "cmmcomposite",
+        "rare": false,
+        "name": "CMM Composite",
+        "category": "Industrial Materials"
+      },
+      "buy_price": 0,
+      "sell_price": 6787,
+      "stock": 0,
+      "demand": 86747,
+      "mean_price": 5972,
+      "stock_bracket": 0,
+      "demand_bracket": 3
+    },
+    {
+      "commodity": {
+        "symbol": "insulatingmembrane",
+        "rare": false,
+        "name": "Insulating Membrane",
+        "category": "Industrial Materials"
+      },
+      "buy_price": 10508,
+      "sell_price": 10367,
+      "stock": 22798,
+      "demand": 1,
+      "mean_price": 10605,
+      "stock_bracket": 1,
+      "demand_bracket": 0
+    }
+  ],
+  "prohibited": []
+}

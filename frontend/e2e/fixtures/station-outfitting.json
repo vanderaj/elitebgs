@@ -1,0 +1,300 @@
+{
+  "station": {
+    "_id": "6b273a8d9118d6590e58962d",
+    "name": "Bhujerba City"
+  },
+  "market_id": "4342190595",
+  "updated_at": "2026-12-30T05:56:06.000Z",
+  "modules": [
+    {
+      "symbol": "hpt_mining_abrblstr_fixed_small",
+      "name": "1D Abrasion Blaster (Fixed)",
+      "group": "Abrasion Blaster",
+      "category": "hardpoint",
+      "mount": "Fixed",
+      "size": 1,
+      "rating": "D"
+    },
+    {
+      "symbol": "hpt_mining_abrblstr_turret_small",
+      "name": "1D Abrasion Blaster (Turreted)",
+      "group": "Abrasion Blaster",
+      "category": "hardpoint",
+      "mount": "Turreted",
+      "size": 1,
+      "rating": "D"
+    },
+    {
+      "symbol": "hpt_beamlaser_fixed_small",
+      "name": "1E Beam Laser (Fixed)",
+      "group": "Beam Laser",
+      "category": "hardpoint",
+      "mount": "Fixed",
+      "size": 1,
+      "rating": "E"
+    },
+    {
+      "symbol": "hpt_beamlaser_gimbal_small",
+      "name": "1E Beam Laser (Gimballed)",
+      "group": "Beam Laser",
+      "category": "hardpoint",
+      "mount": "Gimballed",
+      "size": 1,
+      "rating": "E"
+    },
+    {
+      "symbol": "hpt_beamlaser_turret_small",
+      "name": "1F Beam Laser (Turreted)",
+      "group": "Beam Laser",
+      "category": "hardpoint",
+      "mount": "Turreted",
+      "size": 1,
+      "rating": "F"
+    },
+    {
+      "symbol": "hpt_beamlaser_fixed_medium",
+      "name": "2D Beam Laser (Fixed)",
+      "group": "Beam Laser",
+      "category": "hardpoint",
+      "mount": "Fixed",
+      "size": 2,
+      "rating": "D"
+    },
+    {
+      "symbol": "hpt_beamlaser_gimbal_medium",
+      "name": "2D Beam Laser (Gimballed)",
+      "group": "Beam Laser",
+      "category": "hardpoint",
+      "mount": "Gimballed",
+      "size": 2,
+      "rating": "D"
+    },
+    {
+      "symbol": "hpt_beamlaser_turret_medium",
+      "name": "2E Beam Laser (Turreted)",
+      "group": "Beam Laser",
+      "category": "hardpoint",
+      "mount": "Turreted",
+      "size": 2,
+      "rating": "E"
+    },
+    {
+      "symbol": "hpt_beamlaser_fixed_large",
+      "name": "3C Beam Laser (Fixed)",
+      "group": "Beam Laser",
+      "category": "hardpoint",
+      "mount": "Fixed",
+      "size": 3,
+      "rating": "C"
+    },
+    {
+      "symbol": "hpt_beamlaser_gimbal_large",
+      "name": "3C Beam Laser (Gimballed)",
+      "group": "Beam Laser",
+      "category": "hardpoint",
+      "mount": "Gimballed",
+      "size": 3,
+      "rating": "C"
+    },
+    {
+      "symbol": "hpt_cargoscanner_size0_class5",
+      "name": "0A Cargo Scanner",
+      "group": "Cargo Scanner",
+      "category": "utility",
+      "size": 0,
+      "rating": "A"
+    },
+    {
+      "symbol": "hpt_cargoscanner_size0_class4",
+      "name": "0B Cargo Scanner",
+      "group": "Cargo Scanner",
+      "category": "utility",
+      "size": 0,
+      "rating": "B"
+    },
+    {
+      "symbol": "hpt_cargoscanner_size0_class3",
+      "name": "0C Cargo Scanner",
+      "group": "Cargo Scanner",
+      "category": "utility",
+      "size": 0,
+      "rating": "C"
+    },
+    {
+      "symbol": "hpt_cargoscanner_size0_class2",
+      "name": "0D Cargo Scanner",
+      "group": "Cargo Scanner",
+      "category": "utility",
+      "size": 0,
+      "rating": "D"
+    },
+    {
+      "symbol": "hpt_cargoscanner_size0_class1",
+      "name": "0E Cargo Scanner",
+      "group": "Cargo Scanner",
+      "category": "utility",
+      "size": 0,
+      "rating": "E"
+    },
+    {
+      "symbol": "int_hyperdrive_size2_class5",
+      "name": "2A Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 2,
+      "rating": "A"
+    },
+    {
+      "symbol": "int_hyperdrive_size2_class4",
+      "name": "2B Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 2,
+      "rating": "B"
+    },
+    {
+      "symbol": "int_hyperdrive_size2_class3",
+      "name": "2C Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 2,
+      "rating": "C"
+    },
+    {
+      "symbol": "int_hyperdrive_size2_class2",
+      "name": "2D Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 2,
+      "rating": "D"
+    },
+    {
+      "symbol": "int_hyperdrive_size2_class1",
+      "name": "2E Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 2,
+      "rating": "E"
+    },
+    {
+      "symbol": "int_hyperdrive_size3_class5",
+      "name": "3A Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 3,
+      "rating": "A"
+    },
+    {
+      "symbol": "int_hyperdrive_size3_class4",
+      "name": "3B Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 3,
+      "rating": "B"
+    },
+    {
+      "symbol": "int_hyperdrive_size3_class3",
+      "name": "3C Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 3,
+      "rating": "C"
+    },
+    {
+      "symbol": "int_hyperdrive_size3_class2",
+      "name": "3D Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 3,
+      "rating": "D"
+    },
+    {
+      "symbol": "int_hyperdrive_size3_class1",
+      "name": "3E Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 3,
+      "rating": "E"
+    },
+    {
+      "symbol": "int_dockingcomputer_advanced",
+      "name": "1E Advanced Docking Computer",
+      "group": "Advanced Docking Computer",
+      "category": "internal",
+      "size": 1,
+      "rating": "E"
+    },
+    {
+      "symbol": "int_repairer_size1_class5",
+      "name": "1A Auto Field-Maintenance Unit",
+      "group": "Auto Field-Maintenance Unit",
+      "category": "internal",
+      "size": 1,
+      "rating": "A"
+    },
+    {
+      "symbol": "int_repairer_size1_class4",
+      "name": "1B Auto Field-Maintenance Unit",
+      "group": "Auto Field-Maintenance Unit",
+      "category": "internal",
+      "size": 1,
+      "rating": "B"
+    },
+    {
+      "symbol": "int_repairer_size1_class3",
+      "name": "1C Auto Field-Maintenance Unit",
+      "group": "Auto Field-Maintenance Unit",
+      "category": "internal",
+      "size": 1,
+      "rating": "C"
+    },
+    {
+      "symbol": "int_repairer_size1_class2",
+      "name": "1D Auto Field-Maintenance Unit",
+      "group": "Auto Field-Maintenance Unit",
+      "category": "internal",
+      "size": 1,
+      "rating": "D"
+    },
+    {
+      "symbol": "int_repairer_size1_class1",
+      "name": "1E Auto Field-Maintenance Unit",
+      "group": "Auto Field-Maintenance Unit",
+      "category": "internal",
+      "size": 1,
+      "rating": "E"
+    },
+    {
+      "symbol": "int_repairer_size2_class5",
+      "name": "2A Auto Field-Maintenance Unit",
+      "group": "Auto Field-Maintenance Unit",
+      "category": "internal",
+      "size": 2,
+      "rating": "A"
+    },
+    {
+      "symbol": "int_repairer_size2_class4",
+      "name": "2B Auto Field-Maintenance Unit",
+      "group": "Auto Field-Maintenance Unit",
+      "category": "internal",
+      "size": 2,
+      "rating": "B"
+    },
+    {
+      "symbol": "int_repairer_size2_class3",
+      "name": "2C Auto Field-Maintenance Unit",
+      "group": "Auto Field-Maintenance Unit",
+      "category": "internal",
+      "size": 2,
+      "rating": "C"
+    },
+    {
+      "symbol": "int_repairer_size2_class2",
+      "name": "2D Auto Field-Maintenance Unit",
+      "group": "Auto Field-Maintenance Unit",
+      "category": "internal",
+      "size": 2,
+      "rating": "D"
+    }
+  ]
+}

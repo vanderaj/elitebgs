@@ -223,6 +223,16 @@ export const FIELDS = {
     { guide: 'markets' },
   ),
   quantity: field('Quantity', 'Tonnes the station will buy, or has for sale.', { guide: 'markets' }),
+  commodityCategory: field('Category', 'The commodity’s category in the game’s market.'),
+  buyPrice: field('Buy price', 'Credits a tonne the station asks when you buy from it.', { guide: 'markets' }),
+  stock: field('Stock', 'Tonnes the station has for sale.', { guide: 'markets' }),
+  sellPrice: field('Sell price', 'Credits a tonne the station pays when you sell to it.', { guide: 'markets' }),
+  demand: field('Demand', 'Tonnes the station will buy.', { guide: 'markets' }),
+  galacticAverage: field(
+    'Galactic average',
+    'The average price the game’s market lists for the commodity across the galaxy, when the report gave it.',
+    { guide: 'markets' },
+  ),
   ownerStates: field(
     'Owner states',
     'The station owner’s active states when the station was reported. Boom and Expansion usually raise market prices.',

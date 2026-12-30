@@ -24,7 +24,13 @@ import { listBoomAcquisitions, listBoomReinforcements } from '../../../api/power
 import { listFactions } from '../../../api/factions.ts'
 import type { ApiQuery } from '../../../api/query.ts'
 import { listInstallations } from '../../../api/installations.ts'
-import { getMarketStats, listBlackMarkets, listCommodities, listMarkets } from '../../../api/markets.ts'
+import {
+  getMarketStats,
+  getStationMarket,
+  listBlackMarkets,
+  listCommodities,
+  listMarkets,
+} from '../../../api/markets.ts'
 import { getStationStock, getStockStats, listModules, listShips, listStockStations } from '../../../api/outfitting.ts'
 import { listStations } from '../../../api/stations.ts'
 import { listSystems } from '../../../api/systems.ts'
@@ -52,6 +58,7 @@ router.get('/markets', validateQuery('listMarkets'), cacheResponses, answer(list
 router.get('/markets/stats', validateQuery('getMarketStats'), cacheResponses, answer(getMarketStats))
 router.get('/markets/commodities', validateQuery('listCommodities'), cacheResponses, answer(listCommodities))
 router.get('/markets/black-markets', validateQuery('listBlackMarkets'), cacheResponses, answer(listBlackMarkets))
+router.get('/markets/station', validateQuery('getStationMarket'), cacheResponses, answer(getStationMarket))
 router.get(
   '/outfitting',
   validateQuery('listOutfitting'),

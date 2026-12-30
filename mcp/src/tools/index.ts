@@ -51,6 +51,7 @@ export const TOOL_OPERATIONS: Record<string, string[]> = {
   get_shipyard_stats: ['listShips', 'getShipyardStats'],
   list_ships: ['listShips'],
   get_station_equipment: ['listStations', 'getStationOutfitting', 'getStationShipyard'],
+  get_station_market: ['listStations', 'getStationMarket'],
 }
 
 /** API operations no tool offers, and why. */
