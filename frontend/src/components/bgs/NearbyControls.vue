@@ -40,26 +40,26 @@
       label="Sort by"
       :items="sorts.map((s) => ({ title: SORT_LABELS[s], value: s }))"
       :model-value="sort"
-      @update:model-value="(next: Sort) => emit('change', { sort: next })"
+      @update:model-value="(next: S) => emit('change', { sort: next })"
     />
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="S extends Sort">
 import { mdiMapMarkerRadiusOutline } from '@mdi/js'
 import { ref, watch } from 'vue'
 import { useDebounce } from '@/composables/useDebounce'
-import { type MarketView, type Sort, SORT_LABELS } from '@/utils/markets'
+import { type Sort, SORT_LABELS } from '@/utils/markets'
 
 const { nearSystem, maxDistance, sort, sorts } = defineProps<{
   nearSystem: string | null
   maxDistance: number
   /** the order in use */
-  sort: Sort
+  sort: S
   /** the orders on offer */
-  sorts: readonly Sort[]
+  sorts: readonly S[]
 }>()
-const emit = defineEmits<{ change: [Partial<MarketView>] }>()
+const emit = defineEmits<{ change: [{ nearSystem?: string | null; maxDistance?: number; sort?: S }] }>()
 
 const DISTANCES = [10, 20, 30, 50, 100, 200, 500] as const
 
@@ -85,6 +85,6 @@ function typeNear(text: string | null) {
   max-width: 320px;
 }
 .small-field {
-  max-width: 220px;
+  max-width: 260px;
 }
 </style>

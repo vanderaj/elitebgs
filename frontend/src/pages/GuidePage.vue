@@ -220,6 +220,18 @@
       there when its market report said so. No black market prices are shared through EDDN, so none are shown.
     </p>
 
+    <h2>Outfitting and shipyards</h2>
+    <p>
+      The <router-link :to="{ name: 'outfitting' }">Outfitting</router-link> page finds where to buy modules and ships.
+      Choose whether you are looking for modules or ships, then up to ten of them: only stations that sell every one
+      count. <strong>Availability</strong> compares how many of the stations in each group sell them, by system security
+      (low, medium, then high), government, station economy, the owner's states, station type, or colonised against
+      original stations, as bars and a table. Below it, the stations selling them are listed nearest to a system you
+      name, newest report first, or nearest the arrival star. The same filters as the Markets page narrow both, and the
+      address keeps every choice. Each station's <a href="#outfitting">outfitting and shipyard</a> are the latest a
+      commander reported, so a station nobody has visited lately may be missing.
+    </p>
+
     <h2 id="terms">BGS terms</h2>
     <p>
       What the background simulation's terms mean on Elite BGS. Each field and column on the site has an information

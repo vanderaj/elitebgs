@@ -28,12 +28,18 @@ import marketStats from './fixtures/market-stats.json' with { type: 'json' }
 import blackMarkets from './fixtures/black-markets.json' with { type: 'json' }
 import markets from './fixtures/markets-list.json' with { type: 'json' }
 import health from './fixtures/health.json' with { type: 'json' }
+import outfitting from './fixtures/outfitting-list.json' with { type: 'json' }
+import outfittingModules from './fixtures/outfitting-modules.json' with { type: 'json' }
+import outfittingStats from './fixtures/outfitting-stats.json' with { type: 'json' }
 import ownerChanges from './fixtures/owner-changes.json' with { type: 'json' }
 import station from './fixtures/station.json' with { type: 'json' }
 import systemHistory from './fixtures/system-history.json' with { type: 'json' }
 import stations from './fixtures/stations-list.json' with { type: 'json' }
 import system from './fixtures/system.json' with { type: 'json' }
 import systems from './fixtures/systems-list.json' with { type: 'json' }
+import shipyardShips from './fixtures/shipyard-ships.json' with { type: 'json' }
+import shipyardStats from './fixtures/shipyard-stats.json' with { type: 'json' }
+import shipyards from './fixtures/shipyards-list.json' with { type: 'json' }
 
 // WCAG 2.2 AA in both themes (see the accessibility skill). Add each page's route here when it
 // is ported, and open its dialogs and menus in a test of their own.
@@ -59,6 +65,9 @@ const ROUTES = [
   '/markets',
   '/markets?commodity=grain&side=supply&nearSystem=Arque&maxDistance=200&sort=distance&security=low&security=medium',
   '/markets?side=blackmarket&commodity=battleweapons&nearSystem=Sol&maxDistance=200',
+  '/outfitting',
+  '/outfitting?module=int_hyperdrive_size5_class5&nearSystem=Sol&maxDistance=50',
+  '/outfitting?kind=ships&ship=python&groupBy=government&security=low',
   '/powerplay/boom-acquisitions?power=Aisling%20Duval',
   '/powerplay/boom-reinforcements?power=Aisling%20Duval',
   '/no/such/page',
@@ -108,6 +117,12 @@ async function mockApi(page: Page, loggedIn = false) {
   await page.route('**/api/ebgs/v6/markets/stats?**', (route) => route.fulfill({ json: marketStats }))
   await page.route('**/api/ebgs/v6/markets?**', (route) => route.fulfill({ json: markets }))
   await page.route('**/api/ebgs/v6/markets/black-markets?**', (route) => route.fulfill({ json: blackMarkets }))
+  await page.route('**/api/ebgs/v6/outfitting/modules', (route) => route.fulfill({ json: outfittingModules }))
+  await page.route('**/api/ebgs/v6/outfitting/stats?**', (route) => route.fulfill({ json: outfittingStats }))
+  await page.route('**/api/ebgs/v6/outfitting?**', (route) => route.fulfill({ json: outfitting }))
+  await page.route('**/api/ebgs/v6/shipyards/ships', (route) => route.fulfill({ json: shipyardShips }))
+  await page.route('**/api/ebgs/v6/shipyards/stats?**', (route) => route.fulfill({ json: shipyardStats }))
+  await page.route('**/api/ebgs/v6/shipyards?**', (route) => route.fulfill({ json: shipyards }))
   await page.route('**/api/ebgs/v6/powerplay/boom-acquisitions?**', (route) =>
     route.fulfill({ json: boomAcquisitions }),
   )

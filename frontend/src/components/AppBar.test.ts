@@ -61,10 +61,11 @@ describe('AppBar', () => {
     })
     const button = wrapper.get('a[href$="tick"]')
     const label = button.attributes('aria-label') ?? ''
-    expect(label).toBe('Last tick at 14:05 UTC, no tick for 26 hours (19 Dec 2026, 14:05 UTC)')
+    // The test window is 1024px wide, below lg, where the warning takes its short form
+    expect(label).toBe('Last tick at 14:05, 26 h without a tick (19 Dec 2026, 14:05 UTC)')
     // The visible text is part of the accessible name (WCAG 2.5.3; axe's label-content-name-mismatch,
     // which the Playwright run checks but this unit check doesn't)
-    expect(button.text()).toContain('14:05 UTC, no tick for 26 hours')
+    expect(button.text()).toContain('14:05, 26 h')
     expect(label).toContain(button.text().replace(/\s+/g, ' ').trim())
     await expectNoAxeViolations(wrapper.element)
   })
@@ -98,7 +99,7 @@ describe('AppBar', () => {
     expect(home.element.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('links to the searches, markets and the API without logging in, in that order', async () => {
+  it('links to the searches, markets, outfitting and the API without logging in, in that order', async () => {
     const wrapper = await mountBar({ auth: { user: null } })
     const nav = wrapper.get('nav[aria-label="Main"]')
     expect(nav.findAll('a').map((a) => [a.text(), a.attributes('href')])).toEqual([
@@ -106,6 +107,7 @@ describe('AppBar', () => {
       ['Factions', '/factions'],
       ['Stations', '/stations'],
       ['Markets', '/markets'],
+      ['Outfitting', '/outfitting'],
     ])
     // The test window is 1024px wide, where the API link takes its short name
     expect(wrapper.get('a[href="/ebgs"]').text()).toBe('API')

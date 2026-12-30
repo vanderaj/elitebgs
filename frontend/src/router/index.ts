@@ -77,6 +77,7 @@ const pages = definePages([
     props: { kind: 'reinforcements' },
   },
   { path: 'markets', name: 'markets', component: () => import('@/pages/MarketsPage.vue') },
+  { path: 'outfitting', name: 'outfitting', component: () => import('@/pages/OutfittingPage.vue') },
   { path: 'tick', name: 'tick', component: () => import('@/pages/TickPage.vue') },
   { path: 'profile', name: 'profile-data', component: () => import('@/pages/ProfilePage.vue') },
   { path: 'squadron', name: 'squadron', component: () => import('@/pages/SquadronPage.vue') },

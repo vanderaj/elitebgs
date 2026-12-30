@@ -1,0 +1,296 @@
+{
+  "modules": [
+    {
+      "symbol": "int_hyperdrive_size5_class5",
+      "name": "5A Frame Shift Drive",
+      "group": "Frame Shift Drive",
+      "category": "standard",
+      "size": 5,
+      "rating": "A"
+    }
+  ],
+  "docs": [
+    {
+      "market_id": "128016896",
+      "station": {
+        "_id": "6b2704d4864ee4e985ee47eb",
+        "name": "Abraham Lincoln",
+        "type": "orbis",
+        "economy": "$economy_service;",
+        "distance_from_star": 507.035184
+      },
+      "updated_at": "2026-12-30T04:08:43.000Z",
+      "owner_active_states": [
+        {
+          "state": "expansion"
+        }
+      ],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b270359864ee4e985ee3ce8",
+        "name": "Sol"
+      },
+      "owner": {
+        "_id": "6b2702f0864ee4e985ee3ab2",
+        "name": "Mother Gaia"
+      },
+      "distance": 0,
+      "government": "$government_democracy;",
+      "population": 18320926115
+    },
+    {
+      "market_id": "3228873472",
+      "station": {
+        "_id": "6b27540b9118d6590e5eafdb",
+        "name": "Yamazaki Landing",
+        "type": "outpost",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 937.067645
+      },
+      "updated_at": "2026-12-30T04:56:22.000Z",
+      "owner_active_states": [
+        {
+          "state": "blight"
+        }
+      ],
+      "security_level": "low",
+      "origin": "original",
+      "system": {
+        "_id": "6b2705ed864ee4e985ee4d03",
+        "name": "WISE 0855-0714"
+      },
+      "owner": {
+        "_id": "6b2702da864ee4e985ee39f8",
+        "name": "Hutton Orbital Truckers Co-Operative"
+      },
+      "distance": 7.17,
+      "government": "$government_cooperative;",
+      "population": 34825
+    },
+    {
+      "market_id": "4270697987",
+      "station": {
+        "_id": "6b27398c9118d6590e583a39",
+        "name": "Gaspardeportola's Progress",
+        "type": "orbis",
+        "economy": "$economy_hightech;",
+        "distance_from_star": 678.378745
+      },
+      "updated_at": "2026-12-30T04:42:40.000Z",
+      "owner_active_states": [],
+      "security_level": "high",
+      "origin": "colonised",
+      "system": {
+        "_id": "6b2737d59118d6590e579529",
+        "name": "Ross 248"
+      },
+      "owner": {
+        "_id": "6b270215864ee4e985ee3664",
+        "name": "Earth Defense Fleet"
+      },
+      "distance": 10.37,
+      "government": "$government_corporate;",
+      "population": 107660876
+    },
+    {
+      "market_id": "128133624",
+      "station": {
+        "_id": "6b2738a89118d6590e57eaa9",
+        "name": "Darkes High",
+        "type": "orbis",
+        "economy": "$economy_agri;",
+        "distance_from_star": 483.186468
+      },
+      "updated_at": "2026-12-30T04:09:58.000Z",
+      "owner_active_states": [
+        {
+          "state": "pirateattack"
+        }
+      ],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b2707ec864ee4e985ee5299",
+        "name": "Epsilon Eridani"
+      },
+      "owner": {
+        "_id": "6b2702da864ee4e985ee39f8",
+        "name": "Hutton Orbital Truckers Co-Operative"
+      },
+      "distance": 10.52,
+      "government": "$government_corporate;",
+      "population": 80020906
+    },
+    {
+      "market_id": "3229059840",
+      "station": {
+        "_id": "6b273d729118d6590e599043",
+        "name": "Bunch City",
+        "type": "coriolis",
+        "economy": "$economy_industrial;",
+        "distance_from_star": 11.56498
+      },
+      "updated_at": "2026-12-30T04:34:32.000Z",
+      "owner_active_states": [],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b2736139118d6590e56d74b",
+        "name": "Ross 104"
+      },
+      "owner": {
+        "_id": "6b270215864ee4e985ee3664",
+        "name": "Earth Defense Fleet"
+      },
+      "distance": 21.73,
+      "government": "$government_corporate;",
+      "population": 38577879
+    },
+    {
+      "market_id": "3228953088",
+      "station": {
+        "_id": "6b2724b89118d6590e4f6399",
+        "name": "Gell-Mann Station",
+        "type": "coriolis",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 270.254435
+      },
+      "updated_at": "2026-12-30T04:50:37.000Z",
+      "owner_active_states": [],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b2723ca9118d6590e4f1b88",
+        "name": "LHS 3836"
+      },
+      "owner": {
+        "_id": "6b2702d2864ee4e985ee39c3",
+        "name": "Gilgamesh Corps Orbital Protection"
+      },
+      "distance": 22.18,
+      "government": "$government_dictatorship;",
+      "population": 9211277
+    },
+    {
+      "market_id": "3228493312",
+      "station": {
+        "_id": "6b2743549118d6590e5b07ff",
+        "name": "Stillman Station",
+        "type": "coriolis",
+        "economy": "$economy_industrial;",
+        "distance_from_star": 76.30878
+      },
+      "updated_at": "2026-12-30T04:50:50.000Z",
+      "owner_active_states": [
+        {
+          "state": "boom"
+        }
+      ],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b273eb09118d6590e59e6a9",
+        "name": "Baxbakaeris"
+      },
+      "owner": {
+        "_id": "6b270215864ee4e985ee3664",
+        "name": "Earth Defense Fleet"
+      },
+      "distance": 27.77,
+      "government": "$government_corporate;",
+      "population": 37244713
+    },
+    {
+      "market_id": "3228508160",
+      "station": {
+        "_id": "6b2730b09118d6590e54db02",
+        "name": "Meucci Port",
+        "type": "orbis",
+        "economy": "$economy_industrial;",
+        "distance_from_star": 72.103375
+      },
+      "updated_at": "2026-12-30T04:56:50.000Z",
+      "owner_active_states": [
+        {
+          "state": "boom"
+        },
+        {
+          "state": "expansion"
+        }
+      ],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b2730b09118d6590e54daba",
+        "name": "LTT 2151"
+      },
+      "owner": {
+        "_id": "6b2702cb864ee4e985ee399d",
+        "name": "Minutemen"
+      },
+      "distance": 27.99,
+      "government": "$government_corporate;",
+      "population": 2475030637
+    },
+    {
+      "market_id": "3228992256",
+      "station": {
+        "_id": "6b2710d7864ee4e985ee8870",
+        "name": "Tsunenaga Port",
+        "type": "coriolis",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 652.579928
+      },
+      "updated_at": "2026-12-30T03:58:54.000Z",
+      "owner_active_states": [],
+      "security_level": "high",
+      "origin": "original",
+      "system": {
+        "_id": "6b270fbe864ee4e985ee868b",
+        "name": "LHS 200"
+      },
+      "owner": {
+        "_id": "6b270215864ee4e985ee3664",
+        "name": "Earth Defense Fleet"
+      },
+      "distance": 28.41,
+      "government": "$government_corporate;",
+      "population": 6095501
+    },
+    {
+      "market_id": "4212987651",
+      "station": {
+        "_id": "6b2705ff864ee4e985ee4d32",
+        "name": "Oracle Of Delphi",
+        "type": "coriolis",
+        "economy": "$economy_refinery;",
+        "distance_from_star": 1289.744915
+      },
+      "updated_at": "2026-12-30T04:46:18.000Z",
+      "owner_active_states": [],
+      "security_level": "medium",
+      "origin": "colonised",
+      "system": {
+        "_id": "6b2702e0864ee4e985ee3a15",
+        "name": "LHS 1731"
+      },
+      "owner": {
+        "_id": "6b270215864ee4e985ee3664",
+        "name": "Earth Defense Fleet"
+      },
+      "distance": 30.05,
+      "government": "$government_corporate;",
+      "population": 218762383
+    }
+  ],
+  "total": 17,
+  "limit": 10,
+  "page": 1,
+  "pages": 2,
+  "pagingCounter": 1,
+  "hasPrevPage": false,
+  "hasNextPage": true,
+  "prevPage": null,
+  "nextPage": 2
+}

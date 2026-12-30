@@ -1,0 +1,68 @@
+{
+  "ships": [
+    {
+      "symbol": "python",
+      "name": "Python"
+    }
+  ],
+  "groupBy": "government",
+  "maxAge": 7,
+  "stations": 332,
+  "groups": [
+    {
+      "value": "$government_anarchy;",
+      "stations": 29,
+      "selling": 19
+    },
+    {
+      "value": "$government_communism;",
+      "stations": 8,
+      "selling": 5
+    },
+    {
+      "value": "$government_confederacy;",
+      "stations": 12,
+      "selling": 5
+    },
+    {
+      "value": "$government_cooperative;",
+      "stations": 35,
+      "selling": 18
+    },
+    {
+      "value": "$government_corporate;",
+      "stations": 102,
+      "selling": 44
+    },
+    {
+      "value": "$government_democracy;",
+      "stations": 52,
+      "selling": 29
+    },
+    {
+      "value": "$government_dictatorship;",
+      "stations": 27,
+      "selling": 11
+    },
+    {
+      "value": "$government_feudal;",
+      "stations": 25,
+      "selling": 11
+    },
+    {
+      "value": "$government_patronage;",
+      "stations": 38,
+      "selling": 17
+    },
+    {
+      "value": "$government_prisoncolony;",
+      "stations": 1,
+      "selling": 1
+    },
+    {
+      "value": "$government_theocracy;",
+      "stations": 3,
+      "selling": 2
+    }
+  ]
+}
